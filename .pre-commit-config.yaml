@@ -1,0 +1,12 @@
+# Local guardrails (docs/planning/02 §3). The first commit carries only the two that matter before any code exists:
+# no private keys, no large files (model weights). Phase 0 adds ruff, the rest of Horizon Compact's set, and
+# `make setup` / `make doctor`, which install and check these hooks. A fresh clone has no hooks until then.
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: detect-private-key
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-merge-conflict

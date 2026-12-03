@@ -1,0 +1,50 @@
+# Secrets and local config (docs/planning/02 §3: the API key lives only in his local environment)
+.env
+.env.*
+!.env.example
+
+# Model files: never committed (docs/planning/09 §9). Weights, adapters and exports stay local or on the rented GPU.
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+models/
+training/out/
+
+# Downloaded inputs: fetched by script, pinned and checksummed, never committed (docs/planning/02 §2.1)
+data/raw/
+data/cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Node / web
+node_modules/
+web/dist/
+
+# Vercel CLI link (project and team ids)
+.vercel/
+
+# Local caches and scratch
+.cache/
+cache/
+scratch/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+Screenshot*.png
+
+# Claude Code: per-machine settings stay local; .claude/settings.json is shared and tracked
+.claude/settings.local.json
