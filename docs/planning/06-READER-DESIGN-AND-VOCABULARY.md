@@ -1,0 +1,315 @@
+# 06 — Reader Design and Vocabulary
+
+- **Status:** APPROVED 2026-12-02 (his six decisions in §12). Facts marked *verified* were checked live that day (sources in §13). Anything marked
+  *proposed* is Claude's and waits on his yes.
+- **Patched 2026-12-03 (his, `08` §5):** §4.2 a "doesn't stand in the way" label needs evidence (H2); §5 the open-model
+  claim template (M1); §7 story and trial pages (H1, H3, M7, M8, M9); §9 SMOG pooled per trial page (M10); §11 checks.
+- **Patched 2026-12-03 (publishability, before the public repo):** the header's requirement paraphrased, not quoted; §12 a
+  quote of his reply removed (the decisions stand).
+- **Read after:** `05-EVOLUTION-PLAN`. **Read before:** `07-EVAL-SPEC`.
+- **What it settles:** who reads the site and what each needs first; the tone; the words used and the words never
+  used; how the patient stories are made; what every surface may claim; the visual direction; the reading-level
+  measure; who writes what. It is the owner of most of `04` §3 and §5.
+- **His requirement, 2026-12-01, which this doc exists to carry out:** the site must be more welcoming and easier to
+  use than Horizon Compact's, which went straight to the statistics; the statistics matter least to parents and
+  families. Horizon Compact led with the numbers; this project leads with the stories.
+
+---
+
+## 1. The readers
+
+| Reader | What they need in the first ten seconds | What loses them |
+|---|---|---|
+| **A parent of a child with cancer** (the main reader) | To know what this is, that it is safe to read, and that it will not tell them anything final about their child | Jargon; statistics first; anything that sounds like a verdict; a cheerful tone that ignores what they are living through |
+| **A teenager or young adult with cancer** | The same, without being talked down to | Being addressed as if they were a small child, or as if they weren't in the room |
+| **A nurse navigator, social worker or oncologist** | That it is honest about its limits and does not create work for them by overpromising | Any claim that it matches patients to trials; anything a family might bring to clinic as a decision |
+| **A hiring manager or engineer** | The measurement, one click away: five setups, a physician-labeled benchmark, cost per judgment | Having to dig past soft copy to find the engineering |
+| **A hostile critic** (a clinician or a researcher) | The prompts, the split, the run counts, the results that went the other way | Any claim larger than its evidence; anything that reads as tuned |
+
+**The design consequence:** the first two rows set the home page, the story pages and the tone. The last two set the
+results and methods pages, which are one click away and written in a different, plainer-technical register. The
+middle row is the check on both: nothing on the site should be something a nurse navigator would have to un-say to a
+family.
+
+## 2. What the site is for, in one idea
+
+**It helps a family prepare questions about clinical trials for their child's care team.** It does not find trials
+for a child, match a child to a trial, or say whether a child can join one. Every surface is tested against that
+sentence (in substance; the public wording is his, §10).
+
+This matters for the demo's feel, and it turns a weakness into the point. A story written the way a parent would tell
+it will leave many rules unanswered, because parents do not know every lab value or prior dose. On this site, "the
+story doesn't say" is not a failure: it is where the page tells the family what to ask (§4.2).
+
+**A naming constraint that follows from this:** the name should suggest understanding or preparing, not finding or
+matching. "Trial finder", the working label, promises the thing the site must not claim. Carried to the naming
+restart (`09`).
+
+## 3. Tone
+
+- **Warm, calm and plain.** The register of a good children's-hospital family handout, not a tech product and not a
+  charity appeal.
+- **Neither hope nor doom.** No "new hope", "breakthrough" or "promising"; no "unfortunately" or "sadly" in front of a
+  rule. The page states what a rule says and what the story says, and leaves the meaning to the family and the care
+  team.
+- **No battle language.** No "fight", "battle", "warrior" or "beat cancer". The metaphors are common, but they imply
+  that a child who does not get better did not fight hard enough, and the site has no business implying that.
+- **Respect for the reader's time and state.** Short paragraphs, one idea each, the most important thing first. No
+  exclamation marks, no emoji, no mascots.
+- **The child in a story is a person, not a case.** Stories use a first name and an age, never "the patient". The
+  trial's own text keeps its clinical words, since it is quoted exactly (§4.3).
+
+## 4. Vocabulary
+
+### 4.1 Never in public, and the replacement
+
+| Never | Why | Use instead |
+|---|---|---|
+| eligible, qualifies, can join, can enroll | Only the trial team decides | "this rule doesn't seem to stand in the way" (§4.2) |
+| disqualified, ruled out, excluded (as a verdict) | Reads as a door closing | "this rule may stand in the way" (§4.2) |
+| matches you / your child with trials; finds trials for you | The site does neither | "shows how one made-up story reads against each rule of a trial" |
+| cure, breakthrough, promising, hope (as a promise) | False hope | say what the trial studies, in its own words |
+| fight, battle, warrior, beat | §3 | "treatment", "living with" |
+| AI doctor, as accurate as a doctor, validated | Not what was measured (`04` §5.1) | the claim templates in §5 |
+| arm (on any family-facing page) | In a clinical trial, an arm is a treatment group; the benchmark's "five arms" would confuse it | "the five AI setups" on family pages; "arm" only on the methods page, defined |
+| trial (alone, at first mention) | Reads as a courtroom to some readers (his observation, 2026-12-01) | "clinical trial" or "research study" at first mention, then "trial" |
+
+### 4.2 The four labels a rule can get (*proposed; changes `00` §6*)
+
+`00` §6 proposed three labels: "looks like a fit", "looks like it rules out", "can't tell from this story". Two problems
+showed up in writing this doc. "Rules out" reads as a verdict. And trials have two kinds of rules that point in
+opposite directions: an **inclusion** rule must be met ("has neuroblastoma"), while an **exclusion** rule must *not* be
+met ("has had a stem cell transplant"). NIH's labels follow that split, so "meets the rule" means something good on one
+kind and something bad on the other. A worried parent should not have to work out a double negative.
+
+**Proposed: every label says one thing, whichever kind of rule it is.**
+
+| Label on the page | Inclusion rule, NIH label | Exclusion rule, NIH label |
+|---|---|---|
+| **Doesn't seem to stand in the way** | included | not excluded |
+| **May stand in the way** | not included | excluded |
+| **The story doesn't say. Ask the care team.** | not enough information | not enough information |
+| **Doesn't seem to apply to this story** | not applicable | not applicable |
+
+Every rule's card still says whether it is an inclusion or exclusion rule, in plain words ("The trial is looking for
+children who..." / "The trial can't include children who..."), and the label is shown in words, never by color alone
+(§8.2). **The benchmark keeps NIH's six labels unchanged.** This mapping is display only, done in code from the
+judgment, and tested.
+
+**Silence is not reassurance** (*added 2026-12-03, `08` H2*). The physicians labeled exclusion rules a note did not
+mention as "not excluded" far more often than as "not enough information": *measured 2026-12-03,* 364 of the 482
+"not excluded" labels cite no sentence of the note at all, against 94 "not enough information" labels with none. A
+model using NIH's prompt learns that habit. Mapped straight across, a parent could be told that a prior-treatment rule
+"doesn't seem to stand in the way" when the story simply never mentioned prior treatment. So, **on the demo only:**
+"Doesn't seem to stand in the way" is shown only when the judgment cites at least one sentence of the story as
+evidence. Without one, the rule is shown as **"The story doesn't say. Ask the care team."** This is a check in code on
+the evidence sentence IDs the prompt already returns (`02` §2.6, step 6), and the count of labels changed this way is
+published (`07` §12).
+
+### 4.3 Terms that need a plain definition at first use
+
+Clinical trial; research study; inclusion and exclusion rules (the trial's word is "criteria"); phase (of a trial);
+randomized; relapse and refractory; stem cell transplant; performance score (Lansky and Karnofsky, common in pediatric
+trials); organ function (as trials use it, from blood tests); prior therapy.
+
+**Definitions come from NCI's Dictionary of Cancer Terms where it has one, quoted and credited** (*proposed*). NCI's
+reuse policy says its text is free of copyright and may be reused without permission with NCI credited, though the NCI
+logo and the PDQ trademark may not be used on adapted material. *Verified 2026-12-02; the policy page is re-read before
+launch.* Quoting NCI's definitions means a medical definition on the site has a medical source rather than an AI's
+paraphrase or the author's.
+
+## 5. Claim rules: what each page may say
+
+| Where | Allowed (in substance) | Never |
+|---|---|---|
+| **Results page** | "On NIH's benchmark of [N] physician-labeled judgments, on written case descriptions of adult patients, [setup] agreed with the physicians' consensus [X]% of the time ([interval]). Each physician's own labels, compared with the consensus, scored 88.7-90.0%." (Definition from the paper, `07` §1; never "human accuracy".) | "As accurate as a doctor"; any accuracy number for children; a ranking that the intervals don't support (`04` §1.1) |
+| **Results page, the open models** | "A free model running on a laptop agreed with the physicians [X] points less often than [Claude setup] ([interval]), at [cost] per judgment. A script that always gives the most common answer scores 64.8%; the free model closed [Y]% of the distance from that floor to [Claude setup]." (*Patched 2026-12-03, `08` M1:* this template was a ratio, "[X]% of [Claude setup]'s agreement", which reads near 95% for a model that closed less than two-thirds of the real gap, because every arm sits between about 0.65 and 0.90.) | Any ratio of two scores; "free AI is as good as Claude", unless the paired test says the gap is not distinguishable, and then in those words |
+| **Story and trial pages** | "An AI model (Claude Sonnet 5.5) read this made-up story against each rule of this trial, and wrote the explanations below. They have not been checked by a doctor." | Anything that reads as a judgment about a real child |
+| **Methods page** | Every limit in full: contamination (`04` §1.2), the arms' different settings (`04` §1.8), what was excluded and why (`04` §1.3), the pediatric pages unscored | Burying a limit below the results |
+
+The numbers above are templates. The real numbers come from `07`, and the wording on the site is his (§10).
+
+## 6. The patient stories
+
+### 6.1 How many, and which
+
+Four or five, all childhood cancer (`00` §6), three if the cut line is used (`05` §5.3). Proposed spread, covering
+different ages, cancers and points in treatment:
+
+| Story | Age | Cancer | Point in treatment | Why it is in the set |
+|---|---|---|---|---|
+| 1 | about 4 | acute lymphoblastic leukemia | newly diagnosed | the most common childhood cancer; many trials (`03` §2.3: 299 recruiting) |
+| 2 | about 9 | medulloblastoma | after surgery | a brain tumor; the longest criteria in the measured set |
+| 3 | about 15 | osteosarcoma | in treatment | a teenager, so the site must address a reader who may be the patient |
+| 4 | about 6 | neuroblastoma | relapsed | relapse, where families most often go looking for trials |
+| 5 (optional) | under 2 | a cancer of infancy, to be chosen | newly diagnosed | the youngest age band, where age limits matter most |
+
+### 6.2 How a story is written
+
+- **Told the way a parent would tell it,** with the details a parent of a child in treatment usually knows: age,
+  diagnosis, what treatment has happened and roughly when, major events (surgery, relapse, a transplant), and how the
+  child is doing day to day. Not lab values a parent would not have. Many rules will then come out as "the story
+  doesn't say", which is honest and useful (§2).
+- **Built from public patient-education sources, never from a real child.** The facts for each story (how that cancer
+  typically presents at that age, the usual first treatments) come from NCI's PDQ patient summaries for childhood
+  cancers, whose text NCI allows to be reused with credit (§4.3), with each fact sheet listing its sources. Never from
+  case reports, news stories, fundraising pages or social media about a real child (`04` §3.6).
+- **Made up, and labeled so on every page and inside every story card**, so a screenshot keeps the label (carried
+  over from Horizon Compact's memo cards).
+- **A common first name, no surname, no hometown finer than a region.** The region matters only because trials have
+  sites; a region is enough to show that.
+- **No photos of children, real or stock.** A stock photo of a sick child is both misleading and exploitative.
+  Illustration, if any, is abstract. *His idea, 2026-12-02, for Phase 6 previews:* stick figures or crayon-style
+  people, the way a child might draw them.
+
+### 6.3 Who writes them (*his decision, §12 item 2*)
+
+*Proposed:* **Claude drafts a fact sheet per story** (structured fields with sources: age, diagnosis, treatment so far,
+events, what a parent would and would not know), **and he writes each story's paragraph from it.** A story is text a
+reader sees, so by `00` §10 it is his. The fact sheet is data, not prose, so drafting it is research work. The story
+text he writes is also the input the models read, so it is frozen (versioned and hashed, `05` §3.1) before the final
+demo build.
+
+## 7. Surface by surface
+
+| Surface | Rules |
+|---|---|
+| **Home page** | What this is (§2), in two or three sentences of his; the stories as the way in; the notice (below); a quiet link to "how this was measured". No numbers on the home page. |
+| **Story page** | The story, labeled made-up; the trials that were considered, with the ones set aside by the hard rules shown with their reason (`02` §2.6), never silently dropped. **Which trials it shows, and how many there were** (*added 2026-12-03, `08` H3*): a seeded random sample of up to 8 of the trials that passed the hard rules, with a line in substance like "8 of the 212 recruiting trials that passed these checks" and a link to the full search on ClinicalTrials.gov. Each trial's US sites are listed; location never sets a trial aside (`08` M9). |
+| **Trial page** | The trial's title and NCT ID, linked to its live record; the snapshot date and the line that the live record governs (`04` §3.4); then one card per rule, **for every rule the trial has, always** (`08` H1): the trial's exact words as cut from its record (visually a quotation), whether it is an inclusion or exclusion rule in plain words, **the group it applies to if the trial lists rules by group** ("This rule is for the trial's relapsed-disease group", `08` M7), the label (§4.2), the explanation, and for "the story doesn't say" a suggested question for the care team. **A timing rule** ("at least 7 days since the last chemotherapy") gets the question "when would this rule be met?" rather than "may stand in the way" alone (`08` M8). **If an explanation failed a check,** the card still shows the rule, says "no explanation is available for this rule", and gives the standing question for the care team. At the bottom, the questions gathered in one list a family could print. |
+| **The notice** | On every page, and inside every trial card so a single cropped card still carries it: this is information to discuss with the care team, not advice or a decision; the stories are made up; the explanations were written by an AI model and have not been checked by a doctor; it has not been tested on children's medical records. Content fixed here; wording his. |
+| **Where to get help** | A page and a short line in the footer, pointing to people whose job this is (`04` §3.5): the child's own care team first; **NCI's Cancer Information Service**, which runs free, tailored clinical trial searches by phone (1-800-4-CANCER, option 2), email or chat, weekdays 9 a.m. to 9 p.m. ET; and **Alex's Lemonade Stand Foundation's Clinical Trials Navigation service**, a free service for childhood cancer families (866-333-1213, or a request form). *Both verified 2026-12-02 from search results, not each service's own page; every detail is re-checked on the service's site before launch.* |
+| **Results page** | One click from home. The five setups side by side (§5), with intervals, cost and time per judgment, parse failures. Written for the technical reader, but still in plain sentences. |
+| **Methods page** | Everything needed to re-run each setup; every limit (§5); NIH, the SIGIR and TREC cohorts and ClinicalTrials.gov cited; "arm" defined (§4.1). |
+| **About** | Who built it and why, in his words; independence: not affiliated with or endorsed by NIH, NCI or ClinicalTrials.gov, and no logos of any of them (`04` §5.3). |
+| **README, launch post, repo card** | His words (§10). The Salk field trial is a candidate opening (`00` §2). The repo card leads with what it measures; the README leads with what it is for (§2) and gets to the measurement in its second paragraph. |
+
+## 8. Visual direction
+
+### 8.1 The reference class
+
+**Family-facing patient-education pages:** children's-hospital family resources and NCI's own patient pages. Calm,
+light, generous spacing, large readable type, clear headings, nothing that moves unless the reader asks it to.
+**Not** Horizon Compact's numbers-first research note, **not** Musical Mycelium's dark cinematic look, and **not**
+the bright, cartoonish style that children's products sometimes use: the reader is usually the parent.
+
+**Phones first** (*an assumption, not measured*): a parent is likely to open this on a phone, perhaps in a hospital
+waiting room. Every page works at phone width first and loads fast from static files (`02` §2.7).
+
+### 8.2 Rules that do real work
+
+These are not taste. Each one protects the reader or the method.
+
+1. **Labels in words, never by color alone,** and **no red-for-bad, green-for-good.** "May stand in the way" is not an
+   alarm. If the labels get color at all, it is quiet and paired with a word and a shape.
+2. **The trial's words and the AI's words never look alike.** The rule is set as a quotation, with its source; the
+   explanation is set as AI-written text with its label. A reader can always tell which is which.
+3. **The notice survives a screenshot** (§7).
+4. **Accessible by construction:** WCAG AA contrast, real headings, works with a screen reader and at 200% zoom,
+   `prefers-reduced-motion` respected.
+5. **The results page uses the `dataviz` skill** when it is built (Phase 6); no hand-rolled palette.
+
+### 8.3 Process
+
+At Phase 6 (`05` §5): three to six throwaway previews per decision, compared side by side, as Musical Mycelium and
+Horizon Compact did. Order: the trial card first (it is the page families will spend time on), then the home page,
+then the results page. Nothing beyond the skeleton's single page before then.
+
+## 9. Reading level
+
+**What the guidance says (checked 2026-12-02):** published studies repeatedly cite a sixth-grade reading level for
+patient education materials as the American Medical Association's recommendation, and cite the NIH at sixth or eighth
+grade; the sources disagree on NIH's figure, and no primary AMA or NIH document was found in the check. The same
+studies find that formulas disagree by up to five grade levels on the same text, that Flesch-Kincaid tends to read two
+to three grades lower than SMOG on patient materials, and that formula scores track readers' own sense of difficulty
+poorly. So a formula is a guardrail, not proof that a page is clear.
+
+**Proposed measure and target:**
+
+- **Measured on the explanation text only,** not on the quoted rule, which is the trial's own words and cannot be
+  changed.
+- **Both Flesch-Kincaid grade and SMOG reported,** never one alone, as recent work does, **but each where it works**
+  (*patched 2026-12-03, `08` M10*): SMOG was built for samples of 30 sentences and cannot score a two-sentence
+  explanation, so **Flesch-Kincaid is measured on each explanation and SMOG on each trial page's explanations pooled.**
+  The library is chosen in Phase 5 (`textstat` is the obvious candidate; its exact behaviour on short text is *not yet
+  checked*).
+- **Target: a median at or below grade 8 on SMOG across trial pages** (roughly grade 6 on Flesch-Kincaid, given the
+  usual gap), with the whole distribution published on the methods page. A trial page above grade 10 on SMOG, or a
+  single explanation above grade 8 on Flesch-Kincaid (about grade 10 on SMOG, given the gap), is flagged for rewording.
+- **Medical words that can't be avoided** ("neuroblastoma", "stem cell transplant") count against the formula. They
+  stay, and get a definition at first use (§4.3), rather than being swapped for vaguer words to game the score.
+- **A person's read beats the formula.** The pre-launch read of every page (`04` §3.1) asks of each explanation: could a
+  parent repeat what this rule means after reading it once?
+
+## 10. Who writes what
+
+- **His:** every sentence on the home, story, about and help pages; the notice's wording; the stories themselves
+  (§6.3); the standing reply for families who write (`04` §3.5); section titles; README, launch post and repo card.
+  Claude interviews, outlines and critiques line by line, and flags medical wording with a neutral alternative
+  (`00` §10).
+- **Claude may draft, he reviews:** the story fact sheets (§6.3); the methods page's technical descriptions; chart
+  labels and axis text; code comments; planning and phase docs.
+- **Quoted, not written:** term definitions from NCI's dictionary (§4.3), and every trial rule, from ClinicalTrials.gov.
+- **Written by the model, and labeled as such:** the per-rule explanations. They are the product's output, shown with
+  the label in §5 and checked as `04` §3.2 says.
+- **Why the line sits there:** a reader takes the site's own voice as his, and Claude's prose carries an invisible
+  watermark that only rewording in his own words removes. That rule is stricter here than on Horizon Compact, because
+  a family may trust a sentence on this site more than they should.
+- **The planning folder is Claude-drafted** from his interviews and decisions, and will be public in the repo. As
+  with Horizon Compact, `docs/planning/README` says so in one line, in his words (*proposed, carried over*).
+
+## 11. Checks before anything public ships
+
+1. No word from §4.1's "never" column anywhere in the site's own voice, or in an explanation. **A check in code over
+   the demo JSON and the site's text** (*proposed*), backed by the person's read.
+2. Every label comes from the §4.2 mapping, and the mapping's tests pass, including the evidence rule (§4.2). Every rule of every judged trial is on its page, and no trial page is missing
+   a rule that its record has (`08` H1).
+3. The notice is on every page and inside every trial card.
+4. Every number fits a §5 template, with its interval and its count.
+5. Every explanation's reading level is measured; anything above the flag line is reworded or marked.
+6. The help page's phone numbers, hours and links are re-checked on each service's own site within a week of launch.
+7. Read it as each reader in §1. In particular: is there anything a nurse navigator would have to un-say to a family?
+
+## 12. Decisions for him
+
+**All six decided 2026-12-02, his, as recommended.** Kept below as written.
+
+1. **The four labels, one direction for both kinds of rule** (§4.2), replacing `00` §6's three. *Recommended: yes.* It
+   removes a double negative from the page families will spend the most time on.
+2. **Who writes the stories:** Claude drafts sourced fact sheets, and he writes each story from its sheet (§6.3).
+   *Recommended: yes.* The alternative, Claude drafting the stories and him rewording them, is faster but puts
+   Claude's prose in front of the reader and the models.
+3. **The reading-level target:** median at or below grade 8 on SMOG, both formulas reported, a flag above grade 10
+   (§9). *Recommended: yes.*
+4. **The help page names NCI's Cancer Information Service and Alex's Lemonade Stand Foundation's navigation service**
+   (§7), after both are re-checked on their own sites. *Recommended: yes.*
+5. **Definitions quoted from NCI's dictionary, credited** (§4.3). *Recommended: yes.*
+6. **No photos of children, real or stock** (§6.2). *Recommended: yes.*
+
+**Carried to `09`:** the naming constraint in §2 (understanding or preparing, not finding or matching).
+
+**Later, not v1:** a Spanish-language version of the family pages. Many families who need this read Spanish first;
+it is a translation project with its own review, so it goes after v1.0 (`05` §6).
+
+## 13. Sources (accessed 2026-12-02)
+
+- NCI, *Copyright and Reuse of Graphics and Text*, cancer.gov/policies/copyright-reuse (reuse of NCI text, logo and
+  PDQ trademark limits).
+- NCI, *Contact Center*, cancer.gov/contact/contact-center, and the NCI clinical trials search help page
+  (1-800-4-CANCER, hours, option 2 for trial searches). Via search results; re-check on the page.
+- Alex's Lemonade Stand Foundation, *For Childhood Cancer Families* (Clinical Trials Navigation service, 866-333-1213).
+  Via search results; re-check on the page.
+- Studies of reading level in patient education materials, PubMed Central (for example PMC5351135, PMC5764592,
+  PMC8205335), and a 2012 review of readability formulas in health materials (PubMed 22835706), for the sixth-grade
+  figure, the disagreement between formulas and the Flesch-Kincaid / SMOG gap.
+
+## 14. Bottom line
+
+- **The stories lead and the numbers wait one click away**, as he asked. The site's job is helping a family prepare
+  questions, never finding or matching a trial (§2), and that sentence is the test for every page.
+- **The biggest design change is the labels** (§4.2): one direction for both kinds of rule, so a frightened reader never
+  has to untangle a double negative.
+- **Every medical word on the site comes from a medical source or from the trial itself,** and the AI's words are
+  always labeled as the AI's.
+- **The stories are his,** built on sourced fact sheets, made up and labeled so inside every card.
+- **A person reads every page before launch.** No formula or word list replaces that read.

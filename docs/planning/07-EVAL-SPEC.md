@@ -1,0 +1,380 @@
+# 07 — Evaluation Spec
+
+- **Status:** APPROVED 2026-12-02 (his five decisions in §15). **Not yet taggable:** the values marked **TBD-PILOT** and **TBD-BAKEOFF** are filled
+  in during Phase 2 (`05` §5), from runs on TREC 2021 patients only. When every TBD is filled, this file and the files
+  it names are hashed and tagged `eval-v1` (§14), and only then does any arm see a test patient.
+- **Patched 2026-12-03 (his, `08` §5):** §1 the floor is 0.648 (M1); §5 both local arms think off (M2); §6.1 the
+  parse rule (M3); §6.3 the 33 ruling-out judgments and the jointly parsed accuracy (M6, L3); §6.4 tests of the scorer
+  itself (`08` §8, A6); §7.2 the smallest detectable difference (M5); §8 both prices (L5); §9 the noise-run note
+  (`08` §8, A6); §10 the teacher rule (H4, M12); §12 the demo checks (H1, H2, M4, M10); §14 the tag freezes the
+  instrument code too (`08` §8, A3).
+- **Patched 2026-12-03 (his, `09` §7):** §5 `max_tokens` under the two-check spend rule (F1); §9 noise runs in
+  line 2 (F3); §12 (b) on the published stories (F5).
+- **Measured 2026-12-02** from NIH's label file (Hugging Face `ncbi/TrialGPT-Criterion-Annotations` at revision
+  `1cfcafde94a1560a33b4addc1638664fe28fc059`, file SHA-256 `14c54718...4e5234`) and the TrialGPT paper (arXiv
+  2307.15051v5, revised 2024-11-18, the version published in *Nature Communications*). Every number marked
+  *measured* was recomputed that day.
+- **Patched 2026-12-03 (publishability, before the public repo):** §15 a quote of his reply removed (the decisions stand).
+- **Read after:** `06`. **Read before:** `09`. **Owner of:** `04` §1.1-§1.8 and §2.3-§2.4.
+- **Why this doc exists:** it fixes, before any official run, every choice that could otherwise be made after seeing a
+  score: what counts as correct, how failures count, how uncertainty is computed, which comparisons are the headline,
+  and what wording each result earns. Horizon Compact called this the pre-registration.
+
+**In plain words, for the pieces that are new** (`00` §10, teach by building): a *judgment* is one rule against one
+patient. An *interval* is the range the true score probably sits in, given that only about a thousand judgments were
+tested. A *paired comparison* looks at two setups on the same judgments, so it can see smaller differences than two
+separate scores can. *Bootstrapping* estimates the interval by re-drawing the test set at random many times and
+seeing how much the score moves.
+
+---
+
+## 1. What the benchmark is, from the paper (verified 2026-12-02)
+
+- **The sample:** 105 patient-trial pairs from 53 patients in the SIGIR cohort, 1,015 patient-criterion pairs.
+- **The labels:** an inclusion criterion gets one of *included, not included, not enough information, not applicable*;
+  an exclusion criterion gets one of *excluded, not excluded, not enough information, not applicable*.
+- **The answer key:** three physicians labeled every pair. Where at least two agreed, that label is the consensus;
+  where all three differed, they discussed until they agreed.
+- **The published scores, recomputed from the file** (*measured*): GPT-4 (version 0613, temperature 0) matches the
+  consensus on **886 of 1,015 = 0.873**; on inclusion criteria **0.899** (356), on exclusion criteria **0.859** (659).
+  All three match the paper.
+- **The physicians' 0.887-0.900** is, by the paper's wording, each physician's own labels scored against the
+  consensus. *Inference, not stated in the paper:* since the consensus is a majority that usually includes the
+  physician being scored, these figures are likely higher than an independent physician would reach. The site calls
+  it "each physician's own labels, compared with the consensus", never "human accuracy".
+- **The floor:** a script that answers the most common label for each rule type ("not enough information" on every
+  inclusion rule, "not excluded" on every exclusion rule) scores **656 of 1,013 = 0.648** (*measured 2026-12-03*; 658
+  of 1,015 before §4's two exclusions). Every arm is reported beside this floor, so a reader can see how much of a
+  score is skill. *(Patched 2026-12-03, `08` M1: this line said 0.477, which is one constant label for every rule; a
+  constant per rule type is the fairer floor and the higher one.)* Every arm will likely sit between about 0.65 and
+  0.90, so a score is read as the share of that distance closed, never as a ratio of two scores (`06` §5).
+
+## 2. Two facts about the answer key that every claim must carry
+
+### 2.1 The physicians labeled GPT-4's answers, with GPT-4's answers in front of them
+
+The paper says the annotators "are provided with 1,015 pairs of patient-criterion predictions by TrialGPT", and they
+graded GPT-4's explanation before giving their own label. The file shows the effect: **across the 405 rows with at least
+one physician evidence sentence, every sentence GPT-4 cited is in the physicians' consensus set** (precision 1.000,
+*measured*; the consensus is the union of the annotators' sentences). So the answer key was built starting from GPT-4's
+output.
+
+**What that means for this project:** GPT-4 may have a home advantage. Where a physician had no strong view, the
+label GPT-4 proposed may have been accepted. An arm that disagrees with GPT-4 on a borderline rule may be marked wrong
+for disagreeing with GPT-4 rather than with medicine. The size of that effect cannot be measured from the file.
+
+**Rules that follow:**
+1. **The comparison with GPT-4 is reported, but always with this caveat beside it**, and never as the headline (§7.2).
+2. **The evidence-sentence score is not used to compare setups.** GPT-4's own sentences define it, so any other model
+   is measured partly against GPT-4. It is reported as descriptive only (§6.3).
+3. **The methods page states 2.1 in its first section**, beside contamination (§2.2).
+4. **The comparisons among the five arms are not affected in the same way,** because none of them was the one the
+   physicians saw. They all face the same anchored key, so a difference between two of them is fairer than either's
+   difference from GPT-4.
+
+### 2.2 The models may have seen the test set
+
+Covered in `04` §1.2. The label file, with GPT-4's answers, has been public since 2024, and the patients since 2016.
+The memorization probe (§11) is the only check, and it is suggestive at most.
+
+## 3. The split (fixed)
+
+| set | patients | used for | never used for |
+|---|---|---|---|
+| **Test:** SIGIR, the 53 patients in NIH's label file | 53 | the official runs, once per arm | prompt changes, settings, model choice, training, the teacher choice |
+| **Development and training:** TREC 2021 (`01` §2) | 75 | the bake-off, the pilot, the teacher timing run, teacher answers, prompt development for the demo's judgment step | any reported accuracy |
+| **Held-out training slice** | 10 of the 75, drawn by seed `20261202` | watching the fine-tune for overfitting (§10) | training |
+| **Reserve:** TREC 2022 | all | nothing in v1 | — |
+
+**The split is by patient, never by call or by trial,** so no patient's text appears on both sides. The training-file
+builder enforces it in code (`05` §3.1). A trial may appear in both TREC 2021 and SIGIR; that does not matter, because
+the model is judging a patient against a rule.
+
+**Seeds:** every random draw in this project (samples, slices, bootstrap) uses a seed written here or in the
+settings file, so anyone re-running gets the same draw.
+
+## 4. What is scored
+
+- **The unit:** one physician-labeled judgment. The prompt shows the model every criterion of a trial (about 1,097
+  across the 210 calls, `03` §2.1); only the labeled ones are scored. Answers to unlabeled criteria are kept and
+  costed, never scored.
+- **Excluded by rule now** (*proposed*, §15 item 2): two rows whose criterion text is empty (`annotation_id` 883,
+  `sigir-201519` with `NCT02213809`) or the single word "none" (`annotation_id` 886, `sigir-201519` with `NCT00806091`). Neither is a rule a model
+  can judge. **That leaves 1,013.**
+- **Excluded after the alignment review, if any** (TBD in Phase 2, `04` §1.3): each with its row, its reason, and the
+  count. The four test pairs missing from `sigir/retrieved_trials.json` are found in `trial_info.json` or excluded the
+  same way.
+- **Every exclusion applies to every arm, and to GPT-4's re-score,** which is recomputed on the final set and reported
+  beside the published 0.873.
+- **The final count, N, is stated on every result.**
+
+## 5. Prompt and settings
+
+| setting | value | notes |
+|---|---|---|
+| Prompt | NIH's matching prompt, verbatim from `trialgpt_matching/TrialGPT.py` at commit `1b3242c`, with the consent sentence `run_matching.py` appends (`01` §2) | file `prompts/matching-v1`, hashed; one call per trial for inclusion and one for exclusion; NIH's criterion numbering |
+| Claude arms: model IDs | Opus 5.5, Sonnet 5.5, Haiku 5.5: exact dated IDs recorded at tag time | Message Batches API |
+| Claude arms: effort | **TBD-PILOT**, one value for all three | `03` §5 |
+| Claude arms: `max_tokens` | **TBD-PILOT**: the pilot's largest reply plus headroom | `03` §3.1; checked under `03` §4.1's two-check rule, so it is not capped by line 2's worst case (*`09` F1*) |
+| Claude arms: other sampling | the API's defaults, recorded | NIH used temperature 0 for GPT-4; thinking models may not allow it, so it is not forced |
+| Local arms: model | **TBD-BAKEOFF** (recommended Qwen3.5-4B, `01` §4) | publisher's weights, exported to GGUF `q4_k_m` by one path for both arms (`05` §4.5) |
+| Local arms: context size | **TBD-BAKEOFF**: largest test prompt plus its answer, with headroom | the same for both arms; truncation check on every call (`04` §1.5) |
+| Local arms: thinking | **off, for both arms** (decided 2026-12-03, `08` M2) | the teacher answers with thinking off (§10), so the student never learns to think; running the base arm with thinking and the fine-tuned arm without would break the pairing. The bake-off still times thinking on and off, for the methods page only (`04` §1.8) |
+| Local arms: sampling | temperature 0, seed fixed | so a re-run gives the same answers |
+| Output format constraint | none for any arm: every arm gets the same prompt and is parsed the same way | `04` §1.4; if the bake-off shows the local model cannot produce NIH's format at all, this row is reopened before the tag, for every arm at once |
+
+## 6. Parsing and scoring
+
+### 6.1 What counts as correct
+
+1. The reply is parsed as JSON in NIH's format: per criterion number, the reasoning, the sentence IDs and the label.
+   If the reply has text around the JSON, **the JSON object whose keys are that call's criterion numbers is taken**,
+   and the last one if there are several (a chatty reply may show an example object first). Nothing else is
+   repaired. *(Patched 2026-12-03, `08` M3: this said "the first complete JSON object", which an example would win.)*
+2. The label is normalized: lower-cased, outer spaces trimmed, inner spaces collapsed. No synonyms are accepted.
+3. **Correct** means the normalized label equals the consensus label, and the label belongs to that criterion type's
+   set. An inclusion label on an exclusion rule ("included" for an exclusion criterion) is wrong.
+4. **Wrong, and counted as a failure of its kind:** a reply that does not parse (every labeled criterion in that call
+   is wrong); a criterion missing from the reply; a label outside the four. **A reply cut off at `max_tokens` counts
+   as wrong for every criterion in that call**, reported as its own kind, "cut off". *(Patched 2026-12-03, `08` M3:
+   this said such a reply "is parsed as far as it goes", which a standard parser cannot do with broken JSON.)* The
+   pilot sets `max_tokens` so this is rare, and its rate is reported per arm.
+
+### 6.2 Retries
+
+- **Transport failures are retried** with the identical request: an API error, a timeout, a batch request that
+  errored or expired. These are not answers.
+- **Content is never retried.** A reply that came back, however broken, is the arm's answer. Re-drawing until a reply
+  parses would be choosing the answer.
+
+### 6.3 What is reported for each arm
+
+**Headline:** accuracy over N, with failures counted as wrong (§6.1).
+
+**Beside it:** accuracy among parsed answers only; the parse-failure rate by kind (unparseable, missing, invalid
+label, cut off); accuracy on inclusion and on exclusion criteria; a confusion matrix per criterion type, like the
+paper's; recall of the "not enough information" label in particular, since it is 29% of the key (`01` §1).
+
+**The ruling-out judgments, reported for every arm** (*added 2026-12-03, `08` M6*): only **33 of the 1,013** carry a
+label that rules a patient out ("excluded" 10, "not included" 23; *measured*). Flat accuracy hides whether an arm
+misses them, and they are the judgments a patient most needs right. For each arm: **recall** on those 33 (how many it
+caught) and **precision** (of the rules it called "excluded" or "not included", how many the physicians agreed with),
+each with its interval. *Measured on GPT-4's saved answers:* recall 28 of 33, precision 28 of 42. With 33 judgments
+the intervals are wide, and the methods page says plainly that this benchmark tests this judgment only lightly.
+*(Precision is from Carbon's reasoning in `08b`, which `08` §3 did not carry; recall is `08` M6.)*
+
+**Accuracy on the judgments both arms parsed** (*added 2026-12-03, `08` L3*), for each pair in §7.2, as a secondary
+figure. "Parsed answers only" alone compares two arms on different subsets.
+
+**Descriptive only, not used to compare setups** (§2.1): evidence-sentence precision and recall against the
+consensus sentences, on the 405 rows that have any.
+
+**Not measured:** explanation correctness. The physicians graded only GPT-4's explanations, and nobody grades the
+new arms'. The methods page says so.
+
+### 6.4 Tests of the scorer itself (*added 2026-12-03, `08` §8, A6*)
+
+Carried over from Musical Mycelium's evaluation rule: *a metric you have not tried to break is not a metric.* The
+0.873 check (`02` §2.4) proves the scorer on one real input. These prove it on inputs whose answer is known by
+construction, and they run in CI from Phase 1:
+
+1. **An arm that answers nothing** (every reply empty or unparseable) scores **0**, and every failure is counted by
+   kind. Nothing missing is ever counted as a pass.
+2. **The constant-per-type script** from §1 scores **exactly the floor**, 656 of 1,013.
+3. **An arm that copies the consensus** scores 1.000, and one that copies GPT-4's saved labels scores GPT-4's
+   re-score on the final N.
+4. **A reply with an example JSON object before the real one,** a reply cut off mid-object, and a label from the other
+   rule type's set each score as §6.1 says.
+5. **The paired bootstrap on two identical arms** gives a difference of exactly 0 with a zero-width interval.
+
+## 7. Intervals and comparisons
+
+### 7.1 Intervals: clustered by patient
+
+Judgments are not independent: one patient contributes between 5 and 43 of them (median 18, *measured*), and a model
+that misreads a patient tends to miss several of that patient's rules. So the interval is computed by **bootstrapping
+patients, not judgments**: 10,000 re-draws of the 53 patients with replacement, seed `20261202`, percentile interval.
+
+**Measured on GPT-4's saved answers: 0.873, 95% interval 0.834 to 0.907,** about 3.6 points either way. Treating the
+judgments as independent would have given about 2 points either way, which is the figure `00` §4 principle 7 used and
+which understated the uncertainty. *(Patched, §16.)*
+
+### 7.2 Comparisons: paired, with three fixed in advance
+
+A paired comparison uses the same re-draws for both setups and looks at the difference, so it is tighter than two
+separate intervals. **The three primary comparisons, fixed here** (*proposed*, §15 item 1):
+
+| # | comparison | the question it answers |
+|---|---|---|
+| **P1** | Open base vs Haiku 5.5 | How close does a free model on a laptop get to the cheapest Claude model? |
+| **P2** | Open fine-tuned vs open base | Does training on the teacher's answers help? (Reported only if arm 5 ships.) |
+| **P3** | Opus 5.5 vs Haiku 5.5 | Does paying many times more per judgment buy measurable accuracy? |
+
+**The rule:** each primary comparison's paired difference gets a **98.3% interval** (95% split three ways, so the three
+together keep a 5% false-alarm rate). **If the interval excludes zero, the two setups are "distinguishable on this
+benchmark", and the difference is stated in points with its interval.** If it includes zero, the wording is "not
+distinguishable on this benchmark", never "equal" or "as good as".
+
+**What the benchmark can and can't tell apart, stated before any run** (*added 2026-12-03, `08` M5*): a rough
+estimate, assuming two setups disagree on about 10% of judgments and scaling the error by the patient clustering
+measured in §7.1 (about three times the variance of independent judgments), puts the **smallest reliably detectable
+difference at about 4-6 points** at the 98.3% level. Opus and Haiku may well differ by less. So a "not
+distinguishable" P3 is read as "this benchmark can't tell", never as "they are the same". The estimate is re-computed
+from the real disagreement rate when the arms are scored, and both figures are published.
+
+**Secondary, all descriptive, 95% intervals, no claim of difference in the headline:** every other pair of arms; each
+arm against GPT-4's saved answers (paired, on the same N), always with the §2.1 caveat; the teacher against the
+fine-tuned student (§10).
+
+**Why these three:** each answers a question in the project's own story (`00` §3), and none needs a result to choose
+it. A comparison chosen after seeing which arm did best would be a forking path (`04` §1.6).
+
+## 8. Cost and time
+
+- **Cost per judgment** for each Claude arm: the billed cost of every official call in that arm, at the Batch price on
+  the run date (read live and recorded), divided by N. Thinking tokens are included, because they are billed. Also
+  stated per 1,000 judgments, which is easier to read. **Reported at both the Batch price and the standard price**
+  (*added 2026-12-03, `08` L5*), so the Batch figure is not read as what a live, per-request service would cost.
+- **The local arms:** $0 in API money. Reported with seconds per judgment and per call on his laptop's GPU (named), the
+  one-time model load reported separately, and a note that electricity is not counted.
+- **Arm 5's one-time costs,** the teacher's GPU time and the training run, are reported separately and never spread
+  into a per-judgment figure.
+- **Time for the Claude arms** is reported as the batch's total turnaround, not per call. Batch time is not latency,
+  and comparing it with the laptop's per-call seconds would mislead.
+
+## 9. Run counts
+
+- **One official run per arm.** The laptop arms run at temperature 0 with a fixed seed, so a second run would
+  reproduce the first except for small hardware effects. *Proposed:* **drop the second local run** that `04` §1.7
+  suggested, since it would not measure anything (§15 item 4).
+- **A second Haiku 5.5 run** is the one repeat that measures run-to-run variation. His decision, deferred to the pilot
+  (`04` §8). If it happens, both runs are reported, and the first is the official one. *Input for that decision
+  (added 2026-12-03, `08` §8, A6):* Musical Mycelium measured its noise floor over **five** identical runs, and
+  recorded why: one case failed runs 1-3 and passed runs 4-5, so three runs would have recorded a coin as a
+  reproducible failure. Two runs give one difference, not a spread. At the pilot's measured Haiku cost, three extra
+  Haiku runs (five in all) are the option to price beside one extra. Either way they are paid from line 2, inside
+  its cap (*`09` F3*).
+- **Every run that started is reported,** including any that failed or were abandoned, and why.
+
+## 10. Arm 5's protocol
+
+1. **Teacher answers** come from the open-weights teacher (`04` §2.1, `05` §5.2) on TREC 2021 calls, excluding the
+   held-out slice's 10 patients (§3). Thinking off. As many calls as the Phase 4 cap buys (`05` §5.2). **The teacher
+   is the dense Qwen3.5-27B by default** (*decided 2026-12-03, `08` H4*); the faster mixture-of-experts model replaces
+   it only if the 27B cannot run on the rented card or cannot produce valid output. **The calls are sampled stratified
+   by TREC 2021's own trial-level relevance labels** (`08` M12), because most TREC candidate trials are ones the
+   patient was not eligible for, and a plain random sample would teach a different mix of answers than the test set
+   holds. The stratification and its seed are written into the settings file before any teacher call.
+2. **The training file** drops replies that fail to parse by §6.1's rules, and records how many were dropped.
+3. **The training settings** (LoRA rank, learning rate, epochs and the rest) start from Unsloth's guide for Qwen3.5 in
+   bf16 and are written into the settings file before training. They may change only on the held-out slice's loss,
+   before the arm is scored.
+4. **Stopping:** at the epoch with the lowest held-out loss.
+5. **The arm is scored on the test set once,** by the same scorer, settings and export path as the base arm (`05`
+   §4.5). Any re-train after that score is seen is published as exploratory, never as arm 5 (`05` §2).
+6. **The teacher's own test score** is run after the tag, as a reference result beside the student's: it is roughly the
+   student's ceiling (`04` §2.3). It is not a sixth arm and is not in the primary comparisons.
+7. **If the teacher does not beat the base arm** (the 95% interval of the paired difference, teacher minus base, does
+   not lie wholly above zero), **arm 5's result is reported as uninterpretable**, whatever the student
+   scores (*added 2026-12-03, `08` H4*). A student trained by a teacher no better than itself measures nothing about
+   distillation. The rule is fixed here so it cannot be chosen after the scores are seen.
+
+## 11. The memorization probe (proposed, local only, free)
+
+After the tag, on the open base model: give it the first half of each of 10 SIGIR patient notes, seeded, and let it
+continue for 50 tokens at temperature 0. Report how many continuations match the real note word for word for 10 or
+more words in a row. **A match is evidence of contamination and is reported. No match proves little,** and the methods
+page says both. It is not run on the Claude arms, where it would cost money and prove as little. *(§15 item 5.)*
+
+## 12. The demo: checks, not accuracy
+
+The demo has no answer key (`00` §6), so it gets no accuracy number. What is measured and published instead:
+
+- **Every rule is shown, always, in the trial's own text as the splitter cut it** (`02` §2.6; *patched 2026-12-03,
+  `08` H1*). The quote check no longer decides what a family sees.
+- **Quote check:** the share of rules whose text, as the model quoted it back, appears word for word in the trial
+  record. It is now a check on the model's reading (did it judge the rule it was given?), not a gate on display. An
+  explanation whose quote fails is not shown; the card shows the rule and "no explanation is available for this rule"
+  (`06` §7).
+- **Label-match check:** the share of explanations whose label matches the judgment they explain (`04` §3.2).
+- **Evidence check** (*added 2026-12-03, `08` H2*): the share of "doesn't seem to stand in the way" judgments that
+  cite at least one sentence of the story. A judgment without a cited sentence is shown as "the story doesn't say;
+  ask the care team" (`06` §4.2), and the count of judgments changed this way is published.
+- **Reading level:** Flesch-Kincaid for every explanation; SMOG on each trial page's explanations pooled, because
+  SMOG was built for samples of 30 sentences and cannot score a two-sentence explanation (`06` §9; *patched
+  2026-12-03, `08` M10*).
+- **Trial selection:** the selection rule (`02` §2.6, `08` H3), its seed, and for each story how many trials passed
+  the hard rules and how many were sampled.
+- **Splitter:** its score against NIH's split trials (`04` §3.3), and the count of split failures in the snapshot.
+- **Hard rules:** how many trials each story set aside, by reason.
+- **Human review:** how many explanations a person read, of how many shown (`04` §3.2).
+
+**When the local model may replace Sonnet 5.5 in the demo** (the bar `02` §2.6 left to this doc): only if (a) **the
+lower end of the 95% interval of the paired difference, open base minus Sonnet 5.5, is above -3 points** on the
+benchmark (a non-inferiority margin, *patched 2026-12-03, `08` M4*: this said "not distinguishable", but failing to
+find a difference is not evidence of no difference, and an underpowered test passes that bar easily), and (b) on the
+published stories (*patched 2026-12-03, `09` F5*: this said "development stories", which no doc defined), built only
+if (a) passes, its quote, label-match and evidence pass rates are at least Sonnet's. **Expected outcome: it
+does not clear (a).** The bar exists so the question is settled by a rule, not by preference.
+
+## 13. What is published
+
+For each arm, in the results JSON and on the methods page: N; accuracy and its interval; the §6.3 breakdowns; the
+primary and secondary comparisons with their intervals and wording; cost and time per §8; every setting in §5;
+provenance per `02` §2.3; the run log per §9. Also: GPT-4's re-score on the final N; the floor (§1); the exclusion list
+with reasons (§4); the deviations log (§14); the smallest-detectable-difference estimate, before and after (§7.2);
+the teacher-beats-base result that decides whether arm 5 is interpretable (§10). Raw responses for every official call are committed, so anyone can
+re-score them.
+
+## 14. The tag
+
+**Before the tag:** every TBD in this file filled from the Phase 2 runs, each with the run it came from; the alignment
+map and exclusion list frozen; the settings file written.
+
+**The tag `eval-v1`** records the SHA-256 of: this file, `prompts/matching-v1`, the frozen test set (`05` §4.2), the
+alignment map, the exclusion list, the settings file, and **the instrument's source: the code that builds each
+request from the prompt file, the parser, the scorer and the interval code** (*patched 2026-12-03, `08` §8, A3*:
+this listed the scorer alone; Horizon Compact learned mid-build, in its 2026-10-09 patch, that the prompt frame and
+the parsing and failure rules decide results as much as the scorer does, and froze them too). **Official runs run
+from a checkout of the tag.** The runner refuses an official run whose hashes do not match (`05` §3.1).
+
+**After the tag, a change is allowed only to fix a bug that affects every arm the same way** (for example, a parsing
+bug), and then: it is logged in a **deviations** section at the end of this file with its date and reason; every arm
+is re-scored; and the old and new numbers are both published. Anything else, such as a new prompt, a new setting or a
+new comparison, is exploratory and published separately (`05` §2).
+
+## 15. Decisions for him
+
+**All five decided 2026-12-02, his, as recommended.** Kept below as written.
+
+1. **The three primary comparisons** (§7.2): free vs cheapest Claude, fine-tuned vs base, most expensive Claude vs
+   cheapest. *Recommended: yes.* They are the project's three questions, fixed before any result exists.
+2. **Exclude the two empty criteria** (§4), leaving 1,013. *Recommended: yes.* Neither is a rule.
+3. **State the GPT-4 anchoring prominently** (§2.1): in the methods page's first section and beside every comparison
+   with GPT-4. *Recommended: yes.* It is the most important caveat found so far, and it cuts in GPT-4's favor, so
+   naming it protects every other arm's result.
+4. **Drop the second local run** (§9), since temperature 0 makes it a copy. *Recommended: yes.* The Haiku repeat stays
+   deferred to the pilot.
+5. **Run the memorization probe on the open model** (§11). *Recommended: yes.* It costs nothing and is honest about what
+   it can't show.
+
+## 16. Patches this spec makes to earlier docs (applied 2026-12-02)
+
+- `00` §4, principle 7, and `04` §1.1: "roughly two points either way" becomes **about 3.5 points either way, measured
+  with patient-clustered intervals** (§7.1).
+- `04` §1.7: the second local run is proposed dropped (§9).
+- `06` §5: the physicians' figure is "each physician's own labels, compared with the consensus" (§1).
+
+**Applied 2026-12-03, from `08`** (his decisions in `08` §5; each patch is marked where it lands): §1 (M1), §5 (M2),
+§6.1 (M3), §6.3 (M6, L3), §6.4 (`08` §8 A6), §7.2 (M5), §8 (L5), §9 (A6), §10 (H4, M12), §12 (H1, H2, M4, M10, H3),
+§13, §14 (A3).
+
+## 17. Bottom line
+
+- **The benchmark is what we thought,** and GPT-4's 0.873 reproduces exactly from the file. Ready to build on.
+- **Two findings make the claims smaller and more honest.** The uncertainty is about 3.5 points, not 2. And the
+  physicians labeled with GPT-4's answers in front of them, so GPT-4 may have a home advantage that cannot be measured.
+  Both go on the methods page. Neither stops the project, and the five arms are fairly compared with each other.
+- **Everything a score could tempt us to change is fixed here first:** what counts as correct, no re-drawing, the three
+  headline comparisons, the wording each result earns, and arm 5 scored once.
+- **The TBDs are the pilot's and the bake-off's to fill,** on TREC patients only. Then the tag, then the test set.

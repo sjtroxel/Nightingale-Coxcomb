@@ -1,0 +1,362 @@
+# 05 — Evolution Plan
+
+- **Status:** APPROVED 2026-12-02 (his four decisions in §8). Becomes the repo's `ROADMAP.md` once the repo exists. Facts marked *verified* were
+  checked live that day. Anything marked *proposed* is Claude's and waits on his yes.
+  **Patched 2026-12-03 (his, `08` §5 and §8):** §3.1 the tag freezes the instrument code (A3); §4.4 the demo record
+  (H1, H2, M7, M8); §4.5 where the export runs (L4); §5 the phase convention stated as the `start-a-phase` skill
+  states it (M13 rejected), every scope doc written before Phase 1's code (A1), the Phase 0 tooling (A2), and the
+  phase rows and costs (H3, H4, M9, M12, decision 3); §5.1 the calendar check (A1); §5.2 the teacher (H4, M12).
+  **Patched 2026-12-03 (his, `09` §7):** §4.5 the export's check moved to Phase 2, and its fallback (F4); §5 Phase 0
+  and Phase 2 rows.
+- **Patched 2026-12-03 (publishability, before the public repo):** §5.1 one personal aside removed; §8 a quote of his reply
+  removed (the decision stands).
+- **Read after:** `04-RISK-REGISTER`. **Read before:** `06-READER-DESIGN-AND-VOCABULARY`.
+- **Answers three questions:** in what order v1 gets *built* so that nothing built early has to be thrown away; in
+  what order the benchmark gets *run* so that nothing seen early can bend the result; and how two products (the
+  benchmark and the demo) fit into about five weeks at about a quarter of each week.
+
+The first two questions are the ones Horizon Compact's plan answered, and its answers carry over: **a walking
+skeleton** (§1) and **an order of operations that protects the result** (§2). The third is new, because this project
+is two pipelines feeding one site, on a shorter schedule (§5).
+
+---
+
+## 1. Walking skeleton, not prototype (carried over)
+
+A **prototype** answers a question and is thrown away. A **walking skeleton** performs a tiny end-to-end slice of real
+function on the real architecture: every component present and connected, each doing the least interesting version of
+its job. It grows by thickening in place. Musical Mycelium and Horizon Compact were both built this way without a
+rewrite.
+
+For this project the skeleton is: **one TREC 2021 patient and one trial, sent through the real model interface to
+Haiku 5.5 and to the local model, saved raw with provenance, parsed by the real parser; the real scorer reproducing
+GPT-4's 0.873 from NIH's saved answers; and one page of the real site on Vercel showing that re-scored number.** Every
+later phase adds content (prompts, arms, stories, pages), not structure.
+
+The skeleton never touches a test patient (§2). The re-scored 0.873 is NIH's own published result, so showing it
+reveals nothing about any arm.
+
+## 2. The benchmark's order of operations
+
+**The rule:** nobody, the author included, sees any arm's answers on a test patient before `07` is written and tagged
+(`04` §1.6). Several things a build would normally do early count as looking, and the plan handles each:
+
+| Something a build normally does early | Why it counts as looking | How the plan handles it |
+|---|---|---|
+| A skeleton that runs a real test pair | It shows how an arm does on the test set before the settings are fixed | **The skeleton runs a TREC 2021 patient** (§1); test pairs are only built and read, never sent to a model, until the tag |
+| Choosing the open model by trying candidates | Choosing by test score biases that arm | **The bake-off runs on TREC 2021 patients only** (`01` §4), and is judged on fit, speed and valid output, not accuracy |
+| A pilot to set effort and `max_tokens` | It is a run of the official prompt on the official models | **The pilot runs on TREC 2021 calls only** (`03` §5); its settings go into `07` before the tag |
+| Tuning the fine-tune until it scores well | Every re-train after seeing a test score is a forking path | **The fine-tuned arm is scored on the test set once.** Training choices are made on a held-out TREC slice. Any re-train after its test score is seen is published as exploratory |
+| Reading test criteria and labels to check alignment | It shows the answer key, though not any arm's answers | **Allowed and stated:** the author has read the physicians' labels while checking alignment (`04` §1.3), and the methods page says so. No prompt is changed after that review except to fix alignment |
+
+**Why this matters more than any other choice in the plan:** a late build mistake costs a few evenings, but a peek
+before the settings are fixed costs the result its credibility, and that cannot be repaired afterwards. Everything else
+in this plan can be changed later.
+
+## 3. One-way and two-way doors
+
+### 3.1 One-way doors: right from the first commit
+
+| Decision | Why it locks | What "right" means from the start |
+|---|---|---|
+| **No arm sees a test patient before `07` is tagged** (§2) | A score seen early cannot be unseen | The runner refuses an official run unless the `07` tag's hash is in its config; development runs accept TREC patient IDs only. *Patched 2026-12-03 (`08` §8 A3):* the tag freezes the instrument, not only the scorer: the request builder, the parser, the scorer and the interval code (`07` §14), and official runs run from a checkout of the tag, as Horizon Compact's did after its 2026-10-09 patch |
+| **Test patients are never training data** (`00` §4, principle 5) | One leaked test patient taints the fine-tuned arm for good | The training-file builder refuses any SIGIR patient ID, and a test fails if one appears |
+| **No Claude output is ever training data** (`04` §2.1, decided 2026-12-02) | A training file built from Claude answers would put his account at risk, and it can't be un-published | The training-file builder accepts only records whose provenance names an open-weights teacher |
+| **Raw responses kept, write-once, with provenance** (`02` §2.3) | A scoring or parsing bug found later would otherwise mean paying for every run again | Raw text saved before parsing, from the first skeleton call; never overwritten |
+| **Prompts as versioned files, hashed** (`02` §3) | A prompt edited in code drifts silently between arms | `prompts/` files are never edited in place; every response records the prompt's hash |
+| **Pinned inputs with checksums** (`02` §2.1) | Results from inputs that can't be re-fetched can't be re-run by anyone | The fetch script pins NIH's commit and the label file's revision, and checks every checksum |
+| **Both local arms use the same converted weights and the same quantization** (*new, §4.5*) | If the base arm is Ollama's library model and the fine-tuned arm is a home-made export, the two differ by more than the fine-tune | Both arms are built from the publisher's weights through one export path (§4.5), so the only difference is the adapter |
+| **Secrets never in the public repo** (`04` §4.3) | A key pushed to a public repo is exposed at once | The CI key check is in the first commit; the repo is public from that commit |
+
+**Eight.** Horizon Compact had nine. Everything not on this list is cheap to change.
+
+### 3.2 Two-way doors: decide late, change freely
+
+| Decision | Why it stays cheap |
+|---|---|
+| Which open model, which teacher | A config value behind the model interface (§4.1) |
+| Effort level, `max_tokens`, context size | Settings fixed in `07`, read by the runner; no code depends on them |
+| How many patient stories, which cancers | Data files; the demo builder does not know how many exist |
+| Reading-level measure and target | One function over the demo records (§4.4); re-run for free |
+| The site's look, its charts, its copy | The site reads static JSON (§4.3); it can be rebuilt without touching either pipeline |
+| Static host | The site is plain files; Vercel is the default, not a dependency |
+| A live "type your own story" mode | A new endpoint beside a static site, after v1.0 (§6); the precomputed pages do not change |
+
+## 4. The seams
+
+Five interfaces carry the structure. Each exists in the skeleton with the simplest implementation behind it.
+
+### 4.1 The model interface (pipeline to any model)
+
+```python
+class Backend(Protocol):
+    name: str                         # "anthropic-batch", "anthropic", "ollama"
+    def complete(self, request: Request) -> RawResponse: ...
+
+@dataclass
+class RawResponse:
+    request_id: str                   # results are matched by ID, never by order (02 §2.3)
+    raw_text: str                     # exactly what came back, kept forever
+    usage: Usage                      # input, output and thinking tokens as billed or reported
+    timing: Timing                    # seconds, and load time separately for local models
+    provenance: Provenance            # model ID, version or quantization, context size, effort,
+                                      # prompt hash, backend version, date
+```
+
+Adding an arm, a teacher or a new open model is a config line or a new implementation, never a change to the run
+loop. Parsing happens after this seam, in one place, so every arm is held to the same rules (`04` §1.4). The local
+backend also checks every call for a truncated prompt here (`04` §1.5).
+
+### 4.2 The frozen test set (benchmark data to runs)
+
+The 210 prompts, the alignment map from each labeled criterion to the number the model sees, and the exclusion list,
+all written to versioned files and hashed. The `07` tag records the hash. Runs are idempotent: a request ID that already
+has a saved response is skipped, so an interrupted run resumes rather than restarts (`04` §4.2).
+
+### 4.3 Results to the site (the static data contract)
+
+```
+raw responses (write-once) --> scorer (a pure function) --> results JSON (versioned schema) --> site
+```
+
+The scorer is a pure function of saved raw responses, so a scoring fix re-scores everything for free. Development
+results never reach the published JSON.
+
+### 4.4 The demo record (demo pipeline to the site)
+
+Each rule a visitor can read is one record: the story, the trial's NCT ID and snapshot date, the rule's exact text as
+the splitter cut it, whether it is inclusion or exclusion, **the group heading it sat under, if any** (`08` M7), the
+judgment with its cited story sentences and **whether it is a timing rule** (`08` M8), the plain-language explanation,
+and the checks in code (quote found word for word, a "doesn't stand in the way" judgment backed by a cited sentence,
+explanation label matches judgment, reading level; `02` §2.6, `04` §3.2). A record that fails a check is kept and
+marked, never shown as if it passed, and **its rule is shown all the same**, with "no explanation is available for this
+rule" (`08` H1). The site reads only these records.
+
+### 4.5 The training file and the export path (arm 5)
+
+**Training file:** one record per teacher answer: the prompt, the answer, and the teacher's provenance. The builder
+enforces both training rules from §3.1 before it writes a line.
+
+**Export path (checked live 2026-12-02):** Unsloth's Qwen3.5 guide says **4-bit QLoRA training is not recommended on
+any Qwen3.5 model**, because quantization differs more than usual, and recommends **bf16 LoRA**, which for the 4B uses
+about 10 GB. It exports a trained model to GGUF at a chosen quantization (`q4_k_m` among them), which Ollama loads
+with a one-line Modelfile. *Verified from the guide; not yet run.* So the plan is:
+
+0. **Where:** not in WSL as it is set up today. Converting the 4B from bf16 needs about 10 GB of memory, and his WSL
+   has 7 GB (`08` L4). The base arm is needed in Phase 3, before any GPU is rented, so the export is settled in
+   Phase 2. Options, cheapest first: **raise WSL's memory limit in `.wslconfig`**, free, if the laptop has the RAM
+   (*the host's RAM, and the converter's real peak memory, are unchecked*); or a short rental, a dollar at most, taken
+   from Phase 4's pooled $8 and entered in the ledger (`03` §4.1). The fine-tuned arm is exported on the rented
+   machine in Phase 4 either way.
+1. **The base arm** is the publisher's Qwen3.5-4B weights exported through that same GGUF path at `q4_k_m`, untrained.
+2. **The fine-tuned arm** is the same weights plus the trained adapter, merged and exported the same way.
+3. Both are loaded into Ollama on the laptop from their GGUF files, with the same chat template and settings.
+
+The bake-off (Phase 2) can still use Ollama's library `qwen3.5:4b`, because it only checks fit and speed. **A quick check
+on TREC patients confirms the exported base model parses like the library copy** before either local arm is scored
+(`08` L4). If the bake-off picks another model, the same path applies to it. *Unverified:* whether Qwen3.5's vision parts need anything special
+in a text-only export; **the base export in Phase 2 finds out first** (*patched 2026-12-03, `09` F4*: this said the
+Phase 4 toy run would, but the base arm is exported in Phase 2).
+
+**If the export fails** (*decided 2026-12-03, `09` F4*): the export is Phase 2's first risky step, **timeboxed to one
+session**. If it cannot be made to work in that time, **the base arm is scored on Ollama's library `qwen3.5:4b`**, its
+provenance says so, **and arm 5 moves to v1.1**, since it could not be exported either. When v1.1 solves the export,
+the base arm is re-run through that path, free on the laptop, and both base results are published. The two local arms
+are only ever compared when both came through one path (§3.1). If the export needs a short rental, it comes from
+Phase 4's pooled $8 (step 0), so the GPU account may open in Phase 2.
+
+## 5. The phases to v1.0
+
+**Each phase follows the convention from Musical Mycelium and Horizon Compact, as the `start-a-phase` skill states
+it** (*rewritten 2026-12-03, `08` §5 item 4 and §8: M13, which proposed merging the scope and IMPLEMENTATION docs, is
+rejected*):
+
+1. **A scope doc:** what and why. Approved on its own.
+2. **An IMPLEMENTATION doc:** how, and what is deliberately not in the phase. Written and approved immediately before
+   that phase is built, then kept as the as-built record with `[done]` markers. In Horizon Compact one scope doc
+   sometimes needed several IMPLEMENTATION docs (Phase 4 had two, Phase 5 three), which a merged doc could not have
+   held.
+3. **A short plain-English explanation, written as the phase goes,** with no jargon: the cold-articulation rep, and
+   interview preparation that is much harder to reconstruct months later (`04` §6.2). Short means short: in Musical
+   Mycelium and Horizon Compact these were often one explainer for the phase's new idea (`eval-suite-explained.md`,
+   `name-guard-explained.md`) or running notes in the phase's evidence folder. In this project the new ideas are
+   local inference, quantization, paired tests, LoRA and distillation, so most phases have an obvious one.
+
+**When the scope docs are written** (*patched 2026-12-03, `08` §8 A1*): **Phase 0's scope and IMPLEMENTATION docs
+first,** because the repo, its guards and its tooling must exist before anything else lands in it, as in Horizon
+Compact. **Then the scope docs for Phases 1-7, all of them, before any Phase 1 code**, one at a time, each approved.
+Horizon Compact wrote its scope docs up front in this way (most on 2026-10-04), and writing them found six phase
+splits before those phases were built: its 8 planned phases became 14 (0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 5.5, 6,
+6.5, 7; its `05` status line records each split). This table is their outline. Costs are from `03` §4, re-measured where a phase
+says so, and the caps are the most a phase may spend before work stops for a re-plan.
+
+**A design change after this series is closed is a dated patch** to the doc it belongs in, noted in that doc's status
+line, or it is phase work (Horizon Compact's rule, `00` §10).
+
+**Two tracks.** The benchmark (Phases 2-4) spends most of its time waiting: batches take up to 24 hours and laptop
+runs take hours. The demo (Phase 5) depends on none of the benchmark's results, so it is built in those waits rather
+than after them. Phase 5 starts once `06` is written.
+
+| Phase | Version | Delivers | Done when | Cost (central / cap) |
+|---|---|---|---|---|
+| **0. Scaffold and guardrails** | v0.0 | Repo, public from the first commit, under the chosen name (`04` §6.3); `CLAUDE.md` from `00` §10; this series copied in; `uv` project; **the tooling Horizon Compact ran, listed in `02` §3** (*patched 2026-12-03, `08` §8 A2*): `make check` identical to CI (ruff, strict mypy, pytest, root cap, key check), pre-commit hooks with `make setup` and `make doctor`, `.claude/settings.json` denying `git commit` and `git push`, `docs/KNOWN-GAPS.md` with its START HERE block, `docs/ROADMAP.md` (this doc), `DATA-LICENSES.md`, the spend ledger (`03` §4.1); the pinned fetch script with checksums; the Anthropic account set up by him (prepaid, auto-reload off, the project's own key, the starting balance in the ledger, `03` §4.1); the key in his local environment; Ollama reachable from WSL | CI green on a public repo; `make check` passes locally and matches CI; the fetch reproduces every checksum; a commit with a fake key-shaped string is refused by the hook and fails CI; Claude's `git commit` is denied | $0 |
+| **1. Walking skeleton** | v0.1 | §1: one TREC 2021 call through Haiku 5.5 (standard API and Batch) and through the local model, saved raw with provenance, parsed; the scorer reproducing 0.873 from GPT-4's saved answers, run in CI, and the scorer's own tests (`07` §6.4); the runner's spend check and typed confirmation (`03` §4.1) on the first paid call; one site page live on Vercel showing it | The public URL shows the re-scored 0.873; CI runs that check; a TREC call from each backend is on disk with full provenance | under $0.05 |
+| **2. The test set, frozen, and the settings** | v0.2 | The 210 prompts built; alignment: the 44 read by eye, a sample of the 971 checked, the 4 missing pairs found or excluded (`04` §1.3); exact token counts from the free counting endpoint (`03` §6); the bake-off on TREC patients, measuring fit, speed and valid output at the real context size, thinking on and off for the record (both local arms run with it off, `07` §5); the open model chosen; the base arm exported **first, timeboxed to one session, with the fallback in §4.5** (`09` F4), and where that runs settled; live prices; the pilot (`03` §5); the extra noise runs decided (`04` §1.7, his, deferred to here; `07` §9 has Musical Mycelium's five-run lesson); `07` written and tagged `eval-v1` | Tag exists and covers the instrument code (`07` §14); the runner refuses an official run without its hash; the exclusion list is published; `03` line 2 re-projected from the pilot | $0.40 / $1.25 |
+| **3. Official runs, arms 1-4** | v0.3 | The three Claude arms by Batch, the base arm on the laptop (overnight, resumable); scored with paired comparisons, intervals, parse-failure rates, cost and time per judgment (`07`); results JSON; a plain results page | Four arms scored under the tag; spend compared with `03` §4 and the $15 re-plan point checked | $9.05 / $13.00 |
+| **4. The fine-tuned arm** (the cut line) | v0.4 | The teacher confirmed by a live check and a 20-call timing run on a rented GPU, TREC only: **the dense Qwen3.5-27B by default** (§5.2, `08` H4); teacher calls run several at a time and sampled stratified by TREC's relevance labels (`07` §10, `08` M12); the toy end-to-end run: about 50 examples to an adapter that loads in Ollama and answers (`04` §2.2); teacher answers, as many calls as the cap buys; bf16 LoRA training with a held-out TREC slice; the export on the rented machine (§4.5); the arm scored on the test set **once**; the teacher's own test score as a reference result, and the teacher-beats-base rule applied (`07` §10, item 7) | Arm 5 scored under the tag, or **cut on the date in §5.1** and moved to v1.1; the GPU provider's balance and dashboard checked last (`04` §2.5) | about $4.30 / $8.00 (`03`'s lines 3-4 kept as the estimate; now all GPU time, unmeasured, re-priced in this phase) |
+| **5. The demo** (second track) | v0.5 | Four or five stories, his wording for anything a reader sees (`06` §6); a dated ClinicalTrials.gov snapshot; hard rules in code with tests (`04` §3.7), recruiting read from US sites' own status and location shown, never used to set a trial aside (`02` §2.6, `08` M9); **the published trial-selection rule: a seeded sample of up to 8 per story** (`08` H3); the splitter, keeping group headings, scored against NIH's split trials and tested on real pediatric records with groups (`04` §3.3, `08` M7); prompts developed on Haiku 5.5; the judgment checks before any explanation is written (quote, evidence for "doesn't stand in the way", `08` H2), timing rules marked (`08` M8), then the label-match and reading-level checks (`04` §3.2); one or two Sonnet 5.5 builds | Every rule of every judged trial is shown, with its explanation or with "no explanation is available" (`08` H1); every record has passed or is marked; every story's trials are set aside with reasons, sampled by the rule, or judged rule by rule; a person has read every explanation shown, or the published sample is fixed (`04` §3.2) | $5.60 / $5.50 (two Sonnet builds fit the cap only if the first costs $2.50 or less, `03` §4) |
+| **6. The site** | v0.6 | `06`'s family-first site: home, the stories, each trial's rule-by-rule view, then results and methods one click away; the notice on every page (`04` §3.1); the independence statement (`04` §5.3); the snapshot date and live links (`04` §3.4) | A person has read every page a visitor can reach (`04` §3.1); the methods page lets a skeptical reader re-run every arm from published inputs | $0 |
+| **7. Write-up and launch** | v1.0 | **A pre-launch outside review** of the finished site, results and README by another vendor's model, with its claims verified (added 2026-12-02, his yes; Horizon Compact never got one); README and launch post (his prose, `00` §10), the plain-English write-up, the standing reply for families (`04` §3.5), ClinicalTrials.gov's current terms read (`01` §3), a definition-of-done audit against `00` §8, published in the repo as Horizon Compact's was | The outside review's findings each fixed or answered; every item in `00` §8 checked with evidence, partial passes marked partial; total spend at or under $30 | $1.00 / $1.25, **inside the $30** (*patched 2026-12-03, `08` §5 item 3*; the review script gives the answer its own room, `08` §6) |
+
+**Total: about $21.35 central, caps $29.97**, including the $0.97 already spent on `08` (`03` §4, patched 2026-12-03),
+inside the $30 limit, with the same honest reading as `03` §4: it fits, with 3 cents of margin at the caps, and the
+pilot decides which version is real. (Line 3 and line 4 of `03` §4 now both pay for GPU time,
+because the teacher is an open model; their caps are kept and pooled, $8 for the phase.)
+
+### 5.1 The calendar
+
+Today is Wednesday 2026-12-02. The weeks run Monday to Sunday. Builds take about a quarter of each week alongside the
+search (`00` §8), and the last two weeks cross Christmas and New Year.
+
+| Week | Dates | Benchmark track | Demo track |
+|---|---|---|---|
+| 0 | 12/02-12/06 | Planning docs `06`-`09`, `08`'s fixes (applied 12/03); the name; the repo | — |
+| 1 | 12/07-12/13 | Phase 0 (scope, IMPLEMENTATION, build); **the scope docs for Phases 1-7**; **the calendar check**; Phase 1 | — |
+| 2 | 12/14-12/20 | Phase 2; **halfway re-plan Thursday 12/17** (`04` §6.1) | Phase 5 begins: stories, snapshot, splitter |
+| 3 | 12/21-12/27 | Phase 3 (batches and laptop runs mostly wait, so little hands-on time); Phase 4 toy run | Phase 5 continues |
+| 4 | 12/28-01/03 | Phase 4, **cut-or-keep decision for arm 5 on Monday 12/28** | Phases 5 and 6; Phase 7 |
+
+**The honest reading:** this calendar has no slack. Phase 2 is the heaviest phase and sits in week 2. Phase 4 depends on
+a rented GPU and two steps never run before. Phases 5-7 share the holiday week. If week 2 slips, the 12/17 re-plan
+uses the cut list below, in order, before moving the date. **The most likely v1.0 on 2027-01-03 is four arms and the
+demo, with arm 5 in v1.1**, and that is a complete project by `00` §8. If he would rather move the date than cut, that
+is his decision at the re-plan (§8, item 2).
+
+**The calendar check, after the scope docs** (*added 2026-12-03, `08` §8 A1*). Horizon Compact's record is the
+warning: it took about 7.5 weeks from approved plan (2026-10-03) to v1.0 (2026-11-25), and its 8 planned phases became 14 when their scope docs were written. Carbon's
+reasoning (`08b`) reached the same worry from the other side: eight phases at a quarter of each week, with Phase 5's
+scope unbounded, did not look feasible to it. H3 now bounds Phase 5. **Writing every scope doc in week 1 is how this
+project finds out early.** If they split phases the way Horizon Compact's did, the cut list or a later date is
+decided then, in week 1, not at the 12/17 re-plan. The scope docs are short, but they are real work at a quarter of a
+week, so they may themselves push Phase 1 into week 2; that is the first thing the check reads.
+
+**Why 12/28 for the arm-5 decision:** the training and the export need about two evenings, and the site and the
+launch need the last week's remaining time. Deciding on the 28th leaves enough time for either outcome.
+
+### 5.2 Choosing the teacher (Phase 4)
+
+**Candidates, checked live 2026-12-02** (Hugging Face model pages and secondary sources; the license text itself is
+re-read on the model card before use):
+
+| candidate | kind | license | why it might fit |
+|---|---|---|---|
+| Qwen3.5-27B | dense, 27B | Apache-2.0 | same family as the student, so the same answer style and chat template; at 4-bit should fit a 24 GB 4090 |
+| Qwen3.5-35B-A3B | mixture of experts, 35B total, 3B active | Apache-2.0 | same family; only 3B active per token, so likely much faster to run; a tighter fit in 24 GB |
+
+Both were released in February 2026, as the 4B student was. **The teacher runs on the rented GPU,** not the laptop:
+neither fits 6 GB. The proposed runtime is Ollama or llama.cpp's server on the rented machine, the tools the laptop
+already uses, because Unsloth's guide said vLLM did not yet support Qwen3.5 (the current state is *unverified*).
+
+**How it is chosen, using no test data** (*rewritten 2026-12-03, `08` H4*): **the dense Qwen3.5-27B is the default
+teacher.** The mixture-of-experts model replaces it only if the 27B cannot run on the rented card or cannot produce
+valid output in a 20-call run on TREC 2021 patients. *The earlier rule, "the faster one that parses cleanly wins",
+rewarded speed, not skill:* with only about 3B parameters active per token and thinking off, the 35B-A3B may be no
+more accurate than the 4.7B student, and a teacher no better than its student makes arm 5's result uninterpretable
+(`07` §10, item 7). **Speed then sets the size of the teacher sample, not the choice of teacher:** the sample is
+**sized to the budget**, not fixed at 3,000 in advance. The teacher runs several requests at a time (`08` M12; how
+well Ollama or llama.cpp's server does this on one card is *to check*), because at one request at a time 3,000 calls
+on a 27B could take most of a day of rented time. Thinking is off for the teacher, because the
+student learns only from visible answers (`04` §2.3), and thinking would multiply GPU time.
+
+**Rented GPU prices, from secondary sources only:** RunPod's RTX 4090 at about $0.34 an hour on Community Cloud
+(reported 2026-11-22) and $0.69-0.89 on Secure Cloud. *Not verified on RunPod's own page;* checked in his account
+before Phase 4 spends anything (`03` §6, check 4).
+
+**Free GPUs are probably out.** Kaggle's free tier is reported as about 30 GPU-hours a week on T4 or P100 cards. Those
+cards are not known for bf16 support, which is what Unsloth now recommends for Qwen3.5. *Not verified;* worth a
+ten-minute check before Phase 4, since it would make the phase free.
+
+### 5.3 If v1 runs long: the cut list (from `04` §6.1)
+
+In this order, each cut stated on the methods page:
+
+1. **Arm 5 moves to v1.1** (decided, `00` §8).
+2. **Three stories instead of four or five** (`04` §8, provisionally yes; confirmed here at the halfway re-plan).
+3. **One Sonnet demo build instead of two** (`03` §4.2).
+4. **The memorization probe** (`04` §1.2), if it was adopted in `07`.
+
+**Never cut:** `07` tagged before any test run; the alignment review; the scorer's 0.873 check; the parse-failure and
+interval reporting; the notice on every page and a person reading every page before launch; the quote check; the rule
+that no Claude output and no test patient is ever training data; the $30 limit.
+
+## 6. After v1.0
+
+**Every phase after v1.0 needs its own budget and his yes before its scope doc is written.** The $30 covers v1 only,
+and anything after it is his cash.
+
+| Phase | What it adds | Which seam absorbs it | Order (proposed) |
+|---|---|---|---|
+| **v1.1: arm 5**, if cut | The fine-tuned arm, unchanged plan | Training file and export path (§4.5) | First, if needed |
+| **More conditions** | Stories for a rare childhood disease that is not cancer, first candidate sickle cell disease or cystic fibrosis (`00` §6) | Demo record (§4.4) | Second |
+| **A Claude teacher, only with written approval from Anthropic** | The "learn from Claude" version he would have preferred (`04` §2.1, option B) | Training file (§4.5), with the provenance rule changed only on that approval | Whenever an answer arrives, if he asks |
+| **A second student size** | Qwen3.5-2B or 9B through the same path, to show how accuracy grows with size | Model interface (§4.1), export path (§4.5) | Third |
+| **"Type your own story"** | A live mode, rate-limited and budget-capped (`00` §6) | A new endpoint beside the static site; **the first always-on component**, so it gets its own risk pass, and the first time a visitor's medical details would be sent anywhere | Fourth, and only after its own risk register |
+| **A trial watch** | Flags newly opened trials that fit a story | Demo record (§4.4), a scheduled snapshot | Fifth |
+| **Retrieval and ranking** | TrialGPT's other two stages | Frozen test set (§4.2) | Sixth: the largest, dropped with the budget (`02` §4) |
+
+## 7. What is honestly still at risk of rework
+
+- **Alignment** (`04` §1.3). If the 44 hide a pattern (for example, NIH's criterion numbering differing from the trial
+  text in a systematic way), the test-set builder changes. That is why Phase 2 freezes it before anything runs.
+- **The export path** (§4.5). Unsloth documents it, but nobody here has run it, and Qwen3.5 is a vision-language model.
+  The toy run exists to find this out for well under a dollar.
+- **The teacher's speed on a rented card.** Unmeasured. It sets the teacher sample size and possibly the cut decision.
+- **The splitter** for ClinicalTrials.gov text (`04` §3.3). Real pediatric criteria are long and loosely formatted
+  (`03` §2.3); a first splitter will need iteration, which is why it is scored against NIH's split trials.
+- **Prompt wording for the explanations.** Continuous churn in Phase 5 by nature; `06` sets the target first.
+
+**The aim is bounded rework, not none.** What the plan cannot afford is a result seen before its settings were fixed,
+which is why §2 exists.
+
+## 8. Decisions for him
+
+**All four decided 2026-12-02, his, as recommended.** Kept below as written.
+
+1. **Both local arms are built from the publisher's weights through one export path, not Ollama's library model**
+   (§3.1, §4.5). *Recommended: yes.* In plain words: the base model and the fine-tuned model should differ only by
+   the training, so they are packaged the same way. It costs one extra export step and nothing else.
+2. **The date.** *Recommended: keep 2027-01-03 as the target, use the cut list at the 12/17 re-plan, and expect arm 5 in
+   v1.1.* The alternative is to keep all five arms in v1.0 and let the date move, likely into mid-January.
+3. **Two tracks:** the demo is built while the benchmark waits (§5). *Recommended: yes.* The alternative, one track,
+   adds about a week.
+4. **The three-story cut line** (`04` §8, provisionally yes), confirmed at the 12/17 re-plan, not now.
+
+**Already decided, not re-opened here:** the five arms, the $30 limit and the $15 re-plan point, no AWS, an
+open-weights teacher, no Claude output as training data, the demo on Sonnet 5.5, pediatric stories demo-only, the
+repo public from day one, the extra noise runs deferred to the pilot.
+
+## 9. Patches this plan makes to earlier docs (applied 2026-12-02)
+
+- `00` §3 and §5.2, `01` §4, `02` §1, §2.5 and §5, `03` §3.5, `04` §2.2: **QLoRA becomes bf16 LoRA** (Unsloth's Qwen3.5 guide; §4.5). The
+  4B needs about 10 GB to train, which fits a rented 4090. Free notebook GPUs become doubtful.
+- `03` §4 lines 3-4: both are GPU time now; caps kept and pooled for Phase 4 (§5).
+- `00` header read order unchanged; `README.md` status updated.
+
+**Applied 2026-12-03, from `08`** (his decisions in `08` §5, and the check against the earlier projects in `08` §8):
+§3.1 (A3), §4.4 (H1, H2, M7, M8), §4.5 (L4), §5 (M13 rejected, A1, A2, H3, H4, M9, M12, decision 3), §5.1 (A1), §5.2
+(H4, M12), §10.
+
+## 10. Bottom line
+
+- Build a **walking skeleton** on a TREC patient: every piece connected, no test patient touched (§1).
+- **Eight one-way doors** (§3.1). The two that matter most are the order of operations (§2) and the two training-data
+  rules: no test patient and no Claude output, ever.
+- **Five seams** (§4). The new one is the export path, which makes the base and fine-tuned arms differ only by the
+  training.
+- **Eight phases on two tracks** (§5), about $21.35 central and $29.97 at the caps (the outside reviews included,
+  patched 2026-12-03), with a calendar that has no slack, a calendar check in week 1 once every scope doc exists, and
+  a cut list that never touches the tag, the alignment check or the reader protections.
+- **Each phase keeps its three layers** (scope, IMPLEMENTATION, a short plain-English explanation), as both earlier
+  projects did and the `start-a-phase` skill requires.
+- **The likely v1.0 on 2027-01-03 is four arms and the demo**, with arm 5 in v1.1. That is a complete project, and
+  saying so now is what keeps the last week from turning into a scramble.
