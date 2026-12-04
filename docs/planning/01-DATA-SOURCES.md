@@ -3,6 +3,7 @@
 - **Status:** DRAFT, 2026-12-01. Every fact marked *verified* was checked live on 2026-12-01 unless another date is
   given. Unverified items are marked so.
 - **Patched 2026-12-03 (his, `09` §7):** §7 item 4 closed.
+- **Patched 2026-12-04 (his, Phase 0 scope doc decision 5):** §6 the licenses file lives in `docs/`, not the root.
 - **Patched 2026-12-03 (his, `08` §5 and §8):** §1 two measured counts for `07`; §3 sites' own recruiting status
   (M9); §6 the teacher's license and `DATA-LICENSES.md` (A6).
 - **Reads with:** `00-DESIGN-BRIEF` §5 (the measurement) and §6 (the demo).
@@ -162,7 +163,7 @@ child. Who drafts them and how they are reviewed is decided in `06`; his wording
 | Qwen3.5-27B, the teacher (`05` §5.2) | Apache-2.0 (*re-read on the model card before use*) | keep its notice with the published teacher answers, if they are published |
 | NCI Dictionary of Cancer Terms, PDQ summaries (`06` §4.3, §6.2) | free reuse with credit; no NCI logo or PDQ trademark on adapted material | credit NCI where quoted |
 
-**This table becomes `DATA-LICENSES.md` at the repo root in Phase 0** (*added 2026-12-03, `08` §8 A6*), as Musical
+**This table becomes `docs/DATA-LICENSES.md` in Phase 0** (*patched 2026-12-04*: this said the repo root) (*added 2026-12-03, `08` §8 A6*), as Musical
 Mycelium's did, and is kept current there.
 
 ## 7. Open items

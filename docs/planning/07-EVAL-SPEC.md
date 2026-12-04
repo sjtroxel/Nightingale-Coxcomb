@@ -14,6 +14,7 @@
   `1cfcafde94a1560a33b4addc1638664fe28fc059`, file SHA-256 `14c54718...4e5234`) and the TrialGPT paper (arXiv
   2307.15051v5, revised 2024-11-18, the version published in *Nature Communications*). Every number marked
   *measured* was recomputed that day.
+- **Patched 2026-12-04 (his, Phase 0 scope doc decision 5):** §14 the prompt file's path is `benchmark/prompts/`.
 - **Patched 2026-12-03 (publishability, before the public repo):** §15 a quote of his reply removed (the decisions stand).
 - **Read after:** `06`. **Read before:** `09`. **Owner of:** `04` §1.1-§1.8 and §2.3-§2.4.
 - **Why this doc exists:** it fixes, before any official run, every choice that could otherwise be made after seeing a
@@ -331,7 +332,7 @@ re-score them.
 **Before the tag:** every TBD in this file filled from the Phase 2 runs, each with the run it came from; the alignment
 map and exclusion list frozen; the settings file written.
 
-**The tag `eval-v1`** records the SHA-256 of: this file, `prompts/matching-v1`, the frozen test set (`05` §4.2), the
+**The tag `eval-v1`** records the SHA-256 of: this file, `benchmark/prompts/matching-v1`, the frozen test set (`05` §4.2), the
 alignment map, the exclusion list, the settings file, and **the instrument's source: the code that builds each
 request from the prompt file, the parser, the scorer and the interval code** (*patched 2026-12-03, `08` §8, A3*:
 this listed the scorer alone; Horizon Compact learned mid-build, in its 2026-10-09 patch, that the prompt frame and

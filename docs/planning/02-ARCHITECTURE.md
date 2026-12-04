@@ -5,6 +5,8 @@
   (M3, `08` §8 A6); §2.5 the teacher (H4, M12, L4); §2.6 the demo builder (H1, H2, H3, M7, M8, M9, M10, and
   `08` §8 A6); §3 the repo's tooling (`08` §8 A2, A6); §5 item 1 closed. **Patched 2026-12-03 (his, `09` §7):** §5
   item 3 closed.
+- **Patched 2026-12-04 (his, Phase 0 scope doc decision 5):** §3 the layout grouped under `benchmark/` and `demo/`, so
+  the root holds 16 entries at most; `DATA-LICENSES.md` moves to `docs/`.
 - **Reads with:** `00` §4 (principles), §5 (the measurement), §6 (the demo); `01` (the sources).
 - **Shape in one line:** one Python pipeline with swappable model backends produces two sets of static JSON, the
   benchmark results and the demo, and a static site reads them. **No server and no model call per visitor.**
@@ -164,13 +166,19 @@ away.
   - **`.claude/settings.json` denies `git commit` and `git push`** to Claude, so the rule that he runs them is
     enforced, not only written down.
   - **A cap on the number of entries in the repo root** (`make root-check`), as Horizon Compact's.
-- **Layout (proposed):** `src/` (the pieces in §2), `prompts/` (versioned, never edited in place), `data/` (fetch
-  scripts and checksums, no large files), `results/` and `demo/` (committed JSON), `web/` (the site), `docs/` (this
-  series, `ROADMAP.md`, `KNOWN-GAPS.md`, phase docs in `docs/phases/`, each phase's evidence in
-  `docs/phases/evidence/`, and the plain-English explainers), `training/` (the rented-GPU script, run elsewhere).
+- **Layout** (*patched 2026-12-04, Phase 0 scope doc decision 5*: this listed `prompts/`, `data/`, `results/`,
+  `demo/` and `training/` each at the root, which with the tooling's files came to 20 root entries): `src/` (the
+  pieces in §2), `tests/`, **`benchmark/`** (the versioned prompts, never edited in place; the input checksums, with
+  the downloads themselves in a gitignored folder inside it; the write-once raw responses; the results JSON; the
+  rented-GPU training script, run elsewhere), **`demo/`** (the stories, the dated snapshot, the demo records),
+  `web/` (the site), `docs/` (this series, `ROADMAP.md`, `KNOWN-GAPS.md`, `DATA-LICENSES.md`, the spend ledger, phase
+  docs in `docs/phases/`, each phase's evidence in `docs/phases/evidence/`, and the plain-English explainers). **The
+  root is capped at 16 entries**, and v1.0 fills it exactly, as Horizon Compact's did: a new root entry means moving
+  something out first.
 - **`docs/KNOWN-GAPS.md`, newest first, with a START HERE block** saying where the build is and what is next, from
   the first commit. It governs when it and an older doc disagree. Every session starts there.
-- **`DATA-LICENSES.md` at the root:** `01` §6's table, kept current, as Musical Mycelium's was.
+- **`docs/DATA-LICENSES.md`:** `01` §6's table, kept current, as Musical Mycelium's was (*patched 2026-12-04*: it
+  was at the root, as Musical Mycelium's; nothing requires it there, and the README links to it).
 - **Secrets:** the API key lives only in his local environment, never in the repo or on the site. A check in CI
   fails the build if a key-shaped string is committed.
 - **CI:** everything `make check` runs, including the scorer's 0.873 check and its tests (`07` §6.4), and a build of

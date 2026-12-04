@@ -8,6 +8,7 @@
   phase rows and costs (H3, H4, M9, M12, decision 3); §5.1 the calendar check (A1); §5.2 the teacher (H4, M12).
   **Patched 2026-12-03 (his, `09` §7):** §4.5 the export's check moved to Phase 2, and its fallback (F4); §5 Phase 0
   and Phase 2 rows.
+- **Patched 2026-12-04 (his, Phase 0 scope doc decision 5):** §3.1 the prompts live in `benchmark/prompts/`.
 - **Patched 2026-12-03 (publishability, before the public repo):** §5.1 one personal aside removed; §8 a quote of his reply
   removed (the decision stands).
 - **Read after:** `04-RISK-REGISTER`. **Read before:** `06-READER-DESIGN-AND-VOCABULARY`.
@@ -63,7 +64,7 @@ in this plan can be changed later.
 | **Test patients are never training data** (`00` §4, principle 5) | One leaked test patient taints the fine-tuned arm for good | The training-file builder refuses any SIGIR patient ID, and a test fails if one appears |
 | **No Claude output is ever training data** (`04` §2.1, decided 2026-12-02) | A training file built from Claude answers would put his account at risk, and it can't be un-published | The training-file builder accepts only records whose provenance names an open-weights teacher |
 | **Raw responses kept, write-once, with provenance** (`02` §2.3) | A scoring or parsing bug found later would otherwise mean paying for every run again | Raw text saved before parsing, from the first skeleton call; never overwritten |
-| **Prompts as versioned files, hashed** (`02` §3) | A prompt edited in code drifts silently between arms | `prompts/` files are never edited in place; every response records the prompt's hash |
+| **Prompts as versioned files, hashed** (`02` §3) | A prompt edited in code drifts silently between arms | `benchmark/prompts/` files are never edited in place; every response records the prompt's hash |
 | **Pinned inputs with checksums** (`02` §2.1) | Results from inputs that can't be re-fetched can't be re-run by anyone | The fetch script pins NIH's commit and the label file's revision, and checks every checksum |
 | **Both local arms use the same converted weights and the same quantization** (*new, §4.5*) | If the base arm is Ollama's library model and the fine-tuned arm is a home-made export, the two differ by more than the fine-tune | Both arms are built from the publisher's weights through one export path (§4.5), so the only difference is the adapter |
 | **Secrets never in the public repo** (`04` §4.3) | A key pushed to a public repo is exposed at once | The CI key check is in the first commit; the repo is public from that commit |
