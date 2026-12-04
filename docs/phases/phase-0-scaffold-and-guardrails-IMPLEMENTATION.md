@@ -1,9 +1,9 @@
 # Phase 0 — Scaffold and Guardrails (v0.0): IMPLEMENTATION
 
-> **Plan, not yet an as-built record.** Written 2026-12-04, immediately before the build, from the approved scope doc
-> `phase-0-scaffold-and-guardrails.md` and its five decisions, with every version and outside fact below checked live
-> that night. **Waits on his approval.** Once approved it becomes the as-built record: each step is marked `[done]`
-> with its date when it lands. It may turn out wrong; it may not be silently wrong.
+> **Plan, and the as-built record as the build goes.** Written 2026-12-04, immediately before the build, from the
+> approved scope doc `phase-0-scaffold-and-guardrails.md` and its five decisions, with every version and outside fact
+> below checked live that night. **APPROVED 2026-12-04 (his).** Each step is marked `[done]` with its date when it
+> lands. It may turn out wrong; it may not be silently wrong.
 
 ## 1. What this phase delivers
 
@@ -81,7 +81,7 @@ check noisy enough to get bypassed (scope doc, known risks).
 | `huggingface` | `hf_[A-Za-z0-9]{30,}` | community rules disagree on length (30+ or exactly 34); 30+ catches both |
 | `github` | `gh[pousr]_[A-Za-z0-9]{36,}` and `github_pat_[A-Za-z0-9_]{22,}` | GitHub's documented token prefixes |
 | `runpod` | `rpa_[A-Za-z0-9]{20,}` | RunPod's docs and blog: new keys start `rpa_`. **Keys made before RunPod's scoped keys keep a legacy format**, which this rule cannot see; the next rule is the backstop, and Phase 2 or 4 creates a new key, which has the prefix |
-| `assignment` | a variable named for one of these providers' keys or tokens (`ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, `HF_TOKEN`, `HUGGING_FACE_HUB_TOKEN`, `RUNPOD_API_KEY`, `GITHUB_TOKEN`, `GH_TOKEN`), then `=` or `:`, then a value of 16 or more key characters | catches a key in any format, wherever it is pasted next to its name, as in a `.env` line |
+| `assignment` | a variable named for one of these providers' keys or tokens (`ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, `HF_TOKEN`, `HUGGING_FACE_HUB_TOKEN`, `RUNPOD_API_KEY`, `GITHUB_TOKEN`, `GH_TOKEN`), in any capitalization and optionally quoted, then `=` or `:`, then a value of **20 or more key characters that includes a digit** (*as built 2026-12-04, step 2: the plan said 16 or more; a placeholder such as `your_api_key_here` is 17 characters and would have matched, and real keys of this length carry digits*) | catches a key in any format, wherever it is pasted next to its name, as in a `.env` line |
 
 **What it never matches, by construction:** a prefix with no key after it. So `sk-ant-...` in prose, `hf_token` as a
 word, and `ANTHROPIC_API_KEY=` with no value or a short placeholder all pass. The tests check each of these.
@@ -302,16 +302,49 @@ He runs every `git commit` and `git push`. Claude provides the commands, one at 
 | push | C1-C4 | then CI is watched to green |
 | C5, his balance | the ledger's balance row | step 10, his Console steps |
 
+*As built 2026-12-04 ~1:25 AM (his): a save point between C1 and C2.* He stopped after step 2 and committed steps 1-2
+(`pyproject.toml`, `uv.lock`, `src/nightingale_coxcomb/__init__.py` and `keycheck.py`, `tests/`, this doc,
+`KNOWN-GAPS.md` and the README's status line) as "phase 0: toolchain and key check (steps 1-2)", before any hook exists. Claude ran the key check
+over every file in it first (`tracked` and `history`, both clean) and the suite (65 passed). **C2 at step 5 then holds
+the rest:** `doctor.py`, the version and architecture tests, `.pre-commit-config.yaml`, `Makefile` and `ci.yml`. No CI
+workflow exists before C2, so pushing the save point runs nothing.
+
 C2 to C4 go through the hooks, so each is checked by the key check as it lands. **One push for C1 to C4** means
 fewer CI runs and one look at the result. If he would rather push C2 alone first to see CI green early, that works
 too; it is his call on the day.
 
 ## 11. Order of work
 
-0. **He approves this doc. He commits C1.**
-1. `pyproject.toml` (§2 versions, ruff, strict mypy and pytest configured as in Horizon Compact), the package skeleton,
+0. **[done 2026-12-04]** **He approves this doc. He commits C1.** *Result:* approved; C1 committed as `9600021`
+   ("phase 0: scope/implementation docs, planning patched") and pushed the same night, ahead of the one push §10
+   planned for C1-C4. Harmless: C1 is docs only, scanned for key prefixes before it was committed (none).
+1. **[done 2026-12-04]** `pyproject.toml` (§2 versions, ruff, strict mypy and pytest configured as in Horizon Compact), the package skeleton,
    `uv lock`. Check: `uv sync --locked` from clean; `.venv` uses CPython 3.13.14; no `.python-version` appears.
-2. `keycheck.py` and `test_keycheck.py`; then the git modes and `test_keycheck_git.py`; then the teeth breaks.
+   *Result:* 24 packages locked (`uv lock`, uv 0.12.0); a deleted `.venv` rebuilt by `uv sync --locked` on CPython
+   3.13.14; ruff 0.17.6, mypy 2.4.1, pytest 9.2.0, pre-commit 4.7.0; the package imports as `0.0.0`; no
+   `.python-version`. The `description` is the GitHub repo description, verbatim (his words).
+2. **[done 2026-12-04]** `keycheck.py` and `test_keycheck.py`; then the git modes and `test_keycheck_git.py`; then the
+   teeth breaks. *Result:*
+   - **65 tests passing:** 46 pure (each rule finds its fake; the report never holds the key or a long piece of
+     it; 14 near-misses pass, including `sk-ant-...` in prose, `hf_token`, a placeholder after
+     `ANTHROPIC_API_KEY=`, a git blob id and a SHA-256; the boundary; line numbers; every match reported) and 19 in
+     temporary git repos (staged reads the index and not the working tree; renames scanned, deletions not; binary
+     files skipped and named; a key in a message; a staged new file; a key in a path; **a key committed and then
+     deleted, found by `history` while `tracked` is clean**; a key in a commit message, an annotated tag message, and
+     on another branch; an empty repo; exit 1 with the key redacted; exit 2 outside a repo). ruff format, ruff check
+     and strict mypy clean. The fakes are assembled at runtime in `tests/fakes.py`.
+   - **Teeth: nine breaks, nine caught**, each by at least one test, then the file restored byte for byte (`cmp`):
+     staged reads the working tree; history skips commit and tag messages; no boundary before a prefix; the report
+     prints the match; history walks `HEAD` only; the assignment rule accepts a value with no digit; binary
+     detection always says text; staged drops renames; a git failure read as empty output.
+   - **This repo under its own check:** `tracked` clean (30 files, counting the new code); `history` clean (30
+     objects, every object in `f48f5c4`, `ff5697d` and `9600021`).
+   - **One deviation from §4:** the `assignment` rule needs 20 or more characters including a digit, not 16 or more
+     (the table in §4 is corrected and marked).
+   - **Two early test runs were slow** (76 and 88 seconds of wall time, with 26 seconds of system time) though every
+     test took milliseconds. Every run after them took about 0.6 seconds. One timer in the same minutes printed a
+     negative duration, which points at the WSL clock or the host, not the tests. No cause was found; if it comes
+     back, it is looked at before `make check` is relied on.
 3. `doctor.py`, `test_version.py`, `test_architecture.py`.
 4. `.pre-commit-config.yaml`, `Makefile`, `ci.yml`. `pre-commit validate-config`. `commit-msg`'s `pass_filenames` checked
    against pre-commit 4.7.0's source. `setup-uv` v10.4.2's `version` and `enable-cache` inputs checked against its

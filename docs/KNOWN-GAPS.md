@@ -2,7 +2,7 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-04 ~1:00 AM (PHASE 0 SCOPE DOC APPROVED)
+## START HERE — where things stood, 2026-12-04 ~1:25 AM (PHASE 0 BUILD: STEPS 1-2 DONE, SAVE POINT COMMITTED)
 
 > **Planning is closed** (`docs/planning/09`, approved 2026-12-03). The bootstrap is committed and pushed
 > (`f48f5c4`, `ff5697d`). **Phase 0's scope doc is approved** (2026-12-04, his):
@@ -10,10 +10,12 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > `02` §3, `01` §6, `05` §3.1 and `07` §14 (the root capped at 16 entries; `benchmark/` and `demo/` hold the two
 > halves; `DATA-LICENSES.md` and the spend ledger live in `docs/`).
 >
-> **Phase 0's IMPLEMENTATION doc is DRAFTED** (2026-12-04 ~1:30 AM,
-> `docs/phases/phase-0-scaffold-and-guardrails-IMPLEMENTATION.md`) and **waits on his approval**. Then he commits C1
-> (both Phase 0 docs, the planning patches, this file; its §10), then the build (its §11), then the scope docs for
-> Phases 1-7, then the calendar check.
+> **Phase 0's IMPLEMENTATION doc is APPROVED** (2026-12-04, his) and committed in C1 (`9600021`, pushed). **The build
+> is at the end of step 2 of 11** (2026-12-04 ~1:25 AM): the toolchain (step 1) and the key check with 65 passing tests
+> and nine of nine teeth breaks caught (step 2), committed by him as a **save point**, "phase 0: toolchain and key
+> check (steps 1-2)" (IMPLEMENTATION doc §10, as-built note; check `git log` for its hash and whether it was pushed).
+> **No hook is installed yet and no CI workflow exists**: those land in C2 at step 5. **Next: step 3** (`doctor.py`, the
+> version and architecture tests), then step 4 (hooks, Makefile, CI), then step 5 (he runs `make setup`; C2).
 >
 > **Do not create the project's Anthropic key until Phase 0's key check is installed** (the scope doc, finding 1 and
 > step 9). The bootstrap's `detect-private-key` hook does not catch API keys, and no hook is installed in this clone
@@ -47,7 +49,8 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
   `job-search-headquarters/trial-finder-planning/`, which is now **frozen** as the record of how the project was
   planned. **This copy is the live one.**
 - Not yet: `docs/ROADMAP.md` (from `05`), `docs/DATA-LICENSES.md` (from `01` §6), the spend ledger, the `uv` project, the
-  Makefile, CI. All are Phase 0.
+  Makefile, CI. All are Phase 0. *(2026-12-04: the `uv` project, `src/` and `tests/` with the key check now exist;
+  START HERE has the current state.)*
 
 ## Open, carried from planning
 
