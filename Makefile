@@ -1,0 +1,62 @@
+# Nightingale Coxcomb: the single entry point for routine tasks.
+# `make help` lists targets. `make check` is what CI runs, except the one check CI skips by name.
+#
+# Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
+# ledger-check, manifest-check and fetch arrive with their code at steps 6-7 (IMPLEMENTATION doc §11, step 4 note).
+
+.DEFAULT_GOAL := help
+.PHONY: help install setup fmt lint typecheck test keys root-check doctor check
+
+PY := uv run --no-sync python -m nightingale_coxcomb
+ROOT_CAP := 16
+
+help: ## List available targets
+	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
+		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-14s\033[0m %s\n", $$1, $$2}'
+
+install: ## Create the venv and install exactly what uv.lock names (uv provisions Python 3.13)
+	@command -v uv >/dev/null || { echo "uv is not installed: https://docs.astral.sh/uv/"; exit 1; }
+	uv sync --locked
+
+setup: install ## Once per clone: install the pre-commit and commit-msg hooks, then doctor
+	uv run --no-sync pre-commit install
+	@$(PY).doctor
+
+fmt: ## Format and auto-fix the code
+	uv run --no-sync ruff format src tests
+	uv run --no-sync ruff check --fix src tests
+
+lint: ## Check formatting and lint without modifying anything
+	uv run --no-sync ruff format --check src tests
+	uv run --no-sync ruff check src tests
+
+typecheck: ## Run mypy (strict)
+	uv run --no-sync mypy
+
+test: ## Run the test suite
+	uv run --no-sync pytest
+
+keys: ## The key check over every tracked file, then every object in the history
+	@$(PY).keycheck tracked
+	@$(PY).keycheck history
+
+# Counts tracked AND untracked-but-not-ignored paths, so the cap holds before a commit, not only after.
+root-check: ## Fail if the repo root has grown past its cap
+	@files=$$(git ls-files --cached --others --exclude-standard); \
+	count=$$(echo "$$files" | awk -F/ 'NF==1' | sort -u | wc -l); \
+	dirs=$$(echo "$$files" | awk -F/ 'NF>1 {print $$1}' | sort -u | wc -l); \
+	total=$$((count + dirs)); \
+	echo "repo root: $$count files + $$dirs dirs = $$total entries (cap $(ROOT_CAP))"; \
+	[ "$$total" -le $(ROOT_CAP) ] || { echo "Root cap exceeded: relocate something before raising the cap."; exit 1; }
+
+doctor: ## Check the hooks are installed; report Ollama's version (never a failure)
+	@$(PY).doctor
+
+# CI never has the hooks, so `doctor` is skipped there BY NAME, and says so (scope doc, decision 2).
+# Everything else is identical, so a green local `make check` predicts a green check on GitHub.
+check: lint typecheck test keys root-check ## Everything CI runs, plus doctor when not in CI
+ifdef CI
+	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
+else
+	@$(PY).doctor
+endif

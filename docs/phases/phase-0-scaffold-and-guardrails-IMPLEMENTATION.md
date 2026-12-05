@@ -261,6 +261,12 @@ All offline: no network, no model, and git only in temporary repos created by th
   warning; $30.01 fails.
 - **`test_version.py`**: `pyproject.toml` and `__init__.py` agree.
 - **`test_architecture.py`**: everything under `src/nightingale_coxcomb/` imports only the standard library.
+- **`test_doctor.py`** *(added at step 3, 2026-12-05; this list had no doctor tests)*: temporary repos and a fake
+  in place of Ollama, never the network. Fails with no hooks, with one missing (named), with a hook that is not
+  pre-commit's (a hand-written one, git's samples), with a hook that is not executable, and with good hooks in
+  `.git/hooks` while `core.hooksPath` points elsewhere; passes on what the locked pre-commit's own `install` writes;
+  asks `/api/version` with a 2-second timeout; anything but a version string reads as not reachable; Ollama never
+  changes the exit code; not a git repo exits 2.
 
 **Fake keys are assembled at runtime from pieces** (for example the prefix and the body joined in the test), so **no
 key-shaped literal is ever written in a test file, this doc, or anywhere tracked.** A literal fake would trip this
@@ -345,8 +351,25 @@ too; it is his call on the day.
      test took milliseconds. Every run after them took about 0.6 seconds. One timer in the same minutes printed a
      negative duration, which points at the WSL clock or the host, not the tests. No cause was found; if it comes
      back, it is looked at before `make check` is relied on.
-3. `doctor.py`, `test_version.py`, `test_architecture.py`.
-4. `.pre-commit-config.yaml`, `Makefile`, `ci.yml`. `pre-commit validate-config`. `commit-msg`'s `pass_filenames` checked
+3. **[done 2026-12-05]** `doctor.py`, `test_version.py`, `test_architecture.py`. *Result:*
+   - **92 tests passing** (65 before, 27 new): 23 for the doctor (`test_doctor.py`, added to §8), 3 architecture
+     (the package passes; the scan sees `__init__.py`, `keycheck.py` and `doctor.py`, so it cannot pass on zero files;
+     the checker itself catches plain, dotted, from- and nested third-party imports and lets relative ones through),
+     1 version. ruff format, ruff check and strict mypy clean.
+   - **The doctor finds hooks where git does,** through `git rev-parse --path-format=absolute --git-path hooks`, so
+     `core.hooksPath` and a run from a subdirectory are handled. A hook counts only if it holds pre-commit's
+     generated-file line (read from 4.7.0's `resources/hook-tmpl`) **and** is executable, since git silently skips a
+     hook it cannot execute; both are Horizon Compact's checks. One test runs the real `pre-commit install` in a
+     temporary repo (offline, `PRE_COMMIT_HOME` in the temporary directory), so a pre-commit upgrade that changes the
+     line fails a test instead of the doctor. Ollama's line prints even when the hooks fail.
+   - **Run on this clone:** exit 1, "hooks not installed: run `make setup` (missing: pre-commit, commit-msg)", then
+     "Ollama 0.40.17 at localhost:11434", as decision 2 requires before step 5.
+   - **Teeth: eleven breaks, eleven caught,** each file restored byte for byte: any file counts as a hook; the
+     executable bit unchecked; `.git/hooks` hard-coded; Ollama down fails the doctor; a 30-second timeout; any JSON
+     value taken as a version; commit-msg not required; the marker drifted from pre-commit's; the architecture check
+     skips from-imports; it scans a wrong path; the two versions disagree.
+   - **Run time:** every suite run took under a second (0.7 to 0.9 s); step 2's slow runs did not come back.
+4. **[done 2026-12-05]** `.pre-commit-config.yaml`, `Makefile`, `ci.yml`. `pre-commit validate-config`. `commit-msg`'s `pass_filenames` checked
    against pre-commit 4.7.0's source. `setup-uv` v10.4.2's `version` and `enable-cache` inputs checked against its
    `action.yml` at that tag. Then:
    - `CI=true make check` green, with `doctor` skipped by name; plain `make check` **fails** with "hooks not
@@ -354,6 +377,27 @@ too; it is his call on the day.
    - **The CI half of scope DoD 1, in a throwaway local repo** under the scratchpad (never the real repo, never
      pushed): a copy of the tree plus a file holding a runtime-built fake key, staged with `git add` and never
      committed. `CI=true make keys` must fail on it, naming the file and the rule, without printing the fake.
+   *Result:*
+   - **One deviation from §5's table, by order of work:** `ledger-check`, `manifest-check` and `fetch` are not in the
+     Makefile yet, because `ledger.py` and `fetch.py` do not exist until steps 6-7. Each target arrives with its code
+     (C3), and `check` gains the two checks then. A placeholder target would pass while checking nothing. So `make
+     check` at step 4 is `lint typecheck test keys root-check`, then `doctor` unless `CI` is set.
+   - **Checked at the source:** pre-commit 4.7.0's `commands/run.py` (`_all_filenames`) hands a commit-msg hook the
+     message file as its one filename, and `pass_filenames: false` empties that list; so `key-check-message` leaves
+     it on. `setup-uv` at `v10.4.2` (its `action.yml`, read through the GitHub API) has both `version` and
+     `enable-cache` inputs; the `v10.4.2` and `checkout` `v7` tags exist. `pre-commit validate-config`: clean.
+     `default_stages: [pre-commit]` added, as Horizon Compact's, so ruff and the file hooks never run at commit-msg.
+   - **`CI=true make check`: green**, exit 0: lint, strict mypy, 92 tests, `keys` (`tracked` 30 files clean,
+     `history` 42 objects clean), root 13 of 16, then "SKIPPED in CI: doctor". **Plain `make check` fails**, exit 2,
+     on "hooks not installed: run `make setup` (missing: pre-commit, commit-msg)", with Ollama 0.40.17 reported.
+   - **DoD 1's CI half:** a clone of the repo in the scratchpad, its remote removed, the working tree's uncommitted
+     files copied in, its own `.venv` from `uv sync --locked --offline`. A runtime-built Anthropic fake staged in
+     `config/settings.py`, never committed. `CI=true make keys` exit 2, reporting `[anthropic] config/settings.py:1:
+     sk-ant-[redacted]`; neither the fake nor a 23-character piece of its body was in the output. The copy deleted.
+   - **The root cap's teeth:** three untracked files at the root made 16 entries and passed; a fourth made 17 and
+     failed with "Root cap exceeded". Removed; back to 13.
+   - **The files C2 stages** have no trailing whitespace and each ends in a newline, so the new file hooks should
+     not stop the commit.
 5. **He runs `make setup`** (hooks installed, `doctor` green, Ollama's version shown). Then:
    - **The by-hand check, as Horizon Compact's:** Claude stages a scratch file holding a runtime-built fake and runs
      the **installed** hook script `.git/hooks/pre-commit` directly, which cannot create a commit. It must refuse,
@@ -362,6 +406,21 @@ too; it is his call on the day.
    - **The history scan over `f48f5c4`, `ff5697d` and C1:** `make keys`. Expected clean. **If it finds anything, stop**:
      nothing more is committed or pushed until he decides.
    - **He commits C2**, through the hooks.
+   *Result, 2026-12-05 (C2 not yet committed when this was written):*
+   - **`make setup` (his, ~10:30 AM):** `uv sync --locked`; both hooks installed; "doctor: hooks installed
+     (pre-commit, commit-msg)" and "doctor: Ollama 0.40.17 at localhost:11434".
+   - **The by-hand check.** His uncommitted work (9 files) was backed up to the scratchpad first. pre-commit refuses
+     to run with `.pre-commit-config.yaml` unstaged, so it was staged with the scratch file `hand-check.txt` (a
+     runtime-built Anthropic fake after `ANTHROPIC_API_KEY=`). **`.git/hooks/pre-commit`: exit 1**, `key-check`
+     failed with `[assignment]` and `[anthropic]` at `hand-check.txt:1`, both redacted; the other hooks passed,
+     **`detect-private-key` among them**, on the same file (scope doc, finding 1, seen live). **`.git/hooks/commit-msg`
+     on a message file holding a fake: exit 1**, `[anthropic]` at `commit message:3`; a clean message: exit 0, so
+     the message file does reach the check. Neither output held the fake or a 23-character piece of its body.
+     pre-commit stashed and restored his unstaged changes each run. Then the two files unstaged, the scratch file
+     and the fakes deleted; `git status` identical before and after, nothing staged, all 9 files byte-identical to
+     the backup, no commit made.
+   - **`make keys`:** `tracked` clean (30 files), `history` clean (42 objects: `f48f5c4`, `ff5697d`, `9600021`,
+     `4cb8c0a`).
 6. `fetch.py`, the manifest and `test_fetch.py`. Then `make fetch` (about 56 MB). Each GitHub file's blob id and the
    label file's SHA-256 must match before any SHA-256 is written into the manifest. Then the scope doc's DoD 5:
    - **from empty:** delete `benchmark/inputs/raw/`, run `make fetch` again, and every checksum matches;

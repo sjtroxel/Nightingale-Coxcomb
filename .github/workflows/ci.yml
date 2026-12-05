@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # A manual trigger that does not depend on push webhooks, which Musical Mycelium saw stop delivering
+  # for hours during a GitHub Actions incident (2026-08-06).
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: make check
+    runs-on: ubuntu-latest
+    steps:
+      # The full history, every branch and tag: `make keys` scans every object in it, and a key committed and
+      # then deleted is still there.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Exact tag on purpose: setup-uv publishes no floating v10 tag. The uv version matches his local one
+      # (IMPLEMENTATION doc §2); both move together, in one change, or not at all.
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.12.0"
+          enable-cache: true
+
+      # --locked fails the build if uv.lock disagrees with pyproject.toml, instead of resolving
+      # something different from what runs locally.
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # The same target as local. GitHub sets CI=true, so `make check` skips `doctor` by name and says so.
+      # CI never runs `make fetch` in Phase 0; whether it does is Phase 1's call.
+      - name: make check
+        run: make check

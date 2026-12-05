@@ -2,7 +2,7 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-04 ~1:25 AM (PHASE 0 BUILD: STEPS 1-2 DONE, SAVE POINT COMMITTED)
+## START HERE — where things stood, 2026-12-05 ~10:45 AM (PHASE 0 BUILD: STEPS 1-5 DONE, C2 BEING COMMITTED)
 
 > **Planning is closed** (`docs/planning/09`, approved 2026-12-03). The bootstrap is committed and pushed
 > (`f48f5c4`, `ff5697d`). **Phase 0's scope doc is approved** (2026-12-04, his):
@@ -10,12 +10,17 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > `02` §3, `01` §6, `05` §3.1 and `07` §14 (the root capped at 16 entries; `benchmark/` and `demo/` hold the two
 > halves; `DATA-LICENSES.md` and the spend ledger live in `docs/`).
 >
-> **Phase 0's IMPLEMENTATION doc is APPROVED** (2026-12-04, his) and committed in C1 (`9600021`, pushed). **The build
-> is at the end of step 2 of 11** (2026-12-04 ~1:25 AM): the toolchain (step 1) and the key check with 65 passing tests
-> and nine of nine teeth breaks caught (step 2), committed by him as a **save point**, "phase 0: toolchain and key
-> check (steps 1-2)" (IMPLEMENTATION doc §10, as-built note; check `git log` for its hash and whether it was pushed).
-> **No hook is installed yet and no CI workflow exists**: those land in C2 at step 5. **Next: step 3** (`doctor.py`, the
-> version and architecture tests), then step 4 (hooks, Makefile, CI), then step 5 (he runs `make setup`; C2).
+> **Phase 0's IMPLEMENTATION doc is APPROVED** (2026-12-04, his) and committed in C1 (`9600021`, pushed). Steps 1-2
+> (the toolchain; the key check, 65 tests, nine of nine teeth breaks caught) were committed by him as a **save point**,
+> `4cb8c0a`, "phase 0: toolchain and key check (steps 1-2)", and pushed. **Steps 3-4 are done, not committed**
+> (2026-12-05): the doctor and the version and architecture tests (92 tests; eleven of eleven teeth breaks caught),
+> then `.pre-commit-config.yaml`, the `Makefile` and `.github/workflows/ci.yml`. `CI=true make check` is green; plain
+> `make check` fails on "hooks not installed", as it must until step 5 (IMPLEMENTATION doc §11, steps 3-4).
+> `ledger-check`, `manifest-check` and `fetch` join the Makefile with their code at steps 6-7 (step 4's note).
+> **Step 5:** he ran `make setup` (both hooks installed in this clone, doctor green); Claude's by-hand check of the
+> installed hooks passed (a staged fake and a fake in a message both refused, nothing printed) and `make keys` is clean
+> over the whole history. **C2 is his to commit, through the hooks**, with steps 3-5 in it. The workflow file has never
+> run; it first runs on the push of C1-C4 (or of C2 alone, his call, §10). **Next after C2: step 6**, the pinned fetch.
 >
 > **Do not create the project's Anthropic key until Phase 0's key check is installed** (the scope doc, finding 1 and
 > step 9). The bootstrap's `detect-private-key` hook does not catch API keys, and no hook is installed in this clone

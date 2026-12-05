@@ -1,12 +1,60 @@
-# Local guardrails (docs/planning/02 §3). The first commit carries only the two that matter before any code exists:
-# no private keys, no large files (model weights). Phase 0 adds ruff, the rest of Horizon Compact's set, and
-# `make setup` / `make doctor`, which install and check these hooks. A fresh clone has no hooks until then.
+# Local guardrails (docs/planning/02 §3; Phase 0 IMPLEMENTATION doc §5). Install with `make setup`;
+# `make doctor` checks they are installed. A fresh clone has no hooks until then: git does not copy them.
+#
+# The key check is the reason this file exists. The repo has been public since its first commit, so a key
+# that is committed is a key that is published. It runs at two moments: on each commit's staged content, and
+# on each commit message. `make check` (locally and in CI) also runs it over every tracked file and the whole
+# history. detect-private-key, below, matches private-key file headers only and never catches an API key.
+#
+# ruff runs through `uv run`, not from ruff's own hook repository, so the hook, `make check` and CI all use
+# the one ruff version pinned in uv.lock. A second pin is how a hook and CI come to disagree.
+
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
 
 repos:
+  - repo: local
+    hooks:
+      - id: key-check
+        name: key check (staged content and paths)
+        entry: uv run --no-sync python -m nightingale_coxcomb.keycheck staged
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+
+      # pass_filenames stays ON here: for a commit-msg hook, pre-commit delivers the message file as the one
+      # "filename" (pre-commit 4.7.0, commands/run.py, _all_filenames). Turning it off would hand the check
+      # no file, and it would refuse every commit.
+      - id: key-check-message
+        name: key check (commit message)
+        entry: uv run --no-sync python -m nightingale_coxcomb.keycheck message
+        language: system
+        always_run: true
+        stages: [commit-msg]
+
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --no-sync ruff format
+        language: system
+        types: [python]
+
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --no-sync ruff check --fix
+        language: system
+        types: [python]
+
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
-      - id: detect-private-key
       - id: check-added-large-files
         args: [--maxkb=1024]
       - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+# Deliberately NOT included: no-commit-to-branch. He commits directly to main.
