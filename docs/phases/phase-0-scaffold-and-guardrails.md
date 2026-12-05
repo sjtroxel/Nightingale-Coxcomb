@@ -3,7 +3,7 @@
 > **Scope doc.** Written 2026-12-04, before any code, from `planning/05` §5 (Phase 0's row), `planning/09` §9-§10
 > (the bootstrap and Phase 0's assignments), `planning/02` §2.1 and §3, `planning/03` §4.1 and §6, `planning/01` §6,
 > and Horizon Compact's Phase 0 scope doc, Makefile, CI workflow and pre-commit config, read 2026-12-04.
-> **APPROVED 2026-12-04 (his).** All five decisions made 2026-12-04: 1-4 as recommended; 5, the root kept
+> **APPROVED 2026-12-04 (his). CLOSED 2026-12-05**: DoD 1-9 met (the IMPLEMENTATION doc §12a). All five decisions made 2026-12-04: 1-4 as recommended; 5, the root kept
 > uncluttered at 16 entries with the `benchmark/` and `demo/` layout. The planning patches decision 5 needs were
 > applied the same day (`02` §3, `01` §6, `05` §3.1, `07` §14). The IMPLEMENTATION doc is written and approved after
 > this one, immediately before step 1 is built.
@@ -49,8 +49,9 @@ have never run.**
 ## What this doc found while it was being written
 
 1. **The bootstrap's key guard does not catch API keys.** `detect-private-key` (pre-commit-hooks v6.0.0, the version
-   pinned here; read from its source on 2026-12-04) matches only PEM and SSH private-key headers such as
-   `BEGIN RSA PRIVATE KEY`. An Anthropic key (`sk-ant-...`), an OpenRouter key or a Hugging Face token would pass
+   pinned here; read from its source on 2026-12-04) matches only PEM and SSH private-key headers, such as the
+   RSA one (`BEGIN`, the key type, then `PRIVATE KEY`; *reworded 2026-12-05: the exact header, quoted here, tripped
+   that same hook when this file was next committed*). An Anthropic key (`sk-ant-...`), an OpenRouter key or a Hugging Face token would pass
    it. So the first commit guards model files and private keys, not the secret this project actually holds, and
    `09` §9 step 2's "tested once with a fake key-shaped string" could not have passed with an API key. **The key
    check `02` §3 and `04` §4.3 describe still has to be built. It is this phase's first step** (decision 1).

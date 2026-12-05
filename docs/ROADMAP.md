@@ -1,0 +1,68 @@
+# ROADMAP — Nightingale Coxcomb
+
+This file has the version spine, the split history and the local toolchain. The design itself lives in
+`docs/planning/` (`00` through `09`), which stays the authority for every design decision; `05` §5 is the plan this
+file tracks. This file says where the build is against that design. Open items and the next step live in
+`docs/KNOWN-GAPS.md` (its START HERE block), not here.
+
+**Planning closed 2026-12-03** (`planning/09`, approved). From here, a design change is either a dated patch to the
+planning doc it belongs in (noted in that doc's status line) or phase work.
+
+## 1. The priority stack
+
+Stated once, from `planning/09` §2, because it settles arguments when two pieces of work compete for a session:
+
+1. **The credibility of the measurement.** The order of operations in `planning/05` §2, above all: no arm sees a
+   test patient before `eval-v1` is tagged. A build mistake costs a few evenings; a peek costs the result.
+2. **The reader's safety.** Nothing reaches a family that could read as a verdict, hide a rule, or turn a story's
+   silence into reassurance (`planning/04` §3, `planning/06`). This sits beside the first priority, not below it.
+3. **A working skeleton on the real path** (`planning/05` §1): one TREC patient through every piece to a public page.
+4. **The five arms, then the demo's breadth, then the site's polish.**
+
+Under pressure, priority 4 gives first, by the cut list in `planning/05` §5.3. Priorities 1 and 2 never give.
+
+## 2. The version spine
+
+From `planning/05` §5. The "Done when" column is a summary; each phase's scope doc holds the definition of done that
+counts. Costs are `planning/03` §4's central estimate and cap until a phase measures them; what has actually been
+spent is in `docs/spend-ledger.csv` (`make ledger-check`).
+
+| Phase | Version | Delivers (summary) | Done when (summary) | Cost (central / cap) | Status |
+|---|---|---|---|---|---|
+| **0** `scaffold-and-guardrails` | v0.0 | Repo, toolchain, `make check` identical to CI, the key check and the hooks, the pinned fetch, the spend ledger, these docs, his Anthropic account set up | CI green; the fetch reproduces every checksum; a fake key refused by the hook and by CI; Claude's `git commit` denied | $0 | **CLOSED 2026-12-05**: DoD 1-9 met (`docs/phases/phase-0-scaffold-and-guardrails-IMPLEMENTATION.md` §12a); **$0 spent**; CI's first run `47543154244` green; version `0.0.0` |
+| **1** walking skeleton | v0.1 | One TREC 2021 call through Haiku 5.5 and the local model, saved raw and parsed; the scorer reproducing 0.873 in CI; the runner's spend check; one page live | The public URL shows the re-scored 0.873; a TREC call from each backend on disk with provenance | under $0.05 | not started |
+| **2** the test set, frozen, and the settings | v0.2 | The test prompts built and aligned; token counts; the bake-off; the open model chosen; the base arm exported; the pilot; `07` written and tagged `eval-v1` | The tag exists and covers the instrument; the runner refuses a run without its hash | $0.40 / $1.25 | not started |
+| **3** official runs, arms 1-4 | v0.3 | Three Claude arms by Batch, the base arm on the laptop; paired comparisons, intervals, cost and time per judgment | Four arms scored under the tag; spend checked against the $15 re-plan point | $9.05 / $13.00 | not started |
+| **4** the fine-tuned arm (the cut line) | v0.4 | The open-weights teacher's answers on TREC; bf16 LoRA; the export; the arm scored once | Arm 5 scored under the tag, or cut on 2026-12-28 and moved to v1.1 | about $4.30 / $8.00 | not started |
+| **5** the demo (second track) | v0.5 | Four or five made-up stories against real recruiting trials; every rule shown in the trial's own words and explained | Every rule of every judged trial shown; a person has read every explanation shown | $5.60 / $5.50 | not started |
+| **6** the site | v0.6 | The family-first site, with results and methods one click away | A person has read every page a visitor can reach | $0 | not started |
+| **7** write-up and launch | v1.0 | A pre-launch outside review; README and launch post (his prose); the definition-of-done audit | Every `planning/00` §8 item checked with evidence; total spend at or under $30 | $1.00 / $1.25 | not started |
+
+**Total: about $21.35 central, caps $29.97,** including the $0.97 already spent on `planning/08`'s review. **The $30
+is a hard limit, and $15 is the re-plan point,** both read against the ledger's total across every provider
+(`planning/03` §4.1).
+
+**The calendar** is `planning/05` §5.1: Phase 0, the scope docs for Phases 1-7, the calendar check and Phase 1 in the
+week of 2026-12-07; the halfway re-plan on Thursday 2026-12-17; the arm-5 cut-or-keep decision on Monday 2026-12-28;
+v1.0 about 2027-01-03.
+
+## 3. Split history
+
+None yet. When a scope doc splits a phase (Horizon Compact's 8 planned phases became 14), the split is recorded here,
+dated, with whose decision it was, and in `planning/05`'s status line.
+
+## 4. The local toolchain
+
+Checked live 2026-12-04 (Phase 0 IMPLEMENTATION doc §2); CI pins the same uv and Python.
+
+| Tool | Version | Where it is pinned |
+|---|---|---|
+| Python | 3.13.14 (`>=3.13,<3.14`) | `pyproject.toml`; uv provisions it |
+| uv | 0.12.0 | `.github/workflows/ci.yml` (locally, his install) |
+| ruff, mypy (strict), pytest, pre-commit | 0.17.6, 2.4.1, 9.2.0, 4.7.0 | `uv.lock` |
+| pre-commit-hooks | v6.0.0 | `.pre-commit-config.yaml` |
+| `actions/checkout`, `astral-sh/setup-uv` | `@v7`, `@v10.4.2` | `.github/workflows/ci.yml` |
+| Ollama | 0.40.17, reachable from WSL | not pinned; `make doctor` reports it |
+
+Phase 0's code is standard library only, so it adds no runtime dependency. The Anthropic SDK arrives in Phase 1 with
+the code that uses it.

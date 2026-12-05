@@ -12,6 +12,8 @@
   demo caps total $5.50 (decision 3, L6); §4.1 spending is enforced across every provider, in code (M11, `08` §8 A4).
 - **Patched 2026-12-03 (his, `09` §6.1, all as recommended):** §4 the pilot's bound; §4.1 the two-check spend rule
   (F1), the shared balance and the project's own key (F6), whose money; §5 the pilot's shape (F2); §6 check 3; §7.
+- **Patched 2026-12-05 (Phase 0 step 10):** §4.1 item 3, the workspace exists and its limit is $19, not $19.78 (the
+  Console takes whole dollars); the starting balance.
 
 ---
 
@@ -213,7 +215,11 @@ operation that spends at scale behind a confirmation prompt, from Patchwork's `c
    $1.25), so the $30 stays a hard stop in code. The balance is shared with his other projects' keys, so the ledger
    records it on the project's first day and reads every later balance against that start; if the Console offers a
    workspace with its own spend limit (*to check, Phase 0*), the key lives in one, with the limit at that ceiling
-   (*patched 2026-12-03, `09` F1, F6, §6.1 item 5*; this said "$15 first", which no longer fits the two checks). The
+   (*patched 2026-12-03, `09` F1, F6, §6.1 item 5*; this said "$15 first", which no longer fits the two checks).
+   (*Patched 2026-12-05, Phase 0 step 10:* the Console offers it, and the key lives in workspace
+   `nightingale-coxcomb`; its limit is **$19 a month**, because the Console takes whole dollars only, rounded down
+   from $19.78. The limit resets monthly, so it is a backstop per month; the ledger stays the project-wide total.
+   His starting balance, 2026-12-05: **$10.85**, auto-reload off, under an organization monthly limit of $20.) The
    GPU provider is loaded with Phase 4's pooled $8 and no more (`04` §2.5). OpenRouter holds his existing balance;
    the review script sets a separate, smaller reasoning budget so the answer always has room (`08` §6), and prints
    its worst case before it sends.

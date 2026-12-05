@@ -2,43 +2,35 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-05 ~3:30 PM (PHASE 0 BUILD: STEPS 1-7 DONE; C2 PUSHED; C3 READY)
+## START HERE — where things stood, 2026-12-05 ~3:45 PM (PHASE 0 CLOSED; NEXT, THE SCOPE DOCS FOR PHASES 1-7)
 
-> **Planning is closed** (`docs/planning/09`, approved 2026-12-03). The bootstrap is committed and pushed
-> (`f48f5c4`, `ff5697d`). **Phase 0's scope doc is approved** (2026-12-04, his):
-> `docs/phases/phase-0-scaffold-and-guardrails.md`, all five decisions made, and decision 5's dated patches applied to
-> `02` §3, `01` §6, `05` §3.1 and `07` §14 (the root capped at 16 entries; `benchmark/` and `demo/` hold the two
-> halves; `DATA-LICENSES.md` and the spend ledger live in `docs/`).
+> **Phase 0 is closed** (2026-12-05): all eleven steps done, DoD 1-9 met with evidence
+> (`docs/phases/phase-0-scaffold-and-guardrails-IMPLEMENTATION.md` §12a), **$0 spent**. Commits: C1 `9600021`, the save
+> point `4cb8c0a`, C2 `d6708ec` (CI's first run green, `47543154244`), C3 `6366cb7` (green, `47566983549`), then **one
+> final commit of his holding C4 (the docs), C5 (the balance row) and the close**. **Check `git log` for its hash and
+> record its CI run in the first Phase 1 commit.**
 >
-> **Phase 0's IMPLEMENTATION doc is APPROVED** (2026-12-04, his) and committed in C1 (`9600021`, pushed). Steps 1-2
-> (the toolchain; the key check, 65 tests, nine of nine teeth breaks caught) were committed by him as a **save point**,
-> `4cb8c0a`, "phase 0: toolchain and key check (steps 1-2)", and pushed. **Steps 3-4 are done, not committed**
-> (2026-12-05): the doctor and the version and architecture tests (92 tests; eleven of eleven teeth breaks caught),
-> then `.pre-commit-config.yaml`, the `Makefile` and `.github/workflows/ci.yml`. `CI=true make check` is green; plain
-> `make check` fails on "hooks not installed", as it must until step 5 (IMPLEMENTATION doc §11, steps 3-4).
-> `ledger-check`, `manifest-check` and `fetch` join the Makefile with their code at steps 6-7 (step 4's note).
-> **Step 5:** he ran `make setup` (both hooks installed in this clone, doctor green); Claude's by-hand check of the
-> installed hooks passed (a staged fake and a fake in a message both refused, nothing printed) and `make keys` is clean
-> over the whole history. **C2 is committed (`d6708ec`, through the hooks) and pushed alone; CI's first run is green**
-> (run `47543154244`, 16 s; 92 tests, both key scans clean, doctor skipped by name). **The key check is now installed**,
-> so the Console steps (step 10) are no longer blocked by it; they still wait for step 10 itself. **Step 6 is done, not
-> committed** (2026-12-05): `fetch.py`, `benchmark/inputs/manifest.toml` (eleven files, pinned), `test_fetch.py`
-> (146 tests in all), the `.gitignore` move to `benchmark/inputs/raw/`, `make fetch` and `make manifest-check`; DoD 5
-> passed from empty and altered (IMPLEMENTATION doc §11, step 6). The inputs are on this laptop, ignored by git.
-> **Step 7 is done, not committed** (2026-12-05): `ledger.py`, `test_ledger.py`, `docs/spend-ledger.csv` (the $0.97
-> row); 200 tests; `make check` now runs `ledger-check` and `manifest-check`, as planned. **Next: he commits C3**
-> (steps 6-7), then **step 8**, the docs (`ROADMAP.md`, `DATA-LICENSES.md`, `guardrails-explained.md`, the README
-> line), and C4.
+> **In place now:** the key check on every commit and message, and over the whole history in `make check` and CI;
+> `make setup` / `make doctor`; `make check` identical to CI; the eleven benchmark inputs pinned and on this laptop
+> (`make fetch`); the spend ledger ($0.97 charged, $10.85 Anthropic balance on 2026-12-05); `docs/ROADMAP.md`,
+> `docs/DATA-LICENSES.md`, `docs/guardrails-explained.md`. **The project's Anthropic key exists** (workspace
+> `nightingale-coxcomb`, monthly limit $19, in his password manager; nothing reads it until Phase 1).
+> `nightingale-coxcomb.vercel.app` is claimed as a placeholder (`~/nightingale-coxcomb-placeholder/`, outside the repo).
 >
-> **Do not create the project's Anthropic key until Phase 0's key check is installed** (the scope doc, finding 1 and
-> step 9). The bootstrap's `detect-private-key` hook does not catch API keys, and no hook is installed in this clone
-> yet.
+> **Next, in order** (`05` §5): **the scope docs for Phases 1-7, one at a time, each approved** (the `start-a-phase`
+> skill), then **the calendar check** (`05` §5.1), then Phase 1's IMPLEMENTATION doc and build. No Phase 1 code before
+> all seven scope docs are approved.
 >
-> **His, open:** claim `nightingale-coxcomb.vercel.app` (`09` §9 step 9). The Console steps (workspace, its monthly
-> limit, the key, the starting balance) wait for the key check, above.
+> **Carried into the scope docs:**
+> - **Phase 1:** the Console's new keyless sign-in (`ant` CLI): does the SDK read it, and does it stay inside the
+>   workspace and its limit? Checked live then; until then the plan's API key stands. The placeholder site is replaced.
+> - **Phase 2 or 3:** the $10.85 balance will not cover every Anthropic line; the runner says when a batch's worst case
+>   needs a top-up, never past $19.78.
+> - **Phase 7:** ClinicalTrials.gov's current terms (`DATA-LICENSES.md`).
 >
-> **Calendar** (`05` §5.1): week 1 is 12/07-12/13 (Phase 0, all scope docs for Phases 1-7, the calendar check,
-> Phase 1). Halfway re-plan Thursday 12/17. Arm-5 cut-or-keep Monday 12/28. Target v1.0 about 2027-01-03.
+> **Calendar** (`05` §5.1): week 1 is 12/07-12/13 (all scope docs for Phases 1-7, the calendar check, Phase 1). Phase 0
+> landed in week 0, ahead of the calendar. Halfway re-plan Thursday 12/17. Arm-5 cut-or-keep Monday 12/28. Target v1.0
+> about 2027-01-03.
 
 ## 2026-12-04 — found while writing the Phase 0 scope doc
 

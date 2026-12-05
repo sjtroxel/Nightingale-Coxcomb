@@ -4,6 +4,8 @@
 > approved scope doc `phase-0-scaffold-and-guardrails.md` and its five decisions, with every version and outside fact
 > below checked live that night. **APPROVED 2026-12-04 (his).** Each step is marked `[done]` with its date when it
 > lands. It may turn out wrong; it may not be silently wrong.
+> **CLOSED 2026-12-05.** All eleven steps done; all nine DoD items met (§12a); $0 spent. Closed by his final
+> commit, which holds C4, C5 and step 11 (§11, step 9).
 
 ## 1. What this phase delivers
 
@@ -489,15 +491,62 @@ too; it is his call on the day.
      `03`; any provider; a charge with no line; an empty source; impossible dates accepted.
    - **`make check`** green locally (doctor included) and with `CI=true`: `ledger-check` and `manifest-check` are
      now in it, as §5's table has them. The step 4 note's gap is closed.
-8. The docs in §9. **He reads `guardrails-explained.md`.** **He commits C4.**
-9. **He pushes C1-C4.** Before the push: `CI=true make check` and `make keys`. After it: CI watched to green, run ID
+   - **C3 committed by him through the hooks, `6366cb7`** ("phase 0: pinned fetch and spend ledger (steps 6-7)", 10
+     files), and pushed. **CI green, 15 s, run `47566983549`**: 200 passed, `tracked` clean (42 files), `history`
+     clean (63 objects), root 14 of 16, the ledger at $0.97, the manifest's 11 files pinned, doctor skipped by name.
+8. **[done 2026-12-05]** The docs in §9. **He reads `guardrails-explained.md`.** **He commits C4.**
+   *Result, 2026-12-05:*
+   - **`docs/ROADMAP.md`:** the priority stack (`09` §2), the version spine from `05` §5 with a status column (Phase 0
+     in progress, steps 1-7; the rest not started), the split history (none yet) and the toolchain from §2.
+   - **`docs/DATA-LICENSES.md`:** `01` §6's table with each input's pinned commit or revision; both `LICENSE` files
+     read (NCBI's Public Domain Notice, identical in the two sources); the citations NCBI's README asks for, copied
+     from it at the pin, with its "Willian" corrected to "William" in the two TREC entries (noted in the file); TREC
+     2022 marked not used in v1; ClinicalTrials.gov's terms still unread (Phase 7).
+   - **`docs/guardrails-explained.md`:** why the guardrails came first; hooks and the key check; CI and `make check`;
+     pinning, hashes and git blob ids (with step 6's flipped-bit example, and why a size check alone misses it); the
+     ledger and the float trap; what none of it can do; what to do when blocked; the commands; three questions.
+     Three claims in Claude's first draft were corrected before he read it: an unsourced "bots find keys within
+     minutes"; hashes said never to collide, without noting that SHA-1 can be made to collide on purpose; and advice
+     to revoke a key the hook had refused, which never reached a commit.
+   - **`README.md`:** one line linking `docs/DATA-LICENSES.md`.
+   - The key check's own scanner over the four files: no findings. `make check` green.
+   - **He read the explainer and answered its check** (~3:05 PM): question 3 right (the re-plan point passes with a
+     warning); question 1 half right (history, yes, but `--no-verify` skips the hooks, and CI's scan comes after the
+     push); question 2 missed (the hashes still match; `manifest-check` fails on the URL itself). Both misses pointed
+     at the explainer: it never said plainly that CI runs after the push, or that pinning and hashing guard different
+     things. **Two sentences added, his yes:** "But CI runs after the push, so a key it finds is already public", and
+     "This check reads the URLs, not the files: it fails even when today's bytes still match, because a pin is a
+     promise about tomorrow."
+9. **[done 2026-12-05]** **He pushes C1-C4.** Before the push: `CI=true make check` and `make keys`. After it: CI watched to green, run ID
    recorded. Also: **Claude attempts `git commit --dry-run`** in a session and records the denial (scope DoD 8).
-10. **His Console steps, now that the key check is installed** (scope doc step 9): prepaid credit with auto-reload off;
+   *Result, step 9:* **pushed as they landed, not as one push** (his call, §10 allowed it): C1 `9600021` and the
+   save point `4cb8c0a` before CI existed; **C2 `d6708ec`, CI's first run green, `47543154244`**; C3 `6366cb7`, green,
+   `47566983549`. **C4 was not committed alone:** he chose one final commit holding C4, C5 and step 11 (2026-12-05,
+   ~3:08 PM). Its CI run is recorded in the first Phase 1 commit. **DoD 8:** Claude ran `git commit --dry-run` in
+   this session (2026-12-05, ~3:09 PM); the harness answered "Permission to use Bash with command git commit
+   --dry-run has been denied."
+10. **[done 2026-12-05]** **His Console steps, now that the key check is installed** (scope doc step 9): prepaid credit with auto-reload off;
     a workspace named for the project, with a **monthly** spend limit of **$19.78** (scope doc, finding 3); a key of
     the project's own, created in that workspace and kept in his password manager, never in a file in the repo; the
     balance read from the Console and given to Claude for the ledger's second row. **He commits C5 and pushes.** Also
     his: claim `nightingale-coxcomb.vercel.app`.
-11. As-built notes in this doc; DoD audit (§12); `ROADMAP.md` and `KNOWN-GAPS.md` updated; Phase 0 closed. **Next:
+    *Result, step 10 (his, 2026-12-05, ~3:15-3:27 PM):*
+    - **Balance, read from the Console dashboard: $10.85**, auto-reload already off. The organization already had a
+      **$20 monthly limit** ($0.04 spent this month, his other projects'). The ledger's second row records it. It is
+      under the $19.78 ceiling, so the balance itself is a hard stop today (scope doc finding 4 does not apply). It
+      will not cover every Anthropic line: a top-up comes when a batch's worst case needs it, never past $19.78.
+    - **Workspace `nightingale-coxcomb`, monthly limit $19.** It defaulted to the organization's $20; set
+      explicitly so the project's cap does not move if the organization's does. The Console takes whole dollars, so
+      $19, rounded down from $19.78 (`03` §4.1, patched). Email notifications left off.
+    - **Key `nightingale-coxcomb`, in that workspace**, created through the Console's "Somewhere else" (API key)
+      option and kept in his password manager; never pasted into the session or a file. The Console now also offers
+      keyless sign-in through an `ant` CLI; **unchecked whether the SDK reads it or whether it stays inside the
+      workspace and its limit**, so it is a question for the Phase 1 scope doc, checked live then.
+    - **`nightingale-coxcomb.vercel.app` claimed**, as Horizon Compact's was: a new Vercel project
+      `nightingale-coxcomb` (CLI 68.6.0 through `npx`, checked as the official package first), deployed from
+      `~/nightingale-coxcomb-placeholder/`, outside the repo and not linked to GitHub. One page, the name only, with
+      `noindex`; the public URL answers 200 with it. Phase 1 replaces it.
+11. **[done 2026-12-05]** As-built notes in this doc; DoD audit (§12); `ROADMAP.md` and `KNOWN-GAPS.md` updated; Phase 0 closed. **Next:
     the scope docs for Phases 1-7, in order, then the calendar check.**
 
 ## 12. Definition of done, and the proof of each
@@ -513,6 +562,26 @@ too; it is his call on the day.
 | 7. `ROADMAP.md`, `DATA-LICENSES.md`, the explainer, START HERE | the files (C4) |
 | 8. Claude's `git commit` denied | the recorded denial (step 9) |
 | 9. Nothing spent, no model called | the ledger's charges unchanged at $0.97; no model client exists in the code; the only network use is `make fetch`'s downloads and `doctor`'s version request to the local Ollama |
+
+### 12a. The audit, 2026-12-05: all nine met
+
+| DoD | Verdict | Evidence |
+|---|---|---|
+| 1 | **met** | 65 key-check tests (each provider's fake found; 14 near-misses pass; the report never holds the key); the by-hand check, step 5 (`.git/hooks/pre-commit` refused a staged fake, `.git/hooks/commit-msg` a fake message); CI's command in a throwaway repo, step 4 (`CI=true make keys` exit 2, the fake redacted). No fake was ever committed or pushed: `history` clean over every push since |
+| 2 | **met** | CI's first run, on C2's push, green: `47543154244`. (The save point `4cb8c0a` held code too, but no workflow existed until C2, so it ran nothing.) |
+| 3 | **met** | `make check` green locally with `doctor` and with `CI=true` (`SKIPPED in CI: doctor`); the same targets, now with `ledger-check` and `manifest-check`; root **14 of 16** |
+| 4 | **met** | His `make setup` on his clone, step 5; **and on a fresh clone of the public repo** in the scratchpad (2026-12-05): no hooks before, `make setup` installed both, "doctor: hooks installed (pre-commit, commit-msg)", Ollama 0.40.17. The clone deleted |
+| 5 | **met** | Step 6: from empty, "11 files, all checksums match (11 downloaded, 0 already present)"; one flipped bit failed by name and was not overwritten |
+| 6 | **met** | `docs/spend-ledger.csv`: the $0.97 charge and the $10.85 starting balance (2026-12-05), before any Phase 1 call; `make ledger-check` in `make check` |
+| 7 | **met** | `docs/ROADMAP.md`, `docs/DATA-LICENSES.md`, `docs/guardrails-explained.md` (he read it and answered its check), START HERE current |
+| 8 | **met** | The denial, step 9 |
+| 9 | **met** | Charges unchanged at $0.97; the workspace shows $0.00 spent; `pyproject.toml` has no dependency; the only network calls in `src/` are `fetch.py`'s two pinned sources and `doctor.py`'s version request to `localhost:11434` |
+
+**Departures from this doc, all recorded where they happened:** the `assignment` rule's 20-character minimum (§4,
+step 2); `test_doctor.py` and the caps-against-`03` test added to §8's list (steps 3, 7); `ledger-check`,
+`manifest-check` and `fetch` added at steps 6-7, not step 4 (step 4); the HF `LICENSE` anchored by its git blob id
+(§6, step 6); C2 and C3 pushed as they landed, and C4, C5 and the close in one commit (step 9); the workspace limit
+$19, not $19.78 (step 10). **Spent by Phase 0: $0.**
 
 ## 13. Deliberately not in this phase
 
