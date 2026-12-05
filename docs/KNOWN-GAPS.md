@@ -2,7 +2,7 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-05 ~10:45 AM (PHASE 0 BUILD: STEPS 1-5 DONE, C2 BEING COMMITTED)
+## START HERE — where things stood, 2026-12-05 ~3:30 PM (PHASE 0 BUILD: STEPS 1-7 DONE; C2 PUSHED; C3 READY)
 
 > **Planning is closed** (`docs/planning/09`, approved 2026-12-03). The bootstrap is committed and pushed
 > (`f48f5c4`, `ff5697d`). **Phase 0's scope doc is approved** (2026-12-04, his):
@@ -19,8 +19,16 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > `ledger-check`, `manifest-check` and `fetch` join the Makefile with their code at steps 6-7 (step 4's note).
 > **Step 5:** he ran `make setup` (both hooks installed in this clone, doctor green); Claude's by-hand check of the
 > installed hooks passed (a staged fake and a fake in a message both refused, nothing printed) and `make keys` is clean
-> over the whole history. **C2 is his to commit, through the hooks**, with steps 3-5 in it. The workflow file has never
-> run; it first runs on the push of C1-C4 (or of C2 alone, his call, §10). **Next after C2: step 6**, the pinned fetch.
+> over the whole history. **C2 is committed (`d6708ec`, through the hooks) and pushed alone; CI's first run is green**
+> (run `47543154244`, 16 s; 92 tests, both key scans clean, doctor skipped by name). **The key check is now installed**,
+> so the Console steps (step 10) are no longer blocked by it; they still wait for step 10 itself. **Step 6 is done, not
+> committed** (2026-12-05): `fetch.py`, `benchmark/inputs/manifest.toml` (eleven files, pinned), `test_fetch.py`
+> (146 tests in all), the `.gitignore` move to `benchmark/inputs/raw/`, `make fetch` and `make manifest-check`; DoD 5
+> passed from empty and altered (IMPLEMENTATION doc §11, step 6). The inputs are on this laptop, ignored by git.
+> **Step 7 is done, not committed** (2026-12-05): `ledger.py`, `test_ledger.py`, `docs/spend-ledger.csv` (the $0.97
+> row); 200 tests; `make check` now runs `ledger-check` and `manifest-check`, as planned. **Next: he commits C3**
+> (steps 6-7), then **step 8**, the docs (`ROADMAP.md`, `DATA-LICENSES.md`, `guardrails-explained.md`, the README
+> line), and C4.
 >
 > **Do not create the project's Anthropic key until Phase 0's key check is installed** (the scope doc, finding 1 and
 > step 9). The bootstrap's `detect-private-key` hook does not catch API keys, and no hook is installed in this clone

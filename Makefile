@@ -2,10 +2,9 @@
 # `make help` lists targets. `make check` is what CI runs, except the one check CI skips by name.
 #
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
-# ledger-check, manifest-check and fetch arrive with their code at steps 6-7 (IMPLEMENTATION doc §11, step 4 note).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test keys root-check doctor check
+.PHONY: help install setup fmt lint typecheck test keys root-check ledger-check manifest-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -49,14 +48,24 @@ root-check: ## Fail if the repo root has grown past its cap
 	echo "repo root: $$count files + $$dirs dirs = $$total entries (cap $(ROOT_CAP))"; \
 	[ "$$total" -le $(ROOT_CAP) ] || { echo "Root cap exceeded: relocate something before raising the cap."; exit 1; }
 
+ledger-check: ## The spend ledger is well formed; its total against the $30 limit and each line's cap
+	@$(PY).ledger
+
+manifest-check: ## The input manifest is well formed and every URL names its pin (offline, never downloads)
+	@$(PY).fetch check
+
 doctor: ## Check the hooks are installed; report Ollama's version (never a failure)
 	@$(PY).doctor
 
 # CI never has the hooks, so `doctor` is skipped there BY NAME, and says so (scope doc, decision 2).
 # Everything else is identical, so a green local `make check` predicts a green check on GitHub.
-check: lint typecheck test keys root-check ## Everything CI runs, plus doctor when not in CI
+check: lint typecheck test keys root-check ledger-check manifest-check ## Everything CI runs, plus doctor when not in CI
 ifdef CI
 	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
 else
 	@$(PY).doctor
 endif
+
+# The one target that uses the network. CI never runs it in Phase 0 (whether it does is Phase 1's call).
+fetch: ## Download the pinned inputs (about 56 MB) and verify every checksum; never overwrites a file
+	@$(PY).fetch fetch

@@ -1,0 +1,113 @@
+# The benchmark's inputs: every file the project reads, pinned to a commit or revision, with the facts each
+# download must match (Phase 0 IMPLEMENTATION doc §6). `make fetch` downloads them into benchmark/inputs/raw/,
+# which git ignores; `make manifest-check` (in `make check`, offline) fails if any URL stops naming its pin.
+#
+# Trust anchors, recorded before any download (2026-12-04, re-read 2026-12-05):
+# - NIH's GitHub files and the Hugging Face LICENSE: `git_blob`, read from each source's tree at the pin.
+# - The Hugging Face label file: `sha256`, the hash docs/planning/07 was measured on (its git blob is an LFS pointer).
+# Every `sha256` was then recorded from bytes that had already matched their anchor (2026-12-05, step 6).
+#
+# Not fetched: TREC 2022, sigir/corpus.jsonl, the retrieval and ranking code, and the FTP's trial_info.json
+# (Phase 0 scope doc, decision 4).
+
+[pins]
+nih_github_commit = "1b3242cd50c153a9c324661d4a0bd94fc68a4226"  # github.com/ncbi-nlp/TrialGPT
+hf_revision = "1cfcafde94a1560a33b4addc1638664fe28fc059"  # huggingface.co/datasets/ncbi/TrialGPT-Criterion-Annotations
+
+[[file]]  # the license (DATA-LICENSES.md)
+id = "nih-license"
+source = "nih-github"
+url = "https://raw.githubusercontent.com/ncbi-nlp/TrialGPT/1b3242cd50c153a9c324661d4a0bd94fc68a4226/LICENSE"
+dest = "nih-github/LICENSE"
+bytes = 1238
+git_blob = "9864e9af4fd53bccee0e1740274b8eababf71bef"
+sha256 = "dfd379b97683cdc76a33597eef09057a8de122e5f91b8fe7975d272e9bfa6f87"
+
+[[file]]  # the citations (01 §6)
+id = "nih-readme"
+source = "nih-github"
+url = "https://raw.githubusercontent.com/ncbi-nlp/TrialGPT/1b3242cd50c153a9c324661d4a0bd94fc68a4226/README.md"
+dest = "nih-github/README.md"
+bytes = 11146
+git_blob = "b01373c604b3d246c3b980cbe03b7dcd9afa6bd9"
+sha256 = "7bf61bc1ebb4427e7662eebd6491645c7c2d86e206a441f024aa781ab8a169fb"
+
+[[file]]  # the prompt (Phase 1)
+id = "nih-trialgpt-prompt"
+source = "nih-github"
+url = "https://raw.githubusercontent.com/ncbi-nlp/TrialGPT/1b3242cd50c153a9c324661d4a0bd94fc68a4226/trialgpt_matching/TrialGPT.py"
+dest = "nih-github/trialgpt_matching/TrialGPT.py"
+bytes = 5819
+git_blob = "fe2ecbc02eb700ea2cab9db5a3aa937e0e2f419c"
+sha256 = "5a50af75475bbf9417aac462ab9a8148a21cdc704f932cfbeaced8af07570b2a"
+
+[[file]]  # the consent sentence (Phase 1)
+id = "nih-run-matching"
+source = "nih-github"
+url = "https://raw.githubusercontent.com/ncbi-nlp/TrialGPT/1b3242cd50c153a9c324661d4a0bd94fc68a4226/trialgpt_matching/run_matching.py"
+dest = "nih-github/trialgpt_matching/run_matching.py"
+bytes = 1694
+git_blob = "f4391d4dce141b06957977b307105b6890b6c1ba"
+sha256 = "3d822f87e337a1ba3b9ae91f21f620ed5881da2be5290eaa4f61234feb19d8ec"
+
+[[file]]  # the skeleton and the pilot (Phases 1-2)
+id = "trec2021-queries"
+source = "nih-github"
+url = "https://raw.githubusercontent.com/ncbi-nlp/TrialGPT/1b3242cd50c153a9c324661d4a0bd94fc68a4226/dataset/trec_2021/queries.jsonl"
+dest = "nih-github/dataset/trec_2021/queries.jsonl"
+bytes = 66463
+git_blob = "b0d281bb0d85eea177db92f80873b03cbc094adc"
+sha256 = "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c"
+
+[[file]]  # the same, and the teacher's calls (Phase 4)
+id = "trec2021-retrieved-trials"
+source = "nih-github"
+url = "https://raw.githubusercontent.com/ncbi-nlp/TrialGPT/1b3242cd50c153a9c324661d4a0bd94fc68a4226/dataset/trec_2021/retrieved_trials.json"
+dest = "nih-github/dataset/trec_2021/retrieved_trials.json"
+bytes = 46084987
+git_blob = "fb3af02151a6b9e89ccb08522f4f41f442c84542"
+sha256 = "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+
+[[file]]  # the teacher's stratified sample (Phase 4)
+id = "trec2021-qrels"
+source = "nih-github"
+url = "https://raw.githubusercontent.com/ncbi-nlp/TrialGPT/1b3242cd50c153a9c324661d4a0bd94fc68a4226/dataset/trec_2021/qrels/test.tsv"
+dest = "nih-github/dataset/trec_2021/qrels/test.tsv"
+bytes = 927345
+git_blob = "21ef0c006822caada4a8b04e82362235ec2efb4b"
+sha256 = "7d22a83550ec02d1fe506a311b3bcb6d8d438cc491be0000d6a9711e1c05b5f4"
+
+[[file]]  # THE TEST SET: never read before eval-v1 (07; 05 §2)
+id = "sigir-queries"
+source = "nih-github"
+url = "https://raw.githubusercontent.com/ncbi-nlp/TrialGPT/1b3242cd50c153a9c324661d4a0bd94fc68a4226/dataset/sigir/queries.jsonl"
+dest = "nih-github/dataset/sigir/queries.jsonl"
+bytes = 31247
+git_blob = "f8c3f2cafaeecdf86c5edce3922cd896f2313d92"
+sha256 = "97ce3172bf6f80f3a5ac81371b83c9f031eccb243004b12cb5fd0015d372aa9b"
+
+[[file]]  # THE TEST SET: never read before eval-v1 (07; 05 §2)
+id = "sigir-retrieved-trials"
+source = "nih-github"
+url = "https://raw.githubusercontent.com/ncbi-nlp/TrialGPT/1b3242cd50c153a9c324661d4a0bd94fc68a4226/dataset/sigir/retrieved_trials.json"
+dest = "nih-github/dataset/sigir/retrieved_trials.json"
+bytes = 8599810
+git_blob = "2da41c0950db7b1fe53d409539837605797923d9"
+sha256 = "8516049da9f4663b1288086532cc885da232532bd2e081a2b70f54fb035ddb81"
+
+[[file]]  # the license (DATA-LICENSES.md)
+id = "hf-labels-license"
+source = "hf-labels"
+url = "https://huggingface.co/datasets/ncbi/TrialGPT-Criterion-Annotations/resolve/1cfcafde94a1560a33b4addc1638664fe28fc059/LICENSE"
+dest = "hf-labels/LICENSE"
+bytes = 1237
+git_blob = "8983a02d002565b5ff3aa97950939986a4ca0553"
+sha256 = "946f119a986c67300346dac4a542d0b3b982b4c67d9997fb23190102576b32de"
+
+[[file]]  # the answer key (Phases 1-2); SHA-256 as 07 was measured on
+id = "hf-criterion-labels"
+source = "hf-labels"
+url = "https://huggingface.co/datasets/ncbi/TrialGPT-Criterion-Annotations/resolve/1cfcafde94a1560a33b4addc1638664fe28fc059/data/train-00000-of-00001.parquet"
+dest = "hf-labels/data/train-00000-of-00001.parquet"
+bytes = 176088
+sha256 = "14c547184fac9b013cd17441fd028845b40150c76b022e58334f5494077e5234"

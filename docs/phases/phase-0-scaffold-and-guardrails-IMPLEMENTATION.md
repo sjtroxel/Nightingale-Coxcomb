@@ -190,7 +190,7 @@ never a branch:
 | `dataset/sigir/queries.jsonl` | 31,247 | `f8c3f2cafaeecdf86c5edce3922cd896f2313d92` | the test set (Phase 2) |
 | `dataset/sigir/retrieved_trials.json` | 8,599,810 | `2da41c0950db7b1fe53d409539837605797923d9` | the test set (Phase 2) |
 | HF `data/train-00000-of-00001.parquet` | 176,088 | (SHA-256 above) | the answer key (Phases 1-2) |
-| HF `LICENSE` | (measured in step 6) | (SHA-256 measured in step 6) | `DATA-LICENSES.md` |
+| HF `LICENSE` | 1,237 | `8983a02d002565b5ff3aa97950939986a4ca0553` *(found 2026-12-05, step 6: Hugging Face's tree API publishes a git blob id for a file not stored in LFS, so this file gets an anchor recorded before download, like NIH's, instead of a SHA-256 measured after)* | `DATA-LICENSES.md` |
 
 About 56 MB in all, from `https://raw.githubusercontent.com/ncbi-nlp/TrialGPT/<commit>/<path>` and
 `https://huggingface.co/datasets/ncbi/TrialGPT-Criterion-Annotations/resolve/<revision>/<path>` (a test download of
@@ -398,7 +398,7 @@ too; it is his call on the day.
      failed with "Root cap exceeded". Removed; back to 13.
    - **The files C2 stages** have no trailing whitespace and each ends in a newline, so the new file hooks should
      not stop the commit.
-5. **He runs `make setup`** (hooks installed, `doctor` green, Ollama's version shown). Then:
+5. **[done 2026-12-05]** **He runs `make setup`** (hooks installed, `doctor` green, Ollama's version shown). Then:
    - **The by-hand check, as Horizon Compact's:** Claude stages a scratch file holding a runtime-built fake and runs
      the **installed** hook script `.git/hooks/pre-commit` directly, which cannot create a commit. It must refuse,
      naming the file and the `anthropic` rule. A message file holding a fake goes through `.git/hooks/commit-msg` the
@@ -406,7 +406,7 @@ too; it is his call on the day.
    - **The history scan over `f48f5c4`, `ff5697d` and C1:** `make keys`. Expected clean. **If it finds anything, stop**:
      nothing more is committed or pushed until he decides.
    - **He commits C2**, through the hooks.
-   *Result, 2026-12-05 (C2 not yet committed when this was written):*
+   *Result, 2026-12-05 (written before C2; the commit and push are the last bullet):*
    - **`make setup` (his, ~10:30 AM):** `uv sync --locked`; both hooks installed; "doctor: hooks installed
      (pre-commit, commit-msg)" and "doctor: Ollama 0.40.17 at localhost:11434".
    - **The by-hand check.** His uncommitted work (9 files) was backed up to the scratchpad first. pre-commit refuses
@@ -421,12 +421,74 @@ too; it is his call on the day.
      the backup, no commit made.
    - **`make keys`:** `tracked` clean (30 files), `history` clean (42 objects: `f48f5c4`, `ff5697d`, `9600021`,
      `4cb8c0a`).
-6. `fetch.py`, the manifest and `test_fetch.py`. Then `make fetch` (about 56 MB). Each GitHub file's blob id and the
+   - **C2 committed by him through the hooks, `d6708ec`** ("phase 0: doctor, hooks, makefile and ci (steps 3-5)", 9
+     files), **and pushed alone** (§10 left that to him). **CI's first run: green, 16 s, run `47543154244`**: ruff
+     format and check clean, strict mypy clean, 92 passed, `tracked` clean (36 files), `history` clean (52 objects),
+     root 13 of 16, "SKIPPED in CI: doctor". The local and CI results agree.
+6. **[done 2026-12-05]** `fetch.py`, the manifest and `test_fetch.py`. Then `make fetch` (about 56 MB). Each GitHub file's blob id and the
    label file's SHA-256 must match before any SHA-256 is written into the manifest. Then the scope doc's DoD 5:
    - **from empty:** delete `benchmark/inputs/raw/`, run `make fetch` again, and every checksum matches;
    - **altered:** change one byte of one downloaded file; `make fetch` fails and names it; then restore it by
      deleting the file and fetching again.
-7. `ledger.py`, `test_ledger.py`, `docs/spend-ledger.csv` with the $0.97 row. `make check` green. **He commits C3.**
+   *Result:*
+   - **The anchors, re-read live first:** NIH's tree at `1b3242c` (GitHub API, not truncated) gives all nine sizes and
+     blob ids exactly as the table in §6, and still no `.gitattributes`. Hugging Face's `main` is still `1cfcafde...`,
+     not gated; the parquet's LFS SHA-256 is `07`'s. The HF `LICENSE` has a published git blob id (§6's table, patched).
+   - **The first download** went through `fetch.py`'s own download and hash functions, from a one-off script in the
+     scratchpad that only hashed: each file matched its size and blob id (ten files) or SHA-256 (the parquet) **before**
+     any SHA-256 was written into `benchmark/inputs/manifest.toml`. 55,907,074 bytes, eleven files, about 6 seconds.
+   - **The manifest:** a `[pins]` table (the commit and the revision, each 40 hex characters) and eleven `[[file]]`
+     tables. **`dest` is tied to the URL** (`<source>/<path at the pin>`), so a URL and its destination cannot drift
+     apart. `git_blob` is required for NIH's files and optional for Hugging Face's, whose large files are LFS
+     pointers in git. Both test-set files are commented as such.
+   - **`.gitignore`:** `data/raw/` and `data/cache/` became `benchmark/inputs/raw/`; `training/out/` became
+     `benchmark/training/out/`. Done before the first download; `git check-ignore` confirmed it.
+   - **The Makefile** gained `manifest-check` (in `make check`) and `fetch`. `make fetch` stops at the first failure.
+   - **146 tests passing** (92 before, 54 new, all with a fake in place of the network): the real manifest passes and
+     holds `07`'s SHA-256; a URL at `main`, `master`, `refs/heads/main`, another commit, `http`, another owner, a
+     branch after the pin or a query fails; a pin that is not 40 hex fails; fifteen malformed entries and duplicates
+     fail; the blob id equals `git hash-object`; a good download lands; a wrong size, blob or SHA-256 leaves nothing
+     and names the file and the check; an overlong download stops at the chunk that crosses the size; the first
+     failure stops the fetch; a network error exits 2; an interrupt leaves no `.part`; a stale `.part` is replaced; a
+     present good file is not downloaded; **an altered file fails by name and is not overwritten**; and no output
+     ever holds a file's content (a marker in every fake body).
+   - **DoD 5, from empty:** `benchmark/inputs/raw/` deleted, `make fetch`: "11 files, all checksums match (11
+     downloaded, 0 already present)", about 4.5 seconds, no `.part` left. **Altered:** one bit of byte 1,000 of
+     `trec_2021/qrels/test.tsv` (not a test-set file) flipped; `make fetch` exit 2 (make; the module's exit 1), "does
+     not match the manifest (git blob id: expected `21ef0c00...`, found `40b47306...`). It was not overwritten";
+     its SHA-256 unchanged after. Deleted and fetched again: "1 downloaded, 10 already present".
+   - **Teeth: fifteen breaks, fifteen caught,** each restored byte for byte: the pin check off; a branch after the
+     pin allowed; `dest` untied from the URL; blob ids optional for NIH; the size, blob and SHA-256 checks each
+     skipped; the blob hash without git's header; no early stop; a present file downloaded over; the rename before
+     the check; the `.part` kept on failure; going on after a failure; a 30-second timeout; content printed.
+   - **The test set rule held:** nothing parsed or printed any input's content; the only reads were hashes.
+   - **`make check`:** green locally (doctor included) and with `CI=true`; root **14 of 16**, as §3 planned.
+7. **[done 2026-12-05]** `ledger.py`, `test_ledger.py`, `docs/spend-ledger.csv` with the $0.97 row. `make check` green. **He commits C3.**
+   *Result:*
+   - **The ledger:** the exact header and the one row in §7, `2026-12-02,charge,openrouter,0,0.97,...`. `make
+     ledger-check` prints "charges total $0.97 of the $30.00 limit" and each line beside its cap, lines 3 and 4
+     pooled at $8.00; balance rows are shown, latest per provider, and never count toward the total.
+   - **The caps live in `ledger.py` and are tied to `03`:** a test reads `03` §4's table and fails if a cap in the
+     code and a cap in the doc disagree, or if the caps stop summing to `03`'s $29.97. *Not in §8's list; added.*
+   - **The checks** (§7): an exact header; a real `YYYY-MM-DD` date, rows in date order (the same day twice passes);
+     kind `charge` or `balance`; one of the three providers; a charge needs line 0 to 7, a balance has none; an amount
+     that is a plain decimal (`1e2`, `-1.00`, `+1.00`, `"1,000"`, `$0.97`, `nan`, `inf`, `.5`, `5.` and `0x10` all
+     fail); a non-empty `source`. Exit 1 malformed or past $30.00; exit 2 unreadable.
+   - **200 tests passing** (146 before, 54 new). The limits: $14.99 passes without the re-plan line; $15.00 passes with
+     "RE-PLAN POINT REACHED ($15, 00 §4 principle 11)"; $30.00 passes; $30.01 fails. A line over its cap is printed,
+     "OVER ITS CAP (soft, 09 F1)", and passes.
+   - **Found while writing the float test:** the obvious trap, 300 charges of $0.10, is not one in Python 3.13:
+     `sum()` adds floats with error compensation, so it gives exactly 30.0. A real one: $0.97 + $4.11 + $24.92 is
+     exactly $30.00, and `sum()` over the floats gives 30.000000000000004. The first version of the test put two of
+     the three on one line, and the module's order of addition (within each line, then across lines) then landed on
+     30.0, so the float break was caught only by another test. Fixed: one amount per line; the float break now
+     fails the float test itself.
+   - **Teeth: fourteen breaks, fourteen caught,** each restored byte for byte: amounts as `float`; exponents
+     accepted; date order unchecked; exactly $30.00 failing; the hard limit never failing; the re-plan line only
+     above $15; a line over its cap failing; balances counted as charges; the header unchecked; a cap drifted from
+     `03`; any provider; a charge with no line; an empty source; impossible dates accepted.
+   - **`make check`** green locally (doctor included) and with `CI=true`: `ledger-check` and `manifest-check` are
+     now in it, as §5's table has them. The step 4 note's gap is closed.
 8. The docs in §9. **He reads `guardrails-explained.md`.** **He commits C4.**
 9. **He pushes C1-C4.** Before the push: `CI=true make check` and `make keys`. After it: CI watched to green, run ID
    recorded. Also: **Claude attempts `git commit --dry-run`** in a session and records the denial (scope DoD 8).

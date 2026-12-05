@@ -10,11 +10,11 @@
 *.pt
 *.pth
 models/
-training/out/
+benchmark/training/out/
 
-# Downloaded inputs: fetched by script, pinned and checksummed, never committed (docs/planning/02 §2.1)
-data/raw/
-data/cache/
+# Downloaded inputs: fetched by `make fetch`, pinned and checksummed, never committed (docs/planning/02 §2.1;
+# Phase 0 IMPLEMENTATION doc §6). The manifest beside them, benchmark/inputs/manifest.toml, is committed.
+benchmark/inputs/raw/
 
 # Python
 __pycache__/
