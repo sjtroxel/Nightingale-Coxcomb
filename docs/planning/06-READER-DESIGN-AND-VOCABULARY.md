@@ -6,6 +6,9 @@
   claim template (M1); §7 story and trial pages (H1, H3, M7, M8, M9); §9 SMOG pooled per trial page (M10); §11 checks.
 - **Patched 2026-12-03 (publishability, before the public repo):** the header's requirement paraphrased, not quoted; §12 a
   quote of his reply removed (the decisions stand).
+- **Patched 2026-12-06 (his, Phase 5 scope doc decisions 1, 4 and 5):** §6.3, §10 and §12 item 2, Claude drafts the
+  stories, he edits every line, and the site says how they were made; §11 item 1, the word check runs over the
+  stories and the explanations in Phase 5; §7, an explanation no person has read is not shown.
 - **Read after:** `05-EVOLUTION-PLAN`. **Read before:** `07-EVAL-SPEC`.
 - **What it settles:** who reads the site and what each needs first; the tone; the words used and the words never
   used; how the patient stories are made; what every surface may claim; the visual direction; the reading-level
@@ -170,6 +173,13 @@ reader sees, so by `00` §10 it is his. The fact sheet is data, not prose, so dr
 text he writes is also the input the models read, so it is frozen (versioned and hashed, `05` §3.1) before the final
 demo build.
 
+**Changed 2026-12-06 (his, Phase 5 scope doc decision 1):** he asked for Claude to draft the stories. **Claude drafts
+each story from its sourced fact sheet**, in a parent's plain register, written to read naturally; **he reads and
+edits every line** before it is frozen; and **the about or methods page says, in his words, that the stories were
+drafted with Claude from NCI's patient summaries and checked by him**, so the site never implies he wrote them. The
+cost §12 item 2 named stands for the models (Claude's prose read by Claude models), and the methods page states it as
+a limit of the demo.
+
 ## 7. Surface by surface
 
 | Surface | Rules |
@@ -244,7 +254,7 @@ poorly. So a formula is a guardrail, not proof that a page is clear.
 ## 10. Who writes what
 
 - **His:** every sentence on the home, story, about and help pages; the notice's wording; the stories themselves
-  (§6.3); the standing reply for families who write (`04` §3.5); section titles; README, launch post and repo card.
+  (§6.3; *patched 2026-12-06:* drafted by Claude and edited by him line by line, with the site saying so); the standing reply for families who write (`04` §3.5); section titles; README, launch post and repo card.
   Claude interviews, outlines and critiques line by line, and flags medical wording with a neutral alternative
   (`00` §10).
 - **Claude may draft, he reviews:** the story fact sheets (§6.3); the methods page's technical descriptions; chart
@@ -261,7 +271,9 @@ poorly. So a formula is a guardrail, not proof that a page is clear.
 ## 11. Checks before anything public ships
 
 1. No word from §4.1's "never" column anywhere in the site's own voice, or in an explanation. **A check in code over
-   the demo JSON and the site's text** (*proposed*), backed by the person's read.
+   the demo JSON and the site's text** (*proposed*), backed by the person's read. *Patched 2026-12-06 (Phase 1.5
+   decision 2, Phase 5 decision 4):* it starts over the skeleton page in Phase 1.5, runs over every story and
+   explanation as a record check in Phase 5 (a failing explanation is not shown), and covers the whole site in Phase 6.
 2. Every label comes from the §4.2 mapping, and the mapping's tests pass, including the evidence rule (§4.2). Every rule of every judged trial is on its page, and no trial page is missing
    a rule that its record has (`08` H1).
 3. The notice is on every page and inside every trial card.
@@ -278,7 +290,8 @@ poorly. So a formula is a guardrail, not proof that a page is clear.
    removes a double negative from the page families will spend the most time on.
 2. **Who writes the stories:** Claude drafts sourced fact sheets, and he writes each story from its sheet (§6.3).
    *Recommended: yes.* The alternative, Claude drafting the stories and him rewording them, is faster but puts
-   Claude's prose in front of the reader and the models.
+   Claude's prose in front of the reader and the models. **Changed 2026-12-06 (his, Phase 5 scope doc decision 1):**
+   Claude drafts the stories, he edits every line, and the site says how they were made (§6.3).
 3. **The reading-level target:** median at or below grade 8 on SMOG, both formulas reported, a flag above grade 10
    (§9). *Recommended: yes.*
 4. **The help page names NCI's Cancer Information Service and Alex's Lemonade Stand Foundation's navigation service**
@@ -311,5 +324,6 @@ it is a translation project with its own review, so it goes after v1.0 (`05` §6
   has to untangle a double negative.
 - **Every medical word on the site comes from a medical source or from the trial itself,** and the AI's words are
   always labeled as the AI's.
-- **The stories are his,** built on sourced fact sheets, made up and labeled so inside every card.
+- **The stories are built on sourced fact sheets,** drafted by Claude and edited by him line by line (*patched
+  2026-12-06*), made up and labeled so inside every card, with the site saying how they were made.
 - **A person reads every page before launch.** No formula or word list replaces that read.

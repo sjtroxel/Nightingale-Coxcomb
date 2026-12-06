@@ -27,6 +27,9 @@
   from a checkout of the tag.
 - **Patched 2026-12-06 (his, Phase 3 scope doc decisions 1 and 4):** §6.1 and §6.2 a request that never gets a reply
   ("no reply", after at most 3 retries); §14 the whole analysis is built before the lock (in Phase 1.5).
+- **Patched 2026-12-06 (his, Phase 4 scope doc decisions 3 and 4):** §3 and §10.1 the held-out patients' teacher
+  answers are the validation set, never trained on; §10.6-§10.7 the teacher's test score runs first, and the
+  teacher-beats-base rule is applied before its TREC answers; §10 arm 5's settings live in a dated, hashed addendum.
 - **Patched 2026-12-03 (publishability, before the public repo):** §15 a quote of his reply removed (the decisions stand).
 - **Read after:** `06`. **Read before:** `09`. **Owner of:** `04` §1.1-§1.8 and §2.3-§2.4.
 - **Why this doc exists:** it fixes, before any official run, every choice that could otherwise be made after seeing a
@@ -96,7 +99,7 @@ The memorization probe (§11) is the only check, and it is suggestive at most.
 |---|---|---|---|
 | **Test:** SIGIR, the 53 patients in NIH's label file | 53 | the official runs, once per arm | prompt changes, settings, model choice, training, the teacher choice |
 | **Development and training:** TREC 2021 (`01` §2) | 75 | the bake-off, the pilot, the teacher timing run, teacher answers, prompt development for the demo's judgment step | any reported accuracy |
-| **Held-out training slice** | 10 of the 75, drawn by seed `20261202` | watching the fine-tune for overfitting (§10) | training |
+| **Held-out training slice** | 10 of the 75, drawn by seed `20261202` | watching the fine-tune for overfitting (§10): the teacher answers their calls as the **validation set** (*patched 2026-12-06*, Phase 4 decision 4) | training |
 | **Reserve:** TREC 2022 | all | nothing in v1 | — |
 
 **The split is by patient, never by call or by trial,** so no patient's text appears on both sides. The training-file
@@ -280,8 +283,15 @@ it. A comparison chosen after seeing which arm did best would be a forking path 
 
 ## 10. Arm 5's protocol
 
-1. **Teacher answers** come from the open-weights teacher (`04` §2.1, `05` §5.2) on TREC 2021 calls, excluding the
-   held-out slice's 10 patients (§3). Thinking off. As many calls as the Phase 4 cap buys (`05` §5.2). **The teacher
+1. **Teacher answers** come from the open-weights teacher (`04` §2.1, `05` §5.2) on TREC 2021 calls; **the held-out
+   slice's 10 patients' calls are answered too, as the validation set for §10.3-§10.4, and never trained on** (§3;
+   *patched 2026-12-06, Phase 4 decision 4*: this said "excluding the held-out slice's 10 patients", which left the
+   held-out loss with nothing to measure). **Arm 5's settings (the teacher's file, quantization, runtime and settings;
+   the held-out slice; the sample's design, seed and size rule; the training settings) are written in a dated addendum
+   and hashed before the teacher's first call, and completed with the exported model's digest before arm 5 is scored**
+   (*patched 2026-12-06, Phase 4 scope doc*); the gate accepts arm 5's and the teacher's official runs against the
+   lock and the addendum. The teacher's test run and its TREC answers use the same file, quantization, runtime and
+   settings. Thinking off. As many calls as the Phase 4 cap buys (`05` §5.2). **The teacher
    is the dense Qwen3.5-27B by default** (*decided 2026-12-03, `08` H4*); the faster mixture-of-experts model replaces
    it only if the 27B cannot run on the rented card or cannot produce valid output. **The calls are sampled stratified
    by TREC 2021's own trial-level relevance labels** (`08` M12), because most TREC candidate trials are ones the
@@ -295,11 +305,15 @@ it. A comparison chosen after seeing which arm did best would be a forking path 
 5. **The arm is scored on the test set once,** by the same scorer, settings and export path as the base arm (`05`
    §4.5). Any re-train after that score is seen is published as exploratory, never as arm 5 (`05` §2).
 6. **The teacher's own test score** is run after the tag, as a reference result beside the student's: it is roughly the
-   student's ceiling (`04` §2.3). It is not a sixth arm and is not in the primary comparisons.
+   student's ceiling (`04` §2.3). It is not a sixth arm and is not in the primary comparisons. **It runs first, before
+   the teacher's TREC answers** (*patched 2026-12-06, Phase 4 decision 3*), so item 7's rule is applied before the
+   training spend.
 7. **If the teacher does not beat the base arm** (the 95% interval of the paired difference, teacher minus base, does
    not lie wholly above zero), **arm 5's result is reported as uninterpretable**, whatever the student
    scores (*added 2026-12-03, `08` H4*). A student trained by a teacher no better than itself measures nothing about
-   distillation. The rule is fixed here so it cannot be chosen after the scores are seen.
+   distillation. The rule is fixed here so it cannot be chosen after the scores are seen. **If the rule fails, no
+   student is trained**: the teacher's score and the rule's outcome are reported, and arm 5 is reported as
+   uninterpretable (*patched 2026-12-06, Phase 4 decision 3*).
 
 ## 11. The memorization probe (proposed, local only, free)
 

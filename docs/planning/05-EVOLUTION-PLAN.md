@@ -23,6 +23,8 @@
 - **Patched 2026-12-06 (his, Phase 3 scope doc decisions 2 and 5):** §5's Phase 3 row, no results page until Phase 6;
   the cuts §5.3 lists, and arm 5's 12/28 decision, are made by rules fixed before the first official batch (the
   Phase 3 and Phase 4 scope docs).
+- **Patched 2026-12-06 (his, Phase 4 scope doc decision 2):** §5.1, arm 5's 12/28 cut-or-keep is a rule that reads no
+  score.
 - **Patched 2026-12-03 (publishability, before the public repo):** §5.1 one personal aside removed; §8 a quote of his reply
   removed (the decision stands).
 - **Read after:** `04-RISK-REGISTER`. **Read before:** `06-READER-DESIGN-AND-VOCABULARY`.
@@ -257,6 +259,14 @@ week, so they may themselves push Phase 1 into week 2; that is the first thing t
 
 **Why 12/28 for the arm-5 decision:** the training and the export need about two evenings, and the site and the
 launch need the last week's remaining time. Deciding on the 28th leaves enough time for either outcome.
+
+**The 12/28 rule** (*patched 2026-12-06, his, Phase 4 scope doc decision 2*; by then arms 1-4 are likely scored, so
+the decision reads no score): arm 5 is kept only if every one of these is true on Monday 12/28, each shown by a
+recorded fact: Phase 2's export worked; the toy run passed (an adapter exported by Phase 2's path loads in Ollama
+on the laptop and its reply to a TREC call parses); the teacher's timing run produced valid answers and the sample-size
+rule gives at least 1,000 calls with the money left; the projected cost to finish fits what remains of the pooled $8
+and the $30 projection; and the run can start by 12/29. Otherwise arm 5 moves to v1.1, with the failed condition
+recorded. The teacher-beats-base rule (`07` §10.7) is separate, applied after the teacher's test run.
 
 ### 5.2 Choosing the teacher (Phase 4)
 

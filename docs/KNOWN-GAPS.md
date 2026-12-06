@@ -2,7 +2,7 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-06 ~10:15 AM (SCOPE DOCS 1-3 APPROVED; NEXT, PHASE 4'S)
+## START HERE — where things stood, 2026-12-06 ~10:15 AM (SCOPE DOCS 1-5 APPROVED; NEXT, PHASE 6'S)
 
 > **Four scope docs exist, from two splits** (both his, 2026-12-06; `planning/05`'s status line and `ROADMAP.md` §3):
 > - `docs/phases/phase-1-walking-skeleton.md`: **approved** (the run path; committed `4973da1`);
@@ -18,27 +18,35 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >   Phase 1.5**, before the lock; the rest of v1's spend is projected and any cut decided before the first official
 >   batch; a third spend check against the $19 workspace and $20 organization monthly limits; a request with no reply
 >   after 3 retries counts as "no reply"; no results page until Phase 6.
+> - `docs/phases/phase-4-fine-tuned-arm.md`: **approved** (all five as recommended): one phase, two IMPLEMENTATION
+>   docs either side of 12/28; **the 12/28 rule reads no score**; the teacher's test score first, so a teacher that does
+>   not beat the base arm saves the training spend; **`07` §10.1's held-out bug fixed** (the held-out patients' teacher
+>   answers are the validation set); arm 5's settings in a hashed addendum the lock accepts; RunPod: terminate, never
+>   stop; the adapter as a release asset.
+> - `docs/phases/phase-5-demo.md`: **approved** (all five as recommended): **Claude drafts the stories from sourced
+>   fact sheets, he edits every line, and the site says how they were made** (his request); one phase, two
+>   IMPLEMENTATION docs; **ClinicalTrials.gov's terms read first**, before any trial text is committed; the word check
+>   over every story and explanation; **an explanation no person has read is never shown**.
 >
 > Phases 1, 1.5 and 2.5 carry dated **amendment blocks** (2026-12-06) listing what later phases need from their code,
 > so those builds are not redone. **Planning patched 2026-12-06** for every decision made so far (`03` §4 lines 1 and
-> 7, §4.1, §4.2, §5; `05` status, §2, §3.1 and §5's Phase 3 row; `07` §5, §6.1-§6.3, §14). **The Phase 3 doc and its
-> patches are not yet committed.**
+> 7, §4.1, §4.2, §5; `05` status, §2, §3.1 and §5's Phase 3 row and §5.1; `07` §3, §5, §6.1-§6.3, §10, §14; `06` §6.3, §10-§12, §14; `04`
+> §3.2; `09` §4). **The Phase 4 and 5 docs and their patches are not yet committed** (one commit, his choice).
 >
 > **Closed while scoping:** the keyless `ant` sign-in is not used (Claude Code can fall back to it and bill the
 > project); no API reports the prepaid balance; prices checked live 2026-12-06 match `03`; the host has 15.7 GB of RAM
 > (the export likely needs no rental); NIH's `trial_info.json` is live (1,172,415,692 bytes, 2024-05-28).
 >
-> **Next, in order** (`planning/05` §5): **the scope docs for Phases 4-7, one at a time**, then **the calendar check**, then the first IMPLEMENTATION doc and build. No code for any phase before every
-> scope doc is approved.
+> **Next, in order** (`planning/05` §5): **the scope docs for Phases 6 and 7, one at a time**, then **the calendar
+> check**, then the first IMPLEMENTATION doc and build. No code for any phase before every scope doc is approved.
 >
 > **Carried into the scope docs:**
-> - **Phase 4:** **arm 5's 12/28 cut-or-keep as a rule on schedule and cost, written in its scope doc, never a
->   judgment on arm 4's score** (Phase 3 decision 2); arm 5's teacher sample and training settings as a dated, hashed addendum before training, never a
->   change to `eval-v1` (Phase 2.5 finding 7); the export path Phase 2 settles is the one used on the rented machine.
-> - **Phase 7:** ClinicalTrials.gov's current terms (`DATA-LICENSES.md`); removing `noindex` after every page is read.
+> - **Phase 6:** the line on the about or methods page saying how the stories were made, in his words (Phase 5
+>   decision 1); the word check over the whole site's text.
+> - **Phase 7:** removing `noindex` after every page is read (ClinicalTrials.gov's terms moved to Phase 5).
 >
 > **Calendar** (`planning/05` §5.1): week 1 is 12/07-12/13. Two splits added two scope docs. Halfway re-plan Thursday
-> 12/17. Arm-5 cut-or-keep Monday 12/28. Target v1.0 about 2027-01-03.
+> 12/17. Arm-5 cut-or-keep Monday 12/28, by rule (no score read). Target v1.0 about 2027-01-03.
 
 ## 2026-12-05 ~3:45 PM — Phase 0 closed (the START HERE block as it stood)
 

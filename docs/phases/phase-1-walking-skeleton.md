@@ -37,6 +37,17 @@
 >    decision 3); a transport failure is retried **at most 3 times**, then recorded as the failure kind **"no reply"**,
 >    which the parser's kinds include (Phase 3 decision 4); and the Ollama backend **stops a run if Ollama's version or
 >    the model's digest changes mid-run** (Phase 3 Delivers 3).
+> 8. **From the Phase 4 scope doc (2026-12-06, his):** the Ollama backend's server address comes from config, never
+>    fixed to `localhost`, and provenance records the host, so the same backend calls the teacher on the rented machine
+>    (through a tunnel). The training-file builder's two refusals (any SIGIR patient; any record whose provenance does
+>    not name the open-weights teacher) rest on provenance fields this phase writes, so the teacher's identity is
+>    a provenance field from the start.
+> 9. **Found 2026-12-06, writing the Phase 5 scope doc:** the pre-commit fixers (`end-of-file-fixer`,
+>    `trailing-whitespace`) have no exclusions, and a hook pass over `docs/planning/` that day stripped a trailing blank
+>    line from `planning/08b`, the outside review's raw record (restored the same minute; never committed). **Before the
+>    first raw reply is committed, the fixers exclude every write-once record**: the raw replies and snapshots under
+>    `benchmark/` and `demo/`, and `docs/planning/08b-*`, so a commit can never rewrite a record's bytes; a test checks
+>    the exclusion.
 >
 > **The first of the eight scope docs** (`planning/05` §5, and Phase 1.5's since the split): Phase 1.5's follows, then
 > Phases 2-7, one at a time, then the calendar check, then this phase's IMPLEMENTATION doc, written and approved

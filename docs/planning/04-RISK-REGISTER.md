@@ -8,6 +8,7 @@
   calendar check (A1); §6.2 the phase write-ups (M13 rejected); §7 the checklist; §9 the patch list.
 - **Patched 2026-12-03 (his, `09` §7):** §1.7 and §8 item 3, extra noise runs are part of line 2 (F3); §7 item 5, the account (F6).
 - **Patched 2026-12-03 (publishability, before the public repo):** §6.2 wording, no personal context.
+- **Patched 2026-12-06 (his, Phase 5 scope doc decision 5):** §3.2, an explanation no person has read is not shown.
 - **Read after:** `03-COST-MODEL`. **Read before:** `05-EVOLUTION-PLAN`.
 - `03` covered money. This covers everything else that can go wrong, mapped before any code. As with Horizon
   Compact, **the risks that matter most are about whether the measurement means anything.** This project adds a
@@ -267,7 +268,10 @@ the pediatric stories carry no physician labels, so nothing scores them (`00` §
   for this rule" (`06` §7).
 - **A human review of every explanation shown**, or, if there are too many, a published sample with the rest marked
   as unreviewed. About 40 trials with many rules each may be several hundred explanations; `06` sets the number once
-  the snapshot shows the real count.
+  the snapshot shows the real count. *Patched 2026-12-06 (his, Phase 5 scope doc decision 5):* **an explanation no
+  person has read is not shown**; its card shows the rule, "no explanation is available for this rule" and the
+  standing question, the same form as a failed check. How many he reads sets how many rules carry an explanation,
+  never whether an unread one reaches a family.
 - **"Not validated on children" on every pediatric page** (`00` §7, already planned).
 
 **Owner:** `06` (review), `02` §2.6 (the label check).

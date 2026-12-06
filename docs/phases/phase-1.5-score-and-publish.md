@@ -27,6 +27,10 @@
 > amended in place, each marked. Still $0 and offline; every figure with a known answer on GPT-4's file is proved
 > against it, and the rest on constructed arms.
 >
+> **Amended 2026-12-06, after the Phase 5 scope doc (no decision here changes):** the word check (decision 2) is
+> built as a reusable check over any text with a source label, not only over the page's copy file, because Phase 5
+> runs it over every story and explanation as a record check (Phase 5 decision 4).
+>
 > **Phase 1.5 is the scoring and publishing half of `planning/05`'s Phase 1.** Both halves are done before Phase 2's
 > code starts. Its IMPLEMENTATION doc is written and approved immediately before it is built.
 

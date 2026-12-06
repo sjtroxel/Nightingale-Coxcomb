@@ -17,6 +17,12 @@
 > the results JSON's writer and the memorization probe's match rule; the locked `07` carries the "no reply" kind and
 > the 3-retry cap (Phase 3 decision 4). The review (Delivers 5) reads the analysis's outline along with `07`.
 >
+> **Amended 2026-12-06, after the Phase 4 scope doc (no decision here changes):** **the lock's format and the gate
+> accept a dated, hashed arm-5 addendum**, which Phase 4 writes before the teacher's first call and completes with the
+> exported model's digest before arm 5 is scored (`planning/07` §10.1, patched the same day). The teacher's test run
+> and arm 5's run are official only against the lock and the addendum together. The locked `07` carries the Phase 4
+> patches to §3 and §10.
+>
 > **Phase 2.5 is the second half of `planning/05`'s Phase 2.** Its IMPLEMENTATION doc is written and approved
 > immediately before it is built.
 

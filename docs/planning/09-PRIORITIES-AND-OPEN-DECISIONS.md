@@ -3,6 +3,8 @@
 - **Status:** **APPROVED 2026-12-03.** **The last numbered planning doc.** The name decided that morning (Nightingale
   Coxcomb, §6.1 item 1, §8); his other eight §6.1 decisions the same day, all as recommended; the text patches in §7
   applied the same day. **Planning is closed** (§1). What remains is §6.2 (his line) and §6.3 (scheduled), then §9.
+- **Patched 2026-12-06 (his, Phase 5 scope doc decision 3):** §4, ClinicalTrials.gov's terms are read in Phase 5,
+  before any trial text is committed.
 - **Read after:** `08-REVIEW`. **Read before:** the repo's Phase 0 scope doc.
 - **What this doc is:** the forward-looking half of the review, and one list of everything still open across `00`-`08`:
   every decision not yet made, every check not yet run, and every piece of work a fix assigned to a phase. It is built
@@ -76,7 +78,7 @@ use live sources only (`00` §10), except where his account or his browser is ne
 | A sentence splitter for the stories and a criteria splitter for ClinicalTrials.gov text: does NIH's code or a small library cover them | `02` §5 | Phase 5 |
 | `textstat` on short text | `06` §9 | Phase 5 |
 | ClinicalTrials.gov's rate limit in practice (one request a second, back off on 429) | `01` §3 | Phase 5 |
-| ClinicalTrials.gov's current terms of use (needs a browser) | `01` §3, §7 | Phase 7, before launch |
+| ClinicalTrials.gov's current terms of use (needs a browser) | `01` §3, §7 | **Phase 5, before any trial text is committed** (*patched 2026-12-06*; was Phase 7, before launch) |
 | NCI's reuse policy re-read; the two help services' numbers, hours and links on their own sites, within a week of launch | `06` §4.3, §7, §11 | Phase 7 |
 | Vercel's free-tier terms | `03` §3.4, `04` §4.4 | Phase 7 |
 
