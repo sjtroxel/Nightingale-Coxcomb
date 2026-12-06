@@ -9,6 +9,11 @@
   **Patched 2026-12-03 (his, `09` §7):** §4.5 the export's check moved to Phase 2, and its fallback (F4); §5 Phase 0
   and Phase 2 rows.
 - **Patched 2026-12-04 (his, Phase 0 scope doc decision 5):** §3.1 the prompts live in `benchmark/prompts/`.
+- **Split 2026-12-06 (his, Phase 1 scope doc decision 1):** §5's Phase 1 is now two phases: **Phase 1
+  `walking-skeleton`** (v0.1, the run path: TREC replies from Haiku 5.5 and the local model, raw, parsed,
+  spend-checked) and **Phase 1.5 `score-and-publish`** (v0.1.5: the scorer, the 0.873 check, the scorer's own tests,
+  the first page). Both are done before Phase 2's code starts. §5's table keeps the original row as the outline; the
+  split is recorded in `docs/ROADMAP.md` §3.
 - **Patched 2026-12-03 (publishability, before the public repo):** §5.1 one personal aside removed; §8 a quote of his reply
   removed (the decision stands).
 - **Read after:** `04-RISK-REGISTER`. **Read before:** `06-READER-DESIGN-AND-VOCABULARY`.

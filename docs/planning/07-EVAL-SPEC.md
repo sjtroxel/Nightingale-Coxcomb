@@ -15,6 +15,8 @@
   2307.15051v5, revised 2024-11-18, the version published in *Nature Communications*). Every number marked
   *measured* was recomputed that day.
 - **Patched 2026-12-04 (his, Phase 0 scope doc decision 5):** §14 the prompt file's path is `benchmark/prompts/`.
+- **Patched 2026-12-06 (his, Phase 1 scope doc decision 5):** §5 no fallback for any arm, and the answering model is
+  checked; §6.1 a refusal counts as wrong, as its own kind; §6.3 the kinds listed.
 - **Patched 2026-12-03 (publishability, before the public repo):** §15 a quote of his reply removed (the decisions stand).
 - **Read after:** `06`. **Read before:** `09`. **Owner of:** `04` §1.1-§1.8 and §2.3-§2.4.
 - **Why this doc exists:** it fixes, before any official run, every choice that could otherwise be made after seeing a
@@ -122,6 +124,7 @@ settings file, so anyone re-running gets the same draw.
 | Local arms: context size | **TBD-BAKEOFF**: largest test prompt plus its answer, with headroom | the same for both arms; truncation check on every call (`04` §1.5) |
 | Local arms: thinking | **off, for both arms** (decided 2026-12-03, `08` M2) | the teacher answers with thinking off (§10), so the student never learns to think; running the base arm with thinking and the fine-tuned arm without would break the pairing. The bake-off still times thinking on and off, for the methods page only (`04` §1.8) |
 | Local arms: sampling | temperature 0, seed fixed | so a re-run gives the same answers |
+| Fallbacks | **none for any arm** (*added 2026-12-06*, Phase 1 scope doc decision 5); a reply whose answering model differs from the one requested is an error, not an answer | Opus 5.5 and Sonnet 5.5 accept a server-side setting that re-answers a refused request on another model; here that would put another model's answer under an arm's name |
 | Output format constraint | none for any arm: every arm gets the same prompt and is parsed the same way | `04` §1.4; if the bake-off shows the local model cannot produce NIH's format at all, this row is reopened before the tag, for every arm at once |
 
 ## 6. Parsing and scoring
@@ -139,7 +142,10 @@ settings file, so anyone re-running gets the same draw.
    is wrong); a criterion missing from the reply; a label outside the four. **A reply cut off at `max_tokens` counts
    as wrong for every criterion in that call**, reported as its own kind, "cut off". *(Patched 2026-12-03, `08` M3:
    this said such a reply "is parsed as far as it goes", which a standard parser cannot do with broken JSON.)* The
-   pilot sets `max_tokens` so this is rare, and its rate is reported per arm.
+   pilot sets `max_tokens` so this is rare, and its rate is reported per arm. **A reply that stops because the model
+   refused** (`stop_reason` "refusal") **counts as wrong for every criterion in that call, reported as its own kind,
+   "refused".** It came back, so it is the arm's answer and is never retried (§6.2). *(Added 2026-12-06, Phase 1
+   scope doc decision 5: this list had no rule for a refusal.)*
 
 ### 6.2 Retries
 
@@ -153,7 +159,7 @@ settings file, so anyone re-running gets the same draw.
 **Headline:** accuracy over N, with failures counted as wrong (§6.1).
 
 **Beside it:** accuracy among parsed answers only; the parse-failure rate by kind (unparseable, missing, invalid
-label, cut off); accuracy on inclusion and on exclusion criteria; a confusion matrix per criterion type, like the
+label, cut off, refused); accuracy on inclusion and on exclusion criteria; a confusion matrix per criterion type, like the
 paper's; recall of the "not enough information" label in particular, since it is 29% of the key (`01` §1).
 
 **The ruling-out judgments, reported for every arm** (*added 2026-12-03, `08` M6*): only **33 of the 1,013** carry a

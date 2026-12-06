@@ -14,6 +14,8 @@
   (F1), the shared balance and the project's own key (F6), whose money; §5 the pilot's shape (F2); §6 check 3; §7.
 - **Patched 2026-12-05 (Phase 0 step 10):** §4.1 item 3, the workspace exists and its limit is $19, not $19.78 (the
   Console takes whole dollars); the starting balance.
+- **Patched 2026-12-06 (his, Phase 1 scope doc decisions 3 and 4):** §4 line 1 also covers the walking skeleton's
+  calls, cap unchanged; §4.1 item 3, when the runner asks for a fresh balance reading.
 
 ---
 
@@ -165,7 +167,7 @@ Listed in the order the money is spent. "Cap" is the most this line may spend be
 | # | line | central | cap |
 |---|---|---|---|
 | 0 | **Outside review of `00`-`07`** (`08`, Gemini 4 Carbon via OpenRouter, 2026-12-02): **spent** | $0.97 | $0.97 |
-| 1 | Pilot: 10 calls per Claude arm, **non-test patients** (TREC 2021) | $0.40 | $1.25 |
+| 1 | Skeleton and pilot: the walking skeleton's Haiku 5.5 calls (under a cent at worst), then the pilot's 10 calls per Claude arm, **non-test patients** (TREC 2021) | $0.40 | $1.25 |
 | 2 | Criterion test, three Claude arms | $9.05 | $13.00 |
 | 3 | Teacher answers, 3,000 calls (*now an open-weights teacher, `04` §2.1; re-priced in `05`*) | $1.33 | $3.00 |
 | 4 | Fine-tune GPU | $3.00 | $5.00 |
@@ -219,7 +221,12 @@ operation that spends at scale behind a confirmation prompt, from Patchwork's `c
    (*Patched 2026-12-05, Phase 0 step 10:* the Console offers it, and the key lives in workspace
    `nightingale-coxcomb`; its limit is **$19 a month**, because the Console takes whole dollars only, rounded down
    from $19.78. The limit resets monthly, so it is a backstop per month; the ledger stays the project-wide total.
-   His starting balance, 2026-12-05: **$10.85**, auto-reload off, under an organization monthly limit of $20.) The
+   His starting balance, 2026-12-05: **$10.85**, auto-reload off, under an organization monthly limit of $20.)
+   (*Patched 2026-12-06, his, Phase 1 scope doc decision 3:* no API reports the prepaid balance to a regular key, so
+   the ledger's readings are the source. The runner checks the worst case against the last reading less this
+   project's charges since, and asks him for a fresh reading from the Console only when the last one is more than 7
+   days old or the batch's worst case is more than half of that figure. His other projects' keys are his alone and
+   rarely spend more than a cent or two between readings.) The
    GPU provider is loaded with Phase 4's pooled $8 and no more (`04` §2.5). OpenRouter holds his existing balance;
    the review script sets a separate, smaller reasoning budget so the answer always has room (`08` §6), and prints
    its worst case before it sends.

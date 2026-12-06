@@ -30,7 +30,8 @@ spent is in `docs/spend-ledger.csv` (`make ledger-check`).
 | Phase | Version | Delivers (summary) | Done when (summary) | Cost (central / cap) | Status |
 |---|---|---|---|---|---|
 | **0** `scaffold-and-guardrails` | v0.0 | Repo, toolchain, `make check` identical to CI, the key check and the hooks, the pinned fetch, the spend ledger, these docs, his Anthropic account set up | CI green; the fetch reproduces every checksum; a fake key refused by the hook and by CI; Claude's `git commit` denied | $0 | **CLOSED 2026-12-05**: DoD 1-9 met (`docs/phases/phase-0-scaffold-and-guardrails-IMPLEMENTATION.md` §12a); **$0 spent**; CI's first run `47543154244` green; version `0.0.0` |
-| **1** walking skeleton | v0.1 | One TREC 2021 call through Haiku 5.5 and the local model, saved raw and parsed; the scorer reproducing 0.873 in CI; the runner's spend check; one page live | The public URL shows the re-scored 0.873; a TREC call from each backend on disk with provenance | under $0.05 | not started |
+| **1** `walking-skeleton` | v0.1 | One TREC 2021 pair through Haiku 5.5 (standard and Batch) and the local model, saved raw with provenance, write-once, parsed; the runner's spend checks and his typed yes; the truncation check; the guards against test patients and official runs | A reply from each backend on disk with provenance; resume and write-once shown; the guards refuse by test | under $0.05 (line 1) | scope doc approved 2026-12-06 |
+| **1.5** `score-and-publish` | v0.1.5 | The scorer reproducing GPT-4's 0.873 in CI; the scorer's own tests; the patient bootstrap; the first page, `noindex`, in his words | The public URL shows the re-scored 0.873 with its interval and count; CI runs the check | $0 | scope doc approved 2026-12-06 |
 | **2** the test set, frozen, and the settings | v0.2 | The test prompts built and aligned; token counts; the bake-off; the open model chosen; the base arm exported; the pilot; `07` written and tagged `eval-v1` | The tag exists and covers the instrument; the runner refuses a run without its hash | $0.40 / $1.25 | not started |
 | **3** official runs, arms 1-4 | v0.3 | Three Claude arms by Batch, the base arm on the laptop; paired comparisons, intervals, cost and time per judgment | Four arms scored under the tag; spend checked against the $15 re-plan point | $9.05 / $13.00 | not started |
 | **4** the fine-tuned arm (the cut line) | v0.4 | The open-weights teacher's answers on TREC; bf16 LoRA; the export; the arm scored once | Arm 5 scored under the tag, or cut on 2026-12-28 and moved to v1.1 | about $4.30 / $8.00 | not started |
@@ -48,8 +49,12 @@ v1.0 about 2027-01-03.
 
 ## 3. Split history
 
-None yet. When a scope doc splits a phase (Horizon Compact's 8 planned phases became 14), the split is recorded here,
+When a scope doc splits a phase (Horizon Compact's 8 planned phases became 14), the split is recorded here,
 dated, with whose decision it was, and in `planning/05`'s status line.
+
+| Date | Planned phase | Became | Whose decision, and why |
+|---|---|---|---|
+| 2026-12-06 | **1** walking skeleton | **1** `walking-skeleton` (the run path) and **1.5** `score-and-publish` (the scorer and the page) | His, Phase 1 scope doc decision 1. The row held two phases' worth of first contact that share almost nothing; Horizon Compact's Phase 1 split on the same line (2026-10-04). Phase 1.5 does not depend on Phase 1, so the calendar check may order them either way |
 
 ## 4. The local toolchain
 
