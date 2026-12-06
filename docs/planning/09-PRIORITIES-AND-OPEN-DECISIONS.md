@@ -7,6 +7,7 @@
   before any trial text is committed.
 - **Patched 2026-12-06 (his, Phase 6 scope doc decision 7):** §4, NCI's reuse policy is re-read in Phase 6, before
   the first quoted definition is committed; the help services' details stay in Phase 7.
+- **Patched 2026-12-06 (his, the calendar check):** §6.3, the date decision taken and arm 5's rule re-dated.
 - **Read after:** `08-REVIEW`. **Read before:** the repo's Phase 0 scope doc.
 - **What this doc is:** the forward-looking half of the review, and one list of everything still open across `00`-`08`:
   every decision not yet made, every check not yet run, and every piece of work a fix assigned to a phase. It is built
@@ -226,9 +227,9 @@ Recommendations are Claude's; each decision is his. Grouped by when it is needed
 | The open model (*recommended Qwen3.5-4B*) | Phase 2, the bake-off on TREC patients | `00` §9 item 2, `01` §4 |
 | Effort level and `max_tokens` for the Claude arms | Phase 2, the pilot | `07` §5 |
 | Extra Haiku runs for noise (one extra, or four for five in all) | Phase 2, the pilot, priced inside line 2 (F3) | `04` §8 item 3, `07` §9 |
-| Keep 2027-01-03 and cut, or move the date | the re-plan, Thursday 12/17 | `05` §5.1, §8 item 2 |
+| Keep 2027-01-03 and cut, or move the date | **decided 2026-12-06 at the calendar check** (his): 2027-01-17, the cut list kept as levers | `05` §5.1, §8 item 2 |
 | The three-story cut line | the re-plan, 12/17 | `04` §8 item 2, `05` §8 item 4 |
-| Arm 5 kept or moved to v1.1 | Monday 12/28 | `05` §5.1 |
+| Arm 5 kept or moved to v1.1 | Monday 2027-01-04 (*re-dated 2026-12-06*; was 12/28) | `05` §5.1 |
 | Confirming the teacher (dense Qwen3.5-27B by default) | Phase 4, the 20-call timing run | `05` §5.2 |
 | How many explanations a person reads, or the published sample's size | Phase 5, once the snapshot shows the count | `04` §3.2 |
 | The second Sonnet demo build | Phase 5, by rule: only if the first costs $2.50 or less | `03` §4 |

@@ -9,6 +9,9 @@
 - **Patched 2026-12-03 (his, `09` §7):** §1.7 and §8 item 3, extra noise runs are part of line 2 (F3); §7 item 5, the account (F6).
 - **Patched 2026-12-03 (publishability, before the public repo):** §6.2 wording, no personal context.
 - **Patched 2026-12-06 (his, Phase 5 scope doc decision 5):** §3.2, an explanation no person has read is not shown.
+- **Patched 2026-12-06 (his, the calendar check):** §6.1, the target is 2027-01-17 (`05` §5.1).
+- **Patched 2026-12-06 (his, Phase 7 scope doc decision 5):** §3.5, a GitHub issue is public, so issues sit behind a
+  form that asks for no child's details.
 - **Read after:** `03-COST-MODEL`. **Read before:** `05-EVOLUTION-PLAN`.
 - `03` covered money. This covers everything else that can go wrong, mapped before any code. As with Horizon
   Compact, **the risks that matter most are about whether the measurement means anything.** This project adds a
@@ -309,6 +312,11 @@ validated on children, and answering such a message case by case is beyond what 
 **Mitigation:** a short, kind standing reply, drafted in his words before launch, that points to people whose job this
 is: the child's care team, and a free trial-search service run by a cancer organization. Which services, and their
 current contact details, are checked live when `06` is written. *Unverified.* The site carries the same pointer.
+*Patched 2026-12-06 (his, Phase 7 scope doc decision 5):* **an issue on this public repo is public and indexed**, so a
+parent describing a child there would put a real child's details where this project promised none would appear
+(§3.6). Issues stay open for technical reports, behind a form whose first line asks people not to post any child's
+medical details and links the help page; blank issues are off; the site lists no contact form. An issue that does
+describe a child is answered with the standing reply, and the child's details are removed from it.
 **Owner:** `06`.
 
 ### 3.6 MEDIUM — The made-up stories could resemble a real child
@@ -395,7 +403,9 @@ the project is independent and not endorsed by either. **Owner:** `06`.
 
 v1.0 is a benchmark and a demo (`00` §1), each with its own pipeline, plus a site with a different design direction from
 Horizon Compact's. The target, about 2027-01-03, falls across Christmas and New Year. Arm 5 has a cut line; nothing
-else does.
+else does. *Patched 2026-12-06 (his, the calendar check):* the target is now **Sunday 2027-01-17**, from an estimate at
+Horizon Compact's measured pace (`docs/phases/calendar-check.md` §3); the cut list and the 12/17 re-plan stay as the
+levers, and arm 5's rule runs Monday 2027-01-04 (`05` §5.1).
 
 **Mitigation, proposed:**
 - **A second cut line for the demo:** three stories instead of four or five, with the rest in v1.1. It keeps the demo's

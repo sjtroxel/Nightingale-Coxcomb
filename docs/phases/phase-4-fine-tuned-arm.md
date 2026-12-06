@@ -9,6 +9,10 @@
 > it lists were applied the same day: the Phase 2.5 doc (the lock accepts an arm-5 addendum), the Phase 1 doc's
 > amendment block (the Ollama backend's address from config), `planning/07` §3 and §10, and `planning/05` §5.1.
 >
+> **Amended 2026-12-06 (his, the calendar check, no decision here changes):** the rule's date moves from Monday 12/28
+> to **Monday 2027-01-04**, and "Part 2 can start by 12/29" reads "by 01/05". Where this doc says 12/28, read
+> 2027-01-04 (`planning/05` §5.1).
+>
 > **The sixth scope doc of the series.** Phases 5-7 follow, one at a time, then the calendar check.
 
 ## What this phase is for

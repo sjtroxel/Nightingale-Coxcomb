@@ -188,7 +188,9 @@ sickle cell disease or cystic fibrosis, same reader and tone); the fine-tuned ar
   each trial in its own words, with an explanation or a note that none is available (`08` H1); reading level measured.
 - A methods page from which a skeptical reader can re-run every arm from the published inputs.
 - Total spend at or under $30.
-- Target date about 2027-01-03, with builds held to about a quarter of the week alongside other work.
+- Target date about 2027-01-03, with builds held to about a quarter of the week alongside other work. *Patched
+  2026-12-06 (his, the calendar check):* target **2027-01-17**; the quarter-week pace was never consistent with
+  Horizon Compact's measured pace, and the calendar is now a rough sketch reported against each session (`05` §5.1).
 
 ## 9. Open decisions (his) and open checks (Claude's, live sources only)
 

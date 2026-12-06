@@ -27,6 +27,11 @@
   score.
 - **Patched 2026-12-06 (his, Phase 6 scope doc decisions 3 and 4):** §5's Phase 6 row, the site is deployed once,
   complete, at the phase's close, and "re-run every arm" is shown by three checks.
+- **Patched 2026-12-06 (Phase 7 scope doc finding 1, a correction):** §5's Phase 7 row, ClinicalTrials.gov's terms
+  moved to Phase 5 and NCI's policy to Phase 6 (both already patched in `09` §4); the launch checks and `noindex` named.
+- **Patched 2026-12-06 (his, the calendar check, `docs/phases/calendar-check.md`):** §5.1, the target moves to Sunday
+  2027-01-17 with the full scope planned; a new six-week table; arm 5's rule moves to Monday 2027-01-04; Phase 1 goes
+  before Phase 1.5; §8 item 2 re-decided. The calendar is a rough sketch, reported against each session.
 - **Patched 2026-12-03 (publishability, before the public repo):** §5.1 one personal aside removed; §8 a quote of his reply
   removed (the decision stands).
 - **Read after:** `04-RISK-REGISTER`. **Read before:** `06-READER-DESIGN-AND-VOCABULARY`.
@@ -225,7 +230,7 @@ than after them. Phase 5 starts once `06` is written.
 | **4. The fine-tuned arm** (the cut line) | v0.4 | The teacher confirmed by a live check and a 20-call timing run on a rented GPU, TREC only: **the dense Qwen3.5-27B by default** (§5.2, `08` H4); teacher calls run several at a time and sampled stratified by TREC's relevance labels (`07` §10, `08` M12); the toy end-to-end run: about 50 examples to an adapter that loads in Ollama and answers (`04` §2.2); teacher answers, as many calls as the cap buys; bf16 LoRA training with a held-out TREC slice; the export on the rented machine (§4.5); the arm scored on the test set **once**; the teacher's own test score as a reference result, and the teacher-beats-base rule applied (`07` §10, item 7) | Arm 5 scored under the tag, or **cut on the date in §5.1** and moved to v1.1; the GPU provider's balance and dashboard checked last (`04` §2.5) | about $4.30 / $8.00 (`03`'s lines 3-4 kept as the estimate; now all GPU time, unmeasured, re-priced in this phase) |
 | **5. The demo** (second track) | v0.5 | Four or five stories, his wording for anything a reader sees (`06` §6); a dated ClinicalTrials.gov snapshot; hard rules in code with tests (`04` §3.7), recruiting read from US sites' own status and location shown, never used to set a trial aside (`02` §2.6, `08` M9); **the published trial-selection rule: a seeded sample of up to 8 per story** (`08` H3); the splitter, keeping group headings, scored against NIH's split trials and tested on real pediatric records with groups (`04` §3.3, `08` M7); prompts developed on Haiku 5.5; the judgment checks before any explanation is written (quote, evidence for "doesn't stand in the way", `08` H2), timing rules marked (`08` M8), then the label-match and reading-level checks (`04` §3.2); one or two Sonnet 5.5 builds | Every rule of every judged trial is shown, with its explanation or with "no explanation is available" (`08` H1); every record has passed or is marked; every story's trials are set aside with reasons, sampled by the rule, or judged rule by rule; a person has read every explanation shown, or the published sample is fixed (`04` §3.2) | $5.60 / $5.50 (two Sonnet builds fit the cap only if the first costs $2.50 or less, `03` §4) |
 | **6. The site** | v0.6 | `06`'s family-first site: home, the stories, each trial's rule-by-rule view, then results and methods one click away; the notice on every page (`04` §3.1); the independence statement (`04` §5.3); the snapshot date and live links (`04` §3.4) | A person has read every page a visitor can reach (`04` §3.1); the methods page lets a skeptical reader re-run every arm from published inputs (*patched 2026-12-06, his, Phase 6 scope doc decisions 3 and 4:* shown by three checks: re-scoring in CI from the committed raw replies, failing on any difference; request reconstruction by a fresh session, byte for byte, with no model call; and a test that every rule in the demo's records is on its page. The site is built and previewed locally and deployed once, complete, at the close, still `noindex`) | $0 |
-| **7. Write-up and launch** | v1.0 | **A pre-launch outside review** of the finished site, results and README by another vendor's model, with its claims verified (added 2026-12-02, his yes; Horizon Compact never got one); README and launch post (his prose, `00` §10), the plain-English write-up, the standing reply for families (`04` §3.5), ClinicalTrials.gov's current terms read (`01` §3), a definition-of-done audit against `00` §8, published in the repo as Horizon Compact's was | The outside review's findings each fixed or answered; every item in `00` §8 checked with evidence, partial passes marked partial; total spend at or under $30 | $1.00 / $1.25, **inside the $30** (*patched 2026-12-03, `08` §5 item 3*; the review script gives the answer its own room, `08` §6) |
+| **7. Write-up and launch** | v1.0 | **A pre-launch outside review** of the finished site, results and README by another vendor's model, with its claims verified (added 2026-12-02, his yes; Horizon Compact never got one); README and launch post (his prose, `00` §10), the plain-English write-up, the standing reply for families (`04` §3.5), ClinicalTrials.gov's current terms read (`01` §3) (*patched 2026-12-06, Phase 7 scope doc finding 1:* **not here**: read in Phase 5, before any trial text is committed; NCI's reuse policy in Phase 6; this phase instead runs **the launch checks**: the help services re-checked within a week of launch, Vercel's free-tier terms, what a search result shows for each page type, and the outside review's findings resolved, **then `noindex` off**), a definition-of-done audit against `00` §8, published in the repo as Horizon Compact's was | The outside review's findings each fixed or answered; every item in `00` §8 checked with evidence, partial passes marked partial; total spend at or under $30 | $1.00 / $1.25, **inside the $30** (*patched 2026-12-03, `08` §5 item 3*; the review script gives the answer its own room, `08` §6) |
 
 **Total: about $21.35 central, caps $29.97**, including the $0.97 already spent on `08` (`03` §4, patched 2026-12-03),
 inside the $30 limit, with the same honest reading as `03` §4: it fits, with 3 cents of margin at the caps, and the
@@ -233,6 +238,25 @@ pilot decides which version is real. (Line 3 and line 4 of `03` §4 now both pay
 because the teacher is an open model; their caps are kept and pooled, $8 for the phase.)
 
 ### 5.1 The calendar
+
+**Patched 2026-12-06 (his, the calendar check, `docs/phases/calendar-check.md` decisions 1-3): this calendar
+replaces the one below, which is kept as the record.** The check estimated v1.0 at about 35 to 50 days from 12/07 at
+Horizon Compact's measured pace (about 2027-01-10 to 01-25), so 2027-01-03 held only at the fast end of every
+estimate and without arm 5. **Target v1.0 Sunday 2027-01-17, all five arms and four stories planned,** the cut list
+(§5.3) kept as the levers at the 12/17 re-plan and the arm-5 rule. **Phase 1 before Phase 1.5.** No days off are
+assumed. His framing: a rough sketch of expectations; outpacing it is welcome, falling behind it is acceptable, and
+each session reports where the build stands against it.
+
+| Week | Dates | Benchmark track | Demo track |
+|---|---|---|---|
+| 1 | 12/07-12/13 | Phase 1 (IMPLEMENTATION, build); Phase 1.5 begins | Phase 5 Part A once Punkt is pinned: ClinicalTrials.gov's terms, the fact sheets |
+| 2 | 12/14-12/20 | Phase 1.5 closes; Phase 2 (export first, timeboxed); **re-plan Thursday 12/17** | Part A: stories drafted and edited by him, snapshot, hard rules, splitter |
+| 3 | 12/21-12/27 | Phase 2.5 (pilot, `07` filled, review, lock, `eval-v1`); Phase 4 Part 1 once the export works | Part A closes; Part B prompts on Haiku 5.5 |
+| 4 | 12/28-01/03 | Phase 3 (batches wait; the base arm overnight); Phase 4's timing run | Part B: the Sonnet build, checks, his read of the explanations; Phase 6 shell and previews on made-up records |
+| 5 | 01/04-01/10 | **Arm 5's rule Monday 01/04**; Phase 4 Part 2 if kept | Phase 6 Part A on the real records; Part B once Phase 3 (and 4) close |
+| 6 | 01/11-01/17 | Phase 6 closes, deployed once; Phase 7; **v1.0** | (the post's date is his) |
+
+*The calendar as written 2026-12-02, kept as the record:*
 
 Today is Wednesday 2026-12-02. The weeks run Monday to Sunday. Builds take about a quarter of each week alongside the
 search (`00` §8), and the last two weeks cross Christmas and New Year.
@@ -262,7 +286,8 @@ week, so they may themselves push Phase 1 into week 2; that is the first thing t
 **Why 12/28 for the arm-5 decision:** the training and the export need about two evenings, and the site and the
 launch need the last week's remaining time. Deciding on the 28th leaves enough time for either outcome.
 
-**The 12/28 rule** (*patched 2026-12-06, his, Phase 4 scope doc decision 2*; by then arms 1-4 are likely scored, so
+**The 12/28 rule** (*re-dated 2026-12-06 by the calendar check: it now runs on **Monday 2027-01-04**, and "by 12/29"
+reads "by 01/05"; the conditions are unchanged*) (*patched 2026-12-06, his, Phase 4 scope doc decision 2*; by then arms 1-4 are likely scored, so
 the decision reads no score): arm 5 is kept only if every one of these is true on Monday 12/28, each shown by a
 recorded fact: Phase 2's export worked; the toy run passed (an adapter exported by Phase 2's path loads in Ollama
 on the laptop and its reply to a TREC call parses); the teacher's timing run produced valid answers and the sample-size
@@ -354,6 +379,8 @@ which is why §2 exists.
    the training, so they are packaged the same way. It costs one extra export step and nothing else.
 2. **The date.** *Recommended: keep 2027-01-03 as the target, use the cut list at the 12/17 re-plan, and expect arm 5 in
    v1.1.* The alternative is to keep all five arms in v1.0 and let the date move, likely into mid-January.
+   **Re-decided 2026-12-06 (his, the calendar check decision 1):** target Sunday 2027-01-17, the full scope planned,
+   the cut list kept as the levers (§5.1).
 3. **Two tracks:** the demo is built while the benchmark waits (§5). *Recommended: yes.* The alternative, one track,
    adds about a week.
 4. **The three-story cut line** (`04` §8, provisionally yes), confirmed at the 12/17 re-plan, not now.
@@ -385,5 +412,6 @@ repo public from day one, the extra noise runs deferred to the pilot.
   a cut list that never touches the tag, the alignment check or the reader protections.
 - **Each phase keeps its three layers** (scope, IMPLEMENTATION, a short plain-English explanation), as both earlier
   projects did and the `start-a-phase` skill requires.
-- **The likely v1.0 on 2027-01-03 is four arms and the demo**, with arm 5 in v1.1. That is a complete project, and
+- **The likely v1.0 on 2027-01-03 is four arms and the demo**, with arm 5 in v1.1 (*superseded 2026-12-06 by the
+  calendar check: target 2027-01-17, the full scope planned, §5.1*). That is a complete project, and
   saying so now is what keeps the last week from turning into a scramble.

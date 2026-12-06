@@ -13,6 +13,8 @@
   order and no label tally or sort on any family page, a link-preview image carrying the notice, illustration offered
   in the home page's previews and first to cut; §8.3, the site built and previewed locally and deployed once,
   complete; §10, the results page's sentences and the trial card's fixed strings.
+- **Patched 2026-12-06 (his, Phase 7 scope doc decision 1):** §10, the plain-English write-up, the release notes and
+  the audit are Claude-drafted and reviewed by him, the write-up carrying his disclosure line.
 - **Read after:** `05-EVOLUTION-PLAN`. **Read before:** `07-EVAL-SPEC`.
 - **What it settles:** who reads the site and what each needs first; the tone; the words used and the words never
   used; how the patient stories are made; what every surface may claim; the visual direction; the reading-level
@@ -273,6 +275,10 @@ poorly. So a formula is a guardrail, not proof that a page is clear.
   card's fixed strings** ("The trial is looking for children who...", "The trial can't include children who...", the
   standing question, "no explanation is available for this rule") **are his**, since they are the site's voice on
   the page families read most.
+- *Patched 2026-12-06 (his, Phase 7 scope doc decision 1):* **the project-level plain-English write-up and the
+  release notes** are drafted by Claude and reviewed by him, like the phase docs; the write-up says at its top, in his
+  words, that it was drafted with Claude. **The definition-of-done audit** is Claude-drafted and reviewed by him: a
+  record, not prose a reader takes as his. The README, launch post, repo card and standing reply stay his.
 - **Quoted, not written:** term definitions from NCI's dictionary (§4.3), and every trial rule, from ClinicalTrials.gov.
 - **Written by the model, and labeled as such:** the per-rule explanations. They are the product's output, shown with
   the label in §5 and checked as `04` §3.2 says.

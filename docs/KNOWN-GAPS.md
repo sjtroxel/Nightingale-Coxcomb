@@ -2,9 +2,30 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-06 ~1:10 PM (SCOPE DOCS 1-6 APPROVED; PHASE 6'S NOT YET COMMITTED; NEXT, PHASE 7'S)
+## START HERE — where things stood, 2026-12-06 ~1:45 PM (HANDOFF: SCOPE DOCS AND CALENDAR DONE; PHASE 1 IMPLEMENTATION DOC DRAFTED, AWAITING HIS APPROVAL)
 
-> **Eight scope docs exist (two splits added 1.5 and 2.5)** (both his, 2026-12-06; `planning/05`'s status line and `ROADMAP.md` §3):
+> **Start the next session here.** Read, in order: this block; **`docs/phases/phase-1-walking-skeleton-IMPLEMENTATION.md`**
+> (DRAFT, written 2026-12-06 ~1:40 PM; **three decisions for him in §14**: D1 the SDK `anthropic` 2.17.0 on API version
+> `2026-10-21`, D2 the skeleton's effort `medium` and `max_tokens` 8,000, D3 every request body saved; each with a
+> recommendation); the scope doc it implements, `phase-1-walking-skeleton.md`, with its amendment block items 1-10.
+> **On his approval, build from §11 step 1.** Steps 9 and 10 (the first paid calls) are his, in his own terminal,
+> never through Claude Code. Nothing in the doc is built yet; no Phase 1 code exists.
+>
+> **Report where the build stands against the calendar every session** (his, 2026-12-06: "if we end up outpacing the
+> calendar that's great and if we don't that's okay just keep me apprised"). The calendar is `planning/05` §5.1 as
+> patched by **the calendar check** (`docs/phases/calendar-check.md`, approved 2026-12-06): **target v1.0 Sunday
+> 2027-01-17**, the full scope planned, **Phase 1 then Phase 1.5 in week 1 (12/07-12/13)**, Phase 5 Part A from
+> week 1 once Punkt is pinned, re-plan Thursday 12/17, **arm 5's rule Monday 2027-01-04**. **Dates in the scope docs
+> written before the check (12/28, "week 4", 2027-01-03) read through `planning/05` §5.1 as patched;** only the
+> Phase 4 doc carries an amendment line for it. As of this handoff: Phase 0 and every scope doc are done in week 0,
+> four or five days ahead of the plan's own calendar; $0 spent since Phase 0 ($0.97 total, the `08` review).
+>
+> **Uncommitted at handoff** (his choice to delay the commit): the Phase 7 scope doc and its patches (`05`, `06` §10,
+> `04` §3.5, the Phase 2.5 amendment); the calendar check and its patches (`05` §5.1 and §8, `00` §8, `04` §6.1, `09`
+> §6.3, `ROADMAP.md`, the Phase 4 amendment); the Phase 1 IMPLEMENTATION doc; this block. `make check` was green on
+> them. One commit covers them all, or two (Phase 7; the calendar and Phase 1's doc), his call.
+
+> **Nine scope docs exist, every phase's (two splits added 1.5 and 2.5)** (both his, 2026-12-06; `planning/05`'s status line and `ROADMAP.md` §3):
 > - `docs/phases/phase-1-walking-skeleton.md`: **approved** (the run path; committed `4973da1`);
 > - `docs/phases/phase-1.5-score-and-publish.md`: **approved** (the scorer, the 0.873 check, the first page;
 >   committed `4973da1`);
@@ -35,15 +56,24 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >   byte for byte by a fresh session, a completeness test that every rule is on its page); the results sentences
 >   Claude-drafted from `06` §5's templates and approved by him word for word, the card's fixed strings his; a
 >   link-preview image carrying the notice, a cold read, his illustration idea in the previews and first to cut;
->   NCI's reuse policy re-read before the first quoted definition is committed. **Not yet committed.**
+>   NCI's reuse policy re-read before the first quoted definition is committed. Committed `44098b2`.
+> - `docs/phases/phase-7-writeup-and-launch.md`: **approved** (all six as recommended), **written to be re-scoped**
+>   when the phase starts (results, cuts, the reviewer model and its price, model retirement dates, launch timing).
+>   README, post, repo card and standing reply his words; the write-up, release notes and audit Claude-drafted and
+>   reviewed by him; **order: README, write-up, audit, then the outside review, fixes, the launch checks, `noindex`
+>   off, the v1.0 tag, the post last**; the review reads the own-voice pages in full and a seeded sample of trial pages,
+>   inside what is left of line 7 (at least $1.00, his OpenRouter balance); README numbers tested and claims cited to
+>   the audit; **GitHub issues behind a form that asks for no child's details**; dated after-launch reminders (the
+>   snapshot at six months: a paid rebuild or a free "archived" notice, the notice by default; model retirement; the
+>   project key revoked; balances recorded). **Not yet committed.**
 >
 > Phases 1, 1.5, 2.5, 3 and 5 carry dated **amendment blocks** (2026-12-06) listing what later phases need from their code,
 > so those builds are not redone. **Planning patched 2026-12-06** for every decision made so far (`03` §4 lines 1 and
 > 7, §4.1, §4.2, §5; `05` status, §2, §3.1 and §5's Phase 3 row and §5.1; `07` §3, §5, §6.1-§6.3, §10, §14; `06` §6.3, §10-§12, §14; `04`
-> §3.2; `09` §4; *from Phase 6:* `06` §7, §8.3, §10; `05` status and §5's Phase 6 row; `09` §4's NCI row). **Committed and
-> pushed:** `4973da1` (1, 1.5), `2446dda` (2, 2.5), `a6d7f20` (3), `5b4b455` (4, 5). **Not yet committed:** the
-> Phase 6 doc and its patches and amendments, plus the README, `DATA-LICENSES.md` and START HERE edits made after
-> `5b4b455`.
+> §3.2; `09` §4; *from Phase 6:* `06` §7, §8.3, §10; `05` status and §5's Phase 6 row; `09` §4's NCI row; *from Phase 7:* `05` status and §5's Phase 7 row (a correction); `06`
+> §10; `04` §3.5; the Phase 2.5 amendment). **Committed and
+> pushed:** `4973da1` (1, 1.5), `2446dda` (2, 2.5), `a6d7f20` (3), `5b4b455` (4, 5), `44098b2` (6, with the README and
+> `DATA-LICENSES.md` status edits). **Not yet committed:** the Phase 7 doc and its patches and amendment.
 >
 > **Closed while scoping:** the keyless `ant` sign-in is not used (Claude Code can fall back to it and bill the
 > project); no API reports the prepaid balance; prices checked live 2026-12-06 match `03`; the host has 15.7 GB of RAM
@@ -56,23 +86,11 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > patches and add amendment blocks to earlier phase docs for anything a later phase needs from their code. **Run hooks
 > on named files only, never the whole `docs/planning/` folder** (a fixer once touched `08b`, the raw review record).
 >
-> **Next, in order** (`planning/05` §5): **the scope doc for Phase 7**, then **the calendar
-> check**, then the first IMPLEMENTATION doc and build. No code for any phase before every scope doc is approved.
+> **Next, in order:** his approval of the Phase 1 IMPLEMENTATION doc (and D1-D3), then its build, step by step, his
+> commits after each `make check`; then Phase 1.5's IMPLEMENTATION doc.
 >
-> **Carried into the scope docs:**
-> - **Phase 7:** removing `noindex` after every page is read; the help services' details re-checked within a week of
->   launch; Vercel's free-tier terms. **`planning/05` §5's Phase 7 row still lists "ClinicalTrials.gov's current terms
->   read"**, which Phase 5 decision 3 moved (patched in `09` §4 only); NCI's policy moved to Phase 6. The Phase 7 scope
->   doc patches that row. The outside review reads the deployed `noindex` site (Phase 6 decision 3).
-> - **The calendar check:** two splits (1.5, 2.5); **Phase 1.5 roughly doubled** (it now builds the whole analysis,
->   Phase 3 decision 1) but is free, offline and does not depend on Phase 1; Phases 4 and 5 each have two
->   IMPLEMENTATION docs; Phase 5 Part A needs no model and can start early; the pilot needs only Phase 1. **Phase 6 has
->   two IMPLEMENTATION docs too, and Horizon Compact's site took about two weeks of calendar** (its Phase 6
->   IMPLEMENTATION doc approved 11/09, the cold read done 11/19, v1.0 11/25), against a share of week 4 here (Phase 6
->   finding 11); its shell and previews can start early on made-up records. Read these before ordering the weeks.
->
-> **Calendar** (`planning/05` §5.1): week 1 is 12/07-12/13. Two splits added two scope docs. Halfway re-plan Thursday
-> 12/17. Arm-5 cut-or-keep Monday 12/28, by rule (no score read). Target v1.0 about 2027-01-03.
+> **What the calendar check read** is in `docs/phases/calendar-check.md` §2-§3 (the splits, Horizon Compact's
+> measured phase lengths, the estimate of 35 to 50 days from 12/07).
 
 ## 2026-12-05 ~3:45 PM — Phase 0 closed (the START HERE block as it stood)
 

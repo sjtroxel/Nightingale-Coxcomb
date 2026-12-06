@@ -23,6 +23,11 @@
 > and arm 5's run are official only against the lock and the addendum together. The locked `07` carries the Phase 4
 > patches to §3 and §10.
 >
+> **Amended 2026-12-06, after the Phase 7 scope doc (no decision here changes):** the review script (Delivers 5) takes
+> **its brief, its input files and its cap as parameters**, with the test call, the split reasoning budget, the
+> printed worst case, the typed yes and the refusal to save an empty reply built in, so Phase 7's pre-launch review
+> reuses it unchanged with the rest of line 7 (Phase 7 decision 3).
+>
 > **Phase 2.5 is the second half of `planning/05`'s Phase 2.** Its IMPLEMENTATION doc is written and approved
 > immediately before it is built.
 
