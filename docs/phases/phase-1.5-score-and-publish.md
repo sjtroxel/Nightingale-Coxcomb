@@ -9,6 +9,18 @@
 > doc before the split (2026-12-06, his): **how CI gets the label file** (that doc's decision 6) and **how the first public
 > page is shown** (its decision 8). They are built here and not re-opened.
 >
+> **Amended 2026-12-06, after the Phase 2 and 2.5 scope docs (no decision here changes).** What those phases need
+> from this one's code, written in now so its build does not have to be redone:
+> 1. **The label reader, the code that applies the exclusion list (and, from Phase 2, the alignment map), the scorer
+>    and the interval code are the instrument,** kept in their own modules apart from the page and the `make` targets,
+>    so Phase 2.5's lock can hash exactly them (Phase 2.5 decision 2).
+> 2. **The label reader serves the scoring path only,** which never loads a patient note (Delivers 1). Phase 2's
+>    label-blind alignment tool reads the criterion-text columns and never a label; its test-set builder reads the
+>    numbered notes (Phase 2 decisions 2 and 3). Three narrow readers, each with a test that it reads only its own
+>    columns.
+> 3. **The exclusion list's format carries a reason and a source for each row,** so Phase 2's second version adds the
+>    alignment review's exclusions without a format change.
+>
 > **Phase 1.5 is the scoring and publishing half of `planning/05`'s Phase 1.** Both halves are done before Phase 2's
 > code starts. Its IMPLEMENTATION doc is written and approved immediately before it is built.
 

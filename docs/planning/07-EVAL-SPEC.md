@@ -17,6 +17,14 @@
 - **Patched 2026-12-04 (his, Phase 0 scope doc decision 5):** §14 the prompt file's path is `benchmark/prompts/`.
 - **Patched 2026-12-06 (his, Phase 1 scope doc decision 5):** §5 no fallback for any arm, and the answering model is
   checked; §6.1 a refusal counts as wrong, as its own kind; §6.3 the kinds listed.
+- **Patched 2026-12-06 (his, Phase 2 scope doc decisions 3-6 and finding 10):** §5 the test notes' numbering, the
+  model IDs (the 5.5 IDs carry no date), the proposed effort level; §14 a review before the lock, the lock file, and
+  the tag made checkable from outside.
+- **Patched 2026-12-06 (his, Phase 2 scope doc decision 4 as amended, Phase 2.5 scope doc decisions 1-3):** §5 no
+  `low` effort, the pilot at `medium` and `high`, the level and `max_tokens` by rules written before the pilot; §14
+  the frozen set gains the label reader and the code that applies the alignment map and exclusion list, official runs
+  are accepted from any commit whose frozen files match the lock, run-code fixes are logged, and official scoring runs
+  from a checkout of the tag.
 - **Patched 2026-12-03 (publishability, before the public repo):** §15 a quote of his reply removed (the decisions stand).
 - **Read after:** `06`. **Read before:** `09`. **Owner of:** `04` §1.1-§1.8 and §2.3-§2.4.
 - **Why this doc exists:** it fixes, before any official run, every choice that could otherwise be made after seeing a
@@ -115,10 +123,10 @@ settings file, so anyone re-running gets the same draw.
 
 | setting | value | notes |
 |---|---|---|
-| Prompt | NIH's matching prompt, verbatim from `trialgpt_matching/TrialGPT.py` at commit `1b3242c`, with the consent sentence `run_matching.py` appends (`01` §2) | file `prompts/matching-v1`, hashed; one call per trial for inclusion and one for exclusion; NIH's criterion numbering |
-| Claude arms: model IDs | Opus 5.5, Sonnet 5.5, Haiku 5.5: exact dated IDs recorded at tag time | Message Batches API |
-| Claude arms: effort | **TBD-PILOT**, one value for all three | `03` §5 |
-| Claude arms: `max_tokens` | **TBD-PILOT**: the pilot's largest reply plus headroom | `03` §3.1; checked under `03` §4.1's two-check rule, so it is not capped by line 2's worst case (*`09` F1*) |
+| Prompt | NIH's matching prompt, verbatim from `trialgpt_matching/TrialGPT.py` at commit `1b3242c`, with the consent sentence `run_matching.py` appends (`01` §2) | file `prompts/matching-v1`, hashed; one call per trial for inclusion and one for exclusion; NIH's criterion numbering. *Patched 2026-12-06 (Phase 2 scope doc decision 3):* **test notes are numbered as the label file numbers them** (the numbering the physicians' evidence refers to), each note where an nltk re-split disagrees recorded; TREC notes are numbered by nltk, as NIH's pipeline does |
+| Claude arms: model IDs | Opus 5.5, Sonnet 5.5, Haiku 5.5: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, recorded at tag time with the Models API's record of each, and the model every reply reports (*patched 2026-12-06*: this said "exact dated IDs"; the 5.5 IDs carry no date) | Message Batches API |
+| Claude arms: effort | **TBD-PILOT**, one value for all three: **`high` if it passes both tests at the pilot (no more than one of its 15 replies cut off at 7,500 tokens; line 2's projection, as `03` §4.1 computes it, at or under $13.00), else `medium` if it passes them; never `low` unless he chooses it** (*patched 2026-12-06*, his: "I've heard bad things about low"; Phase 2 decision 4 as amended, Phase 2.5 decision 1). The pilot runs `medium` and `high` | `03` §5 |
+| Claude arms: `max_tokens` | **TBD-PILOT**: the pilot's largest thinking at the chosen level, plus its largest visible tokens per criterion times the test set's largest criterion count, plus 50%, rounded up to the next 500 (*patched 2026-12-06*, Phase 2.5 decision 3: this said "the pilot's largest reply plus headroom", which sizes the cap on TREC calls with far fewer criteria than the test set's largest) | `03` §3.1; checked under `03` §4.1's two-check rule, so it is not capped by line 2's worst case (*`09` F1*) |
 | Claude arms: other sampling | the API's defaults, recorded | NIH used temperature 0 for GPT-4; thinking models may not allow it, so it is not forced |
 | Local arms: model | **TBD-BAKEOFF** (recommended Qwen3.5-4B, `01` §4) | publisher's weights, exported to GGUF `q4_k_m` by one path for both arms (`05` §4.5) |
 | Local arms: context size | **TBD-BAKEOFF**: largest test prompt plus its answer, with headroom | the same for both arms; truncation check on every call (`04` §1.5) |
@@ -336,14 +344,26 @@ re-score them.
 ## 14. The tag
 
 **Before the tag:** every TBD in this file filled from the Phase 2 runs, each with the run it came from; the alignment
-map and exclusion list frozen; the settings file written.
+map and exclusion list frozen; the settings file written. *Patched 2026-12-06 (his, Phase 2 scope doc decisions 5 and
+6):* **a review by another vendor's model** of the filled file, the settings file and the pilot's summary, capped at
+$0.25 from `03` §4 line 7, each finding fixed or answered before the lock; **his read** of the filled file; then **a
+committed lock file** holding the hashes below, and the tag made checkable from outside: **a tag protection rule**
+so `eval-*` tags cannot be moved or deleted, **a copy of the commit in Software Heritage's public archive**, and **a
+GitHub release**, every value written to a tag record (Horizon Compact's Phase 3.5 practice).
 
 **The tag `eval-v1`** records the SHA-256 of: this file, `benchmark/prompts/matching-v1`, the frozen test set (`05` §4.2), the
 alignment map, the exclusion list, the settings file, and **the instrument's source: the code that builds each
 request from the prompt file, the parser, the scorer and the interval code** (*patched 2026-12-03, `08` §8, A3*:
 this listed the scorer alone; Horizon Compact learned mid-build, in its 2026-10-09 patch, that the prompt frame and
-the parsing and failure rules decide results as much as the scorer does, and froze them too). **Official runs run
-from a checkout of the tag.** The runner refuses an official run whose hashes do not match (`05` §3.1).
+the parsing and failure rules decide results as much as the scorer does, and froze them too), **and the label reader
+and the code that applies the alignment map and the exclusion list** (*patched 2026-12-06, Phase 2.5 decision 2*:
+they decide which judgments are counted as much as the scorer does). **An official run is accepted from any commit
+whose frozen files match the lock,** and every reply records its commit and the lock's hash; **a fix to run code**
+(calling a model, Batch polling, retrying a transport failure, storing a reply) after the tag is logged in the
+deviations section with its effect on the runs, since it cannot choose an answer; **the official scoring runs only
+from a checkout of the tag.** (*Patched 2026-12-06, Phase 2.5 decision 2*: this said "official runs run from a
+checkout of the tag", stricter than Horizon Compact's practice, which froze the analysis to the tag and logged
+run-code fixes.) The runner refuses an official run whose hashes do not match (`05` §3.1).
 
 **After the tag, a change is allowed only to fix a bug that affects every arm the same way** (for example, a parsing
 bug), and then: it is logged in a **deviations** section at the end of this file with its date and reason; every arm

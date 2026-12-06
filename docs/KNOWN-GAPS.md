@@ -2,37 +2,41 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-06 ~9:15 AM (PHASE 1 SPLIT; SCOPE DOCS 1 AND 1.5 APPROVED; NEXT, PHASE 2'S)
+## START HERE — where things stood, 2026-12-06 ~10:15 AM (SCOPE DOCS 1, 1.5, 2, 2.5 APPROVED; NEXT, PHASE 3'S)
 
-> **Phase 1 is split** (his, 2026-12-06): **Phase 1 `walking-skeleton`** (the run path) and **Phase 1.5
-> `score-and-publish`** (the scorer, the 0.873 check, the first page). Both scope docs are **approved** (his, 2026-12-06):
-> `docs/phases/phase-1-walking-skeleton.md` (all eight decisions made 2026-12-06) and
-> `docs/phases/phase-1.5-score-and-publish.md` (both decisions as recommended: he deploys by hand with the Vercel CLI;
-> a first word check over the page's own text starts in 1.5). Recorded in `planning/05`'s status line and `ROADMAP.md` §3.
+> **Four scope docs exist, from two splits** (both his, 2026-12-06; `planning/05`'s status line and `ROADMAP.md` §3):
+> - `docs/phases/phase-1-walking-skeleton.md`: **approved** (the run path; committed `4973da1`);
+> - `docs/phases/phase-1.5-score-and-publish.md`: **approved** (the scorer, the 0.873 check, the first page;
+>   committed `4973da1`);
+> - `docs/phases/phase-2-test-set-and-local-model.md`: **approved** (all seven decisions as recommended);
+> - `docs/phases/phase-2.5-pilot-and-tag.md`: **approved**. **No `low` effort** (his: "I've heard bad things about
+>   low"): the pilot runs `medium` and `high`, and the official level is `high` if it passes both tests written before
+>   the pilot, else `medium`; the lock freezes the instrument including the label reader, official runs are accepted
+>   from any commit whose frozen files match it, and official scoring runs from a checkout of the tag; `max_tokens` is
+>   sized for the test set's largest call.
 >
-> **Planning patched 2026-12-06** (his decisions on the Phase 1 doc): `planning/03` §4 line 1 is "skeleton and pilot",
-> cap unchanged; `planning/03` §4.1 the balance is read now and then (a fresh reading when the last is over 7 days old
-> or a batch's worst case is over half the balance); `planning/07` §5 no fallback for any arm, §6.1 and §6.3 a refusal
-> counts as wrong, as its own kind.
+> Phases 1 and 1.5 carry a dated **amendment block** (2026-12-06) listing what Phases 2 and 2.5 need from their code,
+> so those builds are not redone. **Planning patched 2026-12-06** for every decision made so far (`03` §4 lines 1 and
+> 7, §4.1, §4.2, §5; `05` status, §2 and §3.1; `07` §5, §6.1, §6.3, §14). **The Phase 2 and 2.5 docs and these
+> patches are not yet committed.**
 >
-> **Closed by the Phase 1 scope doc:** the keyless `ant` sign-in works, but it is **not used** here (Claude Code can
-> fall back to it and bill the project); the key is typed into the runner's hidden prompt before each paid run. No API
-> reports the prepaid balance; the ledger and his Console readings are the source. Prices checked live 2026-12-06 match
-> `planning/03`.
+> **Closed while scoping:** the keyless `ant` sign-in is not used (Claude Code can fall back to it and bill the
+> project); no API reports the prepaid balance; prices checked live 2026-12-06 match `03`; the host has 15.7 GB of RAM
+> (the export likely needs no rental); NIH's `trial_info.json` is live (1,172,415,692 bytes, 2024-05-28).
 >
-> **Next, in order** (`planning/05` §5): **the scope docs for Phases 2-7, one at a time**, then **the calendar check** (it may order Phases 1 and 1.5 either way; 1.5 does not depend on 1), then the
-> first IMPLEMENTATION doc and build. No Phase 1 or 1.5 code before every scope doc is approved.
+> **Next, in order** (`planning/05` §5): **the scope docs for Phases 3-7, one at a time**, then **the calendar check**, then the first IMPLEMENTATION doc and build. No code for any phase before every
+> scope doc is approved.
 >
 > **Carried into the scope docs:**
-> - **Phase 2:** whether the 210 test prompts use the label file's own numbered notes or an nltk re-split (Phase 1
->   finding 6); whether the API reports thinking tokens separately, which the pilot needs (Phase 1's saved `usage`
->   objects will show).
-> - **Phase 2 or 3:** the $10.85 balance will not cover every Anthropic line; the runner says when a batch's worst case
->   needs a top-up, never past $19.78.
+> - **Phase 3:** the balance will not cover every Anthropic line (the official Opus batch always asks for a fresh
+>   balance reading, and may need a top-up, never past $19.78); model IDs re-checked before the first official batch;
+>   the memorization probe and the extra Haiku runs; official scoring from a checkout of the tag.
+> - **Phase 4:** arm 5's teacher sample and training settings as a dated, hashed addendum before training, never a
+>   change to `eval-v1` (Phase 2.5 finding 7); the export path Phase 2 settles is the one used on the rented machine.
 > - **Phase 7:** ClinicalTrials.gov's current terms (`DATA-LICENSES.md`); removing `noindex` after every page is read.
 >
-> **Calendar** (`planning/05` §5.1): week 1 is 12/07-12/13 (the scope docs, the calendar check, Phase 1). The split
-> added one scope doc. Halfway re-plan Thursday 12/17. Arm-5 cut-or-keep Monday 12/28. Target v1.0 about 2027-01-03.
+> **Calendar** (`planning/05` §5.1): week 1 is 12/07-12/13. Two splits added two scope docs. Halfway re-plan Thursday
+> 12/17. Arm-5 cut-or-keep Monday 12/28. Target v1.0 about 2027-01-03.
 
 ## 2026-12-05 ~3:45 PM — Phase 0 closed (the START HERE block as it stood)
 

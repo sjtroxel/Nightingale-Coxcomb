@@ -16,6 +16,23 @@
 > made on this doc before the split and are recorded here; decisions 6 and 8 are Phase 1.5's to build. Recorded in
 > `planning/05`'s status line and `docs/ROADMAP.md` §3.
 >
+> **Amended 2026-12-06, after the Phase 2 and 2.5 scope docs (no decision here changes).** What those phases need
+> from this one's code, written in now so its build does not have to be redone:
+> 1. **The request builder takes a note's numbered sentences as input** and does not number them itself, so Phase 2
+>    can give it the label file's numbering for test patients (Phase 2 decision 3) while TREC notes keep nltk's. It
+>    records each call's criterion count (Phase 2 finding 9).
+> 2. **The instrument lives in its own modules:** the request builder and the parser are kept apart from the run code
+>    (backends, Batch polling, retries, storage), so Phase 2.5's lock can hash exactly the instrument (Phase 2.5
+>    decision 2).
+> 3. **The official gate is built to check a lock file of hashes**, which Phase 2.5 writes, not only a tag's name;
+>    until the lock exists it refuses everything (Delivers 8).
+> 4. **Provenance also records the git commit, whether the working tree was clean, and, once it exists, the lock's
+>    hash** (Delivers 4; Phase 2.5 Delivers 9).
+> 5. **The truncation check's reference count** (finding 7): the open model's own tokenizer file, pinned, is weighed
+>    first, because Phase 2 counts the context size with it (Phase 2 finding 5).
+> 6. **`ledger.py`'s names for lines 1 and 7 both change in this build** ("skeleton and pilot"; "outside reviews,
+>    pre-tag and pre-launch", Phase 2 decision 5).
+>
 > **The first of the eight scope docs** (`planning/05` §5, and Phase 1.5's since the split): Phase 1.5's follows, then
 > Phases 2-7, one at a time, then the calendar check, then this phase's IMPLEMENTATION doc, written and approved
 > immediately before the build. No Phase 1 code before all of them are approved.

@@ -16,6 +16,10 @@
   Console takes whole dollars); the starting balance.
 - **Patched 2026-12-06 (his, Phase 1 scope doc decisions 3 and 4):** §4 line 1 also covers the walking skeleton's
   calls, cap unchanged; §4.1 item 3, when the runner asks for a fresh balance reading.
+- **Patched 2026-12-06 (his, Phase 2 scope doc decisions 4 and 5):** §4 line 7 also pays for a small review before
+  `eval-v1` (at most $0.25), cap unchanged; §5 the proposed effort level is `medium`.
+- **Patched 2026-12-06 (his, Phase 2 decision 4 as amended, Phase 2.5 decisions 1 and 3):** no `low` effort; the
+  pilot runs `medium` and `high` on the same calls, the call with the most criteria among them; §4.2 lever 1.
 
 ---
 
@@ -173,7 +177,7 @@ Listed in the order the money is spent. "Cap" is the most this line may spend be
 | 4 | Fine-tune GPU | $3.00 | $5.00 |
 | 5 | Demo prompt development on Haiku 5.5 | $0.50 | $0.50 |
 | 6 | Demo, two Sonnet 5.5 builds | $5.10 | $5.00 |
-| 7 | **Pre-launch outside review** (`05` Phase 7), via OpenRouter | $1.00 | $1.25 |
+| 7 | **Outside reviews, pre-tag and pre-launch**: a review of the filled `07` before `eval-v1` (at most $0.25, Phase 2.5), then the pre-launch review (`05` Phase 7), via OpenRouter | $1.00 | $1.25 |
 | | **Total** | **about $21.35** | **$29.97** |
 
 **What changed on 2026-12-03 (his decision, `08` §5 item 3):** every outside review counts inside the $30, today's
@@ -234,7 +238,8 @@ operation that spends at scale behind a confirmation prompt, from Patchwork's `c
 ### 4.2 Levers if the pilot comes in heavy, cheapest to give up first
 
 1. **Lower effort, the same for all three Claude arms**, set before `07` is tagged. This is the largest lever,
-   and it keeps the arms comparable.
+   and it keeps the arms comparable. *Patched 2026-12-06 (his):* `medium` is the floor; `low` is used only if he
+   chooses it, so this lever is `high` to `medium`, and past that the levers below.
 2. **One Sonnet demo build instead of two:** saves about $2.50.
 3. **A free notebook GPU for the fine-tune:** saves about $3, if one fits.
 4. **A smaller teacher sample** (1,000 calls instead of 3,000): saves about $1. It may weaken the fine-tune.
@@ -249,10 +254,14 @@ the arms' scores incomparable.
 - **What:** NIH's prompt, unchanged, on 10 TREC 2021 calls per Claude arm: **5 at the effort level proposed for the
   official runs and 5 at one level below**, each level's 5 chosen by seed and including the largest prompt in the
   sample (*patched 2026-12-03, `09` F2*: "10 calls ... at two levels" was ambiguous, and either reading failed the
-  runner's check). **No test patient is touched**, so nothing about the test set is seen
+  runner's check). *Patched 2026-12-06 (Phase 2.5 decision 3):* at each level, **the TREC 2021 call with the most
+  criteria plus 4 chosen by seed**, the same 5 at both levels; "largest" means the most criteria, since the reply grows
+  with them. **No test patient is touched**, so nothing about the test set is seen
   before the official runs.
 - **It measures:** input and output tokens as billed, how much of the output is thinking, and whether the replies
-  parse. It does this at the effort level proposed for the official runs, and at one level below.
+  parse. It does this at the effort level proposed for the official runs, and at one level below. *Patched
+  2026-12-06 (his, Phase 2 scope doc decision 4, amended the same day):* **no `low`** (his: "I've heard bad things
+  about low"), so the pilot runs **`medium` and `high`**, and the official level is chosen by `07` §5's rule.
 - **It fixes, before `07` is tagged:** the effort level (one value for all three arms), `max_tokens`, and a
   re-projected line 2 of §4.
 - **Cost:** at most about **$1.19**, with the pilot's `max_tokens` at **7,500** (*patched 2026-12-03, `09` F2*: at 8,000

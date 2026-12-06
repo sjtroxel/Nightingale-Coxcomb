@@ -14,6 +14,12 @@
   spend-checked) and **Phase 1.5 `score-and-publish`** (v0.1.5: the scorer, the 0.873 check, the scorer's own tests,
   the first page). Both are done before Phase 2's code starts. §5's table keeps the original row as the outline; the
   split is recorded in `docs/ROADMAP.md` §3.
+- **Split 2026-12-06 (his, Phase 2 scope doc decision 1):** §5's Phase 2 is now **Phase 2 `test-set-and-local-model`**
+  (v0.2: the test set built, aligned and hashed; the export; the bake-off; the context size) and **Phase 2.5
+  `pilot-and-tag`** (v0.2.5: the pilot, `07` filled, a review, the lock and `eval-v1`). Recorded in `docs/ROADMAP.md` §3.
+- **Patched 2026-12-06 (his, Phase 2 scope doc decision 2):** §2's last row, alignment is reviewed label-blind.
+- **Patched 2026-12-06 (his, Phase 2.5 scope doc decision 2):** §3.1's first row, what the lock freezes and where
+  official runs may run from.
 - **Patched 2026-12-03 (publishability, before the public repo):** §5.1 one personal aside removed; §8 a quote of his reply
   removed (the decision stands).
 - **Read after:** `04-RISK-REGISTER`. **Read before:** `06-READER-DESIGN-AND-VOCABULARY`.
@@ -53,7 +59,7 @@ reveals nothing about any arm.
 | Choosing the open model by trying candidates | Choosing by test score biases that arm | **The bake-off runs on TREC 2021 patients only** (`01` §4), and is judged on fit, speed and valid output, not accuracy |
 | A pilot to set effort and `max_tokens` | It is a run of the official prompt on the official models | **The pilot runs on TREC 2021 calls only** (`03` §5); its settings go into `07` before the tag |
 | Tuning the fine-tune until it scores well | Every re-train after seeing a test score is a forking path | **The fine-tuned arm is scored on the test set once.** Training choices are made on a held-out TREC slice. Any re-train after its test score is seen is published as exploratory |
-| Reading test criteria and labels to check alignment | It shows the answer key, though not any arm's answers | **Allowed and stated:** the author has read the physicians' labels while checking alignment (`04` §1.3), and the methods page says so. No prompt is changed after that review except to fix alignment |
+| Reading test criteria and labels to check alignment | It shows the answer key, though not any arm's answers | **Allowed and stated:** the author has read the physicians' labels while checking alignment (`04` §1.3), and the methods page says so. No prompt is changed after that review except to fix alignment. *Patched 2026-12-06 (his, Phase 2 scope doc decision 2):* **the review is label-blind**: its tool shows criterion texts only, never a consensus or GPT-4 label, so the methods page can say alignment was decided without the answer key in view |
 
 **Why this matters more than any other choice in the plan:** a late build mistake costs a few evenings, but a peek
 before the settings are fixed costs the result its credibility, and that cannot be repaired afterwards. Everything else
@@ -65,7 +71,7 @@ in this plan can be changed later.
 
 | Decision | Why it locks | What "right" means from the start |
 |---|---|---|
-| **No arm sees a test patient before `07` is tagged** (§2) | A score seen early cannot be unseen | The runner refuses an official run unless the `07` tag's hash is in its config; development runs accept TREC patient IDs only. *Patched 2026-12-03 (`08` §8 A3):* the tag freezes the instrument, not only the scorer: the request builder, the parser, the scorer and the interval code (`07` §14), and official runs run from a checkout of the tag, as Horizon Compact's did after its 2026-10-09 patch |
+| **No arm sees a test patient before `07` is tagged** (§2) | A score seen early cannot be unseen | The runner refuses an official run unless the `07` tag's hash is in its config; development runs accept TREC patient IDs only. *Patched 2026-12-03 (`08` §8 A3):* the tag freezes the instrument, not only the scorer: the request builder, the parser, the scorer and the interval code (`07` §14), and official runs run from a checkout of the tag, as Horizon Compact's did after its 2026-10-09 patch. *Patched 2026-12-06 (his, Phase 2.5 decision 2):* that patch froze Horizon Compact's **analysis** to the tag and let run code be fixed with each fix logged; this project does the same. The lock also freezes the label reader and the code that applies the alignment map and exclusion list; an official run is accepted from any commit whose frozen files match the lock; official scoring runs from a checkout of the tag (`07` §14) |
 | **Test patients are never training data** (`00` §4, principle 5) | One leaked test patient taints the fine-tuned arm for good | The training-file builder refuses any SIGIR patient ID, and a test fails if one appears |
 | **No Claude output is ever training data** (`04` §2.1, decided 2026-12-02) | A training file built from Claude answers would put his account at risk, and it can't be un-published | The training-file builder accepts only records whose provenance names an open-weights teacher |
 | **Raw responses kept, write-once, with provenance** (`02` §2.3) | A scoring or parsing bug found later would otherwise mean paying for every run again | Raw text saved before parsing, from the first skeleton call; never overwritten |
