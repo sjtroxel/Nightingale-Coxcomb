@@ -25,6 +25,8 @@
   the frozen set gains the label reader and the code that applies the alignment map and exclusion list, official runs
   are accepted from any commit whose frozen files match the lock, run-code fixes are logged, and official scoring runs
   from a checkout of the tag.
+- **Patched 2026-12-06 (his, Phase 3 scope doc decisions 1 and 4):** §6.1 and §6.2 a request that never gets a reply
+  ("no reply", after at most 3 retries); §14 the whole analysis is built before the lock (in Phase 1.5).
 - **Patched 2026-12-03 (publishability, before the public repo):** §15 a quote of his reply removed (the decisions stand).
 - **Read after:** `06`. **Read before:** `09`. **Owner of:** `04` §1.1-§1.8 and §2.3-§2.4.
 - **Why this doc exists:** it fixes, before any official run, every choice that could otherwise be made after seeing a
@@ -153,12 +155,17 @@ settings file, so anyone re-running gets the same draw.
    pilot sets `max_tokens` so this is rare, and its rate is reported per arm. **A reply that stops because the model
    refused** (`stop_reason` "refusal") **counts as wrong for every criterion in that call, reported as its own kind,
    "refused".** It came back, so it is the arm's answer and is never retried (§6.2). *(Added 2026-12-06, Phase 1
-   scope doc decision 5: this list had no rule for a refusal.)*
+   scope doc decision 5: this list had no rule for a refusal.)* **A request that never gets a reply**, after §6.2's
+   retries, **counts as wrong for every criterion in that call, reported as its own kind, "no reply".** *(Added
+   2026-12-06, Phase 3 scope doc decision 4: every kind above is a kind of reply, so a request that never got one had
+   no rule, and the count would otherwise be decided after the arm's other answers were known.)*
 
 ### 6.2 Retries
 
 - **Transport failures are retried** with the identical request: an API error, a timeout, a batch request that
-  errored or expired. These are not answers.
+  errored or expired. These are not answers. **At most 3 retries** (Batch resubmissions, or local attempts after
+  restarting Ollama); after that, the call is "no reply" (§6.1). *(Patched 2026-12-06, Phase 3 scope doc decision 4:
+  the retries had no cap.)*
 - **Content is never retried.** A reply that came back, however broken, is the arm's answer. Re-drawing until a reply
   parses would be choosing the answer.
 
@@ -167,7 +174,7 @@ settings file, so anyone re-running gets the same draw.
 **Headline:** accuracy over N, with failures counted as wrong (§6.1).
 
 **Beside it:** accuracy among parsed answers only; the parse-failure rate by kind (unparseable, missing, invalid
-label, cut off, refused); accuracy on inclusion and on exclusion criteria; a confusion matrix per criterion type, like the
+label, cut off, refused, no reply); accuracy on inclusion and on exclusion criteria; a confusion matrix per criterion type, like the
 paper's; recall of the "not enough information" label in particular, since it is 29% of the key (`01` §1).
 
 **The ruling-out judgments, reported for every arm** (*added 2026-12-03, `08` M6*): only **33 of the 1,013** carry a

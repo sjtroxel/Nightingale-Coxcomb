@@ -32,6 +32,11 @@
 >    first, because Phase 2 counts the context size with it (Phase 2 finding 5).
 > 6. **`ledger.py`'s names for lines 1 and 7 both change in this build** ("skeleton and pilot"; "outside reviews,
 >    pre-tag and pre-launch", Phase 2 decision 5).
+> 7. **From the Phase 3 scope doc (2026-12-06, his):** the runner's spend checks gain **a third check, each batch's
+>    worst case against the month's room under the workspace's $19 and the organization's $20 monthly limits** (Phase 3
+>    decision 3); a transport failure is retried **at most 3 times**, then recorded as the failure kind **"no reply"**,
+>    which the parser's kinds include (Phase 3 decision 4); and the Ollama backend **stops a run if Ollama's version or
+>    the model's digest changes mid-run** (Phase 3 Delivers 3).
 >
 > **The first of the eight scope docs** (`planning/05` §5, and Phase 1.5's since the split): Phase 1.5's follows, then
 > Phases 2-7, one at a time, then the calendar check, then this phase's IMPLEMENTATION doc, written and approved

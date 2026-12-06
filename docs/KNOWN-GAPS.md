@@ -2,7 +2,7 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-06 ~10:15 AM (SCOPE DOCS 1, 1.5, 2, 2.5 APPROVED; NEXT, PHASE 3'S)
+## START HERE — where things stood, 2026-12-06 ~10:15 AM (SCOPE DOCS 1-3 APPROVED; NEXT, PHASE 4'S)
 
 > **Four scope docs exist, from two splits** (both his, 2026-12-06; `planning/05`'s status line and `ROADMAP.md` §3):
 > - `docs/phases/phase-1-walking-skeleton.md`: **approved** (the run path; committed `4973da1`);
@@ -14,24 +14,26 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >   the pilot, else `medium`; the lock freezes the instrument including the label reader, official runs are accepted
 >   from any commit whose frozen files match it, and official scoring runs from a checkout of the tag; `max_tokens` is
 >   sized for the test set's largest call.
+> - `docs/phases/phase-3-official-runs.md`: **approved** (all five as recommended): **the whole analysis moves into
+>   Phase 1.5**, before the lock; the rest of v1's spend is projected and any cut decided before the first official
+>   batch; a third spend check against the $19 workspace and $20 organization monthly limits; a request with no reply
+>   after 3 retries counts as "no reply"; no results page until Phase 6.
 >
-> Phases 1 and 1.5 carry a dated **amendment block** (2026-12-06) listing what Phases 2 and 2.5 need from their code,
+> Phases 1, 1.5 and 2.5 carry dated **amendment blocks** (2026-12-06) listing what later phases need from their code,
 > so those builds are not redone. **Planning patched 2026-12-06** for every decision made so far (`03` §4 lines 1 and
-> 7, §4.1, §4.2, §5; `05` status, §2 and §3.1; `07` §5, §6.1, §6.3, §14). **The Phase 2 and 2.5 docs and these
+> 7, §4.1, §4.2, §5; `05` status, §2, §3.1 and §5's Phase 3 row; `07` §5, §6.1-§6.3, §14). **The Phase 3 doc and its
 > patches are not yet committed.**
 >
 > **Closed while scoping:** the keyless `ant` sign-in is not used (Claude Code can fall back to it and bill the
 > project); no API reports the prepaid balance; prices checked live 2026-12-06 match `03`; the host has 15.7 GB of RAM
 > (the export likely needs no rental); NIH's `trial_info.json` is live (1,172,415,692 bytes, 2024-05-28).
 >
-> **Next, in order** (`planning/05` §5): **the scope docs for Phases 3-7, one at a time**, then **the calendar check**, then the first IMPLEMENTATION doc and build. No code for any phase before every
+> **Next, in order** (`planning/05` §5): **the scope docs for Phases 4-7, one at a time**, then **the calendar check**, then the first IMPLEMENTATION doc and build. No code for any phase before every
 > scope doc is approved.
 >
 > **Carried into the scope docs:**
-> - **Phase 3:** the balance will not cover every Anthropic line (the official Opus batch always asks for a fresh
->   balance reading, and may need a top-up, never past $19.78); model IDs re-checked before the first official batch;
->   the memorization probe and the extra Haiku runs; official scoring from a checkout of the tag.
-> - **Phase 4:** arm 5's teacher sample and training settings as a dated, hashed addendum before training, never a
+> - **Phase 4:** **arm 5's 12/28 cut-or-keep as a rule on schedule and cost, written in its scope doc, never a
+>   judgment on arm 4's score** (Phase 3 decision 2); arm 5's teacher sample and training settings as a dated, hashed addendum before training, never a
 >   change to `eval-v1` (Phase 2.5 finding 7); the export path Phase 2 settles is the one used on the rented machine.
 > - **Phase 7:** ClinicalTrials.gov's current terms (`DATA-LICENSES.md`); removing `noindex` after every page is read.
 >

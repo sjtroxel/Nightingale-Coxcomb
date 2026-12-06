@@ -12,6 +12,11 @@
 > checkable** (decision 6). They are built here and not re-opened. The planning patches were applied the same day
 > (`planning/03` §4.2 and §5, `planning/05` §3.1, `planning/07` §5 and §14).
 >
+> **Amended 2026-12-06, after the Phase 3 scope doc (no decision here changes):** "the scorer and the interval code"
+> in the lock now means **the whole analysis**, which Phase 1.5 builds before the lock (Phase 3 decision 1), including
+> the results JSON's writer and the memorization probe's match rule; the locked `07` carries the "no reply" kind and
+> the 3-retry cap (Phase 3 decision 4). The review (Delivers 5) reads the analysis's outline along with `07`.
+>
 > **Phase 2.5 is the second half of `planning/05`'s Phase 2.** Its IMPLEMENTATION doc is written and approved
 > immediately before it is built.
 

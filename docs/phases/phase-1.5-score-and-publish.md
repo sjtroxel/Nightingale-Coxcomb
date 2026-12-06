@@ -21,6 +21,12 @@
 > 3. **The exclusion list's format carries a reason and a source for each row,** so Phase 2's second version adds the
 >    alignment review's exclusions without a format change.
 >
+> **Amended 2026-12-06 (his, Phase 3 scope doc decision 1): the whole analysis is built here, before the tag.**
+> `planning/07` §14 freezes the analysis at the lock, and this doc had left most of §6.3 to Phase 3, after the tag, where
+> the lock could not reach it. Delivers 3, 4 and 6, the definition of done (items 1-3) and "not in this phase" are
+> amended in place, each marked. Still $0 and offline; every figure with a known answer on GPT-4's file is proved
+> against it, and the rest on constructed arms.
+>
 > **Phase 1.5 is the scoring and publishing half of `planning/05`'s Phase 1.** Both halves are done before Phase 2's
 > code starts. Its IMPLEMENTATION doc is written and approved immediately before it is built.
 
@@ -95,26 +101,42 @@ read, scored or shown (`planning/05` §1, §4.3).
 In build order.
 
 1. **The label reader:** reads the pinned label file (`planning/01` §1), and only the columns the scorer needs: the
-   judgment's ID, patient, trial, rule type, the consensus label and GPT-4's label. **It never loads the patient
-   notes,** so the scoring path cannot hand a test patient's text to anything. A parquet library arrives with it; the
+   judgment's ID, patient, trial, rule type, the consensus label and GPT-4's label (*amended 2026-12-06, Phase 3
+   decision 1:* and the physicians' and GPT-4's evidence sentence IDs, for the descriptive evidence figures). **It
+   never loads the patient notes,** so the scoring path cannot hand a test patient's text to anything. A parquet library arrives with it; the
    project was standard library only until Phase 1.
 2. **The exclusion list, first version:** `planning/07` §4's two rule exclusions (`annotation_id` 883 and 886), as a
    versioned data file the scorer reads. Phase 2 adds the alignment review's exclusions to the next version, and the
    tag freezes it (`planning/07` §14).
 3. **The scorer** (`planning/02` §2.4, `planning/05` §4.3): a pure function from one prediction per labeled judgment
    to accuracy over N, with every failure counted as wrong and by kind (`planning/07` §6.1, "refused" included), and
-   accuracy on inclusion and on exclusion rules. The rest of `planning/07` §6.3 (confusion matrices, the ruling-out
-   recall and precision, jointly parsed accuracy) is Phase 3's, with its own known answers from GPT-4's file.
+   accuracy on inclusion and on exclusion rules. *Amended 2026-12-06 (Phase 3 decision 1):* **and the rest of the
+   analysis**, so the lock freezes all of it: accuracy among parsed answers only; the failure rate by kind; a
+   confusion matrix per rule type; recall of "not enough information"; the ruling-out recall and precision on the 33
+   (`planning/07` §6.3), each with its interval; the jointly parsed accuracy for each primary pair; the
+   evidence-sentence precision and recall, descriptive only (§2.1), which means the label reader also reads the two
+   evidence columns, still never a note; cost per judgment at the Batch and standard price, and time per judgment and
+   per call, from the replies' recorded usage and timing (§8); the memorization probe's match rule, ten or more words
+   in a row (§11); and **the results JSON for arms**, its schema versioned, written by the frozen code so Phase 3 only
+   runs it.
 4. **The known-answer checks, in CI:** GPT-4's saved labels score **886 of 1,015 = 0.873**, **0.899 on the 356
    inclusion rules and 0.859 on the 659 exclusion rules** (`planning/07` §1, all three matching the paper). The
    scorer also reports GPT-4's re-score on 1,013, after the two exclusions, as the number later results sit beside.
+   *Amended 2026-12-06 (Phase 3 decision 1):* also **GPT-4's ruling-out recall, 28 of 33** (`planning/07` §6.3),
+   **its ruling-out precision**, recorded in `07` as 28 of 42 from the outside review's reasoning and confirmed or
+   corrected here, **and evidence precision 1.000 on the 405 rows with evidence** (§2.1). A figure that does not
+   match its planning value is investigated and recorded, never tuned to match.
 5. **The scorer's own tests** (`planning/07` §6.4 items 1, 2, 3 and 5; item 4 is the parser's, Phase 1): an arm that
    answers nothing scores 0 with every failure counted by kind; the constant-per-type script scores exactly the floor,
    656 of 1,013; copying the consensus scores 1.000, and copying GPT-4 gives GPT-4's re-score; the paired bootstrap of
    two identical arms gives exactly 0 with a zero-width interval.
 6. **The interval code** (`planning/07` §7.1): 10,000 re-draws of the 53 patients with replacement, seed `20261202`,
    percentile interval, and its paired form. It reproduces GPT-4's 0.834 to 0.907 within a tolerance set before it
-   runs (finding 2).
+   runs (finding 2). *Amended 2026-12-06 (Phase 3 decision 1):* **and the comparisons `planning/07` §7.2 fixes**: P1,
+   P2 and P3 at 98.3% with the wording each result earns ("distinguishable on this benchmark" or "not
+   distinguishable on this benchmark"), the secondary comparisons at 95%, each comparison with GPT-4 carrying §2.1's
+   caveat, and the smallest-detectable-difference estimate from a measured disagreement rate, all tested on
+   constructed arms whose differences are known.
 7. **The page's data:** one small JSON file, with a schema version, written by a `make` target from the scorer: the
    re-score, its count and interval, the published figure beside it, the label file's revision and SHA-256, and the
    commit that scored it. **Committed, and CI re-computes it and fails if the committed file differs**, so the public
@@ -161,8 +183,9 @@ In build order.
 
 - **The run path:** backends, raw replies, the runner, the parser. Phase 1.
 - **Alignment, and scoring any arm.** Phases 2 and 3.
-- **The rest of `planning/07` §6.3, the results JSON for arms, paired comparisons between arms, the smallest
-  detectable difference.** Phase 3.
+- **Running any of the analysis on an arm.** Phase 3. *(Amended 2026-12-06, Phase 3 decision 1: this line said the
+  rest of §6.3, the results JSON for arms, the paired comparisons and the smallest detectable difference were Phase
+  3's; they are built here and frozen by the lock, and Phase 3 only runs them.)*
 - **`planning/06`'s site:** the home page, stories, trial cards, the results, methods, help and about pages, the
   visual design and its previews, and the word check over the demo's JSON. Phase 6 (and the demo, Phase 5).
 - **Removing `noindex`.** At launch, after a person has read every page (Phase 7).
@@ -172,8 +195,11 @@ In build order.
 ## Definition of done
 
 1. **CI re-scores GPT-4 to 886 of 1,015 = 0.873,** and to 0.899 on inclusion and 0.859 on exclusion rules, from the
-   pinned label file, and fails if it does not.
-2. **`planning/07` §6.4 items 1, 2, 3 and 5 pass in CI.**
+   pinned label file, and fails if it does not; *amended 2026-12-06:* and checks GPT-4's ruling-out recall (28 of 33),
+   its ruling-out precision (as confirmed here) and its evidence precision (1.000 on 405 rows).
+2. **`planning/07` §6.4 items 1, 2, 3 and 5 pass in CI,** *amended 2026-12-06:* and every other analysis figure
+   (Delivers 3 and 6) is tested on constructed arms with known answers, including the comparisons' wording and the
+   results JSON's schema.
 3. **The interval code reproduces 0.834 to 0.907 within its stated tolerance,** and its own figure is recorded.
 4. **The committed JSON matches what the scorer produces,** checked in CI.
 5. **`nightingale-coxcomb.vercel.app` shows the page** as Delivers 9 describes, every sentence his (no placeholder
