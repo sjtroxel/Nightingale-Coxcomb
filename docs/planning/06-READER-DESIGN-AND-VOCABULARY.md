@@ -9,6 +9,10 @@
 - **Patched 2026-12-06 (his, Phase 5 scope doc decisions 1, 4 and 5):** §6.3, §10 and §12 item 2, Claude drafts the
   stories, he edits every line, and the site says how they were made; §11 item 1, the word check runs over the
   stories and the explanations in Phase 5; §7, an explanation no person has read is not shown.
+- **Patched 2026-12-06 (his, Phase 6 scope doc decisions 2, 3, 5 and 6):** §7, a trial's cards in the trial's own
+  order and no label tally or sort on any family page, a link-preview image carrying the notice, illustration offered
+  in the home page's previews and first to cut; §8.3, the site built and previewed locally and deployed once,
+  complete; §10, the results page's sentences and the trial card's fixed strings.
 - **Read after:** `05-EVOLUTION-PLAN`. **Read before:** `07-EVAL-SPEC`.
 - **What it settles:** who reads the site and what each needs first; the tone; the words used and the words never
   used; how the patient stories are made; what every surface may claim; the visual direction; the reading-level
@@ -184,10 +188,10 @@ a limit of the demo.
 
 | Surface | Rules |
 |---|---|
-| **Home page** | What this is (§2), in two or three sentences of his; the stories as the way in; the notice (below); a quiet link to "how this was measured". No numbers on the home page. |
-| **Story page** | The story, labeled made-up; the trials that were considered, with the ones set aside by the hard rules shown with their reason (`02` §2.6), never silently dropped. **Which trials it shows, and how many there were** (*added 2026-12-03, `08` H3*): a seeded random sample of up to 8 of the trials that passed the hard rules, with a line in substance like "8 of the 212 recruiting trials that passed these checks" and a link to the full search on ClinicalTrials.gov. Each trial's US sites are listed; location never sets a trial aside (`08` M9). |
-| **Trial page** | The trial's title and NCT ID, linked to its live record; the snapshot date and the line that the live record governs (`04` §3.4); then one card per rule, **for every rule the trial has, always** (`08` H1): the trial's exact words as cut from its record (visually a quotation), whether it is an inclusion or exclusion rule in plain words, **the group it applies to if the trial lists rules by group** ("This rule is for the trial's relapsed-disease group", `08` M7), the label (§4.2), the explanation, and for "the story doesn't say" a suggested question for the care team. **A timing rule** ("at least 7 days since the last chemotherapy") gets the question "when would this rule be met?" rather than "may stand in the way" alone (`08` M8). **If an explanation failed a check,** the card still shows the rule, says "no explanation is available for this rule", and gives the standing question for the care team. At the bottom, the questions gathered in one list a family could print. |
-| **The notice** | On every page, and inside every trial card so a single cropped card still carries it: this is information to discuss with the care team, not advice or a decision; the stories are made up; the explanations were written by an AI model and have not been checked by a doctor; it has not been tested on children's medical records. Content fixed here; wording his. |
+| **Home page** | What this is (§2), in two or three sentences of his; the stories as the way in; the notice (below); a quiet link to "how this was measured". No numbers on the home page. *Patched 2026-12-06 (his, Phase 6 decision 6):* his illustration idea (§6.2) is offered in the home page's previews, and is the first thing cut if time runs short. |
+| **Story page** | The story, labeled made-up; the trials that were considered, with the ones set aside by the hard rules shown with their reason (`02` §2.6), never silently dropped. **Which trials it shows, and how many there were** (*added 2026-12-03, `08` H3*): a seeded random sample of up to 8 of the trials that passed the hard rules, with a line in substance like "8 of the 212 recruiting trials that passed these checks" and a link to the full search on ClinicalTrials.gov. Each trial's US sites are listed; location never sets a trial aside (`08` M9). *Patched 2026-12-06 (his, Phase 6 decision 2):* the sampled trials are listed in a fixed, stated order (by NCT ID), **never ranked, and with no count of labels beside any trial**: a tally would rank the trials for the child, and one rule can stand in the way whatever the others say. |
+| **Trial page** | The trial's title and NCT ID, linked to its live record; the snapshot date and the line that the live record governs (`04` §3.4); then one card per rule, **for every rule the trial has, always** (`08` H1), **in the trial's own order as the splitter cut it, with no tally of labels and no sorting or filtering by label** (*patched 2026-12-06, his, Phase 6 decision 2*; navigation within the page may jump by group heading, never by label): the trial's exact words as cut from its record (visually a quotation), whether it is an inclusion or exclusion rule in plain words, **the group it applies to if the trial lists rules by group** ("This rule is for the trial's relapsed-disease group", `08` M7), the label (§4.2), the explanation, and for "the story doesn't say" a suggested question for the care team. **A timing rule** ("at least 7 days since the last chemotherapy") gets the question "when would this rule be met?" rather than "may stand in the way" alone (`08` M8). **If an explanation failed a check,** the card still shows the rule, says "no explanation is available for this rule", and gives the standing question for the care team. At the bottom, the questions gathered in one list a family could print. |
+| **The notice** | On every page, and inside every trial card so a single cropped card still carries it (*patched 2026-12-06, his, Phase 6 decision 6:* and inside each page's link-preview image and description, generated at build time, so a shared link carries it too): this is information to discuss with the care team, not advice or a decision; the stories are made up; the explanations were written by an AI model and have not been checked by a doctor; it has not been tested on children's medical records. Content fixed here; wording his. |
 | **Where to get help** | A page and a short line in the footer, pointing to people whose job this is (`04` §3.5): the child's own care team first; **NCI's Cancer Information Service**, which runs free, tailored clinical trial searches by phone (1-800-4-CANCER, option 2), email or chat, weekdays 9 a.m. to 9 p.m. ET; and **Alex's Lemonade Stand Foundation's Clinical Trials Navigation service**, a free service for childhood cancer families (866-333-1213, or a request form). *Both verified 2026-12-02 from search results, not each service's own page; every detail is re-checked on the service's site before launch.* |
 | **Results page** | One click from home. The five setups side by side (§5), with intervals, cost and time per judgment, parse failures. Written for the technical reader, but still in plain sentences. |
 | **Methods page** | Everything needed to re-run each setup; every limit (§5); NIH, the SIGIR and TREC cohorts and ClinicalTrials.gov cited; "arm" defined (§4.1). |
@@ -225,6 +229,11 @@ At Phase 6 (`05` §5): three to six throwaway previews per decision, compared si
 Horizon Compact did. Order: the trial card first (it is the page families will spend time on), then the home page,
 then the results page. Nothing beyond the skeleton's single page before then.
 
+*Patched 2026-12-06 (his, Phase 6 scope doc decision 3):* the previews use made-up records and are never deployed; the
+site is built and previewed locally, and the public URL keeps the skeleton's page until Phase 6 closes. Then the
+whole site is deployed once, complete, after the checks, a cold read and his read of every page, still `noindex`.
+Phase 7 removes `noindex`. Horizon Compact's practice (its Phase 6 decision 2).
+
 ## 9. Reading level
 
 **What the guidance says (checked 2026-12-02):** published studies repeatedly cite a sixth-grade reading level for
@@ -259,6 +268,11 @@ poorly. So a formula is a guardrail, not proof that a page is clear.
   (`00` §10).
 - **Claude may draft, he reviews:** the story fact sheets (§6.3); the methods page's technical descriptions; chart
   labels and axis text; code comments; planning and phase docs.
+- *Patched 2026-12-06 (his, Phase 6 scope doc decision 5):* **the results page's sentences** are drafted by Claude
+  strictly from §5's templates, each flagged as Claude-drafted, and **approved by him word for word**; **the trial
+  card's fixed strings** ("The trial is looking for children who...", "The trial can't include children who...", the
+  standing question, "no explanation is available for this rule") **are his**, since they are the site's voice on
+  the page families read most.
 - **Quoted, not written:** term definitions from NCI's dictionary (§4.3), and every trial rule, from ClinicalTrials.gov.
 - **Written by the model, and labeled as such:** the per-rule explanations. They are the product's output, shown with
   the label in §5 and checked as `04` §3.2 says.

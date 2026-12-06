@@ -9,6 +9,11 @@
 > §12 item 2 and §14; `planning/04` §3.2; `planning/09` §4; and an amendment to the Phase 1.5 doc (the word check is
 > reusable).
 >
+> **Amended 2026-12-06, after the Phase 6 scope doc (no decision here changes):** each demo record (Delivers 12) also
+> carries **its rule's position in the trial's criteria as the splitter cut them**, so the site shows a trial's cards
+> in the trial's own order (Phase 6 decision 2); and the records and the snapshot's published figures carry **a schema
+> version** the site checks at build time (Phase 6 Delivers 2).
+>
 > **The seventh scope doc of the series.** Phases 6 and 7 follow, then the calendar check. This phase's IMPLEMENTATION
 > docs are written and approved immediately before each part is built.
 

@@ -48,6 +48,11 @@
 >    first raw reply is committed, the fixers exclude every write-once record**: the raw replies and snapshots under
 >    `benchmark/` and `demo/`, and `docs/planning/08b-*`, so a commit can never rewrite a record's bytes; a test checks
 >    the exclusion.
+> 10. **From the Phase 6 scope doc (2026-12-06, his, decision 4):** provenance also records **the SHA-256 of each
+>     request exactly as sent**, over one canonical serialization of its body (model, settings and messages), and
+>     **each official request's body is saved beside its raw reply**, write-once like it. Phase 6's request
+>     reconstruction rebuilds a sample of requests from the published inputs and compares them byte for byte; without
+>     the body, a mismatch could be detected but not explained. A test proves the hash is stable across runs.
 >
 > **The first of the eight scope docs** (`planning/05` §5, and Phase 1.5's since the split): Phase 1.5's follows, then
 > Phases 2-7, one at a time, then the calendar check, then this phase's IMPLEMENTATION doc, written and approved

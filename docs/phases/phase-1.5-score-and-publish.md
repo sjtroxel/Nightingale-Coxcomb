@@ -31,6 +31,17 @@
 > built as a reusable check over any text with a source label, not only over the page's copy file, because Phase 5
 > runs it over every story and explanation as a record check (Phase 5 decision 4).
 >
+> **Amended 2026-12-06, after the Phase 6 scope doc (no decision here changes):** what Phase 6 needs from this phase's
+> code, written in now so its build does not have to be redone:
+> 1. **The frozen analysis runs from committed files alone, through one `make` target CI can run,** and its output is
+>    **byte-for-byte deterministic** on the same inputs (the seeded bootstrap, stable key order, no run timestamps in
+>    the JSON), so Phase 6's re-scoring check can recompute the results JSON in CI and fail on any difference (Phase 6
+>    decision 4). Its runtime in CI is measured here.
+> 2. **The word check's source labels tell the site's own voice from quoted text** (a trial's rule, an NCI
+>    definition), so Phase 6 can run it over the whole site and skip what is quoted (Phase 6 finding 5).
+> 3. **The copy file and its placeholder test are built to grow to the whole site,** keyed by page, not only this
+>    page's strings (Phase 6 Delivers 12).
+>
 > **Phase 1.5 is the scoring and publishing half of `planning/05`'s Phase 1.** Both halves are done before Phase 2's
 > code starts. Its IMPLEMENTATION doc is written and approved immediately before it is built.
 

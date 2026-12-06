@@ -10,6 +10,12 @@
 > were applied (`planning/03` §4.1, `planning/05` §5's Phase 3 row and status line, `planning/07` §6.1, §6.2 and
 > §6.3). The Phase 1 doc's amendment block lists what its runner now builds for this phase.
 >
+> **Amended 2026-12-06, after the Phase 6 scope doc (no decision here changes):** the results JSON (Delivers 7) is
+> written by Phase 1.5's analysis target from the committed replies and the pinned label file only, with nothing in it
+> that differs between two runs on the same inputs, so Phase 6's CI check can re-score it and fail on any difference
+> (Phase 6 decision 4). Each official request's body is committed beside its reply (the Phase 1 doc's amendment
+> block, item 10).
+>
 > **The fifth scope doc of the series** (after 1, 1.5, 2 and 2.5). Phases 4-7 follow, one at a time, then the calendar
 > check. This phase's IMPLEMENTATION doc is written and approved immediately before it is built.
 
