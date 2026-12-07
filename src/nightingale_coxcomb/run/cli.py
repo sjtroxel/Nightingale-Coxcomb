@@ -517,7 +517,7 @@ def exit_code_for(error: BaseException, err: Callable[[str], None]) -> int | Non
     if isinstance(error, backends.RequestRejected):
         err(
             f"REFUSED BY THE API: {error}\nNo reply was recorded for the refused request. Replies "
-            "saved before it were kept and charged."
+            "saved before it were kept (and charged, by a paid command; a local run is free)."
         )
         return EXIT_FAILED
     if isinstance(

@@ -23,6 +23,7 @@ RECORDS = (
     "benchmark/runs/dev/skeleton/trec-20211__NCT01234567__inc.reply.json",
     "demo/snapshots/NCT01234567.json",
     "docs/planning/08b-REVIEW-RAW-gemini-4-carbon.md",
+    "docs/phases/evidence/phase-1/models-check.json",  # written read-only by `models-check` (2026-12-07)
 )
 NOT_A_RECORD = "docs/KNOWN-GAPS.md"
 

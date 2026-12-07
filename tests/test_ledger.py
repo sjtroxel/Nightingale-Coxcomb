@@ -40,7 +40,10 @@ def test_the_real_ledger_passes(capsys: pytest.CaptureFixture[str]) -> None:
     rows = ledger.parse_ledger((ROOT / ledger.LEDGER).read_text(encoding="utf-8"))
     assert rows[0].amount == Decimal("0.97")
     assert (rows[0].kind, rows[0].provider, rows[0].line) == ("charge", "openrouter", "0")
-    assert "charges total $0.97" in capsys.readouterr().out
+    # The real ledger grows with real spend (from Phase 1 step 9, 2026-12-07): the total is read, not pinned.
+    total = ledger.summarize(rows).total
+    assert total >= Decimal("0.97")
+    assert f"charges total ${total:.2f}" in capsys.readouterr().out
 
 
 def test_the_caps_match_the_cost_model() -> None:
@@ -327,9 +330,19 @@ def test_the_real_ledger_still_passes_make_ledger_check(
 
 
 def copy_of_the_real_ledger(tmp_path: Path) -> Path:
-    """Tests append to a copy: the real ``docs/spend-ledger.csv`` is never touched by a test."""
+    """Tests append to a copy: the real ``docs/spend-ledger.csv`` is never touched by a test.
+
+    The copy is the real file's **first three lines** (the header and Phase 0's two rows, 2026-12-02 and
+    2026-12-05), in its own dialect. The ledger is append-only, so those lines never change; the rows real
+    spend adds from Phase 1 step 9 on (2026-12-07) would move these tests' dates and totals.
+    """
+    lines = (ROOT / ledger.LEDGER).read_text(encoding="utf-8").splitlines(keepends=True)
+    assert lines[0].startswith("date,kind,") and lines[1].startswith(
+        "2026-12-02,charge,openrouter,"
+    )
+    assert lines[2].startswith("2026-12-05,balance,anthropic,")
     path = tmp_path / "ledger.csv"
-    path.write_text((ROOT / ledger.LEDGER).read_text(encoding="utf-8"), encoding="utf-8")
+    path.write_text("".join(lines[:3]), encoding="utf-8")
     return path
 
 

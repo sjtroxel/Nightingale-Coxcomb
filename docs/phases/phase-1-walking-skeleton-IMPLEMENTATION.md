@@ -6,6 +6,8 @@
 > live that day. **APPROVED 2026-12-07 (his), D1-D3 all as recommended (§14).** The three versions re-checked on
 > PyPI that morning: still the newest. Each step is marked `[done]` with its date when it lands. It may turn out
 > wrong; it may not be silently wrong.
+> **CLOSED 2026-12-07.** All twelve steps done (with 6b, added); all nine DoD items met (§12a), item 7's CI run to be
+> read on his closing commit; **$0.02 spent** ($0.0020 exact). Closed by his closing commit, which holds steps 9-12.
 
 ## 1. What this phase delivers
 
@@ -401,10 +403,10 @@ New tests, all offline, none calling a model or the network:
 | 6 **[done 2026-12-07: measured and built by Sonnet; 6b (resume fixes) done; steps 3-6 and 6b reviewed by Opus]** | **`measure-ollama`**, then `truncation.py` from what it shows; its test; the evidence | Claude (free, on the laptop) | C3 |
 | 7 **[done 2026-12-07: built by Sonnet; reviewed by Opus, one fix made]** | `prices.toml`, `spend.py`, `gate.py`, `cli.py`, the ledger changes, their tests | Claude | C4 |
 | 8 **[done 2026-12-07: run by Opus]** | `pick-pair`; the local skeleton run; **the resume test for real:** 3 seeded pairs (6 calls), interrupted with Ctrl-C after the second reply, started again: no re-send, no overwrite | Claude runs it; he watches the interrupt | C5 |
-| 9 | **The first paid call:** `models-check`, then `standard`, both printing their checks; he types the key and `yes` | **him, in his terminal** | C5 |
-| 10 | `batch-submit`, then `batch-collect` until it ends (minutes to hours) | **him** | C5 |
-| 11 | Every reply parsed; run summaries to evidence; the ledger checked (`make check`) | Claude | C5 |
-| 12 | The plain-English explanation of local inference, with its short check; `KNOWN-GAPS.md`, `ROADMAP.md`, version `0.1.0`; the DoD audit (§12a) | Claude; he answers the check | C6 |
+| 9 **[done 2026-12-07: his, $0.0014, charged $0.01]** | **The first paid call:** `models-check`, then `standard`, both printing their checks; he types the key and `yes` | **him, in his terminal** | C5 |
+| 10 **[done 2026-12-07: his, $0.0006, charged $0.01]** | `batch-submit`, then `batch-collect` until it ends (minutes to hours) | **him** | C5 |
+| 11 **[done 2026-12-07: Opus]** | Every reply parsed; run summaries to evidence; the ledger checked (`make check`) | Claude | C5 |
+| 12 **[done 2026-12-07: Opus; his answers to the check pending]** | The plain-English explanation of local inference, with its short check; `KNOWN-GAPS.md`, `ROADMAP.md`, version `0.1.0`; the DoD audit (§12a) | Claude; he answers the check | C6 |
 
 **The commits are his** (`git commit` is denied to Claude). There are six, `phase 1: ...`, each after `make check`
 passes. The first one records Phase 0's last green CI run (`ca390e0`, run `47572454697`) in `KNOWN-GAPS.md`, as that
@@ -747,6 +749,40 @@ passed (was 862).
   `test_the_real_settings_file_holds_the_pair_step_8_drew`; `test_the_committed_skeleton_settings_are_read` compares
   the fakes' copy without the pair and checks the pair apart. `make check` 872 passed.
 
+**Steps 9 and 10, 2026-12-07 ~4:28-4:42 PM (his, in his own terminal; checked by Opus).** The screens, the replies and
+the reconciliation are in `docs/phases/evidence/phase-1/first-paid-call.md`.
+- **`models-check`:** all three Claude IDs resolve, `active` (`models-check.json`).
+- **`standard --run skeleton-standard`:** the fresh-reading prompt came (no `month_spend` reading yet) and took $10.85
+  and $0.04; every figure printed; `yes`; 2 replies, both parsed; **$0.0013613 exact, charged $0.01**.
+- **`batch-submit` / `batch-collect --run skeleton-batch`:** the rooms carried the first charge; the first collect, while
+  `in_progress`, wrote nothing; the second collected both and charged once; **$0.0006314 exact, charged $0.01**.
+- **Found:** the Console says the organization's $20 limit **"resets Jan 1"**: its month is the calendar month (item 5a
+  had that unverified; the time of day is still unread, and the 31-day window for the workspace stays, the cautious
+  reading). **The same request gave one different label by Batch than by the standard API** (exclusion criterion 7),
+  13 of 14 the same: Claude is sent no temperature and is not deterministic run to run, as the local model was.
+  `git_clean: false` in the provenance of both runs: the only change in the tree was the untracked `models-check.json`.
+- Line 1 now $0.02 of $1.25; the total $0.99 of $30. **DoD 1 and 3 are met in substance; step 11 writes the parse
+  summary.**
+- **Tests that pinned the real ledger's contents** (three, in `test_ledger.py`) failed once real spend was added:
+  the real-ledger test now reads its total rather than pinning $0.97, and the append tests copy the real file's first
+  three lines (header and Phase 0's rows, which an append-only ledger never changes). `make check` 872 passed.
+
+**Steps 11 and 12, 2026-12-07 ~4:47-4:56 PM (Opus).**
+- **Step 11:** all 18 saved replies, five runs, parsed from the records (`evidence/phase-1/parse-summary.md`): the four
+  Claude calls `ok`, 14 of 14 criteria each time; the local model 9 `ok` and 5 unparseable, from the two causes step
+  8 recorded; nothing cut off, refused, missing or off its label set. Every provenance field the scope doc's Delivers
+  4 names is present; a Batch record has no `seconds` and no request-ID header, which a Batch result does not carry
+  per request. `make ledger-check`: line 1 $0.02 of $1.25.
+- **Step 12:** `docs/local-inference-explained.md`, with a four-question check for him; every number in it measured on
+  the laptop in Phase 1, or taken from llama.cpp's own documentation (`Q4_K_M`, read through Context7), and the
+  model's placement read from `/api/ps` (3.55 GB, all in the RTX 4050's memory). Version **`0.1.0`** in
+  `pyproject.toml`, `__init__.py` and `uv.lock` (`uv lock --offline`, one line). `ROADMAP.md` and `KNOWN-GAPS.md`.
+- **For the audit, the truncation check was run once for real** (DoD 5; it had been shown against fakes, and Ollama's
+  own behaviour measured live): a 2,899-token prompt at `num_ctx` 2,048 refused with HTTP 400 and no reply; a reply
+  that filled the window saved, then stopped as `WindowFilled` (`evidence/phase-1/local-skeleton-and-resume.md`,
+  last section). Free, local, in the scratchpad. With it, the "refused by the API" message no longer says a local
+  run's replies were "charged".
+
 ## 12. Definition of done, and the proof of each
 
 | # | Scope doc item | Proof |
@@ -761,7 +797,27 @@ passed (was 862).
 | 8 | Under $0.05, by the ledger | `make ledger-check` |
 | 9 | The plain-English explanation of local inference exists | `docs/local-inference-explained.md` |
 
-### 12a. The audit (filled in at the close)
+### 12a. The audit, 2026-12-07: all nine met
+
+| DoD | Verdict | Evidence |
+|---|---|---|
+| 1 | **met** | One TREC 2021 pair (`trec-20212` / `NCT02917525`, drawn by seed 20261207) through Haiku 5.5 standard (`skeleton-standard`), Haiku 5.5 Batch (`skeleton-batch`) and `qwen3.5:4b` (`skeleton-local`), every reply saved raw before parsing, with every provenance field of the scope doc's Delivers 4, and parsed: `evidence/phase-1/parse-summary.md`. The local inclusion reply is unparseable (the model's malformed JSON): parsed, and recorded as what it is |
+| 2 | **met** | The tests (`test_store.py`, `test_run_resume.py`, `test_cli.py`); **once for real**, step 8's `resume-test-2`: Ctrl-C after the second reply, then 2 skipped, 4 sent, every earlier file byte-identical (`evidence/phase-1/local-skeleton-and-resume.md`); `runs-check` fails a changed, deleted or renamed committed record (`test_runs_check.py`), and reads 31 committed records unchanged |
+| 3 | **met** | Tests: line 1's room, the balance, the workspace's and the organization's rooms each refused (`test_spend.py`), a stale or absent reading prompting (`test_a_fresh_reading_is_asked_for_when`); the first paid call printed every figure and waited for his typed `yes` (`evidence/phase-1/first-paid-call.md`, his screens); two charges on line 1, reconciled with the billed tokens |
+| 4 | **met** | A SIGIR patient refused before the key prompt, a client or a backend (`test_cli.py`: `test_a_test_patient_is_refused_before_the_key_prompt_the_client_or_a_backend`, `test_every_paid_command_refuses_a_test_patient_before_getpass`, the local command too; the builder's own refusals in `test_request_builder.py`); `official` refused with the reason (`test_count_tokens.py::test_the_official_gate_refuses_with_the_reason`, `test_cli.py`), and by hand in step 7 |
+| 5 | **met** | Measured on Ollama 0.40.17 (`evidence/phase-1/ollama-truncation.md`); the tests (`test_backends_ollama.py`, `test_records.py`, `test_run_resume.py`); **once for real at this audit**: an over-long prompt refused (HTTP 400, no reply) and a window-filled reply stopped as `WindowFilled` (`local-skeleton-and-resume.md`, last section) |
+| 6 | **met** | `test_parser.py`, `planning/07` §6.4 item 4's section and the refused kind included; `make check` 872 passed |
+| 7 | **met locally; CI to be read on his closing commit** | `make check` exit 0, 872 passed; the root **14 of 16**; `make keys` clean over 131 tracked files and 255 in the history; no key prefix in any run folder. Every Phase 1 commit so far green in CI, the last `47920421152` |
+| 8 | **met** | `make ledger-check`: line 1 **$0.02**, under $0.05; exact cost $0.0019927 |
+| 9 | **met** | `docs/local-inference-explained.md`; his answers to its check pending (Phase 0's DoD 7 recorded them the same way) |
+
+**Departures from this doc, each recorded where it happened (§11a):** step 6's measurement overturned §7's premise
+(Ollama refuses rather than cuts), so the check was chosen from what it showed, his decision; **step 6b**, the resume
+fixes, added after Opus's review of 3-6; **item 5a**, the third spend check and the `month_spend` row, added at step 7
+by his decision, with `planning/03` patched; at step 7's review, the future-dated-row refusal, `ChargeNotRecorded`
+and the read-only resume check before the key; at step 8, the first resume attempt that never received its signal,
+kept as an uninterrupted run; the commits (steps 3-6 as one, 6b on its own, step 8 on its own, steps 9-12 together).
+**Spent by Phase 1: $0.02 by the ledger, $0.0020 exact.**
 
 ## 13. Deliberately not in this phase
 

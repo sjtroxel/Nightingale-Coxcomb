@@ -4,4 +4,4 @@ The design lives in ``docs/planning/``; the build's state in ``docs/ROADMAP.md``
 Phase 0's modules are standard library only (``tests/test_architecture.py``).
 """
 
-__version__ = "0.0.0"
+__version__ = "0.1.0"

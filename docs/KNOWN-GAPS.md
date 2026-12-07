@@ -2,7 +2,52 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-07 ~3:10 PM (PHASE 1: STEPS 1-8 DONE; HIS COMMIT, THEN STEP 9, PAID)
+## START HERE — where things stood, 2026-12-07 ~4:56 PM (PHASE 1 CLOSED, v0.1.0; PHASE 1.5 NEXT)
+
+> **Phase 1 is closed** (on his closing commit, which holds steps 9-12): **all nine DoD items met**
+> (`docs/phases/phase-1-walking-skeleton-IMPLEMENTATION.md` §12a; item 7's CI run to be read on that commit). One TREC
+> 2021 pair through Haiku 5.5 standard, Haiku 5.5 Batch and the local model, saved raw, parsed; resume shown for
+> real; the spend checks, the gate and the truncation check shown by test and live. **Spent: $0.02 by the ledger
+> ($0.0020 exact).** Version **`0.1.0`**. New: `docs/local-inference-explained.md` (**his answers to its four-question
+> check are pending**), `evidence/phase-1/parse-summary.md`.
+>
+> **Carried, his decisions, none blocking Phase 1.5:** (1) **calls with no criteria** (4.1% of TREC 2021): skip, or
+> count apart, before the lock (Phase 2.5); (2) **Claude varies run to run** (1 of 14 labels between standard and
+> Batch): for the pilot and Phase 2.5 to weigh; (3) **an uncollected Batch in another run is in no spend room**
+> (Phase 2.5, before Phase 3's batches); (4) the 6b carry: a `ModelMismatch` strands a paid Batch's replies (Phase
+> 2.5). The 4B stand-in's malformed JSON is a fact for Phase 2's bake-off.
+>
+> **Found at the closing commit, 2026-12-07 ~5:00 PM, not fixed (closing time; first job tomorrow):** (a) the
+> end-of-file fixer crashed on `models-check.json`, which `models-check` writes read-only; fixed the same minute by
+> adding it to the two fixers' exclusion beside the run records (`.pre-commit-config.yaml`,
+> `tests/test_precommit_config.py`). (b) **`runs-check` fails `make check` while new records are staged but not yet
+> committed:** its working-tree check, `git diff --name-only HEAD`, lists staged additions as "differ from HEAD". It
+> does not block a commit (the hooks do not run it) and passes once committed; the likely fix is `--diff-filter=DMT`
+> there too, as the history check has, with a test for a staged new record.
+>
+> **Next: Phase 1.5 `score-and-publish`** (v0.1.5): its scope doc is approved (2026-12-06); **its IMPLEMENTATION doc
+> is written and approved before any of its code** (`start-a-phase`). Against the calendar: Phase 1 closed Monday
+> 2026-12-07, the first day of week 1, which planned Phase 1 then 1.5 for the week: **ahead of plan.** The re-plan
+> is Thursday 2026-12-17; v1.0 about Sunday 2027-01-17.
+
+## 2026-12-07 ~4:45 PM — steps 9-10 done (the START HERE block as it stood)
+
+> **Step 8 is committed, `495756a`, CI green (run `47920421152`).** **Steps 9 and 10 are done (his, in his own
+> terminal):** `models-check` (all three IDs `active`); `standard` on the skeleton's pair ($0.0013613, charged $0.01);
+> the Batch, submitted and collected at the second try ($0.0006314, charged $0.01). Every check printed and waited;
+> every reply parsed; the charges reconcile with the billed tokens. Line 1 $0.02 of $1.25; total $0.99 of $30.
+> Evidence: `docs/phases/evidence/phase-1/first-paid-call.md`.
+>
+> **Found:** the organization's monthly limit **resets on the 1st** (the Console: "resets Jan 1"), half of item 5a's
+> open question; **the same request gave one different label by Batch than by standard** (13 of 14 agree): Claude
+> varies run to run, the local model did not. For the pilot and Phase 2.5 to weigh. Still open from step 8: **calls
+> with no criteria (4.1% of TREC 2021), skip or count apart, his decision before the lock.**
+>
+> **Next: his commit of steps 9-10; then step 11** (the parse summary to evidence, the ledger checked) **and step 12**
+> (the plain-English explanation of local inference with its check, `ROADMAP.md`, version `0.1.0`, the DoD audit).
+> Against the calendar: Monday of week 1, steps 1-10 of 12 done, ahead of plan.
+
+## 2026-12-07 ~3:10 PM — step 8 done (the START HERE block as it stood)
 
 > **Step 7 is committed, `d1f3b6a`, CI green (run `47912375217`).** **Step 8 is done (Opus, free):** `pick-pair`
 > drew `trec-20212` / `NCT02917525`; the local skeleton run sent its 2 calls; **the resume test passed for real**

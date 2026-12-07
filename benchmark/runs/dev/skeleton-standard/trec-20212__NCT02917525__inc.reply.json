@@ -1,0 +1,68 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": null,
+      "effort": "medium",
+      "max_tokens": 8000,
+      "request_id_header": "req_011ChoAHg9gwA8yw1hQpZ1mK",
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-standard",
+    "git_clean": false,
+    "git_commit": "495756a7bcf86acf80b6ed40cd2cc65450c63433",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": null,
+    "package_version": "0.0.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e13396f3d4ba610315542654d1630f22ff9a618f6fc7bcf6e286b239a256af6d",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": 1.7075307040358894,
+    "started_utc": "2026-12-07T22:33:27Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"Patient has severe/critical aortic stenosis with underlying bicuspid aortic valve documented on echo (sentence 6); direct evidence that the patient has a known bicuspid aortic valve. Criterion met.\", [0, 6], \"included\"], \"1\": [\"Criterion requires mild to moderate calcified aortic stenosis on prior echo. The patient's echocardiograms describe severe aortic stenosis and critical aortic stenosis, which does not match mild to moderate severity. Direct evidence contradicts the criterion.\", [1, 6], \"not included\"], \"2\": [\"Sentence 9 states the patient will provide informed consent, which satisfies the criterion.\", [9], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011ChoAHgfCB4ZVxRmwC99HK",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1885,
+      "output_tokens": 238,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-20212__NCT02917525__inc"
+}

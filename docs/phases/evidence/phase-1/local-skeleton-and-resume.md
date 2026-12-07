@@ -79,3 +79,25 @@ and resumed run gave the same answers as an uninterrupted one. The time fields d
    inclusion, from 1,093 trials.** Whether any of the test set's calls do was not looked at (the test patients are
    not opened before `eval-v1`); a call with no criteria has nothing for a physician to have labeled, so it may not
    be among them at all.
+
+## The truncation check, once for real (added at step 12's audit, 2026-12-07 ~4:52 PM)
+
+Definition of done item 5 asks for the check to fail an oversized prompt "once for real". Step 6 measured Ollama's
+own behaviour live; the runner's check had been shown against fakes. So it was run live too, free, by Opus: the
+`local` command's own code (`cli.Runner.local`) with a **throwaway copy of the settings, `num_ctx` 2,048 and
+`num_predict` 1,024**, its run folders in the session's scratchpad (not committed; no committed record touched).
+
+1. **A prompt over the window:** `trec-202117` / `NCT00060372`, the 38-criterion inclusion call, 2,899 tokens.
+   Ollama answered **HTTP 400**, `request (2899 tokens) exceeds the available context size (2048 tokens), try
+   increasing it`: the text it gives when `"truncate": false` reaches it (step 6, (a2)), so the runner's body carries
+   it. The runner raised `RequestRejected` ("This is our request, not the arm's failure; no reply record was
+   written"), saved one attempt record and the request, and **no reply**; the run stopped at the first call.
+2. **A prompt that fits, with a reply that fills the window:** the skeleton's pair. The inclusion call answered inside
+   the window (1,230 + 323) and passed. The exclusion call stopped at **1,319 + 729 = 2,048** with `done_reason:
+   "length"`: the reply was **saved first**, then the runner raised **`WindowFilled`** ("the reply stopped because the
+   window was full, not at its own cap ... not an answer ... start a new run ID with new settings"), and the run
+   stopped.
+
+Both as built (IMPLEMENTATION §7 and step 6b). One wording fixed with it: the "refused by the API" message said earlier
+replies were "kept and charged", which a local run is not; it now says "(and charged, by a paid command; a local run
+is free)".

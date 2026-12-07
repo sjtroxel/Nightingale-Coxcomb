@@ -5,7 +5,7 @@
 > `planning/03` §4, §4.1, §5 and §6, `planning/04` §1.4, §1.5, §4.2 and §4.3, `planning/07` §5, §6 and §7.1, the
 > Phase 0 docs, `docs/KNOWN-GAPS.md`'s carried items, and Horizon Compact's Phase 1 and Phase 1.5 scope docs, read
 > 2026-12-06. Live checks that day are marked *checked live 2026-12-06*.
-> **APPROVED 2026-12-06 (his).** All eight decisions made 2026-12-06 (his): 1, 2 and 4-8 as recommended;
+> **APPROVED 2026-12-06 (his). CLOSED 2026-12-07**: DoD 1-9 met (the IMPLEMENTATION doc §12a); $0.02 spent. All eight decisions made 2026-12-06 (his): 1, 2 and 4-8 as recommended;
 > 3 his own way (a balance reading now and then, not before every run). The planning patches decisions 3-5 need were
 > applied the same day (`planning/03` §4 and §4.1, `planning/07` §5, §6.1 and §6.3).
 >

@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "nightingale-coxcomb"
 # Tracks the ROADMAP version spine: Phase 0 is v0.0. The package version and the git tag are the only two
 # version numbers; tests/test_version.py keeps this file and src/nightingale_coxcomb/__init__.py in agreement.
-version = "0.0.0"
+version = "0.1.0"
 # The repo description on GitHub, verbatim (his words).
 description = "A measured study of AI reading clinical-trial rules: Claude vs. a laptop model on NIH's physician-labeled benchmark, plus a family-facing demo."
 # The upper bound is deliberate (Musical Mycelium's lesson, kept by Horizon Compact): without it uv resolves to the

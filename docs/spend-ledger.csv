@@ -1,3 +1,7 @@
 date,kind,provider,line,amount_usd,source,note
 2026-12-02,charge,openrouter,0,0.97,OpenRouter activity,08 review (Gemini 4 Carbon); the reply was empty
 2026-12-05,balance,anthropic,,10.85,"Console dashboard, organization credits",starting balance on a shared account (09 F6); auto-reload off; organization monthly limit $20
+2026-12-07,balance,anthropic,,10.85,"Console dashboard, organization credits",typed at the runner's prompt before standard run skeleton-standard
+2026-12-07,month_spend,anthropic,,0.04,"Console dashboard, organization usage this month",typed at the runner's prompt before standard run skeleton-standard
+2026-12-07,charge,anthropic,1,0.01,"runner, billed usage","run skeleton-standard; 2 billed replies, 3908 input and 1941 output tokens"
+2026-12-07,charge,anthropic,1,0.01,"runner, billed usage","run skeleton-batch; 2 billed replies, 3908 input and 1744 output tokens; batch msgbatch_01CQPRv7ztrbt7qTyAnKEX5u"

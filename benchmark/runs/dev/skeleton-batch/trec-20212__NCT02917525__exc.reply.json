@@ -1,0 +1,73 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CQPRv7ztrbt7qTyAnKEX5u",
+      "effort": "medium",
+      "max_tokens": 8000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "495756a7bcf86acf80b6ed40cd2cc65450c63433",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": null,
+    "package_version": "0.0.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1e0cc2716d0624a2b18f3a8a727a9505f9672f745eb3d9ae533b2c3ba5e7b5ad",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-07T22:35:57Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The criterion excludes patients without calcified aortic valve stenosis on echo. The echo shows severe/critical aortic stenosis with a bicuspid valve, so the stenosis is present. Calcification is not explicitly described, but the presence of stenosis means the 'absence' condition is not met.\", [1, 6], \"not excluded\"],\n  \"1\": [\"The patient has severe aortic stenosis, confirmed on TTE and repeat echo (described as critical).\", [1, 6], \"excluded\"],\n  \"2\": [\"No prior aortic valve repair or replacement is documented. The note describes a preoperative workup for future valve replacement, which is not a history of the procedure.\", [], \"not excluded\"],\n  \"3\": [\"Atrial fibrillation is not mentioned. Given the detailed cardiac history, its absence is reasonably assumed.\", [], \"not excluded\"],\n  \"4\": [\"Oral anticoagulant use is not mentioned. Documented medications are limited to Lasix and a beta-blocker (not tolerated).\", [], \"not excluded\"],\n  \"5\": [\"Claustrophobia is not mentioned in the note.\", [], \"not excluded\"],\n  \"6\": [\"No pacemaker, ICD, or ferromagnetic implant is mentioned. The note describes only standard cardiac workup.\", [], \"not excluded\"],\n  \"7\": [\"Life expectancy is not explicitly documented. The patient has EF 25%, critical aortic stenosis, and progressive heart failure symptoms, which suggest significant risk, but a prognosis of less than 2 years is not stated.\", [2, 5, 6], \"not enough information\"],\n  \"8\": [\"The patient is a male, so pregnancy is not applicable.\", [], \"not applicable\"],\n  \"9\": [\"Soy allergy is not mentioned in the note.\", [], \"not excluded\"],\n  \"10\": [\"Vitamin K-containing supplements are not mentioned. Documented medications are Lasix and a beta-blocker.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011ChoAWK1JuXB3u7T6bCZR8",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2023,
+      "output_tokens": 1534,
+      "output_tokens_details": {
+        "thinking_tokens": 854
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-20212__NCT02917525__exc"
+}
