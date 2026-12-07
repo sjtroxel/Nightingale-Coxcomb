@@ -70,6 +70,21 @@ def the_real_files_are_untouched() -> Iterator[None]:
     assert snapshot() == before
 
 
+def settings_without_the_pair() -> str:
+    """The real settings file with its ``[skeleton]`` section (and the comment ``pick-pair`` wrote above it)
+    cut off, so each test sets its own pair or none. ``pick-pair`` appends the section last (step 8)."""
+    text = (ROOT / "benchmark/settings/skeleton.toml").read_text(encoding="utf-8")
+    lines = text.splitlines(keepends=True)
+    if "[skeleton]\n" not in lines:
+        return text
+    cut = lines.index("[skeleton]\n")
+    if cut and lines[cut - 1].startswith("# Drawn by `pick-pair`"):
+        cut -= 1
+    kept = "".join(lines[:cut]).rstrip("\n") + "\n"
+    assert "[skeleton]" not in kept and "[anthropic]" in kept and "[ollama]" in kept
+    return kept
+
+
 def calls_for(pairs: Sequence[cli.Pair]) -> list[MatchingCall]:
     return [
         a_call(nct, kind, patient) for patient, nct in pairs for kind in ("inclusion", "exclusion")
@@ -152,8 +167,7 @@ def make_rig(
         skeleton = (
             f'\n[skeleton]\npatient_id = "{pair[0]}"\nnct_id = "{pair[1]}"\nseed = 20261207\n'
         )
-    real_settings = (ROOT / "benchmark/settings/skeleton.toml").read_text(encoding="utf-8")
-    settings_path.write_text(real_settings + skeleton, encoding="utf-8")
+    settings_path.write_text(settings_without_the_pair() + skeleton, encoding="utf-8")
     prices_path = tmp_path / "prices.toml"
     prices_path.write_text(
         (ROOT / "benchmark/prices.toml")
@@ -903,8 +917,11 @@ def test_pick_pair_never_redraws(tmp_path: Path) -> None:
     assert rig.settings.read_bytes() == before
 
 
-def test_the_real_settings_file_has_no_pair_until_step_8_runs_pick_pair() -> None:
-    assert load_settings(ROOT / "benchmark/settings/skeleton.toml").skeleton is None
+def test_the_real_settings_file_holds_the_pair_step_8_drew() -> None:
+    # Until step 8 (2026-12-07) this test said the file held no pair; `pick-pair` then wrote this one.
+    pair = load_settings(ROOT / "benchmark/settings/skeleton.toml").skeleton
+    assert pair is not None
+    assert (pair.patient_id, pair.nct_id, pair.seed) == ("trec-20212", "NCT02917525", 20261207)
 
 
 def test_a_settings_file_with_a_malformed_skeleton_section_is_refused(tmp_path: Path) -> None:

@@ -1,0 +1,53 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "d1f3b6ab9c146755771a9ca76ded5f7e94b24c58",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 12579700,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "quantization": "Q4_K_M",
+      "seed": 20261207,
+      "temperature": 0.0,
+      "version": "0.40.17"
+    },
+    "package_version": "0.0.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c76056c3c67093f2c80e7f504fb6d863556161046de068bbd3e18319c7f6eba3",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 1.7254871960030869,
+    "started_utc": "2026-12-07T21:04:21Z"
+  },
+  "reply": {
+    "created_at": "2026-12-07T21:04:23.3798038Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 59,
+    "eval_duration": 1512476000,
+    "load_duration": 12579700,
+    "message": {
+      "content": "{\n  \"1\": [\"The exclusion criteria list is empty in the provided clinical trial description. Without specific exclusion criteria to evaluate, there are no criteria to check for applicability or patient eligibility.\"],\n  \"2\": [],\n  \"3\": \"not applicable\"\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 1523,
+    "prompt_eval_count": 1527,
+    "prompt_eval_duration": 71553000,
+    "total_duration": 1723273400
+  },
+  "request_id": "trec-202117__NCT00060372__exc"
+}

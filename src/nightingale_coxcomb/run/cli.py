@@ -496,8 +496,8 @@ def exit_code_for(error: BaseException, err: Callable[[str], None]) -> int | Non
     """
     if isinstance(error, KeyboardInterrupt):
         err(
-            "INTERRUPTED. Every reply saved so far was kept, and what it cost was recorded in the "
-            "ledger. Run the same command again to resume."
+            "INTERRUPTED. Every reply saved so far was kept (a paid command also recorded what they "
+            "cost in the ledger; a local run is free). Run the same command again to resume."
         )
         return EXIT_INTERRUPTED
     if isinstance(error, spend.ChargeNotRecorded):  # before every "nothing was sent": something was

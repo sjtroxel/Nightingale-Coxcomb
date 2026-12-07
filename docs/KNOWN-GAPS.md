@@ -2,7 +2,24 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-07 ~2:30 PM (PHASE 1: STEP 7 BUILT AND REVIEWED; HIS COMMIT NEXT)
+## START HERE — where things stood, 2026-12-07 ~3:10 PM (PHASE 1: STEPS 1-8 DONE; HIS COMMIT, THEN STEP 9, PAID)
+
+> **Step 7 is committed, `d1f3b6a`, CI green (run `47912375217`).** **Step 8 is done (Opus, free):** `pick-pair`
+> drew `trec-20212` / `NCT02917525`; the local skeleton run sent its 2 calls; **the resume test passed for real**
+> (`resume-test-2`: Ctrl-C after the second reply, exit 130; started again, 2 skipped and 4 sent, every earlier file
+> byte-identical). The first attempt, `resume-test`, never got the signal (Claude's script started it with SIGINT
+> ignored) and is kept as an uninterrupted run. Log: `docs/phases/evidence/phase-1/local-skeleton-and-resume.md`.
+>
+> **Two findings for him, not acted on.** (1) The 4B stand-in wrote malformed JSON for the skeleton's inclusion call;
+> the parser correctly calls it unparseable (a Phase 2 bake-off fact). (2) **A call with no criteria is sent:**
+> 1,278 of the 30,874 TREC 2021 calls (4.1%, mostly exclusion), each nothing to score and, on a Claude arm, a paid
+> call that counts as unparseable. **Decide before the lock (Phase 2.5): skip them, or count them apart.**
+>
+> **Next: his commit of step 8 (C5 opens; the run folders become tracked and `runs-check` guards them); then step 9,
+> the first paid call, his, in his own terminal:** `models-check`, then `standard`. Against the calendar: Monday of
+> week 1, steps 1-8 of 12 done, ahead of plan; $0 spent since Phase 0.
+
+## 2026-12-07 ~2:30 PM — step 7 built and reviewed (the START HERE block as it stood)
 
 > **Step 7 is built (Sonnet) and reviewed (Opus): sound, with one real bug, now fixed.** `make check` 872 passed
 > (was 572 before step 7). Prices, the spend checks with item 5a, the gate, the CLI and the ledger changes, as the

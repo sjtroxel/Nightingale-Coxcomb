@@ -7,7 +7,7 @@
 # Ollama's default is -1 (unlimited), so a looping model might never stop with `done_reason: "length"`, the
 # only way the parser's "cut off" fires on Ollama (planning/07 §5, the row added 2026-12-07).
 #
-# Step 8's `pick-pair` adds the skeleton's pair to this file. It is not here yet.
+# Step 8's `pick-pair` added the skeleton's pair, at the end (2026-12-07). It is never redrawn.
 
 [anthropic]
 model = "claude-haiku-5-5"
@@ -19,4 +19,10 @@ host = "http://localhost:11434"
 model = "qwen3.5:4b"
 num_ctx = 16384
 num_predict = 4096
+seed = 20261207
+
+# Drawn by `pick-pair` on 2026-12-07: the first draw of random.Random(20261207) over the TREC 2021 pairs sorted by patient, then trial.
+[skeleton]
+patient_id = "trec-20212"
+nct_id = "NCT02917525"
 seed = 20261207

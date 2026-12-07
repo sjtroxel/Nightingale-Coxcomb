@@ -1,0 +1,31 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 16-year-old girl came to the clinic complaining of weight gain and abnormal menstrual cycles.\n1. Her BMI was 24, but she has gained 5 kg in the past few weeks.\n2. She gets tired more frequently and does not have energy to go dancing with her friends.\n3. Her lab results were remarkable for high TSH levels (15 mU/L) and low free T4 levels (0.18 ng/dl).\n4. Her anti-TPO levels were extremely high (136 IU/ml).\n5. She was diagnosed with Hashimoto disease.\n6. She does not smoke and she is not sexually active.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Fiber Intervention on Gut Microbiota in Children With Prader-Willi Syndrome\nTarget diseases: Prader-Willi Syndrome, Hyperphagia\nInterventions: Fiber intervention, Placebo treatment\nSummary: Prader-Willi syndrome (PWS) is the most common syndromic cause of obesity. Individuals with PWS characteristically experience excessive weight gain and severe hyperphagia with food compulsivity in early childhood, which often leads to the onset of obesity and metabolic complications. The pathogenesis of hyperphagia and progressive weight gain in PWS is far from being understood, and thus efficacious interventions are still under development. Emerging evidence indicates an important etiological contribution of dysbiotic gut microbiota in the hyperphagia, obesity and metabolic abnormalities associated with PWS, implicating a potentially effective target for appetite control and alleviation of obesity in PWS. This study aims to evaluate whether dietary fibers can improve hyperphagia and metabolic profile in children with PWS, and further will determine if these improvements correlate with dietary-fiber-induced changes of the gut microbiota. Twenty children with PWS (age 5-17 years) will receive 3-week fiber or placebo treatment and 3-week alternate treatment with a 4-week washout period in between. A validated PWS-specific hyperphagia questionnaire will be used to assess the severity of hyperphagia in participants. Fasting blood and fecal samples will be collected for the analyses of appetite-related hormones, metabolic biomarkers, bacterial composition and gut metabolites. This study should provide potential new approaches for effective non-pharmacologic treatment of excessive weight gain and hyperphagia associated with PWS to improve overall health and quality of life in affected patients.\nInclusion criteria:\n 0. PWS diagnosis confirmed by chromosome analysis;\n1. Age 5-25 years;\n2. Informed consent/ assent and willingness to comply with study procedures;\n3. Free T4, TSH values in the normal range (either endogenous or with thyroxine replacement);\n4. Weight stable (Body Mass Index [BMI] percentile fluctuation < 5%) over the preceding 2 months;\n5. Stable growth hormone dose over the prior 6 months.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "qwen3.5:4b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "seed": 20261207,
+      "temperature": 0
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "fd7b0eec5a7c3c44a8c83409f7c1e5344821fea941568c89d94048ef34712d81",
+  "criterion_count": 6,
+  "kind": "inclusion",
+  "nct_id": "NCT04150991",
+  "patient_id": "trec-202166",
+  "request_id": "trec-202166__NCT04150991__inc"
+}

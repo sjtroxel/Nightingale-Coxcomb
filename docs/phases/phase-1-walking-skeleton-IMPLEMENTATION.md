@@ -400,7 +400,7 @@ New tests, all offline, none calling a model or the network:
 | 5 **[done 2026-12-07: built by Sonnet, reviewed by Opus]** | `backends.py` against fakes; the Ollama backend live, on one TREC call, free | Claude | C3 |
 | 6 **[done 2026-12-07: measured and built by Sonnet; 6b (resume fixes) done; steps 3-6 and 6b reviewed by Opus]** | **`measure-ollama`**, then `truncation.py` from what it shows; its test; the evidence | Claude (free, on the laptop) | C3 |
 | 7 **[done 2026-12-07: built by Sonnet; reviewed by Opus, one fix made]** | `prices.toml`, `spend.py`, `gate.py`, `cli.py`, the ledger changes, their tests | Claude | C4 |
-| 8 | `pick-pair`; the local skeleton run; **the resume test for real:** 3 seeded pairs (6 calls), interrupted with Ctrl-C after the second reply, started again: no re-send, no overwrite | Claude runs it; he watches the interrupt | C5 |
+| 8 **[done 2026-12-07: run by Opus]** | `pick-pair`; the local skeleton run; **the resume test for real:** 3 seeded pairs (6 calls), interrupted with Ctrl-C after the second reply, started again: no re-send, no overwrite | Claude runs it; he watches the interrupt | C5 |
 | 9 | **The first paid call:** `models-check`, then `standard`, both printing their checks; he types the key and `yes` | **him, in his terminal** | C5 |
 | 10 | `batch-submit`, then `batch-collect` until it ends (minutes to hours) | **him** | C5 |
 | 11 | Every reply parsed; run summaries to evidence; the ledger checked (`make check`) | Claude | C5 |
@@ -725,6 +725,27 @@ passed (was 862).
 - **Carried to Phase 2.5 (KNOWN-GAPS):** an uncollected Batch in **another** run is in no room: `open_batches` looks
   in one run folder, and a Batch's charge reaches the ledger only at collect. Cents in Phase 1; at Phase 3's scale
   the checks must count every uncollected Batch's worst case, or refuse a submit while any run has one open.
+
+**Step 8, 2026-12-07 ~3:05 PM (Opus).** Run as the table says; the log is
+`docs/phases/evidence/phase-1/local-skeleton-and-resume.md`. Free; no key.
+- **`pick-pair`** drew `trec-20212` / `NCT02917525` (as step 7's pinned test said) and appended `[skeleton]` to the
+  settings file; the file's header comment, which said the pair was not there yet, was corrected (no setting changed).
+- **The local skeleton run** (`skeleton-local`): 2 calls, 35 seconds.
+- **The resume test**, at the second attempt (`resume-test-2`): Ctrl-C (SIGINT) after the second reply; exit 130, the
+  in-flight call's request saved with no reply; started again: 2 skipped, 4 sent, and every file the interrupt left
+  byte-identical. **The first attempt (`resume-test`) never received the signal**: Claude's script launched it with a
+  plain `&`, which in a non-interactive shell starts the job with SIGINT ignored. Kept as a complete uninterrupted
+  run; its replies match the resumed run's byte for byte.
+- **Changed:** the Ctrl-C message no longer says a cost "was recorded in the ledger" without qualification (a local
+  run is free): "a paid command also recorded what they cost in the ledger; a local run is free".
+- **Two findings, recorded, not acted on** (the evidence file, KNOWN-GAPS): the stand-in model wrote malformed JSON for
+  the skeleton's inclusion call (unparseable, correctly); and **a call with no criteria is sent**, 1,278 of the 30,874
+  TREC 2021 calls (4.1%): his decision before the lock whether to skip or count them apart.
+- **Tests changed by the pair's arrival, none loosened:** the CLI rig cut the real file's `[skeleton]` section off
+  before adding each test's own (two would not parse: 76 tests failed until it did);
+  `test_the_real_settings_file_has_no_pair_until_step_8_runs_pick_pair` became
+  `test_the_real_settings_file_holds_the_pair_step_8_drew`; `test_the_committed_skeleton_settings_are_read` compares
+  the fakes' copy without the pair and checks the pair apart. `make check` 872 passed.
 
 ## 12. Definition of done, and the proof of each
 

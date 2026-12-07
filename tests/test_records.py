@@ -492,7 +492,10 @@ def test_the_committed_skeleton_settings_are_read() -> None:
     assert settings.ollama.model == "qwen3.5:4b"
     assert (settings.ollama.num_ctx, settings.ollama.num_predict) == (16384, 4096)
     assert settings.ollama.seed == 20261207
-    assert settings == runs.SETTINGS
+    # The fakes' copy (tests/runs.py) carries no pair; step 8's `pick-pair` added one to the real file.
+    assert settings.model_copy(update={"skeleton": None}) == runs.SETTINGS
+    assert settings.skeleton is not None
+    assert (settings.skeleton.patient_id, settings.skeleton.nct_id) == ("trec-20212", "NCT02917525")
 
 
 def test_the_settings_file_names_its_date_and_decision() -> None:

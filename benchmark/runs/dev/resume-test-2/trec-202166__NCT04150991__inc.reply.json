@@ -1,0 +1,53 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "d1f3b6ab9c146755771a9ca76ded5f7e94b24c58",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 7978900,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "quantization": "Q4_K_M",
+      "seed": 20261207,
+      "temperature": 0.0,
+      "version": "0.40.17"
+    },
+    "package_version": "0.0.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "fd7b0eec5a7c3c44a8c83409f7c1e5344821fea941568c89d94048ef34712d81",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 8.09081377799157,
+    "started_utc": "2026-12-07T21:02:33Z"
+  },
+  "reply": {
+    "created_at": "2026-12-07T21:02:41.366918Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 379,
+    "eval_duration": 7478873000,
+    "load_duration": 7978900,
+    "message": {
+      "content": "{\n  \"0\": [\"The criterion requires a PWS diagnosis confirmed by chromosome analysis. The patient note states she was diagnosed with Hashimoto disease (sentence 5) and has high TSH/low T4 levels, indicating hypothyroidism, not Prader-Willi Syndrome. There is no mention of chromosome analysis or PWS in the note.\", \"[]\", \"not included\"],\n  \"1\": [\"The criterion requires age between 5 and 25 years. The patient note explicitly states she is a 16-year-old girl (sentence 0). This falls within the required range.\", \"[0]\", \"included\"],\n  \"2\": [\"The criterion requires informed consent/assent and willingness to comply. The patient note explicitly states the patient will provide informed consent and comply with the protocol without issues (sentence 7).\", \"[7]\", \"included\"],\n  \"3\": [\"The criterion requires Free T4 and TSH values in the normal range. The patient note shows high TSH (15 mU/L) and low free T4 (0.18 ng/dl), which are abnormal, consistent with Hashimoto's disease. This contradicts the requirement for normal ranges.\", \"[3]\", \"not included\"],\n  \"4\": [\"The criterion requires weight stability (BMI percentile fluctuation < 5%) over the preceding 2 months. The patient note states she gained 5 kg in the past few weeks (sentence 1), indicating recent significant weight gain, which contradicts the requirement for stability.\", \"[1]\", \"not included\"],\n  \"5\": [\"The criterion requires a stable growth hormone dose over the prior 6 months. The patient note mentions Hashimoto's disease and thyroid levels but contains no information regarding growth hormone therapy or dosage history.\", \"[]\", \"not enough information\"]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 512,
+    "prompt_eval_count": 1128,
+    "prompt_eval_duration": 593955000,
+    "total_duration": 8088337200
+  },
+  "request_id": "trec-202166__NCT04150991__inc"
+}
