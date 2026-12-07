@@ -283,8 +283,25 @@ through Claude Code** (no `!` prefix), so the key never passes through this conv
    checked against **the computed balance: the last balance reading in the ledger less this project's charges since.**
    **A fresh reading is asked for** (typed from the Console, written to the ledger as a balance row) when the last
    reading is more than **7 days** old, or the worst case is more than **half** the computed balance (scope decision 3).
-6. **Printed:** the requests, the expected cost against the line, the worst case against the balance, and the price
-   file's date. Then **`Type yes to spend:`** waits. Anything but `yes` stops it.
+5a. **The monthly limits** *(added 2026-12-07, his, at step 7: amendment item 7, `planning/03` §4.1 as patched
+   2026-12-06; it was missing here)*. The same worst case is checked against two rooms, and the command **refuses**
+   (the batch is held) if it passes either:
+   - **the workspace's: $19 less this project's Anthropic charges in the ledger dated in the last 31 days.** The ledger
+     alone is the source (the workspace holds only this project's key). 31 days, not the calendar month, because when
+     the Console's monthly window starts, and in what time zone, is unverified (searched 2026-12-07; the docs say
+     only "monthly"): a rolling 31 days covers any month boundary.
+   - **the organization's: $20 less his last Console reading of the organization's spend this month, less this
+     project's Anthropic charges after that reading in the ledger.** The reading is a new ledger row kind,
+     `month_spend` (provider `anthropic`, no line), typed from the Console. It is asked for **together with the
+     balance**, by item 5's rule widened: one prompt takes both numbers, and it comes when either reading is more
+     than 7 days old, when the organization reading is from an earlier calendar month, or when the worst case is more
+     than half of the computed balance or half of the computed organization room. (His other projects' keys spend
+     a cent or two between readings, as item 5 assumes.)
+   - The two limits are constants in `spend.py`, each with its source. **Raising one** (in the Console, if a batch
+     needs it; Phase 3 decision 3) **is a dated edit to its constant**, never a flag. The balance ceiling, not these
+     limits, keeps the $30 a hard stop.
+6. **Printed:** the requests, the expected cost against the line, the worst case against the balance and against
+   both monthly rooms, and the price file's date. Then **`Type yes to spend:`** waits. Anything but `yes` stops it.
 7. **After the run,** each charge is computed from the billed `usage` at the recorded price and appended to the ledger
    on **line 1**, one row per command, with the run ID in the note. `make ledger-check` re-reads it.
 
@@ -297,6 +314,58 @@ and pre-launch".
 **The official gate** (`gate.py`): an official run needs a lock file whose hashes match the frozen files (amendment
 item 3). No lock exists, so it refuses everything with "no lock: `eval-v1` is not tagged (Phase 2.5)". Tests show the
 refusal, and that a SIGIR patient ID is refused before any backend is built.
+
+**As built 2026-12-07 (step 7)**, where the build settled something §9 left open or differs from it:
+- **The order of a paid command, and what it writes.** Key-variable refusal; settings; prices (stale refused); the
+  calls built and `check_calls` (a test patient is refused here, before any prompt); the requests with no reply yet
+  are found, and **if none is left the command says so and returns before it asks for a key**; `batch-submit` refuses
+  an open Batch here too; `getpass`; the counts; the ledger and the checks; the printout and `yes`; the backend; the
+  charge. **The run folder is not created until after the `yes`**, so a refused command writes nothing under
+  `benchmark/runs/`.
+- **Item 3.** `backends.count_input_tokens` sends `model`, `system`, `messages` and `output_config` to
+  `messages.count_tokens` (SDK 2.17.0's own signature; `max_tokens` is not one of its parameters). A body with any
+  other key is a `ValueError`, so nothing that could change the count is dropped silently. A failed call, or a count
+  that is not a whole number, is `CountFailed` and refuses the command; there is no retry.
+- **Items 4 and 5.** The padded input is rounded **up** to whole tokens (`ceil(count x 1.05) + 100`). **Haiku 5.5's
+  price rises for a prompt over 100,000 tokens** (the pricing page, "Long context pricing"); `prices.toml` holds the
+  tier up to 100,000 (`max_prompt_tokens`), so a request whose padded input could pass it is refused before anything
+  is read, and a saved reply billed above it is listed as unreadable (item 7) and never priced at the lower rate.
+- **Item 5a.** "The last 31 days" is `date >= today - 31 days`: a charge dated exactly 31 days ago counts and one 32
+  days ago does not; a charge dated after today counts too (the rule only errs toward less room). A `month_spend`
+  reading from an earlier calendar month gives **no** organization room (it is never used) and prompts. The prompt
+  asks for the balance, then the organization's month; each is digits with up to two decimals (a leading `$` is
+  allowed), three tries each. Both rows are appended only once both are typed, dated today; the figures are then
+  recomputed **from the ledger**; the prompt is asked at most once per command, even if the figures are still thin.
+- **Item 6.** The figures are printed **before** any refusal, so a refusal shows its numbers; every failing check is
+  named in one refusal, each with how far over it is, and the two monthly refusals say the fix (raise that limit in the
+  Console, then a dated edit to its constant). The prompt is `Type yes to spend: `, and the answer is compared with
+  `== "yes"` and nothing else (no strip, no case folding). No terminal to type at is a refusal.
+- **Item 7.** Cache tokens are priced at the full input price; a `null` or absent cache field is 0 (the SDK writes
+  `null` when caching was not asked for), but a missing or non-whole-number `input_tokens` or `output_tokens` is an
+  unreadable usage. A "no reply" record costs nothing, and **no row is written when nothing was billed**. The row's
+  note is `run <id>; N billed replies, X input and Y output tokens`, plus `; batch <id>` for a Batch. `standard`
+  appends in a `finally`. `batch-collect` charges **every collected Batch of the run whose ID no charge row's note
+  names**, from that Batch's `succeeded` list, so a collect that was interrupted, or that died after writing its files
+  and before the charge, is made good by the next one; an unreadable usage is raised after the readable ones are
+  charged.
+- **The price file** writes each price as a **string** (read as an exact decimal, never a float), under
+  `[models."<id>"]` with `standard` and `batch` tables; the runner also refuses a file dated after today.
+- **The gate** refuses a lock file that exists too, since Phase 1 cannot verify one; `benchmark/lock.json` is a
+  placeholder path for Phase 2.5 to rename.
+- **The settings model** gained an optional `[skeleton]` section (`patient_id`, `nct_id`, `seed`) so the file still
+  loads once `pick-pair` has appended it. `pick-pair` appends the section, never redraws, and was not run against the
+  real file; step 8 runs it.
+- **Exits.** 0 done; 1 a check refused or the run cannot be resumed; 2 `RunStopped` (run it again to resume) or a
+  command that could not run; 130 Ctrl-C. A `RequestRejected` says the API refused and that no reply was recorded for
+  that request (it is not "nothing was sent": replies saved earlier in the run were kept and charged).
+- **Changed at Opus's review, 2026-12-07** (§11a, step 7's review): two more refusals **before `getpass`**, after
+  `check_calls`: (1) a **read-only resume check** (`backends.precheck_resume`): if the run folder exists, its
+  `run.json` is compared with this setup and every saved reply re-checked, as the sending command does again after the
+  `yes`; nothing is written; (2) **a ledger row dated after today is refused** (`spend.refuse_rows_after_today`; also
+  in `batch-collect`, and again inside `authorize`), because the charge, dated today, could not be appended after it.
+  And **a charge that cannot be written after sending is `ChargeNotRecorded`**, never "nothing was sent": it gives
+  the amount and the exact row to add by hand (exit 1, "A PERSON MUST LOOK"). For a Batch the row names the Batch,
+  so pasting it and collecting again never charges twice.
 
 ## 10. The tests
 
@@ -330,7 +399,7 @@ New tests, all offline, none calling a model or the network:
 | 4 **[done 2026-12-07: built by Sonnet, reviewed by Opus]** | `records.py`, `store.py`, `runs-check` in `make check`, the request hash | Claude | C3 |
 | 5 **[done 2026-12-07: built by Sonnet, reviewed by Opus]** | `backends.py` against fakes; the Ollama backend live, on one TREC call, free | Claude | C3 |
 | 6 **[done 2026-12-07: measured and built by Sonnet; 6b (resume fixes) done; steps 3-6 and 6b reviewed by Opus]** | **`measure-ollama`**, then `truncation.py` from what it shows; its test; the evidence | Claude (free, on the laptop) | C3 |
-| 7 | `prices.toml`, `spend.py`, `gate.py`, `cli.py`, the ledger changes, their tests | Claude | C4 |
+| 7 **[done 2026-12-07: built by Sonnet; reviewed by Opus, one fix made]** | `prices.toml`, `spend.py`, `gate.py`, `cli.py`, the ledger changes, their tests | Claude | C4 |
 | 8 | `pick-pair`; the local skeleton run; **the resume test for real:** 3 seeded pairs (6 calls), interrupted with Ctrl-C after the second reply, started again: no re-send, no overwrite | Claude runs it; he watches the interrupt | C5 |
 | 9 | **The first paid call:** `models-check`, then `standard`, both printing their checks; he types the key and `yes` | **him, in his terminal** | C5 |
 | 10 | `batch-submit`, then `batch-collect` until it ends (minutes to hours) | **him** | C5 |
@@ -559,6 +628,103 @@ message said. Things chosen or found that it did not say:
   (iii) `batch_collect` run first in an empty folder writes `run.json` (a Batch run) and then says "no open batch". (iv) A
   folder from before 6b has no `run.json`; the next start pins whatever setup it is then run with, unchecked against the
   replies already there (no record exists on disk yet, so it costs nothing now).
+
+**Step 7, 2026-12-07 (Sonnet; reviewed by Opus, the next entry).** Built from `scratch/p1-s7-spend-gate-cli-prompt.md`: `benchmark/prices.toml`,
+`run/prices.py`, `run/spend.py`, `run/gate.py`, the rest of `run/cli.py`, the ledger changes, and their tests. §9's "as
+built 2026-12-07 (step 7)" block records what the build settled. Also changed: `backends.py` (`count_input_tokens`,
+`retrieve_models`, `Client`, `CountFailed`, `ModelsCheckFailed`, and `open_batches` made public, so the CLI can refuse an
+open Batch before it asks for a key), `records.py` (`Settings.skeleton`, optional) and `tests/fake_backends.py` (the
+fake client answers `count_tokens` and `models.retrieve`; every existing fake is unchanged). `instrument/` was not touched.
+- **Haiku 5.5's prices, read live 2026-12-07 from https://platform.claude.com/docs/en/about-claude/pricing:** standard
+  **$0.10 / $0.50** per million input / output for prompts up to 100,000 tokens (**$0.50 / $2.50** above); Batch (the
+  page: "a 50 percent discount on both input and output tokens") **$0.05 / $0.25** up to 100,000 (**$0.25 / $1.25**
+  above). The same as §2's 2026-12-06 row. Only the lower tier is recorded; the higher one is refused, not priced.
+- **`count_tokens`' parameters in the installed SDK 2.17.0:** `messages`, `model`, `cache_control`, `output_config`,
+  `output_format`, `speed`, `system`, `thinking`, `tool_choice`, `tools`, `user_profile_id`, `workspace_id` (and the
+  `extra_*` and `timeout` arguments), returning `MessageTokensCount(input_tokens: int)`. **`max_tokens` is not a
+  parameter.** We send `model`, `system`, `messages` and `output_config`. `output_config` (the effort) is in the
+  signature, so it is sent, to keep the count as near a real call's as the endpoint allows; whether the endpoint accepts
+  it for Haiku 5.5 is **not verified** (no call was made): if it does not, the command refuses on the count before any
+  spend, and the first paid run shows it. A test reads the signature (no call) and pins it.
+- **Things chosen that the message did not say:** the figures print before a refusal; every failing check is named in
+  one refusal; the padded input rounds up to whole tokens; the 31-day window includes the day exactly 31 ago and any
+  future-dated charge; a `month_spend` reading from an earlier month yields no organization room; typed amounts take up
+  to two decimals, three tries; the prompt is asked at most once per command; the run folder is created only after the
+  `yes`; a command with nothing left to send returns before it asks for a key; the gate also refuses an existing lock
+  file; `null` cache fields count as 0 while a missing `input_tokens` or `output_tokens` is unreadable; a usage whose
+  input passes the price tier is unreadable; no ledger row for a command that billed nothing; `batch-collect` charges
+  every collected-but-uncharged Batch of the run (not only the one it collected); the duplicate check looks at **charge**
+  rows only, and matches a whole Batch ID, so a reading row that mentions an ID, or `msgbatch_1` beside `msgbatch_10`, is
+  never mistaken for a charge; `models-check` writes all three results or none and will not overwrite its file; exit 130
+  for Ctrl-C; `ledger._append` parses the new text in memory before it writes, then the file again after.
+- **Tests added: 290** (572 to 862): `test_prices.py` 34; `test_spend.py` 111 (the key variables, the arithmetic, the
+  rooms and the 31-day window, every refusal, the fresh-reading rule and its boundaries, the `yes` forms, the charge);
+  `test_cli.py` 102 (the order, every refusal with the fake client seeing no `create`, Batch or paid call and the run
+  folder untouched, a resume, the charge after Ctrl-C and after a stopping error, a Batch collected twice, an interrupted
+  collect, the key never on the screen or in any file, the three kinds of stop, `official`, `local`, the seeded draw,
+  `pick-pair`, `models-check`; one test reads the pinned inputs and is skipped in CI by name); `test_count_tokens.py` 20
+  (the count, the SDK's signature, `models.retrieve`, the gate); `test_ledger.py` 23 (the new names, `month_spend`, the
+  appends). An autouse fixture in `test_cli.py` fails any test that changes the real ledger or the real `benchmark/runs/`.
+- **Mutation checks, by hand, each restored and re-run green:** (1) the workspace room ignoring charges failed 8 tests (the
+  workspace-room refusal through both CLI commands, the 31-day, today and provider-only room tests, the authorize-window
+  test, the workspace refusal and the all-checks refusal); (2) the fresh-reading rule ignoring the organization room failed 1,
+  `test_a_thin_organization_room_alone_asks_for_a_reading`; (3) `yes` compared after `.strip().lower()` failed 9 (`YES` and
+  `"yes "` through both commands, and `YES`, `Yes`, `"yes "`, `" yes"`, `"yes\n"` in `test_spend.py`); (4) the Batch
+  charge's duplicate check removed failed 4 (a Batch collected twice, an ID already in the ledger, `msgbatch_1` beside
+  `msgbatch_10`, and an unreadable usage re-raised without a second charge); (5) the `finally` around the standard charge
+  removed failed 5 (Ctrl-C, a stopping error, the cannot-be-resumed exit, Ctrl-C's exit 130, and an unreadable usage after a stop).
+- **Real wiring, run by hand, free:** `official --arm x` refused with the reason (exit 1); `standard --run smoke-test`
+  refused for want of a `[skeleton]` pair before any prompt (exit 1); nothing under `benchmark/runs/` and no change to the
+  ledger. The real seeded draw over the 15,437 sorted pairs (seed 20261207) gives **`trec-20212`, `NCT02917525`** as the
+  skeleton's pair (not written: step 8 runs `pick-pair`), pinned by a test that reads the inputs.
+- **Noticed, not changed:** (i) `count_tokens` is rate-limited and has no retry, so a 429 refuses the whole command (fail
+  closed); Phase 3's 630 counts per arm will want a retry with back-off. (ii) A request in flight when Ctrl-C lands may be
+  billed with no reply saved, and then it is in no charge; the ledger under-counts by at most one call until the next
+  balance reading, which the fresh-reading rule asks for. (iii) The paid commands rebuild the skeleton's calls from the
+  settings, so `batch-collect` can only collect a run of that pair; Phase 2.5 and 3 need a calls source per run.
+  (iv) `tests/test_truncation.py::test_an_unknown_command_is_refused` still passes (`standard` without `--run` is a usage
+  error, exit 2) but its name is now a little off; left alone. (v) `models-check` saves each model's whole `ModelInfo`,
+  capabilities included. (vi) The "last 31 days" wording in §9 5a ("in the last 31 days", and "counting today") can be
+  read two ways; the build counts the day exactly 31 ago, the more cautious reading, as the prompt's own test spec says.
+  (vii) **A helper script I wrote to rewrap over-long docstring lines corrupted `spend.py` and `cli.py`; I deleted both and
+  rewrote them from my own source, and ran every test and every mutation check after, so the figures above are for the
+  rewritten files.** I also ran `git stash` and `git stash pop` once by mistake while counting tests; the stash list is empty
+  and every file, yours and Opus's included, is as it was.
+
+**Step 7's review, 2026-12-07 ~2:30 PM (Opus).** Sound as built, with **one real bug, fixed**. `make check` 872
+passed (was 862).
+- **Checked:** Haiku 5.5's prices against the live pricing page (Opus's own fetch, the same URL): $0.10 / $0.50
+  standard and $0.05 / $0.25 Batch per million, for prompts up to 100,000 tokens, as `prices.toml` holds; the higher
+  tier above 100,000 is real and only Haiku 5.5 carries it. `count_tokens`' parameters against the installed SDK
+  2.17.0: as reported. The `git stash` slip: the stash list is empty, and the uncommitted `KNOWN-GAPS.md` START HERE
+  (12:45 PM) and `planning/03` §4.1 patch are intact. The order of a paid command, as §9 says. Because `spend.py`
+  and `cli.py` were rewritten mid-step, Opus ran six mutations of its own beyond Sonnet's five (the Batch duplicate
+  check, the last-month reading reason, the workspace refusal, the line-1 refusal, the charge's price-tier check,
+  rounding down instead of up): every one caught, files restored byte for byte.
+- **The bug (reproduced against the fakes):** a ledger row dated after today, one typo, passed every check before
+  sending; both requests went out and were saved; the charge's append was then refused for date order, and the
+  command said **"REFUSED: ... Nothing was sent."** Running it again would not charge them, since the replies were
+  saved. Any ledger failure after sending (a hand edit in another terminal) said the same. **Fixed:** (1)
+  `spend.refuse_rows_after_today`, called before `getpass` in `_plan` and `batch-collect`, and in `authorize`; (2)
+  `spend.ChargeNotRecorded`, raised by `record_charge` when the ledger cannot be read or appended to while billed
+  replies wait to be charged, carrying the amount and the exact CSV row to paste (`ledger.format_row`, made public);
+  the CLI prints it first, as "A PERSON MUST LOOK: THE CHARGE IS NOT IN THE LEDGER". Sonnet's
+  `test_a_ledger_whose_last_row_is_after_today_cannot_take_a_reading` became a stricter test (refused before any
+  prompt, nothing appended).
+- **A smaller fix with it:** a run that cannot be resumed (a saved non-answer, a changed setup) used to be refused
+  only after the key, the counts and the `yes` (6b's re-check runs inside the sending command). Now
+  `backends.precheck_resume` checks both read-only before `getpass`; the sending command still checks again.
+- **Tests added: 10 net** (`test_cli.py` 9, `test_spend.py` 1): the future row refused before the key prompt for
+  `standard`, `batch-submit` and `batch-collect`; a charge that cannot be appended, for a future row and for a
+  malformed row, saying so with a row that parses as the right charge, and never "Nothing was sent"; a Batch's row
+  pasted by hand and then collected again, charged once; a non-answer and a changed setup refused before the key on
+  resume; a fresh run's pre-check writes nothing. **Mutations:** each fix turned off in turn failed its own tests
+  (the pre-check 2, the CLI's future-row checks 3, the `ChargeNotRecorded` wrap 3).
+- **Accepted as built:** the 31-day window counts the day exactly 31 ago (the cautious reading, and Opus's own test
+  spec); Sonnet's noticed (i)-(vi), all fine for Phase 1.
+- **Carried to Phase 2.5 (KNOWN-GAPS):** an uncollected Batch in **another** run is in no room: `open_batches` looks
+  in one run folder, and a Batch's charge reaches the ledger only at collect. Cents in Phase 1; at Phase 3's scale
+  the checks must count every uncollected Batch's worst case, or refuse a submit while any run has one open.
 
 ## 12. Definition of done, and the proof of each
 

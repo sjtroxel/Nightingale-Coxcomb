@@ -1,0 +1,27 @@
+# What the runner prices a call at (Phase 1 IMPLEMENTATION doc §9, "Prices"). Read by run/prices.py.
+#
+# Every figure is USD per million tokens, written as a STRING so it is read as an exact decimal and never as a
+# float. Copied by hand from Anthropic's own pricing page, never from memory. The runner REFUSES this file if
+# `date_read` is more than 30 days before today: re-read the page, change the figures and the date, and say what
+# changed in the commit.
+#
+# Claude Haiku 5.5 only. Phase 2.5 adds the other two models, each from the same page on its own date.
+#
+# Haiku 5.5 is priced by prompt length: a request whose prompt is over 100,000 tokens pays higher prices (the
+# page, "Long context pricing"). The prices below are for prompts up to `max_prompt_tokens`; the runner refuses
+# any request that may pass it, rather than price it at the lower rate. (The largest TREC 2021 prompt is about
+# 5,800 tokens.)
+
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing"
+date_read = "2026-12-07"
+
+[models."claude-haiku-5-5"]
+max_prompt_tokens = 100000
+
+[models."claude-haiku-5-5".standard]
+input = "0.10"
+output = "0.50"
+
+[models."claude-haiku-5-5".batch]
+input = "0.05"
+output = "0.25"

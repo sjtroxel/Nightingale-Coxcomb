@@ -97,6 +97,14 @@ class OpenBatch(Exception):
     """A Batch was submitted and not yet collected: it must be collected before another is submitted."""
 
 
+class CountFailed(Exception):
+    """The free token count could not be made. The spend check fails closed: nothing was sent or spent."""
+
+
+class ModelsCheckFailed(Exception):
+    """``models.retrieve`` failed for a model ID. Nothing is recorded; nothing was spent."""
+
+
 # --- the run's shared inputs --------------------------------------------------
 
 
@@ -175,23 +183,41 @@ def _pin_run(ctx: Context, backend: Backend, calls: Sequence[MatchingCall]) -> N
     (``ValueError`` otherwise). ``git_commit`` and ``git_clean`` are not pinned, and neither is the list of
     calls (``RunRecord``).
     """
+    store.pin_run(ctx.directory, _run_record(ctx, backend, calls))
+
+
+def _run_record(ctx: Context, backend: Backend, calls: Sequence[MatchingCall]) -> RunRecord:
     prompts = sorted({(call.prompt_version, call.prompt_sha256) for call in calls})
     if len(prompts) != 1:
         raise ValueError(
             f"a run uses one prompt, and these calls carry {len(prompts)}: {prompts}; nothing was sent"
         )
     [(version, sha256)] = prompts
-    store.pin_run(
-        ctx.directory,
-        RunRecord(
-            backend=backend,
-            settings=ctx.settings.ollama if backend == "ollama" else ctx.settings.anthropic,
-            prompt_version=version,
-            prompt_sha256=sha256,
-            inputs=dict(ctx.inputs),
-            created_utc=ctx.utc(),
-        ),
+    return RunRecord(
+        backend=backend,
+        settings=ctx.settings.ollama if backend == "ollama" else ctx.settings.anthropic,
+        prompt_version=version,
+        prompt_sha256=sha256,
+        inputs=dict(ctx.inputs),
+        created_utc=ctx.utc(),
     )
+
+
+def precheck_resume(ctx: Context, backend: Backend, calls: Sequence[MatchingCall]) -> None:
+    """Before a paid command asks for the key: the run's pin and its saved replies, **read only**.
+
+    If the run folder exists, its ``run.json`` (if any) is compared with this setup (``RunSetupChanged``)
+    and every saved reply is re-checked (``NotAnAnswer``), exactly as the sending command will do again
+    after the typed ``yes``. Nothing is written: a missing ``run.json`` is left for the sending command to
+    pin. Added 2026-12-07 (Opus's review of step 7), so a run that cannot be resumed is refused before the
+    key prompt, the counts and the ``yes``, not after.
+    """
+    if not ctx.directory.is_dir():
+        return
+    record = _run_record(ctx, backend, calls)
+    if (ctx.directory / record.filename).exists():
+        store.pin_run(ctx.directory, record)  # the file exists, so this only compares
+    _recheck_saved(ctx)
 
 
 def _recheck_saved(ctx: Context) -> None:
@@ -240,9 +266,66 @@ def _provenance(
 # --- Anthropic ---------------------------------------------------------------
 
 
+# The runner's name for a client's type: only this module imports ``anthropic``.
+Client = anthropic.Anthropic
+
+
 def make_client(api_key: str) -> anthropic.Anthropic:
     """The SDK client, with its own retries OFF so that every attempt is visible and counted here."""
     return anthropic.Anthropic(api_key=api_key, max_retries=0)
+
+
+# The parameters ``messages.count_tokens`` takes that a request body of ours can carry (read in the
+# installed SDK 2.17.0, ``resources/messages/messages.py``): everything but ``max_tokens``, which that
+# endpoint does not accept.
+_COUNT_TOKENS_KEYS = ("model", "system", "messages", "output_config")
+
+
+def count_input_tokens(client: anthropic.Anthropic, body: Mapping[str, Any]) -> int:
+    """The input tokens of one request body, by Anthropic's free ``count_tokens`` endpoint (it needs the key).
+
+    Only the parameters that endpoint accepts are sent: ``model``, ``system``, ``messages`` and
+    ``output_config``. ``max_tokens`` is left out (the endpoint does not take it), and **a body with any other
+    key is a ``ValueError``**, so a parameter that could change the count is never silently dropped. The count
+    is an estimate (the docs say so); the worst case adds 5 % and 100 tokens. A failed call, or a count that
+    is not a whole number of tokens, is ``CountFailed``: the caller refuses, and nothing is spent.
+    """
+    unknown = sorted(set(body) - set(_COUNT_TOKENS_KEYS) - {"max_tokens"})
+    if unknown:
+        raise ValueError(
+            f"a request body carries {unknown}, which count_tokens may not have been told about"
+        )
+    try:
+        counted = client.messages.count_tokens(**{key: body[key] for key in _COUNT_TOKENS_KEYS})
+    except (anthropic.APIConnectionError, anthropic.APIStatusError) as error:
+        raise CountFailed(
+            f"the token count failed ({type(error).__name__}): {str(error)[:300]}. "
+            "Nothing was sent or spent"
+        ) from error
+    tokens = counted.input_tokens
+    if isinstance(tokens, bool) or not isinstance(tokens, int) or tokens < 0:
+        raise CountFailed(
+            f"the token count came back as {tokens!r}, not a whole number. Nothing was sent or spent"
+        )
+    return tokens
+
+
+def retrieve_models(client: anthropic.Anthropic, model_ids: Sequence[str]) -> list[dict[str, Any]]:
+    """``models.retrieve`` for each ID (free; it needs the key): the fields the Models API check records.
+
+    Each result is JSON-ready, one dict per ID in the order given. A failed call for any ID is
+    ``ModelsCheckFailed`` naming it, and nothing is returned: the check records all of them or none.
+    """
+    found: list[dict[str, Any]] = []
+    for model_id in model_ids:
+        try:
+            info = client.models.retrieve(model_id)
+        except (anthropic.APIConnectionError, anthropic.APIStatusError) as error:
+            raise ModelsCheckFailed(
+                f"models.retrieve({model_id!r}) failed ({type(error).__name__}): {str(error)[:300]}"
+            ) from error
+        found.append(info.model_dump(mode="json"))
+    return found
 
 
 def _anthropic_part(
@@ -425,7 +508,10 @@ def _batch_numbers(directory: Path) -> tuple[list[int], set[int]]:
     return sorted(submitted), collected
 
 
-def _open_batches(directory: Path) -> list[int]:
+def open_batches(directory: Path) -> list[int]:
+    """The numbers of the Batches submitted and not yet collected, in order (a missing folder has none)."""
+    if not directory.is_dir():
+        return []
     submitted, collected = _batch_numbers(directory)
     return [n for n in submitted if n not in collected]
 
@@ -442,7 +528,7 @@ def batch_submit(
     check_calls(calls, ctx)
     _pin_run(ctx, "anthropic-batch", calls)
     _recheck_saved(ctx)
-    open_ones = _open_batches(ctx.directory)
+    open_ones = open_batches(ctx.directory)
     if open_ones:
         raise OpenBatch(
             f"batch {open_ones[0]} was submitted and has not been collected: run batch-collect first"
@@ -517,7 +603,7 @@ def batch_collect(
     """
     check_calls(calls, ctx)
     _pin_run(ctx, "anthropic-batch", calls)
-    open_ones = _open_batches(ctx.directory)
+    open_ones = open_batches(ctx.directory)
     if not open_ones:
         ctx.say("no open batch: nothing to collect")
         return None

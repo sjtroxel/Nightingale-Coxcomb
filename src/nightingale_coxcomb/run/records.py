@@ -149,9 +149,25 @@ class OllamaSettings(_Frozen):
         return self
 
 
+class SkeletonSettings(_Frozen):
+    """The skeleton's one TREC 2021 pair, drawn by ``pick-pair`` (IMPLEMENTATION doc §9; step 8 runs it)."""
+
+    patient_id: str
+    nct_id: str
+    seed: int  # the seed the draw was made with, for the record
+
+    @model_validator(mode="after")
+    def _named(self) -> Self:
+        if not self.patient_id or not self.nct_id:
+            raise ValueError("the skeleton's pair names a patient and a trial")
+        return self
+
+
 class Settings(_Frozen):
     anthropic: AnthropicSettings
     ollama: OllamaSettings
+    # Absent until step 8's `pick-pair` writes it. The paid and local commands refuse a run without it.
+    skeleton: SkeletonSettings | None = None
 
 
 def load_settings(path: Path = SETTINGS) -> Settings:

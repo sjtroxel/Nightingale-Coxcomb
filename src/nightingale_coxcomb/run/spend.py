@@ -1,0 +1,654 @@
+"""The spend checks: from "the calls are built" to "the backend may send", and the charge after.
+
+**This is the code that guards his money, and every check fails closed** (Phase 1 IMPLEMENTATION doc §9):
+when a number cannot be read, a reading is stale, or anything is unclear, the command refuses and says why.
+A missing number is never defaulted to zero. This module has no ``anthropic`` import and no I/O of its own:
+the environment, ``input()``, today's date and the ledger's path are passed in, so every path is testable
+without a terminal.
+
+**Before a paid call** (``refuse_key_in_environment``, then ``authorize``):
+
+1. refuse if ``ANTHROPIC_API_KEY`` or ``ANTHROPIC_AUTH_TOKEN`` is set at all (even empty);
+2. refuse a request whose padded input could pass the price file's prompt-length tier (it would be priced
+   at a rate the file does not hold);
+3. the **expected cost**, counted input plus an assumed 4,000 output tokens a call, against **line 1's
+   room**: the $1.25 cap less line 1's charges;
+4. the **worst case**, counted input x 1.05 + 100 plus the full ``max_tokens``, for every request, against
+   **three rooms**: the computed balance (the last ``balance`` reading less this project's Anthropic charges
+   after it, by the ledger's order); the **workspace's** (``WORKSPACE_LIMIT`` less this project's Anthropic
+   charges dated in the last 31 days); and the **organization's** (``ORGANIZATION_LIMIT`` less the last
+   ``month_spend`` reading less this project's Anthropic charges after it);
+5. **the fresh-reading rule**: one prompt asks for the balance and the organization's spend this month,
+   typed from the Console, when either reading is more than 7 days old, the ``month_spend`` reading is from
+   an earlier calendar month, either is absent, or the worst case is more than half of the computed balance
+   or half of the computed organization room. It is asked at most once; the figures are then recomputed
+   from the ledger and checked again;
+6. print everything, then ``Type yes to spend:``. Anything but exactly ``yes`` stops it, nothing sent.
+
+**After the run** (``record_charge``): the charge is computed from the billed ``usage`` in the saved reply
+records at the price file's price, rounded **up** to the cent, and appended to line 1, one row per command.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass
+from datetime import date, timedelta
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+from nightingale_coxcomb import ledger
+from nightingale_coxcomb.run import prices as pricing
+from nightingale_coxcomb.run.records import ReplyRecord
+
+# The two monthly limits. Each is the figure set in the Anthropic Console, and **raising one is a dated edit
+# to its constant, never a flag** (IMPLEMENTATION doc §9, item 5a): the balance ceiling, not these limits,
+# keeps the $30 a hard stop.
+#
+# The workspace `nightingale-coxcomb` holds this project's key only. Its monthly limit is $19, not $19.78,
+# because the Console takes whole dollars (planning/03 §4.1, patched 2026-12-05, Phase 0 step 10).
+WORKSPACE_LIMIT = Decimal("19")
+# The organization's monthly limit, $20, which takes in his other projects (planning/03 §4.1, patched
+# 2026-12-05 for the figure and 2026-12-06 for its use as a third check, Phase 3 scope doc decision 3; how
+# it is read, patched 2026-12-07, Phase 1 step 7).
+ORGANIZATION_LIMIT = Decimal("20")
+
+PROVIDER = "anthropic"
+LINE = "1"  # the skeleton and pilot (planning/03 §4)
+# A reply's length, assumed: there is no pilot to measure it from (§9 item 4).
+OUTPUT_TOKENS_ASSUMED = 4000
+INPUT_MARGIN = Decimal("1.05")  # the count is an estimate: the worst case pads it by 5 %...
+INPUT_PAD = 100  # ...and by 100 tokens (§9 item 5)
+READING_MAX_AGE_DAYS = 7
+# Not the calendar month: when the Console's month starts is unverified (§9 item 5a).
+WORKSPACE_WINDOW_DAYS = 31
+KEY_VARIABLES = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
+YES = "yes"
+MAX_TRIES = 3  # how many times a typed amount is asked for
+CONSOLE_SOURCE_BALANCE = "Console dashboard, organization credits"
+CONSOLE_SOURCE_MONTH = "Console dashboard, organization usage this month"
+CHARGE_SOURCE = "runner, billed usage"
+
+_TYPED_AMOUNT = re.compile(r"[0-9]+(\.[0-9]{1,2})?")
+
+
+class SpendRefused(Exception):
+    """A spend check refused. Nothing was sent. The message says which check, by how much, and the fix."""
+
+
+class Declined(SpendRefused):
+    """Everything passed, and he did not type exactly ``yes``. Nothing was sent."""
+
+
+class UnreadableUsage(Exception):
+    """A saved reply's billed ``usage`` cannot be read. Raised **after** the readable ones were charged."""
+
+
+class ChargeNotRecorded(Exception):
+    """Replies were sent and billed, and their charge could not be written to the ledger.
+
+    Never "nothing was sent": the message carries the amount and the exact row to add by hand. Added
+    2026-12-07 (Opus's review of step 7): a ledger row dated after today let every check pass, the
+    replies go out, and then the append refuse, under a message that said nothing was sent.
+    """
+
+
+@dataclass(frozen=True)
+class Counted:
+    """One request that will be sent: its counted input tokens (free endpoint) and its full ``max_tokens``."""
+
+    request_id: str
+    input_tokens: int
+    max_tokens: int
+
+
+@dataclass(frozen=True)
+class Figures:
+    """Everything ``authorize`` printed and checked, for a test (or a later phase) to read."""
+
+    requests: int
+    mode: pricing.Mode
+    model: str
+    expected: Decimal
+    worst: Decimal
+    line_room: Decimal
+    balance: Decimal | None
+    workspace_room: Decimal
+    organization_room: Decimal | None
+    asked_for_readings: bool
+
+
+# --- the environment -----------------------------------------------------------------
+
+
+def refuse_key_in_environment(environ: Mapping[str, str]) -> None:
+    """Item 1: ``SpendRefused`` if either key variable is set at all. An empty value counts; a value is
+    never printed.
+    """
+    found = [name for name in KEY_VARIABLES if name in environ]
+    if found:
+        raise SpendRefused(
+            f"{' and '.join(found)} is set in this terminal's environment. The key is never exported "
+            "(Phase 1 scope decision 2), so something is wrong; run `unset "
+            f"{' '.join(found)}` and start again. Nothing was sent"
+        )
+
+
+# --- the ledger's figures --------------------------------------------------------------
+
+
+def refuse_rows_after_today(rows: Sequence[ledger.Row], today: date) -> None:
+    """``SpendRefused`` if any ledger row is dated after today.
+
+    The charge is appended dated today, and the ledger refuses a row dated before its last one; so a
+    future-dated row (a typo, or a wrong clock) would let a paid command send and then fail to record what
+    it cost. It is refused before the key is asked for, while nothing has been sent.
+    """
+    later = [(number, row) for number, row in enumerate(rows, start=1) if row.date > today]
+    if later:
+        number, row = later[0]
+        raise SpendRefused(
+            f"the ledger's row {number} is dated {row.date}, after today ({today}), so this command's "
+            "charge could not be added after it. Fix that row's date (or the clock), then run again. "
+            "Nothing was sent"
+        )
+
+
+def _is_project_anthropic_charge(row: ledger.Row) -> bool:
+    return row.kind == "charge" and row.provider == PROVIDER
+
+
+def line_room(rows: Sequence[ledger.Row]) -> Decimal:
+    """Line 1's room: its cap ($1.25) less line 1's charges, whoever the provider."""
+    return ledger.CAPS[LINE] - ledger.summarize(rows).by_line[LINE]
+
+
+def _last_index(rows: Sequence[ledger.Row], kind: str) -> int | None:
+    for index in range(len(rows) - 1, -1, -1):
+        if rows[index].kind == kind and rows[index].provider == PROVIDER:
+            return index
+    return None
+
+
+def _charged_after(rows: Sequence[ledger.Row], index: int) -> Decimal:
+    """This project's Anthropic charges **after** row ``index`` in the ledger's order, not by date."""
+    return sum(
+        (row.amount for row in rows[index + 1 :] if _is_project_anthropic_charge(row)), Decimal(0)
+    )
+
+
+def balance_reading(
+    rows: Sequence[ledger.Row],
+) -> tuple[ledger.Row | None, Decimal | None, Decimal]:
+    """(the last balance row, the computed balance, the charges since). The balance is None if no reading."""
+    index = _last_index(rows, "balance")
+    if index is None:
+        return None, None, Decimal(0)
+    since = _charged_after(rows, index)
+    return rows[index], rows[index].amount - since, since
+
+
+def _month(day: date) -> tuple[int, int]:
+    return (day.year, day.month)
+
+
+def organization_reading(
+    rows: Sequence[ledger.Row], today: date
+) -> tuple[ledger.Row | None, Decimal | None, Decimal]:
+    """(the last month_spend row, the organization's room, the charges since).
+
+    The room is None when there is no reading, **or when the reading is from an earlier calendar month**:
+    last month's spend says nothing about this month's room, so it is never used.
+    """
+    index = _last_index(rows, "month_spend")
+    if index is None:
+        return None, None, Decimal(0)
+    row = rows[index]
+    since = _charged_after(rows, index)
+    if _month(row.date) < _month(today):
+        return row, None, since
+    return row, ORGANIZATION_LIMIT - row.amount - since, since
+
+
+def workspace_room(rows: Sequence[ledger.Row], today: date) -> tuple[Decimal, Decimal]:
+    """(the workspace's room, the charges counted).
+
+    The limit less this project's Anthropic charges dated in the last 31 days. A charge dated exactly 31
+    days ago counts and one dated 32 days ago does not; a charge dated after today counts too (the rule
+    only ever errs toward less room).
+    """
+    oldest = today - timedelta(days=WORKSPACE_WINDOW_DAYS)
+    counted = sum(
+        (row.amount for row in rows if _is_project_anthropic_charge(row) and row.date >= oldest),
+        Decimal(0),
+    )
+    return WORKSPACE_LIMIT - counted, counted
+
+
+# --- the arithmetic --------------------------------------------------------------------
+
+
+def padded_input(input_tokens: int) -> int:
+    """The worst case's input tokens for one request: the count x 1.05, rounded up, plus 100."""
+    return math.ceil(Decimal(input_tokens) * INPUT_MARGIN) + INPUT_PAD
+
+
+def expected_cost(counted: Sequence[Counted], rates: pricing.Rates) -> Decimal:
+    return sum(
+        (pricing.cost(rates, c.input_tokens, OUTPUT_TOKENS_ASSUMED) for c in counted), Decimal(0)
+    )
+
+
+def worst_case(counted: Sequence[Counted], rates: pricing.Rates) -> Decimal:
+    return sum(
+        (pricing.cost(rates, padded_input(c.input_tokens), c.max_tokens) for c in counted),
+        Decimal(0),
+    )
+
+
+# --- the fresh-reading rule --------------------------------------------------------------
+
+
+def reading_reasons(rows: Sequence[ledger.Row], today: date, worst: Decimal) -> list[str]:
+    """Why a fresh reading is due (empty if none is). Each reason is printed."""
+    reasons: list[str] = []
+    balance_row, balance, _ = balance_reading(rows)
+    month_row, organization_room, _ = organization_reading(rows, today)
+    for name, row in (("balance", balance_row), ("month_spend", month_row)):
+        if row is None:
+            reasons.append(f"the ledger has no {name} reading")
+            continue
+        age = (today - row.date).days
+        if age > READING_MAX_AGE_DAYS:
+            reasons.append(
+                f"the last {name} reading is {age} days old (the limit is {READING_MAX_AGE_DAYS})"
+            )
+    if month_row is not None and _month(month_row.date) < _month(today):
+        reasons.append(
+            f"the last month_spend reading ({month_row.date}) is from an earlier calendar month"
+        )
+    if balance is not None and worst * 2 > balance:
+        reasons.append(
+            f"the worst case ${worst:.4f} is more than half of the computed balance ${balance:.4f}"
+        )
+    if organization_room is not None and worst * 2 > organization_room:
+        reasons.append(
+            f"the worst case ${worst:.4f} is more than half of the organization's room "
+            f"${organization_room:.4f}"
+        )
+    return reasons
+
+
+def _ask(ask: Callable[[str], str], prompt: str) -> str:
+    try:
+        return ask(prompt)
+    except EOFError:
+        raise SpendRefused("there is no terminal to type at: nothing was sent") from None
+
+
+def _ask_amount(ask: Callable[[str], str], say: Callable[[str], None], prompt: str) -> Decimal:
+    """A dollar amount typed at a prompt: digits, optionally a point and one or two more. Asked 3 times."""
+    for _ in range(MAX_TRIES):
+        typed = _ask(ask, prompt).strip().removeprefix("$")
+        if _TYPED_AMOUNT.fullmatch(typed):
+            return Decimal(typed)
+        say(f"  {typed!r} is not an amount such as 10.85; type digits, and a point for cents")
+    raise SpendRefused(f"no usable amount was typed in {MAX_TRIES} tries: nothing was sent")
+
+
+def _take_readings(
+    *,
+    ledger_path: Path,
+    today: date,
+    ask: Callable[[str], str],
+    say: Callable[[str], None],
+    reasons: Sequence[str],
+    label: str,
+) -> None:
+    """One prompt for both numbers; both rows are appended only once both are typed."""
+    say("A fresh Console reading is needed, because:")
+    for reason in reasons:
+        say(f"  - {reason}")
+    say("Open the Console's billing page and type both figures, in dollars.")
+    balance = _ask_amount(ask, say, "Prepaid credit balance now: $")
+    month = _ask_amount(ask, say, "The organization's spend so far this month: $")
+    note = f"typed at the runner's prompt before {label}"
+    ledger.append_reading(
+        ledger_path,
+        kind="balance",
+        day=today,
+        provider=PROVIDER,
+        amount=balance,
+        source=CONSOLE_SOURCE_BALANCE,
+        note=note,
+    )
+    ledger.append_reading(
+        ledger_path,
+        kind="month_spend",
+        day=today,
+        provider=PROVIDER,
+        amount=month,
+        source=CONSOLE_SOURCE_MONTH,
+        note=note,
+    )
+
+
+# --- the authorization -----------------------------------------------------------------
+
+
+def _usd(amount: Decimal) -> str:
+    return f"${amount:,.4f}"
+
+
+def authorize(
+    *,
+    counted: Sequence[Counted],
+    model: str,
+    mode: pricing.Mode,
+    prices: pricing.PriceFile,
+    ledger_path: Path,
+    today: date,
+    ask: Callable[[str], str],
+    say: Callable[[str], None],
+    label: str,
+) -> Figures:
+    """Items 3-6: refuse, or print everything and wait for the typed ``yes``. Returns what it checked.
+
+    Raises ``SpendRefused`` (a check failed: it says which, by how much, and the fix), ``Declined``
+    (anything but exactly ``yes``), ``ledger.LedgerError`` (the ledger cannot be read or appended to) or
+    ``pricing.PriceError`` (no price for the model). **Nothing is sent by this function in any case**: it
+    only reads the ledger, and appends the two reading rows if a fresh reading was due and typed.
+    """
+    if not counted:
+        raise ValueError("no requests: the caller says 'nothing to send' and spends nothing")
+    model_prices = prices.for_model(model)
+    rates = prices.rates(model, mode)
+    longest = model_prices.max_prompt_tokens
+    too_long = [c.request_id for c in counted if padded_input(c.input_tokens) > longest]
+    if too_long:
+        raise SpendRefused(
+            f"{len(too_long)} request(s), the first {too_long[0]}, could pass {longest:,} input tokens, "
+            "where this model's price changes and the price file holds only the lower tier. "
+            "Nothing was sent"
+        )
+    expected, worst = expected_cost(counted, rates), worst_case(counted, rates)
+
+    rows = ledger.read_rows(ledger_path)
+    refuse_rows_after_today(rows, today)  # the callers check this before the key prompt too
+    asked = False
+    reasons = reading_reasons(rows, today, worst)
+    if reasons:
+        _take_readings(
+            ledger_path=ledger_path, today=today, ask=ask, say=say, reasons=reasons, label=label
+        )
+        asked = True
+        rows = ledger.read_rows(
+            ledger_path
+        )  # recomputed from the ledger, never from what was typed
+
+    room_line = line_room(rows)
+    balance_row, balance, balance_since = balance_reading(rows)
+    month_row, organization_room, organization_since = organization_reading(rows, today)
+    room_workspace, workspace_charges = workspace_room(rows, today)
+    figures = Figures(
+        requests=len(counted),
+        mode=mode,
+        model=model,
+        expected=expected,
+        worst=worst,
+        line_room=room_line,
+        balance=balance,
+        workspace_room=room_workspace,
+        organization_room=organization_room,
+        asked_for_readings=asked,
+    )
+
+    api = "the Batch API (half price)" if mode == "batch" else "the standard API"
+    say("")
+    say(f"Requests: {len(counted)} to {model}, by {api}")
+    say(
+        f"Prices: ${rates.input} in, ${rates.output} out, per million tokens; the file was read "
+        f"{prices.date_read} from {prices.source_url}"
+    )
+    say(
+        f"Assumption: each reply is {OUTPUT_TOKENS_ASSUMED:,} output tokens (there is no pilot to "
+        "measure it from). The worst case assumes nothing: every reply runs to its full max_tokens."
+    )
+    say(f"Expected cost  {_usd(expected)}   line 1's room {_usd(room_line)}")
+    say(
+        f"Worst case     {_usd(worst)}   (counted input x 1.05 + 100, plus max_tokens, per request)"
+    )
+    if balance is not None and balance_row is not None:
+        since = f"(reading of {balance_row.date} less {_usd(balance_since)} charged since)"
+        say(f"  computed balance          {_usd(balance)}  {since}")
+    else:
+        say("  computed balance          NONE: no balance reading")
+    say(
+        f"  workspace's room          {_usd(room_workspace)}  (limit {_usd(WORKSPACE_LIMIT)} less "
+        f"{_usd(workspace_charges)} charged in the last {WORKSPACE_WINDOW_DAYS} days)"
+    )
+    if organization_room is not None and month_row is not None:
+        say(
+            f"  organization's room       {_usd(organization_room)}  (limit {_usd(ORGANIZATION_LIMIT)} "
+            f"less {_usd(month_row.amount)} read {month_row.date}, less "
+            f"{_usd(organization_since)} charged since)"
+        )
+    else:
+        say("  organization's room       NONE: no usable month_spend reading")
+
+    failures: list[str] = []
+    if expected > room_line:
+        failures.append(
+            f"the expected cost {_usd(expected)} is over line 1's room {_usd(room_line)} by "
+            f"{_usd(expected - room_line)} (the cap is {_usd(ledger.CAPS[LINE])}, less line 1's charges)"
+        )
+    if balance is None:
+        failures.append("the balance cannot be computed: the ledger has no balance reading")
+    elif worst > balance:
+        failures.append(
+            f"the worst case {_usd(worst)} is over the computed balance {_usd(balance)} by "
+            f"{_usd(worst - balance)}"
+        )
+    if worst > room_workspace:
+        failures.append(
+            f"the worst case {_usd(worst)} is over the workspace's room {_usd(room_workspace)} by "
+            f"{_usd(worst - room_workspace)}. The fix is to raise the workspace's monthly limit in the "
+            f"Console, then a dated edit to WORKSPACE_LIMIT in run/spend.py (now {_usd(WORKSPACE_LIMIT)})"
+        )
+    if organization_room is None:
+        failures.append(
+            "the organization's room cannot be computed: the ledger has no usable month_spend reading"
+        )
+    elif worst > organization_room:
+        failures.append(
+            f"the worst case {_usd(worst)} is over the organization's room {_usd(organization_room)} by "
+            f"{_usd(worst - organization_room)}. The fix is to raise the organization's monthly limit in "
+            f"the Console, then a dated edit to ORGANIZATION_LIMIT in run/spend.py "
+            f"(now {_usd(ORGANIZATION_LIMIT)})"
+        )
+    if failures:
+        raise SpendRefused("REFUSED, nothing was sent: " + "; ".join(failures))
+
+    answer = _ask(ask, "Type yes to spend: ")
+    if answer != YES:
+        raise Declined(f"stopped: {answer!r} is not exactly {YES!r}. Nothing was sent")
+    return figures
+
+
+# --- the charge ------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Charge:
+    """What a set of saved replies cost, rounded up to the cent. ``unreadable`` are request IDs, with why."""
+
+    amount: Decimal
+    replies: int  # readable replies that were billed
+    input_tokens: int
+    output_tokens: int
+    unreadable: tuple[str, ...]
+
+
+def _count(usage: Mapping[str, Any], key: str, *, required: bool) -> int:
+    value = usage.get(key)
+    if value is None and not required:
+        return 0  # a cache field is null when no caching was asked for, and we never ask
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise ValueError(f"usage.{key} is {value!r}, not a whole number of tokens")
+    return value
+
+
+def billed_tokens(record: ReplyRecord) -> tuple[int, int]:
+    """(input tokens, output tokens) billed for one saved reply, from its own ``usage``.
+
+    ``ValueError`` if ``usage`` cannot be read: ``input_tokens`` and ``output_tokens`` must be present
+    whole numbers. Input is ``input_tokens`` plus both cache fields, all at the full input price (we never
+    ask for caching, so the two should be 0; pricing them in over-counts rather than under-counts).
+    """
+    reply = record.reply
+    if reply is None:
+        raise ValueError("a 'no reply' record has no usage")
+    usage = reply.get("usage")
+    if not isinstance(usage, Mapping):
+        raise ValueError(f"the reply has no usage object (found {usage!r})")
+    billed_in = (
+        _count(usage, "input_tokens", required=True)
+        + _count(usage, "cache_creation_input_tokens", required=False)
+        + _count(usage, "cache_read_input_tokens", required=False)
+    )
+    return billed_in, _count(usage, "output_tokens", required=True)
+
+
+def charge_for(records: Iterable[ReplyRecord], prices: pricing.PriceFile) -> Charge:
+    """The charge for these saved replies. A "no reply" record costs nothing (an error is not billed).
+
+    A record whose usage cannot be read, or whose input passes the price file's prompt-length tier (so the
+    price on file is not the one it was billed at), is listed in ``unreadable`` and left out of the amount.
+    The amount is the exact total, rounded **up** to the cent once.
+    """
+    total = Decimal(0)
+    replies = tokens_in = tokens_out = 0
+    unreadable: list[str] = []
+    for record in sorted(records, key=lambda r: r.request_id):
+        if record.outcome == "no reply":
+            continue
+        provenance = record.provenance
+        if provenance.backend == "ollama":
+            raise ValueError(
+                f"{record.request_id}: a local reply costs nothing and is never charged"
+            )
+        model = provenance.requested_model
+        try:
+            billed_in, billed_out = billed_tokens(record)
+            tier = prices.for_model(model).max_prompt_tokens
+            if billed_in > tier:
+                raise ValueError(
+                    f"{billed_in:,} input tokens passes the price file's {tier:,} tier"
+                )
+            mode: pricing.Mode = "batch" if provenance.backend == "anthropic-batch" else "standard"
+            total += pricing.cost(prices.rates(model, mode), billed_in, billed_out)
+        except (ValueError, pricing.PriceError) as error:
+            unreadable.append(f"{record.request_id} ({error})")
+            continue
+        replies += 1
+        tokens_in += billed_in
+        tokens_out += billed_out
+    return Charge(
+        pricing.round_up_to_cent(total), replies, tokens_in, tokens_out, tuple(unreadable)
+    )
+
+
+def _names_batch(note: str, batch_id: str) -> bool:
+    return re.search(rf"(?<![A-Za-z0-9_]){re.escape(batch_id)}(?![A-Za-z0-9_])", note) is not None
+
+
+def batch_already_charged(rows: Sequence[ledger.Row], batch_id: str) -> bool:
+    """True if a **charge** row's note names this Batch's ID: a re-collect never charges twice."""
+    return any(row.kind == "charge" and _names_batch(row.note, batch_id) for row in rows)
+
+
+def _plural(count: int) -> str:
+    return "reply" if count == 1 else "replies"
+
+
+def record_charge(
+    *,
+    ledger_path: Path,
+    today: date,
+    records: Iterable[ReplyRecord],
+    prices: pricing.PriceFile,
+    run_id: str,
+    batch_id: str | None = None,
+) -> ledger.Row | None:
+    """Item 7: append this command's charge to line 1, one row. Returns the row, or None if none was added.
+
+    No row is added when no readable reply was billed (nothing to charge), or, for a Batch, when the ledger
+    already holds a charge whose note names ``batch_id``. **The readable replies are charged first; then, if
+    any reply's usage could not be read, ``UnreadableUsage`` names each request ID.** It is raised on a
+    re-collect too, because the unreadable reply is still unreadable. If the ledger cannot be read or
+    appended to while billed replies are waiting to be charged, ``ChargeNotRecorded`` carries the amount
+    and the row to add by hand.
+    """
+    charge = charge_for(records, prices)
+    row: ledger.Row | None = None
+    note = (
+        f"run {run_id}; {charge.replies} billed {_plural(charge.replies)}, "
+        f"{charge.input_tokens} input and {charge.output_tokens} output tokens"
+    )
+    if batch_id is not None:
+        note += f"; batch {batch_id}"
+    try:
+        rows = ledger.read_rows(ledger_path)
+        if batch_id is not None and batch_already_charged(rows, batch_id):
+            pass  # this Batch was charged by an earlier collect
+        elif charge.replies:
+            row = ledger.append_charge(
+                ledger_path,
+                day=today,
+                provider=PROVIDER,
+                line=LINE,
+                amount=charge.amount,
+                source=CHARGE_SOURCE,
+                note=note,
+            )
+    except (ledger.LedgerError, OSError) as error:
+        if not charge.replies:
+            raise  # nothing was billed, so nothing is lost: the plain ledger error is the truth
+        hand_row = ledger.format_row(
+            (
+                today.isoformat(),
+                "charge",
+                PROVIDER,
+                LINE,
+                f"{charge.amount:.2f}",
+                CHARGE_SOURCE,
+                note,
+            )
+        ).rstrip("\n")
+        again = (
+            " Or fix the ledger and run batch-collect again: it charges a Batch the ledger does not "
+            "name, and this row names it, so doing both never charges twice."
+            if batch_id is not None
+            else " Running the command again will NOT add it: those replies are now saved."
+        )
+        unread = f" Also unreadable: {'; '.join(charge.unreadable)}." if charge.unreadable else ""
+        raise ChargeNotRecorded(
+            f"{charge.replies} {_plural(charge.replies)} were sent and billed, and their charge, "
+            f"${charge.amount}, could NOT be added to {ledger_path}: {error}. Add this row by hand, "
+            f"at the end:\n{hand_row}\n{again.strip()}{unread}"
+        ) from error
+    if charge.unreadable:
+        done = (
+            f"Charged for the readable ones: {charge.replies} {_plural(charge.replies)}, ${charge.amount}. "
+            if row is not None
+            else "Nothing else was charged. "
+        )
+        raise UnreadableUsage(
+            f"the billed usage of {len(charge.unreadable)} saved {_plural(len(charge.unreadable))} "
+            f"cannot be read: {'; '.join(charge.unreadable)}. {done}"
+            "Read the cost from the Console and add the missing charge to the ledger by hand"
+        )
+    return row

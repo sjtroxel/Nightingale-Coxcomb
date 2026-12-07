@@ -2,7 +2,38 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-07 ~12:20 PM (PHASE 1: STEP 6B BUILT AND REVIEWED; HIS COMMIT NEXT)
+## START HERE — where things stood, 2026-12-07 ~2:30 PM (PHASE 1: STEP 7 BUILT AND REVIEWED; HIS COMMIT NEXT)
+
+> **Step 7 is built (Sonnet) and reviewed (Opus): sound, with one real bug, now fixed.** `make check` 872 passed
+> (was 572 before step 7). Prices, the spend checks with item 5a, the gate, the CLI and the ledger changes, as the
+> IMPLEMENTATION doc's §9 "as built" block and §11a record. **Haiku 5.5's prices checked live by Opus:** $0.10 / $0.50
+> standard, $0.05 / $0.25 Batch, per million, prompts up to 100,000 tokens. **The bug:** a ledger row dated after
+> today let a paid command send, then fail to record its charge, and say "Nothing was sent"; a rerun would not
+> charge it. **Fixed:** such a row is refused before the key prompt, and a charge that cannot be written after
+> sending is `ChargeNotRecorded`, which gives the amount and the row to paste. With it, a run that cannot be resumed
+> is now refused before the key prompt, not after the `yes`. **Next: his commit of step 7 (C4); then step 8**
+> (`pick-pair`, which will draw `trec-20212` / `NCT02917525`; the first real local run; the resume test for real).
+>
+> **Carried, for Phase 2.5:** an uncollected Batch in another run is in no spend room (`open_batches` looks in one
+> run folder; a Batch's charge reaches the ledger at collect). Cents in Phase 1; Phase 3's checks must count every
+> uncollected Batch's worst case, or refuse a submit while any run has one open. The 6b carry (a `ModelMismatch`
+> strands a paid Batch's replies) still stands. Against the calendar: Monday of week 1, steps 1-7 of 12 built, on
+> plan; $0 spent since Phase 0.
+
+## 2026-12-07 ~12:45 PM — step 7 handed to Sonnet (the START HERE block as it stood)
+
+> **Step 6b is committed, `624421b`** (his, after Opus's review below). **Step 7's question is DECIDED (his, ~12:40
+> PM, as recommended): the third spend check.** The worst case is also checked against the workspace's $19 less this
+> project's charges over the last 31 days (the ledger alone; 31 days because when the Console's month starts is
+> unverified), and the organization's $20 less his Console reading of the month's spend, a new ledger row kind
+> `month_spend`, asked for together with the balance reading under the balance's freshness rule, widened. Written as
+> IMPLEMENTATION §9 item 5a and a dated patch to `planning/03` §4.1. **Sonnet builds step 7 (prices, spend checks,
+> the gate, the CLI, the ledger changes) from `scratch/p1-s7-spend-gate-cli-prompt.md` (gitignored); then Opus
+> reviews and he commits (C4).** It reads Haiku 5.5's prices live, for Opus to check. Step 8 next (`pick-pair`, the
+> first real local run, the resume test for real). Against the calendar: Monday of week 1, steps 1-6 of 12 done,
+> 7 under way, on plan; $0 spent since Phase 0.
+
+## 2026-12-07 ~12:20 PM — step 6b built and reviewed (the START HERE block as it stood)
 
 > **Step 6b, the resume fixes, is built (Sonnet) and reviewed (Opus): sound, as approved.** `make check` 572 passed
 > (was 498). (a) `records.check_reply` runs at read time (`view_of`) and after every save; `ModelMismatch`,

@@ -15,7 +15,7 @@ from typing import Any, cast
 
 import anthropic
 import httpx2
-from anthropic.types import Message
+from anthropic.types import Message, ModelInfo
 from anthropic.types.messages import MessageBatchIndividualResponse
 
 from nightingale_coxcomb.run.backends import Context, HttpReply
@@ -64,19 +64,55 @@ class FakeRaw:
 
 
 class FakeAnthropic:
-    """``messages.with_raw_response.create`` plays a script; ``messages.batches`` is a FakeBatches."""
+    """``messages.with_raw_response.create`` plays a script; ``messages.batches`` is a FakeBatches.
+
+    Step 7 adds the two free endpoints: ``messages.count_tokens`` (every call recorded in ``counted``; it
+    answers ``input_tokens``, or raises ``count_error``) and ``models.retrieve`` (every ID asked for in
+    ``retrieved``; an ID in ``missing_models`` raises a 404). ``sent`` holds only the paid ``create`` calls.
+    """
 
     def __init__(
         self,
         script: list[Any] | None = None,
         on_create: Callable[[dict[str, Any]], None] | None = None,
+        input_tokens: int = 1000,
     ) -> None:
         self.script: list[Any] = list(script or [])
         self.sent: list[dict[str, Any]] = []
         self.on_create = on_create
         self.batches = FakeBatches()
+        self.input_tokens: Any = input_tokens
+        self.counted: list[dict[str, Any]] = []
+        self.count_error: BaseException | None = None
+        self.retrieved: list[str] = []
+        self.missing_models: set[str] = set()
         self.messages = SimpleNamespace(
-            with_raw_response=SimpleNamespace(create=self._create), batches=self.batches
+            with_raw_response=SimpleNamespace(create=self._create),
+            batches=self.batches,
+            count_tokens=self._count_tokens,
+        )
+        self.models = SimpleNamespace(retrieve=self._retrieve)
+
+    def _count_tokens(self, **kwargs: Any) -> SimpleNamespace:
+        self.counted.append(kwargs)
+        if self.count_error is not None:
+            raise self.count_error
+        return SimpleNamespace(input_tokens=self.input_tokens)
+
+    def _retrieve(self, model_id: str) -> ModelInfo:
+        self.retrieved.append(model_id)
+        if model_id in self.missing_models:
+            raise status_error(404, "not_found_error")
+        return ModelInfo.model_validate(
+            {
+                "id": model_id,
+                "type": "model",
+                "display_name": f"Display {model_id}",
+                "created_at": "2026-01-01T00:00:00Z",
+                "lifecycle": "active",
+                "max_input_tokens": 200000,
+                "max_tokens": 64000,
+            }
         )
 
     def _create(self, **body: Any) -> FakeRaw:

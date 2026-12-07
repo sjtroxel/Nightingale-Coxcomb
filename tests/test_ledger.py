@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
@@ -244,3 +245,255 @@ def test_main_reads_the_given_ledger(tmp_path: Path) -> None:
     path = tmp_path / "other.csv"
     path.write_text(csv_of(FIRST), encoding="utf-8")
     assert ledger.main(["--ledger", str(path)]) == ledger.EXIT_OK
+
+
+# --- step 7: the line names, the month_spend row and the append functions ------------
+
+
+def test_the_line_names_for_1_and_7_match_the_cost_models_table() -> None:
+    """Amendment item 6: the names changed to the table's own wording, so they cannot drift apart."""
+    table = (ROOT / "docs/planning/03-COST-MODEL.md").read_text(encoding="utf-8")
+    names = {
+        line: re.sub(r"[*]", "", text).strip().lower()
+        for line, text in re.findall(r"^\| (\d) \| ([^\n|]*) \|", table, re.M)
+    }
+    assert ledger.LINE_NAMES["1"] == "skeleton and pilot"
+    assert ledger.LINE_NAMES["7"] == "outside reviews, pre-tag and pre-launch"
+    assert names["1"].startswith(ledger.LINE_NAMES["1"])
+    assert names["7"].startswith(ledger.LINE_NAMES["7"])
+
+
+MONTH = "2026-12-10,month_spend,anthropic,,3.25,Console dashboard,read at the runner's prompt"
+
+
+def test_a_month_spend_row_parses() -> None:
+    (row,) = ledger.parse_ledger(csv_of(MONTH))
+    assert (row.kind, row.provider, row.line, row.amount) == (
+        "month_spend",
+        "anthropic",
+        "",
+        Decimal("3.25"),
+    )
+
+
+@pytest.mark.parametrize(
+    ("row", "message"),
+    [
+        ("2026-12-10,month_spend,anthropic,1,3.25,Console,x", "month_spend has no line"),
+        ("2026-12-10,month_spend,openrouter,,3.25,Console,x", "Anthropic organization"),
+        ("2026-12-10,month_spend,anthropic,,-3.25,Console,x", "amount"),
+        ("2026-12-10,month_spend,anthropic,,3.25,,x", "source"),
+    ],
+    ids=["with-a-line", "other-provider", "negative", "no-source"],
+)
+def test_a_malformed_month_spend_row_fails(row: str, message: str) -> None:
+    with pytest.raises(ledger.LedgerError, match=message):
+        ledger.parse_ledger(csv_of(row))
+
+
+def test_a_month_spend_is_a_reading_never_a_charge(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert run_text(tmp_path, csv_of(FIRST, MONTH.replace("3.25", "500.00"))) == ledger.EXIT_OK
+    out = capsys.readouterr().out
+    assert "charges total $0.97" in out
+    assert "month spend  anthropic: $500.00 on 2026-12-10" in out
+
+
+def test_the_latest_month_spend_is_shown_beside_the_balances() -> None:
+    rows = ledger.parse_ledger(
+        csv_of(
+            "2026-12-08,month_spend,anthropic,,1.00,Console,first",
+            MONTH,
+            "2026-12-11,balance,anthropic,,9.00,Console,b",
+        )
+    )
+    summary = ledger.summarize(rows)
+    assert summary.month_spends["anthropic"].amount == Decimal("3.25")
+    assert summary.balances["anthropic"].amount == Decimal("9.00")
+    _, lines = ledger.report(summary)
+    assert [line for line in lines if "month spend" in line] == [
+        "  month spend  anthropic: $3.25 on 2026-12-10 (Console dashboard)"
+    ]
+    assert [line for line in lines if line.startswith("  balance")] != []
+
+
+def test_the_real_ledger_still_passes_make_ledger_check(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """What ``make ledger-check`` runs, on the committed ledger, after the new row kind and names."""
+    assert ledger.main(["--ledger", str(ROOT / ledger.LEDGER)]) == ledger.EXIT_OK
+    assert "charges total" in capsys.readouterr().out
+
+
+def copy_of_the_real_ledger(tmp_path: Path) -> Path:
+    """Tests append to a copy: the real ``docs/spend-ledger.csv`` is never touched by a test."""
+    path = tmp_path / "ledger.csv"
+    path.write_text((ROOT / ledger.LEDGER).read_text(encoding="utf-8"), encoding="utf-8")
+    return path
+
+
+def test_append_charge_writes_one_row_and_the_ledger_still_parses(tmp_path: Path) -> None:
+    path = copy_of_the_real_ledger(tmp_path)
+    before = path.read_text(encoding="utf-8")
+    row = ledger.append_charge(
+        path,
+        day=date(2026, 12, 8),
+        provider="anthropic",
+        line="1",
+        amount=Decimal("0.01"),
+        source="runner, billed usage",
+        note="run dev-1; 2 billed replies",
+    )
+    after = path.read_text(encoding="utf-8")
+    assert after.startswith(before)  # append only: nothing above was touched
+    assert after[len(before) :] == (
+        '2026-12-08,charge,anthropic,1,0.01,"runner, billed usage",run dev-1; 2 billed replies\n'
+    )
+    assert (row.kind, row.line, row.amount, row.number) == ("charge", "1", Decimal("0.01"), 4)
+    assert ledger.summarize(ledger.read_rows(path)).by_line["1"] == Decimal("0.01")
+
+
+def test_append_reading_writes_a_balance_and_a_month_spend_with_no_line(tmp_path: Path) -> None:
+    path = copy_of_the_real_ledger(tmp_path)
+    for kind, amount in (("balance", "10.80"), ("month_spend", "4.20")):
+        ledger.append_reading(
+            path,
+            kind=kind,
+            day=date(2026, 12, 8),
+            provider="anthropic",
+            amount=Decimal(amount),
+            source="Console",
+            note="typed",
+        )
+    rows = ledger.read_rows(path)
+    assert [(r.kind, r.line, r.amount) for r in rows[-2:]] == [
+        ("balance", "", Decimal("10.80")),
+        ("month_spend", "", Decimal("4.20")),
+    ]
+
+
+def test_an_append_dated_before_the_last_row_is_refused_and_writes_nothing(tmp_path: Path) -> None:
+    path = copy_of_the_real_ledger(tmp_path)  # its last row is dated 2026-12-05
+    before = path.read_bytes()
+    with pytest.raises(ledger.LedgerError, match="date order"):
+        ledger.append_charge(
+            path,
+            day=date(2026, 12, 4),
+            provider="anthropic",
+            line="1",
+            amount=Decimal("0.01"),
+            source="s",
+            note="n",
+        )
+    assert path.read_bytes() == before
+
+
+def test_an_append_dated_the_same_day_as_the_last_row_is_allowed(tmp_path: Path) -> None:
+    path = copy_of_the_real_ledger(tmp_path)
+    ledger.append_charge(
+        path,
+        day=date(2026, 12, 5),
+        provider="anthropic",
+        line="1",
+        amount=Decimal("0.01"),
+        source="s",
+        note="n",
+    )
+    assert ledger.read_rows(path)[-1].date == date(2026, 12, 5)
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        {"line": "9"},
+        {"provider": "openai"},
+        {"amount": Decimal("-1")},
+        {"amount": Decimal("NaN")},
+        {"source": ""},
+    ],
+    ids=["line", "provider", "negative", "nan", "no-source"],
+)
+def test_a_malformed_append_fails_loudly_and_writes_nothing(
+    tmp_path: Path, bad: dict[str, object]
+) -> None:
+    path = copy_of_the_real_ledger(tmp_path)
+    before = path.read_bytes()
+    fields: dict[str, object] = {
+        "day": date(2026, 12, 8),
+        "provider": "anthropic",
+        "line": "1",
+        "amount": Decimal("0.01"),
+        "source": "s",
+        "note": "n",
+    } | bad
+    with pytest.raises(ledger.LedgerError):
+        ledger.append_charge(path, **fields)  # type: ignore[arg-type]
+    assert path.read_bytes() == before
+
+
+def test_a_ledger_that_is_already_malformed_is_never_added_to(tmp_path: Path) -> None:
+    path = tmp_path / "ledger.csv"
+    path.write_text(csv_of(charge("1e2")), encoding="utf-8")
+    before = path.read_bytes()
+    with pytest.raises(ledger.LedgerError, match="amount"):
+        ledger.append_charge(
+            path,
+            day=date(2026, 12, 20),
+            provider="anthropic",
+            line="1",
+            amount=Decimal("0.01"),
+            source="s",
+            note="n",
+        )
+    assert path.read_bytes() == before
+
+
+def test_a_reading_kind_must_be_a_reading(tmp_path: Path) -> None:
+    path = copy_of_the_real_ledger(tmp_path)
+    with pytest.raises(ledger.LedgerError, match="a reading is one of"):
+        ledger.append_reading(
+            path,
+            kind="charge",
+            day=date(2026, 12, 8),
+            provider="anthropic",
+            amount=Decimal("1"),
+            source="s",
+            note="n",
+        )
+
+
+def test_a_ledger_without_a_final_newline_is_appended_to_on_its_own_line(tmp_path: Path) -> None:
+    path = tmp_path / "ledger.csv"
+    path.write_text(csv_of(FIRST).rstrip("\n"), encoding="utf-8")
+    ledger.append_charge(
+        path,
+        day=date(2026, 12, 8),
+        provider="anthropic",
+        line="1",
+        amount=Decimal("0.01"),
+        source="s",
+        note="n",
+    )
+    assert [r.amount for r in ledger.read_rows(path)] == [Decimal("0.97"), Decimal("0.01")]
+
+
+def test_a_note_with_a_comma_and_a_quote_round_trips(tmp_path: Path) -> None:
+    path = copy_of_the_real_ledger(tmp_path)
+    note = 'run "a", b; batch msgbatch_1'
+    row = ledger.append_charge(
+        path,
+        day=date(2026, 12, 8),
+        provider="anthropic",
+        line="1",
+        amount=Decimal("0.02"),
+        source="s",
+        note=note,
+    )
+    assert row.note == note
+    assert ledger.read_rows(path)[-1].note == note
+
+
+def test_read_rows_raises_for_a_missing_file(tmp_path: Path) -> None:
+    with pytest.raises(ledger.LedgerError, match="cannot read"):
+        ledger.read_rows(tmp_path / "nowhere.csv")

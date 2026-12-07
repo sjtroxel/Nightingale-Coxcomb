@@ -21,6 +21,7 @@
 - **Patched 2026-12-06 (his, Phase 2 decision 4 as amended, Phase 2.5 decisions 1 and 3):** no `low` effort; the
   pilot runs `medium` and `high` on the same calls, the call with the most criteria among them; §4.2 lever 1.
 - **Patched 2026-12-06 (his, Phase 3 scope doc decision 3):** §4.1 item 3, a third check against the monthly limits.
+- **Patched 2026-12-07 (his, Phase 1 step 7):** §4.1 item 3, how the third check reads the two months' room.
 
 ---
 
@@ -236,7 +237,10 @@ operation that spends at scale behind a confirmation prompt, from Patchwork's `c
    (this project's Anthropic charges in the ledger this month) and under the organization's $20 limit (his Console
    reading, which takes in his other projects). A batch that does not fit is held until he raises that month's limit
    by what it needs; the balance ceiling, not the monthly limits, keeps the $30 a hard stop. *Unverified:* how the API
-   treats a batch whose cost crosses a monthly limit partway, which is why the check is made before submitting.) The
+   treats a batch whose cost crosses a monthly limit partway, which is why the check is made before submitting.) (*Patched
+   2026-12-07, his, Phase 1 step 7:* the workspace's room counts this project's charges over the last 31 days, not
+   the calendar month, because when the Console's month starts is unverified; the organization's spend is a Console
+   reading in the ledger, asked for together with the balance reading; Phase 1 IMPLEMENTATION doc §9, item 5a.) The
    GPU provider is loaded with Phase 4's pooled $8 and no more (`04` §2.5). OpenRouter holds his existing balance;
    the review script sets a separate, smaller reasoning budget so the answer always has room (`08` §6), and prints
    its worst case before it sends.
