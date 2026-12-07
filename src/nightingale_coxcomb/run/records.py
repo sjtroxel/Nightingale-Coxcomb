@@ -9,9 +9,15 @@ it, and never changed. Three kinds of file, each write-once (``run/store.py``):
 - ``<request_id>.attempt-<n>.json``: one failed attempt. **Each is its own file**, so attempts are counted
   across restarts by counting files, and nothing is ever appended to.
 
-**A reply is never parsed unless the model that answered is the one that was asked** (``planning/07`` §5,
-"Fallbacks"): ``view_of`` raises ``ModelMismatch``, so a mismatched reply can be saved but never read as an
-answer.
+**A reply is never parsed unless it is an answer** (``check_reply``, called by ``view_of`` and by the backends
+right after they save a reply). Two things make a saved reply "not an answer", both ``NotAnAnswer``: the model
+that answered is not the one that was asked (``ModelMismatch``; ``planning/07`` §5, "Fallbacks"), or a local
+reply filled its context window (``WindowFilled``; ``WindowUnknown`` when its token counts cannot be read;
+Phase 3 finding 6). Such a reply can be saved but never read as an answer, and a run that holds one cannot be
+resumed (the backends re-check every saved reply before they send anything).
+
+**``run.json`` pins a run to one setup** (``RunRecord``): the backend, its settings section, the prompt and
+the inputs. A resumed run must have the identical setup (``store.pin_run``), so one run never mixes two.
 
 **The skeleton's settings** (``benchmark/settings/skeleton.toml``) are read here into a frozen model.
 
@@ -61,8 +67,31 @@ _HEX64 = re.compile(r"[0-9a-f]{64}")
 _HEX40 = re.compile(r"[0-9a-f]{40}")
 
 
-class ModelMismatch(Exception):
+class NotAnAnswer(Exception):
+    """A reply is saved and is not an answer: an instrument fault, never scored as the arm's.
+
+    **Not a ``RunStopped``** (``run/backends.py``): ``RunStopped`` means "run it again to resume", and a run
+    that holds one of these cannot be resumed (the backends re-check every saved reply before they send
+    anything). The fix is a new run ID, with settings that fix the fault.
+    """
+
+
+class ModelMismatch(NotAnAnswer):
     """The model that answered is not the model that was asked: an error, never an answer."""
+
+
+class WindowFilled(NotAnAnswer):
+    """A local reply used the whole context window: the window, not its own cap, ended it.
+
+    An instrument fault (Phase 3 finding 6). The fix is the settings (``num_ctx``), not the arm.
+    """
+
+
+class WindowUnknown(NotAnAnswer):
+    """A local reply lacks a usable ``prompt_eval_count`` or ``eval_count``, so the window cannot be checked.
+
+    A sibling of ``WindowFilled``: the check fails closed, loudly, rather than passing what it cannot measure.
+    """
 
 
 class _Frozen(BaseModel):
@@ -251,6 +280,10 @@ class AttemptRecord(_Frozen):
     error_type: str
     message: str
     status_code: int | None
+    # The Batch's ID for an attempt a Batch result made; None for the standard API and Ollama. Required, no
+    # default (as `AnthropicProvenance.batch_id` is): `batch_collect` reads it to tell an attempt an
+    # interrupted collect already wrote from a new one, so a re-collect writes each expiry once.
+    batch_id: str | None
 
     @model_validator(mode="after")
     def _numbered_from_one(self) -> Self:
@@ -293,19 +326,127 @@ class CollectedRecord(_Frozen):
         return f"batch-{self.n}.collected.json"
 
 
-Record = RequestRecord | ReplyRecord | AttemptRecord | BatchRecord | CollectedRecord
+class RunRecord(_Frozen):
+    """``run.json``: the one setup a run folder belongs to, written once, the first time a backend starts.
+
+    Every later start, in every command, must produce a record equal to this one in every field but
+    ``created_utc`` (``store.pin_run``), or ``RunSetupChanged`` names what differs: a changed setup is a new
+    run ID. Without it a resumed run could finish with half its replies at one ``num_ctx``, seed, model or
+    effort and half at another, and nothing would say so. ``git_commit`` and ``git_clean`` are **not**
+    pinned (they stay per reply, in provenance; Phase 2.5's lock governs official runs), and neither is the
+    list of calls: a resume test runs N pairs, and a later start may run a subset.
+    """
+
+    backend: Backend
+    settings: AnthropicSettings | OllamaSettings  # the backend's own section, every field
+    prompt_version: str
+    prompt_sha256: str
+    inputs: dict[str, str]  # manifest file ID -> SHA-256
+    created_utc: str
+
+    @model_validator(mode="after")
+    def _settings_match_the_backend(self) -> Self:
+        want = OllamaSettings if self.backend == "ollama" else AnthropicSettings
+        if not isinstance(self.settings, want):
+            raise ValueError(
+                f"backend {self.backend!r} needs {want.__name__}, has {type(self.settings).__name__}"
+            )
+        if not _HEX64.fullmatch(self.prompt_sha256):
+            raise ValueError("prompt_sha256 must be 64 lowercase hex characters")
+        return self
+
+    @property
+    def filename(self) -> str:
+        return RUN_FILE
+
+
+RUN_FILE = "run.json"
+
+Record = RequestRecord | ReplyRecord | AttemptRecord | BatchRecord | CollectedRecord | RunRecord
+
+
+def run_differences(old: RunRecord, new: RunRecord) -> list[str]:
+    """Each pinned field that differs, e.g. ``"settings.num_ctx: was 16384, now 8192"`` (not created_utc)."""
+    before, after = old.model_dump(mode="json"), new.model_dump(mode="json")
+    found: list[str] = []
+    for field in before:
+        if field == "created_utc":
+            continue
+        if isinstance(before[field], dict):
+            for key in sorted(set(before[field]) | set(after[field])):
+                was, now = before[field].get(key, "<absent>"), after[field].get(key, "<absent>")
+                if was != now:
+                    found.append(f"{field}.{key}: was {was!r}, now {now!r}")
+        elif before[field] != after[field]:
+            found.append(f"{field}: was {before[field]!r}, now {after[field]!r}")
+    return found
+
+
+def _count(reply: dict[str, Any], key: str) -> int | None:
+    """A token count from an Ollama reply, or ``None`` if it is absent, not an integer, or negative."""
+    value = reply.get(key)
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        return None
+    return value
+
+
+def check_reply(record: ReplyRecord) -> None:
+    """Raise ``NotAnAnswer`` if a saved reply is not an answer. A "no reply" record passes.
+
+    Called by ``view_of`` and by the backends right after they save a reply (raw first, always), and again for
+    every saved reply when a run starts again, so a resumed run cannot go past one.
+
+    - ``ModelMismatch``: the model that answered is not the one that was asked.
+    - Ollama replies only: ``WindowUnknown`` if ``prompt_eval_count`` or ``eval_count`` is absent, not an
+      integer, a ``bool`` or negative; ``WindowFilled`` if ``prompt_eval_count + eval_count >= num_ctx``.
+      ``num_ctx`` is the record's **own** (``provenance.ollama.num_ctx``), not the settings' today, so a reply
+      is judged by the window it had. ``prompt_eval_count`` already includes the cached part of the prompt
+      (measured on 0.40.17, evidence file (b) and fact 3), so there is no cache arithmetic. A reply that
+      filled the window cannot be told from one the model chose to end, so it is an instrument fault (Phase 3
+      finding 6), never the arm's answer.
+
+    A reply that hit its own ``num_predict`` with room left in the window passes here and is "cut off" for
+    the parser.
+    """
+    if record.outcome == "no reply":
+        return
+    provenance, request_id = record.provenance, record.request_id
+    if provenance.answering_model != provenance.requested_model:
+        raise ModelMismatch(
+            f"{request_id}: asked {provenance.requested_model!r}, {provenance.answering_model!r} "
+            "answered. The reply is saved and is not an answer (planning/07 §5, Fallbacks). This run "
+            "cannot be resumed past it: start a new run ID"
+        )
+    if provenance.backend != "ollama":
+        return
+    assert (
+        record.reply is not None and provenance.ollama is not None
+    )  # the validators guarantee both
+    reply, num_ctx = record.reply, provenance.ollama.num_ctx
+    prompt, generated = _count(reply, "prompt_eval_count"), _count(reply, "eval_count")
+    if prompt is None or generated is None:
+        raise WindowUnknown(
+            f"{request_id}: the reply's prompt_eval_count is {reply.get('prompt_eval_count')!r} and its "
+            f"eval_count is {reply.get('eval_count')!r}: the window check needs both as whole numbers. "
+            "The reply is saved and is not an answer. This is the instrument's fault, not the arm's. "
+            "This run cannot be resumed past it: start a new run ID"
+        )
+    if prompt + generated >= num_ctx:
+        raise WindowFilled(
+            f"{request_id}: prompt_eval_count {prompt} + eval_count {generated} = {prompt + generated} "
+            f"reached num_ctx {num_ctx}: the reply stopped because the window was full, not at its own "
+            "cap. The reply is saved and is not an answer. The fix is the settings (num_ctx, or a "
+            "shorter prompt), not the arm. This run cannot be resumed past it: start a new run ID "
+            "with new settings"
+        )
 
 
 def view_of(record: ReplyRecord) -> ReplyView:
-    """What the parser reads from a saved reply. Raises ``ModelMismatch`` for a reply from the wrong model."""
+    """What the parser reads from a saved reply. Raises ``NotAnAnswer`` (``check_reply``) if not an answer."""
+    check_reply(record)
     if record.outcome == "no reply":
         return NO_REPLY
     provenance = record.provenance
-    if provenance.answering_model != provenance.requested_model:
-        raise ModelMismatch(
-            f"{record.request_id}: asked {provenance.requested_model!r}, "
-            f"{provenance.answering_model!r} answered: the reply is saved, and is not an answer"
-        )
     assert record.reply is not None  # the validator guarantees it for a "reply"
     if provenance.backend == "ollama":
         return ollama_view(record.reply)

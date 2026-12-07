@@ -15,27 +15,42 @@ from pydantic import ValidationError
 
 from nightingale_coxcomb import fetch
 from nightingale_coxcomb.instrument.parser import NO_REPLY, ReplyView
+from nightingale_coxcomb.run import backends
 from nightingale_coxcomb.run.records import (
     FLOOR_CTX,
     REQUEST_INPUT_IDS,
     SETTINGS,
+    AnthropicSettings,
     AttemptRecord,
     GitState,
     ModelMismatch,
+    NotAnAnswer,
     OllamaProvenance,
     OllamaSettings,
     Provenance,
     ReplyRecord,
     RequestRecord,
+    RunRecord,
+    WindowFilled,
+    WindowUnknown,
+    check_reply,
     dump,
     git_state,
     load,
     load_settings,
     manifest_inputs,
+    run_differences,
     view_of,
 )
 from tests import runs
-from tests.runs import a_call, git, provenance, reply_record, request_record
+from tests.runs import (
+    a_call,
+    counted_ollama_record,
+    git,
+    provenance,
+    reply_record,
+    request_record,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -139,13 +154,96 @@ def test_the_attempt_file_name_carries_its_number() -> None:
         error_type="E",
         message="m",
         status_code=None,
+        batch_id=None,
     )
     assert attempt.filename == "r__1.attempt-2.json"
     with pytest.raises(ValidationError):
         AttemptRecord(**{**attempt.model_dump(), "n": 0})
 
 
+def test_an_attempt_must_say_whether_it_is_a_batch_attempt() -> None:
+    """`batch_id` is required, with no default (as `AnthropicProvenance.batch_id` is): None is an answer."""
+    fields: dict[str, Any] = {
+        "request_id": "r__1",
+        "n": 1,
+        "utc": "2026-12-07T16:04:05Z",
+        "error_type": "E",
+        "message": "m",
+        "status_code": None,
+    }
+    with pytest.raises(ValidationError, match="batch_id"):
+        AttemptRecord.model_validate(fields)
+    assert AttemptRecord.model_validate({**fields, "batch_id": None}).batch_id is None
+    assert (
+        AttemptRecord.model_validate({**fields, "batch_id": "msgbatch_9"}).batch_id == "msgbatch_9"
+    )
+
+
+# --- the run record -------------------------------------------------------------
+
+
+def test_the_run_record_is_run_json_and_holds_exactly_the_pinned_fields() -> None:
+    record = a_run_record("ollama")
+    assert record.filename == "run.json"
+    assert set(record.model_dump()) == {
+        "backend",
+        "settings",
+        "prompt_version",
+        "prompt_sha256",
+        "inputs",
+        "created_utc",
+    }
+    assert "git_commit" not in dump(record).decode() and "git_clean" not in dump(record).decode()
+    assert record.settings == runs.SETTINGS.ollama, "every field of the backend's own section"
+
+
+def test_a_run_record_takes_the_settings_section_of_its_own_backend() -> None:
+    with pytest.raises(ValidationError, match="needs OllamaSettings"):
+        a_run_record("ollama", settings=runs.SETTINGS.anthropic)
+    for backend in ("anthropic-standard", "anthropic-batch"):
+        with pytest.raises(ValidationError, match="needs AnthropicSettings"):
+            a_run_record(backend, settings=runs.SETTINGS.ollama)
+    assert isinstance(a_run_record("anthropic-batch").settings, AnthropicSettings)
+
+
+def test_a_run_record_round_trips_to_the_right_settings_class() -> None:
+    for backend, cls in (("ollama", OllamaSettings), ("anthropic-standard", AnthropicSettings)):
+        back = load(RunRecord, dump(a_run_record(backend)))
+        assert type(back.settings) is cls and back == a_run_record(backend)
+
+
+def test_run_differences_names_each_field_old_and_new_and_ignores_created_utc() -> None:
+    base = a_run_record("ollama")
+    assert run_differences(base, a_run_record("ollama", created_utc="2027-01-01T00:00:00Z")) == []
+    other = a_run_record(
+        "ollama",
+        settings=runs.SETTINGS.ollama.model_copy(update={"num_ctx": 8192, "seed": 1}),
+        prompt_sha256="1" * 64,
+        inputs={"trec2021-queries": "c" * 64, "extra": "d" * 64},
+    )
+    assert run_differences(base, other) == [
+        "settings.num_ctx: was 16384, now 8192",
+        "settings.seed: was 20261207, now 1",
+        f"prompt_sha256: was {'0' * 64!r}, now {'1' * 64!r}",
+        f"inputs.extra: was '<absent>', now {'d' * 64!r}",
+        f"inputs.trec2021-queries: was {'b' * 64!r}, now {'c' * 64!r}",
+    ]
+
+
 # --- on disk ------------------------------------------------------------------
+
+
+def a_run_record(backend: str, **changes: Any) -> RunRecord:
+    settings = runs.SETTINGS.ollama if backend == "ollama" else runs.SETTINGS.anthropic
+    fields: dict[str, Any] = {
+        "backend": backend,
+        "settings": settings,
+        "prompt_version": "matching-v1",
+        "prompt_sha256": "0" * 64,
+        "inputs": {"trec2021-queries": "b" * 64},
+        "created_utc": "2026-12-07T16:04:05Z",
+    }
+    return RunRecord(**{**fields, **changes})
 
 
 def records_of_each_type() -> list[Any]:
@@ -169,6 +267,7 @@ def records_of_each_type() -> list[Any]:
             error_type="APIConnectionError",
             message="Connection error.",
             status_code=None,
+            batch_id=None,
         ),
         AttemptRecord(
             request_id=call.request_id,
@@ -177,7 +276,20 @@ def records_of_each_type() -> list[Any]:
             error_type="RateLimitError",
             message="slow down",
             status_code=429,
+            batch_id=None,
         ),
+        AttemptRecord(
+            request_id=call.request_id,
+            n=3,
+            utc="2026-12-07T16:04:05Z",
+            error_type="expired",
+            message="expired",
+            status_code=None,
+            batch_id="msgbatch_1",
+        ),
+        a_run_record("anthropic-standard"),
+        a_run_record("anthropic-batch"),
+        a_run_record("ollama"),
     ]
 
 
@@ -249,6 +361,123 @@ def test_view_of_refuses_a_reply_from_another_model() -> None:
 def test_view_of_refuses_a_reply_that_names_no_model() -> None:
     with pytest.raises(ModelMismatch):
         view_of(reply_record(a_call(), answering_model=None))
+
+
+# --- the read-time check: ``check_reply`` and ``view_of`` (step 6b) -------------------
+#
+# A saved reply is judged by the window it had (`provenance.ollama.num_ctx`), when it is read, not only
+# when it is saved: a resumed run skips every saved reply, so a save-time check is never made again.
+
+
+def test_the_exceptions_are_not_an_answer_and_are_not_a_run_stopped() -> None:
+    """`RunStopped` means 'run it again to resume'; a run that stopped on one of these cannot be resumed."""
+    for error in (ModelMismatch, WindowFilled, WindowUnknown):
+        assert issubclass(error, NotAnAnswer)
+        assert not issubclass(error, backends.RunStopped)
+    assert not issubclass(NotAnAnswer, backends.RunStopped)
+
+
+def test_view_of_refuses_a_reply_that_filled_the_window_from_its_own_num_ctx() -> None:
+    """(a3): 1,783 + 265 at 2,048, though today's settings say 16,384: the record's own window decides."""
+    record = counted_ollama_record(a_call(), 1783, 265, num_ctx=2048, done_reason="length")
+    assert runs.SETTINGS.ollama.num_ctx == 16384
+    with pytest.raises(WindowFilled) as stopped:
+        view_of(record)
+    for expected in (record.request_id, "1783", "265", "2048", "the settings", "cannot be resumed"):
+        assert expected in str(stopped.value), expected
+    assert load(ReplyRecord, dump(record)) == record, "saved and readable, only never an answer"
+
+
+@pytest.mark.parametrize(
+    ("prompt", "generated", "stops"),
+    [(1000, 1048, True), (1000, 1047, False), (1000, 1049, True), (2048, 0, True), (1, 1, False)],
+    ids=["exactly", "one-below", "one-above", "prompt-only", "tiny"],
+)
+def test_the_window_is_the_sum_reaching_the_records_num_ctx(
+    prompt: int, generated: int, stops: bool
+) -> None:
+    record = counted_ollama_record(a_call(), prompt, generated, num_ctx=2048)
+    if stops:
+        with pytest.raises(WindowFilled):
+            view_of(record)
+    else:
+        assert view_of(record) == ReplyView("{}", "end")
+
+
+def test_the_same_counts_pass_in_a_bigger_window() -> None:
+    assert view_of(counted_ollama_record(a_call(), 1783, 265, num_ctx=16384)).stop == "end"
+
+
+@pytest.mark.parametrize(
+    ("prompt", "generated"),
+    [
+        (None, 5),
+        (10, None),
+        ("10", 5),
+        (10, 5.0),
+        (-1, 5),
+        (10, -5),
+        (True, 5),
+        (10, False),
+    ],
+    ids=[
+        "prompt-null",
+        "eval-null",
+        "prompt-string",
+        "eval-float",
+        "prompt-negative",
+        "eval-negative",
+        "prompt-bool",
+        "eval-bool",
+    ],
+)
+def test_a_count_that_cannot_be_read_is_window_unknown(prompt: Any, generated: Any) -> None:
+    with pytest.raises(WindowUnknown, match="needs both as whole numbers") as stopped:
+        view_of(counted_ollama_record(a_call(), prompt, generated))
+    assert a_call().request_id in str(stopped.value) and "cannot be resumed" in str(stopped.value)
+
+
+@pytest.mark.parametrize("missing", ["prompt_eval_count", "eval_count"])
+def test_an_absent_count_is_window_unknown(missing: str) -> None:
+    record = counted_ollama_record(a_call(), 10, 5)
+    assert record.reply is not None
+    absent = record.model_copy(
+        update={"reply": {k: v for k, v in record.reply.items() if k != missing}}
+    )
+    with pytest.raises(WindowUnknown):
+        view_of(absent)
+
+
+def test_a_no_reply_ollama_record_passes_and_is_no_reply() -> None:
+    base = provenance("ollama", answering_model=None, attempts=4)
+    record = ReplyRecord(request_id="r__1", outcome="no reply", reply=None, provenance=base)
+    check_reply(record)
+    assert view_of(record) is NO_REPLY
+
+
+def test_an_anthropic_record_has_no_window_to_check() -> None:
+    for backend in ("anthropic-standard", "anthropic-batch"):
+        record = reply_record(a_call(), backend)
+        record = record.model_copy(
+            update={"reply": {**(record.reply or {}), "prompt_eval_count": None, "eval_count": -1}}
+        )
+        check_reply(record)  # no error: the window is an Ollama notion
+        assert view_of(record).stop == "end"
+
+
+def test_the_model_is_checked_before_the_window() -> None:
+    record = counted_ollama_record(a_call(), 2048, 0, num_ctx=2048)
+    wrong = record.model_copy(
+        update={"provenance": record.provenance.model_copy(update={"answering_model": "other"})}
+    )
+    with pytest.raises(ModelMismatch):
+        view_of(wrong)
+
+
+def test_a_reply_that_hit_its_own_num_predict_with_room_left_is_still_cut_off() -> None:
+    """The check must not swallow the parser's kind: `length` far from the window is 'cut off'."""
+    record = counted_ollama_record(a_call(), 1537, 64, num_ctx=16384, done_reason="length")
+    assert view_of(record).stop == "cut off"
 
 
 # --- the skeleton's settings --------------------------------------------------

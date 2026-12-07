@@ -21,10 +21,15 @@ network. **No method of a real ``anthropic.Anthropic`` client is called by any t
   or our key, not the arm's failure. It is saved as an attempt, writes **no** reply record, and raises
   ``RequestRejected``, stopping the run.
 - *A reply that came back* is the arm's answer whatever its stop reason, and is never retried.
-- *A reply from another model* is saved first, then ``ModelMismatch`` is raised and the run stops.
-- *A local reply that filled the window* (``prompt_eval_count + eval_count >= num_ctx``) is saved first, then
-  ``WindowFilled`` is raised and the run stops: an instrument fault, not the arm's answer (Phase 3 finding 6;
-  ``run_ollama``). A local reply missing either count stops the run the same way (``WindowUnknown``).
+- *A reply that is not an answer* (``records.check_reply``): from another model (``ModelMismatch``), or a
+  local reply that filled the window (``prompt_eval_count + eval_count >= num_ctx``, ``WindowFilled``; either
+  count unusable, ``WindowUnknown``; Phase 3 finding 6). It is saved first, then the exception is raised and
+  the run stops. These are ``NotAnAnswer``, not ``RunStopped``: **the run cannot be resumed past one**.
+  Every command that sends re-checks every saved reply before it sends anything, and stops with the same
+  exception.
+
+**A run is pinned to one setup** (``run.json``, ``_pin_run``): the first start writes it, every later start in
+every command must equal it (backend, the backend's settings, the prompt, the inputs), or ``RunSetupChanged``.
 """
 
 from __future__ import annotations
@@ -53,12 +58,14 @@ from nightingale_coxcomb.run.records import (
     BatchRecord,
     CollectedRecord,
     GitState,
-    ModelMismatch,
+    NotAnAnswer,
     OllamaProvenance,
     Provenance,
     ReplyRecord,
     RequestRecord,
+    RunRecord,
     Settings,
+    check_reply,
     dump,
     load,
     utc_now,
@@ -76,21 +83,6 @@ class RequestRejected(Exception):
 
 class RunStopped(Exception):
     """The run stopped on a transport failure or an unreadable server; run it again to resume."""
-
-
-class WindowFilled(RunStopped):
-    """A local reply used the whole context window: the reply, not its own cap, was what ended it.
-
-    An instrument fault (Phase 3 finding 6), never the arm's answer. The fix is the settings (``num_ctx``),
-    not the arm.
-    """
-
-
-class WindowUnknown(RunStopped):
-    """A local reply lacks a usable ``prompt_eval_count`` or ``eval_count``, so the window cannot be checked.
-
-    A sibling of ``WindowFilled``: the check fails closed, loudly, rather than passing what it cannot measure.
-    """
 
 
 class OllamaChanged(Exception):
@@ -162,6 +154,7 @@ def _request_record(call: MatchingCall, backend: Backend, body: dict[str, Any]) 
 def _attempt_record(
     ctx: Context, request_id: str, n: int, error: BaseException, status: int | None
 ) -> AttemptRecord:
+    """An attempt of the standard API or Ollama (no Batch, so ``batch_id`` is None)."""
     return AttemptRecord(
         request_id=request_id,
         n=n,
@@ -169,7 +162,47 @@ def _attempt_record(
         error_type=type(error).__name__,
         message=str(error)[:MESSAGE_LIMIT],
         status_code=status,
+        batch_id=None,
     )
+
+
+def _pin_run(ctx: Context, backend: Backend, calls: Sequence[MatchingCall]) -> None:
+    """Pin the run folder to this setup (``run.json``), or check it against the one already pinned.
+
+    Called by every command right after ``check_calls``, before the open-batch check, the resume re-check,
+    the identity read and any send. ``RunSetupChanged`` if the folder was pinned to a different backend,
+    settings section, prompt or inputs. Every call in the command must share one prompt version and hash
+    (``ValueError`` otherwise). ``git_commit`` and ``git_clean`` are not pinned, and neither is the list of
+    calls (``RunRecord``).
+    """
+    prompts = sorted({(call.prompt_version, call.prompt_sha256) for call in calls})
+    if len(prompts) != 1:
+        raise ValueError(
+            f"a run uses one prompt, and these calls carry {len(prompts)}: {prompts}; nothing was sent"
+        )
+    [(version, sha256)] = prompts
+    store.pin_run(
+        ctx.directory,
+        RunRecord(
+            backend=backend,
+            settings=ctx.settings.ollama if backend == "ollama" else ctx.settings.anthropic,
+            prompt_version=version,
+            prompt_sha256=sha256,
+            inputs=dict(ctx.inputs),
+            created_utc=ctx.utc(),
+        ),
+    )
+
+
+def _recheck_saved(ctx: Context) -> None:
+    """Re-check every saved reply before anything is sent: a run that holds a non-answer cannot be resumed.
+
+    ``check_reply`` raises the same exception that stopped the run the first time (``ModelMismatch``,
+    ``WindowFilled`` or ``WindowUnknown``), naming the request ID and saying the run cannot be resumed past
+    it. Without this a resumed run skips every saved reply, and a window-filled one is read as "cut off".
+    """
+    for request_id in sorted(store.saved_replies(ctx.directory)):
+        check_reply(store.read_reply(ctx.directory, request_id))
 
 
 def _provenance(
@@ -202,16 +235,6 @@ def _provenance(
         anthropic=anthropic_part,
         ollama=ollama_part,
     )
-
-
-def _check_model(record: ReplyRecord) -> None:
-    """Raise ``ModelMismatch`` for a reply from another model. Called only after the record is saved."""
-    asked, answered = record.provenance.requested_model, record.provenance.answering_model
-    if answered != asked:
-        raise ModelMismatch(
-            f"{record.request_id}: asked {asked!r}, {answered!r} answered. The reply is saved and is "
-            "not an answer; the run stops (planning/07 §5, Fallbacks)"
-        )
 
 
 # --- Anthropic ---------------------------------------------------------------
@@ -360,7 +383,7 @@ def _standard_call(
             ),
         )
         store.save_reply(ctx.directory, record)  # raw first, always
-        _check_model(record)
+        check_reply(record)
         return "reply"
 
 
@@ -369,6 +392,8 @@ def run_anthropic_standard(
 ) -> Summary:
     """Haiku (or whichever model the settings name) through the standard Messages API, one call at a time."""
     check_calls(calls, ctx)
+    _pin_run(ctx, "anthropic-standard", calls)
+    _recheck_saved(ctx)
     done = store.saved_replies(ctx.directory)
     sent = skipped = no_reply = 0
     for call in calls:
@@ -415,6 +440,8 @@ def batch_submit(
     the Batch is not retried here: nothing is written, and running the command again is the retry.
     """
     check_calls(calls, ctx)
+    _pin_run(ctx, "anthropic-batch", calls)
+    _recheck_saved(ctx)
     open_ones = _open_batches(ctx.directory)
     if open_ones:
         raise OpenBatch(
@@ -450,6 +477,14 @@ def batch_submit(
     return record
 
 
+def _is_answer(record: ReplyRecord) -> bool:
+    try:
+        check_reply(record)
+    except NotAnAnswer:
+        return False
+    return True
+
+
 def _error_of(result: Any) -> tuple[str, str]:
     """(type, message) of an errored Batch result: ``result.error.error`` is the API's error object."""
     inner = result.error.error
@@ -472,8 +507,16 @@ def batch_collect(
 
     Every result is saved first, then ``batch-<n>.collected.json``, then any error is raised, so a mismatch
     or a rejection never costs the replies that were paid for.
+
+    **A collect that was interrupted can be run again** (``AttemptRecord.batch_id``): per request, a reply
+    file that already exists (the interrupted collect wrote it) is counted and not written again, and an
+    attempt already saved with this Batch's ID is not written a second time, so one expiry is one attempt.
+    The request is then classified as it would have been, so a fourth attempt saved before the interruption
+    still gets its "no reply" record now. ``collected.json`` is written once, last, and lists every request
+    in exactly one category, whichever collect wrote its files.
     """
     check_calls(calls, ctx)
+    _pin_run(ctx, "anthropic-batch", calls)
     open_ones = _open_batches(ctx.directory)
     if not open_ones:
         ctx.say("no open batch: nothing to collect")
@@ -513,13 +556,25 @@ def batch_collect(
     no_reply: list[str] = []
     rejected: list[str] = []
     canceled: list[str] = []
-    mismatch: ReplyRecord | None = None
+    problem: ReplyRecord | None = None  # the first saved reply that is not an answer
     rejection: str | None = None
+    already_replied = store.saved_replies(ctx.directory)
     for request_id in sorted(sent):
         call, result = by_id[request_id], results[request_id]
         request = _anthropic_request(call, "anthropic-batch", ctx)
         store.save_request(ctx.directory, request)  # identical to what was sent, or RequestChanged
-        failed = store.attempt_count(ctx.directory, request_id)
+        # An interrupted collect of this Batch already wrote this reply: count it, write nothing.
+        if request_id in already_replied:
+            earlier = store.read_reply(ctx.directory, request_id)
+            if earlier.outcome == "no reply":
+                no_reply.append(request_id)
+            else:
+                succeeded.append(request_id)
+                if problem is None and not _is_answer(earlier):
+                    problem = earlier
+            continue
+        saved = store.attempts(ctx.directory, request_id)
+        failed = len(saved)
         part = _anthropic_part(ctx, header=None, batch_id=batch_record.batch_id)
         if result.type == "succeeded":
             message = result.message
@@ -540,25 +595,28 @@ def batch_collect(
             )
             store.save_reply(ctx.directory, record)
             succeeded.append(request_id)
-            if mismatch is None and record.provenance.answering_model != request.body["model"]:
-                mismatch = record
+            if problem is None and not _is_answer(record):
+                problem = record
         elif result.type in ("expired", "errored"):
             if result.type == "errored":
                 kind, text = _error_of(result)
             else:
                 kind, text = "expired", "the Batch request expired before it was processed"
-            failed += 1
-            store.save_attempt(
-                ctx.directory,
-                AttemptRecord(
-                    request_id=request_id,
-                    n=failed,
-                    utc=ctx.utc(),
-                    error_type=kind,
-                    message=text,
-                    status_code=None,
-                ),
-            )
+            # If an interrupted collect already wrote this Batch's attempt, it counts once, as it stands.
+            if not any(a.batch_id == batch_record.batch_id for a in saved):
+                failed += 1
+                store.save_attempt(
+                    ctx.directory,
+                    AttemptRecord(
+                        request_id=request_id,
+                        n=failed,
+                        utc=ctx.utc(),
+                        error_type=kind,
+                        message=text,
+                        status_code=None,
+                        batch_id=batch_record.batch_id,
+                    ),
+                )
             if kind == "invalid_request_error":
                 rejected.append(request_id)
                 rejection = rejection or f"{request_id}: {text[:300]}"
@@ -600,8 +658,8 @@ def batch_collect(
         )
     if canceled:
         raise BatchError(f"batch {n}: we never cancel, but these results were canceled: {canceled}")
-    if mismatch is not None:
-        _check_model(mismatch)
+    if problem is not None:
+        check_reply(problem)  # raises: the first saved reply that is not an answer
     return collected
 
 
@@ -808,44 +866,8 @@ def _ollama_call(
         ),
     )
     store.save_reply(ctx.directory, record)  # raw first, always
-    _check_model(record)
-    _check_window(record.request_id, parsed, s.num_ctx)
+    check_reply(record)  # the model, then the window, from the record's own num_ctx
     return "reply"
-
-
-def _count(reply: dict[str, Any], key: str) -> int | None:
-    """A token count from an Ollama reply, or ``None`` if it is absent, not an integer, or negative."""
-    value = reply.get(key)
-    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
-        return None
-    return value
-
-
-def _check_window(request_id: str, reply: dict[str, Any], num_ctx: int) -> None:
-    """Stop the run if a saved local reply filled the window, or if its token counts cannot be read.
-
-    Called after the reply is saved (raw first, always). ``prompt_eval_count`` already includes the cached
-    part of the prompt (measured on 0.40.17, evidence file (b) and fact 3), so there is no cache arithmetic. A
-    reply with ``prompt_eval_count + eval_count >= num_ctx`` stopped because the window was full, not at its
-    own ``num_predict``: it cannot be told from a reply the model chose to end, so it is an instrument fault
-    (Phase 3 finding 6), never the arm's answer. ``num_ctx`` is the settings' number, which the settings
-    guarantee is the window in force (at least ``FLOOR_CTX``; ``OllamaSettings``).
-    """
-    prompt, generated = _count(reply, "prompt_eval_count"), _count(reply, "eval_count")
-    if prompt is None or generated is None:
-        raise WindowUnknown(
-            f"{request_id}: the reply's prompt_eval_count is {reply.get('prompt_eval_count')!r} and its "
-            f"eval_count is {reply.get('eval_count')!r}: the window check needs both as whole numbers. "
-            "The reply is saved and is not an answer; the run stops. This is the instrument's fault, "
-            "not the arm's"
-        )
-    if prompt + generated >= num_ctx:
-        raise WindowFilled(
-            f"{request_id}: prompt_eval_count {prompt} + eval_count {generated} = {prompt + generated} "
-            f"reached num_ctx {num_ctx}: the reply stopped because the window was full, not at its own "
-            "cap. The reply is saved and is not an answer; the run stops. The fix is the settings "
-            "(num_ctx, or a shorter prompt), not the arm"
-        )
 
 
 def run_ollama(http: Http, calls: Sequence[MatchingCall], ctx: Context) -> Summary:
@@ -859,13 +881,19 @@ def run_ollama(http: Http, calls: Sequence[MatchingCall], ctx: Context) -> Summa
     prompt longer than the window*: the body asks for ``truncate: false``, and Ollama 0.40.17 answers an
     over-long prompt with a 400, which is an attempt record and ``RequestRejected``, with no reply record, so
     it is never scored. *A reply that fills the window* (``prompt_eval_count + eval_count >= num_ctx``, or
-    either count missing): saved first, then ``WindowFilled`` or ``WindowUnknown``, stopping the run.
+    either count missing): ``records.check_reply`` runs right after the reply is saved and raises
+    ``WindowFilled`` or ``WindowUnknown``, stopping the run.
 
-    **A resumed run does not re-check a saved reply**: it skips every request ID that has a reply file, so a
-    window-filled reply that is already saved is skipped, not stopped on again. See the step 6 report and
-    ``docs/phases/phase-1-walking-skeleton-IMPLEMENTATION.md`` §11a.
+    **A resumed run re-checks its saved replies** (step 6b, 2026-12-07): the same ``check_reply``, read from
+    each record's own ``num_ctx``, runs on every saved reply before any identity read or send, so a
+    window-filled reply (or a model mismatch) that stopped the run the first time stops it again, with the
+    same exception. Such a run cannot be resumed: start a new run ID. And ``run.json`` pins the run to one
+    setup (``_pin_run``), so a resume with a changed ``num_ctx``, ``num_predict``, ``seed``, model or host is
+    refused (``RunSetupChanged``) rather than mixed into the same folder.
     """
     check_calls(calls, ctx)
+    _pin_run(ctx, "ollama", calls)
+    _recheck_saved(ctx)
     s = ctx.settings.ollama
     identity = read_identity(http, s.host, s.model)
     saved = _saved_identities(ctx.directory)

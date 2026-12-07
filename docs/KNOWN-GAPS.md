@@ -2,7 +2,43 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-07 ~10:25 AM (PHASE 1: STEPS 4-6 BUILT; TRUNCATION RULE DECIDED, BEING BUILT)
+## START HERE — where things stood, 2026-12-07 ~12:20 PM (PHASE 1: STEP 6B BUILT AND REVIEWED; HIS COMMIT NEXT)
+
+> **Step 6b, the resume fixes, is built (Sonnet) and reviewed (Opus): sound, as approved.** `make check` 572 passed
+> (was 498). (a) `records.check_reply` runs at read time (`view_of`) and after every save; `ModelMismatch`,
+> `WindowFilled`, `WindowUnknown` share the base `NotAnAnswer`, no longer `RunStopped`. (b) The sending commands
+> re-check every saved reply before any identity read or send. (c) `run.json` pins a run to one backend, settings
+> section, prompt and inputs (`RunSetupChanged`). (d) `AttemptRecord.batch_id` makes an interrupted `batch-collect`
+> safe to run again. Opus ran nine mutations beyond Sonnet's four (each sending command's re-check, the window
+> boundary, `num_ctx` from provenance, the already-replied branch, the collect pin, the backend comparison, a
+> re-collected mismatch, the one-prompt guard): all caught. Opus moved two formatter-mangled comments in
+> `batch_collect` above their lines and cleared stale "review pending" markers in the IMPLEMENTATION doc.
+> **Next: his commit of 6b; then step 7**, which opens with one question for him: the third spend check (§11a, last
+> item of steps 1-2).
+>
+> **Carried, two items.** (1) **Step 7's CLI must catch `NotAnAnswer` and `RunSetupChanged` apart from
+> `RunStopped`**: the first two mean "start a new run ID", the last "run it again to resume"; one message for all three
+> would tell him to resume a run that refuses to be. (2) **For Phase 2.5:** a run holding a non-answer cannot be
+> resumed, so a `ModelMismatch` on a paid Batch run strands the replies already paid for (a new run ID sends them
+> again). Phase 2.5's official-run rules decide what happens then (§11a, step 6b, "noticed" (i)). Against the
+> calendar: Monday of week 1, steps 1-6 of 12 done, on plan; $0 spent since Phase 0.
+
+## 2026-12-07 ~11:25 AM — steps 3-6 committed, 6b handed to Sonnet (the START HERE block as it stood)
+
+> **Steps 3-6 are committed, `4a20759`** (his, after Opus's review; `make check` 498 passed). The truncation rule
+> is built as decided (below). **Opus's review found three resume holes, each reproduced against the fakes:** (1) a
+> window-filled reply is skipped, not stopped on, by a resumed run and then scored "cut off" (Sonnet's finding,
+> §11a); (2) changed settings mix silently inside one run (Ollama `num_ctx` and `seed`, by test; Anthropic effort
+> and `max_tokens`, by reading); (3) an interrupted `batch-collect` wedges on `AlreadyWritten` and would count one
+> expiry twice. **Fixes approved (his, ~11:23 AM, as recommended):** (a) the window check moves to read time beside
+> the model check (`view_of`); (b) a resumed run re-checks its saved replies before sending; (c) `run.json` pins a
+> run to one backend, settings section, prompt and inputs; (d) attempt records carry `batch_id`, so a re-collect is
+> safe. **Sonnet builds them as step 6b from `scratch/p1-s6b-resume-fixes-prompt.md` (gitignored); then Opus reviews
+> and he commits, before step 8's first real local run.** Then step 7 opens with one question for him: the third
+> spend check (§11a, last item of steps 1-2). Against the calendar: Monday of week 1, steps 1-6 of 12 done, on plan;
+> $0 spent since Phase 0.
+
+## 2026-12-07 ~10:25 AM — steps 4-6 built, truncation rule decided (the START HERE block as it stood)
 
 > **Steps 4 and 5 are built and step 6 is measured** (Sonnet; `make check` 474 passed; $0). The measurement
 > (`docs/phases/evidence/phase-1/ollama-truncation.md`) found §7's premise wrong: **Ollama 0.40.17 refuses an

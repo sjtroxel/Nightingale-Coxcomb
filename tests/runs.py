@@ -170,6 +170,30 @@ def reply_record(
     )
 
 
+def counted_ollama_record(
+    call: MatchingCall,
+    prompt: Any,
+    generated: Any,
+    *,
+    num_ctx: int = 16384,
+    done_reason: str = "stop",
+) -> ReplyRecord:
+    """An answered Ollama reply with these token counts, run at this ``num_ctx`` (in its own provenance)."""
+    base = provenance("ollama")
+    assert base.ollama is not None
+    ollama = base.ollama.model_copy(update={"num_ctx": num_ctx})
+    return ReplyRecord(
+        request_id=call.request_id,
+        outcome="reply",
+        reply={
+            **ollama_response(done_reason=done_reason),
+            "prompt_eval_count": prompt,
+            "eval_count": generated,
+        },
+        provenance=base.model_copy(update={"ollama": ollama}),
+    )
+
+
 def git(repo: Path, *args: str) -> str:
     """Run git in a temporary repository, as nobody, never with the real repository's identity or hooks."""
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}

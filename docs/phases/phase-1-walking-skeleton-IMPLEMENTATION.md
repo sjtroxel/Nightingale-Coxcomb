@@ -157,6 +157,19 @@ the key check (`fetch-depth: 0`). **The pre-commit fixers exclude `benchmark/run
 `docs/planning/08b-*`** (amendment item 9), and a test reads `.pre-commit-config.yaml` and fails if the exclusion is
 missing.
 
+**The run record** *(as built 2026-12-07, step 6b)*. `run.json`, written once (`store.pin_run`) the first time any
+backend command starts in a run folder, pins the run to one setup: the backend, its own settings section as validated
+(every field), the prompt's version and hash, and the inputs' hashes (`created_utc` too, which is not compared). Every
+later start, in every command, must produce an equal record or `RunSetupChanged` names each field that differs, old and
+new: a changed setup is a new run ID, and a standard run and a Batch run never share a folder. The commit and the list
+of calls are not pinned.
+
+**The read-time check** *(as built 2026-12-07, step 6b)*. `records.check_reply` raises `ModelMismatch`, then, for an
+Ollama reply, `WindowUnknown` or `WindowFilled` (read from the record's own `provenance.ollama.num_ctx`); `view_of`
+calls it first, the backends call it right after every save, and `run_anthropic_standard`, `batch_submit` and
+`run_ollama` call it on every saved reply before they send anything, so a run that stopped on one cannot be resumed
+past it. The three share a base, `NotAnAnswer`, which is not a `RunStopped`.
+
 ## 6. The three backends
 
 All three take a list of requests and a run folder, skip what is already saved, and save each reply as it arrives.
@@ -170,7 +183,9 @@ All three take a list of requests and a run folder, skip what is already saved, 
   - **`batch-submit`** creates the batch and writes `batch.json` (its ID, the request IDs, the time), write-once.
   - **`batch-collect`** checks once and exits if the batch has not ended. When it has, it saves every result by
     `custom_id`. An `errored` or `expired` result is a transport failure, resubmitted in a new batch at most 3 times,
-    then "no reply".
+    then "no reply". *As built 2026-12-07 (step 6b): a collect that was interrupted can be run again, because each
+    attempt file names the Batch that made it (`batch_id`): a reply file or an attempt of this Batch already on disk
+    is counted, not written a second time.*
 
   Each command asks for the key (scope decision 2).
 - **Ollama** (standard library `urllib`, no new dependency). The host comes from the settings file, never fixed to
@@ -312,9 +327,9 @@ New tests, all offline, none calling a model or the network:
 | 1 **[done 2026-12-07]** | Dependencies (`uv add anthropic==2.17.0 pydantic==2.14.4 nltk==3.10.4`), `uv.lock`; the architecture test's dated change; the fixers' exclusion and its test; `punkt_tab.zip` in the manifest; `make fetch` | Claude; he runs `make fetch` | C1 |
 | 2 **[done 2026-12-07]** | The prompt files, `sentences.py`, `request_builder.py`, the NIH-equality tests, the guard | Claude | C1 |
 | 3 **[done 2026-12-07: built by Sonnet, reviewed by Opus]** | `parser.py` and its tests | Claude | C2 |
-| 4 **[done 2026-12-07: built by Sonnet; Opus review pending]** | `records.py`, `store.py`, `runs-check` in `make check`, the request hash | Claude | C3 |
-| 5 **[done 2026-12-07: built by Sonnet; Opus review pending]** | `backends.py` against fakes; the Ollama backend live, on one TREC call, free | Claude | C3 |
-| 6 **[done 2026-12-07: measured and built by Sonnet; Opus review pending]** | **`measure-ollama`**, then `truncation.py` from what it shows; its test; the evidence | Claude (free, on the laptop) | C3 |
+| 4 **[done 2026-12-07: built by Sonnet, reviewed by Opus]** | `records.py`, `store.py`, `runs-check` in `make check`, the request hash | Claude | C3 |
+| 5 **[done 2026-12-07: built by Sonnet, reviewed by Opus]** | `backends.py` against fakes; the Ollama backend live, on one TREC call, free | Claude | C3 |
+| 6 **[done 2026-12-07: measured and built by Sonnet; 6b (resume fixes) done; steps 3-6 and 6b reviewed by Opus]** | **`measure-ollama`**, then `truncation.py` from what it shows; its test; the evidence | Claude (free, on the laptop) | C3 |
 | 7 | `prices.toml`, `spend.py`, `gate.py`, `cli.py`, the ledger changes, their tests | Claude | C4 |
 | 8 | `pick-pair`; the local skeleton run; **the resume test for real:** 3 seeded pairs (6 calls), interrupted with Ctrl-C after the second reply, started again: no re-send, no overwrite | Claude runs it; he watches the interrupt | C5 |
 | 9 | **The first paid call:** `models-check`, then `standard`, both printing their checks; he types the key and `yes` | **him, in his terminal** | C5 |
@@ -378,7 +393,7 @@ by a one-criterion fragment takes the fragment); and the unknown-stop test names
 all four unmapped stop reasons are refused by name (the parser's tests are now 89). `planning/07` §6.1 now carries
 the subset rule as a dated patch (Opus's edit).
 
-**Step 4, 2026-12-07 (Sonnet; Opus review pending).** Built as the prompt said, with these differences and choices:
+**Step 4, 2026-12-07 (Sonnet; reviewed by Opus 2026-12-07).** Built as the prompt said, with these differences and choices:
 - **`instrument/request_body.py` is not in §3's layout.** The body each backend sends (`anthropic_body`,
   `ollama_body`) and the hash over it (`canonical_bytes`, `body_sha256`) live in `instrument/`, so Phase 2.5's lock
   covers exactly what is sent (Opus's recommendation, which he saw). The serialization is pinned by a digest written
@@ -413,7 +428,7 @@ the subset rule as a dated patch (Opus's edit).
   `runs_check`'s `git log` failed `test_a_record_renamed_fails` at `tests/test_runs_check.py:83`
   (`assert code == runs_check.EXIT_FAILED`, `assert 0 == 1`).
 
-**Step 5, 2026-12-07 (Sonnet; Opus review pending).** `run/backends.py`, the only module that imports `anthropic`:
+**Step 5, 2026-12-07 (Sonnet; reviewed by Opus 2026-12-07).** `run/backends.py`, the only module that imports `anthropic`:
 - **§15's first item is settled:** the API version the SDK sends is `anthropic._constants.ANTHROPIC_API_VERSION`,
   `2026-10-21`. A test pins it and the SDK's `2.17.0`, so an upgrade that changes either fails loudly.
 - **Every backend** takes a `Context` (the run folder, the settings, the TREC 2021 patient IDs, the git state, the
@@ -463,7 +478,7 @@ stops at the window with `done_reason: "length"`; `prompt_eval_count` includes t
 tokenizer measurement (c) is deferred (Phase 2 pins the real model's). The evidence names three candidate rules and
 picks none.
 
-**Step 6, the truncation check, 2026-12-07 (Sonnet; Opus review pending).** Built from
+**Step 6, the truncation check, 2026-12-07 (Sonnet; reviewed by Opus 2026-12-07).** Built from
 `scratch/p1-s6-truncation-rule-prompt.md` after he chose the rule (the §7 paragraph above, and the evidence file's last
 section). Built as the message said, with these things chosen or found that the message did not say:
 - **A missing or unusable count is `WindowUnknown`, a sibling of `WindowFilled`** (both subclasses of `RunStopped`), not
@@ -483,7 +498,7 @@ section). Built as the message said, with these things chosen or found that the 
   `done_reason` `length`): the resumed run skipped it with the same settings and with `num_ctx` 16,384, and `parse` gave
   outcome `cut off`. Nothing else prevents it: `RequestChanged` (`run/store.py`, `save_request`) fires only for IDs that
   are sent, so a changed `num_ctx` does not refuse a resume past a saved reply; `_saved_identities` compares the version,
-  digest and quantization only; `check_calls` never reads the store.
+  digest and quantization only; `check_calls` never reads the store. **Fixed in step 6b, below.**
 - **408 and 409 are transport failures** (step 5's paragraph above flagged them): `is_transport_failure` copies the
   installed SDK's own retry rule, `_should_retry` in `anthropic/_base_client.py` (the 408 branch at line 1021, the 409
   branch at line 1026), which our `max_retries=0` turns off. 400, 401, 403, 404 and 413 are still rejections.
@@ -501,6 +516,49 @@ section). Built as the message said, with these things chosen or found that the 
   408 case of the transport-failure test (a `RequestRejected`).
 
 **C2 and C3 land as one commit (his, 2026-12-07).**
+
+**Step 6b, the resume fixes, 2026-12-07 (Sonnet; reviewed by Opus 2026-12-07 ~12:20 PM: sound, as asked; nine further mutations all caught; two formatter-mangled comments moved above their lines).** Built from `scratch/p1-s6b-resume-fixes-prompt.md`
+after Opus found three holes in steps 3-6, each reproduced against the fakes, and he approved fixes (a)-(d). Built as the
+message said. Things chosen or found that it did not say:
+- **(a) The read-time check.** `NotAnAnswer` is the base; `ModelMismatch`, `WindowFilled` and `WindowUnknown` live in
+  `records.py` beside it and **no longer subclass `RunStopped`** (the step 6 entry above says they did). `_count` and the
+  window check moved into `records.check_reply`; `backends._check_model` and `_check_window` are gone. Nothing is
+  re-exported from `backends`: the tests import the exceptions from `records`. The messages keep the request ID, both
+  counts, `num_ctx`, "the fix is the settings, not the arm", and now say the run cannot be resumed.
+- **(b) The re-check** runs in `run_anthropic_standard`, `batch_submit` and `run_ollama` (`_recheck_saved`), right after
+  the pin, and lets `check_reply`'s own exception through: its message already names the request ID and says the run
+  cannot be resumed past it, so nothing wraps it. In `batch_submit` the order is pin, re-check, open-batch check.
+- **(c) The pin.** `RunRecord` and `run_differences` are in `records.py`; `store.pin_run` and `RunSetupChanged` are in
+  `store.py`; `_pin_run` in `backends.py` is called right after `check_calls` by all four commands. `settings` is a
+  union of the two settings models, checked against the backend. **Calls carrying two prompt hashes (or versions), or
+  none, are a `ValueError`, not `RunSetupChanged`** (nothing changed; it is the call list that is wrong), raised before
+  anything is written. **A changed existing test:** `test_an_unreachable_server_stops_before_any_request_is_written` used
+  to assert an empty folder; the pin comes before the identity read as asked, so it now asserts the folder holds
+  `run.json` and nothing else (no request, reply or attempt file).
+- **(d) `batch_id` on `AttemptRecord`**, required, no default; `store.attempts` reads one request's attempts in order of
+  `n`. `batch_collect` checks, per request: a reply file already there is counted (`succeeded`, or `no_reply` for a "no
+  reply" record) and written no more, and a non-answer among them (model or window) is still the one raised at the end;
+  an attempt already saved with this Batch's ID is not written again, and the request is classified with the count as it
+  stands. `_attempt_record` (standard, Ollama) sets `batch_id=None`; the Batch loop builds its own attempt record.
+- **Tests added: 74** (498 to 572): (a) the read-time check 22 (`test_records.py`, with a helper in `tests/runs.py`); (b)
+  the refused resumes 7; (c) the pin 34 (24 in the new `tests/test_run_resume.py`, 7 on the run record, 3 on `pin_run`);
+  (d) the interrupted collect 11 (8 in `test_backends_batch.py`, 2 on `batch_id`, 1 on `store.attempts`). Interrupts are a
+  `KeyboardInterrupt` raised right after a store write lands.
+- **Mutation checks, by hand, each restored and re-run green:** (1) `view_of` no longer calling `check_reply` failed 20
+  tests: the three backends' model-mismatch tests, the `view_of` model and window tests, the boundary, unreadable-count
+  and absent-count cases in `test_records.py`; (2) `run_differences` ignoring `settings` failed 13: all eleven
+  changed-setting resumes (Ollama 5, standard 3, Batch 3), the `run_differences` test and the `pin_run` test (the
+  backend-change tests still passed, as `backend` is still compared); (3) the collect loop no longer skipping an attempt
+  with this `batch_id` failed 4: the errored and expired interruptions, the fourth-attempt interruption and the
+  `invalid_request_error` interruption; (4) removing `_recheck_saved` from `run_ollama` failed 3: the window, missing-count
+  and model-mismatch resumes by Ollama.
+- **Noticed, not changed:** (i) **a run that holds a non-answer cannot be resumed, by design, so a `ModelMismatch` on a
+  paid Batch run strands the replies already paid for** (a new run ID would send them again); the rule is as approved,
+  but Phase 2.5's official runs should decide what an official run does about it. (ii) The re-check reads every saved
+  reply file at every start; at 6 calls that is nothing, at the official runs' scale it is a few seconds per start.
+  (iii) `batch_collect` run first in an empty folder writes `run.json` (a Batch run) and then says "no open batch". (iv) A
+  folder from before 6b has no `run.json`; the next start pins whatever setup it is then run with, unchecked against the
+  replies already there (no record exists on disk yet, so it costs nothing now).
 
 ## 12. Definition of done, and the proof of each
 

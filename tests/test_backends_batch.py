@@ -283,3 +283,182 @@ def test_a_model_mismatch_is_saved_then_raised_with_the_others_kept(tmp_path: Pa
     with pytest.raises(ModelMismatch):
         view_of(reply)
     assert collected_of(tmp_path).n == 1
+
+
+# --- an interrupted batch-collect can be run again (step 6b) ----------------------------
+#
+# Opus's scenario: a collect interrupted after its first reply was saved wedged on `AlreadyWritten` forever,
+# and one interrupted after an expiry's attempt file would have written a second attempt for the one expiry.
+# The interruption is a `KeyboardInterrupt` raised right after a store write lands, as Ctrl-C would.
+
+
+def interrupt_after(monkeypatch: pytest.MonkeyPatch, name: str, nth: int = 1) -> None:
+    original = getattr(store, name)
+    seen = 0
+
+    def writes_then_interrupts(*args: object, **kwargs: object) -> None:
+        nonlocal seen
+        original(*args, **kwargs)
+        seen += 1
+        if seen == nth:
+            raise KeyboardInterrupt
+
+    monkeypatch.setattr(store, name, writes_then_interrupts)
+
+
+def each_request_once(collected: CollectedRecord, ids: list[str] = IDS) -> None:
+    listed = [
+        *collected.succeeded,
+        *collected.resubmit,
+        *collected.no_reply,
+        *collected.rejected,
+        *collected.canceled,
+    ]
+    assert sorted(listed) == sorted(ids), "every request is in exactly one category, once"
+
+
+def test_a_collect_interrupted_after_its_first_reply_can_be_run_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake = FakeAnthropic()
+    submitted(tmp_path, fake)
+    ended(fake, *[succeeded(i, message_for(i)) for i in IDS])
+    interrupt_after(monkeypatch, "save_reply")
+    with pytest.raises(KeyboardInterrupt):
+        batch_collect(as_client(fake), CALLS, context(tmp_path))
+    assert store.saved_replies(tmp_path) == {IDS[0]}
+    assert not (tmp_path / "batch-1.collected.json").exists()
+    first_bytes = (tmp_path / f"{IDS[0]}.reply.json").read_bytes()
+    monkeypatch.undo()
+    collected = batch_collect(
+        as_client(fake), CALLS, context(tmp_path)
+    )  # was AlreadyWritten, forever
+    assert collected is not None and collected.succeeded == tuple(IDS)
+    each_request_once(collected)
+    assert (tmp_path / f"{IDS[0]}.reply.json").read_bytes() == first_bytes, (
+        "written once, untouched"
+    )
+    assert collected_of(tmp_path) == collected
+    assert [view_of(store.read_reply(tmp_path, i)).text for i in IDS] == [
+        f"answer for {i}" for i in IDS
+    ]
+
+
+@pytest.mark.parametrize("failing", [errored, expired], ids=["errored", "expired"])
+def test_a_collect_interrupted_after_an_attempt_file_writes_no_second_attempt(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    failing: Callable[[str], MessageBatchIndividualResponse],
+) -> None:
+    fake = FakeAnthropic()
+    record = submitted(tmp_path, fake)
+    ended(fake, succeeded(IDS[0]), failing(IDS[1]), succeeded(IDS[2]))
+    interrupt_after(monkeypatch, "save_attempt")
+    with pytest.raises(KeyboardInterrupt):
+        batch_collect(as_client(fake), CALLS, context(tmp_path))
+    assert store.attempt_count(tmp_path, IDS[1]) == 1 and store.saved_replies(tmp_path) == {IDS[0]}
+    monkeypatch.undo()
+    collected = batch_collect(as_client(fake), CALLS, context(tmp_path))
+    assert collected is not None
+    assert (collected.succeeded, collected.resubmit) == ((IDS[0], IDS[2]), (IDS[1],))
+    each_request_once(collected)
+    [saved] = store.attempts(tmp_path, IDS[1])
+    assert (saved.n, saved.batch_id) == (1, record.batch_id), (
+        "one expiry, one attempt, from this Batch"
+    )
+    # ... and the next submit sends exactly that one request, as batch 2.
+    again = batch_submit(as_client(fake), CALLS, context(tmp_path))
+    assert again is not None and again.request_ids == (IDS[1],)
+
+
+def test_the_batch_that_made_an_attempt_is_recorded_on_it(tmp_path: Path) -> None:
+    fake = FakeAnthropic()
+    submitted(tmp_path, fake)
+    ended(fake, succeeded(IDS[0]), expired(IDS[1]), succeeded(IDS[2]))
+    batch_collect(as_client(fake), CALLS, context(tmp_path))
+    [saved] = store.attempts(tmp_path, IDS[1])
+    assert saved.batch_id == "msgbatch_1" and saved.error_type == "expired"
+
+
+def three_rounds_of_failure(tmp_path: Path, fake: FakeAnthropic, call: MatchingCall) -> None:
+    for _ in range(3):
+        batch_submit(as_client(fake), [call], context(tmp_path))
+        ended(fake, errored(call.request_id, "overloaded_error"))
+        batch_collect(as_client(fake), [call], context(tmp_path))
+    assert store.attempt_count(tmp_path, call.request_id) == 3
+
+
+def test_a_fourth_attempt_interrupted_before_its_no_reply_record_gets_it_on_the_rerun(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake, call = FakeAnthropic(), CALLS[0]
+    three_rounds_of_failure(tmp_path, fake, call)
+    batch_submit(as_client(fake), [call], context(tmp_path))
+    ended(fake, errored(call.request_id, "overloaded_error"))
+    interrupt_after(monkeypatch, "save_attempt")
+    with pytest.raises(KeyboardInterrupt):
+        batch_collect(as_client(fake), [call], context(tmp_path))
+    assert store.attempt_count(tmp_path, call.request_id) == 4
+    assert call.request_id not in store.saved_replies(tmp_path), "interrupted before the record"
+    monkeypatch.undo()
+    collected = batch_collect(as_client(fake), [call], context(tmp_path))
+    assert collected is not None and collected.no_reply == (call.request_id,)
+    assert store.attempt_count(tmp_path, call.request_id) == 4, "no fifth attempt"
+    reply = store.read_reply(tmp_path, call.request_id)
+    assert (reply.outcome, reply.provenance.attempts) == ("no reply", 4)
+    each_request_once(collected, [call.request_id])
+
+
+def test_a_collect_interrupted_after_the_no_reply_record_counts_it_once_on_the_rerun(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake, call = FakeAnthropic(), CALLS[0]
+    three_rounds_of_failure(tmp_path, fake, call)
+    batch_submit(as_client(fake), [call], context(tmp_path))
+    ended(fake, errored(call.request_id, "overloaded_error"))
+    interrupt_after(monkeypatch, "save_reply")
+    with pytest.raises(KeyboardInterrupt):
+        batch_collect(as_client(fake), [call], context(tmp_path))
+    assert store.read_reply(tmp_path, call.request_id).outcome == "no reply"
+    monkeypatch.undo()
+    collected = batch_collect(as_client(fake), [call], context(tmp_path))
+    assert collected is not None and collected.no_reply == (call.request_id,)
+    assert store.attempt_count(tmp_path, call.request_id) == 4
+    each_request_once(collected, [call.request_id])
+
+
+def test_an_invalid_request_error_interrupted_after_its_attempt_still_lands_in_rejected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake = FakeAnthropic()
+    submitted(tmp_path, fake)
+    ended(fake, succeeded(IDS[0]), errored(IDS[1], "invalid_request_error"), succeeded(IDS[2]))
+    interrupt_after(monkeypatch, "save_attempt")
+    with pytest.raises(KeyboardInterrupt):
+        batch_collect(as_client(fake), CALLS, context(tmp_path))
+    monkeypatch.undo()
+    with pytest.raises(RequestRejected, match="invalid_request_error"):
+        batch_collect(as_client(fake), CALLS, context(tmp_path))
+    collected = collected_of(tmp_path)
+    assert (collected.succeeded, collected.rejected) == ((IDS[0], IDS[2]), (IDS[1],))
+    each_request_once(collected)
+    assert store.attempt_count(tmp_path, IDS[1]) == 1
+    assert IDS[1] not in store.saved_replies(tmp_path), "never a no-reply"
+
+
+def test_a_mismatched_reply_saved_before_the_interruption_is_still_raised_on_the_rerun(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake = FakeAnthropic()
+    submitted(tmp_path, fake)
+    other = {**anthropic_message("x"), "model": "claude-sonnet-5-5"}
+    ended(fake, succeeded(IDS[0], other), succeeded(IDS[1]), succeeded(IDS[2]))
+    interrupt_after(monkeypatch, "save_reply")
+    with pytest.raises(KeyboardInterrupt):
+        batch_collect(as_client(fake), CALLS, context(tmp_path))
+    monkeypatch.undo()
+    with pytest.raises(ModelMismatch, match="claude-sonnet-5-5"):
+        batch_collect(as_client(fake), CALLS, context(tmp_path))
+    collected = collected_of(tmp_path)
+    assert collected.succeeded == tuple(IDS)
+    each_request_once(collected)

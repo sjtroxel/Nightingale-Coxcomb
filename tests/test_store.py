@@ -8,11 +8,12 @@ from pathlib import Path
 import pytest
 
 from nightingale_coxcomb.run import store
-from nightingale_coxcomb.run.records import AttemptRecord, ReplyRecord, dump, load
+from nightingale_coxcomb.run.records import AttemptRecord, ReplyRecord, RunRecord, dump, load
+from tests import runs
 from tests.runs import a_call, reply_record, request_record
 
 
-def attempt(request_id: str, n: int) -> AttemptRecord:
+def attempt(request_id: str, n: int, batch_id: str | None = None) -> AttemptRecord:
     return AttemptRecord(
         request_id=request_id,
         n=n,
@@ -20,7 +21,20 @@ def attempt(request_id: str, n: int) -> AttemptRecord:
         error_type="APIConnectionError",
         message="Connection error.",
         status_code=None,
+        batch_id=batch_id,
     )
+
+
+def run_record(**changes: object) -> RunRecord:
+    fields: dict[str, object] = {
+        "backend": "ollama",
+        "settings": runs.SETTINGS.ollama,
+        "prompt_version": "matching-v1",
+        "prompt_sha256": "0" * 64,
+        "inputs": {"trec2021-queries": "b" * 64},
+        "created_utc": "2026-12-07T16:04:05Z",
+    }
+    return RunRecord(**{**fields, **changes})  # type: ignore[arg-type]
 
 
 def test_a_second_write_is_refused_and_the_bytes_are_unchanged(tmp_path: Path) -> None:
@@ -126,3 +140,56 @@ def test_the_type_round_trips_through_the_store(tmp_path: Path) -> None:
     record = reply_record(a_call(), "ollama")
     store.save_reply(tmp_path, record)
     assert isinstance(store.read_reply(tmp_path, record.request_id), ReplyRecord)
+
+
+def test_attempts_reads_one_requests_attempts_in_order_with_their_batch_ids(tmp_path: Path) -> None:
+    rid, other = a_call().request_id, a_call("NCT00000002").request_id
+    for n, batch in ((2, "msgbatch_2"), (1, None), (10, "msgbatch_9")):
+        store.save_attempt(tmp_path, attempt(rid, n, batch))
+    store.save_attempt(tmp_path, attempt(other, 1, "msgbatch_1"))
+    saved = store.attempts(tmp_path, rid)
+    assert [(a.n, a.batch_id) for a in saved] == [(1, None), (2, "msgbatch_2"), (10, "msgbatch_9")]
+    assert len(saved) == store.attempt_count(tmp_path, rid), "the same files attempt_count counts"
+    assert store.attempts(tmp_path, a_call("NCT00000003").request_id) == []
+    with pytest.raises(ValueError, match="not a valid request ID"):
+        store.attempts(tmp_path, "../x")
+
+
+# --- the run record: run.json --------------------------------------------------
+
+
+def test_run_json_is_written_once_and_is_read_only(tmp_path: Path) -> None:
+    assert store.pin_run(tmp_path, run_record()) is True
+    path = tmp_path / "run.json"
+    assert path.read_bytes() == dump(run_record())
+    assert stat.S_IMODE(path.stat().st_mode) == 0o444
+    with pytest.raises(store.AlreadyWritten):
+        store.write_once(path, b"x")
+
+
+def test_pinning_the_same_setup_again_writes_nothing_even_with_another_created_utc(
+    tmp_path: Path,
+) -> None:
+    store.pin_run(tmp_path, run_record())
+    path = tmp_path / "run.json"
+    before, mtime = path.read_bytes(), path.stat().st_mtime_ns
+    assert store.pin_run(tmp_path, run_record(created_utc="2027-01-01T00:00:00Z")) is False
+    assert (path.read_bytes(), path.stat().st_mtime_ns) == (before, mtime)
+
+
+def test_pinning_a_different_setup_names_each_field_and_writes_nothing(tmp_path: Path) -> None:
+    store.pin_run(tmp_path, run_record())
+    path = tmp_path / "run.json"
+    before = path.read_bytes()
+    changed = run_record(
+        settings=runs.SETTINGS.ollama.model_copy(update={"num_ctx": 8192}),
+        prompt_sha256="1" * 64,
+    )
+    with pytest.raises(store.RunSetupChanged) as refused:
+        store.pin_run(tmp_path, changed)
+    message = str(refused.value)
+    assert "settings.num_ctx: was 16384, now 8192" in message
+    assert "prompt_sha256" in message and "new run ID" in message
+    assert path.read_bytes() == before and sorted(p.name for p in tmp_path.iterdir()) == [
+        "run.json"
+    ]

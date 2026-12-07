@@ -212,6 +212,7 @@ def test_attempts_are_counted_across_a_restart(tmp_path: Path) -> None:
                 error_type="APIConnectionError",
                 message="x",
                 status_code=None,
+                batch_id=None,
             ),
         )
     fake = FakeAnthropic([connection_error(), connection_error(), anthropic_message()])
@@ -235,6 +236,7 @@ def test_a_restart_that_finds_the_attempts_used_up_writes_no_reply_without_calli
                 error_type="APIConnectionError",
                 message="x",
                 status_code=None,
+                batch_id=None,
             ),
         )
     fake = FakeAnthropic()

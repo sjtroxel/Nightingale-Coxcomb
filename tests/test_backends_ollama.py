@@ -27,15 +27,16 @@ from nightingale_coxcomb.run.backends import (
     OllamaChanged,
     RequestRejected,
     RunStopped,
-    WindowFilled,
-    WindowUnknown,
     run_ollama,
 )
 from nightingale_coxcomb.run.records import (
     AttemptRecord,
     ModelMismatch,
+    NotAnAnswer,
     ReplyRecord,
     Settings,
+    WindowFilled,
+    WindowUnknown,
     load,
     view_of,
 )
@@ -268,6 +269,7 @@ def test_a_restart_that_finds_the_attempts_used_up_writes_no_reply_without_calli
                 error_type="HttpFailure",
                 message="x",
                 status_code=None,
+                batch_id=None,
             ),
         )
     fake = FakeOllama()
@@ -282,7 +284,8 @@ def test_an_unreachable_server_stops_before_any_request_is_written(tmp_path: Pat
 
     with pytest.raises(RunStopped, match="Restart Ollama"):
         run_ollama(down, [CALL], context(tmp_path))
-    assert list(tmp_path.iterdir()) == []
+    # Step 6b: `run.json` is written before the identity read, so the folder holds it and nothing else.
+    assert [p.name for p in tmp_path.iterdir()] == ["run.json"]
 
 
 def test_a_model_the_server_does_not_list_stops_the_run(tmp_path: Path) -> None:
@@ -438,9 +441,11 @@ def test_an_a3_shaped_reply_is_saved_raw_and_then_stops_the_run(tmp_path: Path) 
     assert record.reply is not None
     assert (record.reply["prompt_eval_count"], record.reply["eval_count"]) == (1783, 265)
     assert record.reply["done_reason"] == "length"
-    assert isinstance(stopped.value, RunStopped), (
-        "a RunStopped, so a caller that stops on one stops here"
+    assert isinstance(stopped.value, NotAnAnswer), (
+        "a NotAnAnswer, not a RunStopped: RunStopped means 'run it again to resume', and a run that "
+        "stopped on a window-filled reply cannot be resumed (step 6b)"
     )
+    assert not isinstance(stopped.value, RunStopped)
 
 
 def test_a_b_shaped_reply_with_a_cached_prefix_passes(tmp_path: Path) -> None:
@@ -523,7 +528,7 @@ def test_a_reply_missing_either_count_stops_the_run_as_an_instrument_fault(
     with pytest.raises(WindowUnknown, match="needs both as whole numbers") as stopped:
         run(tmp_path, fake)
     assert TWO[0].request_id in str(stopped.value)
-    assert isinstance(stopped.value, RunStopped)
+    assert isinstance(stopped.value, NotAnAnswer) and not isinstance(stopped.value, RunStopped)
     assert not isinstance(stopped.value, WindowFilled)
     assert len(fake.chat_bodies) == 1
     assert store.read_reply(tmp_path, TWO[0].request_id).outcome == "reply", "saved first, raw"
