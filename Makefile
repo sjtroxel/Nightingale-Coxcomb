@@ -67,5 +67,5 @@ else
 endif
 
 # The one target that uses the network. CI never runs it in Phase 0 (whether it does is Phase 1's call).
-fetch: ## Download the pinned inputs (about 56 MB) and verify every checksum; never overwrites a file
+fetch: ## Download the pinned inputs (about 60 MB) and verify every checksum; never overwrites a file
 	@$(PY).fetch fetch

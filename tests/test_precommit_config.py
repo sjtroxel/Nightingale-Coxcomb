@@ -1,0 +1,59 @@
+"""The pre-commit fixers never touch a write-once record (Phase 1 scope doc amendment item 9).
+
+``end-of-file-fixer`` and ``trailing-whitespace`` rewrite the files they are given. A hook pass on
+2026-12-06 stripped a trailing blank line from ``docs/planning/08b``, the outside review's raw record. A raw
+reply has the same exposure, so both fixers exclude every write-once record, and this test fails if either
+exclusion goes.
+
+The file is read as text: the project has no YAML parser among its dependencies, and the shape checked here
+(a hook's ``- id:`` line followed by its ``exclude:`` line) is simple enough to read directly.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / ".pre-commit-config.yaml"
+
+FIXERS = ("end-of-file-fixer", "trailing-whitespace")
+# Paths that must be excluded, and one that must not be (so an exclusion of everything fails too).
+RECORDS = (
+    "benchmark/runs/dev/skeleton/trec-20211__NCT01234567__inc.reply.json",
+    "demo/snapshots/NCT01234567.json",
+    "docs/planning/08b-REVIEW-RAW-gemini-4-carbon.md",
+)
+NOT_A_RECORD = "docs/KNOWN-GAPS.md"
+
+
+def hook_excludes(text: str) -> dict[str, str | None]:
+    """Each hook id mapped to its ``exclude`` pattern, or None when it has none."""
+    excludes: dict[str, str | None] = {}
+    current: str | None = None
+    for line in text.splitlines():
+        hook = re.match(r"\s*- id:\s*(\S+)", line)
+        if hook:
+            current = hook.group(1)
+            excludes[current] = None
+            continue
+        exclude = re.match(r"\s*exclude:\s*(\S+)\s*$", line)
+        if exclude and current is not None:
+            excludes[current] = exclude.group(1)
+    return excludes
+
+
+def test_both_fixers_exclude_every_write_once_record() -> None:
+    excludes = hook_excludes(CONFIG.read_text(encoding="utf-8"))
+    for fixer in FIXERS:
+        assert fixer in excludes, f"{fixer} is not in the pre-commit config"
+        pattern = excludes[fixer]
+        assert pattern is not None, f"{fixer} has no exclude: it could rewrite a raw record"
+        for record in RECORDS:
+            assert re.search(pattern, record), f"{fixer} does not exclude {record}"
+        assert not re.search(pattern, NOT_A_RECORD), f"{fixer} excludes ordinary docs too"
+
+
+def test_the_reader_sees_a_missing_exclusion() -> None:
+    text = "  - id: end-of-file-fixer\n  - id: trailing-whitespace\n    exclude: ^x/\n"
+    assert hook_excludes(text) == {"end-of-file-fixer": None, "trailing-whitespace": "^x/"}

@@ -6,6 +6,8 @@
 # - NIH's GitHub files and the Hugging Face LICENSE: `git_blob`, read from each source's tree at the pin.
 # - The Hugging Face label file: `sha256`, the hash docs/planning/07 was measured on (its git blob is an LFS pointer).
 # Every `sha256` was then recorded from bytes that had already matched their anchor (2026-12-05, step 6).
+# Punkt's data (added 2026-12-07, Phase 1 step 1): `git_blob` read from nltk/nltk_data's tree at the pinned commit,
+# the last one to change the file on its `gh-pages` branch; `sha256` from bytes that matched it the same morning.
 #
 # Not fetched: TREC 2022, sigir/corpus.jsonl, the retrieval and ranking code, and the FTP's trial_info.json
 # (Phase 0 scope doc, decision 4).
@@ -13,6 +15,7 @@
 [pins]
 nih_github_commit = "1b3242cd50c153a9c324661d4a0bd94fc68a4226"  # github.com/ncbi-nlp/TrialGPT
 hf_revision = "1cfcafde94a1560a33b4addc1638664fe28fc059"  # huggingface.co/datasets/ncbi/TrialGPT-Criterion-Annotations
+nltk_data_commit = "4f15a3d89eefe9748ec1c05be495d91289197155"  # github.com/nltk/nltk_data, gh-pages, 2025-02-17
 
 [[file]]  # the license (DATA-LICENSES.md)
 id = "nih-license"
@@ -111,3 +114,12 @@ url = "https://huggingface.co/datasets/ncbi/TrialGPT-Criterion-Annotations/resol
 dest = "hf-labels/data/train-00000-of-00001.parquet"
 bytes = 176088
 sha256 = "14c547184fac9b013cd17441fd028845b40150c76b022e58334f5494077e5234"
+
+[[file]]  # Punkt's sentence splitter, read from inside the zip (Phase 1; IMPLEMENTATION doc §4)
+id = "nltk-punkt-tab"
+source = "nltk-data"
+url = "https://raw.githubusercontent.com/nltk/nltk_data/4f15a3d89eefe9748ec1c05be495d91289197155/packages/tokenizers/punkt_tab.zip"
+dest = "nltk-data/packages/tokenizers/punkt_tab.zip"
+bytes = 4319076
+git_blob = "5e5ff6137d5ee6025e400d1c3a7b21914c48b635"
+sha256 = "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106"

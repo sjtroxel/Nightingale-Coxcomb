@@ -3,8 +3,9 @@
 > **Plan, and the as-built record as the build goes.** Written 2026-12-06, immediately before the build, from the
 > approved scope doc `phase-1-walking-skeleton.md` (its eight decisions and its amendment block, items 1-10), the
 > calendar check (Phase 1 goes first) and `planning/07` §5-§6.2, with every version and outside fact below checked
-> live that day. **Status: DRAFT, waiting on his approval and the three decisions in §14.** Each step is marked
-> `[done]` with its date when it lands. It may turn out wrong; it may not be silently wrong.
+> live that day. **APPROVED 2026-12-07 (his), D1-D3 all as recommended (§14).** The three versions re-checked on
+> PyPI that morning: still the newest. Each step is marked `[done]` with its date when it lands. It may turn out
+> wrong; it may not be silently wrong.
 
 ## 1. What this phase delivers
 
@@ -113,14 +114,14 @@ and never numbers them itself. For TREC notes, `sentences.py`:
 - numbers from 0, as `run_matching.py` does.
 
 `punkt_tab.zip` joins `make fetch`'s manifest with its git blob and SHA-256. `make fetch` unpacks its `english/`
-folder.
+folder. *As built 2026-12-07: nothing is unpacked; the model is read from inside the checked zip (§11a).*
 
 **The guards** (`planning/05` §3.1). `request_builder.build(...)` refuses any patient ID not in TREC 2021's
 `queries.jsonl`, before any text is read. The runner checks each request's patient ID again before it sends. Each
 request records its criterion count (the number of rules `parse_criteria` printed; amendment item 1).
 
-**Request IDs** are `<patient>__<NCT ID>__<inc|exc>`, for example `trec-20211__NCT01234567__inc`: 31 characters, a
-valid Batch `custom_id`. The run is named by its folder, never in the ID. Batch results are matched by this ID, never
+**Request IDs** are `<patient>__<NCT ID>__<inc|exc>`, for example `trec-20211__NCT01234567__inc`: at most 29
+characters on TREC 2021 (counted 2026-12-07; this said 31), a valid Batch `custom_id`. The run is named by its folder, never in the ID. Batch results are matched by this ID, never
 by position.
 
 **What is sent.**
@@ -292,8 +293,8 @@ New tests, all offline, none calling a model or the network:
 
 | Step | What | Who | Commit |
 |---|---|---|---|
-| 1 | Dependencies (`uv add anthropic==2.17.0 pydantic==2.14.4 nltk==3.10.4`), `uv.lock`; the architecture test's dated change; the fixers' exclusion and its test; `punkt_tab.zip` in the manifest; `make fetch` | Claude; he runs `make fetch` | C1 |
-| 2 | The prompt files, `sentences.py`, `request_builder.py`, the NIH-equality tests, the guard | Claude | C1 |
+| 1 **[done 2026-12-07]** | Dependencies (`uv add anthropic==2.17.0 pydantic==2.14.4 nltk==3.10.4`), `uv.lock`; the architecture test's dated change; the fixers' exclusion and its test; `punkt_tab.zip` in the manifest; `make fetch` | Claude; he runs `make fetch` | C1 |
+| 2 **[done 2026-12-07]** | The prompt files, `sentences.py`, `request_builder.py`, the NIH-equality tests, the guard | Claude | C1 |
 | 3 | `parser.py` and its tests | Claude | C2 |
 | 4 | `records.py`, `store.py`, `runs-check` in `make check`, the request hash | Claude | C3 |
 | 5 | `backends.py` against fakes; the Ollama backend live, on one TREC call, free | Claude | C3 |
@@ -308,6 +309,33 @@ New tests, all offline, none calling a model or the network:
 **The commits are his** (`git commit` is denied to Claude). There are six, `phase 1: ...`, each after `make check`
 passes. The first one records Phase 0's last green CI run (`ca390e0`, run `47572454697`) in `KNOWN-GAPS.md`, as that
 file asks. The exact files in each commit are listed when it is ready.
+
+### 11a. As built (newest last)
+
+**Steps 1-2, 2026-12-07.** Built as planned, with these differences, each for a reason found while building:
+- **Punkt is read from inside the pinned zip; `make fetch` unpacks nothing** (this said it unpacks `english/` into
+  `benchmark/inputs/raw/nltk_data/`). nltk 3.10.4 refuses any path outside its own data path (its `pathsec` sandbox),
+  so loading from the repo meant either changing nltk's global path or unpacking a copy the manifest's checksum
+  would no longer cover. Instead `sentences.py` reads the zip's bytes once, checks them against the manifest, and
+  hands the four English model files to nltk's own `PunktDecoder`, in the order nltk's `load_punkt_params` uses.
+  The numbering test proves the result equals `run_matching.py`'s loop run with nltk's own `sent_tokenize` (loading
+  Punkt the ordinary way from a copy unpacked in a temporary folder) on all 75 TREC 2021 notes.
+- **`fetch.read_verified(file_id)`** (standard library, in `fetch.py`): returns an input's bytes only after they match
+  the manifest, so the builder parses exactly the bytes it hashed. The manifest gains a third source, `nltk-data`
+  (pin `nltk_data_commit`, git blob required), and its twelfth file, `punkt_tab.zip`: git blob `5e5ff613...` read from
+  `nltk/nltk_data`'s tree at `4f15a3d`, then the SHA-256 recorded from bytes that matched it.
+- **The prompt files were written by running NIH's own three functions** (extracted with `ast`), not retyped. Each
+  ends with exactly one newline, which is not part of the prompt (the fixers' convention, so a hook pass can never
+  change a byte); the loader checks and strips it. The hash is over each file's name, length and bytes, in a fixed
+  order. `matching-v1` is `d5dcd977...`, pinned in its test.
+- **Tests that read the pinned inputs are skipped in CI by name, with the reason** (`tests/inputs.py`), as `make check`
+  skips `doctor`. CI does not fetch the 46 MB TREC file. Locally they never skip: a missing input fails and names
+  `make fetch`.
+- **Teeth, shown by hand:** a single changed byte in the builder's trial printing failed the 30,874-comparison test.
+  A changed consent sentence failed both the numbering test and the pinned hash. Both files were restored.
+- **Found, for step 7:** amendment item 7's **third spend check** (the batch's worst case against the month's room
+  under the workspace's $19 and the organization's $20 limits; `planning/03` §4.1 as patched 2026-12-06) is missing
+  from §9. It is raised with him at step 7, before any spend code is written.
 
 ## 12. Definition of done, and the proof of each
 
@@ -335,7 +363,7 @@ Everything in the scope doc's "Explicitly not in this phase", and also:
 
 ## 14. Decisions for him
 
-Recommendations are Claude's; each decision is his.
+Recommendations are Claude's; each decision is his. **All three DECIDED 2026-12-07 (his): (a), as recommended.**
 
 - **D1. The SDK and the API version.**
   - (a) **Recommended: `anthropic` 2.17.0, on API version `2026-10-21`,** the SDK's default. This is a new project

@@ -138,7 +138,7 @@ batch, it projects the cost, checks the worst case against the balance, and asks
 | `make doctor` | Confirms the hooks are installed; reports Ollama's version (never a failure) |
 | `make check` | Everything CI runs, plus `doctor` when not in CI |
 | `make keys` | The key check over every tracked file, then the whole history |
-| `make fetch` | Downloads the pinned inputs (about 56 MB) and verifies every hash |
+| `make fetch` | Downloads the pinned inputs (about 60 MB; 56 MB in Phase 0, Punkt's data added in Phase 1) and verifies every hash |
 | `make manifest-check` | The manifest is well formed and every URL names its pin (offline) |
 | `make ledger-check` | The ledger's total against $30, and each line against its cap |
 

@@ -20,6 +20,8 @@ from nightingale_coxcomb import fetch
 ROOT = Path(__file__).resolve().parents[1]
 COMMIT = "1" * 40
 REVISION = "2" * 40
+NLTK_COMMIT = "3" * 40
+PINS = {"nih_github_commit": COMMIT, "hf_revision": REVISION, "nltk_data_commit": NLTK_COMMIT}
 GH = f"https://raw.githubusercontent.com/ncbi-nlp/TrialGPT/{COMMIT}/"
 HF = f"https://huggingface.co/datasets/ncbi/TrialGPT-Criterion-Annotations/resolve/{REVISION}/"
 
@@ -65,7 +67,7 @@ def hf_entry(path: str, body: bytes, **override: Any) -> dict[str, Any]:
 
 
 def toml_of(entries: list[dict[str, Any]], pins: dict[str, str] | None = None) -> str:
-    pins = pins if pins is not None else {"nih_github_commit": COMMIT, "hf_revision": REVISION}
+    pins = pins if pins is not None else PINS
     lines = ["[pins]", *(f"{k} = {json.dumps(v)}" for k, v in pins.items())]
     for entry in entries:
         lines += ["", "[[file]]"]
@@ -121,11 +123,11 @@ def assert_never_printed(capsys: pytest.CaptureFixture[str]) -> tuple[str, str]:
 
 def test_the_real_manifest_passes(capsys: pytest.CaptureFixture[str]) -> None:
     entries = fetch.load_manifest(ROOT / fetch.MANIFEST)
-    assert len(entries) == 11
-    assert {e.source for e in entries} == {"nih-github", "hf-labels"}
-    assert all(e.git_blob for e in entries if e.source == "nih-github")
+    assert len(entries) == 12
+    assert {e.source for e in entries} == {"nih-github", "hf-labels", "nltk-data"}
+    assert all(e.git_blob for e in entries if e.source in fetch.BLOB_REQUIRED)
     assert fetch.run_check(ROOT / fetch.MANIFEST) == fetch.EXIT_OK
-    assert "11 files, all pinned" in capsys.readouterr().out
+    assert "12 files, all pinned" in capsys.readouterr().out
 
 
 def test_the_real_manifest_holds_the_label_files_sha256_from_07() -> None:
@@ -165,7 +167,7 @@ def test_a_url_with_a_branch_after_the_pin_fails() -> None:
 
 @pytest.mark.parametrize("pin", ["main", "1b3242c", "G" * 40, ""])
 def test_a_pin_that_is_not_a_full_commit_id_fails(pin: str) -> None:
-    pins = {"nih_github_commit": pin, "hf_revision": REVISION}
+    pins = {**PINS, "nih_github_commit": pin}
     with pytest.raises(fetch.ManifestError, match="nih_github_commit"):
         fetch.parse_manifest(toml_of([gh_entry("a.txt", b"x")], pins=pins))
 
@@ -225,6 +227,31 @@ def test_a_query_in_the_url_fails() -> None:
         fetch.parse_manifest(toml_of([entry]))
 
 
+def test_an_nltk_data_url_must_name_its_commit_and_carry_a_blob() -> None:
+    """Added 2026-12-07 with Punkt's data (Phase 1): the third source is pinned like NIH's."""
+    body = b"punkt"
+    path = "packages/tokenizers/punkt_tab.zip"
+    good = {
+        "id": "punkt",
+        "source": "nltk-data",
+        "url": f"https://raw.githubusercontent.com/nltk/nltk_data/{NLTK_COMMIT}/{path}",
+        "dest": f"nltk-data/{path}",
+        "bytes": len(body),
+        "git_blob": blob_of(body),
+        "sha256": sha_of(body),
+    }
+    (entry,) = fetch.parse_manifest(toml_of([good]))
+    assert entry.source == "nltk-data"
+    branch = {**good, "url": f"https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/{path}"}
+    with pytest.raises(fetch.ManifestError, match="nltk_data_commit"):
+        fetch.parse_manifest(toml_of([branch]))
+    no_blob = {k: v for k, v in good.items() if k != "git_blob"}
+    with pytest.raises(fetch.ManifestError, match="git_blob` is required"):
+        fetch.parse_manifest(toml_of([no_blob]))
+    with pytest.raises(fetch.ManifestError, match="nltk_data_commit"):
+        fetch.parse_manifest(toml_of([good], pins={**PINS, "nltk_data_commit": "gh-pages"}))
+
+
 def test_hugging_face_files_may_omit_the_git_blob() -> None:
     (entry,) = fetch.parse_manifest(toml_of([hf_entry("data/x.parquet", LABELS)]))
     assert entry.git_blob is None
@@ -246,7 +273,7 @@ def test_duplicates_fail(field: str) -> None:
     [
         ("this is = = not toml", "not valid TOML"),
         ('[[file]]\nid = "a"\n', r"\[pins\]"),
-        (f'[pins]\nnih_github_commit = "{COMMIT}"\nhf_revision = "{REVISION}"\n', "no"),
+        (toml_of([]), "no"),
     ],
     ids=["not-toml", "no-pins", "no-files"],
 )
@@ -434,3 +461,31 @@ def test_main_fetch_mode_uses_its_arguments(setup: tuple[Path, Path]) -> None:
     net = FakeNet({GH + "q.jsonl": QUERIES})
     assert fetch.main(["fetch", "--manifest", str(manifest), "--raw", str(raw)], net) == 0
     assert leftovers(raw) == ["nih-github/q.jsonl"]
+
+
+# --- reading a verified input (added 2026-12-07, Phase 1) ---------------------------
+
+
+def test_read_verified_returns_the_bytes_that_matched(setup: tuple[Path, Path]) -> None:
+    manifest, raw = setup
+    entry = gh_entry("dataset/q.jsonl", QUERIES)
+    write_manifest(manifest, [entry])
+    (raw / "nih-github/dataset").mkdir(parents=True)
+    (raw / "nih-github/dataset/q.jsonl").write_bytes(QUERIES)
+    body, found = fetch.read_verified(entry["id"], manifest, raw)
+    assert body == QUERIES
+    assert found.sha256 == sha_of(QUERIES)
+
+
+def test_read_verified_refuses_a_changed_or_missing_file(setup: tuple[Path, Path]) -> None:
+    manifest, raw = setup
+    entry = gh_entry("dataset/q.jsonl", QUERIES)
+    write_manifest(manifest, [entry])
+    with pytest.raises(fetch.CheckFailed, match="make fetch"):
+        fetch.read_verified(entry["id"], manifest, raw)
+    (raw / "nih-github/dataset").mkdir(parents=True)
+    (raw / "nih-github/dataset/q.jsonl").write_bytes(QUERIES[:-1] + b"?")
+    with pytest.raises(fetch.CheckFailed, match="does not match"):
+        fetch.read_verified(entry["id"], manifest, raw)
+    with pytest.raises(fetch.ManifestError, match="no input"):
+        fetch.read_verified("not-there", manifest, raw)

@@ -54,7 +54,12 @@ repos:
       - id: check-toml
       - id: check-yaml
       - id: detect-private-key
+      # The two fixers rewrite files, so they never touch a write-once record: the raw replies and request bodies
+      # under benchmark/runs/, the demo's snapshots under demo/, and the outside review's raw record (Phase 1
+      # scope doc amendment item 9; tests/test_precommit_config.py keeps this exclusion in place).
       - id: end-of-file-fixer
+        exclude: ^(benchmark/runs/|demo/|docs/planning/08b-)
       - id: trailing-whitespace
+        exclude: ^(benchmark/runs/|demo/|docs/planning/08b-)
 
 # Deliberately NOT included: no-commit-to-branch. He commits directly to main.

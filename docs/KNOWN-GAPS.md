@@ -2,7 +2,24 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-06 ~1:45 PM (HANDOFF: SCOPE DOCS AND CALENDAR DONE; PHASE 1 IMPLEMENTATION DOC DRAFTED, AWAITING HIS APPROVAL)
+## START HERE — where things stood, 2026-12-07 (PHASE 1 BUILDING: STEPS 1-2 DONE, C1 READY)
+
+> **Start the next session here.** Phase 1's IMPLEMENTATION doc (`docs/phases/phase-1-walking-skeleton-IMPLEMENTATION.md`)
+> was **approved 2026-12-07 (his), D1-D3 all as recommended**. **Steps 1-2 are built** (dependencies, Punkt pinned,
+> the prompt files, the sentence numbering, the request builder, the TREC-only guard, the NIH-equality tests); its
+> §11a records what was built differently and why. **Next: he runs `make fetch` (downloads `punkt_tab.zip`, 4.3 MB),
+> then `make check`, then commit C1; then step 3, the parser.** Step 7 opens with one question for him: the third
+> spend check (§11a, last item).
+>
+> **Against the calendar** (`planning/05` §5.1 as patched by `docs/phases/calendar-check.md`; target v1.0 Sunday
+> 2027-01-17): week 1 (12/07-12/13) holds Phase 1 then Phase 1.5. On 12/07, steps 1-2 of Phase 1's 12 are built: on
+> plan. $0 spent since Phase 0 ($0.97 total).
+>
+> **Carried from Phase 0, now closed:** Phase 0's final commit `ca390e0` is green in CI, run `47572454697` (checked
+> live 2026-12-07); every commit since, through `fe8aa72` (run `47690142787`), is green too. The 12/06 handoff's
+> uncommitted files all went into `fe8aa72`.
+
+## 2026-12-06 ~1:45 PM — scope docs and calendar done (the START HERE block as it stood)
 
 > **Start the next session here.** Read, in order: this block; **`docs/phases/phase-1-walking-skeleton-IMPLEMENTATION.md`**
 > (DRAFT, written 2026-12-06 ~1:40 PM; **three decisions for him in §14**: D1 the SDK `anthropic` 2.17.0 on API version

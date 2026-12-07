@@ -58,10 +58,13 @@ SOURCES = {
         "https://huggingface.co/datasets/ncbi/TrialGPT-Criterion-Annotations/resolve/",
         "hf_revision",
     ),
+    # Punkt's sentence-splitting data, which NIH's pipeline numbers each patient note with (added 2026-12-07,
+    # Phase 1 IMPLEMENTATION doc §4).
+    "nltk-data": ("https://raw.githubusercontent.com/nltk/nltk_data/", "nltk_data_commit"),
 }
 # Sources whose files all have a published git blob id. Hugging Face stores large files in LFS, where the
 # git blob is the pointer, not the file, so a blob id is optional there.
-BLOB_REQUIRED = {"nih-github"}
+BLOB_REQUIRED = {"nih-github", "nltk-data"}
 REQUIRED_FIELDS = ("id", "source", "url", "dest", "bytes", "sha256")
 BRANCH_NAMES = ("main", "master", "HEAD", "refs")
 
@@ -263,6 +266,30 @@ def fetch_one(entry: Entry, raw: Path, opener: Opener) -> str:
         part.unlink(missing_ok=True)
         raise
     return "downloaded"
+
+
+def read_verified(file_id: str, manifest: Path = MANIFEST, raw: Path = RAW) -> tuple[bytes, Entry]:
+    """An input's bytes, read once and checked against its manifest entry before they are returned.
+
+    *Added 2026-12-07 (Phase 1):* the request builder and the sentence splitter parse exactly the bytes that
+    were hashed, so a file cannot change between its check and its use. Raises CheckFailed if the file is
+    missing or does not match, naming ``make fetch``; ManifestError if the id is not in the manifest.
+    """
+    entries = {entry.id: entry for entry in load_manifest(manifest)}
+    if file_id not in entries:
+        raise ManifestError(f"no input with id {file_id!r} in {manifest}")
+    entry = entries[file_id]
+    path = raw / entry.dest
+    try:
+        body = path.read_bytes()
+    except FileNotFoundError as error:
+        raise CheckFailed(f"{entry.dest} is missing: run `make fetch`") from error
+    size = len(body)
+    blob = hashlib.sha1(f"blob {size}\0".encode() + body, usedforsecurity=False).hexdigest()
+    problem = mismatch(entry, Digests(size, blob, hashlib.sha256(body).hexdigest()))
+    if problem:
+        raise CheckFailed(f"{entry.dest} does not match the manifest ({problem})")
+    return body, entry
 
 
 def run_fetch(manifest: Path, raw: Path, opener: Opener = _urlopen) -> int:
