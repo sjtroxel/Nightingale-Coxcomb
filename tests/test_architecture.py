@@ -11,6 +11,10 @@ check, the fetch, the ledger, the doctor and the package's ``__init__``), and tw
 - ``instrument/`` (the request builder, the sentences, the parser) may not import ``run/``, so the hash Phase
   2.5's lock takes of the instrument cannot depend on run code;
 - only ``run/backends.py`` may import ``anthropic``, so no other module can reach a paid model.
+
+*Changed again 2026-12-07 (Phase 1 step 6):* ``run/runs_check.py`` joins the standard-library-only list. It
+guards the append-only history of ``benchmark/runs/``, so, like the ledger, it must not depend on anything
+installed.
 """
 
 from __future__ import annotations
@@ -24,7 +28,14 @@ PACKAGE = ROOT / "src" / "nightingale_coxcomb"
 ALLOWED = set(sys.stdlib_module_names) | {"__future__", "nightingale_coxcomb"}
 
 # The modules that stay standard library only, relative to the package.
-STDLIB_ONLY = ("__init__.py", "keycheck.py", "fetch.py", "ledger.py", "doctor.py")
+STDLIB_ONLY = (
+    "__init__.py",
+    "keycheck.py",
+    "fetch.py",
+    "ledger.py",
+    "doctor.py",
+    "run/runs_check.py",
+)
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 
 

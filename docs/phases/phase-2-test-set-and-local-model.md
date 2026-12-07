@@ -67,6 +67,11 @@ when it was decided; and can see that the open model was chosen on measurements 
    answer, so it is not an arm seeing the patient. Stated here so it is a decision on the record, not a quiet
    assumption. The same tokenizer serves Phase 1's truncation check if Phase 1 chooses it (Phase 1 scope doc,
    finding 7).
+   **Amended 2026-12-07 (his):** Phase 1 did not choose it. Ollama 0.40.17 refuses an over-long prompt (HTTP 400)
+   rather than cutting it (`docs/phases/evidence/phase-1/ollama-truncation.md`), so Phase 1's check is that refusal,
+   asked for with `"truncate": false`, plus a window check on every reply and a `num_ctx` floor of 2,048. **Phase 2
+   re-runs `measure-ollama` on its chosen model, exported**, and decides then whether a reference count from this
+   tokenizer is added to the check.
 
 6. **The export probably fits on the laptop.** `planning/05` §4.5 step 0 left the host's RAM unchecked. *Checked
    2026-12-06:* the laptop has **15.7 GB of RAM** and an **RTX 4050 Laptop GPU with 6 GB**; `.wslconfig` sets no

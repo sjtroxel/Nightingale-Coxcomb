@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test keys root-check ledger-check manifest-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test keys root-check ledger-check runs-check manifest-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -51,6 +51,9 @@ root-check: ## Fail if the repo root has grown past its cap
 ledger-check: ## The spend ledger is well formed; its total against the $30 limit and each line's cap
 	@$(PY).ledger
 
+runs-check: ## No record under benchmark/runs/ was ever modified, deleted or retyped in git
+	@$(PY).run.runs_check
+
 manifest-check: ## The input manifest is well formed and every URL names its pin (offline, never downloads)
 	@$(PY).fetch check
 
@@ -59,7 +62,7 @@ doctor: ## Check the hooks are installed; report Ollama's version (never a failu
 
 # CI never has the hooks, so `doctor` is skipped there BY NAME, and says so (scope doc, decision 2).
 # Everything else is identical, so a green local `make check` predicts a green check on GitHub.
-check: lint typecheck test keys root-check ledger-check manifest-check ## Everything CI runs, plus doctor when not in CI
+check: lint typecheck test keys root-check ledger-check runs-check manifest-check ## Everything CI runs, plus doctor when not in CI
 ifdef CI
 	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
 else

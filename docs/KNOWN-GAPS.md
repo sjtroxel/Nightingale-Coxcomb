@@ -2,22 +2,51 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-07 (PHASE 1 BUILDING: STEPS 1-2 DONE, C1 READY)
+## START HERE — where things stood, 2026-12-07 ~10:25 AM (PHASE 1: STEPS 4-6 BUILT; TRUNCATION RULE DECIDED, BEING BUILT)
+
+> **Steps 4 and 5 are built and step 6 is measured** (Sonnet; `make check` 474 passed; $0). The measurement
+> (`docs/phases/evidence/phase-1/ollama-truncation.md`) found §7's premise wrong: **Ollama 0.40.17 refuses an
+> over-long prompt with HTTP 400 rather than cutting it**, and a reply that runs out of window ends `done_reason:
+> "length"`. **Decided (his, 2026-12-07 ~10:19 AM, as Opus recommended):** the check is (1) that refusal, asked for
+> with `"truncate": false` at the top level of the Ollama body; (2) a window check after every reply,
+> `prompt_eval_count + eval_count >= num_ctx` stops the run as an instrument fault (a missing count too); (3)
+> `num_ctx` below 2,048 refused in the settings (Ollama raises it silently). Rule 1, the tokenizer reference count,
+> waits for Phase 2 (its scope doc amended, finding 5). **Two fixes with it:** 408 and 409 retried as transport
+> failures, as the installed SDK's own `_should_retry` does (our client sets `max_retries=0`); `run/runs_check.py`
+> joins the standard-library-only guard. Sonnet builds them from `scratch/p1-s6-truncation-rule-prompt.md`, which
+> also asks it to check that a resumed run cannot score a window-filled reply. **Then Opus reviews steps 3-6 as one
+> and he commits.** Against the calendar: Monday of week 1, steps 1-6 of 12 nearly closed, on plan.
+
+## 2026-12-07 ~10:15 AM — step 3 reviewed, steps 4-6 handed to Sonnet (the START HERE block as it stood)
 
 > **Start the next session here.** Phase 1's IMPLEMENTATION doc (`docs/phases/phase-1-walking-skeleton-IMPLEMENTATION.md`)
-> was **approved 2026-12-07 (his), D1-D3 all as recommended**. **Steps 1-2 are built** (dependencies, Punkt pinned,
-> the prompt files, the sentence numbering, the request builder, the TREC-only guard, the NIH-equality tests); its
-> §11a records what was built differently and why. **Next: he runs `make fetch` (downloads `punkt_tab.zip`, 4.3 MB),
-> then `make check`, then commit C1; then step 3, the parser.** Step 7 opens with one question for him: the third
-> spend check (§11a, last item).
+> was **approved 2026-12-07 (his), D1-D3 all as recommended**. **Steps 1-2 are committed and pushed as C1, `0f09dc8`,
+> CI green (run `47851211511`: 224 passed, 6 skipped by name, the tests that read the pinned inputs).** §11a records
+> what was built differently and why.
+>
+> **Step 3, the parser, was built by Sonnet and reviewed by Opus (2026-12-07).** The review found it sound and asked
+> for four small changes, folded into the steps 4-6 prompt: catch `ValueError` and `RecursionError` while scanning
+> (both crash `parse` today, checked); a diagnostic `candidates` count on `ParsedCall`, changing no score; one more
+> unknown stop reason in a test; the doc markers. Opus patched `planning/07` §6.1 with his subset rule (dated; it had
+> been patched into the IMPLEMENTATION doc §8 only). **He chose to hold step 3's commit and land steps 3-6 as one
+> commit (C2 and C3 merged).**
+>
+> **Steps 4, 5 and 6 are being built by Sonnet** from `scratch/p1-s4-6-records-backends-prompt.md` (gitignored). It
+> assumes four of Opus's recommendations, shown to him before he pasted it: the request body and its hash in
+> `instrument/request_body.py`, so the lock covers what is sent; `num_predict` in the skeleton's Ollama settings
+> (no doc capped the local reply; Ollama's default is unlimited); the parser's `candidates` count; the stand-in's
+> tokenizer not pinned in Phase 1 (Phase 2 pins the real model's). **Step 6 stops after measuring:** the truncation
+> rule is picked by him and Opus from `docs/phases/evidence/phase-1/ollama-truncation.md`, then built, then Opus
+> reviews steps 3-6 and he commits. If `git status` shows `run/backends.py`, the build has happened: read §11a.
+> **Decided (his, 2026-12-07 ~9:45 AM):** `planning/07` §5 gains a TBD-BAKEOFF row for the local arms' reply cap
+> (`num_predict`); patched by Opus, dated. Step 7 opens with one question for him: the third spend check (§11a, last item of steps 1-2).
 >
 > **Against the calendar** (`planning/05` §5.1 as patched by `docs/phases/calendar-check.md`; target v1.0 Sunday
-> 2027-01-17): week 1 (12/07-12/13) holds Phase 1 then Phase 1.5. On 12/07, steps 1-2 of Phase 1's 12 are built: on
-> plan. $0 spent since Phase 0 ($0.97 total).
+> 2027-01-17): week 1 (12/07-12/13) holds Phase 1 then Phase 1.5. On 12/07 mid-morning, steps 1-3 of Phase 1's 12
+> are done, 4-6 under way: on plan. $0 spent since Phase 0 ($0.97 total).
 >
 > **Carried from Phase 0, now closed:** Phase 0's final commit `ca390e0` is green in CI, run `47572454697` (checked
-> live 2026-12-07); every commit since, through `fe8aa72` (run `47690142787`), is green too. The 12/06 handoff's
-> uncommitted files all went into `fe8aa72`.
+> live 2026-12-07); every commit since, through `0f09dc8`, is green too.
 
 ## 2026-12-06 ~1:45 PM — scope docs and calendar done (the START HERE block as it stood)
 

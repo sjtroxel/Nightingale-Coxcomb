@@ -1,0 +1,22 @@
+# The Phase 1 skeleton's settings, written 2026-12-07 (Phase 1 IMPLEMENTATION doc D2, decided 2026-12-07 (his),
+# as recommended: effort `medium` and `max_tokens` 8,000 on Haiku 5.5, never `low`). Read by run/records.py.
+#
+# The Ollama model is a stand-in for the open model Phase 2's bake-off picks. `num_ctx` and `num_predict` are
+# provisional skeleton values. Step 6's measurement of Ollama 0.40.17 was made, and `num_ctx` may not go below 2,048
+# (docs/phases/evidence/phase-1/ollama-truncation.md). `num_predict` is new: no doc capped the local reply, and
+# Ollama's default is -1 (unlimited), so a looping model might never stop with `done_reason: "length"`, the
+# only way the parser's "cut off" fires on Ollama (planning/07 §5, the row added 2026-12-07).
+#
+# Step 8's `pick-pair` adds the skeleton's pair to this file. It is not here yet.
+
+[anthropic]
+model = "claude-haiku-5-5"
+effort = "medium"
+max_tokens = 8000
+
+[ollama]
+host = "http://localhost:11434"
+model = "qwen3.5:4b"
+num_ctx = 16384
+num_predict = 4096
+seed = 20261207

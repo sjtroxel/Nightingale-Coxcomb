@@ -30,6 +30,9 @@
 - **Patched 2026-12-06 (his, Phase 4 scope doc decisions 3 and 4):** §3 and §10.1 the held-out patients' teacher
   answers are the validation set, never trained on; §10.6-§10.7 the teacher's test score runs first, and the
   teacher-beats-base rule is applied before its TREC answers; §10 arm 5's settings live in a dated, hashed addendum.
+- **Patched 2026-12-07 (his, before Phase 1 step 3):** §6.1 the object taken is one whose keys are a subset of the
+  call's criterion numbers, not exactly them, so a skipped criterion counts as "missing" on that criterion alone.
+  §5 the local arms' reply cap (`num_predict`) is a TBD-BAKEOFF row (Phase 1 step 5, his).
 - **Patched 2026-12-03 (publishability, before the public repo):** §15 a quote of his reply removed (the decisions stand).
 - **Read after:** `06`. **Read before:** `09`. **Owner of:** `04` §1.1-§1.8 and §2.3-§2.4.
 - **Why this doc exists:** it fixes, before any official run, every choice that could otherwise be made after seeing a
@@ -135,6 +138,7 @@ settings file, so anyone re-running gets the same draw.
 | Claude arms: other sampling | the API's defaults, recorded | NIH used temperature 0 for GPT-4; thinking models may not allow it, so it is not forced |
 | Local arms: model | **TBD-BAKEOFF** (recommended Qwen3.5-4B, `01` §4) | publisher's weights, exported to GGUF `q4_k_m` by one path for both arms (`05` §4.5) |
 | Local arms: context size | **TBD-BAKEOFF**: largest test prompt plus its answer, with headroom | the same for both arms; truncation check on every call (`04` §1.5) |
+| Local arms: reply cap (`num_predict`) | **TBD-BAKEOFF**: the bake-off's largest reply, plus headroom, within the context size above (*added 2026-12-07*, his: no row capped the local reply, and Ollama's default is unlimited, so a looping model might never stop with `done_reason` "length", the only signal for §6.1's "cut off" on a local arm) | the same for both arms; a reply that reaches it counts as "cut off" (§6.1) |
 | Local arms: thinking | **off, for both arms** (decided 2026-12-03, `08` M2) | the teacher answers with thinking off (§10), so the student never learns to think; running the base arm with thinking and the fine-tuned arm without would break the pairing. The bake-off still times thinking on and off, for the methods page only (`04` §1.8) |
 | Local arms: sampling | temperature 0, seed fixed | so a re-run gives the same answers |
 | Fallbacks | **none for any arm** (*added 2026-12-06*, Phase 1 scope doc decision 5); a reply whose answering model differs from the one requested is an error, not an answer | Opus 5.5 and Sonnet 5.5 accept a server-side setting that re-answers a refused request on another model; here that would put another model's answer under an arm's name |
@@ -148,6 +152,11 @@ settings file, so anyone re-running gets the same draw.
    If the reply has text around the JSON, **the JSON object whose keys are that call's criterion numbers is taken**,
    and the last one if there are several (a chatty reply may show an example object first). Nothing else is
    repaired. *(Patched 2026-12-03, `08` M3: this said "the first complete JSON object", which an example would win.)*
+   *(Patched 2026-12-07, his, before Phase 1 step 3: "whose keys are that call's criterion numbers" means **a
+   non-empty subset of them**, with no key outside them (a call with no criteria takes only `{}`); of the objects not
+   nested inside another such object, the one that starts last is taken. Read as "exactly", a reply that skipped one
+   criterion would have been unparseable, wrong on every criterion, and the "missing" kind below could never occur.
+   Phase 1 IMPLEMENTATION doc §8.)*
 2. The label is normalized: lower-cased, outer spaces trimmed, inner spaces collapsed. No synonyms are accepted.
 3. **Correct** means the normalized label equals the consensus label, and the label belongs to that criterion type's
    set. An inclusion label on an exclusion rule ("included" for an exclusion criterion) is wrong.

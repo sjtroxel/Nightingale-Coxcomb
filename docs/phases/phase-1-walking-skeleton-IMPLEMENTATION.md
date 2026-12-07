@@ -200,11 +200,27 @@ The check runs on every Ollama call. A failure is recorded and stops the run (Ph
 instrument fault). The test is the oversized prompt from (a), refused by the check. **A check that cries wolf on
 measurement (b) is wrong by construction,** which is why (b) is measured before the rule is written.
 
+**As built, 2026-12-07 (his rule; Sonnet built it).** The premise of the second rule, "Ollama cuts a prompt to fit",
+**did not hold on Ollama 0.40.17**: it refuses an over-long prompt with HTTP 400 and cuts nothing, and a reply that runs
+out of window ends at the window with `done_reason: "length"` (`evidence/phase-1/ollama-truncation.md`). What was built
+instead: (1) `ollama_body` sends `"truncate": false` at the top level (it does nothing inside `options`), so the 400 is
+asked for, and the 400 is an attempt record and `RequestRejected` with no reply record: that is the check for an
+over-long prompt, and its test is a fake Ollama answering (a2)'s 400 with its real error text; (2) after every Ollama reply is saved,
+`prompt_eval_count + eval_count >= num_ctx` stops the run as an instrument fault (`WindowFilled`), and a reply missing
+either count stops it too (`WindowUnknown`); there is no cache arithmetic, since `prompt_eval_count` includes the cached
+part, and the check passes measurement (b); (3) `num_ctx` below 2,048 is refused in the settings, one constant
+(`FLOOR_CTX`, in `run/records.py`). The first rule, the reference count, waits for Phase 2's pinned tokenizer.
+
 ## 8. The parser
 
 `planning/07` §6.1 exactly, in `instrument/parser.py`, reading a saved record, never a live reply:
-- **The JSON object whose keys are exactly that call's criterion numbers is taken, the last one if there are
-  several.** Each candidate is found by `json.JSONDecoder.raw_decode` at each `{`. Nothing else is repaired.
+- ~~**The JSON object whose keys are exactly that call's criterion numbers is taken, the last one if there are
+  several.**~~ *Corrected 2026-12-07 (his decision, before step 3): "exactly" made 07's "missing" kind impossible,
+  since a reply that skipped one criterion would have been unparseable, wrong on every criterion.* **A candidate is
+  any JSON object whose keys are a non-empty subset of the call's criterion numbers** (when the call has no
+  criteria, only `{}`). A key outside the set (for example a 1-indexed numbering) disqualifies the object. **Of the
+  candidates not nested inside another candidate, the one that starts last is taken.** A criterion number absent from
+  it is "missing". Each candidate is found by `json.JSONDecoder.raw_decode` at each `{`. Nothing else is repaired.
 - **Labels are normalized** (lower-case, outer spaces trimmed, inner spaces collapsed) and must belong to the call's
   own set: inclusion's four or exclusion's four.
 - **The kinds:**
@@ -295,10 +311,10 @@ New tests, all offline, none calling a model or the network:
 |---|---|---|---|
 | 1 **[done 2026-12-07]** | Dependencies (`uv add anthropic==2.17.0 pydantic==2.14.4 nltk==3.10.4`), `uv.lock`; the architecture test's dated change; the fixers' exclusion and its test; `punkt_tab.zip` in the manifest; `make fetch` | Claude; he runs `make fetch` | C1 |
 | 2 **[done 2026-12-07]** | The prompt files, `sentences.py`, `request_builder.py`, the NIH-equality tests, the guard | Claude | C1 |
-| 3 | `parser.py` and its tests | Claude | C2 |
-| 4 | `records.py`, `store.py`, `runs-check` in `make check`, the request hash | Claude | C3 |
-| 5 | `backends.py` against fakes; the Ollama backend live, on one TREC call, free | Claude | C3 |
-| 6 | **`measure-ollama`**, then `truncation.py` from what it shows; its test; the evidence | Claude (free, on the laptop) | C3 |
+| 3 **[done 2026-12-07: built by Sonnet, reviewed by Opus]** | `parser.py` and its tests | Claude | C2 |
+| 4 **[done 2026-12-07: built by Sonnet; Opus review pending]** | `records.py`, `store.py`, `runs-check` in `make check`, the request hash | Claude | C3 |
+| 5 **[done 2026-12-07: built by Sonnet; Opus review pending]** | `backends.py` against fakes; the Ollama backend live, on one TREC call, free | Claude | C3 |
+| 6 **[done 2026-12-07: measured and built by Sonnet; Opus review pending]** | **`measure-ollama`**, then `truncation.py` from what it shows; its test; the evidence | Claude (free, on the laptop) | C3 |
 | 7 | `prices.toml`, `spend.py`, `gate.py`, `cli.py`, the ledger changes, their tests | Claude | C4 |
 | 8 | `pick-pair`; the local skeleton run; **the resume test for real:** 3 seeded pairs (6 calls), interrupted with Ctrl-C after the second reply, started again: no re-send, no overwrite | Claude runs it; he watches the interrupt | C5 |
 | 9 | **The first paid call:** `models-check`, then `standard`, both printing their checks; he types the key and `yes` | **him, in his terminal** | C5 |
@@ -336,6 +352,155 @@ file asks. The exact files in each commit are listed when it is ready.
 - **Found, for step 7:** amendment item 7's **third spend check** (the batch's worst case against the month's room
   under the workspace's $19 and the organization's $20 limits; `planning/03` §4.1 as patched 2026-12-06) is missing
   from §9. It is raised with him at step 7, before any spend code is written.
+
+**Step 3, 2026-12-07 (Sonnet; reviewed by Opus 2026-12-07).** `instrument/parser.py` and `tests/test_parser.py`, built from
+`scratch/p1-s3-parser-prompt.md` and §8 as corrected (subset, not exact). Standard library plus the builder's `Kind`
+and `KINDS`; no model, network or file read except the two system prompts, which one test reads to check `LABELS`.
+The API: `anthropic_view(message)`, `ollama_view(response)` and `NO_REPLY` make a `ReplyView(text, stop)` (an unknown
+stop reason raises `UnknownStop`, naming it); `parse(view, kind=, criterion_count=)` returns a `ParsedCall(outcome,
+answers)` with one `CriterionAnswer(number, status, label, raw)` per criterion number, in order. Built as the prompt
+says, with two small additions: `parse` also raises `ValueError` for a `kind` outside `KINDS` (before the stop is
+looked at, so the error does not depend on the reply), and `anthropic_view` and `ollama_view` raise `UnknownStop` for
+a missing or null stop reason too, not a `KeyError`. **Mutation checks, by hand, each restored and re-run green:**
+(a) taking the first top-level candidate instead of the last failed `test_an_example_object_before_the_real_one_loses`
+at `tests/test_parser.py:140` (`assert labels_of(call) == ["included", "not included"]`) and
+`test_the_last_of_several_top_level_objects_is_taken` at line 271; (b) deleting the cut-off rule failed
+`test_a_max_tokens_stop_with_a_complete_object_is_still_cut_off` at line 179 (`assert call.outcome == "cut off"`)
+and five more. A third, not asked for: dropping the nested-candidate filter failed
+`test_a_candidate_nested_inside_another_is_dropped_though_it_starts_later`. `make check` exit 0: **302 passed**
+(230 before, 72 added; the parser's tests are 72 cases). **Opus's review (2026-12-07) changed three things, all built in
+the steps 4-6 session:** the scan now skips any position the decoder cannot take (`ValueError`, which covers
+`JSONDecodeError` and Python's 4,300-digit integer limit, and `RecursionError`, which `{"0": ` followed by 100,000 `[`
+raises on Python 3.13.14; both crashed `parse` before), and repairs nothing; `ParsedCall` gained a third field,
+`candidates` (how many candidates were left after the nested filter; `None` when the stop decided first, `0` when
+unparseable), a diagnostic that changes no score, with a test that pins the decided consequence (a full object followed
+by a one-criterion fragment takes the fragment); and the unknown-stop test names `model_context_window_exceeded`, so
+all four unmapped stop reasons are refused by name (the parser's tests are now 89). `planning/07` §6.1 now carries
+the subset rule as a dated patch (Opus's edit).
+
+**Step 4, 2026-12-07 (Sonnet; Opus review pending).** Built as the prompt said, with these differences and choices:
+- **`instrument/request_body.py` is not in §3's layout.** The body each backend sends (`anthropic_body`,
+  `ollama_body`) and the hash over it (`canonical_bytes`, `body_sha256`) live in `instrument/`, so Phase 2.5's lock
+  covers exactly what is sent (Opus's recommendation, which he saw). The serialization is pinned by a digest written
+  literally in `tests/test_request_body.py` (`d9e8a551...`, computed with `sha256sum` over the literal bytes, not
+  with this code). `anthropic_body` has exactly five keys and refuses an effort other than `medium` or `high`;
+  `ollama_body` fixes temperature 0 in code. 17 tests.
+- **`run/records.py`** holds the records (`Provenance` with its Anthropic or Ollama sub-model, `RequestRecord`,
+  `ReplyRecord`, `AttemptRecord`; all frozen, `extra="forbid"`), `view_of` (raises `ModelMismatch`), `git_state()`,
+  and `manifest_inputs()` (the three pinned inputs a request is built from, read from the manifest). **One field
+  differs from the prompt:** `Provenance.seconds` is `float | None`, `None` for a Batch result, which has no per-request
+  time (the Batch's times are in `batch-<n>.json`). **`git_state()` is taken once at the start of a run and passed
+  down,** not asked per reply: from the second reply on, the run's own first file makes the tree "dirty". A reply that
+  cannot be encoded as UTF-8 (a lone surrogate) is written with `\u` escapes instead of being lost, and `load` reads it
+  back (pydantic's JSON reader refuses an escaped lone surrogate, so `load` falls back to `json.loads`; a truly
+  invalid record still fails with the same error). Checked in the installed SDK: `Message.model_dump(mode="json")`
+  keeps every field, an unknown extra field, `stop_details` and the full `usage` included.
+- **The settings model's home is `run/records.py`** (`Settings`, `AnthropicSettings`, `OllamaSettings`,
+  `load_settings`), read from `benchmark/settings/skeleton.toml`, which is dated and names D2. **`num_predict` is new,**
+  4,096, as Opus recommended: Ollama's default is unlimited, so a looping model might never end with `"length"`. The
+  model refuses `low`, an unknown key, a host that is not an `http(s)` URL, and a `num_predict` that leaves no room for
+  a prompt. Step 8's `pick-pair` adds the pair; it is not there.
+- **The attempt files:** each failed attempt is `<request_id>.attempt-<n>.json`, write-once, and attempts are counted
+  by counting files, so the count survives a restart.
+- **`run/store.py`**: `write_once` (exclusive create, `fsync`, `0o444`; a half-written file is removed), `RequestChanged`
+  on resume, `saved_replies`, `attempt_count`. 11 tests.
+- **`run/runs_check.py`** (not in §3's layout) and a `runs-check` target in `make check`, after `ledger-check`.
+  It also takes `--repo`. A repository with no commits passes. 12 tests, in temporary git repositories.
+- Tests added: **76** (17 + 36 + 11 + 12). **Mutation checks, by hand, each restored and re-run green:** (a) opening with
+  `"wb"` in `write_once` failed `test_a_second_write_is_refused_and_the_bytes_are_unchanged` at `tests/test_store.py:30`
+  (`store.write_once(path, b"second\n")`, which raised `PermissionError` and not `AlreadyWritten`: the `0o444` mode
+  also stops a rewrite, so the mutation is caught by two layers) and two more; (c) dropping `--no-renames` from
+  `runs_check`'s `git log` failed `test_a_record_renamed_fails` at `tests/test_runs_check.py:83`
+  (`assert code == runs_check.EXIT_FAILED`, `assert 0 == 1`).
+
+**Step 5, 2026-12-07 (Sonnet; Opus review pending).** `run/backends.py`, the only module that imports `anthropic`:
+- **§15's first item is settled:** the API version the SDK sends is `anthropic._constants.ANTHROPIC_API_VERSION`,
+  `2026-10-21`. A test pins it and the SDK's `2.17.0`, so an upgrade that changes either fails loudly.
+- **Every backend** takes a `Context` (the run folder, the settings, the TREC 2021 patient IDs, the git state, the
+  inputs, and the injected `sleep`, `utc`, `clock` and `say`), checks all patient IDs before anything is written and
+  each again just before its send, and refuses a repeated request ID. A test shows the second check with a list that
+  looks clean the first time it is read. No test calls a method of a real client.
+- **Anthropic standard:** `make_client` sets `max_retries=0`. A transport failure is a connection error or timeout, a
+  429, or a status of 500 or more; each is an attempt file, then a wait of 5, 20 and 60 seconds, **4 attempts in all**,
+  then a "no reply" record, and the run goes on. Any other `APIStatusError` is an attempt file and `RequestRejected`,
+  with no reply record; **that includes 408 and 409, which the prompt's rule sends there too and which might be read
+  as transport failures; flagged for Opus.** A reply is never retried; a reply from another model is saved, then
+  `ModelMismatch` is raised.
+- **The Batch file scheme:** `batch-<n>.json` (`BatchRecord`: `n`, the batch ID, the request IDs, the UTC time) and
+  `batch-<n>.collected.json` (`CollectedRecord`: the IDs that succeeded, are to be resubmitted, became "no reply", were
+  rejected, or were canceled), both write-once. `batch_submit` refuses while any batch lacks its collected file.
+  `batch_collect` takes the calls as well (a `RequestRecord` does not hold the prompt's hash, which provenance needs)
+  and saves every result, then the collected file, **and only then raises** (`RequestRejected` for an
+  `invalid_request_error`, `BatchError` for a canceled result, `ModelMismatch`), so an error never costs a reply
+  that was paid for. An unknown, absent or repeated `custom_id` is a `BatchError` before anything is written.
+- **Ollama** (standard library `urllib`): identity is the version from `/api/version` and the digest and
+  quantization from `/api/tags`' entry for the model (`details.quantization_level`; checked live, one endpoint carries
+  both). It is read before the first call and after every call, and compared with the saved replies of a resumed run
+  or else the first reading. A transport failure is an attempt file and `RunStopped` ("restart Ollama and run
+  again"), no retry in-process; **the fourth failed attempt writes "no reply" and also stops the run.** An identity
+  read that fails writes no attempt (no request was attempted). A 4xx is `RequestRejected`. The one test that opens a
+  socket talks to a throwaway server on 127.0.0.1 and exists only to exercise `urllib_http`.
+- **The live call** (free; `scratch/p1-s5-live.py`, not committed; records in the gitignored `scratch/p1-s5-live/`):
+  the first pair's inclusion call, `trec-20211__NCT00002569__inc` (44 criteria, 6,348 characters): outcome `reply`,
+  **`done_reason` `stop`, `prompt_eval_count` 1,537, `eval_count` 1,761, 46.5 seconds** (8.9 s of it the model loading).
+  `parse` gave outcome `ok`, `candidates` 1, **28 criteria `invalid label` and 16 `missing`**: the 4B stand-in wrote each
+  label as a quoted string inside the string (`"\"included\""`) and stopped after criterion 27. That is the stand-in's
+  output, read by the rule (nothing is repaired), not a parser fault.
+- Tests added: **68** (27 + 17 + 24). **Mutation check (b):** making `is_transport_failure` true for every `APIStatusError`,
+  so a `BadRequestError` is retried, failed `test_any_other_http_error_is_a_rejection_not_a_failure_of_the_arm` for 400,
+  401, 403, 404 and 413 at `tests/test_backends_anthropic.py:243` (`with pytest.raises(RequestRejected, ...)`); restored.
+
+**Step 6, 2026-12-07 (Sonnet; measured, rule pending).** `run/cli.py` (one command, `measure-ollama`),
+`run/__main__.py` and `run/truncation.py` (measuring only; the check arrives after the rule is chosen), with 11 tests.
+The evidence is `docs/phases/evidence/phase-1/ollama-truncation.md`. **Built differently from the prompt, because the first
+run showed its premise wrong:** Ollama 0.40.17 raised the requested `num_ctx` of 1,024 to 2,048, so the prompt "twice
+that" fitted and nothing over-long had been sent. The 1,024 measurement was kept as (a), and (a2) (a prompt twice the
+2,048 window) and (a3) (a prompt that fits with a reply that does not) were added, with `/api/ps` read after every call.
+What was found: **an over-long prompt is refused with HTTP 400, even with the plain body**; a reply that runs out of window
+stops at the window with `done_reason: "length"`; `prompt_eval_count` includes the cached part and
+`prompt_eval_cached_count` exists; `truncate` is honoured at the top level (and changes the refusal's text) and not in
+`options`; `shift` changed nothing observable; the largest TREC 2021 prompt is 5,760 tokens against 16,384. The
+tokenizer measurement (c) is deferred (Phase 2 pins the real model's). The evidence names three candidate rules and
+picks none.
+
+**Step 6, the truncation check, 2026-12-07 (Sonnet; Opus review pending).** Built from
+`scratch/p1-s6-truncation-rule-prompt.md` after he chose the rule (the §7 paragraph above, and the evidence file's last
+section). Built as the message said, with these things chosen or found that the message did not say:
+- **A missing or unusable count is `WindowUnknown`, a sibling of `WindowFilled`** (both subclasses of `RunStopped`), not
+  the same class: one message says the window was full, the other that it could not be checked. "Unusable" is absent,
+  `None`, not an integer (a string, a float, and `True`, which Python counts as an int), or negative. A reply from the
+  wrong model raises `ModelMismatch` first, so its counts are never read.
+- **`measure-ollama` now measures a body that carries `truncate: false`:** the first row of (a)-(a3) in a new run is the
+  same request as the `truncate=false (top level)` row. The evidence file's tables are the earlier run's and are not
+  rewritten; the re-run (a2: still a 400; a normal call: 200) is noted under its last section. Its raw numbers are in
+  `scratch/ollama-measure-rerun-truncate-false.json`, written with `--out` so the first run's
+  `scratch/ollama-measure.json` was not overwritten.
+- **A resumed run does not re-check a saved reply** (a finding, **not fixed**, reported to Opus). `run_ollama` skips
+  every request ID that has a reply file (`run/backends.py`: `done = store.saved_replies(...)` at line 878 and `if
+  call.request_id in done` at line 881), and the window check is inside `_ollama_call`, after the send, so a run that
+  stopped on `WindowFilled`, started again, goes past the saved reply and finishes: the reply stays on disk and
+  `view_of` reads it as "cut off". Checked with fakes (`prompt_eval_count` 1,783 + `eval_count` 265, `num_ctx` 2,048,
+  `done_reason` `length`): the resumed run skipped it with the same settings and with `num_ctx` 16,384, and `parse` gave
+  outcome `cut off`. Nothing else prevents it: `RequestChanged` (`run/store.py`, `save_request`) fires only for IDs that
+  are sent, so a changed `num_ctx` does not refuse a resume past a saved reply; `_saved_identities` compares the version,
+  digest and quantization only; `check_calls` never reads the store.
+- **408 and 409 are transport failures** (step 5's paragraph above flagged them): `is_transport_failure` copies the
+  installed SDK's own retry rule, `_should_retry` in `anthropic/_base_client.py` (the 408 branch at line 1021, the 409
+  branch at line 1026), which our `max_retries=0` turns off. 400, 401, 403, 404 and 413 are still rejections.
+- **`run/runs_check.py` joined the standard-library-only list** in `tests/test_architecture.py` (a dated note in its
+  docstring).
+- **`FLOOR_CTX` moved from `run/truncation.py` to `run/records.py`** (one definition, imported by both; its comment
+  cites the evidence). `skeleton.toml`'s comment now says the measurement was made and `num_ctx` may not go below 2,048.
+- Tests added: **24** (474 to 498): the body 1, the settings 2, 408 and 409 3, the refusal and the window check 18.
+  **Mutation checks, by hand, each restored and re-run green:** (a) dropping `truncate` from `ollama_body` failed
+  `tests/test_backends_ollama.py:326` (`KeyError: 'truncate'`), `tests/test_request_body.py:170` (the key set) and
+  `tests/test_request_body.py:188`; (b) `>=` to `>` in the window check failed the (a3) test at
+  `tests/test_backends_ollama.py:430`, the boundary test at `:474` (twice: a sum exactly `num_ctx`, and a prompt that is
+  the whole window) and the settings' `num_ctx` test at `:486`, each `DID NOT RAISE WindowFilled`; (c) removing 408 from
+  the retried statuses failed the 408 and 409 test at `tests/test_backends_anthropic.py:168` (`assert False`) and the
+  408 case of the transport-failure test (a `RequestRejected`).
+
+**C2 and C3 land as one commit (his, 2026-12-07).**
 
 ## 12. Definition of done, and the proof of each
 

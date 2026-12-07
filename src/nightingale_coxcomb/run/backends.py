@@ -1,0 +1,889 @@
+"""The three backends: Anthropic standard, Anthropic Batch and Ollama. Only this module imports ``anthropic``.
+
+**What every backend does** (Phase 1 IMPLEMENTATION doc §5-§6):
+
+- takes its calls, the settings, a run folder and the TREC 2021 patient IDs (all in a ``Context``);
+- **checks every call's patient ID against those IDs again, just before sending** (the runner's second guard;
+  the request builder is the first, ``planning/05`` §3.1);
+- saves the request record before it sends, and the reply record as it arrives, **before anything parses it**;
+- skips every request ID that already has a reply file (resume).
+
+Sleeps, clocks, the HTTP calls and the SDK client are injected, so a test never waits and never touches the
+network. **No method of a real ``anthropic.Anthropic`` client is called by any test**; they use fakes.
+
+**What is a failure, and what is an answer** (``planning/07`` §6.1, §6.2):
+
+- *A transport failure* is not an answer: a connection error or timeout, a 408, 409 or 429, or any status of
+  500 or above (the installed SDK's own retry rule, which our ``max_retries=0`` turns off). Each is saved as
+  its own attempt file, and the same request is sent again, **at most 3 times (4 attempts in all)**; after
+  the fourth, a ``"no reply"`` record is written.
+- *A rejection* (any other HTTP error status, 400, 401, 403, 404 and 413 among them) is our request
+  or our key, not the arm's failure. It is saved as an attempt, writes **no** reply record, and raises
+  ``RequestRejected``, stopping the run.
+- *A reply that came back* is the arm's answer whatever its stop reason, and is never retried.
+- *A reply from another model* is saved first, then ``ModelMismatch`` is raised and the run stops.
+- *A local reply that filled the window* (``prompt_eval_count + eval_count >= num_ctx``) is saved first, then
+  ``WindowFilled`` is raised and the run stops: an instrument fault, not the arm's answer (Phase 3 finding 6;
+  ``run_ollama``). A local reply missing either count stops the run the same way (``WindowUnknown``).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+import urllib.error
+import urllib.request
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Literal, NoReturn
+
+import anthropic
+from anthropic._constants import ANTHROPIC_API_VERSION
+
+from nightingale_coxcomb import __version__ as PACKAGE_VERSION
+from nightingale_coxcomb.instrument.request_body import anthropic_body, body_sha256, ollama_body
+from nightingale_coxcomb.instrument.request_builder import MatchingCall, Refused
+from nightingale_coxcomb.run import store
+from nightingale_coxcomb.run.records import (
+    AnthropicProvenance,
+    AttemptRecord,
+    Backend,
+    BatchRecord,
+    CollectedRecord,
+    GitState,
+    ModelMismatch,
+    OllamaProvenance,
+    Provenance,
+    ReplyRecord,
+    RequestRecord,
+    Settings,
+    dump,
+    load,
+    utc_now,
+)
+
+MAX_ATTEMPTS = 4  # the first try and at most 3 retries (planning/07 §6.2)
+BACKOFF_SECONDS = (5, 20, 60)  # the wait after the 1st, 2nd and 3rd failed attempt
+OLLAMA_TIMEOUT_SECONDS = 900.0
+MESSAGE_LIMIT = 2000  # an error's message is kept to this many characters
+
+
+class RequestRejected(Exception):
+    """The request or the key was refused (a 4xx that is not a 429): never scored as the arm's failure."""
+
+
+class RunStopped(Exception):
+    """The run stopped on a transport failure or an unreadable server; run it again to resume."""
+
+
+class WindowFilled(RunStopped):
+    """A local reply used the whole context window: the reply, not its own cap, was what ended it.
+
+    An instrument fault (Phase 3 finding 6), never the arm's answer. The fix is the settings (``num_ctx``),
+    not the arm.
+    """
+
+
+class WindowUnknown(RunStopped):
+    """A local reply lacks a usable ``prompt_eval_count`` or ``eval_count``, so the window cannot be checked.
+
+    A sibling of ``WindowFilled``: the check fails closed, loudly, rather than passing what it cannot measure.
+    """
+
+
+class OllamaChanged(Exception):
+    """Ollama's version, or the model's digest or quantization, changed during or between runs."""
+
+
+class BatchError(Exception):
+    """A Batch's results are not what was sent, or a result is one this run never causes."""
+
+
+class OpenBatch(Exception):
+    """A Batch was submitted and not yet collected: it must be collected before another is submitted."""
+
+
+# --- the run's shared inputs --------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Context:
+    """Everything a backend takes besides its calls and its client. The clocks and sleep are injected."""
+
+    directory: Path  # the run folder: benchmark/runs/dev/<run-id>/
+    settings: Settings
+    trec_ids: frozenset[
+        str
+    ]  # the TREC 2021 patient IDs: the only patients a development run may name
+    git: GitState  # taken once, at the start of the run
+    inputs: Mapping[str, str]  # manifest file ID -> SHA-256, from the manifest
+    sleep: Callable[[float], None] = time.sleep
+    utc: Callable[[], str] = utc_now
+    clock: Callable[[], float] = time.monotonic
+    say: Callable[[str], None] = print
+
+
+@dataclass(frozen=True)
+class Summary:
+    sent: int  # requests that were sent (and got a reply, or a "no reply" record)
+    skipped: int  # requests that already had a reply file
+    no_reply: int  # of those sent, how many ended as "no reply"
+
+
+def check_calls(calls: Sequence[MatchingCall], ctx: Context) -> None:
+    """The runner's guard: every call is a TREC 2021 patient's, and no request ID appears twice."""
+    seen: set[str] = set()
+    for call in calls:
+        if call.patient_id not in ctx.trec_ids:
+            raise Refused(
+                f"patient {call.patient_id!r} is not a TREC 2021 patient: development runs accept TREC "
+                "2021 patients only (planning/05 §3.1); nothing was sent"
+            )
+        if call.request_id in seen:
+            raise ValueError(f"request ID {call.request_id!r} appears twice in the run")
+        seen.add(call.request_id)
+
+
+def _request_record(call: MatchingCall, backend: Backend, body: dict[str, Any]) -> RequestRecord:
+    return RequestRecord(
+        request_id=call.request_id,
+        patient_id=call.patient_id,
+        nct_id=call.nct_id,
+        kind=call.kind,
+        criterion_count=call.criterion_count,
+        backend=backend,
+        body=body,
+        body_sha256=body_sha256(body),
+    )
+
+
+def _attempt_record(
+    ctx: Context, request_id: str, n: int, error: BaseException, status: int | None
+) -> AttemptRecord:
+    return AttemptRecord(
+        request_id=request_id,
+        n=n,
+        utc=ctx.utc(),
+        error_type=type(error).__name__,
+        message=str(error)[:MESSAGE_LIMIT],
+        status_code=status,
+    )
+
+
+def _provenance(
+    ctx: Context,
+    call: MatchingCall,
+    request: RequestRecord,
+    *,
+    answering_model: str | None,
+    started_utc: str,
+    seconds: float | None,
+    attempts: int,
+    anthropic_part: AnthropicProvenance | None = None,
+    ollama_part: OllamaProvenance | None = None,
+) -> Provenance:
+    return Provenance(
+        backend=request.backend,
+        requested_model=request.body["model"],
+        answering_model=answering_model,
+        prompt_version=call.prompt_version,
+        prompt_sha256=call.prompt_sha256,
+        request_sha256=request.body_sha256,
+        inputs=dict(ctx.inputs),
+        git_commit=ctx.git.commit,
+        git_clean=ctx.git.clean,
+        lock_sha256=None,
+        started_utc=started_utc,
+        seconds=seconds,
+        attempts=attempts,
+        package_version=PACKAGE_VERSION,
+        anthropic=anthropic_part,
+        ollama=ollama_part,
+    )
+
+
+def _check_model(record: ReplyRecord) -> None:
+    """Raise ``ModelMismatch`` for a reply from another model. Called only after the record is saved."""
+    asked, answered = record.provenance.requested_model, record.provenance.answering_model
+    if answered != asked:
+        raise ModelMismatch(
+            f"{record.request_id}: asked {asked!r}, {answered!r} answered. The reply is saved and is "
+            "not an answer; the run stops (planning/07 §5, Fallbacks)"
+        )
+
+
+# --- Anthropic ---------------------------------------------------------------
+
+
+def make_client(api_key: str) -> anthropic.Anthropic:
+    """The SDK client, with its own retries OFF so that every attempt is visible and counted here."""
+    return anthropic.Anthropic(api_key=api_key, max_retries=0)
+
+
+def _anthropic_part(
+    ctx: Context, *, header: str | None, batch_id: str | None
+) -> AnthropicProvenance:
+    s = ctx.settings.anthropic
+    return AnthropicProvenance(
+        api_version=ANTHROPIC_API_VERSION,
+        sdk_version=anthropic.__version__,
+        effort=s.effort,
+        max_tokens=s.max_tokens,
+        request_id_header=header,
+        batch_id=batch_id,
+    )
+
+
+def _anthropic_request(call: MatchingCall, backend: Backend, ctx: Context) -> RequestRecord:
+    s = ctx.settings.anthropic
+    body = anthropic_body(call, model=s.model, effort=s.effort, max_tokens=s.max_tokens)
+    return _request_record(call, backend, body)
+
+
+# The statuses the installed SDK's own retry rule retries besides 429 and 5xx: a request timeout and a lock
+# timeout (anthropic/_base_client.py `_should_retry`, the 408 branch at line 1021 and the 409 branch at line
+# 1026, SDK 2.17.0). Our client is built with `max_retries=0`, so its retries are ours to make, and ours
+# copies its rule.
+_SDK_RETRIED_STATUSES = (408, 409)
+
+
+def is_transport_failure(error: Exception) -> bool:
+    """A connection error or timeout, a 408, 409 or 429, or a status of 500 or above: not an answer.
+
+    This is the installed SDK's own rule (`_should_retry`: 408, 409, 429 and 5xx; its 408 and 409 branches
+    are at `_base_client.py` lines 1021 and 1026), which our `max_retries=0` switches off. 408 (a request
+    timeout) and 409 (a lock timeout) say the server could not take the request now, not that the request or
+    the key is wrong. Every other status (400, 401, 403, 404, 413, ...) is our request or our key.
+    """
+    if isinstance(error, anthropic.APIConnectionError | anthropic.RateLimitError):
+        return True
+    return isinstance(error, anthropic.APIStatusError) and (
+        error.status_code >= 500 or error.status_code in _SDK_RETRIED_STATUSES
+    )
+
+
+def _no_reply(
+    ctx: Context,
+    call: MatchingCall,
+    request: RequestRecord,
+    *,
+    attempts: int,
+    started_utc: str,
+    seconds: float | None,
+    anthropic_part: AnthropicProvenance | None = None,
+    ollama_part: OllamaProvenance | None = None,
+) -> None:
+    record = ReplyRecord(
+        request_id=call.request_id,
+        outcome="no reply",
+        reply=None,
+        provenance=_provenance(
+            ctx,
+            call,
+            request,
+            answering_model=None,
+            started_utc=started_utc,
+            seconds=seconds,
+            attempts=attempts,
+            anthropic_part=anthropic_part,
+            ollama_part=ollama_part,
+        ),
+    )
+    store.save_reply(ctx.directory, record)
+
+
+def _standard_call(
+    client: anthropic.Anthropic, call: MatchingCall, ctx: Context
+) -> Literal["reply", "no reply"]:
+    """One request, with its retries. Raises ``RequestRejected`` or ``ModelMismatch`` to stop the run."""
+    request = _anthropic_request(call, "anthropic-standard", ctx)
+    store.save_request(ctx.directory, request)
+    failed = store.attempt_count(ctx.directory, call.request_id)
+    while True:
+        if failed >= MAX_ATTEMPTS:  # a restart found the attempts used up
+            _no_reply(
+                ctx,
+                call,
+                request,
+                attempts=failed,
+                started_utc=ctx.utc(),
+                seconds=None,
+                anthropic_part=_anthropic_part(ctx, header=None, batch_id=None),
+            )
+            return "no reply"
+        started, t0 = ctx.utc(), ctx.clock()
+        try:
+            raw = client.messages.with_raw_response.create(**request.body)
+            message = raw.parse()
+            header = raw.headers.get("request-id")
+        except (anthropic.APIConnectionError, anthropic.APIStatusError) as error:
+            seconds = ctx.clock() - t0
+            failed += 1
+            status = error.status_code if isinstance(error, anthropic.APIStatusError) else None
+            store.save_attempt(
+                ctx.directory, _attempt_record(ctx, call.request_id, failed, error, status)
+            )
+            if not is_transport_failure(error):
+                raise RequestRejected(
+                    f"{call.request_id}: the API refused the request ({type(error).__name__}, "
+                    f"status {status}): {str(error)[:300]}. This is our request or our key, not the arm's "
+                    "failure; no reply record was written"
+                ) from error
+            if failed >= MAX_ATTEMPTS:
+                _no_reply(
+                    ctx,
+                    call,
+                    request,
+                    attempts=failed,
+                    started_utc=started,
+                    seconds=seconds,
+                    anthropic_part=_anthropic_part(ctx, header=None, batch_id=None),
+                )
+                return "no reply"
+            ctx.sleep(BACKOFF_SECONDS[failed - 1])
+            continue
+        record = ReplyRecord(
+            request_id=call.request_id,
+            outcome="reply",
+            reply=message.model_dump(mode="json"),
+            provenance=_provenance(
+                ctx,
+                call,
+                request,
+                answering_model=message.model,
+                started_utc=started,
+                seconds=ctx.clock() - t0,
+                attempts=failed + 1,
+                anthropic_part=_anthropic_part(ctx, header=header, batch_id=None),
+            ),
+        )
+        store.save_reply(ctx.directory, record)  # raw first, always
+        _check_model(record)
+        return "reply"
+
+
+def run_anthropic_standard(
+    client: anthropic.Anthropic, calls: Sequence[MatchingCall], ctx: Context
+) -> Summary:
+    """Haiku (or whichever model the settings name) through the standard Messages API, one call at a time."""
+    check_calls(calls, ctx)
+    done = store.saved_replies(ctx.directory)
+    sent = skipped = no_reply = 0
+    for call in calls:
+        if call.request_id in done:
+            skipped += 1
+            continue
+        check_calls([call], ctx)  # the second guard, just before sending
+        outcome = _standard_call(client, call, ctx)
+        sent += 1
+        no_reply += outcome == "no reply"
+    return Summary(sent, skipped, no_reply)
+
+
+# --- Anthropic Batch ---------------------------------------------------------
+
+_BATCH_FILE = re.compile(r"batch-(\d+)\.json")
+_COLLECTED_FILE = re.compile(r"batch-(\d+)\.collected\.json")
+
+
+def _batch_numbers(directory: Path) -> tuple[list[int], set[int]]:
+    """(every submitted batch's number, in order; the numbers that were collected)."""
+    submitted: list[int] = []
+    collected: set[int] = set()
+    for path in directory.iterdir():
+        if match := _BATCH_FILE.fullmatch(path.name):
+            submitted.append(int(match[1]))
+        elif match := _COLLECTED_FILE.fullmatch(path.name):
+            collected.add(int(match[1]))
+    return sorted(submitted), collected
+
+
+def _open_batches(directory: Path) -> list[int]:
+    submitted, collected = _batch_numbers(directory)
+    return [n for n in submitted if n not in collected]
+
+
+def batch_submit(
+    client: anthropic.Anthropic, calls: Sequence[MatchingCall], ctx: Context
+) -> BatchRecord | None:
+    """Submit one Batch of the calls that have no reply file. None if there is nothing to send.
+
+    Refuses while any ``batch-<n>.json`` has no ``batch-<n>.collected.json`` (``OpenBatch``): a request that
+    is still processing is never sent a second time. The request records are saved first. A failure to create
+    the Batch is not retried here: nothing is written, and running the command again is the retry.
+    """
+    check_calls(calls, ctx)
+    open_ones = _open_batches(ctx.directory)
+    if open_ones:
+        raise OpenBatch(
+            f"batch {open_ones[0]} was submitted and has not been collected: run batch-collect first"
+        )
+    done = store.saved_replies(ctx.directory)
+    pending = [call for call in calls if call.request_id not in done]
+    if not pending:
+        ctx.say("nothing to submit: every request has a reply")
+        return None
+    requests: list[Any] = []
+    for call in pending:
+        check_calls([call], ctx)
+        request = _anthropic_request(call, "anthropic-batch", ctx)
+        store.save_request(ctx.directory, request)
+        requests.append({"custom_id": call.request_id, "params": request.body})
+    batch = client.messages.batches.create(requests=requests)
+    submitted, _ = _batch_numbers(ctx.directory)
+    record = BatchRecord(
+        n=(submitted[-1] + 1) if submitted else 1,
+        batch_id=batch.id,
+        request_ids=tuple(call.request_id for call in pending),
+        created_utc=ctx.utc(),
+    )
+    try:
+        store.write_once(ctx.directory / record.filename, dump(record))
+    except BaseException as error:
+        raise BatchError(
+            f"the Batch was created ({batch.id}) but {record.filename} could not be written: {error}. "
+            "Write the file by hand before collecting, or the Batch is lost to this run"
+        ) from error
+    ctx.say(f"submitted {record.filename}: {batch.id}, {len(pending)} requests")
+    return record
+
+
+def _error_of(result: Any) -> tuple[str, str]:
+    """(type, message) of an errored Batch result: ``result.error.error`` is the API's error object."""
+    inner = result.error.error
+    return str(inner.type), str(getattr(inner, "message", ""))[:MESSAGE_LIMIT]
+
+
+def batch_collect(
+    client: anthropic.Anthropic, calls: Sequence[MatchingCall], ctx: Context
+) -> CollectedRecord | None:
+    """Collect the open Batch once. If it has not ended, print its status and write nothing.
+
+    When it has ended, every result is **matched by ``custom_id``, never by position**; a ``custom_id`` the
+    Batch did not send, or one it sent that is absent, is a ``BatchError`` before anything is written.
+
+    - ``succeeded``: a reply record, with the Batch's ID in provenance; the model is checked once it is saved.
+    - ``expired``, or ``errored`` with any type but ``invalid_request_error``: an attempt record. At the
+      fourth attempt for that ID, a "no reply" record; otherwise the next ``batch_submit`` sends it again.
+    - ``errored`` with ``invalid_request_error``: an attempt record, then ``RequestRejected``.
+    - ``canceled``: we never cancel, so it is a ``BatchError`` for a person to read.
+
+    Every result is saved first, then ``batch-<n>.collected.json``, then any error is raised, so a mismatch
+    or a rejection never costs the replies that were paid for.
+    """
+    check_calls(calls, ctx)
+    open_ones = _open_batches(ctx.directory)
+    if not open_ones:
+        ctx.say("no open batch: nothing to collect")
+        return None
+    if len(open_ones) > 1:
+        raise BatchError(f"more than one open batch: {open_ones}; a person must look")
+    n = open_ones[0]
+    batch_record = load(BatchRecord, (ctx.directory / f"batch-{n}.json").read_bytes())
+    batch = client.messages.batches.retrieve(batch_record.batch_id)
+    if batch.processing_status != "ended":
+        counts = batch.request_counts
+        ctx.say(
+            f"batch {n} ({batch_record.batch_id}) is {batch.processing_status}: processing "
+            f"{counts.processing}, succeeded {counts.succeeded}, errored {counts.errored}, "
+            f"expired {counts.expired}, canceled {counts.canceled}. Nothing written."
+        )
+        return None
+
+    results: dict[str, Any] = {}
+    for item in client.messages.batches.results(batch_record.batch_id):
+        if item.custom_id in results:
+            raise BatchError(f"batch {n}: custom_id {item.custom_id!r} came back twice")
+        results[item.custom_id] = item.result
+    sent = set(batch_record.request_ids)
+    unknown, absent = sorted(set(results) - sent), sorted(sent - set(results))
+    if unknown or absent:
+        raise BatchError(
+            f"batch {n}: results do not match what was sent. Not sent but returned: {unknown}. "
+            f"Sent but absent: {absent}. Nothing was written."
+        )
+    by_id = {call.request_id: call for call in calls}
+    if missing := sorted(sent - set(by_id)):
+        raise BatchError(f"batch {n}: these requests are not among this run's calls: {missing}")
+
+    succeeded: list[str] = []
+    resubmit: list[str] = []
+    no_reply: list[str] = []
+    rejected: list[str] = []
+    canceled: list[str] = []
+    mismatch: ReplyRecord | None = None
+    rejection: str | None = None
+    for request_id in sorted(sent):
+        call, result = by_id[request_id], results[request_id]
+        request = _anthropic_request(call, "anthropic-batch", ctx)
+        store.save_request(ctx.directory, request)  # identical to what was sent, or RequestChanged
+        failed = store.attempt_count(ctx.directory, request_id)
+        part = _anthropic_part(ctx, header=None, batch_id=batch_record.batch_id)
+        if result.type == "succeeded":
+            message = result.message
+            record = ReplyRecord(
+                request_id=request_id,
+                outcome="reply",
+                reply=message.model_dump(mode="json"),
+                provenance=_provenance(
+                    ctx,
+                    call,
+                    request,
+                    answering_model=message.model,
+                    started_utc=batch_record.created_utc,
+                    seconds=None,
+                    attempts=failed + 1,
+                    anthropic_part=part,
+                ),
+            )
+            store.save_reply(ctx.directory, record)
+            succeeded.append(request_id)
+            if mismatch is None and record.provenance.answering_model != request.body["model"]:
+                mismatch = record
+        elif result.type in ("expired", "errored"):
+            if result.type == "errored":
+                kind, text = _error_of(result)
+            else:
+                kind, text = "expired", "the Batch request expired before it was processed"
+            failed += 1
+            store.save_attempt(
+                ctx.directory,
+                AttemptRecord(
+                    request_id=request_id,
+                    n=failed,
+                    utc=ctx.utc(),
+                    error_type=kind,
+                    message=text,
+                    status_code=None,
+                ),
+            )
+            if kind == "invalid_request_error":
+                rejected.append(request_id)
+                rejection = rejection or f"{request_id}: {text[:300]}"
+            elif failed >= MAX_ATTEMPTS:
+                _no_reply(
+                    ctx,
+                    call,
+                    request,
+                    attempts=failed,
+                    started_utc=batch_record.created_utc,
+                    seconds=None,
+                    anthropic_part=part,
+                )
+                no_reply.append(request_id)
+            else:
+                resubmit.append(request_id)
+        else:  # "canceled", or a type this SDK does not know: never ours to guess at
+            canceled.append(request_id)
+
+    collected = CollectedRecord(
+        n=n,
+        batch_id=batch_record.batch_id,
+        collected_utc=ctx.utc(),
+        succeeded=tuple(succeeded),
+        resubmit=tuple(resubmit),
+        no_reply=tuple(no_reply),
+        rejected=tuple(rejected),
+        canceled=tuple(canceled),
+    )
+    store.write_once(ctx.directory / collected.filename, dump(collected))
+    ctx.say(
+        f"collected batch {n}: {len(succeeded)} replies, {len(resubmit)} to resubmit, "
+        f"{len(no_reply)} no reply, {len(rejected)} rejected, {len(canceled)} canceled"
+    )
+    if rejection:
+        raise RequestRejected(
+            f"batch {n}: the API called a request invalid (invalid_request_error): {rejection}. "
+            "This is our request, not the arm's failure"
+        )
+    if canceled:
+        raise BatchError(f"batch {n}: we never cancel, but these results were canceled: {canceled}")
+    if mismatch is not None:
+        _check_model(mismatch)
+    return collected
+
+
+# --- Ollama ------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class HttpReply:
+    status: int
+    body: bytes
+
+
+class HttpFailure(Exception):
+    """No HTTP response at all: connection refused, a timeout, a reset."""
+
+
+# (method, url, JSON body or None, timeout in seconds) -> the reply. Tests pass a fake.
+Http = Callable[[str, str, dict[str, Any] | None, float], HttpReply]
+
+
+def urllib_http(method: str, url: str, body: dict[str, Any] | None, timeout: float) -> HttpReply:
+    """The real HTTP call, standard library only. An HTTP error status is a reply, not an exception."""
+    data = json.dumps(body, ensure_ascii=False).encode("utf-8") if body is not None else None
+    headers = {"Content-Type": "application/json"} if data is not None else {}
+    request = urllib.request.Request(url, data=data, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return HttpReply(response.status, response.read())
+    except urllib.error.HTTPError as error:
+        return HttpReply(error.code, error.read())
+    except (urllib.error.URLError, OSError) as error:  # TimeoutError is an OSError
+        raise HttpFailure(str(error)) from error
+
+
+@dataclass(frozen=True)
+class OllamaIdentity:
+    """What identifies the local model: the server's version, the model's digest and its quantization."""
+
+    version: str
+    model_digest: str
+    quantization: str
+
+
+def _json(reply: HttpReply, what: str) -> Any:
+    if reply.status != 200:
+        raise RunStopped(
+            f"Ollama's {what} answered HTTP {reply.status}. Restart Ollama and run again"
+        )
+    try:
+        return json.loads(reply.body)
+    except ValueError as error:
+        raise RunStopped(
+            f"Ollama's {what} did not answer JSON. Restart Ollama and run again"
+        ) from error
+
+
+def read_identity(http: Http, host: str, model: str) -> OllamaIdentity:
+    """The version from ``/api/version``; the digest and quantization from ``/api/tags``' entry for ``model``.
+
+    ``/api/tags`` carries both the digest and ``details.quantization_level`` (checked live on Ollama 0.40.17,
+    2026-12-07), so one endpoint reads both. ``RunStopped`` if the server cannot be read or lacks the model.
+    """
+    try:
+        version = _json(http("GET", f"{host}/api/version", None, 30.0), "/api/version")
+        tags = _json(http("GET", f"{host}/api/tags", None, 30.0), "/api/tags")
+    except HttpFailure as error:
+        raise RunStopped(
+            f"Ollama is not answering ({error}). Restart Ollama and run again"
+        ) from error
+    try:
+        entry = next(m for m in tags["models"] if model in (m.get("name"), m.get("model")))
+        return OllamaIdentity(
+            version=str(version["version"]),
+            model_digest=str(entry["digest"]),
+            quantization=str(entry["details"]["quantization_level"]),
+        )
+    except (StopIteration, KeyError, TypeError) as error:
+        raise RunStopped(
+            f"Ollama's /api/tags does not show {model!r} with a digest and a quantization: {error!r}"
+        ) from error
+
+
+def _saved_identities(directory: Path) -> set[OllamaIdentity]:
+    found: set[OllamaIdentity] = set()
+    for request_id in store.saved_replies(directory):
+        part = store.read_reply(directory, request_id).provenance.ollama
+        if part is not None:
+            found.add(OllamaIdentity(part.version, part.model_digest, part.quantization))
+    return found
+
+
+def _compare_identity(expected: OllamaIdentity, found: OllamaIdentity, when: str) -> None:
+    if found != expected:
+        raise OllamaChanged(
+            f"Ollama changed {when}: was {expected}, now {found}. The run stops; a run is one "
+            "version of one model"
+        )
+
+
+def _ollama_part(
+    ctx: Context, identity: OllamaIdentity, body: dict[str, Any], load_duration: int | None
+) -> OllamaProvenance:
+    options = body["options"]
+    return OllamaProvenance(
+        version=identity.version,
+        model_digest=identity.model_digest,
+        quantization=identity.quantization,
+        host=ctx.settings.ollama.host,
+        num_ctx=options["num_ctx"],
+        num_predict=options["num_predict"],
+        temperature=options["temperature"],
+        seed=options["seed"],
+        load_duration_ns=load_duration,
+    )
+
+
+def _ollama_call(
+    http: Http, call: MatchingCall, identity: OllamaIdentity, ctx: Context
+) -> Literal["reply", "no reply"]:
+    s = ctx.settings.ollama
+    body = ollama_body(
+        call, model=s.model, num_ctx=s.num_ctx, num_predict=s.num_predict, seed=s.seed
+    )
+    request = _request_record(call, "ollama", body)
+    store.save_request(ctx.directory, request)
+    failed = store.attempt_count(ctx.directory, call.request_id)
+    if failed >= MAX_ATTEMPTS:  # a restart found the attempts used up
+        _no_reply(
+            ctx,
+            call,
+            request,
+            attempts=failed,
+            started_utc=ctx.utc(),
+            seconds=None,
+            ollama_part=_ollama_part(ctx, identity, body, None),
+        )
+        return "no reply"
+
+    started, t0 = ctx.utc(), ctx.clock()
+
+    def fail(error: BaseException, status: int | None) -> NoReturn:
+        n = failed + 1
+        store.save_attempt(ctx.directory, _attempt_record(ctx, call.request_id, n, error, status))
+        note = ""
+        if n >= MAX_ATTEMPTS:
+            _no_reply(
+                ctx,
+                call,
+                request,
+                attempts=n,
+                started_utc=started,
+                seconds=ctx.clock() - t0,
+                ollama_part=_ollama_part(ctx, identity, body, None),
+            )
+            note = f" ({MAX_ATTEMPTS} failed attempts: recorded as 'no reply')"
+        raise RunStopped(
+            f"{call.request_id}: {type(error).__name__}: {str(error)[:300]}{note}. "
+            "Restart Ollama and run again; no retry is made in-process"
+        ) from error
+
+    try:
+        reply = http("POST", f"{s.host}/api/chat", body, OLLAMA_TIMEOUT_SECONDS)
+    except HttpFailure as error:
+        fail(error, None)
+    if reply.status >= 500:
+        fail(HttpFailure(f"HTTP {reply.status}: {reply.body[:300]!r}"), reply.status)
+    if reply.status >= 400:
+        # This IS the check for an over-long prompt (his rule, 2026-12-07; the evidence file's last
+        # section): the body carries `truncate: false`, and Ollama 0.40.17 answers a prompt longer than its
+        # window with a 400 and no reply (measured, (a2)). It stops the run here and is never scored as the
+        # arm's answer.
+        refusal = HttpFailure(f"HTTP {reply.status}: {reply.body[:300]!r}")
+        store.save_attempt(
+            ctx.directory, _attempt_record(ctx, call.request_id, failed + 1, refusal, reply.status)
+        )
+        raise RequestRejected(
+            f"{call.request_id}: Ollama refused the request (HTTP {reply.status}): "
+            f"{reply.body[:300]!r}. This is our request, not the arm's failure; no reply record was written"
+        )
+    try:
+        parsed = json.loads(reply.body)
+    except ValueError as error:
+        fail(error, reply.status)
+    if not isinstance(parsed, dict) or ("error" in parsed and "message" not in parsed):
+        fail(HttpFailure(f"not a chat reply: {reply.body[:300]!r}"), reply.status)
+
+    model = parsed.get("model")
+    load_duration = parsed.get("load_duration")
+    record = ReplyRecord(
+        request_id=call.request_id,
+        outcome="reply",
+        reply=parsed,
+        provenance=_provenance(
+            ctx,
+            call,
+            request,
+            answering_model=model if isinstance(model, str) else None,
+            started_utc=started,
+            seconds=ctx.clock() - t0,
+            attempts=failed + 1,
+            ollama_part=_ollama_part(
+                ctx, identity, body, load_duration if isinstance(load_duration, int) else None
+            ),
+        ),
+    )
+    store.save_reply(ctx.directory, record)  # raw first, always
+    _check_model(record)
+    _check_window(record.request_id, parsed, s.num_ctx)
+    return "reply"
+
+
+def _count(reply: dict[str, Any], key: str) -> int | None:
+    """A token count from an Ollama reply, or ``None`` if it is absent, not an integer, or negative."""
+    value = reply.get(key)
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        return None
+    return value
+
+
+def _check_window(request_id: str, reply: dict[str, Any], num_ctx: int) -> None:
+    """Stop the run if a saved local reply filled the window, or if its token counts cannot be read.
+
+    Called after the reply is saved (raw first, always). ``prompt_eval_count`` already includes the cached
+    part of the prompt (measured on 0.40.17, evidence file (b) and fact 3), so there is no cache arithmetic. A
+    reply with ``prompt_eval_count + eval_count >= num_ctx`` stopped because the window was full, not at its
+    own ``num_predict``: it cannot be told from a reply the model chose to end, so it is an instrument fault
+    (Phase 3 finding 6), never the arm's answer. ``num_ctx`` is the settings' number, which the settings
+    guarantee is the window in force (at least ``FLOOR_CTX``; ``OllamaSettings``).
+    """
+    prompt, generated = _count(reply, "prompt_eval_count"), _count(reply, "eval_count")
+    if prompt is None or generated is None:
+        raise WindowUnknown(
+            f"{request_id}: the reply's prompt_eval_count is {reply.get('prompt_eval_count')!r} and its "
+            f"eval_count is {reply.get('eval_count')!r}: the window check needs both as whole numbers. "
+            "The reply is saved and is not an answer; the run stops. This is the instrument's fault, "
+            "not the arm's"
+        )
+    if prompt + generated >= num_ctx:
+        raise WindowFilled(
+            f"{request_id}: prompt_eval_count {prompt} + eval_count {generated} = {prompt + generated} "
+            f"reached num_ctx {num_ctx}: the reply stopped because the window was full, not at its own "
+            "cap. The reply is saved and is not an answer; the run stops. The fix is the settings "
+            "(num_ctx, or a shorter prompt), not the arm"
+        )
+
+
+def run_ollama(http: Http, calls: Sequence[MatchingCall], ctx: Context) -> Summary:
+    """The local model through Ollama's ``/api/chat``, one call at a time, no retry in-process (§6).
+
+    **Identity** is read before the first call and after every call, and any change raises ``OllamaChanged``
+    (the reply already received is saved first). It is compared with the run's saved reply records if there
+    are any (a resumed run), otherwise with the first reading.
+
+    **The truncation check** (his rule, 2026-12-07; the evidence file's last section) has two parts. *A
+    prompt longer than the window*: the body asks for ``truncate: false``, and Ollama 0.40.17 answers an
+    over-long prompt with a 400, which is an attempt record and ``RequestRejected``, with no reply record, so
+    it is never scored. *A reply that fills the window* (``prompt_eval_count + eval_count >= num_ctx``, or
+    either count missing): saved first, then ``WindowFilled`` or ``WindowUnknown``, stopping the run.
+
+    **A resumed run does not re-check a saved reply**: it skips every request ID that has a reply file, so a
+    window-filled reply that is already saved is skipped, not stopped on again. See the step 6 report and
+    ``docs/phases/phase-1-walking-skeleton-IMPLEMENTATION.md`` §11a.
+    """
+    check_calls(calls, ctx)
+    s = ctx.settings.ollama
+    identity = read_identity(http, s.host, s.model)
+    saved = _saved_identities(ctx.directory)
+    if len(saved) > 1:
+        raise OllamaChanged(
+            f"this run's saved replies already disagree on Ollama's identity: {saved}"
+        )
+    if saved:
+        _compare_identity(next(iter(saved)), identity, "since this run's saved replies")
+    done = store.saved_replies(ctx.directory)
+    sent = skipped = no_reply = 0
+    for call in calls:
+        if call.request_id in done:
+            skipped += 1
+            continue
+        check_calls([call], ctx)  # the second guard, just before sending
+        outcome = _ollama_call(http, call, identity, ctx)
+        sent += 1
+        no_reply += outcome == "no reply"
+        _compare_identity(identity, read_identity(http, s.host, s.model), "during the run")
+    return Summary(sent, skipped, no_reply)
