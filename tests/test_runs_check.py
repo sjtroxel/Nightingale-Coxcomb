@@ -56,6 +56,22 @@ def test_a_new_untracked_record_is_fine(tmp_path: Path) -> None:
     assert runs_check.check(repo)[0] == runs_check.EXIT_OK
 
 
+def test_a_new_staged_record_is_fine(tmp_path: Path) -> None:
+    """A run's new records, staged before the commit, are an addition: the 2026-12-07 closing-commit bug."""
+    repo = repo_with(tmp_path, RECORD)
+    write(repo, OTHER, "new, staged, not yet committed\n")
+    git(repo, "add", OTHER)
+    assert runs_check.check(repo)[0] == runs_check.EXIT_OK
+
+
+def test_a_record_renamed_and_staged_but_uncommitted_fails(tmp_path: Path) -> None:
+    repo = repo_with(tmp_path, RECORD)
+    git(repo, "mv", RECORD, OTHER)
+    code, lines = runs_check.check(repo)
+    assert code == runs_check.EXIT_FAILED
+    assert f"  working tree: {RECORD}" in lines
+
+
 def test_a_record_modified_and_committed_fails(tmp_path: Path) -> None:
     repo = repo_with(tmp_path, RECORD)
     write(repo, RECORD, "changed\n")

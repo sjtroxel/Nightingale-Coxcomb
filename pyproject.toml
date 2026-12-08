@@ -17,10 +17,12 @@ license = "MIT"
 
 # Phase 0 had no runtime dependency on purpose. Phase 1 brings the first three, pinned exactly (its IMPLEMENTATION
 # doc §2 and D1, 2026-12-07); an upgrade is a dated change. keycheck, fetch, ledger and doctor stay standard
-# library only (tests/test_architecture.py).
+# library only (tests/test_architecture.py). Phase 1.5 brings pyarrow, the label reader's (its IMPLEMENTATION doc
+# §2 and D1, 2026-12-08), imported by instrument/labels.py alone.
 dependencies = [
     "anthropic==2.17.0",
     "nltk==3.10.4",
+    "pyarrow==26.0.1",
     "pydantic==2.14.4",
 ]
 
@@ -73,6 +75,12 @@ strict = true
 # two places they are used (instrument/sentences.py and its test), and converted to str where they leave.
 [[tool.mypy.overrides]]
 module = ["nltk", "nltk.*"]
+ignore_missing_imports = true
+
+# pyarrow 26.0.1 ships no type information either (no py.typed, no .pyi; checked 2026-12-08). Only
+# instrument/labels.py imports it (tests/test_architecture.py), and it hands back plain Python values.
+[[tool.mypy.overrides]]
+module = ["pyarrow", "pyarrow.*"]
 ignore_missing_imports = true
 
 # --- tests -------------------------------------------------------------------

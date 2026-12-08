@@ -15,6 +15,10 @@ check, the fetch, the ledger, the doctor and the package's ``__init__``), and tw
 *Changed again 2026-12-07 (Phase 1 step 6):* ``run/runs_check.py`` joins the standard-library-only list. It
 guards the append-only history of ``benchmark/runs/``, so, like the ledger, it must not depend on anything
 installed.
+
+*Changed 2026-12-08 (Phase 1.5 IMPLEMENTATION doc §3):* ``pyarrow`` arrives for the label reader, and only
+``instrument/labels.py`` may import it. The library ships no types, so it sits behind one typed edge that
+hands back plain Python values, and nothing else in the package can come to depend on it.
 """
 
 from __future__ import annotations
@@ -37,6 +41,7 @@ STDLIB_ONLY = (
     "run/runs_check.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
+PYARROW_ALLOWED = {"instrument/labels.py"}
 
 
 def imports(source: str, package_parts: tuple[str, ...] = ()) -> list[tuple[int, str]]:
@@ -117,6 +122,17 @@ def test_only_the_backends_import_anthropic() -> None:
         if module.split(".")[0] == "anthropic"
     ]
     assert not offenders, f"anthropic imported outside run/backends.py: {offenders}"
+
+
+def test_only_the_label_reader_imports_pyarrow() -> None:
+    offenders = [
+        f"{path.relative_to(PACKAGE).as_posix()}:{line} {module}"
+        for path in _modules()
+        if path.relative_to(PACKAGE).as_posix() not in PYARROW_ALLOWED
+        for line, module in imports(path.read_text(encoding="utf-8"))
+        if module.split(".")[0] == "pyarrow"
+    ]
+    assert not offenders, f"pyarrow imported outside instrument/labels.py: {offenders}"
 
 
 def test_the_check_catches_third_party_imports() -> None:

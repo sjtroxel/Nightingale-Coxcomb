@@ -42,6 +42,11 @@
 > 3. **The copy file and its placeholder test are built to grow to the whole site,** keyed by page, not only this
 >    page's strings (Phase 6 Delivers 12).
 >
+> **Amended 2026-12-08 (his, IMPLEMENTATION doc decision D3): Delivers 7 no longer puts "the commit that scored it" in
+> the page's JSON.** A committed file cannot hold its own commit, and CI's byte-for-byte comparison would fail on every
+> later commit. The JSON holds the SHA-256 of each instrument file its figures come from, and of the label file and the
+> exclusion list; the page shows the commit it was built from. Traceability is kept, and a stale file still fails CI.
+>
 > **Phase 1.5 is the scoring and publishing half of `planning/05`'s Phase 1.** Both halves are done before Phase 2's
 > code starts. Its IMPLEMENTATION doc is written and approved immediately before it is built.
 

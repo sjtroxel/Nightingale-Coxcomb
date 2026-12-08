@@ -1,0 +1,611 @@
+# Phase 1.5 — Score and Publish (v0.1.5): IMPLEMENTATION
+
+> **Plan, and the as-built record as the build goes.** Written 2026-12-08, immediately before the build, from the
+> approved scope doc `phase-1.5-score-and-publish.md` (its Delivers 1-12, its two decisions and its five amendment
+> blocks), `planning/07` §1-§8, §11, §13 and §14, `planning/06` §4.1, §5, §7, §8.2 and §11, `planning/02` §2.7, and
+> Horizon Compact's Phase 1.5 IMPLEMENTATION doc and `web/` folder, read the same morning. Every version and outside
+> fact below was checked live that day. **APPROVED 2026-12-08 ~2:35 AM (his), D1-D7 all as recommended (§15).** Each step is marked `[done]`
+> with its date when it lands. It may turn out wrong; it may not be silently wrong.
+
+## 1. What this phase delivers
+
+**The whole analysis, frozen-ready, proved on NIH's saved GPT-4 answers and on constructed arms, and one public page
+showing the re-scored figure.** In detail:
+- the label reader, which never decodes a patient note;
+- the exclusion list, first version;
+- the scorer and every figure `planning/07` §6.3 and §8 name;
+- the interval code and the comparisons of §7;
+- the memorization probe's match rule (§11);
+- the results JSON writer;
+- the page's data file, which CI recomputes and compares byte for byte;
+- `web/`, with his words, deployed to `nightingale-coxcomb.vercel.app` under `noindex`;
+- the plain-English explanation of how a score is checked.
+
+**$0.** No model call. The definition of done is the scope doc's eight items; §13 maps each to its proof.
+
+**Nothing here is a result.** No arm's reply is read. The only real input scored is NIH's own GPT-4 file, published in
+2024; every other figure is proved on predictions built in the tests.
+
+## 2. Versions and facts, checked live 2026-12-08
+
+**The version rule for `web/`** (Horizon Compact's): exact versions in `package.json`, a committed `package-lock.json`,
+`npm ci` everywhere, and **no version younger than 14 days on the day it is installed** (cut-off 2026-11-24 for an
+install on 2026-12-08; re-checked on the build's day).
+
+| Thing | Choice | Checked against |
+|---|---|---|
+| `pyarrow` (the label reader) | **26.0.1** (2026-11-03); one wheel, 52.5 MiB for cp313 manylinux x86_64, **no runtime dependency** (not even numpy); **ships no type information** (no `py.typed`, no `.pyi`; checked in an installed copy) | PyPI JSON API; a throwaway install in the scratchpad |
+| The other parquet readers, weighed (D1) | `duckdb` 2.0.1, 23.8 MiB; `polars` 2.2.0, 1.0 MiB plus its 49.7 MiB runtime; `fastparquet` 2026.11.0, which pulls in pandas, numpy and cramjam | PyPI JSON API |
+| Node, npm | **22.20.0, 11.6.2** (local; CI pins the same Node) | `node --version`, `npm --version` |
+| Vite | **8.3.8** (2026-11-11; 8.4.2 is a day old) | npm registry, release times |
+| React, React DOM | **19.3.1** (2026-10-14) | npm |
+| TypeScript | **7.0.2** (2026-07-08) | npm |
+| `@vitejs/plugin-react` | **6.3.0** (2026-11-09; 6.3.1 is six days old) | npm |
+| Vitest; jsdom | **4.1.12** (2026-10-15); **29.1.1** (2026-04-30): Horizon Compact's working pair. Vitest 5.1.1 (2026-11-18) and jsdom 31.0.1 now pass the 14-day rule, but nothing here needs them (§16, choice 1) | npm |
+| Testing Library React; DOM | **16.3.3**; **10.4.2** | npm |
+| Prettier | **3.10.1** (2026-11-12; 3.10.2 is five days old) | npm |
+| `axe-core` | **4.14.1** (2026-11-16) | npm |
+| `@types/react`; `@types/react-dom`; `@types/node` | **19.3.0**; **19.3.0**; **22.20.5** (the newest 22.x at least 14 days old) | npm |
+| Vercel CLI | **68.6.0** through `npx` (2026-12-03), the version Phase 0 deployed with; 68.7.0 is a day old | npm |
+| `actions/setup-node`; `actions/cache` | **`@v7`** (newest v7.2.0, 2026-12-02); **`@v6`** (v6.1.0, 2026-06-26); both floating major tags exist | GitHub API, releases and `git/refs/tags` |
+| Vercel's prebuilt path | `vercel pull`, then `vercel build --prod`, which writes `.vercel/output` in the Build Output API format, then `vercel deploy --prebuilt --prod`, which uploads it without building on Vercel | Vercel's docs through Context7 (`/websites/vercel`: "Deploying from CLI", "vercel build") |
+
+**The label file, read 2026-12-08 for its schema and for aggregate counts only** (a throwaway script in the
+scratchpad, `pyarrow` 26.0.1, `columns=` projection; no note, criterion text or explanation was read or printed, and
+no bootstrap was run, so §8's tolerance is set before any interval is computed):
+- **1,015 rows in two row groups, 14 columns**, Snappy-compressed, written by `parquet-cpp-arrow` 14.0.2:
+  `annotation_id` (int64, 0 to 1,014, unique), `patient_id`, `note`, `trial_id`, `trial_title`, `criterion_type`,
+  `criterion_text`, `gpt4_explanation`, `explanation_correctness`, `gpt4_sentences`, `expert_sentences`,
+  `gpt4_eligibility`, `expert_eligibility` (strings) and `training` (bool, 881 true).
+- **The patient notes are a column of the same file** (`note`). So "never loads the patient notes" (scope Delivers 1)
+  rests on column projection: parquet stores each column separately, and `pyarrow.parquet.read_table(...,
+  columns=...)` decodes only the columns named. That is the design below (§4.1).
+- 53 patients, 103 trials, 105 patient-trial pairs; 356 inclusion and 659 exclusion rows. Both sentence columns are
+  JSON lists of integers on every row (no nulls). Every label in both label columns is already in normal form
+  (lower case, single spaces) and inside its type's four.
+
+**Every planning figure reproduced by that independent script** (it is not this phase's code; §13 makes the phase's
+own code match these):
+
+| Figure | Planning value | 2026-12-08 |
+|---|---|---|
+| GPT-4 on 1,015 | 886, 0.873 (`07` §1) | **886** |
+| on inclusion; on exclusion | 0.899 (356); 0.859 (659) | **320 of 356; 566 of 659** |
+| GPT-4 on 1,013 (after 883, 886) | not stated | **884 of 1,013 = 0.8727** (both excluded rows are exclusion rules of `sigir-201519`, and GPT-4 had both right) |
+| The floor on 1,013 | 656 (`07` §1) | **656** |
+| Ruling-out recall; precision | 28 of 33; 28 of 42 "from the outside review's reasoning" (`07` §6.3) | **28 of 33; 28 of 42: precision confirmed** |
+| Evidence precision | 1.000 on 405 rows (`07` §2.1) | **519 of 519 GPT-4 sentences, on 405 rows (on 1,015)** |
+| Evidence recall | not stated | **519 of 627 consensus sentences = 0.828** (pooled, §16 choice 3) |
+| Judgments per patient | 5 to 43, median 18 (`07` §7.1) | **5, 18, 43** |
+| Patients behind the small figures | not stated | the 33 ruling-out labels sit on **22** patients, GPT-4's 42 on **25**; "not enough information" on 52 |
+
+## 3. The layout
+
+```
+src/nightingale_coxcomb/
+    instrument/                   Phase 2.5's lock hashes this folder; new files only, nothing of Phase 1's changes
+        labels.py                 the label reader: pyarrow, nine named columns, never `note` (§4.1)
+        exclusions.py             reads benchmark/exclusions/exclusions-v<n>.toml, applies it (§4.2)
+        predictions.py            Prediction; built from a parsed criterion answer (§4.3)
+        scorer.py                 one prediction per judgment -> correct or a failure kind (§5)
+        intervals.py              the seeded patient re-draws, the percentile interval, the paired form (§8)
+        comparisons.py            P1-P3 and the secondaries, their wording, the smallest detectable difference (§9)
+        analysis.py               every figure of 07 §6.3 for one arm, from the scorer and the intervals (§6)
+        costs.py                  cost and time per judgment (07 §8), from usage and timing given to it (§7)
+        memorization.py           the probe's note split and match rule (07 §11; §10)
+        results.py                the results JSON, schema v1, byte-deterministic (§11)
+    score.py                      `python -m nightingale_coxcomb.score write|check`: the make targets (§11)
+    wording.py                    the word check over any text with a source label (§12.4); not instrument
+benchmark/
+    exclusions/exclusions-v1.toml 883 and 886, each with its reason and source
+    results/reference-gpt4.json   NIH's GPT-4 answers through the whole analysis; committed; CI recomputes it
+web/                              Vite + React + TypeScript; its own lock file; everything the site needs (§12)
+    src/data/page.json            the page's data; written by `make score`; committed; CI recomputes it
+    vercel.json                   build settings and the headers (noindex, the content security policy)
+docs/
+    score-checking-explained.md   the plain-English layer
+    phases/evidence/phase-1.5/    the known-answer run, the tolerance check, the deploy record
+```
+
+**The root goes to 15 of 16** with `web/`. **`instrument/` may not import `run/`** (unchanged). **Only
+`instrument/labels.py` may import `pyarrow`**, so the untyped library sits behind one typed edge (a `mypy` override,
+as nltk's, and an architecture rule). `wording.py` is standard library only. `score.py` imports `instrument/` and
+`fetch.py`, never `run/`.
+
+**Why the analysis lives in `instrument/`:** the scope doc's amendment item 1 and Phase 3 decision 1: everything that
+decides a figure is frozen by the lock, and the lock hashes this folder. `score.py` only reads files and calls it.
+*For Phase 2.5, named now:* the reader's behaviour also depends on `pyarrow`'s version, so the lock should record
+`uv.lock`'s hash beside the folder's (a line for that doc, not this one).
+
+## 4. The inputs: labels, exclusions, predictions
+
+### 4.1 The label reader (`instrument/labels.py`)
+
+- **Reads verified bytes:** `fetch.read_verified("hf-criterion-labels")`, the Phase 1 pattern, so the bytes parsed
+  are the bytes hashed. They are opened in memory (`pyarrow.BufferReader`); nothing is unpacked to disk.
+- **Reads nine named columns and no other:** `annotation_id`, `patient_id`, `trial_id`, `criterion_type`,
+  `expert_eligibility`, `expert_sentences`, `gpt4_eligibility`, `gpt4_sentences`, and none of `note`,
+  `criterion_text`, `trial_title`, `gpt4_explanation`, `explanation_correctness` or `training`. The list is one
+  constant, `COLUMNS`.
+- **Returns plain, frozen Python records**, never a pyarrow object: `Judgment(annotation_id, patient_id, trial_id,
+  kind, consensus, consensus_sentences)` for each row, and GPT-4's answers separately as `Prediction`s (§4.3), so
+  GPT-4 is never part of the answer key's type.
+- **Checks what it reads and refuses anything else:** unique IDs; a kind of `inclusion` or `exclusion`; each label
+  in its kind's four, compared exactly (no normalizing an answer key); the sentence columns as JSON lists of
+  non-negative integers. One malformed row stops the read, naming the row's ID and field, never its text.
+- **Tests:** `COLUMNS` holds exactly those nine; `read_table` is called with `columns=COLUMNS` (a recording stand-in);
+  the result's schema names are exactly `COLUMNS`; a small parquet fixture built in the test, whose `note` column
+  holds a sentinel string, comes back with the sentinel nowhere in the result; the refusals, one per field. **Phase 2's
+  two narrow readers** (criterion texts for the label-blind alignment tool; the numbered notes for the test-set
+  builder) follow the same pattern, each with its own constant and test (scope amendment item 2).
+
+### 4.2 The exclusion list (`benchmark/exclusions/exclusions-v1.toml`, `instrument/exclusions.py`)
+
+```toml
+version = 1
+[[exclude]]
+annotation_id = 883
+patient_id = "sigir-201519"
+trial_id = "NCT02213809"
+reason = "the criterion text is empty: not a rule a model can judge"
+source = "planning/07 §4; decided 2026-12-02 (his), §15 item 2"
+```
+
+and the same for 886 ("the criterion text is the single word 'none'", `NCT00806091`). Every field is required. The
+file is versioned as the prompts are: never edited in place, a change is `exclusions-v2.toml` (Phase 2 adds the
+alignment review's rows), and its SHA-256 goes into every results file. **Applying it refuses a row whose ID is not
+in the label file, or whose patient or trial does not match that row**, so a typo cannot exclude the wrong judgment.
+It returns the kept judgments and the excluded ones, with their reasons, for the results JSON (`07` §13).
+
+### 4.3 Predictions (`instrument/predictions.py`)
+
+`Prediction(annotation_id, outcome, label, sentences)`:
+- `outcome` is one of the parser's seven kinds, imported from `instrument/parser.py` so the two cannot drift: `ok`,
+  `unparseable`, `missing`, `invalid label`, `cut off`, `refused`, `no reply`;
+- `label` is present if and only if `outcome` is `ok`;
+- `sentences` is a tuple of sentence IDs, or `None` when the arm gave none that can be read.
+
+`from_answer(annotation_id, answer)` turns one of the parser's `CriterionAnswer`s into a `Prediction`. A call-level
+outcome (`cut off`, `refused`, `no reply`, `unparseable`) passes through unchanged. For an `ok` answer, the sentence
+IDs are read from the second element of NIH's triple; anything there that is not a list of non-negative integers
+becomes `None`, which counts as citing nothing in the evidence figures and changes no label. **Which call and
+criterion number belong to which `annotation_id` is alignment, and alignment is Phase 2's;** this function takes the
+ID as given.
+
+## 5. The scorer (`instrument/scorer.py`)
+
+`score(judgments, predictions)` returns, for each judgment, **correct** or **wrong with its kind**: a prediction that
+is `ok` with a label different from the consensus is wrong as `wrong label`, and any other outcome is wrong as itself.
+
+- **Exactly one prediction per judgment, or it refuses.** A judgment with no prediction, a prediction for an ID that
+  is not a judgment, or two for one ID is a `ScoringError`, never a silent pass and never a quiet "missing": the
+  pipeline must supply "no reply" explicitly (`07` §6.1, §6.4 item 1: "nothing missing is ever counted as a pass").
+- **An `ok` prediction whose label is outside its judgment's four is a `ScoringError` too.** The parser cannot make
+  one (it files such a reply as `invalid label`), so one reaching the scorer is a bug upstream, and it is surfaced
+  rather than counted. NIH's GPT-4 labels are all in their sets (§2).
+- **Correct** is exact equality with the consensus label (both already normalized: the parser's, and the file's
+  checked form). `07` §6.1 items 2-3.
+
+**The known-answer checks** (scope Delivers 4), as tests that read the pinned file and **run in CI** (§12.6):
+**886 of 1,015 = 0.873; 320 of 356 = 0.899; 566 of 659 = 0.859; 884 of 1,013** (GPT-4's re-score after the two
+exclusions, the figure later results sit beside). Each count is asserted as an integer; the paper's rounded figures
+are asserted as the rounding of those counts.
+
+**The scorer's own tests** (`07` §6.4; item 4 is the parser's, done in Phase 1):
+1. **An arm that answers nothing** (every prediction `unparseable`; then every prediction `no reply`; then a mix of
+   all six failure kinds) scores **0 of 1,013**, with every judgment in exactly one kind and the kinds summing to N.
+2. **The constant-per-type script** ("not enough information" on every inclusion rule, "not excluded" on every
+   exclusion rule) scores **exactly 656 of 1,013**.
+3. **Copying the consensus scores 1,013 of 1,013; copying GPT-4's saved labels scores 884 of 1,013.**
+4. (The parser's, Phase 1.)
+5. **The paired bootstrap of two identical arms gives exactly 0 with a zero-width interval** (§8).
+
+Items 1-3 and 5 run on the real 1,013 judgments in CI, and the same constructions also run on a small made-up label
+set (three patients) that needs no input file, so the logic is tested where the file is absent too.
+
+## 6. The figures for one arm (`instrument/analysis.py`)
+
+All from one `score(...)` and one set of re-draws (§8), for any arm (GPT-4's saved answers included, as the
+reference). Each proportion carries its count, its denominator and its 95% interval; counts with no denominator to
+speak of (the confusion matrix) carry counts only.
+
+| Figure (`07`) | Definition |
+|---|---|
+| **Accuracy over N** (§6.3, the headline) | correct / N; every failure counts as wrong |
+| **On inclusion rules; on exclusion rules** | the same over each kind's judgments |
+| **Accuracy among parsed answers only** | correct / judgments whose outcome is `ok` |
+| **The failure rate by kind** | for each of the six failure kinds, its count / N (and `wrong label` / N beside them) |
+| **Confusion matrix, per rule kind** | rows: the consensus's four labels; columns: the arm's four labels, then the six failure kinds |
+| **Recall of "not enough information"** | judgments the arm labeled "not enough information" / judgments whose consensus is that label (293 on 1,015) |
+| **Ruling-out recall** | judgments where the arm gave the consensus's ruling-out label / the 33 with a ruling-out consensus ("excluded" 10, "not included" 23) |
+| **Ruling-out precision** | of the judgments the arm labeled "excluded" or "not included", those whose consensus is that same label |
+| **Jointly parsed accuracy** (per pair, §9) | each arm's accuracy over the judgments both arms answered `ok` |
+| **Evidence precision and recall** (descriptive only, `07` §2.1) | over the rows whose consensus cites at least one sentence (405 on 1,015): the arm's cited sentences found among the consensus's, pooled over those rows; recall the same the other way. An arm's `None` counts as citing nothing |
+| **Cost and time** (§8) | §7 |
+
+**The known answers on GPT-4's file** (scope Delivers 4, DoD 1), as CI tests: **ruling-out recall 28 of 33,
+ruling-out precision 28 of 42, evidence precision 519 of 519 sentences (1.000) on 405 rows, evidence recall 519 of
+627.** The same figures on 1,013 are asserted too: both excluded rows cite no sentence on either side and carry
+"not excluded" from both GPT-4 and the consensus (checked 2026-12-08), so every one is expected unchanged, and the
+test asserts the values rather than assuming it.
+**The rest** (parsed-only, kinds, confusion, "not enough information" recall, jointly parsed) are proved on
+constructed arms whose answers are known: for example, an arm that is `ok` on half the judgments and `cut off` on the
+rest, whose parsed-only accuracy and failure rate follow from the construction.
+
+## 7. Cost and time (`instrument/costs.py`)
+
+`07` §8, as pure functions of numbers handed to them, so `instrument/` reads no price file and no run record:
+- **Cost per judgment and per 1,000 judgments** from each call's billed usage (input, output, cache read and cache
+  write tokens; thinking is in output) at a given price per million (`Decimal`), at the Batch price and the standard
+  price, divided by N. Cache tokens are priced at the input price, as `run/spend.py` does. **The two must agree:** a
+  test charges the same usages through both and compares to the cent fraction (the test may import both; the
+  instrument may not import `run/`).
+- **Time:** for a local arm, seconds per judgment and per call, with the one-time model load reported apart; for a
+  Claude arm, the batch's total turnaround only, never a per-call time (`07` §8, last item).
+- Arm 5's one-time costs are separate inputs, never spread per judgment.
+
+Proved on constructed usages and times; nothing real is costed in this phase.
+
+## 8. The interval code (`instrument/intervals.py`)
+
+**The re-draws** (`07` §7.1): the patients sorted by ID; `random.Random(20261202)`; for each of **10,000** re-draws,
+53 draws of `rng.randrange(53)`, with replacement. **One set of re-draws serves every figure and every arm**, so
+every paired comparison uses the same draws by construction. Each re-draw sums, over the drawn patients (a patient
+drawn twice counts twice), the per-patient counts each figure needs, and computes the figure as a ratio of those sums
+(the ratio estimator: total correct over total judgments in the re-drawn set, not the mean of patients' accuracies).
+
+**The percentile interval:** the 10,000 values sorted; the endpoint at probability p is the linear interpolation at
+position p × 9,999 (Hyndman and Fan's type 7, numpy's default). 95% uses p = 0.025 and 0.975. The primary comparisons'
+98.3% is **exactly 1 - 0.05/3**, so p = 0.05/6 and 1 - 0.05/6 (§16, choice 5).
+
+**A re-draw where a figure's denominator is zero** (an arm that never says "excluded", for its precision) is D6.
+
+**Fixed against drift:** the generator's output is pinned by a test that hashes the first 100 re-draws' patient
+indices; a Python change that alters `randrange` fails it loudly (Python is pinned to 3.13 already).
+
+**The tolerance check** (scope finding 2, DoD 3; D2). The planning figure, **0.834 to 0.907** on GPT-4's saved
+answers, was measured 2026-12-02 by code that left no script. The check: this code's 95% interval on GPT-4's 1,015
+judgments (the set that day's figure was most likely measured on; the 1,013 figure is recorded beside it) must have
+**each endpoint within 0.003 of the planning value**. The number is set here, before the code exists and before any
+interval has been computed (§2). Why 0.003: an endpoint from 10,000 re-draws carries a Monte Carlo error of about
+0.0005 (the 2.5th percentile's standard error, at the interval's measured spread); two independent implementations
+then differ by about 0.0007, plus up to 0.0005 from the planning figure's rounding. 0.003 is over three times that,
+and still small enough to catch a real difference of method, such as averaging patients' accuracies instead of
+pooling judgments, which is what a miss would most likely mean. **A miss is investigated and recorded; the seed and
+the code are never changed until the figure agrees.** Once it passes, this code's figure is the reference, and the
+planning figure is kept beside it.
+
+**The paired form:** for two arms on the same judgments, the difference of their figures in each re-draw; the
+interval as above. Two identical arms give a difference of exactly 0.0 in every re-draw (the same arithmetic on the
+same counts), so a zero-width interval at 0 (`07` §6.4 item 5).
+
+## 9. The comparisons (`instrument/comparisons.py`)
+
+- **Primary** (`07` §7.2): **P1** open base vs Haiku 5.5, **P2** open fine-tuned vs open base, **P3** Opus 5.5 vs
+  Haiku 5.5, named by arm IDs in one constant. Each: the paired difference in points, its 98.3% interval, and **the
+  wording, chosen by code: "distinguishable on this benchmark" if the interval excludes zero, otherwise "not
+  distinguishable on this benchmark"**, the only two strings either can produce. Zero inside or on the interval's
+  edge is "not distinguishable". P2 is computed only if arm 5 is present (it may not ship).
+- **Secondary, descriptive, 95%:** every other pair; each arm against GPT-4's saved answers on the same N, **carrying
+  §2.1's caveat as a field of the comparison** (`gpt4_anchoring: true`), so no writer can lose it; the teacher against
+  the student. No secondary gets a "distinguishable" wording.
+- **Jointly parsed accuracy** for each primary pair (§6).
+- **The smallest detectable difference** (`07` §7.2; D5): from the share of judgments where exactly one of the two arms
+  is correct (`d`), N and the clustering factor `k`: **(z for the 98.3% interval + z for 80% power) × √(k × d / N)**.
+  Before any run, with `07`'s assumptions (d = 10%, k = 3, N = 1,013): **5.6 points** (4.1 without the power term;
+  `07`'s "4-6" brackets both). After the runs, `d` is measured, and `k` is measured as the paired bootstrap's variance
+  over the variance independent judgments would give; both figures are published.
+
+**Tests on constructed arms whose differences are known:** two identical arms (0, zero width, "not distinguishable");
+on a made-up label set where every patient has a multiple of three judgments, an arm right on every judgment against
+one wrong on exactly a third of each patient's ("distinguishable", the difference exactly a third in every re-draw);
+an arm better by one judgment on the real 1,013 ("not distinguishable": the re-draws that miss that patient give 0); the
+smallest detectable difference before the run equals the 5.6 above to the decimal; the GPT-4 caveat field on every
+GPT-4 comparison and on no other.
+
+## 10. The memorization probe's rule (`instrument/memorization.py`; D7)
+
+`07` §11 fixes the probe (after the tag, open base model only, 10 SIGIR notes, the first half given, 50 tokens at
+temperature 0, a match at 10 or more words in a row) and leaves three details, which decide its result and so are
+frozen here:
+- **Which notes:** 10 of the 53 test patients, sampled from the sorted IDs with `random.Random(20261202)`, the
+  project's analysis seed.
+- **The first half:** the note's numbered sentences (Phase 2's test-set numbering), cut after the first sentence at
+  which the running character count reaches half the note's.
+- **The match:** words are maximal runs of letters and digits, compared lower-cased; **a continuation matches if it
+  shares a run of 10 or more consecutive words with the note's held-back half, anywhere in it.** The longest run for
+  each note is recorded too, as description.
+
+Tested on made-up notes only. **No test patient's note is read in this phase** (the probe runs in Phase 3).
+
+## 11. The results JSON and the page's data (`instrument/results.py`, `score.py`)
+
+**Schema v1** (`"schema": "nightingale-coxcomb/results/v1"`): the inputs' identities (the label file's revision and
+SHA-256, the exclusion list's version and SHA-256); **the SHA-256 of each instrument source file the figures come
+from** (D3); N; the excluded judgments with reasons; per arm, every §6 figure as `{count, of, value, interval}`, the
+confusion matrices and the kinds; the comparisons with their wording and caveat field; the smallest detectable
+difference before and after; the floor; GPT-4's re-score; and the memorization result when there is one. A test pins
+the key set, and a golden file built from a constructed arm is compared byte for byte.
+
+**Byte-deterministic on the same inputs** (scope amendment, Phase 6 item 1): keys sorted; two-space indent; UTF-8;
+one trailing newline; every float rounded to six places; no time, no path, no host, no commit. The seeded re-draws
+make the intervals identical run to run.
+
+**Two files are written now, both committed, both recomputed by `make check` and CI and compared byte for byte:**
+- `benchmark/results/reference-gpt4.json`: NIH's GPT-4 answers through the whole analysis (as the reference, never
+  an arm), on 1,013 and on 1,015. It proves the writer on real data and measures what Phase 6's re-scoring check will
+  cost in CI.
+- `web/src/data/page.json` (schema `nightingale-coxcomb/page/v1`): the page's figures only: 886 of 1,015, 0.873, its
+  interval, the published 0.873 beside it, the re-score on 1,013, the label file's revision and SHA-256, and the
+  instrument hashes. It sits inside `web/`, so a deploy from `web/` carries it (the scope doc's last known risk).
+
+**Targets:** `make score` writes both; `make score-check` (in `make check`) writes them to a temporary folder and fails
+on any byte that differs from the committed copy, naming the file and the first differing line. **Its runtime in CI
+is recorded** at step 5 (Phase 6 needs it).
+
+## 12. The page (`web/`)
+
+### 12.1 What it shows
+
+Plain and unstyled beyond legibility (`planning/06` §8.3): browser fonts, no colors of its own, one column. In this
+order, every sentence his (§12.3):
+1. **What this is:** a build in progress of an independent project.
+2. **The figure:** GPT-4, as NIH published it, agreed with the physicians' consensus on **886 of 1,015** judgments,
+   **87.3%** (its interval), on written case descriptions of adult patients (`06` §5). The numbers are slots filled
+   from `page.json`, never typed into a sentence, so his words cannot drift from the scorer.
+3. **`07` §2.1's caveat**, beside it: the physicians labeled with GPT-4's answers in front of them.
+4. **The notice, as far as it applies** (scope finding 5): information to discuss with the care team, not advice or a
+   decision; not tested on children's medical records. **The independence line:** not affiliated with or endorsed by
+   NIH, NCI or ClinicalTrials.gov; no logos.
+5. **NIH's citation** (quoted, from `docs/DATA-LICENSES.md`), a link to the repository, and **the commit the page was
+   built from** (§12.5).
+
+### 12.2 The files
+
+- `package.json` (exact versions, §2; `engines.node` `>=22.13.0 <23` as Horizon Compact's), `package-lock.json`,
+  `tsconfig.json` (Horizon Compact's strict set), `vite.config.ts`, `index.html` (`<meta name="robots"
+  content="noindex">`, the title "Nightingale Coxcomb", no favicon), `src/main.tsx`, `src/App.tsx`, `src/copy.json` and
+  `src/copy.ts` (its typed reader), `src/data/page.json`, the tests, `scripts/check-dist.mjs`, `vercel.json`.
+- **`npm run check`**: `prettier --check .`, `tsc --noEmit`, `vitest run`, `vite build`, `node scripts/check-dist.mjs`.
+  **`make web-check`** runs it; `make check` runs `web-check`; `make install` adds `npm --prefix web ci`.
+
+### 12.3 The copy file and his words
+
+`web/src/copy.json`, **keyed by page** (scope amendment, Phase 6 item 3), so Phase 6 grows it rather than replaces it:
+
+```json
+{ "pages": { "skeleton": { "entries": [
+  { "key": "what-this-is", "voice": "own", "text": "[his: ...]" },
+  { "key": "figure", "voice": "own", "text": "[his: ... {correct} of {n} ... {percent} ({interval}) ...]",
+    "slots": ["correct", "n", "percent", "interval"] },
+  { "key": "citation", "voice": "quoted", "source": "NCBI's TrialGPT README at 1b3242c", "text": "Qiao Jin, ..." }
+] } } }
+```
+
+- **`voice`** is `own` (the site speaking) or `quoted` (with a required `source`): what the word check reads (scope
+  amendment, Phase 6 item 2).
+- **A test fails while any `[his:` placeholder remains**, Horizon Compact's rule, so the page commit cannot land
+  without his words. **A second test fails if a `figure` entry lacks any of its slots,** or if the rendered page does
+  not show the count, the percent and the interval together (`06` §11 item 4).
+- **His, to write:** what-this-is (one or two sentences); the figure sentence, around its four slots; the caveat; the
+  notice and the independence line. **Claude drafts only labels** ("Source code", "Built from commit", "Citation"),
+  each listed for his approval at step 6, and the citation is NIH's text. **Wording flags for his drafts** (`06` §4.1,
+  §4.3; flagged here so nothing is a surprise at review): the interval needs a plain gloss at first use (for example
+  "a range the true figure likely falls in"); "accuracy" is allowed but "as accurate as a doctor" and any physician
+  comparison beyond `06` §5's template are not; "trial" at first mention is "clinical trial"; "adult patients" is
+  required by the template; "excluded", "eligible" and "matches" never appear in the site's voice.
+
+### 12.4 The word check (`wording.py`; scope decision 2, Phase 5 decision 4)
+
+- **Over any sequence of `(text, voice, where)`**, so Phase 5 calls it on stories and explanations and Phase 6 on the
+  whole site. `quoted` text is skipped; `own` text is checked.
+- **The terms:** `06` §4.1's never column as patterns with word boundaries, case folded: eligible, qualifies, can
+  join, can enroll, disqualified, ruled out, excluded, matches you / your child with trials, finds trials for you,
+  cure, breakthrough, promising, hope, fight, battle, warrior, beat, AI doctor, as accurate as a doctor, validated,
+  arm or arms; and **"trial" alone at its first mention on a page** (the first `trial` or `trials` in the page's own
+  voice, in reading order, must be "clinical trial(s)"). The context-dependent rows ("excluded as a verdict", "hope as
+  a promise") are matched whatever the context, and an entry may carry an `allow` line with a term and a reason,
+  printed on every run, as Horizon Compact's name guard did.
+- **Tests:** every term caught; quoted text skipped; the first-mention rule both ways; `allow` honoured and
+  printed. **A pytest test runs it over `web/src/copy.json`**, so `make check` fails on a never word in his copy, and a
+  Vitest test checks that the page renders the entries in the file's order (so "first mention" means what a reader
+  sees first).
+
+### 12.5 The commit, `noindex`, and the built files
+
+- **The commit:** `vite.config.ts` reads `git rev-parse HEAD` and `git status --porcelain` at build time and defines
+  two constants; the page shows the commit, linked to it on GitHub, and says so if the tree was not clean. A deploy is
+  refused from a dirty tree (§12.7).
+- **`noindex` twice:** the meta tag in `index.html`, and `X-Robots-Tag: noindex` in `web/vercel.json`'s headers.
+  **The same headers carry a content security policy** (`default-src 'none'; script-src 'self'; style-src 'self';
+  img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`), `X-Content-Type-Options: nosniff`
+  and `Referrer-Policy: no-referrer`, as Horizon Compact's; `npm run preview` serves the same policy, so a violation
+  shows locally.
+- **`check-dist.mjs`** fails on: no robots meta with `noindex` in `dist/index.html`; any script, stylesheet, font or
+  image from another host (a link a reader clicks is allowed; a request the page makes is not); an inline script, a
+  `<style>` element or a `style` attribute; JavaScript over 100 KB gzipped; any `[his:` left in the built files.
+- **`vercel.json`** also states `framework: "vite"`, `buildCommand: "npm run build"`, `outputDirectory: "dist"`, so the
+  build does not depend on what Phase 0's placeholder left in the project's dashboard settings.
+
+### 12.6 Accessibility, and CI
+
+- **`axe-core` in Vitest (jsdom), no violations**, as Horizon Compact's; plus a heading order test (one `h1`, no
+  skipped level) and every link's text non-empty. *Named limit:* axe cannot measure color contrast in jsdom. The page
+  sets no colors, so its contrast is the browser's default text on its default background, AA by construction; the
+  review step checks it at 200% zoom, in light and dark modes, with the browser's own audit.
+- **CI** (`.github/workflows/ci.yml`): `actions/setup-node@v7` with Node 22.20.0 and npm's cache keyed on
+  `web/package-lock.json`; `npm --prefix web ci`; **`actions/cache@v6` on `benchmark/inputs/raw/hf-labels/`, keyed on
+  the manifest's hash**; then `python -m nightingale_coxcomb.fetch fetch --only hf-criterion-labels`, which verifies the
+  cached file's checksum or downloads the 176 KB file and checks it (scope Delivers 8). **`fetch --only <id>`** is new
+  (a repeatable option; an unknown ID is an error). `tests/inputs.py`'s `require` stops skipping in CI for the inputs
+  CI fetches (one constant, `IN_CI`), so the known-answer tests **run** there, and a missing label file fails CI
+  rather than skipping.
+
+### 12.7 The deploy (scope decision 1; D4)
+
+1. **Once:** `vercel link` from `web/` to the existing `nightingale-coxcomb` project (writes `web/.vercel/`, which git
+   ignores), then `vercel pull --yes --environment=production`.
+2. **`make deploy-check`** (no network but the Vercel build's own): the tree is clean; `HEAD` equals `origin/main`, so
+   the commit on the page exists on GitHub; `npx vercel@68.6.0 build --prod` from `web/`; then it checks
+   `.vercel/output`: the robots meta in the static `index.html`, and `X-Robots-Tag: noindex` and the content security
+   policy in `config.json`'s routes. It prints the deploy command and stops.
+3. **His command, typed:** `npx vercel@68.6.0 deploy --prebuilt --prod` from `web/`.
+4. **The live check:** the response headers of `https://nightingale-coxcomb.vercel.app` carry `x-robots-tag:
+   noindex`; the page shows the commit just deployed; the placeholder is gone. Recorded in
+   `evidence/phase-1.5/deploy.md`.
+
+## 13. Definition of done, and the proof of each
+
+| # | Scope doc item | Proof |
+|---|---|---|
+| 1 | CI re-scores GPT-4 to 886 of 1,015, 0.899 and 0.859, and checks ruling-out recall 28 of 33, precision 28 of 42, evidence precision 1.000 on 405 | the known-answer tests, run (not skipped) in CI; the run's ID |
+| 2 | `07` §6.4 items 1, 2, 3 and 5 in CI; every other figure tested on constructed arms, the wording and the schema included | the tests (§5, §6, §9, §11) |
+| 3 | The interval reproduces 0.834 to 0.907 within its tolerance; its own figure recorded | the tolerance test; `evidence/phase-1.5/known-answers.md` |
+| 4 | The committed JSON matches what the scorer produces, in CI | `make score-check`, in CI |
+| 5 | The live page as Delivers 9, every sentence his, `noindex` in the built files and the live response, the placeholder gone | `check-dist.mjs`; `make deploy-check`; `evidence/phase-1.5/deploy.md` |
+| 6 | The word check and the accessibility test pass | the tests |
+| 7 | `make check` and CI green, `web-check` included; the root under its cap | CI's run on the closing commit; `make root-check` |
+| 8 | The explanation of how a score is checked exists; $0 spent | `docs/score-checking-explained.md`; `make ledger-check` unchanged |
+
+## 14. Order of work
+
+| Step | What | Who | Commit |
+|---|---|---|---|
+| 0 **[done 2026-12-08 ~2:35 AM: all seven as recommended]** | He reads this doc and takes D1-D7. The `runs-check` fix and the KNOWN-GAPS entries of 2026-12-08 (uncommitted) ride with C1 | him | C1 |
+| 1 **[done 2026-12-08: Opus; §14a]** | `uv add pyarrow==26.0.1`, `uv.lock`; the `mypy` override; the architecture rules (§3); `fetch --only`; `tests/inputs.py`'s `IN_CI`; CI's label fetch and cache (no Node yet) | Claude (Sonnet, from a `scratch/` prompt) | C1 |
+| 2 | `labels.py`, `exclusions-v1.toml` and `exclusions.py`, `predictions.py`, `scorer.py`; the known-answer counts; `07` §6.4 items 1-3 | Sonnet; Opus reviews | C2 |
+| 3 | `intervals.py`, then **the tolerance check, run once by Opus with him told the result first**; `comparisons.py`; item 5; the evidence file | Opus (the check), Sonnet (the rest) | C3 |
+| 4 | `analysis.py`, `costs.py`, `memorization.py`, `results.py`, `score.py`; the two committed JSON files; `make score`, `make score-check`; the CI runtime | Sonnet; Opus reviews | C4 |
+| 5 | `web/` (§12.2-12.6), `make web-check`, `make install`'s npm step, CI's Node steps; `wording.py` and its tests; the copy file with placeholders | Sonnet; Opus reviews | C5 (with step 6) |
+| 6 | **His words** into `copy.json`; the drafted labels approved; Claude reads every sentence against `06` and flags; the review at phone and desktop widths, light and dark, 200% zoom | him; Claude flags | C5 |
+| 7 | `vercel link`, `vercel pull`; `make deploy-check`; **his deploy command**; the live check | him, Claude reading | C6 |
+| 8 | `docs/score-checking-explained.md`, with a short check; version `0.1.5`; `ROADMAP.md`, `KNOWN-GAPS.md`; the DoD audit | Claude; he answers the check | C6 |
+
+**The commits are his**, each after `make check` passes, `phase 1.5: ...`. The exact files in each are listed when it
+is ready. **Steps 2-4 do not wait on his words, and his words do not wait on steps 2-4**: he can write while the
+analysis is built. Against the calendar: 4 to 6 days were planned (`calendar-check.md`), closing in week 2 (12/14-12/20)
+before Phase 2's code. Phase 1 closed on week 1's first day, so a close around 12/12-12/14 keeps the plan's margin.
+
+### 14a. As built (newest last)
+
+**Step 1, 2026-12-08 ~2:50 AM (Opus, in session; no Sonnet prompt, it was small).** Built as the table says:
+- **`pyarrow==26.0.1`** in `pyproject.toml` and `uv.lock`; a `mypy` override beside nltk's; the architecture test
+  gains `test_only_the_label_reader_imports_pyarrow` by a dated note (it passes on zero importers until step 2).
+- **`fetch --only <id>`**, repeatable, fetch mode only (`check --only` is a usage error, exit 2); an ID not in the
+  manifest downloads nothing and exits 2; a present file is verified, never trusted. 6 tests.
+- **`tests/inputs.py`'s `IN_CI`** (`hf-criterion-labels`): `require` now skips in CI only when a test needs an input
+  outside it. **`tests/test_ci_inputs.py`** (5 tests) keeps the workflow's `--only` IDs equal to `IN_CI`, checks the
+  fetch comes before `make check`, and pins both sides of the skip rule.
+- **CI:** `actions/cache@v6` on `benchmark/inputs/raw/hf-labels`, keyed on the manifest's hash, then `fetch --only
+  hf-criterion-labels`, before `make check`. No test needs the label file yet, so the first CI run proves the fetch
+  and the cache only; step 2's known-answer tests are the first to use it.
+- **Mutation checks, by hand, each restored and re-run green:** (a) the `--only` filter removed failed
+  `test_only_fetches_the_named_inputs_and_nothing_else`; (b) `require` skipping in CI whatever it is asked for
+  **at first made `test_in_ci_..._fails_if_one_is_missing` skip, not fail** (`pytest.skip` escapes
+  `pytest.raises`); the test now turns a skip into a failure, and the mutation fails it.
+- `make check` exit 0, **886 passed** (874 before; 12 added). The CI command run locally: `1 files (--only), all
+  checksums match`.
+
+## 15. Decisions for him
+
+Recommendations are Claude's; each decision is his. **All seven DECIDED 2026-12-08 (his): (a), as recommended.**
+
+- **D1. The parquet library.**
+  - (a) **Recommended: `pyarrow` 26.0.1.** It is the reference implementation (the file was written by Arrow's own C++
+    writer, 14.0.2), it has no runtime dependency, and its column projection is what makes "never decodes a note"
+    true. Its size, 52.5 MiB, costs a few seconds of CI install from uv's cache and nothing at runtime; its missing
+    types are one override and one module. It is the library Hugging Face's own tooling reads these files with.
+  - (b) `duckdb` 2.0.1: half the size, also projects columns, but reads the file through SQL, a second language in
+    the instrument, and a reader the file's writer was not tested against.
+  - (c) `polars` or `fastparquet`: no smaller in practice (polars' runtime is 49.7 MiB), and fastparquet brings pandas
+    and numpy.
+- **D2. The interval's tolerance.**
+  - (a) **Recommended: each endpoint within 0.003 of 0.834 and 0.907, on the 1,015 judgments**, the 1,013 figure
+    recorded beside it (§8 gives the reasoning). Tight enough to catch a difference of method, loose enough that two
+    honest implementations pass.
+  - (b) 0.005: passes more easily, and could hide a ratio-versus-mean difference.
+  - (c) 0.001: a real chance of failing on Monte Carlo noise alone, which would then be investigated for nothing.
+- **D3. What ties the public number to the code** (an amendment to scope Delivers 7, which says the JSON holds "the
+  commit that scored it").
+  - (a) **Recommended: the committed JSON holds the SHA-256 of every instrument file the figures come from, and of
+    the label file and the exclusion list; the page shows the commit it was built from.** A committed file cannot hold
+    its own commit (committing it changes the commit), and CI's byte comparison would fail on every later commit.
+    The hashes tie the number to the exact code, and a stale file fails CI.
+  - (b) The JSON holds the commit, and CI ignores that one field when comparing. The comparison is no longer byte for
+    byte, and Phase 6 builds on it.
+- **D4. How the deploy is built.**
+  - (a) **Recommended: built on the laptop with `vercel build --prod` from a clean tree whose `HEAD` is pushed, then
+    `vercel deploy --prebuilt --prod`.** What is uploaded is exactly what `make deploy-check` inspected; the commit
+    comes from git; no source is built on Vercel's side.
+  - (b) `vercel deploy --prod` with Vercel building the uploaded folder: one command, but the uploaded folder carries
+    no `.git`, so the commit must be passed in by hand, and the bytes served are not the bytes checked.
+- **D5. The smallest detectable difference, as a formula** (`07` §7.2 gives the estimate, not the formula).
+  - (a) **Recommended: at 80% power,** (z at the 98.3% level + z at 80% power) × √(k × d / N), with d the share of
+    judgments where exactly one arm is right: 5.6 points before any run. It answers the question the methods page
+    asks: how large a difference this benchmark would usually catch.
+  - (b) Without the power term: 4.1 points before any run. It is the difference that would just reach the line if it
+    were the true one, and such a difference is missed about half the time, so it overstates the benchmark.
+- **D6. A re-draw in which a figure's denominator is zero** (an arm that never says "excluded", for ruling-out
+  precision; only small figures are at risk: the 33 ruling-out labels sit on 22 patients).
+  - (a) **Recommended: that re-draw is left out of that figure only, the number left out is published beside the
+    interval, and if more than 5% of re-draws (500) are left out, no interval is published for that figure, only its
+    count.** A figure with a zero denominator on the real data is published as "none predicted", never as 0 or 1.
+  - (b) Count such a re-draw as 0. It drags the interval down by a choice of convention, not by the data.
+- **D7. The memorization probe's three details** (§10).
+  - (a) **Recommended: seed 20261202; the first half cut at the sentence where half the note's characters are
+    reached; a match is 10 or more consecutive words shared with the held-back half anywhere in it, words compared
+    lower-cased.** "Anywhere" catches a model that recalls the note from a slightly different point, which is still
+    recall.
+  - (b) The same, but the run must start at the first word of the held-back half: stricter, and a model that recalls
+    the note one sentence off would count as no match.
+
+**His words, to write rather than decide:** §12.3's list.
+
+## 16. Smaller choices made in this doc (any of them his to overrule)
+
+1. **Vitest 4.1.12 with jsdom 29.1.1**, Horizon Compact's proven pair with `axe-core`, over Vitest 5.1.1, which passes
+   the 14-day rule only since 2026-12-02; the page needs nothing in 5.
+2. **The word check in Python**, over a JSON copy file both languages read, because Phase 5 runs it over Python-side
+   records; the copy file is JSON rather than Horizon Compact's `copy.ts` for the same reason.
+3. **Evidence precision and recall pooled over sentences**, not averaged over rows: `07` §2.1's 1.000 is the same
+   either way, and pooling has no row with an undefined value (a row where the arm cited nothing).
+4. **The ratio estimator** in every re-draw (§8), which is how accuracy over N is defined.
+5. **98.3% as exactly 1 - 0.05/3** (Bonferroni over the three primary comparisons, as `07` §7.2 says in words).
+6. **GPT-4's answers committed as a reference results file**, so the writer and Phase 6's re-scoring check are
+   proved on real data before any arm exists.
+7. **An `ok` label outside its set is an error in the scorer**, not a wrong answer (§5).
+8. **The deploy pins the Vercel CLI Phase 0 used**, 68.6.0, though the 14-day rule does not reach a tool run by `npx`.
+
+## 17. Deliberately not in this phase
+
+Everything in the scope doc's "Explicitly not in this phase", and also:
+- **Alignment and the two other narrow readers** (criterion texts; numbered notes): Phase 2.
+- **Building predictions from real replies end to end** (reply → parse → align → `Prediction`): Phase 2 joins them;
+  this phase supplies `from_answer` and takes the ID as given.
+- **Any test patient's note**, any arm's reply, any model call; the probe's run (Phase 3).
+- **The visual design, fonts, colors, the dark palette's choice:** Phase 6. The page is unstyled.
+- **The lock's own file and which hashes it holds:** Phase 2.5 (with the `uv.lock` note in §3).
+
+## 18. What is uncertain, named
+
+- **Which N the planning interval was measured on.** Probably 1,015 (the exclusions were proposed the same day). The
+  check runs on 1,015 and records 1,013; the two differ by far less than the tolerance, but which one the planning
+  figure is cannot be known now.
+- **Whether `vercel build` carries `vercel.json`'s headers into `.vercel/output/config.json`.** Vercel's docs say the
+  prebuilt output is the deployment; the header path is checked by `make deploy-check` before the upload and by the
+  live response after, so a miss is caught before anyone could find the page indexed.
+- **The bootstrap's runtime in pure Python** across every figure and arm: estimated about a second per arm; measured
+  at step 4. If it is slow, the per-patient sums are computed once per arm, which the design already does.
+- **Hugging Face's download in CI**: the cache makes it rare; a failed download fails CI loudly (no skip).
+- *Not uncertain after all, recorded so it is not re-asked:* **the 28-of-42 precision's definition.** "Of the rules it
+  called 'excluded' or 'not included', how many the physicians gave that same label" (§6) and "how many the physicians
+  gave any ruling-out label" coincide, because each label belongs to one rule kind: an arm's labels are held to their
+  kind by the parser, and GPT-4's are in their kinds' sets on every row (§2).
+
+## Sources checked live 2026-12-08
+
+PyPI's JSON API for `pyarrow`, `duckdb`, `polars`, `polars-runtime-32` and `fastparquet`; the npm registry's release
+times for every `web/` package and the Vercel CLI; the GitHub API for `actions/setup-node`, `actions/cache` and
+`actions/checkout` releases and tags; Vercel's CLI docs through Context7 (`/websites/vercel`); the pinned label file's
+schema and aggregate counts (§2); Horizon Compact's Phase 1.5 IMPLEMENTATION doc (§2, §8, §9, §11, §12, §13), its
+`web/package.json`, `vite.config.ts`, `tsconfig.json`, `src/copy.test.ts` and `scripts/check-dist.mjs`.

@@ -20,7 +20,8 @@ model.
 Modes (``python -m nightingale_coxcomb.fetch <mode>``):
 
 - ``fetch``: verify what is present, download what is missing (``make fetch``; the one target that uses the
-  network).
+  network). ``--only <id>`` (repeatable; *added 2026-12-08, Phase 1.5*) limits it to the named inputs, so CI
+  fetches the 176 KB label file and nothing else; an ID not in the manifest is an error.
 - ``check``: the manifest is well formed and pinned (``make manifest-check``; offline, never downloads).
 
 Exit codes: 0 every file matches, or the manifest is good; 1 a check failed; 2 the fetch could not run (a
@@ -292,12 +293,21 @@ def read_verified(file_id: str, manifest: Path = MANIFEST, raw: Path = RAW) -> t
     return body, entry
 
 
-def run_fetch(manifest: Path, raw: Path, opener: Opener = _urlopen) -> int:
+def run_fetch(
+    manifest: Path, raw: Path, opener: Opener = _urlopen, only: Sequence[str] = ()
+) -> int:
     try:
         entries = load_manifest(manifest)
     except ManifestError as error:
         print(f"fetch COULD NOT RUN: the manifest is bad: {error}", file=sys.stderr)
         return EXIT_ERROR
+    if only:
+        known = {entry.id for entry in entries}
+        unknown = sorted(set(only) - known)
+        if unknown:
+            print(f"fetch COULD NOT RUN: no input with id {unknown} in {manifest}", file=sys.stderr)
+            return EXIT_ERROR
+        entries = [entry for entry in entries if entry.id in set(only)]
     counts = {"ok": 0, "downloaded": 0}
     for entry in entries:
         try:
@@ -312,7 +322,7 @@ def run_fetch(manifest: Path, raw: Path, opener: Opener = _urlopen) -> int:
         counts[outcome] += 1
         print(f"  {outcome:<10} {entry.dest} ({entry.bytes:,} bytes)")
     print(
-        f"fetch: {len(entries)} files, all checksums match "
+        f"fetch: {len(entries)} files{' (--only)' if only else ''}, all checksums match "
         f"({counts['downloaded']} downloaded, {counts['ok']} already present)"
     )
     return EXIT_OK
@@ -337,10 +347,19 @@ def main(argv: Sequence[str] | None = None, opener: Opener = _urlopen) -> int:
     parser.add_argument("mode", choices=["fetch", "check"])
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument("--raw", type=Path, default=RAW)
+    parser.add_argument(
+        "--only",
+        action="append",
+        default=[],
+        metavar="ID",
+        help="fetch only this input (repeatable); fetch mode only",
+    )
     args = parser.parse_args(argv)
     if args.mode == "check":
+        if args.only:
+            parser.error("--only applies to fetch mode only")
         return run_check(args.manifest)
-    return run_fetch(args.manifest, args.raw, opener)
+    return run_fetch(args.manifest, args.raw, opener, args.only)
 
 
 if __name__ == "__main__":

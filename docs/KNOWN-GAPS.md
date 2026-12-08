@@ -2,7 +2,37 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-07 ~4:56 PM (PHASE 1 CLOSED, v0.1.0; PHASE 1.5 NEXT)
+## START HERE — where things stood, 2026-12-08 ~2:55 AM (PHASE 1.5 APPROVED, STEP 1 BUILT; STEP 2 NEXT)
+
+> **Phase 1 is closed, all nine DoD items verified:** item 7's CI run on the closing commit `a3e8fcd` read green
+> (run 47939975410, 2026-12-08). Spent: $0.02 by the ledger.
+>
+> **`docs/local-inference-explained.md`'s four-question check, worked through with him 2026-12-08 ~2:15 AM:** he had
+> the core of Q1 (prompt plus reply over the window), Q3 (a later Ollama could differ; it is not pinned) and Q4
+> (temperature 0; repeatable is not right). Q2 (what quantization changes, the letters of `Q4_K_M`) was mostly
+> taught, not answered; the seed in Q4 was filled in. Revisit Q2 when Phase 2's export quantizes the real model.
+> **Loose end for Phase 2's bake-off:** 3.4 GB over 4,326,350,848 weights is about 6.3 bits a weight, against the
+> explainer's 4.9 (a figure from Llama 3.1 8B, not this model); the explainer does not say why. Not chased: read
+> the chosen model's GGUF metadata (its tensor types) in Phase 2 and correct the explainer if it misleads.
+>
+> **Closing-commit finding (b) fixed, 2026-12-08:** `runs-check`'s working-tree check now runs `git diff
+> --no-renames --diff-filter=DMT --name-only HEAD`, so a staged new record passes `make check` before its commit.
+> `--no-renames` is there too: without it an uncommitted `git mv` of a record showed only the new name, and the filter
+> alone would have passed it. Two tests added (a staged new record passes; a staged rename fails), both shown failing
+> on the old code first. Finding (a) was fixed at the closing commit.
+>
+> **Carried, his decisions, none blocking Phase 1.5:** unchanged from the block below, items (1)-(4).
+>
+> **Next: Phase 1.5 `score-and-publish`** (v0.1.5). **Its IMPLEMENTATION doc is APPROVED, 2026-12-08 ~2:35 AM
+> (his, D1-D7 all as recommended; `docs/phases/phase-1.5-score-and-publish-IMPLEMENTATION.md`). Step 1 is built
+> (pyarrow, `fetch --only`, CI's label-file fetch; its §14a), in his C1 with the `runs-check` fix above. Next: step 2,
+> the label reader, exclusions, predictions and the scorer with the known-answer counts** (Sonnet from a `scratch/`
+> prompt, Opus reviews). **Read C1's CI run first:** it is the first to fetch the label file on GitHub. Writing the
+> doc reproduced every planning figure from the label columns by an independent scratch script (§2; 28 of 42
+> ruling-out precision confirmed) and ran no bootstrap, so the interval's tolerance (D2) was set blind. Calendar: week 1 (12/07-12/13) planned Phase 1 then 1.5; Phase 1 closed on day one, so the
+> build is **ahead of plan**. Re-plan Thursday 2026-12-17; v1.0 about Sunday 2027-01-17.
+
+## 2026-12-07 ~4:56 PM — Phase 1 closed (the START HERE block as it stood)
 
 > **Phase 1 is closed** (on his closing commit, which holds steps 9-12): **all nine DoD items met**
 > (`docs/phases/phase-1-walking-skeleton-IMPLEMENTATION.md` §12a; item 7's CI run to be read on that commit). One TREC

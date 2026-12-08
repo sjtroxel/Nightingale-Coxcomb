@@ -6,8 +6,11 @@ Records are write-once on disk (``run/store.py``); this is the same rule held in
 - **History:** ``git log --no-renames --diff-filter=DMT --name-only --format= -- benchmark/runs/``. Any path
   it lists is a failure. ``--no-renames`` makes a rename show as a deletion, which it is for a write-once
   record.
-- **Working tree:** ``git diff --name-only HEAD -- benchmark/runs/`` (staged or not). Any path is a failure:
-  a tracked record that differs from ``HEAD``. New, untracked records are fine: adding is what a run does.
+- **Working tree:** ``git diff --no-renames --diff-filter=DMT --name-only HEAD -- benchmark/runs/`` (staged or
+  not). Any path is a failure: a committed record modified, deleted or retyped since ``HEAD``. New records,
+  untracked or staged, are fine: adding is what a run does (without the filter a staged addition failed
+  ``make check`` until committed; found and fixed 2026-12-08). ``--no-renames`` as above: an uncommitted
+  ``git mv`` of a record is its deletion.
 
 A repository with no commits passes. Exit codes, as ``ledger.py``'s: 0 passed, 1 failed, 2 could not run.
 Standard library only.
@@ -62,7 +65,9 @@ def check(cwd: Path) -> tuple[int, list[str]]:
         raise GitError(f"git log failed: {out.strip()}")
     in_history = _lines(out)
 
-    code, out = _git(["diff", "--name-only", "HEAD", "--", RUNS], cwd)
+    code, out = _git(
+        ["diff", "--no-renames", "--diff-filter=DMT", "--name-only", "HEAD", "--", RUNS], cwd
+    )
     if code != 0:
         raise GitError(f"git diff failed: {out.strip()}")
     in_tree = _lines(out)

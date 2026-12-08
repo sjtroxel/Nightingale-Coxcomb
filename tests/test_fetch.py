@@ -463,6 +463,78 @@ def test_main_fetch_mode_uses_its_arguments(setup: tuple[Path, Path]) -> None:
     assert leftovers(raw) == ["nih-github/q.jsonl"]
 
 
+# --- fetching named inputs only (added 2026-12-08, Phase 1.5: CI fetches the label file alone) --------
+
+
+def test_only_fetches_the_named_inputs_and_nothing_else(
+    setup: tuple[Path, Path], capsys: pytest.CaptureFixture[str]
+) -> None:
+    manifest, raw = setup
+    queries = gh_entry("dataset/q.jsonl", QUERIES)
+    labels = hf_entry("data/l.parquet", LABELS)
+    write_manifest(manifest, [queries, labels])
+    # The other URL is not served: asking for it would fail the test.
+    net = FakeNet({HF + "data/l.parquet": LABELS})
+    argv = ["fetch", "--manifest", str(manifest), "--raw", str(raw), "--only", labels["id"]]
+    assert fetch.main(argv, net) == 0
+    assert leftovers(raw) == ["hf-labels/data/l.parquet"]
+    assert [url for url, _ in net.calls] == [HF + "data/l.parquet"]
+    out, _ = assert_never_printed(capsys)
+    assert "1 files (--only), all checksums match (1 downloaded, 0 already present)" in out
+
+
+def test_only_still_verifies_a_present_file(setup: tuple[Path, Path]) -> None:
+    """A cached file (CI's actions/cache) is checked, never trusted: an altered one fails by name."""
+    manifest, raw = setup
+    labels = hf_entry("data/l.parquet", LABELS)
+    write_manifest(manifest, [labels])
+    (raw / "hf-labels/data").mkdir(parents=True)
+    (raw / "hf-labels/data/l.parquet").write_bytes(LABELS[:-1] + b"?")
+    assert fetch.run_fetch(manifest, raw, FakeNet({}), [labels["id"]]) == fetch.EXIT_MISMATCH
+    (raw / "hf-labels/data/l.parquet").write_bytes(LABELS)
+    net = FakeNet({})
+    assert fetch.run_fetch(manifest, raw, net, [labels["id"]]) == fetch.EXIT_OK
+    assert net.calls == []
+
+
+def test_only_is_repeatable(setup: tuple[Path, Path]) -> None:
+    manifest, raw = setup
+    queries = gh_entry("dataset/q.jsonl", QUERIES)
+    labels = hf_entry("data/l.parquet", LABELS)
+    write_manifest(manifest, [queries, labels])
+    net = FakeNet({GH + "dataset/q.jsonl": QUERIES, HF + "data/l.parquet": LABELS})
+    argv = ["fetch", "--manifest", str(manifest), "--raw", str(raw)]
+    assert fetch.main([*argv, "--only", labels["id"], "--only", queries["id"]], net) == 0
+    assert leftovers(raw) == ["hf-labels/data/l.parquet", "nih-github/dataset/q.jsonl"]
+
+
+def test_only_with_an_unknown_id_downloads_nothing_and_exits_2(
+    setup: tuple[Path, Path], capsys: pytest.CaptureFixture[str]
+) -> None:
+    manifest, raw = setup
+    labels = hf_entry("data/l.parquet", LABELS)
+    write_manifest(manifest, [labels])
+    net = FakeNet({HF + "data/l.parquet": LABELS})
+    assert fetch.run_fetch(manifest, raw, net, [labels["id"], "not-there"]) == fetch.EXIT_ERROR
+    assert net.calls == []
+    assert "not-there" in capsys.readouterr().err
+
+
+def test_only_is_refused_in_check_mode(setup: tuple[Path, Path]) -> None:
+    manifest, _ = setup
+    write_manifest(manifest, [gh_entry("q.jsonl", QUERIES)])
+    with pytest.raises(SystemExit) as stopped:
+        fetch.main(["check", "--manifest", str(manifest), "--only", "x"])
+    assert stopped.value.code == 2
+
+
+def test_the_ci_label_file_id_is_in_the_real_manifest() -> None:
+    """CI's `fetch --only hf-criterion-labels` names a real entry (the workflow and tests/inputs.py use
+    it)."""
+    ids = {entry.id for entry in fetch.load_manifest(ROOT / fetch.MANIFEST)}
+    assert "hf-criterion-labels" in ids
+
+
 # --- reading a verified input (added 2026-12-07, Phase 1) ---------------------------
 
 
