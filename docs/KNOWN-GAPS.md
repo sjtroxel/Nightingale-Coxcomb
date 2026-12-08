@@ -2,7 +2,7 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-08 ~2:55 AM (PHASE 1.5 APPROVED, STEP 1 BUILT; STEP 2 NEXT)
+## START HERE — where things stood, 2026-12-08 ~9:40 AM (PHASE 1.5 STEP 2 BUILT AND REVIEWED; HIS C2 NEXT)
 
 > **Phase 1 is closed, all nine DoD items verified:** item 7's CI run on the closing commit `a3e8fcd` read green
 > (run 47939975410, 2026-12-08). Spent: $0.02 by the ledger.
@@ -27,7 +27,12 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > (his, D1-D7 all as recommended; `docs/phases/phase-1.5-score-and-publish-IMPLEMENTATION.md`). Step 1 is built
 > (pyarrow, `fetch --only`, CI's label-file fetch; its §14a), in his C1 with the `runs-check` fix above. Next: step 2,
 > the label reader, exclusions, predictions and the scorer with the known-answer counts** (Sonnet from a `scratch/`
-> prompt, Opus reviews). **Read C1's CI run first:** it is the first to fetch the label file on GitHub. Writing the
+> prompt, Opus reviews). *Updated 2026-12-08 ~9:15 AM:* C1 is `c412431`, pushed; its CI run 48022305725 is green
+> (its fetch step's log was not readable through `gh`, so only the pass is seen, not the step's output). Step 2's
+> prompt is `scratch/p1.5-s2-labels-scorer-prompt.md`, handed to Sonnet. *Updated ~9:40 AM:* **step 2 built (Sonnet) and reviewed (Opus);
+> `make check` 1,094 passed.** The known answers reproduce through the phase's own code: 886 of 1,015, 320 of 356, 566
+> of 659, 884 of 1,013, the floor 656. One fix at review (`COLUMNS` is eight names, not nine: the doc's miscount;
+> §14a). **Next: his commit C2, then step 3** (intervals; the tolerance check is run by Opus, him told first). Writing the
 > doc reproduced every planning figure from the label columns by an independent scratch script (§2; 28 of 42
 > ruling-out precision confirmed) and ran no bootstrap, so the interval's tolerance (D2) was set blind. Calendar: week 1 (12/07-12/13) planned Phase 1 then 1.5; Phase 1 closed on day one, so the
 > build is **ahead of plan**. Re-plan Thursday 2026-12-17; v1.0 about Sunday 2027-01-17.

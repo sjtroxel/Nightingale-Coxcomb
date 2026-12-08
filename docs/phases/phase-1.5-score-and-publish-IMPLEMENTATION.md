@@ -84,7 +84,7 @@ own code match these):
 ```
 src/nightingale_coxcomb/
     instrument/                   Phase 2.5's lock hashes this folder; new files only, nothing of Phase 1's changes
-        labels.py                 the label reader: pyarrow, nine named columns, never `note` (§4.1)
+        labels.py                 the label reader: pyarrow, eight named columns, never `note` (§4.1)
         exclusions.py             reads benchmark/exclusions/exclusions-v<n>.toml, applies it (§4.2)
         predictions.py            Prediction; built from a parsed criterion answer (§4.3)
         scorer.py                 one prediction per judgment -> correct or a failure kind (§5)
@@ -123,7 +123,8 @@ decides a figure is frozen by the lock, and the lock hashes this folder. `score.
 
 - **Reads verified bytes:** `fetch.read_verified("hf-criterion-labels")`, the Phase 1 pattern, so the bytes parsed
   are the bytes hashed. They are opened in memory (`pyarrow.BufferReader`); nothing is unpacked to disk.
-- **Reads nine named columns and no other:** `annotation_id`, `patient_id`, `trial_id`, `criterion_type`,
+- **Reads eight named columns and no other** (*corrected 2026-12-08 at the step 2 review: this line said nine;
+  the file has 14 columns, eight read and six never*)**:** `annotation_id`, `patient_id`, `trial_id`, `criterion_type`,
   `expert_eligibility`, `expert_sentences`, `gpt4_eligibility`, `gpt4_sentences`, and none of `note`,
   `criterion_text`, `trial_title`, `gpt4_explanation`, `explanation_correctness` or `training`. The list is one
   constant, `COLUMNS`.
@@ -133,11 +134,22 @@ decides a figure is frozen by the lock, and the lock hashes this folder. `score.
 - **Checks what it reads and refuses anything else:** unique IDs; a kind of `inclusion` or `exclusion`; each label
   in its kind's four, compared exactly (no normalizing an answer key); the sentence columns as JSON lists of
   non-negative integers. One malformed row stops the read, naming the row's ID and field, never its text.
-- **Tests:** `COLUMNS` holds exactly those nine; `read_table` is called with `columns=COLUMNS` (a recording stand-in);
+- **Tests:** `COLUMNS` holds exactly those eight; `read_table` is called with `columns=COLUMNS` (a recording stand-in);
   the result's schema names are exactly `COLUMNS`; a small parquet fixture built in the test, whose `note` column
   holds a sentinel string, comes back with the sentinel nowhere in the result; the refusals, one per field. **Phase 2's
   two narrow readers** (criterion texts for the label-blind alignment tool; the numbered notes for the test-set
   builder) follow the same pattern, each with its own constant and test (scope amendment item 2).
+- *As built 2026-12-08 (step 2):* **one value, two functions.** `parse_labels(body, read_table=pq.read_table)` and
+  `load_labels(manifest, raw, read_table)` (which reads through `fetch.read_verified`, then parses those same bytes)
+  both return `Labels(judgments, gpt4, sha256)`: the answer key and GPT-4's answers as `ok` `Prediction`s in the same
+  row order, and the SHA-256 of the bytes parsed. The seam is the `read_table` argument, so a test passes a recording
+  wrapper. **Installed pyarrow 26.0.1:** `read_table(source, *, columns=None, ...)` takes a **list or dict** for
+  `columns` (a tuple raises `ValueError`), so the call is `columns=list(COLUMNS)`; `BufferReader(obj)` takes bytes.
+  Added to the refusals above: a table whose column names are not exactly `COLUMNS` (the second line of defence if
+  `columns=` is ever dropped: all 14 columns would come back and be refused), an empty file, an empty `patient_id` or
+  `trial_id`, an `annotation_id` that is not an integer (a `bool` is not), and any pyarrow, key, value or OS error at
+  the edge, turned into a `LabelFileError` that names no value. No error message carries a cell's text: it names the
+  row's `annotation_id` (or its row position when the ID itself is bad) and the field.
 
 ### 4.2 The exclusion list (`benchmark/exclusions/exclusions-v1.toml`, `instrument/exclusions.py`)
 
@@ -157,6 +169,16 @@ alignment review's rows), and its SHA-256 goes into every results file. **Applyi
 in the label file, or whose patient or trial does not match that row**, so a typo cannot exclude the wrong judgment.
 It returns the kept judgments and the excluded ones, with their reasons, for the results JSON (`07` §13).
 
+*As built 2026-12-08 (step 2):* **both rows confirmed against the label file's `annotation_id`, `patient_id` and
+`trial_id` columns alone:** 883 is `sigir-201519` with `NCT02213809`; 886 is `sigir-201519` with `NCT00806091`.
+`load_exclusions(path)` reads the bytes once and hashes and parses those bytes; the default path is the relative
+`benchmark/exclusions/exclusions-v1.toml`, as `fetch.MANIFEST` is. The reader also refuses a list with no
+`[[exclude]]` entry, a `version` that is not a positive integer, an unknown top-level key and an empty string field.
+`apply(judgments, exclusions)` returns `Applied(kept, excluded, version, sha256)`, with `excluded` a tuple of
+`ExcludedJudgment(judgment, reason, source)`; it refuses judgments that repeat an ID as well as the three cases above.
+A duplicate entry is refused in `apply`, not at parse time. The reason for 886 reads "the criterion text is the single
+word 'none': not a rule a model can judge" (this doc had only the first half).
+
 ### 4.3 Predictions (`instrument/predictions.py`)
 
 `Prediction(annotation_id, outcome, label, sentences)`:
@@ -172,6 +194,15 @@ becomes `None`, which counts as citing nothing in the evidence figures and chang
 criterion number belong to which `annotation_id` is alignment, and alignment is Phase 2's;** this function takes the
 ID as given.
 
+*As built 2026-12-08 (step 2):* **what `raw` is for an `ok` answer** (`parser._read_label`): a list of exactly three
+whose third element is a string, so the second element always exists for anything the parser produces. `from_answer`
+still does not rely on it: a `raw` that is not a list, or has fewer than two elements, reads as `None` sentences
+with the label kept. The second element must be a **list** (not a tuple or string) of non-negative integers, none a
+`bool` or a float, or it reads as `None`; an empty list is a real, empty citation `()`. The constructor refuses, in
+addition to label-iff-`ok`: an unknown outcome, a non-integer ID, and **sentences on a non-`ok` outcome**. An `ok`
+answer with no label (hand-built; the parser cannot make one) raises `PredictionError`. `is_sentence_ids` is shared
+with the label reader, so the file's lists and an arm's lists pass one test.
+
 ## 5. The scorer (`instrument/scorer.py`)
 
 `score(judgments, predictions)` returns, for each judgment, **correct** or **wrong with its kind**: a prediction that
@@ -185,6 +216,15 @@ is `ok` with a label different from the consensus is wrong as `wrong label`, and
   rather than counted. NIH's GPT-4 labels are all in their sets (§2).
 - **Correct** is exact equality with the consensus label (both already normalized: the parser's, and the file's
   checked form). `07` §6.1 items 2-3.
+
+*As built 2026-12-08 (step 2):* `score(judgments, predictions)` returns `tuple[Scored, ...]`, one
+`Scored(judgment, prediction, verdict)` per judgment **in the judgments' order** whatever the predictions' order.
+`Verdict` is the eight kinds: `correct`, `wrong label`, and the six failure kinds. It also refuses two judgments with
+one ID. Its errors name up to ten IDs, sorted, and no text. `summarize(results, kind=None)` returns
+`Summary(n, counts)` (every kind present, zeros included; construction refuses counts that do not cover the kinds or
+do not add up to `n`), over all results or over one rule kind; `Summary.correct` is the count. No figure is built
+beyond those counts. The `ok` label check is exact set membership, so a label the parser would have normalized
+(`"Included"`) reaching the scorer is a `ScoringError` like any other outside label.
 
 **The known-answer checks** (scope Delivers 4), as tests that read the pinned file and **run in CI** (§12.6):
 **886 of 1,015 = 0.873; 320 of 356 = 0.899; 566 of 659 = 0.859; 884 of 1,013** (GPT-4's re-score after the two
@@ -473,7 +513,7 @@ order, every sentence his (§12.3):
 |---|---|---|---|
 | 0 **[done 2026-12-08 ~2:35 AM: all seven as recommended]** | He reads this doc and takes D1-D7. The `runs-check` fix and the KNOWN-GAPS entries of 2026-12-08 (uncommitted) ride with C1 | him | C1 |
 | 1 **[done 2026-12-08: Opus; §14a]** | `uv add pyarrow==26.0.1`, `uv.lock`; the `mypy` override; the architecture rules (§3); `fetch --only`; `tests/inputs.py`'s `IN_CI`; CI's label fetch and cache (no Node yet) | Claude (Sonnet, from a `scratch/` prompt) | C1 |
-| 2 | `labels.py`, `exclusions-v1.toml` and `exclusions.py`, `predictions.py`, `scorer.py`; the known-answer counts; `07` §6.4 items 1-3 | Sonnet; Opus reviews | C2 |
+| 2 **[done 2026-12-08: Sonnet; Opus reviewed; §14a]** | `labels.py`, `exclusions-v1.toml` and `exclusions.py`, `predictions.py`, `scorer.py`; the known-answer counts; `07` §6.4 items 1-3 | Sonnet; Opus reviews | C2 |
 | 3 | `intervals.py`, then **the tolerance check, run once by Opus with him told the result first**; `comparisons.py`; item 5; the evidence file | Opus (the check), Sonnet (the rest) | C3 |
 | 4 | `analysis.py`, `costs.py`, `memorization.py`, `results.py`, `score.py`; the two committed JSON files; `make score`, `make score-check`; the CI runtime | Sonnet; Opus reviews | C4 |
 | 5 | `web/` (§12.2-12.6), `make web-check`, `make install`'s npm step, CI's Node steps; `wording.py` and its tests; the copy file with placeholders | Sonnet; Opus reviews | C5 (with step 6) |
@@ -505,6 +545,51 @@ before Phase 2's code. Phase 1 closed on week 1's first day, so a close around 1
   `pytest.raises`); the test now turns a skip into a failure, and the mutation fails it.
 - `make check` exit 0, **886 passed** (874 before; 12 added). The CI command run locally: `1 files (--only), all
   checksums match`.
+
+**Step 2, 2026-12-08 (Sonnet, from `scratch/p1.5-s2-labels-scorer-prompt.md`; Opus review pending).** Built, and
+nothing of Phase 1's `instrument/` changed (`parser.py`, `request_builder.py`, `request_body.py` and `sentences.py`
+are untouched):
+- **`instrument/labels.py`** (the only pyarrow importer; the architecture test now bites on one importer),
+  **`instrument/exclusions.py`** with `benchmark/exclusions/exclusions-v1.toml`, **`instrument/predictions.py`** and
+  **`instrument/scorer.py`**; the as-built notes are in §4.1-§4.3 and §5. No bootstrap or interval was built or run,
+  and no evidence file was created (the tolerance check and `known-answers.md` are step 3's).
+- **Choices this doc did not make:** `parse_labels` and `load_labels` return one `Labels` value rather than two
+  functions; the extra refusals listed in §4.1 (an empty file, an empty patient or trial ID, a column-name check as
+  the second guard behind `columns=`); `columns=list(COLUMNS)` because pyarrow 26.0.1 refuses a tuple; a list of no
+  `[[exclude]]` entries is refused; a non-`ok` `Prediction` may not carry sentences; `Scored` and `Summary` shapes (§5);
+  duplicate sentence IDs and unsorted sentence lists in the file are not refused (the doc did not ask).
+- **Confirmed from the label file's ID columns only:** 883 is `sigir-201519` / `NCT02213809`; 886 is `sigir-201519` /
+  `NCT00806091`; both as §4.2 had them. The known counts reproduced through the phase's own code before any test was
+  written: 886 of 1,015; 320 of 356; 566 of 659; 884 of 1,013; 53 patients.
+- **Tests added: 208** (`make check` **1,094 passed**, from 886): `test_labels.py` 79 (the reader, on a parquet
+  fixture whose `note` and `criterion_text` hold a sentinel), `test_exclusions.py` 30, `test_predictions.py` 57,
+  `test_scorer.py` 29 (`07` §6.4 items 1-3 on a made-up set of three patients, 18 judgments, counted by hand, floor
+  9, GPT-4's made-up answers 14 right), `test_known_answers.py` 13 (the same items and NIH's figures on the real file;
+  run under `CI=1` to confirm they run and do not skip). Shared builders: `tests/label_fixtures.py`.
+- **Mutation checks, by hand, each restored and re-run green** (failures counted over the five new test files):
+  (1) `read_table` without `columns=`: **85 failed**, among them `test_read_table_is_asked_for_exactly_the_eight_columns`
+  and `test_the_sentinel_comes_back_nowhere` (the schema check refuses the 14-column table, so every reader test
+  and every real-file test fails with it); (2) a missing prediction scored as `no reply`: **2 failed**,
+  `test_a_judgment_with_no_prediction_is_refused` and `test_a_refusal_scores_nothing`; (3) labels normalized before
+  checking: **10 failed**, all of `test_a_label_that_differs_only_in_case_or_spacing_is_refused`; (4) `apply` ignoring
+  a patient mismatch: **1 failed**, `test_a_wrong_patient_is_refused`; (5) an `ok` label outside its set counted as
+  `wrong label`: **6 failed**, `test_an_ok_label_outside_its_kinds_four_is_refused` and the five cases of
+  `test_a_label_the_parser_would_have_normalized_is_still_outside_the_set_here`; (6) the exclusion list not applied:
+  **10 failed**, among them `test_gpt4_after_the_two_exclusions_is_884_of_1013`. Every mutation was caught by a test
+  written for it; none needed a new test added afterwards.
+- **`make check` exit 0, 1,094 passed** (886 before; 208 added); ruff, mypy strict and the pre-commit hooks pass
+  on the new files; the root is 14 of 16.
+- **Opus review, 2026-12-08 ~9:40 AM.** Read all five modules, the five test files and the fixtures; `make check`
+  re-run (exit 0, 1,094 passed) and `test_known_answers.py` under `CI=1` (13 ran, none skipped). **One fix:**
+  `COLUMNS` holds **eight** names, not nine (the file's 14 are eight read and six never); the miscount was this doc's
+  (§3, §4.1) and the step's prompt, and the build carried it into `labels.py`'s docstrings and two error messages, and
+  into test names and a `NINE` constant. All corrected to eight; no behaviour changed. **One extra mutation:** the
+  consensus and GPT-4 label columns read swapped. Accuracy is symmetric under that swap, so the 886, 320, 566 and 884
+  tests cannot see it; it fails 23 tests, among them `test_a_good_file_comes_back_as_plain_records` and, on the real
+  file, the floor test (656). **Checked and kept as built:** 886's reason text matches `07` §4 ("Neither is a rule a
+  model can judge"); a non-`ok` prediction carries no sentences, so an `invalid label` answer's citations count as
+  none in the evidence figures, which are descriptive only (`07` §2.1); `Judgment` checks nothing at construction
+  (only the reader, which checks every field, and tests build one); the relative default paths follow `fetch`'s.
 
 ## 15. Decisions for him
 

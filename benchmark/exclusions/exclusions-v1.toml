@@ -1,0 +1,20 @@
+# The exclusion list, first version (docs/planning/07 §4; Phase 1.5 IMPLEMENTATION doc §4.2).
+# Judgments that are not rules a model can judge, left out of every arm's score and of GPT-4's re-score.
+# Never edited in place: a change is exclusions-v2.toml. Its SHA-256 goes into every results file.
+# Each row's patient and trial are checked against the label file's own ID columns when the list is applied.
+
+version = 1
+
+[[exclude]]
+annotation_id = 883
+patient_id = "sigir-201519"
+trial_id = "NCT02213809"
+reason = "the criterion text is empty: not a rule a model can judge"
+source = "planning/07 §4; decided 2026-12-02 (his), §15 item 2"
+
+[[exclude]]
+annotation_id = 886
+patient_id = "sigir-201519"
+trial_id = "NCT00806091"
+reason = "the criterion text is the single word 'none': not a rule a model can judge"
+source = "planning/07 §4; decided 2026-12-02 (his), §15 item 2"
