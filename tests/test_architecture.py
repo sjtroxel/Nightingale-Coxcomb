@@ -19,6 +19,19 @@ installed.
 *Changed 2026-12-08 (Phase 1.5 IMPLEMENTATION doc §3):* ``pyarrow`` arrives for the label reader, and only
 ``instrument/labels.py`` may import it. The library ships no types, so it sits behind one typed edge that
 hands back plain Python values, and nothing else in the package can come to depend on it.
+
+*Changed 2026-12-08 (Phase 1.5 step 4a):* the interval and analysis code join the standard-library-only
+list: ``instrument/intervals.py``, ``instrument/comparisons.py``, ``instrument/analysis.py``,
+``instrument/costs.py`` and ``instrument/memorization.py``. The first two had said "standard library only" in
+their docstrings since step 3 without the list naming them, so nothing enforced it. Phase 2.5's lock freezes
+this arithmetic, and it must not come to depend on an installed library whose update could change a published
+interval or figure.
+
+*Changed 2026-12-08 (Phase 1.5 step 4b):* ``instrument/results.py`` (the shape every published figure is
+written in) and ``score.py`` (the two make targets) join the standard-library-only list, and ``score.py``
+gets a rule of its own: it imports ``instrument/`` and ``fetch`` and nothing else of the package, never
+``run/`` (IMPLEMENTATION doc §3). The rule reads the imported *names* as well as the module, so ``from
+nightingale_coxcomb import run`` is seen, which ``imports()`` alone reports only as ``nightingale_coxcomb``.
 """
 
 from __future__ import annotations
@@ -39,6 +52,13 @@ STDLIB_ONLY = (
     "ledger.py",
     "doctor.py",
     "run/runs_check.py",
+    "instrument/intervals.py",
+    "instrument/comparisons.py",
+    "instrument/analysis.py",
+    "instrument/costs.py",
+    "instrument/memorization.py",
+    "instrument/results.py",
+    "score.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py"}
@@ -111,6 +131,153 @@ def test_the_instrument_never_imports_run_code() -> None:
             if module == "nightingale_coxcomb.run" or module.startswith("nightingale_coxcomb.run."):
                 offenders.append(f"{relative}:{line} {module}")
     assert not offenders, f"instrument/ imports run/: {offenders}"
+
+
+# What instrument/ may import of this package: itself, and fetch (labels.py and others read a pinned file
+# through ``fetch.read_verified``). Phase 2.5's lock freezes instrument/; nothing outside these two may come
+# to change what it computes.
+INSTRUMENT_MAY_IMPORT = {"instrument", "fetch"}
+
+
+def package_names(source: str, package_parts: tuple[str, ...] = ()) -> list[tuple[int, str]]:
+    """``imports()``, plus each name of ``from nightingale_coxcomb import x`` as ``nightingale_coxcomb.x``.
+
+    ``imports()`` reports that spelling as the bare package, which names no part of it, so a rule on
+    ``imports()`` alone would not see ``from nightingale_coxcomb import run``.
+    """
+    found = imports(source, package_parts)
+    for node in ast.walk(ast.parse(source)):
+        if (
+            isinstance(node, ast.ImportFrom)
+            and node.level == 0
+            and node.module == "nightingale_coxcomb"
+        ):
+            found += [(node.lineno, f"nightingale_coxcomb.{alias.name}") for alias in node.names]
+    return found
+
+
+def outside(names: list[tuple[int, str]], allowed: set[str]) -> list[tuple[int, str]]:
+    """The package imports in ``names`` whose first segment below the package is not in ``allowed``."""
+    return [
+        (line, name)
+        for line, name in names
+        if name.split(".")[0] == "nightingale_coxcomb"
+        and len(name.split(".")) > 1
+        and name.split(".")[1] not in allowed
+    ]
+
+
+def test_the_instrument_imports_only_the_instrument_and_fetch() -> None:
+    """*Added at Opus's step 4b review, 2026-12-08:* the rule above, on ``imports()`` alone, did not see
+    ``from nightingale_coxcomb import run`` (step 4b's noticed item). This one does, and is narrower: not only
+    never ``run/``, but nothing of the package except ``instrument/`` and ``fetch``."""
+    offenders = [
+        f"{path.relative_to(PACKAGE).as_posix()}:{line} {name}"
+        for path in _modules()
+        if path.relative_to(PACKAGE).as_posix().startswith("instrument/")
+        for line, name in outside(
+            package_names(path.read_text(encoding="utf-8"), _package_parts(path)),
+            INSTRUMENT_MAY_IMPORT,
+        )
+    ]
+    assert not offenders, f"instrument/ imports outside instrument/ and fetch: {offenders}"
+
+
+def test_the_instrument_import_rule_has_teeth() -> None:
+    """Every spelling, absolute and relative, as seen from a module in ``instrument/``."""
+    source = (
+        "import nightingale_coxcomb.run.store\n"
+        "from nightingale_coxcomb.run import store\n"
+        "from nightingale_coxcomb import run\n"
+        "from nightingale_coxcomb import fetch, ledger\n"
+        "from .. import run\n"
+        "from ..run import records\n"
+        "from . import scorer\n"
+        "from .labels import load_labels\n"
+        "from nightingale_coxcomb.instrument.results import serialize\n"
+        "from nightingale_coxcomb import fetch\n"
+        "import nightingale_coxcomb\n"
+        "import json\n"
+    )
+    parts = ("nightingale_coxcomb", "instrument")
+    assert sorted(outside(package_names(source, parts), INSTRUMENT_MAY_IMPORT)) == [
+        (1, "nightingale_coxcomb.run.store"),
+        (2, "nightingale_coxcomb.run"),
+        (3, "nightingale_coxcomb.run"),
+        (4, "nightingale_coxcomb.ledger"),
+        (5, "nightingale_coxcomb.run"),
+        (6, "nightingale_coxcomb.run"),
+    ]
+
+
+# What score.py may import of this package: fetch, and the instrument (IMPLEMENTATION doc §3).
+SCORE_MAY_IMPORT = {"fetch", "instrument"}
+
+
+def package_imports_outside(source: str, allowed: set[str]) -> list[tuple[int, str]]:
+    """(line, name) for each import of this package whose first segment below it is not in ``allowed``.
+
+    ``import nightingale_coxcomb.run.store``, ``from nightingale_coxcomb.run import store`` and
+    ``from nightingale_coxcomb import run`` all give ``run``. A relative import is read as made from a
+    module at the package root (``score.py``). Importing the package itself names no part of it.
+    """
+    found: list[tuple[int, str]] = []
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            names = [alias.name for alias in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            base = (
+                node.module or ""
+                if node.level == 0
+                else ".".join(("nightingale_coxcomb", *([node.module] if node.module else [])))
+            )
+            # `from nightingale_coxcomb import run` names `run` only in the aliases.
+            names = (
+                [f"{base}.{a.name}" for a in node.names]
+                if base == "nightingale_coxcomb"
+                else [base]
+            )
+        else:
+            continue
+        found += [
+            (node.lineno, name)
+            for name in names
+            if name.split(".")[0] == "nightingale_coxcomb"
+            and len(name.split(".")) > 1
+            and name.split(".")[1] not in allowed
+        ]
+    return found
+
+
+def test_score_imports_the_instrument_and_fetch_and_never_run_code() -> None:
+    source = (PACKAGE / "score.py").read_text(encoding="utf-8")
+    assert not package_imports_outside(source, SCORE_MAY_IMPORT), package_imports_outside(
+        source, SCORE_MAY_IMPORT
+    )
+
+
+def test_the_score_import_rule_has_teeth() -> None:
+    """Every spelling of an import of run code, or of any other part of the package, is seen."""
+    source = (
+        "import nightingale_coxcomb.run.store\n"
+        "from nightingale_coxcomb.run import store\n"
+        "from nightingale_coxcomb import run\n"
+        "from nightingale_coxcomb import fetch, ledger\n"
+        "from . import doctor\n"
+        "from .run import records\n"
+        "from nightingale_coxcomb.instrument.results import serialize\n"
+        "from nightingale_coxcomb import fetch\n"
+        "import nightingale_coxcomb\n"
+        "import json\n"
+    )
+    assert package_imports_outside(source, SCORE_MAY_IMPORT) == [
+        (1, "nightingale_coxcomb.run.store"),
+        (2, "nightingale_coxcomb.run"),
+        (3, "nightingale_coxcomb.run"),
+        (4, "nightingale_coxcomb.ledger"),
+        (5, "nightingale_coxcomb.doctor"),
+        (6, "nightingale_coxcomb.run"),
+    ]
 
 
 def test_only_the_backends_import_anthropic() -> None:

@@ -272,6 +272,25 @@ test asserts the values rather than assuming it.
 constructed arms whose answers are known: for example, an arm that is `ok` on half the judgments and `cut off` on the
 rest, whose parsed-only accuracy and failure rate follow from the construction.
 
+*As built 2026-12-08 (step 4a):* `analyse(scored, redraws)` returns one frozen `ArmFigures`: `n`, the proportions
+`accuracy`, `inclusion`, `exclusion`, `parsed_only`, `nei_recall`, `ruling_out_recall`, `ruling_out_precision` (each
+an `Interval` at 95%), `rates` (an `Interval` for each of the seven kinds that are not `correct`, in `VERDICTS`
+order), `confusion` (a `ConfusionMatrix` per rule kind: counts only, with the fixed rows and columns) and
+`evidence` (`Evidence`: the row count, and precision and recall as `Interval`s, **an interval on a descriptive
+figure being this build's choice**, so the shape is the same as every other proportion). The shapes are frozen so a
+figure cannot be edited after it is made; `rates` and `confusion` are read-only mappings, and `ArmFigures` refuses
+a result in which `correct` and the seven rates do not add up to N, each over N. **One public `figure_counts`**
+builds every figure's per-patient `(numerator, denominator)` over **every** patient of the re-draws, by the names
+in `FIGURES`, and `analyse` builds its intervals from exactly that; accuracy over N is `comparisons.accuracy_counts`
+as it stands, and every other figure goes through one private builder, `_pooled`, which refuses a judgment whose
+patient is not among the re-draws. Evidence is counted as **sets** of sentence IDs (§16 choice 3 and the prompt), on
+the judgments whose consensus cites at least one; a `None` prediction cites none. The label order is one constant
+per kind (`LABEL_ORDER`) and the ruling-out label another (`RULING_OUT`); a test holds each order's set to
+`parser.LABELS[kind]`. `floor_predictions` is the instrument's own copy, a tuple of `ok` predictions with no
+sentences, held equal to the fixture's by test on the made-up set and on the real file. A zero denominator is
+"none predicted" (estimate `None`, left-out count carried), proved by an arm that never rules out and an arm that
+answers nothing. Known answers on both N: `evidence/phase-1.5/known-answers.md`.
+
 ## 7. Cost and time (`instrument/costs.py`)
 
 `07` §8, as pure functions of numbers handed to them, so `instrument/` reads no price file and no run record:
@@ -285,6 +304,23 @@ rest, whose parsed-only accuracy and failure rate follow from the construction.
 - Arm 5's one-time costs are separate inputs, never spread per judgment.
 
 Proved on constructed usages and times; nothing real is costed in this phase.
+
+*As built 2026-12-08 (step 4a):* the inputs are two frozen, self-refusing types, `Usage` (four token counts, each a
+non-negative `int`, never a `bool` or a float) and `Price` (a positive, finite `Decimal` per million for input and
+output; a float or an int is refused). `arm_cost(usages, price, n)` returns `Cost(total, per_judgment, per_1000,
+calls, n)`, all `Decimal` and unrounded; `claude_cost` returns `ClaudeCost(batch, standard)` from the same usages.
+Every operation runs in **one fixed `Context` of 50 digits**, never the ambient one (a test squeezes the ambient
+context to 5 digits and gets the identical result): the total is exact, and a division by `n` is the correctly
+rounded quotient at 50 digits, per 1,000 computed from the total and not from the rounded per-judgment figure. The
+agreement test builds each usage as a saved reply's `usage`, reads it with `spend.billed_tokens` and prices it with
+`prices.cost`, and the totals are **exactly equal** (3 usages by hand, and 210 usages at three prices). Time for a
+local arm is `local_time(call_seconds, load_seconds, device, n)` returning `LocalTime` (total by `math.fsum`, so it
+does not depend on the order of the calls; per call; per judgment over `n`; the load beside them and in none of
+the three). **A Claude arm's time is `BatchTime`, one field, `batch_seconds`, a tuple of each batch's turnaround, on
+a slotted frozen class**, so no per-call or per-judgment figure can be read off it or hung on it; it has no sum
+either, because batches may overlap and a sum of turnarounds is not a duration (a choice this doc did not make).
+`OneTimeCosts` is a tuple of labelled `OneTimeCost` amounts (a zero is allowed, a repeated label is not) with a
+`total_usd` and no division.
 
 ## 8. The interval code (`instrument/intervals.py`)
 
@@ -411,6 +447,30 @@ frozen here:
 
 Tested on made-up notes only. **No test patient's note is read in this phase** (the probe runs in Phase 3).
 
+*As built 2026-12-08 (step 4a):* `probe_patients` refuses fewer than 10 IDs, a repeat, and an empty or non-string ID,
+and returns `random.Random(SEED).sample(sorted(ids), 10)` in sampled order (`SEED` imported from `intervals.py`).
+**Pinned on 53 constructed IDs `p00` to `p52`**: `p10, p39, p19, p00, p46, p08, p32, p15, p34, p45`, a value read off
+Python 3.13.14 and not worked out by hand (as step 3a's draw digest was). `split_note` returns the given and the held-back
+halves as tuples of the sentences' own texts, and raises `UnprobeableNote` (a `MemorizationError`) for fewer than
+two sentences, no characters, or a cut after the last sentence; each message says which, by counts, and carries no
+text. `words` cuts the maximal runs of letters and digits (`[^\W_]+`) **from the text as written and lower-cases each
+word afterwards**: the other order splits "\u0130stanbul" in two, because its lower case ends in a combining mark that
+is not a letter. `match_continuation` finds the longest run of consecutive words shared anywhere in the
+continuation and anywhere in the held-back half (dynamic programming, sentence boundaries ignored) and returns
+`MatchResult(longest_run, matches)`, which refuses a `matches` that is not `longest_run >= 10`. **The not-probed rule is
+`summarize_probe(sampled, results)`:** `results` maps each sampled patient to a `MatchResult` or `None` (not
+probed); it refuses a result for a patient that was not sampled and a sampled patient with no result, so no one can
+be swapped in; `ProbeSummary` reports `probed`, `matched` and `not_probed` (IDs, in sampled order), and a note not
+probed is in no other count. It has no "no match" count to put one in.
+
+*Changed at Opus's step 4a review, 2026-12-08 (his yes to both):* **(1) a held-back half of fewer than 10 words cannot
+be probed.** No continuation can share 10 words in a row with it, so the note would count as a no-match it could never
+have been anything but, which leans the probe toward "no contamination"; `split_note` raises `UnprobeableNote` for it
+(words counted by `words`, across the held-back sentences), and the summary reports it as not probed. **(2) Both texts
+are put in Unicode's composed form (NFC) before they are cut into words**, so an accented letter typed as a letter and
+a separate combining mark is the same word as its one-character form (step 4a's noticed item (b)). Neither is in `07`
+§11, which leaves these details to this section, so no planning patch.
+
 ## 11. The results JSON and the page's data (`instrument/results.py`, `score.py`)
 
 **Schema v1** (`"schema": "nightingale-coxcomb/results/v1"`): the inputs' identities (the label file's revision and
@@ -435,6 +495,42 @@ make the intervals identical run to run.
 **Targets:** `make score` writes both; `make score-check` (in `make check`) writes them to a temporary folder and fails
 on any byte that differs from the committed copy, naming the file and the first differing line. **Its runtime in CI
 is recorded** at step 5 (Phase 6 needs it).
+
+*As built 2026-12-08 (step 4b):* **`instrument/results.py`** is `serialize` (the one function both files go
+through), `results_bytes`, `reference_bytes` and `page_bytes`, over `Identities` (the label file's ID, revision and
+SHA-256, and the instrument hashes) and `ArmResult` (an `ArmFigures` with its optional `ClaudeCost`, `LocalTime` or
+`BatchTime`, and `OneTimeCosts`); the exclusion list's version and SHA-256 are read off the `Applied`, so they
+cannot disagree with it. It is pure: a test scans its imports for anything that reads a file, a clock or a host.
+**The converter** rounds every float to six places and writes `-0.0` as `0.0`, refuses NaN and infinity naming the
+key path, keeps a `bool` a `bool`, writes a `Decimal` as a string (a cost's `total` and a one-time amount exact with
+trailing zeros dropped, `per_judgment` and `per_1000` quantized to 10 places, `ROUND_HALF_EVEN`, under its own
+50-digit context), and refuses any type it does not know by name; exact types only, so an `IntEnum` or an
+`OrderedDict` is refused too. **Only `reference_bytes` can write `as_published`**: it is a keyword-only argument no
+other function has (a test reads the signatures), and it refuses figures that are not over every one of the label
+file's judgments. **Inner keys** (`snake_case` mirrors of the shapes' field names; the ones chosen here are marked
+*): a figure is `count`*, `of`*, `value`*, `interval` (`level`*, `low`, `high`, or `null`) and `left_out`; a paired
+figure is `numerator_a`, `denominator_a`, `numerator_b`, `denominator_b`, `value`*, `interval`, `left_out`; a result's
+`figures` has the `ArmFigures` fields by name (`rates` keyed by verdict, `confusion` keyed by kind as `rows`,
+`columns`, `cells`, `evidence` as `rows`, `precision`, `recall`); `cost` is `batch` and `standard`, each `total`,
+`per_judgment`, `per_1000`, `calls`, `n`; `time` is `{kind: "local", device, total_seconds, per_call_seconds,
+per_judgment_seconds, load_seconds, calls, n}` or `{kind: "batch", batch_seconds}` (`kind`*); `one_time_costs` is
+`items` (`label`, `usd`) and `total_usd`*; `comparisons` is `n`, `primaries` (`name`, `a`, `b`, `missing`, `result`
+with `comparison`, `wording`, `jointly_parsed` as `n`, `a`, `b`, and `detectable` as `d`, `k`, `with_power`,
+`line_only`), `secondaries` (`a`, `b`, `gpt4_anchoring`, `difference`), `teacher_rule` (`comparison`, `holds`) and
+`before_run`; `memorization` is `probed`, `matched`, `not_probed` and `entries` (`patient_id`, `probed`*,
+`longest_run`, `matches`); `as_published` is `n`, `figures`, `published` (`source`, `accuracy`, `inclusion`,
+`exclusion`: NIH's three published figures, constants with `planning/07 §1` named) and `matches_published`* (each
+figure's estimate rounded to three places equals the published one). The page is `schema`, `gpt4_all_judgments`*,
+`published_accuracy`, `gpt4_after_exclusions`*, `labels` (`revision`, `sha256`) and `instrument`. **`score.py`**
+builds both files from the real inputs (`Paths`, every default relative to the repo root, every one a parameter),
+`write` writes them and prints each path and its byte count, `check` builds the same bytes in memory and reports
+**every** file that is missing or differs (first differing line, "run `make score` and commit the result"), then
+prints the elapsed seconds. Exit codes: 0, 1 for any failure (a file that differs, or an input that is missing,
+mismatched or malformed: `make fetch` is named), 2 for a usage error. **The consequence, said once more:** any edit
+to any file in `instrument/` changes a hash, so `make check` fails until `make score` is run and the result
+committed. Verified and measured: §14a.
+
+*Changed at Opus's step 4b review, 2026-12-08 (his yes):* the writer also checks that what it is handed comes from **one scoring**, not merely that it names the same results: every comparison written (each computed primary, each secondary, the teacher rule's) must carry, as its two pooled counts, exactly the accuracy counts of the two results handed in (`compare` builds both from `accuracy_counts`), and the re-draws must be over exactly the kept judgments' patients. Before this, comparisons built from another scoring of the same arms at the same N would have been written beside figures they did not come from (the case is Phase 3's runner assembling results from records). 2 tests.
 
 ## 12. The page (`web/`)
 
@@ -568,7 +664,7 @@ order, every sentence his (§12.3):
 | 1 **[done 2026-12-08: Opus; §14a]** | `uv add pyarrow==26.0.1`, `uv.lock`; the `mypy` override; the architecture rules (§3); `fetch --only`; `tests/inputs.py`'s `IN_CI`; CI's label fetch and cache (no Node yet) | Claude (Sonnet, from a `scratch/` prompt) | C1 |
 | 2 **[done 2026-12-08: Sonnet; Opus reviewed; §14a]** | `labels.py`, `exclusions-v1.toml` and `exclusions.py`, `predictions.py`, `scorer.py`; the known-answer counts; `07` §6.4 items 1-3 | Sonnet; Opus reviews | C2 |
 | 3 **[done 2026-12-08: 3a and 3b, Sonnet; Opus reviewed both; §14a]** | `intervals.py`, then **the tolerance check, run once by Opus with him told the result first**; `comparisons.py`; item 5; the evidence file | Opus (the check), Sonnet (the rest) | C3 |
-| 4 | `analysis.py`, `costs.py`, `memorization.py`, `results.py`, `score.py`; the two committed JSON files; `make score`, `make score-check`; the CI runtime | Sonnet; Opus reviews | C4 |
+| 4 **[4a and 4b done 2026-12-08: Sonnet; Opus reviewed both, §14a; C4 his, one commit]** | `analysis.py`, `costs.py`, `memorization.py`, `results.py`, `score.py`; the two committed JSON files; `make score`, `make score-check`; the CI runtime | Sonnet; Opus reviews | C4 |
 | 5 | `web/` (§12.2-12.6), `make web-check`, `make install`'s npm step, CI's Node steps; `wording.py` and its tests; the copy file with placeholders | Sonnet; Opus reviews | C5 (with step 6) |
 | 6 | **His words** into `copy.json`; the drafted labels approved; Claude reads every sentence against `06` and flags; the review at phone and desktop widths, light and dark, 200% zoom | him; Claude flags | C5 |
 | 7 | `vercel link`, `vercel pull`; `make deploy-check`; **his deploy command**; the live check | him, Claude reading | C6 |
@@ -775,6 +871,270 @@ Mutations (1) and (8, `low >= 0`) re-run by Opus: caught, as reported; the modul
   it is not a bug. And a pair whose per-patient difference is the same in every re-draw gives `k = 0` and a smallest
   detectable difference of 0.0: possible on constructed sets only, but the methods page should not print "0.0
   points" without saying why, should it ever occur.
+
+**Step 4a, 2026-12-08 (Sonnet, from `scratch/p1.5-s4a-analysis-costs-probe-prompt.md`; Opus review pending).**
+`instrument/analysis.py`, `instrument/costs.py`, `instrument/memorization.py`, their three test files, one change to
+`tests/test_architecture.py`, and the evidence section; **no existing `instrument/` file changed** (`git status`: three
+new modules, three new test files, the architecture test, the evidence file and this doc). Standard library only, no
+network, no model call, no Anthropic key; no patient note read (the reader never decodes one, and `memorization.py` is
+tested on made-up notes only). 4b was not started.
+- **Built:** as §6, §7 and §10's as-built notes. Shapes: `ArmFigures`, `ConfusionMatrix`, `Evidence`; `Usage`, `Price`,
+  `Cost`, `ClaudeCost`, `LocalTime`, `BatchTime`, `OneTimeCost`, `OneTimeCosts`; `MatchResult`, `ProbeEntry`,
+  `ProbeSummary`. All frozen, each refusing at construction what makes no sense (the reason is in the docstrings: the
+  results writer, and Phase 2.5's lock, then cannot meet a value the code would not have made).
+- **The architecture-test gap Opus found, fixed.** `STDLIB_ONLY` now names `instrument/intervals.py`,
+  `instrument/comparisons.py` and the three new modules, with a dated paragraph in the test's docstring (*Changed
+  2026-12-08 (Phase 1.5 step 4a)*). **Shown failing:** a temporary `import numpy` after `from __future__ import
+  annotations` in each of the five, run against `test_the_guarded_modules_import_only_the_standard_library`, failed with
+  `non-standard-library imports in a standard-library-only module: ['instrument/<file>.py:<line> numpy']` for every
+  one; each file was restored (`git status` shows `intervals.py` and `comparisons.py` unmodified; the three new ones
+  restored by copy) and the test re-run green. `test_the_check_catches_third_party_imports` is untouched.
+- **Verified on the installed Python (3.13.14), not remembered:** `[^\W_]+` on Unicode text: `_`, `-`, `,`, `'` split
+  words ("don't" is `don`, `t`); accented letters do not ("caf\u00e9", "na\u00efve" are one word each); digits join
+  letters ("5mg" is one word); a CJK run is one word. **Lower-casing before cutting splits "\u0130stanbul"** (its lower
+  case is "i" plus a combining dot above, not a letter, so `\w` stops), cutting first and lower-casing each word does not:
+  that is the order built. `random.Random(20261202).sample(sorted(ids), 10)` for `p00` to `p52`: `p10, p39, p19, p00,
+  p46, p08, p32, p15, p34, p45`, and the unsorted list gives another ten. `Decimal`: `Context(prec=50).divide`,
+  `scaleb(-6, ctx)` is an exact division by a million, an ambient context of 5 digits changes nothing here, and a
+  comparison with a `NaN` raises `InvalidOperation` (so `is_finite` is checked first).
+- **Known answers through `analyse`** (`evidence/phase-1.5/known-answers.md`, which has every figure with its count,
+  denominator, estimate, 95% interval and left-out count, both confusion matrices, the floor and the runtime): **886 of
+  1,015 and 884 of 1,013; inclusion 320 of 356; exclusion 566 of 659 (564 of 657 on the 1,013); ruling-out recall 28 of 33
+  and precision 28 of 42; evidence precision 519 of 519 on 405 rows and recall 519 of 627, on both N**; "not enough
+  information" recall 255 of 293; the floor 656 of 1,013. The accuracy interval equals step 3's reference (0.834101 to
+  0.906578). **`analyse` runs in about 0.27 s on the 1,013** (five runs, 0.263 to 0.279 s; the re-draws, built once, take
+  about 0.1 s): well under §18's estimate of a second an arm.
+- **Choices the prompt did not make:** the figure shapes above, and `figure_counts` public beside `analyse` (so a test
+  reads exactly the mapping the intervals are built from); evidence precision and recall as `Interval`s (the prompt
+  said every proportion is one); `floor_predictions` returns a tuple; the cost arithmetic in a fixed 50-digit `Context`
+  (the prompt said "exact", and a division by `n` is not, so what is exact is the total); `n` must be above zero and an
+  arm needs at least one usage; **`BatchTime` has no total across batches** (batches may overlap, so a sum of
+  turnarounds is not a duration); seconds are floats, summed by `math.fsum`; `OneTimeCost` allows zero, refuses a repeated
+  label; `MatchResult` refuses a `matches` that is not `longest_run >= 10`; `summarize_probe` takes the sampled IDs and
+  refuses a result set that is not exactly those (a replacement patient is an error); the unprobeable-note messages
+  state counts only; `split_note` and `match_continuation` take sentence texts as sequences and refuse a bare `str`.
+- **Tests added: 127** (`make check` **1,363 passed**, from 1,236): `test_analysis.py` 39 (every figure by hand on the
+  made-up set; the copying arm, the half-and-half arm, the arm that never rules out, the one that rules out once, the one
+  that answers nothing; the evidence cases; the key set of every figure; every refusal; the floor; GPT-4 on the real file
+  at both N, run under `CI=1` to confirm none skips), `test_costs.py` 51 (by hand, the agreement test, every refusal),
+  `test_memorization.py` 37 (the pinned sample, the cuts, the words, the match, the summary).
+- **Mutation checks, by hand, each restored byte for byte and re-run green** (failures counted over the three new test
+  files): (1) the headline over parsed answers instead of N: **3 failed**, the one that matters being
+  `test_an_arm_ok_on_the_even_ids_and_cut_off_on_the_odd_ones` (GPT-4's real answers are all `ok`, where parsed-only and
+  N coincide, so only a constructed arm can see this one; the other two are the refusal tests, which see the changed
+  error type); (2) ruling-out precision's denominator as the consensus's: **5 failed**, among them
+  `test_gpt4s_known_answers_on_1015` (28 of 42 becomes 28 of 33) and the never-rules-out arm; (3) evidence over every
+  judgment: **2 failed**, `test_a_sentence_cited_twice_is_one_piece_of_evidence` and
+  `test_an_arm_citing_on_a_row_whose_consensus_cites_none_is_outside_both_figures`; (4) evidence by lists: **1
+  failed**, the sentence-cited-twice test; (5) a rate leaving out `wrong label`: **14 failed**; (6) a builder dropping
+  patients with none: **5 failed**, among them the three key-set tests and
+  `test_a_patient_with_none_of_a_figures_denominator_is_an_explicit_zero_zero`; (7) cache tokens not charged: **6
+  failed**, including both agreement tests; (8) per judgment over the calls: **4 failed**,
+  `test_per_judgment_is_over_the_judgments_not_the_calls` among them; (9) the match required to start at the held-back
+  half's first word (D7 (b)): **3 failed**, `test_a_run_that_starts_midway_through_the_held_back_half_matches` among them;
+  (10) words not lower-cased: **7 failed**; (11) the cut at `2 x running > total`: **1 failed**,
+  `test_a_sentence_that_lands_exactly_on_half_is_in_the_given_half`; (12) the probe sample from the unsorted IDs: **1
+  failed**, `test_the_sample_is_taken_from_the_sorted_ids_whatever_the_order_given` (the pinned-sample test cannot see it,
+  because `p00` to `p52` are already sorted; the shuffled input does). Every mutation was caught by a test written for
+  it; none needed one added afterwards, though the answers-nothing test was added for a case the prompt's list did not
+  name (an arm with no `ok` answer, where parsed-only accuracy is "none predicted"). (A first attempt at (1) did not
+  apply, because the formatter had rewrapped the line the script matched; it was rewritten and re-run, and the result
+  above is of the rewritten one.)
+- **`make check` exit 0, 1,363 passed** (1,236 before; 127 added); ruff, mypy strict and the hooks pass; the root is
+  14 of 16.
+- **Noticed, not fixed:** (a) **`dataclasses.asdict(figures)` raises `TypeError: cannot pickle 'mappingproxy' object`,
+  and so does `json.dumps(figures.rates)`**, because `rates` and `confusion` are read-only mappings (as `Summary.counts`
+  is). 4b's writer has to build its dicts by hand, which it must in any case (sorted keys, rounded floats, `None` as
+  `null`); if Opus would rather the shapes serialize on their own, `rates` and `confusion` become tuples of pairs, a
+  small change before the lock. (b) **A decomposed accent splits a word**: "na" + "e" + U+0308 + "ve" is `nae`, `ve`,
+  because a combining mark is not a letter to `\w`, so a continuation in decomposed form would not match the same text in
+  composed form. The rule as written (maximal runs of letters and digits) does this, and normalizing first would be a
+  new rule; clinical notes are overwhelmingly ASCII, so it is named here for Opus and him, not changed. (c) `analyse`
+  refuses re-draws with a patient who has no judgment (it reuses `accuracy_counts` as the prompt said), so it cannot run
+  on a subset of the patients without re-draws of the subset: fine for 53 of 53, and a thing for anyone who scores a part.
+  (d) A figure with zero counts (every failure kind on GPT-4) has a zero-width interval, `0.0` to `0.0`: true, and a page
+  should show "0 of 1,015" and not an interval. (e) A single-file `mypy tests/test_x.py` run writes a cache in which the
+  next whole-project `mypy` fails with "Module 'nightingale_coxcomb' has no attribute 'fetch'"; `mypy --no-incremental`
+  is clean. The project's own `make typecheck` was green throughout; this is only a trap for a hand-run single file.
+- **For 4b's writer:** the figure names are `analysis.FIGURES`; every proportion is an `Interval` (estimate, `low` and
+  `high` may each be `None`, and `left_out` always present), so the writer must carry `None` as `null` and the left-out
+  count beside every interval; `Cost`, `ClaudeCost` and `OneTimeCosts` are `Decimal` at 50 digits, so they must go out as
+  strings, rounded for display by the writer; `rates` and `confusion` are keyed by the verdict and by the kind, and want
+  sorting or a fixed order (`RATE_KINDS`, `KINDS`); `ProbeSummary`'s counts are properties, not fields, so a writer
+  reads `probed`, `matched` and `not_probed` by name; `ArmFigures` carries no arm ID (the writer attaches it).
+
+**Opus's review of step 4a, 2026-12-08 ~12:30 PM; two rule changes, his yes, ~12:37 PM.** `make check` re-run by
+Opus: exit 0, 1,363 passed. All three modules read in full against the prompt: every figure's denominator, the keying
+of every re-draws patient through `_pooled`, the ruling-out label held to the kind, evidence as sets, the floor's own
+copy; in `costs.py` the cache rule, `BatchTime`'s single field and `OneTimeCosts`' lack of division. **Four mutations
+of Opus's own, beyond the prompt's twelve:** ruling-out recall's numerator ignoring the kind, caught; the confusion
+matrix with consensus and answer swapped, caught; cache writes charged at the output price, caught (the agreement
+test); per 1,000 computed from the rounded per-judgment figure, **survived, and is equivalent at 50 digits** (no value
+changes), so no test was added. `src/` sets no `cache_control`, so the cache fields should be zero on every official
+reply and the cache rule should not come into play.
+- **Changed (his yes to both; §10's dated note):** (1) **a held-back half of fewer than `MATCH_WORDS` words is
+  unprobeable** (`split_note`, by `words`, across the held-back sentences); (2) **`words` normalizes to NFC first**
+  (4a's noticed item (b)). The cut tests' helper now builds sentences of one-letter words (`("x " * n)[:n]`, so `n`
+  characters are `ceil(n / 2)` words) and the cut tests' lengths are ten times the old ones, the same arithmetic; the
+  text-order test gained a fifth sentence so its held-back half is 11 words. **5 tests added** (the helper's own; the
+  9-word refusal and 10-word cut, across sentences too; the held-back words counted as the match counts them;
+  a decomposed accent as one word; a decomposed continuation matching a composed half), and a short-tail case added to
+  the no-text and which-case tests. **Shown failing first:** with the word-count check disabled, 3 failed (the new
+  refusal test, the which-case test, the no-text test); with NFC removed, 2 failed (the two decomposed tests); each
+  restored and re-run green.
+- **Carried to 4b, no change now:** the shapes stay as built (`rates` and `confusion` read-only mappings; the writer
+  builds its dicts by hand, as it must for sorted keys and rounding); a zero-count figure's 0-to-0 interval is shown on
+  a page as "0 of N"; evidence precision and recall are descriptive and never enter a comparison; `random.sample`'s
+  output is not promised across Python versions by its docs, and the pinned 53-ID test is the guard (`requires-python`
+  is `>=3.13,<3.14`). Noticed items (c) and (e) need nothing.
+- **His call, 2026-12-08 ~12:37 PM: 4a and 4b land as one commit, C4.**
+
+**Step 4b, 2026-12-08 (Sonnet, from `scratch/p1.5-s4b-results-score-prompt.md`; Opus review pending).** New:
+`instrument/results.py`, `score.py`, `tests/results_fixtures.py`, `tests/test_results.py`, `tests/test_score.py`, the two
+goldens in `tests/golden/`, and the two committed files `benchmark/results/reference-gpt4.json` and
+`web/src/data/page.json`. Changed: `Makefile` (`score`, `score-check`, the latter in `check` after `test`),
+`tests/test_architecture.py`. **No existing `instrument/` file changed**, 4a's three included. Baseline confirmed
+first: `make check` **1,368 passed**, exit 0, as the prompt said. No network, no model call, no key; `make fetch` not
+run; no note read (the reader never decodes one, and nothing new reads the `note` column).
+- **Built:** as §11's as-built note, which lists the schema's inner keys. `results.py` is standard library only and
+  pure. `score.py` builds GPT-4 on the 1,013 and on all 1,015, the floor on the 1,013 (`accuracy_counts` and
+  `interval`, not a whole `analyse`), `compare({"gpt-4": ...})`, one set of re-draws over the 53 patients of the kept
+  judgments for both N, and the SHA-256 of all 15 `.py` files directly in `instrument/`, then calls the writer.
+  `make score` wrote **17,986 bytes** (`reference-gpt4.json`) and **2,143 bytes** (`page.json`). The reference file's
+  primaries are absent with their IDs named (`P1`: `open-base`, `claude-haiku-5-5`; `P2`: `open-fine-tuned`,
+  `open-base`; `P3`: `claude-opus-5-5`, `claude-haiku-5-5`), no secondaries, no teacher rule, the before-run figures
+  at 1,013 (5.6 and 4.1 points): the "absent, named" path proved on real data.
+- **Read back from the committed reference file** (every count an integer read from the JSON, asserted by
+  `test_score.py`): `as_published` **886 of 1,015**, inclusion **320 of 356**, exclusion **566 of 659**, all three
+  matching NIH's 0.873, 0.899 and 0.859; the re-score **884 of 1,013**; ruling-out recall **28 of 33**, precision
+  **28 of 42**; evidence precision **519 of 519 on 405 rows**, recall 519 of 627; "not enough information" recall 255
+  of 293; the floor **656 of 1,013**; the accuracy interval on the 1,015 **0.834101 to 0.906578**, equal to step 3's
+  reference to six places (and 0.833718 to 0.906361 on the 1,013). Full table: `evidence/phase-1.5/known-answers.md`.
+- **Choices the prompt did not make:** (1) `Identities` carries the label ID, revision, SHA-256 and the instrument
+  hashes, and the exclusion list's version and hash come from the `Applied`, so the two cannot disagree. (2)
+  `ArmResult` bundles an arm's figures with its optional blocks. (3) `reference_bytes` and `page_bytes` are separate
+  public functions beside `results_bytes`, and `as_published` is a keyword-only argument of `reference_bytes` alone
+  (the prompt asked for a name "only the reference file can carry"). (4) `as_published` also carries NIH's three
+  published figures and `matches_published` (an estimate rounded to three places equals the published one): "the
+  comparison with NIH's paper" read as that. (5) **The writer cross-checks what it is handed and refuses a mismatch:**
+  every result's N and the floor's and the comparisons' equal the kept count; each primary's `missing` equals what the
+  results lack; no secondary names a result not handed in; the teacher rule exists exactly when the teacher and the
+  base arm do; `as_published` is over kept plus excluded, and the page's two figures over kept plus excluded and kept.
+  (6) `time.kind` and memorization's per-entry `probed` flag, so a reader never infers a type from missing keys. (7)
+  An exact amount has its trailing zeros dropped (`2.40` is `"2.4"`), so two equal amounts are written alike; a
+  quantized one keeps its 10 places; `-0` is `"0"`. (8) `draws_digest` is **not** written: seed, count and patient
+  count say how the re-draws were made, and the digest's use is the generator's pin test, not a reader's. (9) The
+  page's keys `gpt4_all_judgments` and `gpt4_after_exclusions`, not named by the prompt. (10) A string that cannot be
+  encoded as UTF-8 (a lone surrogate, which `json.dumps` lets through) is refused naming its path. (11) In `score.py`:
+  `Paths`, `build()`, `first_difference` (1-based; a file that only lacks the final newline differs at the line past
+  the last), `check` reports every failing file rather than stopping at the first and prints the elapsed line on
+  failure too, **exit 1 for every failure including a missing or mismatched input** (the prompt gave 2 only to the
+  usage error), the label revision taken from the manifest URL and refused unless exactly one `/resolve/<40 hex>/`
+  is in it. (12) The content tests read a fresh build, not the committed golden: only two tests compare the golden
+  files' bytes, so each other test is sensitive to the writer on its own (a first draft read the files, and mutation
+  8 showed only the byte tests could see it). (13) The key-set pin lists every leaf path (108) with a dict that has
+  exactly a figure's, an interval's or a paired figure's keys collapsed to `= figure` or `= paired`, those three key
+  sets being literals of their own; a figure that gains or loses a key does not collapse and so shows. (14) The
+  made-up exclusion list in the fixtures names ID 19 first, so the sort by `annotation_id` is shown, not assumed.
+- **Verified on the installed Python (3.13.14), not remembered:** `round(-1e-9, 6)` is `-0.0` and `json.dumps` writes
+  it `-0.0`; `round` returns a float; a float under 1e-4 prints in exponent form (`1e-05`: valid JSON, deterministic;
+  none occurs in the four real or committed files, checked by grep); `allow_nan=False` raises `ValueError` on NaN and
+  both infinities; `sort_keys` with a mixed int and str key raises `TypeError`, and with only int keys writes them as
+  strings, so the converter refuses a non-`str` key itself; `json.dumps` rejects a `mappingproxy`, a `set` and a
+  `Decimal`; `indent=2` writes `[]` and `{}` for empty ones; `ensure_ascii=False` writes UTF-8 and lets a lone
+  surrogate through, which only `.encode()` rejects; `Decimal.quantize` under the ambient 28 digits raises
+  `InvalidOperation` on a 42-digit value, and under `Context(prec=50)` works; half-even gives `...25` to `...2` and
+  `...35` to `...4`; `format(Decimal, "f")` never uses an exponent but writes `-0` and `0.0000000000` as stored, so
+  the converter fixes the sign of zero; `normalize()` drops trailing zeros and also needs the explicit context.
+- **Tests added: 121** (`make check` **1,489 passed**, from 1,368): `test_results.py` 78 (the converter's rules, one
+  per test; one figure's shape on the real `interval()` code including more than 500 left out; the two goldens
+  byte for byte; the key set pinned; byte-determinism, in a second interpreter under two other `PYTHONHASHSEED`s; the
+  scan for a time, path, host, user or commit, and that the scan has teeth; the writer's purity by its imports; every
+  refusal), `test_score.py` 41 (check, write, usage, inputs, revision, hashes, and the real-data answers read from the
+  committed JSON), `test_architecture.py` 2. Pytest's runtime rose from about 18 s to about 35 s.
+- **Architecture:** `instrument/results.py` and `score.py` are in `STDLIB_ONLY`; a new test holds `score.py` to
+  `instrument/` and `fetch` only, reading the imported **names** too, with a teeth test over six spellings; a dated
+  paragraph in the file's docstring. **Shown failing on temporary edits, each restored byte for byte (SHA-256
+  checked):** `import numpy` in `results.py` and in `score.py` each failed the standard-library test, naming the file
+  and line; `from nightingale_coxcomb import fetch, run`, `from nightingale_coxcomb.run import store` and
+  `from nightingale_coxcomb import fetch, ledger` in `score.py` each failed the new rule.
+- **Mutation checks, by hand, each restored byte for byte and re-run green.** Any edit to a file in `instrument/`
+  also fails five tests that hold the committed files to the code (`test_check_passes_on_the_committed_files`,
+  `..._byte_for_byte_what_the_scorer_builds`, `..._hold_exactly_that_set_of_hashes`, the write-then-check round trip,
+  `test_one_changed_byte_...`): that is D3 working, and they are left out of the counts below. (1) floats not rounded:
+  **7 failed** (`test_a_float_is_rounded_to_six_places`, both goldens, the figure and level tests, the local time);
+  (2) `-0.0` left as is: **1**, `test_negative_zero_is_written_as_zero` (no figure in the constructed set rounds to
+  `-0.0`, so only the constructed case sees it, as the prompt said); (3) `sort_keys` dropped: **4**, both goldens and
+  the two ordering tests; (4) one instrument file left out of the hashes: **2**, the folder-listing test and the new-file
+  test, and the committed files' hash set; (5) `check` comparing parsed JSON: **3** (the prefix and final-newline
+  test, `test_check_compares_bytes_not_parsed_json`, the stale-file write test); a first attempt had no `json`
+  import in `score.py` and failed on the `NameError`, so it was redone with the import; (6) `as_published` built on the
+  1,013: `build` raises the writer's guard, so every test that builds fails (3 of the five above, which build for real),
+  and **with the guard removed too**, `test_as_published_built_on_the_scored_judgments_is_refused` fails; (7) a
+  primary absent written without its missing IDs: **5** (the bare golden, the absent-primary test, the bare-block
+  tests, the reference test); (8) `gpt4_anchoring` false for GPT-4: **3**, the anchoring test and both goldens;
+  (9) an interval written when more than 500 re-draws were left out (the ends as nulls inside an object): **6**, the
+  more-than-500 test, the none-predicted test, the half-interval test and both goldens; (10) a `Decimal` written as a
+  float: **6**, the cost, the forty-two-digit, the half-even, the Decimal and the one-time tests, and the golden.
+  **None passed the tests;** one change to the tests came out of them (12 above).
+- **`make check` exit 0, 1,489 passed**; ruff, mypy strict and the hooks pass; the root is **15 of 16** (`web/` now
+  exists, holding only `src/data/page.json`). **`make score-check`**: five runs, **0.87 to 0.94 s** in process and
+  **1.18 to 1.31 s** wall (`uv run` and the imports included); CI's runtime is read from C4's run.
+- **Hooks:** `pre-commit run --all-files` sees only files git tracks, and the two JSON files and the goldens are new,
+  so it was run as `pre-commit run --files` over every file this step added or changed: all passed, and a SHA-256
+  of each file before and after shows **no fixer rewrote one** (`indent=2` with `sort_keys` writes no trailing
+  whitespace, one final newline).
+- **Noticed, not fixed:** (a) **the existing instrument rule has a gap:** `from nightingale_coxcomb import run` inside
+  `instrument/` is reported by `imports()` as `nightingale_coxcomb`, so `test_the_instrument_never_imports_run_code`
+  does not see it (`import nightingale_coxcomb.run.store` and the relative forms it does). The new `score.py` rule
+  reads the names; the older one is outside this step and is left for Opus. (b) The reference file's `excluded[].source`
+  carries the project's own text "decided 2026-12-02": a decision date from the exclusion list, not a time the run took,
+  so the no-date scan of the committed files cuts those two strings out first (the constructed files have none).
+  (c) `before_run.k` is the integer `3` (the constant `K_ASSUMED` is an int) while its neighbours are floats; harmless to
+  a reader. (d) Floats under 1e-4 would print as `1e-05`; none does now. (e) No `.gitattributes` pins `eol=lf`: a CRLF
+  checkout would fail the byte comparison; WSL and CI are Linux, so it is only named for Phase 6. (f) The two files carry
+  the hash of all 15 `instrument/` files including `__init__.py`; `score.py` is outside `instrument/` and is not hashed
+  (the prompt's choice), so an edit to it changes no byte. (g) A figure with a zero count has the interval 0 to 0 (4a's
+  (d)); the page should show "0 of N". (h) **For step 5:** Prettier in `web/` must ignore `src/data/page.json`, or its
+  formatting would break the byte comparison; the page's numbers are the file's six-place values, so the page rounds
+  them for display (0.872906 is 87.3%) and never recomputes; it should show a figure whose `interval` is `null` as its
+  count alone; `labels.revision` and `instrument` are there for a "built from" line, and the commit comes from git at
+  build time (D3); the page file exists before `web/` has a `package.json`.
+
+**Opus's review of step 4b, 2026-12-08 ~1:30 PM; two fixes, his yes, ~1:38 PM.** Read `results.py`, `score.py`, both
+committed files, the Makefile and architecture diffs, and the tests; re-ran `make check` (1,489 passed, `score-check`
+0.94 s) before changing anything. Checked against the repo: NIH's three published figures (0.873, 0.899, 0.859) are
+`07` §1's, line 58, so `matches_published`'s constants are written down and not invented; neither committed file is
+git-ignored; `analysis.py` and `intervals.py` both refuse a judgment whose patient is not among the re-draws, so
+building `as_published` over the kept patients' re-draws cannot silently drop a patient. **Sound as built:** one
+serializer that fails closed; `as_published` reachable only through `reference_bytes`; the key set pinned against a
+written-out list, not against the golden; GPT-4's known answers read back from the real file; the `score.py` import
+rule sees every spelling. **One overstatement, in Sonnet's chat report only** ("refuses comparisons built from
+different results"): the writer checked which results were present, not their counts. This doc's item (5) above was
+exact. **The two fixes, his yes:**
+
+- **(1) The writer checks the counts, not only the IDs** (§11's dated note). `_check_fits` now refuses a comparison
+  whose pooled counts are not its two results' accuracy counts, naming the comparison, the result and both pairs of
+  numbers, and re-draws over other patients than the kept judgments', naming the counts and up to ten IDs each way. 2
+  tests (`test_comparisons_whose_counts_are_not_the_results_figures_are_refused`, which covers a primary and a
+  secondary; `test_redraws_over_other_patients_than_the_scored_judgments_are_refused`, a patient too many and one too
+  few), **each shown failing with its check disabled** (`DID NOT RAISE`), the file restored and its SHA-256 matched.
+  No output changed: both goldens are byte-identical. `results.py`'s hash did change, so `make score` was re-run and
+  **only the `instrument/results.py` line of each committed file changed**; the record's digests are updated by a
+  dated note in `evidence/phase-1.5/known-answers.md`.
+- **(2) The instrument's import rule sees `from nightingale_coxcomb import run`** (4b's noticed item). New
+  `test_the_instrument_imports_only_the_instrument_and_fetch`, narrower than the old rule: nothing of the package but
+  `instrument/` and `fetch` (which three instrument files import for `read_verified`). Its helper adds the alias
+  spelling to `imports()`, which resolves relative imports from the module's own package. A teeth test covers six
+  spellings, absolute and relative. Shown on a temporary `from nightingale_coxcomb import run` appended to
+  `instrument/scorer.py`: **the new rule failed and the old one passed**, which is the gap; restored, SHA-256 matched.
+  The old test is kept (it costs nothing and its name says the rule plainly).
+
+`make check` **1,493 passed** (4 added), `score-check` 1.04 s. **For C4:** the commit holds 4a and 4b, and must `git
+add` the untracked `web/`, `benchmark/results/`, `tests/golden/`, `tests/results_fixtures.py` and every new module and
+test. The repo root is 15 of 16; a `.gitattributes` pinning LF (4b's noticed CRLF item) would take the last place, and
+his git has no `core.autocrlf` and CI is Linux, so it waits for Phase 6. The suite rose from about 18 s to about 39 s;
+the slowest new tests are the determinism ones (about 3 s), accepted.
 
 ## 15. Decisions for him
 

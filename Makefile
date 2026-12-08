@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test keys root-check ledger-check runs-check manifest-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check keys root-check ledger-check runs-check manifest-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -35,6 +35,12 @@ typecheck: ## Run mypy (strict)
 test: ## Run the test suite
 	uv run --no-sync pytest
 
+score: ## Re-score NIH's saved GPT-4 answers and write the two committed result files (after any instrument/ edit)
+	@$(PY).score write
+
+score-check: ## The committed result files equal what the scorer produces, byte for byte (inside check; CI runs it)
+	@$(PY).score check
+
 keys: ## The key check over every tracked file, then every object in the history
 	@$(PY).keycheck tracked
 	@$(PY).keycheck history
@@ -62,7 +68,7 @@ doctor: ## Check the hooks are installed; report Ollama's version (never a failu
 
 # CI never has the hooks, so `doctor` is skipped there BY NAME, and says so (scope doc, decision 2).
 # Everything else is identical, so a green local `make check` predicts a green check on GitHub.
-check: lint typecheck test keys root-check ledger-check runs-check manifest-check ## Everything CI runs, plus doctor when not in CI
+check: lint typecheck test score-check keys root-check ledger-check runs-check manifest-check ## Everything CI runs, plus doctor when not in CI
 ifdef CI
 	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
 else

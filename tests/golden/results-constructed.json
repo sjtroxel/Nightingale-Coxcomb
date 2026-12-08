@@ -1,0 +1,2960 @@
+{
+  "comparisons": {
+    "before_run": {
+      "alpha": 0.016667,
+      "d": 0.1,
+      "k": 3,
+      "line_only": 0.309061,
+      "n": 18,
+      "power": 0.8,
+      "with_power": 0.417714
+    },
+    "n": 18,
+    "primaries": [
+      {
+        "a": "open-base",
+        "b": "claude-haiku-5-5",
+        "missing": [],
+        "name": "P1",
+        "result": {
+          "comparison": {
+            "a": "open-base",
+            "b": "claude-haiku-5-5",
+            "difference": {
+              "denominator_a": 18,
+              "denominator_b": 18,
+              "interval": {
+                "high": -0.333333,
+                "level": 0.983333,
+                "low": -0.5
+              },
+              "left_out": 0,
+              "numerator_a": 7,
+              "numerator_b": 15,
+              "value": -0.444444
+            },
+            "gpt4_anchoring": false
+          },
+          "detectable": {
+            "d": 0.555556,
+            "k": 0.103277,
+            "line_only": 0.13516,
+            "with_power": 0.182677
+          },
+          "jointly_parsed": {
+            "a": {
+              "count": 7,
+              "interval": {
+                "high": 0.5,
+                "level": 0.95,
+                "low": 0.5
+              },
+              "left_out": 0,
+              "of": 14,
+              "value": 0.5
+            },
+            "b": {
+              "count": 12,
+              "interval": {
+                "high": 1.0,
+                "level": 0.95,
+                "low": 0.75
+              },
+              "left_out": 0,
+              "of": 14,
+              "value": 0.857143
+            },
+            "n": 14
+          },
+          "wording": "distinguishable on this benchmark"
+        }
+      },
+      {
+        "a": "open-fine-tuned",
+        "b": "open-base",
+        "missing": [],
+        "name": "P2",
+        "result": {
+          "comparison": {
+            "a": "open-fine-tuned",
+            "b": "open-base",
+            "difference": {
+              "denominator_a": 18,
+              "denominator_b": 18,
+              "interval": {
+                "high": 0.5,
+                "level": 0.983333,
+                "low": 0.333333
+              },
+              "left_out": 0,
+              "numerator_a": 15,
+              "numerator_b": 7,
+              "value": 0.444444
+            },
+            "gpt4_anchoring": false
+          },
+          "detectable": {
+            "d": 0.555556,
+            "k": 0.101336,
+            "line_only": 0.133884,
+            "with_power": 0.180952
+          },
+          "jointly_parsed": {
+            "a": {
+              "count": 12,
+              "interval": {
+                "high": 0.833333,
+                "level": 0.95,
+                "low": 0.75
+              },
+              "left_out": 0,
+              "of": 15,
+              "value": 0.8
+            },
+            "b": {
+              "count": 7,
+              "interval": {
+                "high": 0.5,
+                "level": 0.95,
+                "low": 0.4
+              },
+              "left_out": 0,
+              "of": 15,
+              "value": 0.466667
+            },
+            "n": 15
+          },
+          "wording": "distinguishable on this benchmark"
+        }
+      },
+      {
+        "a": "claude-opus-5-5",
+        "b": "claude-haiku-5-5",
+        "missing": [],
+        "name": "P3",
+        "result": {
+          "comparison": {
+            "a": "claude-opus-5-5",
+            "b": "claude-haiku-5-5",
+            "difference": {
+              "denominator_a": 18,
+              "denominator_b": 18,
+              "interval": {
+                "high": 0.333333,
+                "level": 0.983333,
+                "low": 0.0
+              },
+              "left_out": 0,
+              "numerator_a": 18,
+              "numerator_b": 15,
+              "value": 0.166667
+            },
+            "gpt4_anchoring": false
+          },
+          "detectable": {
+            "d": 0.166667,
+            "k": 0.791135,
+            "line_only": 0.204896,
+            "with_power": 0.276929
+          },
+          "jointly_parsed": {
+            "a": {
+              "count": 17,
+              "interval": {
+                "high": 1.0,
+                "level": 0.95,
+                "low": 1.0
+              },
+              "left_out": 0,
+              "of": 17,
+              "value": 1.0
+            },
+            "b": {
+              "count": 15,
+              "interval": {
+                "high": 1.0,
+                "level": 0.95,
+                "low": 0.8
+              },
+              "left_out": 0,
+              "of": 17,
+              "value": 0.882353
+            },
+            "n": 17
+          },
+          "wording": "not distinguishable on this benchmark"
+        }
+      }
+    ],
+    "secondaries": [
+      {
+        "a": "claude-opus-5-5",
+        "b": "claude-sonnet-5-5",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.333333,
+            "level": 0.95,
+            "low": 0.0
+          },
+          "left_out": 0,
+          "numerator_a": 18,
+          "numerator_b": 16,
+          "value": 0.111111
+        },
+        "gpt4_anchoring": false
+      },
+      {
+        "a": "claude-opus-5-5",
+        "b": "open-base",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.666667,
+            "level": 0.95,
+            "low": 0.5
+          },
+          "left_out": 0,
+          "numerator_a": 18,
+          "numerator_b": 7,
+          "value": 0.611111
+        },
+        "gpt4_anchoring": false
+      },
+      {
+        "a": "claude-opus-5-5",
+        "b": "open-fine-tuned",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.166667,
+            "level": 0.95,
+            "low": 0.166667
+          },
+          "left_out": 0,
+          "numerator_a": 18,
+          "numerator_b": 15,
+          "value": 0.166667
+        },
+        "gpt4_anchoring": false
+      },
+      {
+        "a": "claude-sonnet-5-5",
+        "b": "claude-haiku-5-5",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.333333,
+            "level": 0.95,
+            "low": -0.166667
+          },
+          "left_out": 0,
+          "numerator_a": 16,
+          "numerator_b": 15,
+          "value": 0.055556
+        },
+        "gpt4_anchoring": false
+      },
+      {
+        "a": "claude-sonnet-5-5",
+        "b": "open-base",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.666667,
+            "level": 0.95,
+            "low": 0.333333
+          },
+          "left_out": 0,
+          "numerator_a": 16,
+          "numerator_b": 7,
+          "value": 0.5
+        },
+        "gpt4_anchoring": false
+      },
+      {
+        "a": "claude-sonnet-5-5",
+        "b": "open-fine-tuned",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.166667,
+            "level": 0.95,
+            "low": -0.166667
+          },
+          "left_out": 0,
+          "numerator_a": 16,
+          "numerator_b": 15,
+          "value": 0.055556
+        },
+        "gpt4_anchoring": false
+      },
+      {
+        "a": "claude-haiku-5-5",
+        "b": "open-fine-tuned",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.166667,
+            "level": 0.95,
+            "low": -0.166667
+          },
+          "left_out": 0,
+          "numerator_a": 15,
+          "numerator_b": 15,
+          "value": 0.0
+        },
+        "gpt4_anchoring": false
+      },
+      {
+        "a": "claude-opus-5-5",
+        "b": "gpt-4",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.333333,
+            "level": 0.95,
+            "low": 0.166667
+          },
+          "left_out": 0,
+          "numerator_a": 18,
+          "numerator_b": 14,
+          "value": 0.222222
+        },
+        "gpt4_anchoring": true
+      },
+      {
+        "a": "claude-sonnet-5-5",
+        "b": "gpt-4",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.166667,
+            "level": 0.95,
+            "low": 0.0
+          },
+          "left_out": 0,
+          "numerator_a": 16,
+          "numerator_b": 14,
+          "value": 0.111111
+        },
+        "gpt4_anchoring": true
+      },
+      {
+        "a": "claude-haiku-5-5",
+        "b": "gpt-4",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.166667,
+            "level": 0.95,
+            "low": -0.166667
+          },
+          "left_out": 0,
+          "numerator_a": 15,
+          "numerator_b": 14,
+          "value": 0.055556
+        },
+        "gpt4_anchoring": true
+      },
+      {
+        "a": "open-base",
+        "b": "gpt-4",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": -0.333333,
+            "level": 0.95,
+            "low": -0.5
+          },
+          "left_out": 0,
+          "numerator_a": 7,
+          "numerator_b": 14,
+          "value": -0.388889
+        },
+        "gpt4_anchoring": true
+      },
+      {
+        "a": "open-fine-tuned",
+        "b": "gpt-4",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.166667,
+            "level": 0.95,
+            "low": 0.0
+          },
+          "left_out": 0,
+          "numerator_a": 15,
+          "numerator_b": 14,
+          "value": 0.055556
+        },
+        "gpt4_anchoring": true
+      },
+      {
+        "a": "teacher",
+        "b": "open-fine-tuned",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.166667,
+            "level": 0.95,
+            "low": 0.0
+          },
+          "left_out": 0,
+          "numerator_a": 17,
+          "numerator_b": 15,
+          "value": 0.111111
+        },
+        "gpt4_anchoring": false
+      }
+    ],
+    "teacher_rule": {
+      "comparison": {
+        "a": "teacher",
+        "b": "open-base",
+        "difference": {
+          "denominator_a": 18,
+          "denominator_b": 18,
+          "interval": {
+            "high": 0.666667,
+            "level": 0.95,
+            "low": 0.5
+          },
+          "left_out": 0,
+          "numerator_a": 17,
+          "numerator_b": 7,
+          "value": 0.555556
+        },
+        "gpt4_anchoring": false
+      },
+      "holds": true
+    }
+  },
+  "excluded": [
+    {
+      "annotation_id": 18,
+      "patient_id": "p3",
+      "reason": "a made-up reason",
+      "source": "made-up source A",
+      "trial_id": "NCT90000018"
+    },
+    {
+      "annotation_id": 19,
+      "patient_id": "p3",
+      "reason": "a made-up reason, listed first but with the higher ID",
+      "source": "made-up source B",
+      "trial_id": "NCT90000019"
+    }
+  ],
+  "floor": {
+    "count": 9,
+    "interval": {
+      "high": 0.5,
+      "level": 0.95,
+      "low": 0.5
+    },
+    "left_out": 0,
+    "of": 18,
+    "value": 0.5
+  },
+  "inputs": {
+    "exclusions": {
+      "sha256": "10ef8a355995aca84dfb3d3ca1a8d814b1615858da32923a16a3f44ddc741371",
+      "version": 3
+    },
+    "labels": {
+      "id": "labels-made-up",
+      "revision": "abababababababababababababababababababab",
+      "sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+    }
+  },
+  "instrument": {
+    "instrument/a.py": "0000000000000000000000000000000000000000000000000000000000000001",
+    "instrument/b.py": "0000000000000000000000000000000000000000000000000000000000000002",
+    "instrument/c.py": "0000000000000000000000000000000000000000000000000000000000000003"
+  },
+  "memorization": {
+    "entries": [
+      {
+        "longest_run": 0,
+        "matches": false,
+        "patient_id": "p10",
+        "probed": true
+      },
+      {
+        "longest_run": 3,
+        "matches": false,
+        "patient_id": "p39",
+        "probed": true
+      },
+      {
+        "longest_run": 12,
+        "matches": true,
+        "patient_id": "p19",
+        "probed": true
+      },
+      {
+        "longest_run": null,
+        "matches": null,
+        "patient_id": "p00",
+        "probed": false
+      },
+      {
+        "longest_run": 0,
+        "matches": false,
+        "patient_id": "p46",
+        "probed": true
+      },
+      {
+        "longest_run": 10,
+        "matches": true,
+        "patient_id": "p08",
+        "probed": true
+      },
+      {
+        "longest_run": 9,
+        "matches": false,
+        "patient_id": "p32",
+        "probed": true
+      },
+      {
+        "longest_run": 2,
+        "matches": false,
+        "patient_id": "p15",
+        "probed": true
+      },
+      {
+        "longest_run": 1,
+        "matches": false,
+        "patient_id": "p34",
+        "probed": true
+      },
+      {
+        "longest_run": 4,
+        "matches": false,
+        "patient_id": "p45",
+        "probed": true
+      }
+    ],
+    "matched": 2,
+    "not_probed": [
+      "p00"
+    ],
+    "probed": 9
+  },
+  "n": 18,
+  "redraws": {
+    "count": 10000,
+    "patients": 3,
+    "seed": 20261202
+  },
+  "results": {
+    "claude-haiku-5-5": {
+      "cost": {
+        "batch": {
+          "calls": 2,
+          "n": 18,
+          "per_1000": "0.1058333333",
+          "per_judgment": "0.0001058333",
+          "total": "0.001905"
+        },
+        "standard": {
+          "calls": 2,
+          "n": 18,
+          "per_1000": "0.2116666667",
+          "per_judgment": "0.0002116667",
+          "total": "0.00381"
+        }
+      },
+      "figures": {
+        "accuracy": {
+          "count": 15,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 0,
+          "of": 18,
+          "value": 0.833333
+        },
+        "confusion": {
+          "exclusion": {
+            "cells": [
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable"
+            ]
+          },
+          "inclusion": {
+            "cells": [
+              [
+                2,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable"
+            ]
+          }
+        },
+        "evidence": {
+          "precision": {
+            "count": 0,
+            "interval": null,
+            "left_out": 10000,
+            "of": 0,
+            "value": null
+          },
+          "recall": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "rows": 18
+        },
+        "exclusion": {
+          "count": 8,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.75
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 0.888889
+        },
+        "inclusion": {
+          "count": 7,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.5
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 0.777778
+        },
+        "n": 18,
+        "nei_recall": {
+          "count": 3,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.333333
+          },
+          "left_out": 0,
+          "of": 5,
+          "value": 0.6
+        },
+        "parsed_only": {
+          "count": 15,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.8
+          },
+          "left_out": 0,
+          "of": 17,
+          "value": 0.882353
+        },
+        "rates": {
+          "cut off": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "invalid label": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "missing": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "no reply": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "refused": {
+            "count": 1,
+            "interval": {
+              "high": 0.166667,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.055556
+          },
+          "unparseable": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "wrong label": {
+            "count": 2,
+            "interval": {
+              "high": 0.166667,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.111111
+          }
+        },
+        "ruling_out_precision": {
+          "count": 3,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 347,
+          "of": 4,
+          "value": 0.75
+        },
+        "ruling_out_recall": {
+          "count": 3,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 347,
+          "of": 3,
+          "value": 1.0
+        }
+      },
+      "gpt4_anchoring": false,
+      "one_time_costs": null,
+      "role": "arm",
+      "time": null
+    },
+    "claude-opus-5-5": {
+      "cost": {
+        "batch": {
+          "calls": 2,
+          "n": 18,
+          "per_1000": "0.1361111111",
+          "per_judgment": "0.0001361111",
+          "total": "0.00245"
+        },
+        "standard": {
+          "calls": 2,
+          "n": 18,
+          "per_1000": "0.2722222222",
+          "per_judgment": "0.0002722222",
+          "total": "0.0049"
+        }
+      },
+      "figures": {
+        "accuracy": {
+          "count": 18,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 0,
+          "of": 18,
+          "value": 1.0
+        },
+        "confusion": {
+          "exclusion": {
+            "cells": [
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable"
+            ]
+          },
+          "inclusion": {
+            "cells": [
+              [
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable"
+            ]
+          }
+        },
+        "evidence": {
+          "precision": {
+            "count": 18,
+            "interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 1.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 1.0
+          },
+          "recall": {
+            "count": 18,
+            "interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 1.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 1.0
+          },
+          "rows": 18
+        },
+        "exclusion": {
+          "count": 9,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 1.0
+        },
+        "inclusion": {
+          "count": 9,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 1.0
+        },
+        "n": 18,
+        "nei_recall": {
+          "count": 5,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 0,
+          "of": 5,
+          "value": 1.0
+        },
+        "parsed_only": {
+          "count": 18,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 0,
+          "of": 18,
+          "value": 1.0
+        },
+        "rates": {
+          "cut off": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "invalid label": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "missing": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "no reply": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "refused": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "unparseable": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "wrong label": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          }
+        },
+        "ruling_out_precision": {
+          "count": 3,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 347,
+          "of": 3,
+          "value": 1.0
+        },
+        "ruling_out_recall": {
+          "count": 3,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 347,
+          "of": 3,
+          "value": 1.0
+        }
+      },
+      "gpt4_anchoring": false,
+      "one_time_costs": null,
+      "role": "arm",
+      "time": null
+    },
+    "claude-sonnet-5-5": {
+      "cost": {
+        "batch": {
+          "calls": 2,
+          "n": 18,
+          "per_1000": "0.1194444444",
+          "per_judgment": "0.0001194444",
+          "total": "0.00215"
+        },
+        "standard": {
+          "calls": 2,
+          "n": 18,
+          "per_1000": "0.2388888889",
+          "per_judgment": "0.0002388889",
+          "total": "0.0043"
+        }
+      },
+      "figures": {
+        "accuracy": {
+          "count": 16,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 0,
+          "of": 18,
+          "value": 0.888889
+        },
+        "confusion": {
+          "exclusion": {
+            "cells": [
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable"
+            ]
+          },
+          "inclusion": {
+            "cells": [
+              [
+                2,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable"
+            ]
+          }
+        },
+        "evidence": {
+          "precision": {
+            "count": 0,
+            "interval": null,
+            "left_out": 10000,
+            "of": 0,
+            "value": null
+          },
+          "recall": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "rows": 18
+        },
+        "exclusion": {
+          "count": 8,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 0.888889
+        },
+        "inclusion": {
+          "count": 8,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 0.888889
+        },
+        "n": 18,
+        "nei_recall": {
+          "count": 5,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 0,
+          "of": 5,
+          "value": 1.0
+        },
+        "parsed_only": {
+          "count": 16,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.8
+          },
+          "left_out": 0,
+          "of": 17,
+          "value": 0.941176
+        },
+        "rates": {
+          "cut off": {
+            "count": 1,
+            "interval": {
+              "high": 0.166667,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.055556
+          },
+          "invalid label": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "missing": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "no reply": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "refused": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "unparseable": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "wrong label": {
+            "count": 1,
+            "interval": {
+              "high": 0.166667,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.055556
+          }
+        },
+        "ruling_out_precision": {
+          "count": 3,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 347,
+          "of": 4,
+          "value": 0.75
+        },
+        "ruling_out_recall": {
+          "count": 3,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 347,
+          "of": 3,
+          "value": 1.0
+        }
+      },
+      "gpt4_anchoring": false,
+      "one_time_costs": null,
+      "role": "arm",
+      "time": {
+        "batch_seconds": [
+          3600.0,
+          1800.5
+        ],
+        "kind": "batch"
+      }
+    },
+    "gpt-4": {
+      "cost": null,
+      "figures": {
+        "accuracy": {
+          "count": 14,
+          "interval": {
+            "high": 0.833333,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 0,
+          "of": 18,
+          "value": 0.777778
+        },
+        "confusion": {
+          "exclusion": {
+            "cells": [
+              [
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable"
+            ]
+          },
+          "inclusion": {
+            "cells": [
+              [
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable"
+            ]
+          }
+        },
+        "evidence": {
+          "precision": {
+            "count": 18,
+            "interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 1.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 1.0
+          },
+          "recall": {
+            "count": 18,
+            "interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 1.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 1.0
+          },
+          "rows": 18
+        },
+        "exclusion": {
+          "count": 6,
+          "interval": {
+            "high": 0.75,
+            "level": 0.95,
+            "low": 0.5
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 0.666667
+        },
+        "inclusion": {
+          "count": 8,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 0.888889
+        },
+        "n": 18,
+        "nei_recall": {
+          "count": 4,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.0
+          },
+          "left_out": 0,
+          "of": 5,
+          "value": 0.8
+        },
+        "parsed_only": {
+          "count": 14,
+          "interval": {
+            "high": 0.833333,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 0,
+          "of": 18,
+          "value": 0.777778
+        },
+        "rates": {
+          "cut off": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "invalid label": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "missing": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "no reply": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "refused": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "unparseable": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "wrong label": {
+            "count": 4,
+            "interval": {
+              "high": 0.333333,
+              "level": 0.95,
+              "low": 0.166667
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.222222
+          }
+        },
+        "ruling_out_precision": {
+          "count": 2,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.0
+          },
+          "left_out": 0,
+          "of": 4,
+          "value": 0.5
+        },
+        "ruling_out_recall": {
+          "count": 2,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.5
+          },
+          "left_out": 347,
+          "of": 3,
+          "value": 0.666667
+        }
+      },
+      "gpt4_anchoring": true,
+      "one_time_costs": null,
+      "role": "reference",
+      "time": null
+    },
+    "open-base": {
+      "cost": null,
+      "figures": {
+        "accuracy": {
+          "count": 7,
+          "interval": {
+            "high": 0.5,
+            "level": 0.95,
+            "low": 0.333333
+          },
+          "left_out": 0,
+          "of": 18,
+          "value": 0.388889
+        },
+        "confusion": {
+          "exclusion": {
+            "cells": [
+              [
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable"
+            ]
+          },
+          "inclusion": {
+            "cells": [
+              [
+                0,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable"
+            ]
+          }
+        },
+        "evidence": {
+          "precision": {
+            "count": 0,
+            "interval": null,
+            "left_out": 10000,
+            "of": 0,
+            "value": null
+          },
+          "recall": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "rows": 18
+        },
+        "exclusion": {
+          "count": 3,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.0
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 0.333333
+        },
+        "inclusion": {
+          "count": 4,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.25
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 0.444444
+        },
+        "n": 18,
+        "nei_recall": {
+          "count": 4,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 0,
+          "of": 5,
+          "value": 0.8
+        },
+        "parsed_only": {
+          "count": 7,
+          "interval": {
+            "high": 0.5,
+            "level": 0.95,
+            "low": 0.4
+          },
+          "left_out": 0,
+          "of": 15,
+          "value": 0.466667
+        },
+        "rates": {
+          "cut off": {
+            "count": 1,
+            "interval": {
+              "high": 0.166667,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.055556
+          },
+          "invalid label": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "missing": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "no reply": {
+            "count": 1,
+            "interval": {
+              "high": 0.166667,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.055556
+          },
+          "refused": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "unparseable": {
+            "count": 1,
+            "interval": {
+              "high": 0.166667,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.055556
+          },
+          "wrong label": {
+            "count": 8,
+            "interval": {
+              "high": 0.5,
+              "level": 0.95,
+              "low": 0.333333
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.444444
+          }
+        },
+        "ruling_out_precision": {
+          "count": 0,
+          "interval": null,
+          "left_out": 10000,
+          "of": 0,
+          "value": null
+        },
+        "ruling_out_recall": {
+          "count": 0,
+          "interval": {
+            "high": 0.0,
+            "level": 0.95,
+            "low": 0.0
+          },
+          "left_out": 347,
+          "of": 3,
+          "value": 0.0
+        }
+      },
+      "gpt4_anchoring": false,
+      "one_time_costs": null,
+      "role": "arm",
+      "time": {
+        "calls": 4,
+        "device": "made-up laptop",
+        "kind": "local",
+        "load_seconds": 4.0,
+        "n": 18,
+        "per_call_seconds": 1.875,
+        "per_judgment_seconds": 0.416667,
+        "total_seconds": 7.5
+      }
+    },
+    "open-fine-tuned": {
+      "cost": null,
+      "figures": {
+        "accuracy": {
+          "count": 15,
+          "interval": {
+            "high": 0.833333,
+            "level": 0.95,
+            "low": 0.833333
+          },
+          "left_out": 0,
+          "of": 18,
+          "value": 0.833333
+        },
+        "confusion": {
+          "exclusion": {
+            "cells": [
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable"
+            ]
+          },
+          "inclusion": {
+            "cells": [
+              [
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable"
+            ]
+          }
+        },
+        "evidence": {
+          "precision": {
+            "count": 0,
+            "interval": null,
+            "left_out": 10000,
+            "of": 0,
+            "value": null
+          },
+          "recall": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "rows": 18
+        },
+        "exclusion": {
+          "count": 9,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 1.0
+        },
+        "inclusion": {
+          "count": 6,
+          "interval": {
+            "high": 0.75,
+            "level": 0.95,
+            "low": 0.5
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 0.666667
+        },
+        "n": 18,
+        "nei_recall": {
+          "count": 4,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 0,
+          "of": 5,
+          "value": 0.8
+        },
+        "parsed_only": {
+          "count": 15,
+          "interval": {
+            "high": 0.833333,
+            "level": 0.95,
+            "low": 0.833333
+          },
+          "left_out": 0,
+          "of": 18,
+          "value": 0.833333
+        },
+        "rates": {
+          "cut off": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "invalid label": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "missing": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "no reply": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "refused": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "unparseable": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "wrong label": {
+            "count": 3,
+            "interval": {
+              "high": 0.166667,
+              "level": 0.95,
+              "low": 0.166667
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.166667
+          }
+        },
+        "ruling_out_precision": {
+          "count": 3,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.0
+          },
+          "left_out": 0,
+          "of": 5,
+          "value": 0.6
+        },
+        "ruling_out_recall": {
+          "count": 3,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 347,
+          "of": 3,
+          "value": 1.0
+        }
+      },
+      "gpt4_anchoring": false,
+      "one_time_costs": {
+        "items": [
+          {
+            "label": "made-up teacher answers",
+            "usd": "2.4"
+          },
+          {
+            "label": "made-up training run",
+            "usd": "1.1"
+          }
+        ],
+        "total_usd": "3.5"
+      },
+      "role": "arm",
+      "time": {
+        "calls": 4,
+        "device": "made-up laptop",
+        "kind": "local",
+        "load_seconds": 3.5,
+        "n": 18,
+        "per_call_seconds": 1.625,
+        "per_judgment_seconds": 0.361111,
+        "total_seconds": 6.5
+      }
+    },
+    "teacher": {
+      "cost": null,
+      "figures": {
+        "accuracy": {
+          "count": 17,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.833333
+          },
+          "left_out": 0,
+          "of": 18,
+          "value": 0.944444
+        },
+        "confusion": {
+          "exclusion": {
+            "cells": [
+              [
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable"
+            ]
+          },
+          "inclusion": {
+            "cells": [
+              [
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                4,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable"
+            ]
+          }
+        },
+        "evidence": {
+          "precision": {
+            "count": 18,
+            "interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 1.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 1.0
+          },
+          "recall": {
+            "count": 18,
+            "interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 1.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 1.0
+          },
+          "rows": 18
+        },
+        "exclusion": {
+          "count": 8,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 0.888889
+        },
+        "inclusion": {
+          "count": 9,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 0,
+          "of": 9,
+          "value": 1.0
+        },
+        "n": 18,
+        "nei_recall": {
+          "count": 5,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 0,
+          "of": 5,
+          "value": 1.0
+        },
+        "parsed_only": {
+          "count": 17,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.833333
+          },
+          "left_out": 0,
+          "of": 18,
+          "value": 0.944444
+        },
+        "rates": {
+          "cut off": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "invalid label": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "missing": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "no reply": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "refused": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "unparseable": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.0
+          },
+          "wrong label": {
+            "count": 1,
+            "interval": {
+              "high": 0.166667,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 18,
+            "value": 0.055556
+          }
+        },
+        "ruling_out_precision": {
+          "count": 3,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 0.666667
+          },
+          "left_out": 347,
+          "of": 4,
+          "value": 0.75
+        },
+        "ruling_out_recall": {
+          "count": 3,
+          "interval": {
+            "high": 1.0,
+            "level": 0.95,
+            "low": 1.0
+          },
+          "left_out": 347,
+          "of": 3,
+          "value": 1.0
+        }
+      },
+      "gpt4_anchoring": false,
+      "one_time_costs": null,
+      "role": "reference",
+      "time": null
+    }
+  },
+  "schema": "nightingale-coxcomb/results/v1"
+}
