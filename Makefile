@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check wording-check keys root-check ledger-check runs-check manifest-check web-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check wording-check keys root-check ledger-check runs-check manifest-check web-check deploy-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -72,6 +72,11 @@ manifest-check: ## The input manifest is well formed and every URL names its pin
 # web/src/copy.json (the Vitest test "his words are written" fails by design) the run stops at its last step.
 web-check: ## The page: Prettier, strict TypeScript, Vitest, the production build and check-dist.mjs (inside check)
 	npm --prefix web run check
+
+# Not in `check`: it runs the Vercel build (network) and needs the folder linked. It never deploys; it prints the
+# command he types (Phase 1.5 IMPLEMENTATION doc §12.7).
+deploy-check: ## Clean, pushed tree; the Vercel build; noindex, the policy and the commit in its output (never deploys)
+	@$(PY).deploy check
 
 doctor: ## Check the hooks are installed; report Ollama's version (never a failure)
 	@$(PY).doctor

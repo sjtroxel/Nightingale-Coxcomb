@@ -37,6 +37,9 @@ nightingale_coxcomb import run`` is seen, which ``imports()`` alone reports only
 joins the standard-library-only list. It runs over the words a family will read, in ``make check`` and
 later over the stories and explanations, so it must not depend on anything an update could change. It is
 not in ``instrument/``: the lock does not freeze it.
+
+*Changed 2026-12-08 (Phase 1.5 step 7):* ``deploy.py`` (``make deploy-check``, §12.7) joins the list: it
+runs git and the Vercel CLI as subprocesses and reads their output with the standard library alone.
 """
 
 from __future__ import annotations
@@ -65,6 +68,7 @@ STDLIB_ONLY = (
     "instrument/results.py",
     "score.py",
     "wording.py",
+    "deploy.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py"}

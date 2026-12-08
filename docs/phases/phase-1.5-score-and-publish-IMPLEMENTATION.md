@@ -1390,6 +1390,19 @@ package in the lock resolves to a lock entry where Node would look; shown failin
 packages) and passing on the new. **Rule from here:** the lock is written with `npx npm@10.9.3 install` from `web/`,
 never his global npm 11; the test catches a slip locally. Vitest 144 in 9 files.
 
+**Step 7, part 1, 2026-12-08 ~4:25 PM (Opus): `make deploy-check` built.** The fix commit `b960498` is CI-green (run
+48171651827). New: `src/nightingale_coxcomb/deploy.py` (standard library only, in `STDLIB_ONLY` with a dated note)
+and `tests/test_deploy.py` (17 tests); `make deploy-check` (not in `check`: it needs the network and a linked folder).
+It refuses, in order: a tree that is not clean; `HEAD` not equal to the local `origin/main`; no
+`web/.vercel/project.json` (it prints the link and pull commands); a failed `npx --yes vercel@68.6.0 build --prod`;
+a tree made dirty by the build; and in `web/.vercel/output`, no robots `noindex` meta in `static/index.html`, any
+`vercel.json` header missing from or different in `config.json`'s routes (names compared without case: §18's open
+item, checked rather than assumed), a `[his:` in any built file, or a built script without `HEAD`'s full SHA. Then it
+prints `npx vercel@68.6.0 deploy --prebuilt --prod` and stops. **`vercel.json` gains `"installCommand": "npm ci"`**
+(step 5's step-7 note (a); Vercel's docs through Context7 say the property overrides the project's install): without
+it `vercel build` runs `npm install` with his npm 11, which would rewrite the lock mid-build and the page would say
+"not committed" (the after-build clean check would refuse it). `make check` 1,758 pytest, Vitest 144.
+
 ## 15. Decisions for him
 
 Recommendations are Claude's; each decision is his. **All seven DECIDED 2026-12-08 (his): (a), as recommended.**
