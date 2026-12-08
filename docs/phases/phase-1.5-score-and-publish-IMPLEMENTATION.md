@@ -1374,6 +1374,22 @@ design (no favicon, §12.2). The dark-mode check is moot: the page declares no `
 black on white in either mode (a `color-scheme` meta is a Phase 6 design choice, not made here). The browser's own
 accessibility audit was not run (axe in Vitest covers it, contrast aside). **Next: his C5.**
 
+**C5's CI failure and its fix, 2026-12-08 ~4:05 PM (Opus).** C5 is `5a74af1`, pushed; **its CI run 48169363711 failed
+at `npm --prefix web ci`**: "`npm ci` can only install packages when your package.json and package-lock.json are in
+sync... Missing: `@emnapi/core@2.0.0-beta.2`, `@emnapi/runtime@2.0.0-beta.2` from lock file". **Cause:** his laptop's
+npm is **11.6.2**; CI's is **10.9.3**, the npm that ships with Node 22.20.0 (the run's "Environment details"). npm 11
+wrote a lock without the two packages that Rolldown's optional WebAssembly fallback (`@rolldown/binding-wasm32-wasi`)
+names, since that fallback is never installed on x64; npm 10's `npm ci` requires them. Local `npm ci` passed because it
+was npm 11. Step 5's "the lock was not a fixed point on its first write" (above) was likely the same difference
+showing. Step 5's prompt never named npm's version, only Node's: a gap in Opus's prompt. **Fix:** the lock rewritten by
+`npx npm@10.9.3 install` from `web/`: it adds exactly those two entries and drops npm 11's `"peer": true` flags; **no
+package's version changed**. Proved: the old lock under `npm@10.9.3 ci` in a scratch folder fails with CI's two
+`Missing:` lines; the new lock under `npm@10.9.3 ci` and `npm@11.6.2 ci` both install 112 packages and leave the lock
+byte-identical. **A guard:** `web/src/lockfile.test.ts` checks what npm 10 checks, that every dependency of every
+package in the lock resolves to a lock entry where Node would look; shown failing on the old lock (naming both
+packages) and passing on the new. **Rule from here:** the lock is written with `npx npm@10.9.3 install` from `web/`,
+never his global npm 11; the test catches a slip locally. Vitest 144 in 9 files.
+
 ## 15. Decisions for him
 
 Recommendations are Claude's; each decision is his. **All seven DECIDED 2026-12-08 (his): (a), as recommended.**
