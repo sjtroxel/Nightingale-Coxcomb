@@ -25,6 +25,13 @@ describe(".prettierignore", () => {
     expect(await ignored("node_modules/react/index.js")).toBe(true);
   });
 
+  // Added 2026-12-08: after `vercel link` and `make deploy-check`, web/.vercel/output holds Vercel's build, which
+  // Prettier would otherwise check and fail on.
+  it("leaves Vercel's folder alone", async () => {
+    expect(await ignored(".vercel/output/static/index.html")).toBe(true);
+    expect(await ignored(".vercel/project.json")).toBe(true);
+  });
+
   it("does not ignore the page's own source", async () => {
     expect(await ignored("src/App.tsx")).toBe(false);
     expect(await ignored("src/copy.json")).toBe(false);

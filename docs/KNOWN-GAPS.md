@@ -2,7 +2,30 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-08 ~3:15 PM (C5 AND ITS CI FIX GREEN; STEP 7, THE DEPLOY, UNDER WAY)
+## START HERE — where things stood, 2026-12-08 ~4:50 PM (PHASE 1.5 CLOSED; v0.1.5; LIVE)
+
+> **Phase 1.5 is closed** (on his closing commit, C6): **DoD 1-8 met** (`docs/phases/phase-1.5-score-and-publish-IMPLEMENTATION.md`
+> §13a; **item 7's CI run on the closing commit is to be read**). **Spent: $0** (the ledger unchanged since
+> `a3e8fcd`). Version **`0.1.5`**. **Live:** `https://nightingale-coxcomb.vercel.app`, under `noindex` (header and
+> meta), built from `5980a24`; the live check passed (`evidence/phase-1.5/deploy.md`). The page re-scores GPT-4 from
+> NIH's file: 886 of 1,015, 87.3% (83.4% to 90.7%, 95%).
+>
+> **New rules from today:** the `web/` lock file is written with **`npx npm@10.9.3 install`** from `web/`, never his
+> global npm 11 (CI's `npm ci` refused an npm-11 lock; `web/src/lockfile.test.ts` guards it). A deploy is
+> `make deploy-check`, then his `npx vercel@68.6.0 deploy --prebuilt --prod` from `web/`; the folder is linked
+> (`web/.vercel/`, ignored by git and Prettier). **The page's five sentences were drafted by Opus at his request and
+> approved by him** (his choice on that pass); Phase 6 may reword them.
+>
+> **Pending, his, none blocking Phase 2:** (1) the C6 commit and its CI read (item 7); (2) his answers to
+> `docs/score-checking-explained.md`'s four-question check; (3) the carried items (1)-(4) of the block below,
+> unchanged; (4) the Phase 2 loose end on the explainer's bits per weight, unchanged.
+>
+> **Next: Phase 2 `test-set-and-local-model`** (v0.2): its IMPLEMENTATION doc, written and approved before any of its
+> code (`start-a-phase`). **Against the calendar:** week 1 (12/07-12/13) planned Phase 1 then 1.5; **both closed by
+> Tuesday 12/08, day two**, so the build is about a week ahead of plan. The re-plan is Thursday 2026-12-17; v1.0 about
+> Sunday 2027-01-17.
+
+## 2026-12-08 ~3:15 PM — Phase 1.5 steps 1-7 (the START HERE block as it stood)
 
 > **Phase 1 is closed, all nine DoD items verified:** item 7's CI run on the closing commit `a3e8fcd` read green
 > (run 47939975410, 2026-12-08). Spent: $0.02 by the ledger.

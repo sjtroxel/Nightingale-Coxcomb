@@ -674,6 +674,19 @@ checked against its `action.yml`), then `npm --prefix web ci`.
 | 7 | `make check` and CI green, `web-check` included; the root under its cap | CI's run on the closing commit; `make root-check` |
 | 8 | The explanation of how a score is checked exists; $0 spent | `docs/score-checking-explained.md`; `make ledger-check` unchanged |
 
+### 13a. The DoD audit, 2026-12-08 ~4:50 PM (at the close)
+
+| # | Met? | The proof |
+|---|---|---|
+| 1 | **yes** | The known-answer tests run, not skipped, in CI: run 48171651827 (`b960498`) passed 1,733 with 8 skipped, all 8 the TREC-input tests CI does not fetch (`CI=true pytest -rs` lists them: `tests/inputs.py` and `test_sentences.py`, none a label test). 886 of 1,015, 0.899, 0.859, 28 of 33, 28 of 42, 1.000 on 405: `evidence/phase-1.5/known-answers.md` |
+| 2 | **yes** | §5, §6, §9, §11 tests (steps 2-4, §14a); item 5 on the real file (step 3b) |
+| 3 | **yes** | 0.834101 to 0.906578 against 0.834 to 0.907, tolerance 0.003, run once (step 3a); `tests/test_interval_tolerance.py`; the evidence file |
+| 4 | **yes** | `score-check` matched both files in CI (runs 48145715037 and 48171651827) |
+| 5 | **yes** | The live check, `evidence/phase-1.5/deploy.md`: `x-robots-tag: noindex` and the policy in the live response, the robots meta in the HTML, commit `5980a24` clean, no `[his:`, Phase 0's placeholder replaced; `make deploy-check` exit 0. *Every sentence his:* drafted by Opus at his request and approved by him as drafted (step 6; his choice on that pass) |
+| 6 | **yes** | `wording-check` and the axe tests pass in `make check` and CI |
+| 7 | **yes, pending one read** | `make check` exit 0 at the close (`web-check` included); CI green on `b960498`; `root-check` 15 of 16. **Item 7's CI run on the closing commit is read after his commit** |
+| 8 | **yes** | `docs/score-checking-explained.md` (his answers to its four-question check pending); `docs/spend-ledger.csv` unchanged since `a3e8fcd`, so **$0** in this phase |
+
 ## 14. Order of work
 
 | Step | What | Who | Commit |
@@ -685,8 +698,8 @@ checked against its `action.yml`), then `npm --prefix web ci`.
 | 4 **[4a and 4b done 2026-12-08: Sonnet; Opus reviewed both, §14a; C4 his, one commit]** | `analysis.py`, `costs.py`, `memorization.py`, `results.py`, `score.py`; the two committed JSON files; `make score`, `make score-check`; the CI runtime | Sonnet; Opus reviews | C4 |
 | 5 **[done 2026-12-08: Sonnet; Opus reviewed, three changes (§14a); C5 with step 6]** | `web/` (§12.2-12.6), `make web-check`, `make install`'s npm step, CI's Node steps; `wording.py` and its tests; the copy file with placeholders | Sonnet; Opus reviews | C5 (with step 6) |
 | 6 **[words in and `make check` green 2026-12-08, drafted by Opus at his request and approved by him; his browser review done ~3:45 PM; §14a]** | **His words** into `copy.json`; the drafted labels approved; Claude reads every sentence against `06` and flags; the review at phone and desktop widths, light and dark, 200% zoom | him; Claude flags | C5 |
-| 7 | `vercel link`, `vercel pull`; `make deploy-check`; **his deploy command**; the live check | him, Claude reading | C6 |
-| 8 | `docs/score-checking-explained.md`, with a short check; version `0.1.5`; `ROADMAP.md`, `KNOWN-GAPS.md`; the DoD audit | Claude; he answers the check | C6 |
+| 7 **[done 2026-12-08: deployed `5980a24`, live check passed; `evidence/phase-1.5/deploy.md`]** | `vercel link`, `vercel pull`; `make deploy-check`; **his deploy command**; the live check | him, Claude reading | C6 |
+| 8 **[done 2026-12-08: his answers to the check pending]** | `docs/score-checking-explained.md`, with a short check; version `0.1.5`; `ROADMAP.md`, `KNOWN-GAPS.md`; the DoD audit | Claude; he answers the check | C6 |
 
 **The commits are his**, each after `make check` passes, `phase 1.5: ...`. The exact files in each are listed when it
 is ready. **Steps 2-4 do not wait on his words, and his words do not wait on steps 2-4**: he can write while the
@@ -1402,6 +1415,18 @@ prints `npx vercel@68.6.0 deploy --prebuilt --prod` and stops. **`vercel.json` g
 (step 5's step-7 note (a); Vercel's docs through Context7 say the property overrides the project's install): without
 it `vercel build` runs `npm install` with his npm 11, which would rewrite the lock mid-build and the page would say
 "not committed" (the after-build clean check would refuse it). `make check` 1,758 pytest, Vitest 144.
+
+**Step 7, part 2, and step 8, 2026-12-08 ~4:15-4:50 PM.** Deploy-check commit `5980a24`, pushed. **His link and pull**
+from `web/`; the link wrote `web/.env.local` (an OIDC token) and its own `web/.gitignore`; the root `.gitignore`
+already ignores both secrets files, so Vercel's `.gitignore` was moved out and the tree left clean. **`make
+deploy-check` exit 0** (run by Opus; it uploads nothing): `config.json` carries all four headers, closing §18's open
+item. **His deploy command**, then the live check (Opus): every item passed; the live script is byte-identical to the
+checked build. Record: `evidence/phase-1.5/deploy.md`. **Found after:** `make check` failed at Prettier, which read
+Vercel's new `web/.vercel/` folder; `.vercel/` added to `web/.prettierignore`, and `prettierignore.test.ts` gains a
+test, shown failing without the line. **Step 8:** `docs/score-checking-explained.md` with a four-question check (his
+answers pending); version **`0.1.5`** (`pyproject.toml`, `__init__.py`, `uv.lock` by `uv lock --offline`);
+`docs/ROADMAP.md`; `docs/KNOWN-GAPS.md`; the DoD audit (§13a). **Phase 1.5 closed**, item 7's CI read pending on his
+closing commit.
 
 ## 15. Decisions for him
 
