@@ -2,7 +2,7 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-08 ~9:40 AM (PHASE 1.5 STEP 2 BUILT AND REVIEWED; HIS C2 NEXT)
+## START HERE — where things stood, 2026-12-08 ~10:55 AM (PHASE 1.5 STEP 3 BUILT AND REVIEWED; HIS COMMIT C3 NEXT)
 
 > **Phase 1 is closed, all nine DoD items verified:** item 7's CI run on the closing commit `a3e8fcd` read green
 > (run 47939975410, 2026-12-08). Spent: $0.02 by the ledger.
@@ -32,7 +32,17 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > prompt is `scratch/p1.5-s2-labels-scorer-prompt.md`, handed to Sonnet. *Updated ~9:40 AM:* **step 2 built (Sonnet) and reviewed (Opus);
 > `make check` 1,094 passed.** The known answers reproduce through the phase's own code: 886 of 1,015, 320 of 356, 566
 > of 659, 884 of 1,013, the floor 656. One fix at review (`COLUMNS` is eight names, not nine: the doc's miscount;
-> §14a). **Next: his commit C2, then step 3** (intervals; the tolerance check is run by Opus, him told first). Writing the
+> §14a). **Next: his commit C2, then step 3** (intervals; the tolerance check is run by Opus, him told first).
+> *Updated ~9:50 AM:* C2 is `842e37d`. Step 3 is split: **3a** (`intervals.py`, Sonnet, from
+> `scratch/p1.5-s3a-intervals-prompt.md`, which forbids any interval on real data); then Opus's review and **the
+> tolerance check, run once, him told first**; then **3b** (`comparisons.py`, item 5 on the real file), a later prompt. *Updated ~10:10 AM:* **3a built (Sonnet, 64 tests)
+> and reviewed (Opus, no fix); the tolerance check run once and PASSED: GPT-4 on 1,015, 95%, 0.834101 to 0.906578
+> against the planning 0.834 to 0.907 (tolerance 0.003).** This code's figure is now the reference, pinned by
+> `tests/test_interval_tolerance.py`; record `docs/phases/evidence/phase-1.5/known-answers.md`. Carry to step 4:
+> `analysis.py` must build every figure's counts over all 53 patients (a missing one is silently (0, 0); §14a).
+> *Updated ~10:20 AM:* **his call: no commit until all of step 3 is done** (3a and 3b as one, after Opus reviews 3b).
+> 3b's prompt is `scratch/p1.5-s3b-comparisons-prompt.md` (`comparisons.py`, item 5 on the real file, the
+> teacher-beats-base rule added by a dated note in §9). **Next: Sonnet builds 3b; Opus reviews; his step 3 commit.** *Updated ~10:55 AM:* **3b built (Sonnet, 69 tests) and reviewed (Opus); one fix: `PrimaryResult`, `TeacherRule` and `Primary` now refuse by construction a wording, level, outcome or sides the code would not choose (3 tests). `make check` 1,236 passed.** Item 5 on the real file: GPT-4 against itself exactly 0.0 at both levels; better by one judgment, 98.3% interval 0.0 to 0.003976, not distinguishable. Before-run smallest detectable difference 5.6 points (4.1 without power), checked. §14a has the review. **Next: his commit C3 (all of step 3), then step 4** (`analysis.py`, `costs.py`, `memorization.py`, `results.py`, `score.py`; `analysis.py` reuses `accuracy_counts`). Writing the
 > doc reproduced every planning figure from the label columns by an independent scratch script (§2; 28 of 42
 > ruling-out precision confirmed) and ran no bootstrap, so the interval's tolerance (D2) was set blind. Calendar: week 1 (12/07-12/13) planned Phase 1 then 1.5; Phase 1 closed on day one, so the
 > build is **ahead of plan**. Re-plan Thursday 2026-12-17; v1.0 about Sunday 2027-01-17.

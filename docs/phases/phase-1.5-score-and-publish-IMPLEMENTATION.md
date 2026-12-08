@@ -319,6 +319,21 @@ planning figure is kept beside it.
 interval as above. Two identical arms give a difference of exactly 0.0 in every re-draw (the same arithmetic on the
 same counts), so a zero-width interval at 0 (`07` §6.4 item 5).
 
+*As built 2026-12-08 (step 3a):* `make_redraws(patients, count=10_000, seed=20261202)` returns a frozen `Redraws`
+(`patient_ids` sorted, `seed`, `count`, `draws` in draw order, `multiplicities` per re-draw); it refuses no
+patients, a repeated patient, and a `count` or `seed` that is not an `int`. `interval(counts, redraws,
+alpha=0.05)` returns a frozen `Interval(numerator, denominator, estimate, alpha, low, high, left_out)`;
+`paired_interval(counts_a, counts_b, redraws, alpha=0.05)` returns a `PairedInterval` of the same kind carrying
+both arms' pooled counts, a separate shape so the reader can see which arm had no denominator. Both take
+`alpha`, and `ALPHA_PRIMARY = 0.05 / 3`. Settled where the doc was silent: **a re-draw's left-out count is
+returned in every case**, so a zero denominator on the data shows `left_out == 10,000` beside "none
+predicted"; **the estimate is kept when more than 500 are left out** (only the interval goes); the 500 is read
+as the module constant `MAX_LEFT_OUT` at call time (not a parameter), so a test can hold it at a measured
+count; `percentile` and `draws_digest` (the SHA-256 the pin test records: the first 100 re-draws' indices as
+comma-separated decimals, in draw order) are public for the tests' sake. The endpoint is `low + fraction * (next
+- low)`, not a weighted sum, so equal neighbours give exactly that value and a zero-width interval is exactly
+zero width. The tolerance check is not built: nothing here has been run on the label file or on GPT-4's answers. *(Run once after review, 2026-12-08: passed; §14a.)* *(Step 3b, 2026-12-08: one extraction, `paired_values(counts_a, counts_b, redraws)`, public, returning the kept differences in re-draw order and the left-out count; `paired_interval` now calls it and sorts a copy. No behaviour changed; `comparisons.py` reads the values for `k` and re-implements none of the arithmetic.)*
+
 ## 9. The comparisons (`instrument/comparisons.py`)
 
 - **Primary** (`07` §7.2): **P1** open base vs Haiku 5.5, **P2** open fine-tuned vs open base, **P3** Opus 5.5 vs
@@ -342,6 +357,44 @@ one wrong on exactly a third of each patient's ("distinguishable", the differenc
 an arm better by one judgment on the real 1,013 ("not distinguishable": the re-draws that miss that patient give 0); the
 smallest detectable difference before the run equals the 5.6 above to the decimal; the GPT-4 caveat field on every
 GPT-4 comparison and on no other.
+
+*Dated note, 2026-12-08 ~10:20 AM (Opus, writing step 3b's prompt; his to strike):* **the teacher-beats-base rule
+(`07` §10.7) is added to this module.** This section did not list it, but Phase 4 applies it "by the frozen analysis
+from a checkout of the tag" (`phase-4-fine-tuned-arm.md` Part 2 item 7), and nothing between here and the tag builds
+the analysis, so it must exist before Phase 2.5's lock: the paired difference teacher minus base at 95%, the rule
+holding only if the interval lies wholly above zero; returned as an interval and a boolean, no wording. Also settled
+in the prompt, where this section was silent: the **arm IDs** (`claude-opus-5-5`, `claude-sonnet-5-5`,
+`claude-haiku-5-5`, `open-base`, `open-fine-tuned`; references `gpt-4` and `teacher`); a primary whose arm is missing
+is **recorded as absent, never dropped**; `k`'s independent-judgment variance is `(d - estimate²) / N`; and
+`accuracy_counts` keys every patient (3a review carry (a)). Built from `scratch/p1.5-s3b-comparisons-prompt.md`.
+
+*As built 2026-12-08 (step 3b):* `instrument/comparisons.py`, built from `scratch/p1.5-s3b-comparisons-prompt.md`; its
+constants are the prompt's (`ARM_IDS`, `GPT4`, `TEACHER`, `PRIMARY`, the two wording strings, `D_ASSUMED`,
+`K_ASSUMED`, `POWER`), plus `OPEN_BASE`, `OPEN_FINE_TUNED` and `KNOWN_IDS`. **Shapes** (all frozen): `Comparison(a, b,
+difference: PairedInterval, gpt4_anchoring)` is every comparison that is not a primary and has **no wording field**;
+its constructor refuses two equal or unknown IDs and a `gpt4_anchoring` that is not exactly "GPT-4 is one side".
+`PrimaryResult(comparison, wording, jointly_parsed, detectable)` is the only type with a wording. `Primary(name, a, b,
+missing, result)` is computed (`missing == ()`) or absent (`result is None`, the missing IDs in the primary's own
+order), and its constructor refuses both and neither. `JointlyParsed(n, a, b)` holds two 95% `Interval`s;
+`MeasuredDetectable(d, k, with_power, line_only)`; `TeacherRule(comparison, holds)` (a `Comparison`, so it carries
+the GPT-4 field too, false); `BeforeRun(n, d, k, alpha, power, with_power, line_only)`; and `Comparisons(n, primaries,
+secondaries, teacher_rule, before_run)` is what `compare(results, redraws)` returns. Also public: `accuracy_counts`,
+`check_paired`, `compare_pair(a, scored_a, b, scored_b, redraws, alpha)` (one comparison after its own pairing
+check), `wording_of`, `smallest_detectable_difference` and `ComparisonError`.
+
+**Settled where the prompt was silent.** `accuracy_counts(..., only=...)` also refuses an ID in `only` that is not a
+judgment. `check_paired` compares every result with the first present in `KNOWN_IDS` order, refuses an empty
+result, a repeated annotation ID and no results at all, and names the result's ID and the first differing
+annotation ID (or the first extra one, for a result of another length); it runs first in `compare`, then
+`accuracy_counts` refuses re-draws that do not fit. The secondaries come in this order: unordered arm pairs not
+primary (`itertools.combinations` over `ARM_IDS`, so the earlier arm is `a`), then each arm against GPT-4 in
+`ARM_IDS` order, then teacher against the fine-tuned student; **the teacher against the base arm is the rule, not
+a secondary.** `k` is computed in integers: with `p` judgments only `a` got right, `q` only `b` right, `m = p + q`
+and `N` judgments, the independent-judgments variance `(d - estimate^2) / N` is `(m N - (p - q)^2) / N^3`, so "the two
+never disagree" and "every judgment is a one-way disagreement" are exactly zero, not near it; both give `k = None`
+and no figure. The test re-derives `k` from the literal formula in floats and agrees to 1e-12. A result list may be a
+list or a tuple, and the mapping's order does not matter. No timing is asserted: `compare` with all seven IDs on the
+real 1,013 took about 1.0 s here.
 
 ## 10. The memorization probe's rule (`instrument/memorization.py`; D7)
 
@@ -514,7 +567,7 @@ order, every sentence his (§12.3):
 | 0 **[done 2026-12-08 ~2:35 AM: all seven as recommended]** | He reads this doc and takes D1-D7. The `runs-check` fix and the KNOWN-GAPS entries of 2026-12-08 (uncommitted) ride with C1 | him | C1 |
 | 1 **[done 2026-12-08: Opus; §14a]** | `uv add pyarrow==26.0.1`, `uv.lock`; the `mypy` override; the architecture rules (§3); `fetch --only`; `tests/inputs.py`'s `IN_CI`; CI's label fetch and cache (no Node yet) | Claude (Sonnet, from a `scratch/` prompt) | C1 |
 | 2 **[done 2026-12-08: Sonnet; Opus reviewed; §14a]** | `labels.py`, `exclusions-v1.toml` and `exclusions.py`, `predictions.py`, `scorer.py`; the known-answer counts; `07` §6.4 items 1-3 | Sonnet; Opus reviews | C2 |
-| 3 | `intervals.py`, then **the tolerance check, run once by Opus with him told the result first**; `comparisons.py`; item 5; the evidence file | Opus (the check), Sonnet (the rest) | C3 |
+| 3 **[done 2026-12-08: 3a and 3b, Sonnet; Opus reviewed both; §14a]** | `intervals.py`, then **the tolerance check, run once by Opus with him told the result first**; `comparisons.py`; item 5; the evidence file | Opus (the check), Sonnet (the rest) | C3 |
 | 4 | `analysis.py`, `costs.py`, `memorization.py`, `results.py`, `score.py`; the two committed JSON files; `make score`, `make score-check`; the CI runtime | Sonnet; Opus reviews | C4 |
 | 5 | `web/` (§12.2-12.6), `make web-check`, `make install`'s npm step, CI's Node steps; `wording.py` and its tests; the copy file with placeholders | Sonnet; Opus reviews | C5 (with step 6) |
 | 6 | **His words** into `copy.json`; the drafted labels approved; Claude reads every sentence against `06` and flags; the review at phone and desktop widths, light and dark, 200% zoom | him; Claude flags | C5 |
@@ -590,6 +643,138 @@ are untouched):
   model can judge"); a non-`ok` prediction carries no sentences, so an `invalid label` answer's citations count as
   none in the evidence figures, which are descriptive only (`07` §2.1); `Judgment` checks nothing at construction
   (only the reader, which checks every field, and tests build one); the relative default paths follow `fetch`'s.
+
+**Step 3a, 2026-12-08 (Sonnet, from `scratch/p1.5-s3a-intervals-prompt.md`; Opus review and the tolerance check
+pending).** `instrument/intervals.py` and `tests/test_intervals.py`; no existing file changed. Standard library
+only. **No interval was computed on the label file, on GPT-4's answers or on any scored result**, in a test, a
+script or a print; no tolerance test and no evidence file exist (the check is step 3's, Opus's, run once).
+- **Built:** as §8's as-built note: `make_redraws`, `Redraws`, `interval`, `Interval`, `paired_interval`,
+  `PairedInterval`, `percentile`, `draws_digest`, `IntervalError`, and the five constants. One figure over 10,000
+  re-draws of a constructed 53-patient set took **0.017 s** (the paired form 0.031 s; building the 10,000 re-draws
+  0.10 s, once, shared by everything).
+- **Installed Python checked, not remembered:** 3.13.14's `randrange(n)` with no `stop` is `_randbelow(n)`, which
+  is `getrandbits(n.bit_length())` redrawn while `>= n` (so a draw can consume more than one generator word, and
+  the pin test is what catches a change). `statistics.quantiles(..., method="inclusive")` is type 7, interpolating
+  `(data[j] * (n - delta) + data[j+1] * delta) / n`; it agrees with `percentile` to float rounding at 0.025, 0.975,
+  0.05/6 and 1 - 0.05/6 on lists of 2 to 10,000 values, so the tests compare with `pytest.approx`, not `==`.
+- **Pinned:** the SHA-256 of the first 100 re-draws' indices for 53 patients at the seed,
+  `88a7e569371ff864ccac038a7f8932aa237ee6233c64bf3da4bec0cb9c8d0078`.
+- **Choices this doc and the prompt did not make:** those in §8's as-built note, and also: `paired_interval`'s
+  `alpha` defaults to 0.05 like `interval`'s; `alpha` refuses a bool, a non-number and NaN as well as the range;
+  a count pair must be a `tuple` of two `int`s (a float or a list is refused); `Redraws` checks its own shape at
+  construction; **the two seeds the D6 boundary tests use (424 leaves out exactly 500 re-draws, 567 exactly
+  501) were found by searching seeds 1-3,000 on constructed counts only** (patients `p00`-`p02` the only ones
+  with a denominator), and the tests re-derive both counts independently from `Redraws.draws`.
+- **Tests added: 64** (`make check` **1,158 passed**, from 1,094): the pinned digest, the draw order against a
+  fresh `random.Random`, sorted-before-drawing, determinism; type 7 by hand and against the standard library as
+  an independent oracle; the pooled ratio against the mean of ratios; a patient drawn twice; zero-width
+  intervals; D6 at 500 and 501, far over, zero on the data, no row as (0, 0), left out of one figure only, and
+  not counted as 0; the paired form (identical arms exactly 0.0 down to `alpha = 1e-12`, a constant difference
+  exactly 0.5, the sign, the oracle on differences, either arm's zero denominator, one `Redraws` only); 98.3%
+  against 95%; every refusal.
+- **Mutation checks, by hand, each restored and re-run green:** (1) the mean of patients' ratios: **3 failed**
+  (`test_the_estimate_is_the_pooled_ratio_not_the_mean_of_ratios`, `test_the_intervals_endpoints_are_the_independent_oracles_on_the_redraw_values`,
+  `test_501_left_out_has_no_interval_only_the_count_and_the_estimate`); (2) nearest-rank percentile: **13 failed**,
+  among them `test_percentile_by_hand` and every length of `test_percentile_agrees_with_the_standard_librarys_type_7`;
+  (3) arm b given its own re-draws (a second generator, seed + 1): **3 failed**
+  (`test_identical_arms_give_exactly_zero_in_every_redraw_and_a_zero_width_interval`, the paired oracle, and
+  `test_either_arms_zero_denominator_leaves_a_redraw_out`); (4) a zero-denominator re-draw counted as 0: **7
+  failed**, among them `test_exactly_500_left_out_still_has_an_interval` and
+  `test_a_zero_denominator_redraw_is_not_counted_as_zero`; (5) patients not sorted: **1 failed**,
+  `test_patients_are_sorted_before_drawing`; (6) the seed changed by one: **2 failed**,
+  `test_the_generator_is_pinned` and `test_the_constants_are_what_the_docs_say`. Every mutation was caught by a
+  test written for it; none needed a new test added afterwards. (A first attempt at (3) did not apply, because
+  the formatter had split the line the script matched; it was rewritten and re-run, and the result above is of the
+  rewritten one.)
+- **`make check` exit 0, 1,158 passed** (1,094 before; 64 added); ruff, mypy strict and the hooks pass; the root
+  is 14 of 16.
+- **Opus review, 2026-12-08 ~10:00 AM.** Read `intervals.py` and `test_intervals.py` whole; confirmed the test file
+  imports no real data; `make check` re-run (exit 0, 1,158 passed). **No fix needed.** Checked and kept as built:
+  the multiplicity sums equal summing the drawn patients (integer arithmetic, so exact); identical arms give
+  `x/y - x/y`, exactly 0.0; `percentile` at `j >= k - 1` returns the last value. **Two carries, not fixed:** (a) a
+  patient missing from `counts` is silently (0, 0), right for a figure some patients have no rows in (ruling-out
+  precision) and wrong for accuracy if a builder drops one; **step 4's `analysis.py` builds every figure's counts
+  over all 53 patients, and its tests assert the key set**; (b) `percentile` does not check `p` itself (only
+  `_check_alpha` does, upstream), harmless while it stays a helper.
+- **The tolerance check, run once by Opus, 2026-12-08 ~10:05 AM: PASSED.** GPT-4 on 1,015, 95%: **0.834101 to
+  0.906578** against the planning 0.834 to 0.907 (low +0.0001, high -0.0004; tolerance 0.003); on 1,013, 0.833718 to
+  0.906361. Record: `evidence/phase-1.5/known-answers.md`. This code's figure is now the reference:
+  **`tests/test_interval_tolerance.py`** (6 tests; `make check` exit 0, **1,164 passed**) holds the D2 rule and pins the four figures (1,015 and 1,013, 95%
+  and 98.3%) to float rounding; it reads the real file, so it runs in CI. `test_intervals.py` still reads none.
+
+**Step 3b, 2026-12-08 (Sonnet, from `scratch/p1.5-s3b-comparisons-prompt.md`; Opus reviewed, entry after this one).**
+`instrument/comparisons.py`, `tests/test_comparisons.py`, and the one extraction in `intervals.py`. Standard library
+only; `tests/test_intervals.py` and `tests/test_interval_tolerance.py` pass **unmodified** (70 tests).
+- **Built:** as §9's as-built note (shapes, order, what was settled). The extraction is `paired_values` (§8's note).
+  `NormalDist().inv_cdf` and `statistics.pvariance` as installed (3.13.14): z at 1 - 0.05/6 is 2.3939797998, z at 0.80
+  is 0.8416212336, and `pvariance` is the population variance (a tuple or a generator both work). **The before-run
+  smallest detectable difference at n = 1,013: 0.0557 (0.055681) with the power term, 0.0412 (0.041198) without**;
+  5.6 and 4.1 points.
+- **On the real file** (record: `evidence/phase-1.5/known-answers.md`): item 5, GPT-4's answers against themselves,
+  estimate, low and high exactly 0.0, left out 0, `NOT_DISTINGUISHABLE` at 95% and 98.3%. A result better by one
+  judgment (annotation 20, `sigir-20141`, exclusion, "not enough information" corrected to "not excluded"):
+  estimate `885/1013 - 884/1013` = 0.000987, 98.3% interval **0.0 to 0.003976, `NOT_DISTINGUISHABLE`**, the low
+  exactly 0.0 (the re-draws that miss that patient give 0.0). `compare` with all seven IDs on the 1,013: **about
+  1.0 s**.
+- **Choices this prompt did not make:** those in §9's as-built note, and also: the tests' `result` builder takes
+  failure kinds by annotation ID; the "95% against 98.3%" teacher test uses a 53-patient synthetic set (four patients
+  with the base wrong on two of four judgments: 95% low 0.0094, 98.3% low exactly 0.0, found by a scratch search on
+  constructed data only); the tests build the seven real-file arms from the label columns (the consensus copy,
+  GPT-4's saved answers, the same with every seventh answer `unparseable`, the constant-per-type script, a
+  floor/consensus mix, and the consensus with every fifth label wrong), so no figure of theirs is asserted.
+- **Tests added: 69** (`make check` **1,233 passed**, from 1,164): the wording and its edges, identical results,
+  the third-wrong difference in both orders, primaries computed and absent, alphas, the secondaries (the seven
+  pairs), no wording on a secondary, the GPT-4 field (on every comparison, and the constructor's refusal), jointly
+  parsed (including a patient with none and nothing jointly parsed), `accuracy_counts` (every refusal and the
+  explicit (0, 0)), the pairing check (different judgments, another order, fewer or more, unknown ID, empty,
+  repeated), `d` and `k` (by hand, none, one-way), the smallest detectable difference (5.6, 4.1, monotone, refusals),
+  the teacher rule (holds, identical, straddling, worse, 95% not 98.3%, absent), the extraction, and the real-file
+  tests (item 5, better by one, all seven IDs).
+- **Mutation checks, by hand, each restored and re-run green** (failures counted over `test_comparisons.py`):
+  (1) the wording counting zero on an endpoint as distinguishable: **5 failed** (the edges `0.0, 0.2` and `0.0, 0.0`,
+  identical results, item 5, better-by-one); (2) primaries at 95%: **3 failed**
+  (`test_every_comparison_carries_the_alpha_it_was_asked_for` among them); (3) P1's sides swapped: **5 failed**;
+  (4) `gpt4_anchoring` true on every comparison: **33 failed** (the constructor refuses the contradiction); (5) jointly
+  parsed over each result's own `ok` set: **4 failed**, among them `test_jointly_parsed_is_not_each_results_own_ok_set`;
+  (6) the smallest detectable difference with no power term by default: **4 failed**, among them
+  `test_the_before_run_figure_is_5_6_points_and_4_1_without_the_power_term`; (7) `k`'s denominator as `d / N`: **2
+  failed** (`test_k_follows_the_papers_variance_over_the_independent_judgments_variance`, the by-hand one); (8) the
+  teacher rule at 98.3%: **3 failed** (`test_the_rule_uses_95_not_98_3` among them), and with `low >= 0`: **1 failed**
+  (`test_the_rule_fails_on_two_identical_results_where_low_is_exactly_zero`); (9) `accuracy_counts` dropping an empty
+  patient instead of refusing: **2 failed**. Every mutation was caught by a test written for it; none needed a
+  test added afterwards.
+- **`make check` exit 0, 1,233 passed** (1,164 before; 69 added); ruff, mypy strict and the hooks pass; the root is
+  14 of 16.
+- **Noticed, not fixed:** (a) `paired_interval` now builds each arm's vectors twice (once for the totals, once inside
+  `paired_values`), 53 items each, cheap and not timed on its own; (b) the jointly parsed intervals on a
+  three-patient made-up set leave out 347 of 10,000 re-draws where a patient has none (measured), under D6's 500 but not by a wide margin, which
+  is why that test asserts the interval's presence follows the count rather than assuming it; (c) `check_paired`
+  compares judgments, not that each `Scored`'s prediction ID matches its judgment's (`score` guarantees it; a
+  hand-built `Scored` could break it); (d) step 4's `analysis.py` should reuse `accuracy_counts` as is.
+
+**Opus review of step 3b, 2026-12-08 ~10:55 AM.** Read `comparisons.py`, the extraction and the tests against the
+prompt and §9; **one fix applied, the rest accepted.** Checked independently with the installed Python: z 2.39398
+and 0.84162, the before-run 0.0557 and 0.0412, and (1 - 1/53)^53 = 0.364 (the share of re-draws missing one
+patient, so the better-by-one low is exactly 0.0, as reported). `k`'s integer form is `(d - estimate^2) / N` exactly.
+Mutations (1) and (8, `low >= 0`) re-run by Opus: caught, as reported; the module restored byte for byte.
+- **Fixed: the derived fields are now refused by construction, as `gpt4_anchoring` already was.** A hand-built
+  `PrimaryResult` accepted a wording its interval did not give and a 95% comparison; a `TeacherRule` accepted a
+  `holds` that contradicted its low, a 98.3% comparison and the wrong sides; a `Primary` accepted a name and sides not
+  in `PRIMARY` and missing IDs not its own. Each constructor now refuses these (`PrimaryResult`: alpha is
+  `ALPHA_PRIMARY` and the wording is `wording_of` the interval; `TeacherRule`: teacher minus base, 95%, an interval,
+  `holds is (low > 0)`; `Primary`: `(name, a, b)` in `PRIMARY`, missing a sub-tuple of its sides in order). Why
+  before the lock: step 4's writer and anything that rebuilds these from JSON can then carry no wording, level or
+  outcome the code did not choose. 3 tests added, shown failing on the module before the fix. **`make check` exit 0,
+  1,236 passed.**
+- **Accepted as built:** the shapes; `compare_pair`; `check_paired`'s rules; the secondaries' order; the teacher
+  against the base arm as the rule only. The noticed items (a)-(d) above stand as written: (a) costs nothing that
+  matters; (c) is guaranteed by `score`, and nothing in the build hands a `Scored` in by hand.
+- **Named, not changed (for the methods page, step 4 or 5):** the formula's variance is `k × d / N` while `k` is
+  measured against `(d - estimate^2) / N`, so the measured figure is slightly conservative, by a factor of
+  sqrt(d / (d - estimate^2)) (about 0.5% at d = 0.10 and a 3-point difference). This is what §9 and the prompt say;
+  it is not a bug. And a pair whose per-patient difference is the same in every re-draw gives `k = 0` and a smallest
+  detectable difference of 0.0: possible on constructed sets only, but the methods page should not print "0.0
+  points" without saying why, should it ever occur.
 
 ## 15. Decisions for him
 
