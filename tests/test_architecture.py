@@ -32,6 +32,11 @@ written in) and ``score.py`` (the two make targets) join the standard-library-on
 gets a rule of its own: it imports ``instrument/`` and ``fetch`` and nothing else of the package, never
 ``run/`` (IMPLEMENTATION doc §3). The rule reads the imported *names* as well as the module, so ``from
 nightingale_coxcomb import run`` is seen, which ``imports()`` alone reports only as ``nightingale_coxcomb``.
+
+*Changed 2026-12-08 (Phase 1.5 step 5):* ``wording.py`` (the word check over the site's own text, §12.4)
+joins the standard-library-only list. It runs over the words a family will read, in ``make check`` and
+later over the stories and explanations, so it must not depend on anything an update could change. It is
+not in ``instrument/``: the lock does not freeze it.
 """
 
 from __future__ import annotations
@@ -59,6 +64,7 @@ STDLIB_ONLY = (
     "instrument/memorization.py",
     "instrument/results.py",
     "score.py",
+    "wording.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py"}

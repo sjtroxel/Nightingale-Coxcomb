@@ -643,6 +643,24 @@ order, every sentence his (§12.3):
    noindex`; the page shows the commit just deployed; the placeholder is gone. Recorded in
    `evidence/phase-1.5/deploy.md`.
 
+*As built 2026-12-08 (step 5, Sonnet; Opus review pending):* §12.1-§12.6 are built as written, with these additions
+and departures (the numbers, the checks and the choices are in §14a). **Files:** beside §12.2's list, `.prettierrc`
+(Horizon Compact's three keys), `src/globals.d.ts` (the types of the two build constants), `src/build.ts` (the
+constants, the repository URL, `commitUrl`), `src/format.ts` (the one module that formats a number) and `src/data.ts`
+(the page file's reader). **The copy file** has ten entries in reading order: `what-this-is`, `figure`, `caveat`,
+`notice`, `independence` (his; placeholders now), then `citation-label`, `citation` (quoted: NIH's TrialGPT citation
+from `DATA-LICENSES.md`, with the markdown italics dropped), `source-code-label`, `built-from-label` and
+`built-from-dirty` (labels, drafted by Claude for his approval at step 6). **The page** is one `h1` (the name), five
+paragraphs and one `dl` (citation, source code, built-from commit); no other heading, and no stylesheet at all.
+**The interval** is written "83.4% to 90.7%"; the word "to" is Claude's, for his approval. **The page file's reader**
+reads `gpt4_all_judgments` and `published_accuracy` only, refuses a `null` interval by name (§14a, step 4b's item (h):
+a figure shown as its count alone is for Phase 6's many figures, and is not built) and refuses a value that is not its
+count over its total. **`vite.config.ts`** exports `SECURITY_HEADERS`, `readBuildState` and `configFor`, so the tests
+can reach each; it throws in every mode outside a git checkout (Vitest's included). **`wording.py`** has 21 terms and
+the first-mention rule; an entry's `where` is `page/key`. **`make check`** now runs `... score-check wording-check
+keys root-check ledger-check runs-check manifest-check web-check`. **CI** runs `actions/setup-node@v7` (its inputs
+checked against its `action.yml`), then `npm --prefix web ci`.
+
 ## 13. Definition of done, and the proof of each
 
 | # | Scope doc item | Proof |
@@ -665,8 +683,8 @@ order, every sentence his (§12.3):
 | 2 **[done 2026-12-08: Sonnet; Opus reviewed; §14a]** | `labels.py`, `exclusions-v1.toml` and `exclusions.py`, `predictions.py`, `scorer.py`; the known-answer counts; `07` §6.4 items 1-3 | Sonnet; Opus reviews | C2 |
 | 3 **[done 2026-12-08: 3a and 3b, Sonnet; Opus reviewed both; §14a]** | `intervals.py`, then **the tolerance check, run once by Opus with him told the result first**; `comparisons.py`; item 5; the evidence file | Opus (the check), Sonnet (the rest) | C3 |
 | 4 **[4a and 4b done 2026-12-08: Sonnet; Opus reviewed both, §14a; C4 his, one commit]** | `analysis.py`, `costs.py`, `memorization.py`, `results.py`, `score.py`; the two committed JSON files; `make score`, `make score-check`; the CI runtime | Sonnet; Opus reviews | C4 |
-| 5 | `web/` (§12.2-12.6), `make web-check`, `make install`'s npm step, CI's Node steps; `wording.py` and its tests; the copy file with placeholders | Sonnet; Opus reviews | C5 (with step 6) |
-| 6 | **His words** into `copy.json`; the drafted labels approved; Claude reads every sentence against `06` and flags; the review at phone and desktop widths, light and dark, 200% zoom | him; Claude flags | C5 |
+| 5 **[done 2026-12-08: Sonnet; Opus reviewed, three changes (§14a); C5 with step 6]** | `web/` (§12.2-12.6), `make web-check`, `make install`'s npm step, CI's Node steps; `wording.py` and its tests; the copy file with placeholders | Sonnet; Opus reviews | C5 (with step 6) |
+| 6 **[words in and `make check` green 2026-12-08, drafted by Opus at his request and approved by him; his browser review done ~3:45 PM; §14a]** | **His words** into `copy.json`; the drafted labels approved; Claude reads every sentence against `06` and flags; the review at phone and desktop widths, light and dark, 200% zoom | him; Claude flags | C5 |
 | 7 | `vercel link`, `vercel pull`; `make deploy-check`; **his deploy command**; the live check | him, Claude reading | C6 |
 | 8 | `docs/score-checking-explained.md`, with a short check; version `0.1.5`; `ROADMAP.md`, `KNOWN-GAPS.md`; the DoD audit | Claude; he answers the check | C6 |
 
@@ -1135,6 +1153,226 @@ add` the untracked `web/`, `benchmark/results/`, `tests/golden/`, `tests/results
 test. The repo root is 15 of 16; a `.gitattributes` pinning LF (4b's noticed CRLF item) would take the last place, and
 his git has no `core.autocrlf` and CI is Linux, so it waits for Phase 6. The suite rose from about 18 s to about 39 s;
 the slowest new tests are the determinism ones (about 3 s), accepted.
+
+**Step 5, 2026-12-08 (Sonnet, from `scratch/p1.5-s5-web-prompt.md`; Opus review pending; lands with step 6 as C5, his
+commit).** New: `web/` (`package.json`, `package-lock.json`, `tsconfig.json`, `vite.config.ts`, `index.html`,
+`vercel.json`, `.prettierrc`, `.prettierignore`, `scripts/check-dist.mjs`, and in `src/`: `main.tsx`, `App.tsx`,
+`copy.json`, `copy.ts`, `data.ts`, `format.ts`, `build.ts`, `globals.d.ts` and eight test files),
+`src/nightingale_coxcomb/wording.py`, `tests/test_wording.py`. Changed: `Makefile`, `.github/workflows/ci.yml`,
+`tests/test_architecture.py` (`wording.py` in `STDLIB_ONLY`, with its dated paragraph), this doc. Baseline confirmed
+first: `make check` **1,493 passed**, as the prompt said. **No `instrument/` file, no `score.py`, no `page.json` was
+changed** (`page.json`'s SHA-256 is `23d25bc0a3f0ee838ef49dd75b5f93626150070ac8d65dc44bca60a530d4182c` before, after
+`prettier --check`, after every teeth run and at the end). No model call, no key, no Vercel command; the network was
+the npm registry (`npm install`, `npm view`), GitHub's read API (`actions/setup-node`'s `action.yml` and tags) and
+Context7's documentation.
+- **Versions installed (exactly §2's table, no `^`):** `vite` 8.3.8, `react` and `react-dom` 19.3.1, `typescript` 7.0.2,
+  `@vitejs/plugin-react` 6.3.0, `vitest` 4.1.12, `jsdom` 29.1.1, `@testing-library/react` 16.3.3, `@testing-library/dom`
+  10.4.2, `prettier` 3.10.1, `axe-core` 4.14.1, `@types/react` and `@types/react-dom` 19.3.0, `@types/node` 22.20.5.
+  **The 14-day re-check, today, from each package's own `time` record:** all 14 direct dependencies were published on or
+  before 2026-11-24 (newest: `axe-core` 4.14.1 on 2026-11-16, `prettier` 3.10.1 on 11-12, `vite` 8.3.8 on 11-11,
+  `@vitejs/plugin-react` 6.3.0 on 11-09), so none was swapped. (The rule is for direct dependencies; the lock's other 145 of
+  its 159 packages are whatever npm resolved.) Plain `npm install`: **no peer-dependency warning and no
+  `EBADENGINE`**; `npm audit` **0 vulnerabilities**. **The lock file was not a fixed point on its first write:** a second
+  `npm install` changed it (I did not keep the first lock to diff it; the settled one has 52 optional packages), and from then on `npm install` and `npm ci` leave it
+  byte-identical (checked over two more install/`ci` cycles). `npm ci` from the settled lock succeeds. `npm ls` calls
+  `@emnapi/wasi-threads` and `tslib` "extraneous": they are the optional WebAssembly fallback of Rolldown's native
+  binding, recorded in the lock as optional, and `npm ci` installs them (112 packages, against `npm install`'s 110).
+  The lock is 84,626 bytes.
+- **Built:** as §12.2-§12.6 and the as-built note at the end of §12 say. `make web-check` (`npm --prefix web run
+  check`) is last in `check`; `make wording-check` follows `score-check`; `make install` checks for `npm` (clear
+  message, as for `uv`) and runs `npm --prefix web ci`; CI has `actions/setup-node@v7` (`node-version: "22.20.0"`,
+  `cache: npm`, `cache-dependency-path: web/package-lock.json`) and `npm --prefix web ci` between the label fetch and
+  `make check`. `tests/test_ci_inputs.py` (which reads the workflow for `--only`) still passes.
+- **Every label drafted, for his approval at step 6** (each is an `own`-voice entry of `copy.json`, so the word check
+  reads it): `citation-label` **"Citation"**; `source-code-label` **"Source code"**; `built-from-label` **"Built from
+  commit"**; `built-from-dirty` **"This build includes changes that were not committed."**; and the word **"to"** that
+  joins the interval's two ends ("83.4% to 90.7%"; `src/format.ts`). Not words of anyone's: the `h1` is the project's
+  name; the source-code link's text is the repository's address; the commit link's text is the first seven characters
+  of the SHA. The citation is `docs/DATA-LICENSES.md`'s TrialGPT entry, quoted (a test compares it with that file),
+  **with the two markdown asterisks around the journal's name dropped**: the page renders text, not markdown.
+- **Every placeholder's hint** (what goes there, never a draft): `what-this-is` "what this is, in one or two
+  sentences: a build in progress of an independent project; if the word is used, "clinical trial" in full at its first
+  mention"; `figure` "the figure, around its four slots `{correct}`, `{n}`, `{percent}` and `{interval}`: whose answers
+  these are (GPT-4, as NIH published them), what they agreed with, and on what kind of patient descriptions (written
+  case descriptions of adult patients, as 06 section 5 requires); a plain gloss of the interval at its first use; no
+  comparison with a doctor beyond 06 section 5"; `caveat` "the caveat of 07 section 2.1, beside the figure: that the
+  physicians labeled with GPT-4's answers in front of them, and what that means for reading the figure"; `notice` "the
+  notice, as far as it applies to this page: information to discuss with the care team, not advice or a decision; not
+  tested on children's medical records; no word from the never list of 06 section 4.1"; `independence` "the independence
+  line: not affiliated with or endorsed by NIH, NCI or ClinicalTrials.gov; the page shows no logos".
+- **The inflections chosen** (the `wording.py` docstring lists them; each is a test): `eligible` also ineligible,
+  eligibility, ineligibility; `qualifies` also qualify, qualified, qualifying (**not** "qualification" or
+  "unqualified"); `can join` and `can enroll`: can, cannot, can't (straight or curly apostrophe), could, couldn't, able
+  to, unable to, then at most one word, then join or enroll or enrol, also "be enrolled" and "be joined"; `disqualified`
+  also disqualify and its forms; `ruled out`: rule, rules, ruled, ruling, then out, **space or hyphen** ("ruling-out
+  recall" is caught); `excluded` also exclude, excludes, excluding (**not** "exclusion": `06` §4.2 and §4.3 make it the
+  trial's term of art); `match` also matches, matched, matching (wider than §4.1's phrase, because §12.3 names
+  "matches"); `finds trials for you`: find, finds, finding, found, up to two words, trial(s) or studies, for you or your;
+  `cure` also cures, cured, curing, curable, curative; `breakthrough` also "break-through" and "break through";
+  `promising` also promise, promises, promised; `hope` also hopes, hoped, hoping, hopeful, hopefully, hopefulness,
+  **hopeless**, hopelessly, hopelessness; `fight` also fights, fighting, fighter(s), fought; `battle` also battles,
+  battled, battling; `warrior` also warriors; `beat` also beats, beaten, beating; `AI doctor` also "AI doctors",
+  "AI-doctor", "A.I. doctor"; `as accurate as a doctor`: accurate, good, reliable, precise or right, then a, an, the,
+  your, any or nothing, then doctor, physician, clinician, human or expert, either number; `validated` also validate,
+  validates, validating, **validation**; `arm` also arms. **Not caught, on purpose** (word boundaries): heartbeat,
+  armchair, alarm, firearm, firefighter, matchless, mismatch, rematch, secure, accurate, invalid, validity. **The
+  first-mention rule's edges:** "clinical" must come directly before (a space, several, a newline or a hyphen);
+  `trial-level`, `pre-trial` and `trial's` are mentions (a hyphen is a word boundary), so they are checked, and
+  `clinical trial-level` passes; `TrialGPT` and `ClinicalTrials.gov` are not mentions (no boundary before "Trial"), and
+  neither uses up the first mention; `quoted` text is skipped whatever it holds and neither fails nor uses up the first
+  mention; an entry that allows `trial` exempts its own first mention; "clinical" at the end of one entry does not
+  carry into the next.
+- **Choices the prompt did not make:** (1) The labels are `own`-voice entries in `copy.json`, so the word check holds
+  them to the never list as well. (2) The page's citation block is a `dl` (`dt` the label, `dd` the text or link), the
+  only structure beyond the `h1` and five paragraphs; no `h2`, so the heading test has one level to check. (3) The
+  reader reads `published_accuracy` (the 0.873 test needs it) and **not** `labels`, `instrument` or
+  `gpt4_after_exclusions`, which the page does not show; **the label file's revision is not on the built-from line**,
+  because neither §12.1 nor §12.5 asks for it. (4) The reader also refuses a value that is not its count over its total
+  (to within half a millionth) and an interval whose low is above its high. (5) `index.html` has no stylesheet because
+  the page has none; the policy's `style-src 'self'` has nothing to allow. (6) Links open in the same tab (no
+  `target`). (7) `vite.config.ts` throws outside a git checkout **in every mode, Vitest's included**, so a tree
+  without git cannot test either. (8) The file-reading tests (`headers`, `build`, `index`, `prettierignore`) run in
+  Vitest's `node` environment (a per-file docblock): jsdom's `import.meta.url` is not a `file:` URL (the error was
+  "The URL must be of scheme file"). (9) `check-dist.mjs` checks every tag that makes the browser request something
+  (`script`, `link`, `img`, `source`, `video`, `audio`, `track`, `iframe`, `frame`, `embed`, `object`, `input`) for a
+  host, a protocol-relative URL or a `data:` URI; `a href` is free. It does **not** read the built JavaScript for URLs
+  (the repository links are in it). (10) `wording.py`'s `read_copy` takes the file's text, not a path (the command
+  reads the file); an `allow` that names no known term is refused; every `allow` of every entry is printed on every
+  run, with "(nothing in the entry needed it)" when it matched nothing. (11) `make wording-check` fails with make's own
+  exit 2 when the command exits 1; the command's codes are 0, 1, 2 as the prompt says. (12) A test file for
+  `.prettierignore` (teeth 9, below). (13) No `installCommand` in `vercel.json`, because the prompt names the three
+  keys; see "for step 7".
+- **Verified against the installed tools, not memory.** Vite's `define`: Context7 says a value is a JSON-serializable
+  string, and a test shows Vitest applies it (the constants are a 40-character SHA and a boolean in a test run).
+  `preview.headers`: **`vite preview` run and `curl -I`'d: the HTML and the script asset each carry all four headers,
+  word for word**; the server was then stopped (port 4173 checked closed). Vercel's `headers` shape
+  (`source`, a `headers` list of `key` and `value`) and `framework`, `buildCommand`, `outputDirectory`: Context7,
+  `/websites/vercel`. `actions/setup-node`: `action.yml` at tag `v7` (GitHub's API) lists `node-version`, `cache` and
+  `cache-dependency-path`; the `v7` tag exists and the newest release is v7.2.0 (2026-12-02). Vitest's jsdom: as above.
+  `axe-core`: ran with `rules: {"color-contrast": {enabled: false}}`, no violation on the page, clean or from an unclean
+  tree. Prettier: `getFileInfo(path, {ignorePath})` reports `src/data/page.json` ignored. npm's `--prefix`: `npm
+  --prefix web ci` and `... run check` run from the repo root. **`toFixed(1)` on this runtime** (Node 22.20.0): 83.45
+  gives "83.5" and 83.55 gives "83.5" (so the half-up case that a float gets wrong is 0.8355, not 0.8345).
+- **Tests added:** Python **+221** (`test_wording.py`; `test_architecture.py` gained only the list entry): `make check`
+  **1,714 passed** (from 1,493). Vitest **131 in 8 files**: `App` 13, `build` 11, `copy` 35, `data` 32, `format` 30,
+  `headers` 4, `index` 3, `prettierignore` 3.
+- **The two failures by design, and the fill run.** `make check` as it stands exits 2: every Python-side check passes
+  (ruff, mypy, 1,714 pytest, `score-check`, `wording-check`, `keys`, `root-check` at **15 of 16**, `ledger-check`,
+  `runs-check`, `manifest-check`), then `web-check`: Prettier and `tsc` pass, Vitest runs 131 and **130 pass; the one
+  failure is `his words are written`**, naming `what-this-is`, `figure`, `caveat`, `notice` and `independence`. **`npm
+  run check` joins its steps with `&&`, so it stops there: `vite build` and `check-dist.mjs` do not run inside `make
+  check` until his words are written.** Run directly, the build succeeds (**71,995 bytes of JavaScript gzipped, 70.3
+  KB**) and `check-dist.mjs` fails on exactly one rule, the `[his:` one. **Fill run (once, temporary):** `copy.json`
+  copied to the scratchpad (SHA-256 `0354bdfb...006d`), each of the five placeholders replaced by "Placeholder text for
+  <key>." (the figure's keeping its four slots), formatted by Prettier: **`make check` exit 0**, 1,714 pytest, Vitest 8
+  files and 131 tests, Vite's build, `check-dist: 2 files in dist/`, **71,558 bytes gzipped (69.9 KB; budget 100 KB)**,
+  `check-dist: ok`; the real file was restored and its SHA-256 equals the first (`0354bdfb...006d`). The fake text is
+  nowhere.
+- **Teeth** (each broken, run, restored with the file's SHA-256 or bytes compared, re-run green; on the fill, so
+  nothing else was red): **(1)** robots meta removed from `index.html`: `index.test.ts` ("asks search engines not to
+  index") and `check-dist` ("no robots meta tag that says noindex"). **(2)** `style={{ color: "red" }}` on a `p` in
+  `App.tsx`: the Vitest test "sets no style" only; **`check-dist` does not see it** (React sets it at runtime, and the
+  built HTML has no `style` attribute), so Vitest is the one guard. **(3)** a script from `example.com` in
+  `index.html`: `index.test.ts` (two scripts) and `check-dist` ("asks for another host"). **(4)** "eligible" in
+  `citation-label`: `wording-check` (`skeleton/citation-label: never word "eligible"`), and in pytest the real-file test,
+  the default-path test and the run-as-command test; Vitest does not, by design. **(5)** "a trial" in `what-this-is`
+  before any "clinical trial": the same three, `skeleton/what-this-is: "trial" at its first mention`. **(6)**
+  `{interval}` dropped from the figure's text only: `copy.ts` refuses the file on import (two Vitest files fail to
+  load, naming the key) and `wording.py`'s reader refuses it too; dropped from the text and `slots` both: the
+  four-slots test, "shows the count, the percent and the interval together" and "takes every number from the page's
+  data". **(7)** two paragraphs swapped in `App.tsx`: "renders the entries in the file's order". **(8)** one header
+  changed in `vercel.json` only: "are the same set in vercel.json and in the preview server". **(9)** `src/data/` removed
+  from `.prettierignore`: **it passed every check**: today's `page.json` is already in Prettier's own layout, so
+  `prettier --check` was clean, `prettier --write` left it byte-identical and `score-check` matched. **A test was added
+  that catches it** (`prettierignore.test.ts`: Prettier's own `getFileInfo` says `page.json`, the lock file, `dist/` and
+  `node_modules/` are ignored and the page's source is not) and the break was re-run: it fails. **(10)** `formatPercent`
+  by `toFixed` on the float: **the 0.8345 test did not fail on this runtime** (83.45 happens to round up); the **0.8355
+  row failed** ("83.5%" for "83.6%"), plus four that ride on `toFixed` not refusing bad input. The integer method is
+  kept, and 0.8355 is in the table beside 0.8345. **Beyond the ten:** `check-dist` broken eight more ways in a built
+  `dist/` (a stylesheet, a protocol-relative image, a `data:` image, a font preload from another host, an inline
+  script, a `<style>` element, a `style` attribute, a robots tag saying `index`) and a ninth by 110 KB of random bytes
+  added to the script (182,107 bytes gzipped against the 102,400 budget): each failed with its own message, and the
+  restored build passed. **`wording.py`, ten mutations** (a form dropped; a word boundary dropped; quoted text no longer skipped;
+  every mention checked; "clinical" no longer required; an allowance ignored; the text put in a message; "hopeless"
+  dropped; the hyphen after "clinical" dropped; the hyphen in "ruling-out" dropped): each failed one or more named
+  tests. A first run gave two wrong answers because two same-size edits in the same second reused a stale `.pyc`; the
+  runs above were repeated with bytecode off.
+- **Hooks:** `pre-commit run --files` over the **30** files this step added or changed (untracked files are not seen by
+  `--all-files`; the two uncommitted doc files of Opus's were left out): every hook passed (key check, ruff format and
+  check, large files, merge conflicts, YAML, private key, end-of-file, trailing whitespace; TOML had no file), and the
+  SHA-256 of all 30 before and after are **identical: no fixer rewrote a file**. `package-lock.json` is 84,626 bytes,
+  far under the 1,024 KB cap. **`make keys` scans tracked files and the history only, so it did not see the untracked
+  lock file; the key scanner (`keycheck.scan_text`) was run over all 30 files, the lock file and its 159 integrity
+  hashes included: 0 findings.** `make root-check`: **15 of 16**, unchanged (everything is under `web/`).
+- **Noticed, not fixed:** (a) **Two readers of one file** (`copy.ts` and `wording.read_copy`) refuse the same things by
+  the same words; the parity is kept by two mirrored tables of refusals, not by one shared fixture, so Phase 6 can
+  drift one without the other failing. (b) The page's copy and its slot names (`correct`, `n`, `percent`, `interval`)
+  are fixed in `App.tsx`; a fifth slot (the interval's level, 95%, which `page.json` has and the reader does not read)
+  is a code change, not a copy change. (c) `check-dist` reads the built HTML and CSS, not the JavaScript: a runtime
+  `style` or an `element.src =` from code would pass it (teeth 2 shows the Vitest test catching the first). (d) The
+  page shows "This build includes changes..." for any build from a tree with uncommitted files, so a build on his
+  laptop before C5 says so; the deploy is refused from a dirty tree anyway (§12.7). (e) No browser run: the CSP is
+  checked by `curl` on `vite preview` and by the policy's own tests, not by a browser's violation events as Horizon
+  Compact did; the 200% zoom, light and dark and phone-width review is step 6's. (f) `.prettierrc` and four `src/`
+  files are not in §12.2's list (the as-built note at the end of §12 names them).
+- **For step 6 (his words):** the five placeholders are `what-this-is`, `figure`, `caveat`, `notice`, `independence`.
+  **His text is JSON:** a double quote inside a sentence is written `\"`, and `npm --prefix web run format` lays the
+  file out as Prettier wants (the check fails on a file it would change). **The figure sentence must keep all four
+  slots** (`{correct}`, `{n}`, `{percent}`, `{interval}`), each once or more, and declare nothing else; the page fills
+  them as "886", "1,015", "87.3%" and "83.4% to 90.7%". "Trial" at its first mention must be "clinical trial"; "match",
+  "hope", "beat", "arm", "excluded", "validated" and the rest of §12.4 are caught in every form listed above, and a
+  word the context makes harmless needs an `allow` entry with a reason. The word check also reads the five labels
+  above; his approval of them (and of "to") is a step-6 item.
+- **For step 7 (the deploy):** (a) `vercel.json` states `framework`, `buildCommand` and `outputDirectory` but **no
+  `installCommand`**, so `vercel build` will run Vercel's default install in `web/`; with a lock file that is `npm
+  install` (not `ci`), which can rewrite the lock if it disagrees with `package.json`. Worth reading in
+  `make deploy-check`'s output, or adding `"installCommand": "npm ci"`. (b) `vercel build` must carry `vercel.json`'s
+  headers into `.vercel/output/config.json` (§18's open item): not tested here, since no Vercel command was run. (c)
+  The build refuses outside a git checkout, so `vercel build` must run from the clone, not from an exported folder.
+
+**Step 5, Opus's review, 2026-12-08 ~3:15 PM.** `make check` re-run as Sonnet left it: the same result (1,714 pytest;
+Vitest 130 of 131, the one failure `his words are written`); `page.json` and `copy.json` unchanged. The number
+formatting, the teeth, the readers, `check-dist.mjs`, the headers and the CI steps hold up. **Three changes, his yes:**
+- **The word check missed verdict and comparison phrasings** (each run through it first and shown passing): "may
+  join", "might enroll" (the modals stopped at can and could), "incurable" (no word boundary before "curable"), "more
+  accurate than doctors", "better than a doctor". Added: may, might, will, won't, would, wouldn't, should, shouldn't to
+  the modals; incurable, curably, incurably to `cure`; "more/less accurate (reliable, precise) than", "better/worse
+  than" and "outperform(s, ed, ing)" to the doctor comparison. Five harmless phrasings added to the not-caught list
+  ("It will help.", "Better than the floor.", "More accurate than chance.", "Procure.", "Securely."). *Named limit:* a
+  word list is a floor; "a good fit for this clinical trial" and "the right trial for your child" pass it, and
+  Claude's line-by-line read of his words (step 6) is the guard for those.
+- **The first-mention rule ran over the whole file as one page**: the command concatenated every page, so a second
+  page's first bare "trial" would have passed (no page has one yet; Phase 6 would). `read_copy_pages` added; the
+  command checks each page on its own; `check` is documented as one page's entries. Two tests (the command on a
+  two-page file fails naming `b/one`; the reader keeps pages apart).
+- **The slot `{level}`** (his call, on Opus's recommendation): `page.json` holds the interval's level (0.95), and a
+  gloss that says "95%" would otherwise type a number into a sentence. `data.ts` reads `interval.level` and refuses it
+  missing, not a number, 0, 1 or above 1 (5 tests); `formatLevel` writes 0.95 as "95%" and 0.983 as "98.3%" (6
+  tests); `App.tsx` fills it; the figure entry declares it. It is the one optional slot: the copy test requires the
+  four and allows only `level` beside them. Shown biting: with the `level` value removed from `App.tsx`, all 13 page
+  tests fail (12 on "no value for the slot {level}", the thirteenth on the same error before its own).
+- **After:** `make check` 1,741 pytest (+27); Vitest 142 in 8 files (+11), 141 pass, the one failure by design.
+  `page.json` SHA-256 still `23d25bc0...`.
+
+**Step 6, 2026-12-08 ~3:05 PM (his words; drafted by Opus at his request, approved by him as drafted).** He asked
+Opus to draft the five sentences for his approval (an exception to the "his words" rule, his, on this pass; the text
+carries Claude's watermark, told him). The five entries of `web/src/copy.json` now hold them; no `[his:` is left. The
+figure uses all five slots and renders "...on 886 of the 1,015 judgments: 87.3%, the figure NIH published. The range
+83.4% to 90.7% is a 95% confidence interval: on many more judgments like these, GPT-4's figure would likely fall inside
+it." Two wording choices, his yes: the interval's gloss speaks of "many more judgments like these" rather than "the
+true figure"; `06` §5's second sentence (each physician's own labels against the consensus, 88.7-90.0%) is left off,
+because §12.1 does not place it and its numbers are not in `page.json`. **The four labels and the word "to" approved
+as drafted** (his, on Opus's recommendation). The word check passes on every entry. **`make check` exit 0:** 1,741
+pytest, Vitest 142 of 142, the build, `check-dist: ok`, **72,218 bytes of JavaScript gzipped (70.5 KB)**. `page.json`
+SHA-256 unchanged. `pre-commit run --files` over all 33 changed and new files: every hook passed. **The browser
+review, his, ~3:45 PM** (`npm run preview`, Chrome): desktop width and iPhone 16 width (393 px) render every entry in
+order with no sideways scroll; 200% zoom good. In an Incognito window the Network panel shows two requests, the page
+and its one script, both same-origin; the one console error is DevTools' own request for
+`/.well-known/appspecific/...`, blocked by the policy's `default-src 'none'` (the built files never name it; checked
+by search). In his normal window two more errors were his extensions, gone in Incognito. `/favicon.ico` is a 404 by
+design (no favicon, §12.2). The dark-mode check is moot: the page declares no `color-scheme`, so the browser shows it
+black on white in either mode (a `color-scheme` meta is a Phase 6 design choice, not made here). The browser's own
+accessibility audit was not run (axe in Vitest covers it, contrast aside). **Next: his C5.**
 
 ## 15. Decisions for him
 

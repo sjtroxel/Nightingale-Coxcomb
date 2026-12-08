@@ -1,0 +1,7 @@
+# The page's data is written by `make score` and byte-compared by `make score-check` (Phase 1.5 IMPLEMENTATION doc
+# section 11): a reformat would break it.
+src/data/
+# npm writes the lock file; Prettier must not reformat it.
+package-lock.json
+dist/
+node_modules/

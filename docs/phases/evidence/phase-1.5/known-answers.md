@@ -252,3 +252,6 @@ file and the manifest read each time): **0.87 to 0.94 s** in process (the line t
 every figure above is as it was, and the byte counts are unchanged. The digests are now: `reference-gpt4.json`
 `afc09ea5822ba7e5fe5da2f7b54d08bb833c11aa70a5e9f6174f9affd2e271a1`; `page.json`
 `23d25bc0a3f0ee838ef49dd75b5f93626150070ac8d65dc44bca60a530d4182c`. `make score-check` then ran in 1.04 s in process.
+
+**In CI** (C4, `7759f91`, run 48145715037, 2026-12-08, green): both files matched byte for byte on a fresh checkout
+with the label file fetched; `make score-check` **0.57 s** in process.

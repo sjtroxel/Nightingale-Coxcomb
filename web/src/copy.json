@@ -1,0 +1,60 @@
+{
+  "pages": {
+    "skeleton": {
+      "entries": [
+        {
+          "key": "what-this-is",
+          "voice": "own",
+          "text": "Nightingale Coxcomb is an independent project, still being built, that measures how well AI models read a patient's written case description against the rules of a clinical trial. This first page checks one thing: that the project's scoring code reproduces a result the National Institutes of Health (NIH) published."
+        },
+        {
+          "key": "figure",
+          "voice": "own",
+          "text": "For NIH's TrialGPT study, physicians labeled {n} judgments, each about whether one written case description of an adult patient meets one rule of a clinical trial. Re-scored here from the answers NIH saved, GPT-4 agreed with the physicians' consensus on {correct} of the {n} judgments: {percent}, the figure NIH published. The range {interval} is a {level} confidence interval: on many more judgments like these, GPT-4's figure would likely fall inside it.",
+          "slots": ["correct", "n", "percent", "interval", "level"]
+        },
+        {
+          "key": "caveat",
+          "voice": "own",
+          "text": "One caution: the physicians made their labels with GPT-4's answers in front of them, so the answer key was built starting from GPT-4's work. That may give GPT-4 a home advantage, of a size the data cannot measure, so read its figure with that in mind."
+        },
+        {
+          "key": "notice",
+          "voice": "own",
+          "text": "Nothing on this page is medical advice or a decision about anyone's care; it is information to talk over with a care team. None of it has been tested on children's medical records."
+        },
+        {
+          "key": "independence",
+          "voice": "own",
+          "text": "This project is not affiliated with or endorsed by NIH, the National Cancer Institute (NCI) or ClinicalTrials.gov."
+        },
+        {
+          "key": "citation-label",
+          "voice": "own",
+          "text": "Citation"
+        },
+        {
+          "key": "citation",
+          "voice": "quoted",
+          "source": "docs/DATA-LICENSES.md, the TrialGPT paper, copied from NCBI's TrialGPT README at 1b3242c",
+          "text": "Qiao Jin, Zifeng Wang, Charalampos S. Floudas, Fangyuan Chen, Changlin Gong, Dara Bracken-Clarke, Elisabetta Xue, Yifan Yang, Jimeng Sun, Zhiyong Lu. Matching patients to clinical trials with large language models. Nature Communications 15, 9074 (2024)."
+        },
+        {
+          "key": "source-code-label",
+          "voice": "own",
+          "text": "Source code"
+        },
+        {
+          "key": "built-from-label",
+          "voice": "own",
+          "text": "Built from commit"
+        },
+        {
+          "key": "built-from-dirty",
+          "voice": "own",
+          "text": "This build includes changes that were not committed."
+        }
+      ]
+    }
+  }
+}

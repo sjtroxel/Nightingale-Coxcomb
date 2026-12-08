@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check keys root-check ledger-check runs-check manifest-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check wording-check keys root-check ledger-check runs-check manifest-check web-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -13,9 +13,11 @@ help: ## List available targets
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[1m%-14s\033[0m %s\n", $$1, $$2}'
 
-install: ## Create the venv and install exactly what uv.lock names (uv provisions Python 3.13)
+install: ## Create the venv and install exactly what uv.lock and web/package-lock.json name
 	@command -v uv >/dev/null || { echo "uv is not installed: https://docs.astral.sh/uv/"; exit 1; }
+	@command -v npm >/dev/null || { echo "npm is not installed: web/ needs Node 22 (https://nodejs.org/)"; exit 1; }
 	uv sync --locked
+	npm --prefix web ci
 
 setup: install ## Once per clone: install the pre-commit and commit-msg hooks, then doctor
 	uv run --no-sync pre-commit install
@@ -41,6 +43,9 @@ score: ## Re-score NIH's saved GPT-4 answers and write the two committed result 
 score-check: ## The committed result files equal what the scorer produces, byte for byte (inside check; CI runs it)
 	@$(PY).score check
 
+wording-check: ## No never word (planning/06 4.1) in the site's own words, web/src/copy.json (inside check; CI runs it)
+	@$(PY).wording check
+
 keys: ## The key check over every tracked file, then every object in the history
 	@$(PY).keycheck tracked
 	@$(PY).keycheck history
@@ -63,12 +68,17 @@ runs-check: ## No record under benchmark/runs/ was ever modified, deleted or ret
 manifest-check: ## The input manifest is well formed and every URL names its pin (offline, never downloads)
 	@$(PY).fetch check
 
+# Last in `check` on purpose: every Python-side check reports before it, so while a placeholder of his is still in
+# web/src/copy.json (the Vitest test "his words are written" fails by design) the run stops at its last step.
+web-check: ## The page: Prettier, strict TypeScript, Vitest, the production build and check-dist.mjs (inside check)
+	npm --prefix web run check
+
 doctor: ## Check the hooks are installed; report Ollama's version (never a failure)
 	@$(PY).doctor
 
 # CI never has the hooks, so `doctor` is skipped there BY NAME, and says so (scope doc, decision 2).
 # Everything else is identical, so a green local `make check` predicts a green check on GitHub.
-check: lint typecheck test score-check keys root-check ledger-check runs-check manifest-check ## Everything CI runs, plus doctor when not in CI
+check: lint typecheck test score-check wording-check keys root-check ledger-check runs-check manifest-check web-check ## Everything CI runs, plus doctor when not in CI
 ifdef CI
 	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
 else
