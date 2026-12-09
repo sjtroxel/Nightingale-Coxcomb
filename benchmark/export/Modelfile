@@ -1,0 +1,12 @@
+# The exported base arm (Phase 2 IMPLEMENTATION doc §8.1 step 4). The template, renderer, parser and parameter
+# lines copy the library's qwen3.5:4b (POST /api/show, 2026-12-09), so the two copies differ only in where the GGUF
+# came from: the publisher's weights through llama.cpp, or Ollama's library. The requests set every sampling option
+# anyway (D3), so these lines are a fallback, never relied on.
+FROM ./base-q4_k_m.gguf
+TEMPLATE {{ .Prompt }}
+RENDERER qwen3.5
+PARSER qwen3.5
+PARAMETER presence_penalty 1.5
+PARAMETER temperature 1
+PARAMETER top_k 20
+PARAMETER top_p 0.95

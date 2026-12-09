@@ -2,7 +2,19 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-09 ~3:50 PM (STEP 3 DONE AND REVIEWED; HIS COMMIT C4 NEXT)
+## START HERE — where things stood, 2026-12-09 ~5:50 PM (STEP 4, THE EXPORT, PASSED; HIS COMMIT C5 NEXT)
+
+> **C4 is committed (`e0be01f`) and CI is green.** **Step 4 passed in about 21 minutes of its three-hour timebox.**
+> The publisher's Qwen3.5-4B (revision `851bf6e...`, every file checked) was converted by llama.cpp `b12931` at a
+> 5.1 GiB peak (WSL's 7 GB was enough) and quantized to `Q4_K_M` (2,815,884,480 bytes, SHA-256 `added93f...8718`, the
+> library copy's exact weight count). It is loaded as `nc-qwen3.5-4b-base` on Ollama 0.40.21, **fully on the GPU**.
+> Its tensor layout differs from Ollama's own file, and Ollama loads it anyway. **His two calls:** the session split
+> from step 5's 20-call check (~5:25 PM), and the export's part passed (~5:41 PM). The exported copy parsed in full
+> on both smoke calls; the library copy failed the inclusion call, as it did in Phase 1. Record:
+> `benchmark/export/record.md` and §14a, step 4. **Next: his commit C5** (the export files and the docs), **then step
+> 5** (D3's options, `pick-bakeoff`, the bake-off runs, his choice; Sonnet for the code). About five days ahead.
+
+## 2026-12-09 ~3:50 PM — step 3 done and reviewed (the START HERE block as it stood)
 
 > **Step 3c is built (Sonnet) and reviewed (Opus); `make check` green (2,219 passed; 2,210 + 9 skipped under
 > `CI=true`, the 9 the same TREC-input tests as before).** `benchmark/alignment/alignment-v1.jsonl` (959 lines: A 910,

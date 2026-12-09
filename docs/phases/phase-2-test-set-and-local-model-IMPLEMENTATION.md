@@ -373,6 +373,19 @@ saying so; arm 5 moves to v1.1 in `ROADMAP.md`; and the record says what failed.
 unless memory is the only failure and the `.wslconfig` line did not fix it (then it is his decision, from Phase 4's $8,
 `planning/05` §4.5 step 0).
 
+**[Patched 2026-12-09 ~5:25 PM (his, as recommended): the session is split from step 5's check.** Step 5 of §8.1
+needs the bake-off's calls and D3's sampling options, which are step 5's code (§14), not yet built at the export. **The
+timeboxed session covers §8.1 steps 1-4 and a smoke check:** the skeleton's TREC pair (2 calls, `skeleton.toml`)
+through both copies with byte-identical request bodies, both parsing in full. **The 20-call "parses like" check runs in
+step 5's bake-off**, where the exported copy is a candidate anyway, and the fallback rule above applies there if it
+fails. If the session's own part fails (the converter, the quantizer, the load or the smoke check), the fallback is
+taken the same day, as written.**]**
+
+**[As run, 2026-12-09 ~5:41 PM: the session took about 21 minutes. The exported copy loads fully on the GPU and
+parses in full on both smoke calls. The library copy failed the inclusion call (malformed JSON), the same call it
+failed in Phase 1, so the rule's "both copies" letter failed on the library copy. **His call: the export's part is
+passed**, and step 5's bake-off is the head-to-head. `benchmark/export/record.md`; §14a, step 4.]**
+
 ## 9. The bake-off (`planning/01` §4, `planning/04` §1.5, §1.8)
 
 - **Calls:** `pick-bakeoff` draws **4 TREC 2021 patients by `random.Random(20261209)`** over the sorted patient IDs,
@@ -477,7 +490,7 @@ a short check; his answers, and Q2 of the local-inference check revisited (KNOWN
 | 3a **[done 2026-12-09 ~2:15 PM, two passes; checked by Opus ~2:25 PM]** | `testset/align.py`, the review sheet; Opus checks each proposal against the sheet before he reads it | Sonnet (tool), Opus (proposals) | ~~C3~~ C4 (his, 2026-12-09 ~2:33 PM: all of step 3 in one commit) |
 | 3b **[done 2026-12-09 ~2:37 PM: filled by Opus (amended, his); the heading-span policy DECIDED (his), as recommended]** | **His read of every row outside A, and of the sample of 100** *(amended: Opus fills every answer; he decides the disagreements)* | Opus; him | C4 |
 | 3c **[done 2026-12-09 ~3:10 PM; reviewed by Opus ~3:30 PM, fixes ~3:45 PM]** | `alignment-v1.jsonl`, `exclusions-v2.toml`, `instrument/alignment.py`, `score.py` on v2, `make score` | Sonnet; Opus reviews | C4 |
-| 4 | **The export session** (§8), with him for the `.wslconfig` line if it is needed | Opus, him | C5 |
+| 4 **[done 2026-12-09 ~5:41 PM: passed, his call; about 21 minutes]** | **The export session** (§8), with him for the `.wslconfig` line if it is needed | Opus, him | C5 |
 | 5 | `request_body` options (D3), `pick-bakeoff`, `local --settings --calls`, the bake-off runs, the summary; **his choice** | Sonnet (code), Opus (runs); him | C6 |
 | 6 | The tokenizer and `testset/tokens.py`, the calibration, the sizes, `measure-ollama` again, the truncation proof; **`count-tokens` in his terminal**; the `03` patch | Sonnet (code), Opus (runs); him (the counts) | C7 |
 | 7 | `docs/quantization-explained.md`, version `0.2.0`, `ROADMAP.md`, `KNOWN-GAPS.md`, the DoD audit | Opus | C7 |
@@ -678,6 +691,32 @@ Opus ~3:30 PM; Opus's fixes ~3:45 PM, his approval ~3:40 PM.**
   filled and who decided it. None of `06` §4.1's words appears in either file.
 - **`make check`:** 2,099 passed before step 3c, **2,219 after** (2,210 passed and 9 skipped under `CI=true`; the 9
   are the same TREC-input tests that skipped at step 3a, none of them new).
+
+**Step 4, the export session, 2026-12-09 (Opus; his two calls).** The full record is `benchmark/export/record.md`; in
+brief:
+- **His call, ~5:25 PM: the session is split from step 5's check** (§8.2's patch), since the 20-call check needs step
+  5's code.
+- **Before the clock (untimed):** all 14 files of the pinned revision downloaded and checked (sizes against the tree;
+  both shards and `tokenizer.json` against its SHA-256). llama.cpp **`b12931`** (commit `cdaf1d9e...`, 2026-12-02), by
+  §8.1's rule; its CPU tarball equal to the release's digest. The converter's venv as its requirements pin it (torch
+  2.11.0+cpu, transformers 4.57.6). Written: `benchmark/export/export.sh` (one step at a time), `Modelfile` (the library
+  copy's template, renderer, parser and parameter lines) and `smoke.py`.
+- **The clock, 17:20:52 to 17:41:23 (about 21 of 180 minutes):** convert 58 s at a **5.1 GiB peak** (WSL's 7 GB was
+  enough; no `.wslconfig` edit); quantize 42 s; `base-q4_k_m.gguf` 2,815,884,480 bytes, SHA-256 `added93f...8718`,
+  **4,326,350,848 weights, equal to the library copy's**; `ollama create nc-qwen3.5-4b-base` succeeded. The tokenizer,
+  template, renderer, parser and parameter values equal the library's.
+- **The tensor layout differs from Ollama's own file** (llama.cpp fuses two pairs of linear-attention tensors and
+  stores the multi-token-prediction layer as a 33rd block), **and Ollama 0.40.21 loads it**: §18's first uncertainty,
+  closed for this version. §18's second, `transformers` 4.57.6 and Qwen3.5's tokenizer files, closed as well: the
+  conversion ran clean.
+- **The smoke check:** the exported copy is fully on the GPU (3.42 GB in VRAM at a 16,384 context), about 51 tokens a
+  second, and parses in full on both calls, at the Modelfile's options and at D3's. **The library copy's inclusion
+  reply is malformed JSON at both, as it was in Phase 1** (`skeleton-local`, Ollama 0.40.17). **His call, ~5:41 PM:
+  the export's part is passed** (as recommended); the letter's failure is recorded; step 5's bake-off is the
+  head-to-head, and §8.2's fallback rule applies there.
+- **For step 5 and §12:** label agreement between the copies on the two calls is 0 of 3 and 5 of 11: different
+  layouts and quantizer choices make different numbers, and at temperature 0 one early token changes a reply. The
+  bake-off's 20 calls give the reported figure. §12's explainer gains the layout point.
 
 ## 15. Decisions for him
 
