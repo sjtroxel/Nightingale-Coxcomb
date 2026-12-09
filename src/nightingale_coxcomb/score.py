@@ -6,11 +6,13 @@ instrument's source, hands the shapes to ``instrument/`` to score and to ``instr
 and writes or compares the bytes. It imports ``instrument/`` and ``fetch`` only, never ``run/`` (§3).
 
 **What it builds**, the same way for both modes: the label file's judgments with the exclusion list applied
-(1,013 of 1,015); the one set of seeded patient re-draws over their patients; NIH's saved GPT-4 answers scored
-on the 1,013 (the figures that sit beside every later result) and on all 1,015 (the figures as NIH published
-them); the constant-per-type floor on the 1,013; ``compare`` over GPT-4 alone (the primaries absent, their
-missing IDs named: the "absent, named" path on real data); and the SHA-256 of every ``.py`` file directly in
-``instrument/``, so a published number is tied to the exact code that made it (D3).
+(``exclusions-v2.toml``: 959 of 1,015, since Phase 2 step 3c; v1's 1,013 stays on disk and the instrument's
+reference tests); the one set of seeded patient re-draws over their patients (the same 53, since each keeps at
+least 3 judgments); NIH's saved GPT-4 answers scored on the 959 (the figures that sit beside every later
+result) and on all 1,015 (the figures as NIH published them); the constant-per-type floor on the 959;
+``compare`` over GPT-4 alone (the primaries absent, their missing IDs named: the "absent, named" path on real
+data); and the SHA-256 of every ``.py`` file directly in ``instrument/``, so a published number is tied to the
+exact code that made it (D3).
 
 - ``write`` writes ``benchmark/results/reference-gpt4.json`` and ``web/src/data/page.json`` (``make score``),
   creating their folders, and prints each path with its byte count.
@@ -50,7 +52,7 @@ from nightingale_coxcomb.instrument.comparisons import (
     compare,
 )
 from nightingale_coxcomb.instrument.exclusions import (
-    EXCLUSIONS_V1,
+    EXCLUSIONS_V2,
     ExclusionError,
     apply,
     load_exclusions,
@@ -109,7 +111,7 @@ class Paths:
 
     manifest: Path = fetch.MANIFEST
     raw: Path = fetch.RAW
-    exclusions: Path = EXCLUSIONS_V1
+    exclusions: Path = EXCLUSIONS_V2
     instrument_dir: Path = INSTRUMENT_DIR
     reference: Path = REFERENCE
     page: Path = PAGE
@@ -166,8 +168,8 @@ def build(paths: Paths | None = None) -> Built:
     scored_kept = score(applied.kept, [p for p in data.gpt4 if p.annotation_id in kept_ids])
     scored_all = score(data.judgments, data.gpt4)
 
-    # One set of re-draws serves every figure on both N: the same 53 patients (the two excluded judgments
-    # are on a patient who keeps others).
+    # One set of re-draws serves every figure on both N: the same 53 patients (every one keeps at least 3
+    # judgments under v2; tests/test_score.py pins it).
     redraws = make_redraws({judgment.patient_id for judgment in applied.kept})
     kept_figures = analyse(scored_kept, redraws)
     all_figures = analyse(scored_all, redraws)

@@ -60,6 +60,12 @@ come with it:
 - no module other than ``instrument/labels.py`` contains any of the six answer-column names: the answer key is
   read in one place. ``testset/notes.py`` and ``testset/criteria.py`` name their own columns and refer to the
   rest only as "an answer column".
+
+*Changed 2026-12-09 (Phase 2 step 3c):* ``instrument/alignment.py`` (the map's applier) joins the
+standard-library-only list: it reads the map with ``json`` and ``instrument/`` alone, and the lock freezes it.
+A new rule keeps the alignment label-blind at its root: no module under ``testset/`` imports
+``instrument.labels``, in any spelling (a ``from`` import is read as each name it brings in as well as the
+module, which ``imports()`` alone does not do).
 """
 
 from __future__ import annotations
@@ -92,6 +98,7 @@ STDLIB_ONLY = (
     "testset/trial_info.py",
     "testset/sources.py",
     "testset/extract.py",
+    "instrument/alignment.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py", "testset/notes.py", "testset/criteria.py"}
@@ -501,3 +508,83 @@ def test_relative_imports_resolve_against_the_package() -> None:
         (3, "nightingale_coxcomb.run"),
         (4, "nightingale_coxcomb.instrument.parser"),
     ]
+
+
+# --- the testset package never imports the label reader (added 2026-12-09, Phase 2 step 3c) -------------
+
+LABELS_MODULE = "nightingale_coxcomb.instrument.labels"
+
+
+def import_targets(source: str, package_parts: tuple[str, ...] = ()) -> list[tuple[int, str]]:
+    """(line, dotted name) for each module an import could bring in: ``from x import y`` is both ``x`` and
+    ``x.y`` (``y`` may be a module), and a relative import is resolved against ``package_parts``."""
+    found: list[tuple[int, str]] = []
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Import):
+            found.extend((node.lineno, alias.name) for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            if node.level == 0:
+                base = node.module or ""
+            else:
+                if node.level > len(package_parts):
+                    continue
+                anchor = package_parts[: len(package_parts) - node.level + 1]
+                base = ".".join((*anchor, *([node.module] if node.module else [])))
+            found.append((node.lineno, base))
+            found.extend((node.lineno, f"{base}.{alias.name}") for alias in node.names)
+    return found
+
+
+def imports_the_label_reader(source: str, package_parts: tuple[str, ...]) -> list[int]:
+    return sorted(
+        {
+            line
+            for line, name in import_targets(source, package_parts)
+            if name == LABELS_MODULE or name.startswith(LABELS_MODULE + ".")
+        }
+    )
+
+
+def test_no_module_in_the_testset_package_imports_the_label_reader() -> None:
+    """The alignment is label-blind: ``testset/align.py`` never reads a label column, and nothing under
+    ``testset/`` may so much as import the module that does."""
+    offenders = [
+        f"{path.relative_to(PACKAGE).as_posix()}:{line}"
+        for path in _modules()
+        if path.relative_to(PACKAGE).as_posix().startswith("testset/")
+        for line in imports_the_label_reader(path.read_text(encoding="utf-8"), _package_parts(path))
+    ]
+    assert not offenders, f"testset/ imports instrument.labels: {offenders}"
+
+
+def test_the_testset_scan_sees_the_testset_package() -> None:
+    testset = [
+        path for path in _modules() if path.relative_to(PACKAGE).as_posix().startswith("testset/")
+    ]
+    assert any(path.name == "align.py" for path in testset)
+    assert len(testset) >= 8
+
+
+def test_the_label_reader_rule_has_teeth() -> None:
+    """Every spelling, absolute and relative, as seen from a module in ``testset/``."""
+    source = (
+        "import nightingale_coxcomb.instrument.labels\n"
+        "from nightingale_coxcomb.instrument import labels\n"
+        "from nightingale_coxcomb.instrument.labels import load_labels\n"
+        "from ..instrument import labels\n"
+        "from ..instrument.labels import Judgment\n"
+        "from nightingale_coxcomb.instrument import exclusions, label_notes\n"
+        "from nightingale_coxcomb.instrument.exclusions import load_exclusions\n"
+        "from . import labels_elsewhere\n"
+        "import json\n"
+    )
+    assert imports_the_label_reader(source, ("nightingale_coxcomb", "testset")) == [1, 2, 3, 4, 5]
+
+
+def test_alignment_never_imports_the_testset_and_the_rule_that_says_so_has_teeth() -> None:
+    """The applier is in ``instrument/``, so the rule above (``test_nothing_in_run_or_instrument_imports_the_
+    testset``) already covers it; this shows that rule fails on the one spelling that matters here."""
+    path = PACKAGE / "instrument" / "alignment.py"
+    assert not imports_of_the_testset(path.read_text(encoding="utf-8"), _package_parts(path))
+    bad = path.read_text(encoding="utf-8") + "\nfrom nightingale_coxcomb.testset import align\n"
+    assert imports_of_the_testset(bad, _package_parts(path))

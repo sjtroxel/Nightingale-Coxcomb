@@ -344,12 +344,12 @@
       "alpha": 0.016667,
       "d": 0.1,
       "k": 3,
-      "line_only": 0.041198,
-      "n": 1013,
+      "line_only": 0.042342,
+      "n": 959,
       "power": 0.8,
-      "with_power": 0.055681
+      "with_power": 0.057228
     },
-    "n": 1013,
+    "n": 959,
     "primaries": [
       {
         "a": "open-base",
@@ -387,9 +387,366 @@
   },
   "excluded": [
     {
+      "annotation_id": 99,
+      "patient_id": "sigir-20145",
+      "reason": "criterion 0 would carry four judgments (99 with F's 100, 101, 102), as rule E; one answer cannot stand for them",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 100,
+      "patient_id": "sigir-20145",
+      "reason": "rule F: not found in this kind's criteria",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 101,
+      "patient_id": "sigir-20145",
+      "reason": "rule F: not found in this kind's criteria",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 102,
+      "patient_id": "sigir-20145",
+      "reason": "rule F: not found in this kind's criteria",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 127,
+      "patient_id": "sigir-20147",
+      "reason": "rule E: numbered criterion 2 of sigir-20147__NCT00845988__inc would carry 2 judgments (127, 128); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00845988"
+    },
+    {
+      "annotation_id": 128,
+      "patient_id": "sigir-20147",
+      "reason": "rule E: numbered criterion 2 of sigir-20147__NCT00845988__inc would carry 2 judgments (127, 128); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00845988"
+    },
+    {
+      "annotation_id": 155,
+      "patient_id": "sigir-20149",
+      "reason": "rule F: not found in this kind's criteria",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT02615912"
+    },
+    {
+      "annotation_id": 217,
+      "patient_id": "sigir-201413",
+      "reason": "rule E: numbered criterion 0 of sigir-201413__NCT00163709__exc would carry 4 judgments (217, 218, 219, 220); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 218,
+      "patient_id": "sigir-201413",
+      "reason": "rule E: numbered criterion 0 of sigir-201413__NCT00163709__exc would carry 4 judgments (217, 218, 219, 220); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 219,
+      "patient_id": "sigir-201413",
+      "reason": "rule E: numbered criterion 0 of sigir-201413__NCT00163709__exc would carry 4 judgments (217, 218, 219, 220); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 220,
+      "patient_id": "sigir-201413",
+      "reason": "rule E: numbered criterion 0 of sigir-201413__NCT00163709__exc would carry 4 judgments (217, 218, 219, 220); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 243,
+      "patient_id": "sigir-201415",
+      "reason": "spans criterion 0 and the criteria under it (1 and 2), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT00180739"
+    },
+    {
+      "annotation_id": 295,
+      "patient_id": "sigir-201416",
+      "reason": "rule E: numbered criterion 0 of sigir-201416__NCT02374814__inc would carry 4 judgments (295, 296, 297, 298); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02374814"
+    },
+    {
+      "annotation_id": 296,
+      "patient_id": "sigir-201416",
+      "reason": "rule E: numbered criterion 0 of sigir-201416__NCT02374814__inc would carry 4 judgments (295, 296, 297, 298); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02374814"
+    },
+    {
+      "annotation_id": 297,
+      "patient_id": "sigir-201416",
+      "reason": "rule E: numbered criterion 0 of sigir-201416__NCT02374814__inc would carry 4 judgments (295, 296, 297, 298); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02374814"
+    },
+    {
+      "annotation_id": 298,
+      "patient_id": "sigir-201416",
+      "reason": "rule E: numbered criterion 0 of sigir-201416__NCT02374814__inc would carry 4 judgments (295, 296, 297, 298); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02374814"
+    },
+    {
+      "annotation_id": 305,
+      "patient_id": "sigir-201417",
+      "reason": "rule F: contains one or more whole numbered criteria: 2, 3, 4, 5, 6",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT01745731"
+    },
+    {
+      "annotation_id": 307,
+      "patient_id": "sigir-201417",
+      "reason": "spans criterion 8 and the criteria under it (9 to 13), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT01745731"
+    },
+    {
+      "annotation_id": 334,
+      "patient_id": "sigir-201418",
+      "reason": "rule F: contains one or more whole numbered criteria: 1, 2",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT00557219"
+    },
+    {
+      "annotation_id": 383,
+      "patient_id": "sigir-201421",
+      "reason": "spans criterion 2 and the criteria under it (3), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT00997100"
+    },
+    {
+      "annotation_id": 384,
+      "patient_id": "sigir-201421",
+      "reason": "rule F: contains one or more whole numbered criteria: 4, 5, 6, 7, 8",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT00997100"
+    },
+    {
+      "annotation_id": 415,
+      "patient_id": "sigir-201422",
+      "reason": "rule E: numbered criterion 0 of sigir-201422__NCT00723788__inc would carry 3 judgments (415, 416, 417); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00723788"
+    },
+    {
+      "annotation_id": 416,
+      "patient_id": "sigir-201422",
+      "reason": "rule E: numbered criterion 0 of sigir-201422__NCT00723788__inc would carry 3 judgments (415, 416, 417); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00723788"
+    },
+    {
+      "annotation_id": 417,
+      "patient_id": "sigir-201422",
+      "reason": "rule E: numbered criterion 0 of sigir-201422__NCT00723788__inc would carry 3 judgments (415, 416, 417); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00723788"
+    },
+    {
+      "annotation_id": 418,
+      "patient_id": "sigir-201422",
+      "reason": "rule E: numbered criterion 0 of sigir-201422__NCT00723788__exc would carry 2 judgments (418, 419); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00723788"
+    },
+    {
+      "annotation_id": 419,
+      "patient_id": "sigir-201422",
+      "reason": "rule E: numbered criterion 0 of sigir-201422__NCT00723788__exc would carry 2 judgments (418, 419); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00723788"
+    },
+    {
+      "annotation_id": 454,
+      "patient_id": "sigir-201424",
+      "reason": "rule E: numbered criterion 0 of sigir-201424__NCT02229695__inc would carry 2 judgments (454, 455); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02229695"
+    },
+    {
+      "annotation_id": 455,
+      "patient_id": "sigir-201424",
+      "reason": "rule E: numbered criterion 0 of sigir-201424__NCT02229695__inc would carry 2 judgments (454, 455); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02229695"
+    },
+    {
+      "annotation_id": 509,
+      "patient_id": "sigir-201427",
+      "reason": "spans criterion 2 and the criteria under it (3 to 7), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT01187901"
+    },
+    {
+      "annotation_id": 510,
+      "patient_id": "sigir-201427",
+      "reason": "spans criterion 8 and the criteria under it (9 to 15), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT01187901"
+    },
+    {
+      "annotation_id": 628,
+      "patient_id": "sigir-20153",
+      "reason": "spans criterion 3 and the criteria under it (4 to 6), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT01139632"
+    },
+    {
+      "annotation_id": 629,
+      "patient_id": "sigir-20153",
+      "reason": "rule F: contains one or more whole numbered criteria: 0, 1, 2",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT01139632"
+    },
+    {
+      "annotation_id": 642,
+      "patient_id": "sigir-20154",
+      "reason": "rule E: numbered criterion 2 of sigir-20154__NCT00844987__inc would carry 2 judgments (642, 643); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00844987"
+    },
+    {
+      "annotation_id": 643,
+      "patient_id": "sigir-20154",
+      "reason": "rule E: numbered criterion 2 of sigir-20154__NCT00844987__inc would carry 2 judgments (642, 643); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00844987"
+    },
+    {
+      "annotation_id": 678,
+      "patient_id": "sigir-20158",
+      "reason": "spans criterion 0 and the criteria under it (1), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT02562040"
+    },
+    {
+      "annotation_id": 687,
+      "patient_id": "sigir-20158",
+      "reason": "spans criterion 4 and the criteria under it (5 to 15), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT02562040"
+    },
+    {
+      "annotation_id": 722,
+      "patient_id": "sigir-201511",
+      "reason": "rule E: numbered criterion 0 of sigir-201511__NCT01862510__exc would carry 5 judgments (722, 723, 724, 725, 726); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01862510"
+    },
+    {
+      "annotation_id": 723,
+      "patient_id": "sigir-201511",
+      "reason": "rule E: numbered criterion 0 of sigir-201511__NCT01862510__exc would carry 5 judgments (722, 723, 724, 725, 726); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01862510"
+    },
+    {
+      "annotation_id": 724,
+      "patient_id": "sigir-201511",
+      "reason": "rule E: numbered criterion 0 of sigir-201511__NCT01862510__exc would carry 5 judgments (722, 723, 724, 725, 726); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01862510"
+    },
+    {
+      "annotation_id": 725,
+      "patient_id": "sigir-201511",
+      "reason": "rule E: numbered criterion 0 of sigir-201511__NCT01862510__exc would carry 5 judgments (722, 723, 724, 725, 726); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01862510"
+    },
+    {
+      "annotation_id": 726,
+      "patient_id": "sigir-201511",
+      "reason": "rule E: numbered criterion 0 of sigir-201511__NCT01862510__exc would carry 5 judgments (722, 723, 724, 725, 726); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01862510"
+    },
+    {
+      "annotation_id": 732,
+      "patient_id": "sigir-201512",
+      "reason": "spans criterion 0 and the criteria under it (1), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT02467309"
+    },
+    {
+      "annotation_id": 777,
+      "patient_id": "sigir-201513",
+      "reason": "rule E: numbered criterion 11 of sigir-201513__NCT00315042__exc would carry 2 judgments (777, 778); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00315042"
+    },
+    {
+      "annotation_id": 778,
+      "patient_id": "sigir-201513",
+      "reason": "rule E: numbered criterion 11 of sigir-201513__NCT00315042__exc would carry 2 judgments (777, 778); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00315042"
+    },
+    {
+      "annotation_id": 830,
+      "patient_id": "sigir-201516",
+      "reason": "spans criterion 0 and the criteria under it (1), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT00839124"
+    },
+    {
+      "annotation_id": 858,
+      "patient_id": "sigir-201517",
+      "reason": "rule E: numbered criterion 3 of sigir-201517__NCT01231945__inc would carry 2 judgments (858, 859); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01231945"
+    },
+    {
+      "annotation_id": 859,
+      "patient_id": "sigir-201517",
+      "reason": "rule E: numbered criterion 3 of sigir-201517__NCT01231945__inc would carry 2 judgments (858, 859); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01231945"
+    },
+    {
+      "annotation_id": 860,
+      "patient_id": "sigir-201517",
+      "reason": "rule E: numbered criterion 0 of sigir-201517__NCT01231945__exc would carry 2 judgments (860, 861); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01231945"
+    },
+    {
+      "annotation_id": 861,
+      "patient_id": "sigir-201517",
+      "reason": "rule E: numbered criterion 0 of sigir-201517__NCT01231945__exc would carry 2 judgments (860, 861); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01231945"
+    },
+    {
+      "annotation_id": 881,
+      "patient_id": "sigir-201519",
+      "reason": "rule E: numbered criterion 1 of sigir-201519__NCT02213809__inc would carry 2 judgments (881, 882); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02213809"
+    },
+    {
+      "annotation_id": 882,
+      "patient_id": "sigir-201519",
+      "reason": "rule E: numbered criterion 1 of sigir-201519__NCT02213809__inc would carry 2 judgments (881, 882); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02213809"
+    },
+    {
       "annotation_id": 883,
       "patient_id": "sigir-201519",
-      "reason": "the criterion text is empty: not a rule a model can judge",
+      "reason": "the criterion text is missing (null in the label file): not a rule a model can judge",
       "source": "planning/07 §4; decided 2026-12-02 (his), §15 item 2",
       "trial_id": "NCT02213809"
     },
@@ -399,23 +756,44 @@
       "reason": "the criterion text is the single word 'none': not a rule a model can judge",
       "source": "planning/07 §4; decided 2026-12-02 (his), §15 item 2",
       "trial_id": "NCT00806091"
+    },
+    {
+      "annotation_id": 912,
+      "patient_id": "sigir-201521",
+      "reason": "rule F: in the trial's raw text but in no numbered criterion",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT02105714"
+    },
+    {
+      "annotation_id": 992,
+      "patient_id": "sigir-201524",
+      "reason": "spans criterion 3 and the criteria under it (4 to 8), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT00540072"
+    },
+    {
+      "annotation_id": 999,
+      "patient_id": "sigir-201524",
+      "reason": "spans criterion 2 and the criteria under it (3 to 6), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT00540072"
     }
   ],
   "floor": {
-    "count": 656,
+    "count": 624,
     "interval": {
-      "high": 0.691058,
+      "high": 0.695558,
       "level": 0.95,
-      "low": 0.597137
+      "low": 0.599189
     },
     "left_out": 0,
-    "of": 1013,
-    "value": 0.647581
+    "of": 959,
+    "value": 0.650678
   },
   "inputs": {
     "exclusions": {
-      "sha256": "9a5481de6867c10431963ac7b16928ce49b426bac28e1758b9c762d88fd9f609",
-      "version": 1
+      "sha256": "d33799a538f42e29f861143810de54bfc81424436e2afc6b4aa836f082b60248",
+      "version": 2
     },
     "labels": {
       "id": "hf-criterion-labels",
@@ -425,10 +803,11 @@
   },
   "instrument": {
     "instrument/__init__.py": "3cf15dd03482f8e55f319aae14678e87288ddd3e8c47cbe4d8ac2d0112cdfe71",
+    "instrument/alignment.py": "e09616fc40c88b008a58bb26ace742bf54fa90ef2b089532eab1281519799561",
     "instrument/analysis.py": "17bce581d70c6e74c3323e3f9232385f87ddf484bde5cf37990545fe3fbb14a1",
     "instrument/comparisons.py": "d3a783d0bc4f191077e5e65011c46453293e001dba09ead78e439ad41d7fc710",
     "instrument/costs.py": "cd1dbeab24d9ebe23246bb14acd98149453d2fdc9a0d3e6b7be5c5383246e51b",
-    "instrument/exclusions.py": "a96d010de08e06c784eb3e056fa2f132a082a7dc3d32d1330cff56f3d2c7c7f5",
+    "instrument/exclusions.py": "40b218286eb57735cacb974cffd4773d73aa71c9e137ff4b226cb91ef104429a",
     "instrument/intervals.py": "7de8093eb03198104f62d9c8be6adcfa7255cc96f797793949e52b737ee5b7b3",
     "instrument/labels.py": "e45e8920146aa8b46aed57dd947ec70157855d01719eb91a859c422c760b15a3",
     "instrument/memorization.py": "53179f4180a8abb3018676ec7232bfcd2a7002cfba43cd41654c3c97e14f095c",
@@ -436,12 +815,12 @@
     "instrument/predictions.py": "fd43a1ab5c212af4c1af74458bfd4018746a12c4da9a5f3c67eb284174481f21",
     "instrument/request_body.py": "a745c7f077c01f243ba060445476c5b87b1bb9d5dc576642f5c80a4e611c15fb",
     "instrument/request_builder.py": "a192cbe1f19f25385d72b58acf6600ccf6ccaef4ee78de1e58095c452bf2f9d4",
-    "instrument/results.py": "e3139fbd44401f0e3877ae6a0d08b91648004aa1ef5490b7e50e607d8573a1f7",
+    "instrument/results.py": "f09336ba6843b31c328ae3a978280604cecf20263a51dbf00a43b7debba429b9",
     "instrument/scorer.py": "17260eea539ab7538e19660aeb6ce743205386064fb0a0394b0201d6f7ff4db1",
     "instrument/sentences.py": "8a0e2cde39c256671c5253fac794882c2966d3dd3591a5b48616020386275506"
   },
   "memorization": null,
-  "n": 1013,
+  "n": 959,
   "redraws": {
     "count": 10000,
     "patients": 53,
@@ -452,15 +831,15 @@
       "cost": null,
       "figures": {
         "accuracy": {
-          "count": 884,
+          "count": 842,
           "interval": {
-            "high": 0.906361,
+            "high": 0.911969,
             "level": 0.95,
-            "low": 0.833718
+            "low": 0.83853
           },
           "left_out": 0,
-          "of": 1013,
-          "value": 0.872655
+          "of": 959,
+          "value": 0.877998
         },
         "confusion": {
           "exclusion": {
@@ -479,9 +858,9 @@
               ],
               [
                 5,
-                412,
-                17,
-                48,
+                400,
+                16,
+                42,
                 0,
                 0,
                 0,
@@ -491,9 +870,9 @@
               ],
               [
                 1,
-                11,
-                97,
                 10,
+                94,
+                8,
                 0,
                 0,
                 0,
@@ -536,9 +915,9 @@
           "inclusion": {
             "cells": [
               [
-                135,
-                1,
-                14,
+                122,
+                0,
+                13,
                 0,
                 0,
                 0,
@@ -549,7 +928,7 @@
               ],
               [
                 2,
-                18,
+                17,
                 3,
                 0,
                 0,
@@ -562,7 +941,7 @@
               [
                 2,
                 7,
-                158,
+                145,
                 7,
                 0,
                 0,
@@ -606,73 +985,73 @@
         },
         "evidence": {
           "precision": {
-            "count": 519,
+            "count": 481,
             "interval": {
               "high": 1.0,
               "level": 0.95,
               "low": 1.0
             },
             "left_out": 0,
-            "of": 519,
+            "of": 481,
             "value": 1.0
           },
           "recall": {
-            "count": 519,
+            "count": 481,
             "interval": {
-              "high": 0.879245,
+              "high": 0.898609,
               "level": 0.95,
-              "low": 0.775079
+              "low": 0.794743
             },
             "left_out": 0,
-            "of": 627,
-            "value": 0.827751
+            "of": 568,
+            "value": 0.846831
           },
-          "rows": 405
+          "rows": 377
         },
         "exclusion": {
-          "count": 564,
+          "count": 549,
           "interval": {
-            "high": 0.901308,
+            "high": 0.91018,
             "level": 0.95,
-            "low": 0.808708
+            "low": 0.819521
           },
           "left_out": 0,
-          "of": 657,
-          "value": 0.858447
+          "of": 632,
+          "value": 0.868671
         },
         "inclusion": {
-          "count": 320,
+          "count": 293,
           "interval": {
-            "high": 0.93634,
+            "high": 0.935387,
             "level": 0.95,
-            "low": 0.857585
+            "low": 0.853024
           },
           "left_out": 0,
-          "of": 356,
-          "value": 0.898876
+          "of": 327,
+          "value": 0.896024
         },
-        "n": 1013,
+        "n": 959,
         "nei_recall": {
-          "count": 255,
+          "count": 239,
           "interval": {
-            "high": 0.916149,
+            "high": 0.917199,
             "level": 0.95,
-            "low": 0.815602
+            "low": 0.81746
           },
           "left_out": 0,
-          "of": 293,
-          "value": 0.870307
+          "of": 274,
+          "value": 0.872263
         },
         "parsed_only": {
-          "count": 884,
+          "count": 842,
           "interval": {
-            "high": 0.906361,
+            "high": 0.911969,
             "level": 0.95,
-            "low": 0.833718
+            "low": 0.83853
           },
           "left_out": 0,
-          "of": 1013,
-          "value": 0.872655
+          "of": 959,
+          "value": 0.877998
         },
         "rates": {
           "cut off": {
@@ -683,7 +1062,7 @@
               "low": 0.0
             },
             "left_out": 0,
-            "of": 1013,
+            "of": 959,
             "value": 0.0
           },
           "invalid label": {
@@ -694,7 +1073,7 @@
               "low": 0.0
             },
             "left_out": 0,
-            "of": 1013,
+            "of": 959,
             "value": 0.0
           },
           "missing": {
@@ -705,7 +1084,7 @@
               "low": 0.0
             },
             "left_out": 0,
-            "of": 1013,
+            "of": 959,
             "value": 0.0
           },
           "no reply": {
@@ -716,7 +1095,7 @@
               "low": 0.0
             },
             "left_out": 0,
-            "of": 1013,
+            "of": 959,
             "value": 0.0
           },
           "refused": {
@@ -727,7 +1106,7 @@
               "low": 0.0
             },
             "left_out": 0,
-            "of": 1013,
+            "of": 959,
             "value": 0.0
           },
           "unparseable": {
@@ -738,42 +1117,42 @@
               "low": 0.0
             },
             "left_out": 0,
-            "of": 1013,
+            "of": 959,
             "value": 0.0
           },
           "wrong label": {
-            "count": 129,
+            "count": 117,
             "interval": {
-              "high": 0.166282,
+              "high": 0.16147,
               "level": 0.95,
-              "low": 0.093639
+              "low": 0.088031
             },
             "left_out": 0,
-            "of": 1013,
-            "value": 0.127345
+            "of": 959,
+            "value": 0.122002
           }
         },
         "ruling_out_precision": {
-          "count": 28,
+          "count": 27,
           "interval": {
-            "high": 0.821429,
+            "high": 0.826087,
             "level": 0.95,
-            "low": 0.510638
+            "low": 0.516129
           },
           "left_out": 0,
-          "of": 42,
-          "value": 0.666667
+          "of": 40,
+          "value": 0.675
         },
         "ruling_out_recall": {
-          "count": 28,
+          "count": 27,
           "interval": {
-            "high": 0.956522,
+            "high": 0.954545,
             "level": 0.95,
-            "low": 0.731707
+            "low": 0.727273
           },
           "left_out": 0,
-          "of": 33,
-          "value": 0.848485
+          "of": 32,
+          "value": 0.84375
         }
       },
       "gpt4_anchoring": true,

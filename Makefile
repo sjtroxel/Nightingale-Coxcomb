@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check testset testset-check wording-check keys root-check ledger-check runs-check manifest-check web-check deploy-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check testset testset-check align-sheet align-status align-map align-check wording-check keys root-check ledger-check runs-check manifest-check web-check deploy-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -50,6 +50,23 @@ testset: ## Build the test set once: benchmark/testset/testset-v1.jsonl and .tom
 testset-check: ## The committed test set equals what the builder makes, byte for byte (inside check; CI runs it)
 	@$(PY).testset check
 
+# Write-once: he fills the sheet in, so it refuses to overwrite it. Reads the label file's criterion texts, never a label.
+align-sheet: ## Write the label-blind alignment review sheet once (refuses to overwrite his answers); prints counts only
+	@$(PY).testset align-sheet
+
+# Not in `check`: the sheet changed as he filled it in, and this prints the status of the answers, not a pass or fail
+# of committed files. `align-check` below is the one inside `check`, once the map is written (Phase 2 step 3c).
+align-status: ## Read the sheet back: refuses if anything but an answer line changed; counts of answers, never a reason
+	@$(PY).testset align-status
+
+# Write-once, like align-sheet: refuses if either file exists. Reads the answered sheet; sends nothing; prints counts only.
+align-map: ## Write the alignment map and exclusions-v2.toml once from the answered sheet (refuses to overwrite either)
+	@$(PY).testset align-map
+
+# Rebuilds both in memory from the committed sheet, so CI needs only the inputs testset-check already reads.
+align-check: ## The committed map and exclusions-v2.toml equal what the sheet and the rules make, byte for byte (inside check)
+	@$(PY).testset align-check
+
 wording-check: ## No never word (planning/06 4.1) in the site's own words, web/src/copy.json (inside check; CI runs it)
 	@$(PY).wording check
 
@@ -90,7 +107,7 @@ doctor: ## Check the hooks are installed; report Ollama's version (never a failu
 
 # CI never has the hooks, so `doctor` is skipped there BY NAME, and says so (scope doc, decision 2).
 # Everything else is identical, so a green local `make check` predicts a green check on GitHub.
-check: lint typecheck test score-check testset-check wording-check keys root-check ledger-check runs-check manifest-check web-check ## Everything CI runs, plus doctor when not in CI
+check: lint typecheck test score-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check web-check ## Everything CI runs, plus doctor when not in CI
 ifdef CI
 	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
 else

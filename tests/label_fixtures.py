@@ -35,6 +35,7 @@ FAILURES: tuple[Failure, ...] = (
 SENTINEL = "SENTINEL-NOT-A-REAL-NOTE-7731"
 
 EXCLUSIONS_V1 = inputs.ROOT / "benchmark" / "exclusions" / "exclusions-v1.toml"
+EXCLUSIONS_V2 = inputs.ROOT / "benchmark" / "exclusions" / "exclusions-v2.toml"
 
 # --- the real file -------------------------------------------------------------
 

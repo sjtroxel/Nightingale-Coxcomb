@@ -278,7 +278,8 @@ follow the scope doc.
 
 "Every one" means he reads that row's criterion text beside its trial's numbered criteria and the proposal, and
 either agrees or overrules, with a reason. **About 113 rows**, an hour or two, in his own time; nothing else waits on it
-except the map (§14).
+except the map (§14). **[As built, 2026-12-09: 221 answer lines: his read 91, the sample 100, and the rest of A 30
+(§7.3's check of all of A, put in the same sheet); §14a.] [Amended 2026-12-09 ~2:40 PM (his; the scope doc's amendment of that day): "read by him" in this table and in §7.3-§7.4 now means: every answer filled by Claude (Opus 5.5), label-blind, and the disagreements and their one policy decided by him; §14a, step 3b.]**
 
 ### 7.2 The review sheet (`testset/align.py`)
 
@@ -295,7 +296,10 @@ alignment was decided without the answer key in view.
 seed, `planning/07` §3). Before the eye check, code flags any sampled row whose full text differs from its criterion's
 (35 of the 900 do); he reads all 100. **If none is wrong, A's error rate is under about 3% at 95% confidence; if any is
 wrong, all 900 are checked**, code first (every A row whose full text differs from its criterion's, and every A row
-whose prefix is shared by a criterion of the other kind), then by eye on what the code flags.
+whose prefix is shared by a criterion of the other kind), then by eye on what the code flags. **[As built,
+2026-12-09: A is 927 rows, 922 after E (the pool); 34 of the 922 differ (not 35 of 900), 4 in the sample and 30
+outside; 0 share a prefix with the other kind. Opus's check found sampled row 307 wrong, so the 30 are in the sheet
+now and he reads them with the rest; §14a.]**
 
 ### 7.4 The files
 
@@ -303,7 +307,12 @@ whose prefix is shared by a criterion of the other kind), then by eye on what th
   `request_id`, `criterion_number`, `rule`, and, for B, C, D and his own matches, a short `note`. Sorted by annotation
   ID; write-once.
 - **`exclusions-v2.toml`**: v1's two rows unchanged, then each E and F exclusion with its reason and source (`Phase 2
-  IMPLEMENTATION doc §7.1, rule E; read by him 2026-12-..`). v1 stays on disk; `score.py`'s default moves to v2.
+  IMPLEMENTATION doc §7.1, rule E; read by him 2026-12-..`; *as amended 2026-12-09: filled by Claude, decided by him*). v1 stays on disk; `score.py`'s default moves to v2.
+
+**[As built, 2026-12-09 (step 3c): v2 holds 56 entries, v1's two first, with 883's reason corrected to "missing (null
+in the label file)", step 1's finding; then the review's rows, sorted by annotation ID. Each map line's keys sit in
+sorted order, because the map reuses the canonical JSON writer, as the build prompt asked; `parse_map` checks the set
+of keys, not their order. §14a.]**
 
 ### 7.5 The final N
 
@@ -312,13 +321,17 @@ the 28 that rules E or F take, so **at most about 970** (the build gives the num
 re-score on the final N; `page.json` changes only in its hashes and its after-exclusions figure, which the page does
 not show (§16 choice 5: no redeploy in this phase).
 
+**[As built, 2026-12-09 (step 3c): N = 959 (1,015 less v2's 56); GPT-4 842 of 959 = 0.878, the floor 624 of 959;
+`page.json` changed in that figure and its instrument hashes only, and was not redeployed. §14a.]**
+
 ### 7.6 The applier (`instrument/alignment.py`)
 
 `load_map(path)` reads the bytes once, hashes and parses them; `check_map(map, judgments, exclusions, testset)` refuses
 unless **every judgment of the label file is in exactly one of the map and the exclusion list**, each map line's
 patient, trial and kind equal its judgment's, its request ID is in the test set with that kind, and its criterion
 number is below that call's count; and **no two map lines share a request ID and criterion number** (rule E's
-guarantee, by construction). `predictions(map, parsed)` turns each call's parsed answers into one `Prediction` per
+guarantee, by construction). **[As built, 2026-12-09: his `match` answers could break that guarantee, so `make
+align-status` already refuses (exit 1) any two judgments projected onto one criterion, while he reads; §14a.]** `predictions(map, parsed)` turns each call's parsed answers into one `Prediction` per
 judgment through Phase 1.5's `from_answer`, passing a call-level failure to every judgment of the call, and refuses a
 judgment with no call. Tests on constructed maps and calls; one test runs `check_map` over the real files in CI. This
 closes Phase 1.5's "reply → parse → align → `Prediction`" (its IMPLEMENTATION doc §17).
@@ -447,7 +460,7 @@ a short check; his answers, and Q2 of the local-inference check revisited (KNOWN
 |---|---|---|
 | 1 | The missing pairs found or excluded; `trial_info.json` pinned | the manifest entry; the extract; `testset-check --with-trial-info` once |
 | 2 | The test set built and hashed, numbered from the label file, the Punkt agreement recorded, criterion counts recorded | `testset-v1.*`; `make testset-check` in CI |
-| 3 | Every row outside A decided with its reason and read by him; the sample of 100 (and all 900 if it fired); the map and v2 committed; the final N known; no label displayed | the review sheet with his column filled; `check_map` in CI; the readers' tests |
+| 3 | Every row outside A decided with its reason and read by him (*amended 2026-12-09: filled by Claude, the disagreements his*); the sample of 100 (and all 900 if it fired); the map and v2 committed; the final N known; no label displayed | the review sheet with his column filled; `check_map` in CI; the readers' tests |
 | 4 | Token counts for every test call per Claude model and the pilot's fixed call; the largest prompt in the open model's tokenizer; the largest criterion count; line 2 re-projected | `token-counts.json`; the tokenizer evidence; `testset-v1.toml`; the `03` patch |
 | 5 | The export parses like the library copy inside one session, or the fallback taken and arm 5 in v1.1 | `evidence/phase-2/export.md`; `ROADMAP.md` if the fallback |
 | 6 | The bake-off measured, his choice recorded, the context size fixed, the truncation check passing at that size | `evidence/phase-2/bakeoff.md`; the settings; the re-run of `measure-ollama` |
@@ -461,9 +474,9 @@ a short check; his answers, and Q2 of the local-inference check revisited (KNOWN
 | 0 **[done 2026-12-09 ~11:47 AM: all seven as recommended; the scope amendment and the `07` patches applied]** | He reads this doc and takes D1-D7; the scope doc's amendment block (§3) | him | C1 |
 | 1 **[done 2026-12-09 ~12:30 PM; reviewed by Opus]** | `nih-ftp` and `on_request` in `fetch.py`; the first download and its manifest entry; `testset/trial_info.py` and the extract; the two narrow readers; `IN_CI` and CI's SIGIR fetch; the architecture rules | Opus (the download), Sonnet (the code, from a `scratch/` prompt); Opus reviews | C1 |
 | 2 **[done 2026-12-09 ~12:51 PM; reviewed by Opus]** | `sentences.from_label_file`, `request_builder.build_test`, `testset/build.py`, the two files, `make testset`, `make testset-check` | Sonnet; Opus reviews | C2 |
-| 3a | `testset/align.py`, the review sheet; Opus checks each proposal against the sheet before he reads it | Sonnet (tool), Opus (proposals) | C3 |
-| 3b | **His read of every row outside A, and of the sample of 100** | him | C4 |
-| 3c | `alignment-v1.jsonl`, `exclusions-v2.toml`, `instrument/alignment.py`, `score.py` on v2, `make score` | Sonnet; Opus reviews | C4 |
+| 3a **[done 2026-12-09 ~2:15 PM, two passes; checked by Opus ~2:25 PM]** | `testset/align.py`, the review sheet; Opus checks each proposal against the sheet before he reads it | Sonnet (tool), Opus (proposals) | ~~C3~~ C4 (his, 2026-12-09 ~2:33 PM: all of step 3 in one commit) |
+| 3b **[done 2026-12-09 ~2:37 PM: filled by Opus (amended, his); the heading-span policy DECIDED (his), as recommended]** | **His read of every row outside A, and of the sample of 100** *(amended: Opus fills every answer; he decides the disagreements)* | Opus; him | C4 |
+| 3c **[done 2026-12-09 ~3:10 PM; reviewed by Opus ~3:30 PM, fixes ~3:45 PM]** | `alignment-v1.jsonl`, `exclusions-v2.toml`, `instrument/alignment.py`, `score.py` on v2, `make score` | Sonnet; Opus reviews | C4 |
 | 4 | **The export session** (§8), with him for the `.wslconfig` line if it is needed | Opus, him | C5 |
 | 5 | `request_body` options (D3), `pick-bakeoff`, `local --settings --calls`, the bake-off runs, the summary; **his choice** | Sonnet (code), Opus (runs); him | C6 |
 | 6 | The tokenizer and `testset/tokens.py`, the calibration, the sizes, `measure-ollama` again, the truncation proof; **`count-tokens` in his terminal**; the `03` patch | Sonnet (code), Opus (runs); him (the counts) | C7 |
@@ -544,9 +557,10 @@ reviewed by Opus ~12:55 PM).** Built as §6 says, with these as-built facts:
   `NCT00497471`, `NCT01139632`**: every count equal to Opus's pre-measurement. A second `make testset` refused (exit 2)
   and changed nothing; `make testset-check` takes 0.4 s and is in `make check`; `check --with-trial-info` ran once and
   passed (§13 item 1's proof).
-- **The size estimate was Opus's error, not the file's:** the ~1,013,896 bytes measured beforehand was not the
-  canonical serialization. The same records with `json`'s default separators and ASCII escaping come to 1,013,498;
-  the canonical bytes are 5,272 smaller. The file is 985 KB, under the large-file hook's 1,024 KB.
+- **The size estimate was Opus's error, not the file's:** the ~1,013,896 bytes measured beforehand put the longest
+  `trial_source` string, `sigir-retrieved-trials (another patient's list)`, on every line. The same script with each
+  call's true source gives **1,008,624 bytes exactly** (found 2026-12-09 ~1:25 PM; the review's first explanation,
+  `json`'s default separators, was wrong). The file is 985 KB, under the large-file hook's 1,024 KB.
 - **Opus's review checks** (counts only): every call's `user` holds its patient's label-file note verbatim (210 of
   210); the three extract records, with `NCTID` added, have the same keys and value types as every SIGIR record.
 - **The large-file and key-check hooks pass vacuously on untracked files** (they read staged content); Sonnet ran the
@@ -555,6 +569,115 @@ reviewed by Opus ~12:55 PM).** Built as §6 says, with these as-built facts:
 - **`make score` was needed:** the two result files record each `instrument/` file's SHA-256, and two changed; their
   diff is those two hash lines only, no figure. They go in C2.
 - **`make check`:** 1,965 passed before, **2,030 after**. Ten guards removed one at a time, each failing a test.
+
+**Step 3a, the alignment review sheet, 2026-12-09 (Sonnet, two passes, from `scratch/p2-s3a-align-sheet-prompt.md`
+and `scratch/p2-s3a2-rest-of-a-collisions-prompt.md`; checked by Opus).** Built as §7.1-§7.3 say, with these as-built
+facts:
+- **`testset/align.py`** places every row by §7.1's rules, label-blind (texts through `criteria.py`, trials through
+  the builder); `make align-sheet` writes `docs/phases/evidence/phase-2/alignment-review.md` once (it refuses if the
+  file exists, before reading any input); `make align-status` reads it back, refusing unless nothing but an answer line
+  differs from the regeneration. Neither is in `make check` (the sheet changes as he fills it in); step 3c adds the
+  CI check with the map. Both print counts, IDs and hashes, never a text or a reason.
+- **The counts, every one equal to Opus's measurement beforehand:** 1,015 judgments, first placed A 927, B 63, C 8,
+  D 3, F 12, v1 2; E takes 12 criteria and 32 judgments (A 5, B 27); placed 1,001; **kept 969 if he agrees with every
+  proposal**. His read 91 (E 32, F 12, B 36, C 8, D 3), not "about 113": 27 of the 28 rows on the extract's trials are
+  A. The sample: 100 from a pool of 922 (A less E's 5, a choice his to overrule).
+- **Opus's check of the first sheet, ~2:15 PM:** E's 12, C's 8, D's 3 and 35 of B's 36 hold up by eye; **sampled row
+  307 is wrong** (a heading plus the five numbered criteria under it, matched to the heading alone), so §7.3's
+  all-of-A check fires. Also: a `match` answer can re-create an overloaded criterion (B 99 and F 100-102 all sit in one
+  criterion), which `check_map` would refuse only at 3c. **His two calls, ~1:57 PM: put the 30 rows in this sheet
+  now, and have `align-status` exit 1 on a collision.**
+- **The second pass:** `row_flags`, one flag function for the sample and the rest; `rest_ids`, §7.3's code-first
+  check; the section `The rest of A, flagged by code (30 rows)`, grouped by call with the call's numbered criteria in
+  full; `projected` (his answers over the proposals; `agree` and blank keep the proposal) and `collisions` (§7.6's
+  "no two map lines share a request ID and criterion number", checked while he reads). **The rest of A: 30 rows on 15
+  calls, all 30 `full text differs`, 0 sharing a prefix with the other kind; 11 of the 34 differing rows also contain
+  other whole numbered criteria of their call (307 in the sample, 10 in the rest).** The flag is shown only on the 34:
+  annotation 511 contains another criterion but equals its own exactly.
+- **Opus's check of the second pass, ~2:25 PM (counts and IDs only):** for each of the 11, none of the criteria it
+  contains carries a judgment of its own, and no other judgment sits on its matched criterion: the physicians judged
+  the heading and its sub-items as one rule. So no answer on these rows can collide with a row outside the sheet.
+  (The "How to answer" sentence says "exclude both, or match one elsewhere"; if the other judgment were an A row
+  outside the sheet, only the second is open. No such case exists on these files; left as written.)
+- **The sheet:** 136,500 bytes, **SHA-256 `781150afd2bc070d043f00a7348eb6edff2cc11d8be3b7b26c335cfaae76d2ea`**, 221
+  answer lines (his read 91, the sample 100, the rest of A 30), all blank; `make align-status` on it: kept 969,
+  collisions none, exit 0. The first sheet (`447eae3c...`, 191 answer lines, none filled in) was deleted and written
+  again, its blankness checked by hash and count first. Every pre-commit hook passes on the new one, unchanged.
+- **`make check`:** 2,030 passed before step 3a, 2,088 after the first pass, **2,099 after the second** (2,090 passed
+  and 9 skipped under `CI=true`, none in `tests/test_align.py`).
+
+**Step 3b, the answers, 2026-12-09 ~2:40 PM (Opus fills, amended; DECIDED by him ~2:37 PM, as recommended).** **His decision, ~2:26 PM:
+Opus fills all 221 answer lines; an outside model through OpenRouter was offered and declined** (he accepts that
+Claude checking rules Claude wrote is weaker than an independent read). Opus read every row of the sheet, label-blind,
+and wrote the answers into a copy of the blank sheet first. **His call, ~2:33 PM: no C3; all of step 3 (3a, 3b, 3c) lands in C4**, so the blank sheet is never committed. It is not lost: it is the regeneration `align-status` compares against (SHA-256 `781150af...d2ea`, above), byte for byte from the committed code and inputs. The answers were copied in at ~2:35 PM (sheet SHA-256 `854306ec...0a61`):
+- **205 `agree`, 3 `match`, 13 `exclude`** (16 answers differ from the proposals); `align-status` on the copy: kept
+  **959**, collisions none, exit 0.
+- **The three matches (F):** 299 to criterion 0 (it differs only by "lactifying" for "lactating"), 744 to criterion 3
+  ("or" for "of"), 873 to criterion 0 (one space). None of the three criteria holds another judgment.
+- **One exclusion as rule E (B 99):** criterion 0 of `sigir-20145__NCT00163709__exc` would carry 99 with F's 100-102,
+  the same shape as E's 217-220 on another patient. F's 100-102 stay excluded.
+- **The policy, DECIDED 2026-12-09 ~2:37 PM (his, as recommended): a judgment that spans a heading criterion and the
+  criteria under it is excluded.**
+  Twelve A rows (307 in the sample; 243, 383, 509, 510, 628, 678, 687, 732, 830, 992, 999 in the rest) and F's four
+  (305, 334, 384, 629, already proposed for exclusion) have this shape: the physicians judged the heading and its
+  items as one rule, which the model answers one item at a time, so no one answer stands for the judgment (rule E's
+  reasoning, the other way round). For the eleven flagged by code, none of the items carries a judgment of its own;
+  678 (heading 0 plus item 1, its items 2-5 judged separately) is the twelfth, found by eye. **The alternative** is to
+  keep each on its heading criterion (`agree`), which keeps 12 more judgments (kept 971) and scores the model's answer
+  on a heading line against the physicians' judgment of the whole group. The exclusions lean toward lab-value and
+  symptom-list rules; the count is published.
+- **Everything else agrees:** E's 32 (each criterion really does hold all its judgments); B's other 35 (most differ
+  only by trailing punctuation, a leading number or a trailing "or"; 68 and 990 are a first clause of a longer
+  criterion, as B intends); C's 8 (the lowest-numbered duplicate is in the trial's AD group, the same section D's
+  three rows pick by full text); D's 3; F's 155 (it is the exclusion call's criterion 0, filed under inclusion, and a
+  map line cannot cross kinds) and 912 (in no numbered criterion); 96 of the sample, whose text equals its criterion
+  exactly; the sample's 366, 669, 990; and 19 of the rest of A (a trailing ";", "." or "," only; 168 is the first
+  rule of a criterion that runs two together, as B).
+- **Every reason in the sheet is Claude's wording**, recorded as such here; any answer he changes is his.
+
+**Step 3c, the map and v2, 2026-12-09 ~3:10 PM (Sonnet, from `scratch/p2-s3c-map-v2-applier-prompt.md`); reviewed by
+Opus ~3:30 PM; Opus's fixes ~3:45 PM, his approval ~3:40 PM.**
+- **Built:** `testset/align.py` gains the writer (`build_files`, `toml_string`, `check_round_trips`,
+  `write_map_files`, `check_map_files`); `instrument/alignment.py` is new (`MapLine`, `AlignmentMap`, `CallShape`,
+  `parse_map`, `load_map`, `check_map`, `predictions`); `instrument/exclusions.py` gains `EXCLUSIONS_V2`, and
+  `score.py`'s default is v2. **`make align-map`** writes both files once (it refuses, exit 2, if either exists, before
+  any input is read); **`make align-check`** rebuilds both from the committed sheet, compares them byte for byte, and
+  is in `make check`. It reads only what `testset-check` reads, plus the committed sheet, so CI needs no new fetch.
+- **The files:** `benchmark/alignment/alignment-v1.jsonl`, 177,724 bytes, SHA-256 `9b31f1d1...905d`: **959 lines**,
+  by rule A 910, B 35, C 8, D 3, review 3; inclusion 327, exclusion 632; on 201 of the 210 calls.
+  `benchmark/exclusions/exclusions-v2.toml`, 18,463 bytes, SHA-256 `d33799a5...0248`: **56 entries**, v1 2, E 32,
+  F 9, review 13. Every count equals Opus's measurement of the answered sheet; all 53 test patients keep at least 3
+  judgments. The sheet is unchanged (`854306ec...0a61`).
+- **`make score` on v2:** GPT-4 **842 of 959 = 0.878** (95% interval 0.8385 to 0.9120), was 884 of 1,013; the floor
+  **624 of 959**, was 656 of 1,013; ruling-out recall 27 of 32 and precision 27 of 40; the smallest detectable
+  difference before any run **5.7 points** with the power term, 4.2 without (5.6 and 4.1 at the 1,013). **Of the 54
+  judgments v2 adds to v1's two, GPT-4 was right on 42 (0.78)**: the review, made with no label in view, removed
+  judgments GPT-4 found harder than average, so its re-score rises half a point. Every arm meets the same 959.
+  `page.json` changed in its after-exclusions figure and its instrument hashes only, and was not redeployed (§16
+  choice 5). After the fixes below: `reference-gpt4.json` 37,488 bytes, SHA-256 `c97eeca2...e243`; `page.json` 2,240
+  bytes, `182ebb6c...37e5`.
+- **Choices the build made:** each map line's keys are in sorted order (§7.4's note). `parse_map` refuses a null note
+  on any rule but A, and accepts a note on A. `check_map` also refuses an excluded ID that is not a judgment, and one
+  listed twice.
+- **Tests:** a real-file test of `check_map` over all 1,015 judgments, the committed map, v2 and the test set's calls
+  runs in CI, as do the real-file counts. In `test_score.py` the tests of the committed files move to v2, with the
+  figures `make score` gave; the checks against the 1,013's fixed references (its figures, the 656 floor, 5.6 and 4.1,
+  the interval against step 3's reference) stay on v1 through a new `real_build_v1()`. `test_known_answers.py`,
+  `test_interval_tolerance.py`, `test_comparisons.py` and `test_analysis.py` are unchanged, on v1.
+- **Architecture:** `instrument/alignment.py` joins the standard-library-only list, and a new rule says no module
+  under `testset/` imports `instrument.labels`. The rule reads direct imports. `align.py` reaches `labels` indirectly,
+  through `exclusions.py` and `alignment.py`, for the `Judgment` type only, and reads no label. **Opus showed both
+  rules failing on a temporary edit:** an import of `labels` appended to `testset/align.py` fails the new rule, which
+  names the line, and an import of `testset` appended to `instrument/alignment.py` fails three rules. Each file was
+  restored and its SHA-256 checked.
+- **Opus's review fixes:** `instrument/results.py`'s docstring no longer names a count ("the two excluded ones", "the
+  scored 1,013"), and `make score` was run again (only that file's hash changes). `planning/07` got a dated patch: §4
+  the review's exclusions and N = 959, with GPT-4's re-score; §1, §6.3 and §7.2 on the 959.
+- **Public wording:** every reason in v2 and every note in the map is Claude's (the review's reasons Opus's; E's and
+  F's from the rules' templates), and `reference-gpt4.json` embeds all 56 reasons; each entry's `source` says who
+  filled and who decided it. None of `06` §4.1's words appears in either file.
+- **`make check`:** 2,099 passed before step 3c, **2,219 after** (2,210 passed and 9 skipped under `CI=true`; the 9
+  are the same TREC-input tests that skipped at step 3a, none of them new).
 
 ## 15. Decisions for him
 

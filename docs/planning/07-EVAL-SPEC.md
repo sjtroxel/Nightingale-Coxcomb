@@ -36,6 +36,9 @@
 - **Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D1, D3, D6):** §4 the alignment rules and the measured
   review size; §5 every local sampling option sent in the request, `presence_penalty` 0; §5 the context-size and
   reply-cap rule.
+- **Patched 2026-12-09 (Phase 2 step 3c, his approval ~3:40 PM):** §4 the review's exclusions filled and the final N,
+  **959**, with GPT-4's re-score; §1 the floor, §6.3 the ruling-out count and §7.2 the detectable difference on the 959.
+  Each 1,013 figure stays, marked as the first exclusion list's.
 - **Patched 2026-12-03 (publishability, before the public repo):** §15 a quote of his reply removed (the decisions stand).
 - **Read after:** `06`. **Read before:** `09`. **Owner of:** `04` §1.1-§1.8 and §2.3-§2.4.
 - **Why this doc exists:** it fixes, before any official run, every choice that could otherwise be made after seeing a
@@ -68,7 +71,9 @@ seeing how much the score moves.
   inclusion rule, "not excluded" on every exclusion rule) scores **656 of 1,013 = 0.648** (*measured 2026-12-03*; 658
   of 1,015 before §4's two exclusions). Every arm is reported beside this floor, so a reader can see how much of a
   score is skill. *(Patched 2026-12-03, `08` M1: this line said 0.477, which is one constant label for every rule; a
-  constant per rule type is the fairer floor and the higher one.)* Every arm will likely sit between about 0.65 and
+  constant per rule type is the fairer floor and the higher one.)* *(Patched 2026-12-09, Phase 2 step 3c: on the 959
+  that §4's final exclusion list leaves, the floor is **624 of 959 = 0.651**, measured by `make score`; 656 of 1,013 is
+  the first list's.)* Every arm will likely sit between about 0.65 and
   0.90, so a score is read as the share of that distance closed, never as a ratio of two scores (`06` §5).
 
 ## 2. Two facts about the answer key that every claim must carry
@@ -129,9 +134,18 @@ settings file, so anyone re-running gets the same draw.
   **every judgment on a numbered criterion that would carry two or more is excluded** (12 criteria, 32 judgments
   measured 2026-12-09), since one answer cannot be scored as judgments that may carry different labels; an unmatched
   criterion is excluded with its reason. The review is about 113 rows, not the 44 of `01` §2. The four test pairs missing from `sigir/retrieved_trials.json` are found in `trial_info.json` or excluded the
-  same way.
+  same way. *Filled 2026-12-09 (Phase 2 step 3c, the review decided by him, Phase 2 IMPLEMENTATION doc §14a):* the
+  review sheet had 221 answer lines, not about 113 (the seeded sample of 100 and 30 more rows of rule A that code
+  flagged joined the 91). **`benchmark/exclusions/exclusions-v2.toml` lists 56**, each with its reason and source:
+  the first list's 2 (883's reason corrected: its text is null in the label file, not empty), rule E's 32, rule F's 9,
+  and 13 excluded by the review (12 of them a judgment spanning a heading criterion and the criteria under it). **That
+  leaves N = 959** (1,015 less 56), every one placed on a numbered criterion by `benchmark/alignment/alignment-v1.jsonl`;
+  all 53 test patients keep at least 3 judgments. No pair was excluded for a missing trial: all were found.
 - **Every exclusion applies to every arm, and to GPT-4's re-score,** which is recomputed on the final set and reported
-  beside the published 0.873.
+  beside the published 0.873. *Measured 2026-12-09 (`make score`):* **842 of 959 = 0.878** (95% interval 0.839 to
+  0.912), against 884 of 1,013 = 0.873 on the first list. Of the 54 judgments the second list adds, GPT-4 was right on
+  42 (0.78): the review, made with no label in view, removed judgments GPT-4 found harder than average, so its
+  re-score rises half a point. Every arm is scored on the same 959.
 - **The final count, N, is stated on every result.**
 
 ## 5. Prompt and settings
@@ -203,6 +217,8 @@ caught) and **precision** (of the rules it called "excluded" or "not included", 
 each with its interval. *Measured on GPT-4's saved answers:* recall 28 of 33, precision 28 of 42. With 33 judgments
 the intervals are wide, and the methods page says plainly that this benchmark tests this judgment only lightly.
 *(Precision is from Carbon's reasoning in `08b`, which `08` §3 did not carry; recall is `08` M6.)*
+*(Patched 2026-12-09, Phase 2 step 3c: on the 959, **32** ruling-out judgments remain, one of the 33 being among the
+second list's exclusions; on GPT-4's saved answers, recall 27 of 32 and precision 27 of 40, measured by `make score`.)*
 
 **Accuracy on the judgments both arms parsed** (*added 2026-12-03, `08` L3*), for each pair in §7.2, as a secondary
 figure. "Parsed answers only" alone compares two arms on different subsets.
@@ -261,7 +277,9 @@ estimate, assuming two setups disagree on about 10% of judgments and scaling the
 measured in §7.1 (about three times the variance of independent judgments), puts the **smallest reliably detectable
 difference at about 4-6 points** at the 98.3% level. Opus and Haiku may well differ by less. So a "not
 distinguishable" P3 is read as "this benchmark can't tell", never as "they are the same". The estimate is re-computed
-from the real disagreement rate when the arms are scored, and both figures are published.
+from the real disagreement rate when the arms are scored, and both figures are published. *(Computed 2026-12-09 at N =
+959 by `make score`, on the same assumptions: **5.7 points** with the power term (0.057228), 4.2 without (0.042342);
+5.6 and 4.1 at the first list's 1,013.)*
 
 **Secondary, all descriptive, 95% intervals, no claim of difference in the headline:** every other pair of arms; each
 arm against GPT-4's saved answers (paired, on the same N), always with the §2.1 caveat; the teacher against the

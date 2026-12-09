@@ -6,6 +6,22 @@
 - ``check-trials``: prove the committed extract equals ``trial_info.json``: every slice's bytes and
   SHA-256, every record, and the source hash.
 
+- ``align-sheet`` (``make align-sheet``): place every label row by the alignment rules (§7.1), and write the
+  review sheet ``docs/phases/evidence/phase-2/alignment-review.md`` once; it prints counts, the sheet's size
+  and SHA-256, never a text. It refuses if the sheet exists (he fills it in).
+- ``align-status`` (``make align-status``): read the sheet back, refusing unless nothing but an answer line
+  changed, and print how many answers there are of each kind (his read, the sample and the rest of A
+  apart), what is kept on the answers so far, and any two judgments matched onto one numbered criterion
+  (exit 1). Never a reason.
+
+- ``align-map`` (``make align-map``): read the answered sheet and write
+  ``benchmark/alignment/alignment-v1.jsonl`` and ``benchmark/exclusions/exclusions-v2.toml`` once (it refuses
+  if either exists, before any input is read); it prints counts, each file's size and SHA-256, never a text
+  or a reason. It refuses a blank answer line or a collision.
+- ``align-check`` (``make align-check``, inside ``make check``): rebuild both in memory from the committed
+  sheet and compare them byte for byte with the committed files, naming the file and the first differing line
+  number.
+
 - ``build`` (``make testset``): build the 210 calls and write ``benchmark/testset/testset-v1.jsonl`` and
   ``testset-v1.toml`` once (it refuses to overwrite either, before writing anything).
 - ``check`` (``make testset-check``): rebuild both in memory and compare them byte for byte with the committed
@@ -19,8 +35,12 @@ request); ``build`` and ``check`` never read it. All four print counts, IDs, off
 hashes, never a
 note, a criterion, a trial's text or a line of the test set.
 
-Exit codes, as ``fetch.py``'s: 0 done or every check passed; 1 a check failed (or a trial is not in the file);
-2 it could not run (an input missing or changed, the extract already there).
+Exit codes, as ``fetch.py``'s: 0 done or every check passed; 1 a check failed (or a trial is not in the
+file; for ``align-status``, the sheet was changed outside an answer line, an answer does not parse, or two
+judgments are matched onto one numbered criterion; for ``align-map``, a blank answer or a collision; for
+``align-check``, a committed map file differs from the rebuild); 2 it could not run (an input missing or
+changed, the extract already there, the sheet already there or missing, a map file already there for
+``align-map`` or missing for ``align-check``).
 """
 
 from __future__ import annotations
@@ -33,8 +53,8 @@ from pathlib import Path
 from nightingale_coxcomb import fetch
 from nightingale_coxcomb.instrument import request_builder as rb
 from nightingale_coxcomb.instrument.sentences import NumberingError
+from nightingale_coxcomb.testset import align, criteria, notes
 from nightingale_coxcomb.testset import build as builder
-from nightingale_coxcomb.testset import criteria, notes
 from nightingale_coxcomb.testset.extract import (
     EXTRACT_PATH,
     TRIAL_INFO_ID,
@@ -124,17 +144,131 @@ def _check(manifest: Path, raw: Path, extract: Path, directory: Path) -> int:
     return EXIT_OK
 
 
+def _align_sheet(manifest: Path, raw: Path, extract: Path, sheet: Path, v1: Path) -> int:
+    if sheet.exists():
+        # Checked before any input is read, so a second run costs nothing and cannot touch his answers.
+        print(
+            f"align-sheet COULD NOT RUN: {sheet} exists; it is write-once, because he fills it in",
+            file=sys.stderr,
+        )
+        return EXIT_ERROR
+    alignment = align.align(builder.load_inputs(manifest, raw, extract), align.load_v1(v1))
+    body = align.write_sheet(alignment, sheet)
+    for line in align.summary_lines(align.summarize(alignment)):
+        print(f"align-sheet: {line}")
+    print(f"align-sheet: wrote {align.file_summary(body, sheet)}")
+    return EXIT_OK
+
+
+def _align_status(manifest: Path, raw: Path, extract: Path, sheet: Path, v1: Path) -> int:
+    alignment = align.align(builder.load_inputs(manifest, raw, extract), align.load_v1(v1))
+    answers = align.read_sheet_file(alignment, sheet)
+    for line in align.status_lines(answers, alignment):
+        print(f"align-status: {line}")
+    print(
+        f"align-status: {sheet} reads back: nothing but its answer lines differs from the regeneration"
+    )
+    # Two judgments matched onto one numbered criterion (§7.6) fail the status, after they are printed.
+    return EXIT_FAILED if align.collisions(alignment, answers) else EXIT_OK
+
+
+def _map_files(
+    manifest: Path, raw: Path, extract: Path, sheet: Path, v1: Path
+) -> tuple[align.Alignment, align.MapFiles]:
+    """The alignment from the inputs, the answers from the sheet, and both files' bytes. Writes nothing."""
+    first = align.load_v1(v1)
+    alignment = align.align(builder.load_inputs(manifest, raw, extract), first)
+    answers = align.read_sheet_file(alignment, sheet)
+    return alignment, align.build_files(alignment, answers, first)
+
+
+def _file_line(body: bytes, path: Path) -> str:
+    return align.file_summary(body, path)
+
+
+def _align_map(
+    manifest: Path,
+    raw: Path,
+    extract: Path,
+    sheet: Path,
+    v1: Path,
+    map_path: Path,
+    exclusions_path: Path,
+) -> int:
+    existing = [path for path in (map_path, exclusions_path) if path.exists()]
+    if existing:
+        # Checked before any input is read, so a second run costs nothing and replaces nothing.
+        print(
+            f"align-map COULD NOT RUN: {', '.join(str(path) for path in existing)} exists; the map and "
+            "the second exclusion list are write-once (a change is the next version of each)",
+            file=sys.stderr,
+        )
+        return EXIT_ERROR
+    alignment, files = _map_files(manifest, raw, extract, sheet, v1)
+    align.write_map_files(files, map_path, exclusions_path)
+    for line in align.map_summary_lines(files, alignment):
+        print(f"align-map: {line}")
+    print(f"align-map: wrote {_file_line(files.map_body, map_path)}")
+    print(f"align-map: wrote {_file_line(files.exclusions_body, exclusions_path)}")
+    return EXIT_OK
+
+
+def _align_check(
+    manifest: Path,
+    raw: Path,
+    extract: Path,
+    sheet: Path,
+    v1: Path,
+    map_path: Path,
+    exclusions_path: Path,
+) -> int:
+    alignment, files = _map_files(manifest, raw, extract, sheet, v1)
+    align.check_map_files(files, map_path, exclusions_path)
+    for line in align.map_summary_lines(files, alignment):
+        print(f"align-check: {line}")
+    print(f"align-check: {map_path} and {exclusions_path} equal the rebuild from {sheet}")
+    return EXIT_OK
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m nightingale_coxcomb.testset",
         description="Build and check the test set; extract and check the trials the SIGIR file lacks.",
     )
-    parser.add_argument("mode", choices=["extract-trials", "check-trials", "build", "check"])
+    parser.add_argument(
+        "mode",
+        choices=[
+            "extract-trials",
+            "check-trials",
+            "build",
+            "check",
+            "align-sheet",
+            "align-status",
+            "align-map",
+            "align-check",
+        ],
+    )
     parser.add_argument("--manifest", type=Path, default=fetch.MANIFEST)
     parser.add_argument("--raw", type=Path, default=fetch.RAW)
     parser.add_argument("--extract", type=Path, default=EXTRACT_PATH)
     parser.add_argument(
         "--out", type=Path, default=builder.TESTSET_DIR, help="build and check only"
+    )
+    parser.add_argument("--sheet", type=Path, default=align.SHEET_PATH, help="the align modes only")
+    parser.add_argument(
+        "--exclusions",
+        type=Path,
+        default=align.EXCLUSIONS_V1,
+        help="the align modes only: the first exclusion list (an input)",
+    )
+    parser.add_argument(
+        "--map", type=Path, default=align.MAP_PATH, help="align-map and align-check only"
+    )
+    parser.add_argument(
+        "--exclusions-v2",
+        type=Path,
+        default=align.EXCLUSIONS_V2,
+        help="align-map and align-check only: the second exclusion list (an output)",
     )
     parser.add_argument(
         "--with-trial-info",
@@ -145,6 +279,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.with_trial_info and args.mode != "check":
         parser.error("--with-trial-info is for `check` only")
     try:
+        if args.mode == "align-sheet":
+            return _align_sheet(args.manifest, args.raw, args.extract, args.sheet, args.exclusions)
+        if args.mode == "align-status":
+            return _align_status(args.manifest, args.raw, args.extract, args.sheet, args.exclusions)
+        if args.mode in ("align-map", "align-check"):
+            run_map = _align_map if args.mode == "align-map" else _align_check
+            return run_map(
+                args.manifest,
+                args.raw,
+                args.extract,
+                args.sheet,
+                args.exclusions,
+                args.map,
+                args.exclusions_v2,
+            )
         if args.mode == "build":
             return _build(args.manifest, args.raw, args.extract, args.out)
         if args.mode == "check":
@@ -164,10 +313,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         notes.NotesFileError,
         SigirFileError,
         builder.NotRunnable,
+        align.SheetExists,
+        align.SheetMissing,
+        align.MapExists,
+        align.MapMissing,
     ) as error:
         print(f"{args.mode} COULD NOT RUN: {error}", file=sys.stderr)
         return EXIT_ERROR
-    except (builder.BuilderError, NumberingError, rb.Refused) as error:
+    except (builder.BuilderError, NumberingError, rb.Refused, align.AlignError) as error:
         # The inputs do not make a test set, or a committed file differs: a failed check. Never text.
         print(f"{args.mode} FAILED: {error}", file=sys.stderr)
         return EXIT_FAILED

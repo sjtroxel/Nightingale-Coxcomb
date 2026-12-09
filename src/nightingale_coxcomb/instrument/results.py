@@ -658,9 +658,9 @@ def reference_bytes(
 ) -> bytes:
     """The reference file: schema v1 with only GPT-4 in ``results``, plus ``as_published``.
 
-    ``as_published`` is GPT-4's figures on **all** the label file's judgments, the two excluded ones
+    ``as_published`` is GPT-4's figures on **all** the label file's judgments, the excluded ones
     included, the comparison with NIH's paper; it must be over exactly ``len(kept) + len(excluded)``
-    judgments, so a figure built on the scored 1,013 cannot be written as the published one.
+    judgments, so a figure built on the scored judgments alone cannot be written as the published one.
     """
     if set(results) != {GPT4}:
         raise ResultsError(

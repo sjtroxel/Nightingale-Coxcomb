@@ -2,14 +2,92 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-09 ~1:00 PM (STEP 2 BUILT AND REVIEWED; HIS C2 NEXT)
+## START HERE — where things stood, 2026-12-09 ~3:50 PM (STEP 3 DONE AND REVIEWED; HIS COMMIT C4 NEXT)
+
+> **Step 3c is built (Sonnet) and reviewed (Opus); `make check` green (2,219 passed; 2,210 + 9 skipped under
+> `CI=true`, the 9 the same TREC-input tests as before).** `benchmark/alignment/alignment-v1.jsonl` (959 lines: A 910,
+> B 35, C 8, D 3, review 3; SHA-256 `9b31f1d1...905d`) and `benchmark/exclusions/exclusions-v2.toml` (56: v1 2, E 32,
+> F 9, review 13; `d33799a5...0248`) are written once; `make align-check` rebuilds both from the answered sheet and is
+> in `make check`. **The final N is 959.** On it, GPT-4 scores **842 of 959 = 0.878** (was 884 of 1,013), the floor
+> is 624, and the smallest detectable difference is 5.7 points. Of the 54 newly excluded judgments, GPT-4 was right on
+> 42: the label-blind review removed harder-than-average judgments, so the reference rises half a point. **Opus's
+> review:** every count re-checked; both architecture rules shown failing on a temporary edit and restored;
+> `instrument/results.py`'s docstring made count-free and `make score` re-run; `planning/07` patched (§1, §4, §6.3,
+> §7.2, dated) for the 959; the as-built record is the IMPLEMENTATION doc's §14a, step 3c. **Next: his commit C4**
+> (all of step 3: 3a, 3b, 3c and the docs). **Then step 4, the export session** (§8, Opus with him). About five
+> days ahead.
+
+## 2026-12-09 ~2:50 PM — 3b decided; 3c handed to Sonnet (the START HERE block as it stood)
+
+> **Step 3b is done: his call, ~2:37 PM, the heading-span policy as recommended** (a judgment spanning a heading
+> criterion and the criteria under it is excluded: 12 A rows plus F's 4). The answered sheet (SHA-256
+> `854306ec...0a61`) gives **959 kept**; all 53 test patients keep at least 3. **Step 3c is handed to Sonnet** from
+> `scratch/p2-s3c-map-v2-applier-prompt.md` (gitignored): the writer (`make align-map`, write-once; `make
+> align-check`, into `make check`), `alignment-v1.jsonl` (959 lines: A 910, B 35, C 8, D 3, review 3),
+> `exclusions-v2.toml` (56: v1 2 with 883's reason corrected to "missing", E 32, F 9, review 13),
+> `instrument/alignment.py` (`load_map`, `check_map`, `predictions`), `score.py` on v2 and `make score`. **No C3:
+> all of step 3 is his one commit, C4, after Opus's review.** Next: Sonnet builds; Opus reviews; his C4. About five
+> days ahead.
+
+## 2026-12-09 ~2:35 PM — 3b filled in the real sheet (the START HERE block as it stood)
+
+> **His decision, ~2:26 PM: Opus fills all 221 answer lines; an outside model through OpenRouter was declined.**
+> Patched the same day: the scope doc's amendment and DoD 3, `planning/05` §2's row and status line, and the
+> IMPLEMENTATION doc's §7.1, §7.4, §13 and §14 (the as-built entry is §14a, step 3b). **Opus read every row,
+> label-blind, and filled a copy of the blank sheet** (`/tmp/claude-1000/s/753676728172/scratchpad/sheet-filled.md`,
+> outside the repo): 205 agree, 3 match, 13 exclude; `align-status` on it: kept **959**, collisions none, exit 0.
+> **His call, ~2:33 PM: no C3; all of step 3 is one commit, C4.** The answers are now in the real sheet (SHA-256
+> `854306ec...0a61`; `align-status` the same: kept 959, collisions none, exit 0); the blank one is its regeneration.
+> **Next: his read of the 16 answers that differ from the proposals, and his call on the one policy**
+> (a judgment spanning a heading and the criteria under it is excluded: 12 A rows plus F's 4; the alternative keeps
+> the 12 on their headings, kept 971). Then step 3c (the map, v2), Sonnet. About five days ahead.
+
+## 2026-12-09 ~2:25 PM — step 3a done (the START HERE block as it stood)
+
+> **Step 3a is done: both passes built (Sonnet), checked by Opus, uncommitted; `make check` green (2,099 passed;
+> 2,090 + 9 skipped under `CI=true`).** The sheet `docs/phases/evidence/phase-2/alignment-review.md` (136,500 bytes,
+> SHA-256 `781150af...d2ea`) has **221 answer lines, all blank: his read 91, the sample 100, the rest of A 30**;
+> `make align-status` reads it back, kept 969, collisions none, exit 0. Every count equals Opus's. **Opus's check of
+> the second pass:** the 11 heading-plus-sub-items rows contain criteria that carry no judgment of their own, so no
+> answer on them can collide with a row outside the sheet. The as-built record is the IMPLEMENTATION doc's §14a (and
+> as-built notes in §7.1, §7.3, §7.6). **Next: his commit C3** (step 3a, the blank sheet, the doc updates), **then his
+> read (3b)**, in his own time; steps 4-6 (the export, the bake-off, the counts) do not wait on it. About five days
+> ahead.
+
+## 2026-12-09 ~2:15 PM — step 3a built; Opus's check found §7.3's trigger (the START HERE block as it stood)
+
+> **Step 3a is built (Sonnet), uncommitted, `make check` green (2,088 passed); every count equals Opus's.** The sheet
+> (`docs/phases/evidence/phase-2/alignment-review.md`, SHA-256 `447eae3c...`) reads back, 191 answer lines, all blank.
+> **Opus read every proposal and the sample.** E's 12, C's 8, D's 3 and 35 of B's 36 hold up by eye. **One sampled A row
+> is wrong (307: a heading plus its five sub-items, matched to the heading alone), so §7.3's trigger fires: all of A
+> is checked, code first.** Code flags 34 A rows (full text differs; 0 share a prefix with the other kind), 30 of them
+> outside the sample; 11 are the same heading-plus-sub-items shape as 307, which F excludes when the prefix misses
+> (305, 334, 384, 629). Also found: his `match` answers can re-create an overloaded criterion (B 99 plus F 100-102 all
+> sit in criterion 0, as E's 217-220 do for another patient); `check_map` would refuse it at 3c, later than it
+> should. **His two calls, ~1:57 PM: both yes** (the 30 rows go into the sheet now, regenerated before he answers;
+> `align-status` exits 1 on a collision). **Handed to Sonnet** from `scratch/p2-s3a2-rest-of-a-collisions-prompt.md`;
+> 221 answer lines after it. (511 also contains another criterion, but its text equals its criterion exactly, so it
+> is not flagged.) **Next: Sonnet builds; Opus checks; his read (3b).** About five days ahead.
+
+## 2026-12-09 ~1:40 PM — C2 green; step 3a handed to Sonnet (the START HERE block as it stood)
+
+> **Step 2 is committed (`c3479b2`, C2) and CI is green** (run 48383460545; `testset-check` rebuilt the same SHA-256 on
+> GitHub). **Step 3a, the alignment review sheet, is handed to Sonnet** from `scratch/p2-s3a-align-sheet-prompt.md`
+> (gitignored): `testset/align.py` (the rules of §7.1 exactly, the sample of A, the sheet and its read-back),
+> `make align-sheet`, `make align-status`. **Re-measured by Opus first, counts only, over all 1,015 rows with the
+> extract's trials:** A 927, B 63, C 8, D 3, F 12, v1 2; E 12 criteria, 32 judgments (5 A, 27 B); **kept 969** (the
+> final N if he agrees with every proposal); **his read 91 rows plus the sample of 100**, not "about 113" (27 of the 28
+> rows on the extract's trials are A). The sample's pool is A less E's 5 (922), a choice his to overrule. **Next:
+> Sonnet builds; Opus checks every proposal against the sheet; then his read (step 3b).** About five days ahead.
+
+## 2026-12-09 ~1:00 PM — step 2 built and reviewed (the START HERE block as it stood)
 
 > **Phase 2 step 2, the test-set builder, is built (Sonnet) and reviewed (Opus), uncommitted; `make check` green
 > (2,030 passed).** `benchmark/testset/testset-v1.jsonl` (1,008,624 bytes, 210 lines, SHA-256 `f0dd0e1e...bc31adc7`) and
 > `testset-v1.toml` are written once; `make testset-check` rebuilds them byte for byte in 0.4 s and is in `make check`.
 > **Every count equals the pre-measurement** (210 calls; 202 / 2 / 6 by source; 1,094 criteria shown; 29 the most; 2
 > with none); the Punkt agreement is 52 of 52, `sigir-201426` the one patient from the label file alone. The size
-> pre-estimate (~1,013,896) was Opus's mismeasure, not the file's. The two result files carry two new instrument hash
+> pre-estimate (~1,013,896) was Opus's mismeasure (the longest source label on every line), not the file's. The two result files carry two new instrument hash
 > lines (`make score`), no figure changed. The as-built record is the IMPLEMENTATION doc's §14a. **Next: his commit
 > C2, then its CI read, then step 3a** (the alignment review sheet). About five days ahead.
 

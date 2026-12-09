@@ -18,6 +18,8 @@
   (v0.2: the test set built, aligned and hashed; the export; the bake-off; the context size) and **Phase 2.5
   `pilot-and-tag`** (v0.2.5: the pilot, `07` filled, a review, the lock and `eval-v1`). Recorded in `docs/ROADMAP.md` §3.
 - **Patched 2026-12-06 (his, Phase 2 scope doc decision 2):** §2's last row, alignment is reviewed label-blind.
+- **Patched 2026-12-09 (his, Phase 2 scope doc amendment):** §2's last row, the review sheet is filled by Claude and he
+  decides the disagreements.
 - **Patched 2026-12-06 (his, Phase 2.5 scope doc decision 2):** §3.1's first row, what the lock freezes and where
   official runs may run from.
 - **Patched 2026-12-06 (his, Phase 3 scope doc decisions 2 and 5):** §5's Phase 3 row, no results page until Phase 6;
@@ -71,7 +73,7 @@ reveals nothing about any arm.
 | Choosing the open model by trying candidates | Choosing by test score biases that arm | **The bake-off runs on TREC 2021 patients only** (`01` §4), and is judged on fit, speed and valid output, not accuracy |
 | A pilot to set effort and `max_tokens` | It is a run of the official prompt on the official models | **The pilot runs on TREC 2021 calls only** (`03` §5); its settings go into `07` before the tag |
 | Tuning the fine-tune until it scores well | Every re-train after seeing a test score is a forking path | **The fine-tuned arm is scored on the test set once.** Training choices are made on a held-out TREC slice. Any re-train after its test score is seen is published as exploratory |
-| Reading test criteria and labels to check alignment | It shows the answer key, though not any arm's answers | **Allowed and stated:** the author has read the physicians' labels while checking alignment (`04` §1.3), and the methods page says so. No prompt is changed after that review except to fix alignment. *Patched 2026-12-06 (his, Phase 2 scope doc decision 2):* **the review is label-blind**: its tool shows criterion texts only, never a consensus or GPT-4 label, so the methods page can say alignment was decided without the answer key in view |
+| Reading test criteria and labels to check alignment | It shows the answer key, though not any arm's answers | **Allowed and stated:** the author has read the physicians' labels while checking alignment (`04` §1.3), and the methods page says so. No prompt is changed after that review except to fix alignment. *Patched 2026-12-06 (his, Phase 2 scope doc decision 2):* **the review is label-blind**: its tool shows criterion texts only, never a consensus or GPT-4 label, so the methods page can say alignment was decided without the answer key in view. *Patched 2026-12-09 (his, Phase 2 scope doc amendment of that day):* **the review sheet is filled by Claude (Opus 5.5, in Claude Code), label-blind, and he decides the disagreements**; the methods page says so. That session is not an arm: it sees criterion texts and IDs, never a patient note, a label or a prompt sent to a model, and nothing it writes enters a prompt or training data |
 
 **Why this matters more than any other choice in the plan:** a late build mistake costs a few evenings, but a peek
 before the settings are fixed costs the result its credibility, and that cannot be repaired afterwards. Everything else

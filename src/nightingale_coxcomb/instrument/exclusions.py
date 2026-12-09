@@ -28,6 +28,8 @@ from typing import Any
 from nightingale_coxcomb.instrument.labels import Judgment
 
 EXCLUSIONS_V1 = Path("benchmark/exclusions/exclusions-v1.toml")
+# The second list (Phase 2 step 3c): v1's two rows, then the alignment review's. The scorer's default.
+EXCLUSIONS_V2 = Path("benchmark/exclusions/exclusions-v2.toml")
 
 TOP_KEYS = frozenset({"version", "exclude"})
 ENTRY_KEYS = ("annotation_id", "patient_id", "trial_id", "reason", "source")

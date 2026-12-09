@@ -30,6 +30,15 @@
 > 5. **The local requests send every sampling option** (D3; the library model's `presence_penalty 1.5` acted
 >    unseen), and **the export has one route to `q4_k_m`**, llama.cpp's converter, text model only (finding 7).
 >
+> **Amended 2026-12-09 ~2:40 PM (his): the alignment read is delegated.** Delivers 3 and DoD 3's "read by him" become:
+> **every answer line of the review sheet is filled by Claude (Opus 5.5, in Claude Code), label-blind, with a reason
+> for every answer that is not `agree`; he reads the disagreements with the proposals and the one policy they rest
+> on, and any answer he changes is his.** His reasons: 221 answer lines is a lot of reading, and he accepts that
+> Claude checking rules Claude wrote is a weaker check than an independent reader (an outside model's read through
+> OpenRouter was offered and declined). Nothing about label-blindness changes: the sheet carries no label, no
+> consensus and no patient note, and Claude reads it as he would. The methods page says who read it (`planning/05`
+> §2's row, patched the same day).
+>
 > **The third scope doc of the series** (after Phases 1 and 1.5). Phase 2.5's follows, then Phases 3-7, one at a time,
 > then the calendar check. This phase's IMPLEMENTATION doc is written and approved immediately before it is built.
 
@@ -190,7 +199,8 @@ In build order. All free and local.
 2. **The test set is built and hashed:** every prompt file written once, from pinned inputs, by the builder that never
    calls a backend; numbered as decision 3 sets, with every note where an nltk re-split disagrees recorded; each
    call's criterion count recorded.
-3. **Alignment is done:** all 44 decided with reasons and read by him; the sample of 100 checked (and all 971 if the
+3. **Alignment is done:** all 44 decided with reasons and read by him (*amended 2026-12-09: filled by Claude, the
+   disagreements decided by him; see the amendment at the top*); the sample of 100 checked (and all 971 if the
    rule fired); the alignment map and the exclusion list committed; the final N known; **no label displayed during
    the review**, by construction of the tool and recorded.
 4. **Token counts recorded** for every test and pilot-candidate prompt per Claude model, the largest prompt counted in

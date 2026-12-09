@@ -4,7 +4,9 @@ Two kinds of test. The mode tests run ``main`` against the real label file and a
 are ``Paths`` parameters, so nothing here writes into the repo) and against the committed files. The
 real-data tests read ``benchmark/results/reference-gpt4.json`` and assert every known answer as an integer
 read from the JSON: NIH's saved GPT-4 answers through the whole analysis, on the 1,015 as published and on the
-1,013 after the exclusions.
+959 left after exclusions-v2 (Phase 2 step 3c). The checks of the instrument against fixed outside references
+(the figures on the 1,013 that exclusions-v1 leaves) stay on v1, through ``real_build_v1()``: v1 is still on
+disk, and those references have no v2 counterpart.
 
 **These run in CI and never skip there** (``tests/inputs.py``: the label file is one of the inputs CI
 fetches); locally a missing file fails them and names ``make fetch``. They read the eight columns only,
@@ -27,6 +29,7 @@ from typing import Any
 import pytest
 
 from nightingale_coxcomb import fetch, score
+from nightingale_coxcomb.instrument.exclusions import load_exclusions
 from nightingale_coxcomb.instrument.intervals import ALPHA_95
 from nightingale_coxcomb.instrument.labels import LABELS_ID
 from nightingale_coxcomb.score import (
@@ -41,7 +44,7 @@ from nightingale_coxcomb.score import (
     revision_of,
 )
 from tests import inputs
-from tests.label_fixtures import EXCLUSIONS_V1
+from tests.label_fixtures import EXCLUSIONS_V1, EXCLUSIONS_V2
 from tests.results_fixtures import ROOT, leaks
 from tests.test_interval_tolerance import REFERENCE
 
@@ -58,7 +61,7 @@ def real_paths(**replace: Path) -> Paths:
     base = Paths(
         manifest=inputs.MANIFEST,
         raw=inputs.RAW,
-        exclusions=EXCLUSIONS_V1,
+        exclusions=EXCLUSIONS_V2,
         instrument_dir=INSTRUMENT_DIR,
         reference=COMMITTED_REFERENCE,
         page=COMMITTED_PAGE,
@@ -69,6 +72,15 @@ def real_paths(**replace: Path) -> Paths:
 @functools.cache
 def real_build() -> Built:
     return build(real_paths())
+
+
+@functools.cache
+def real_build_v1() -> Json:
+    """The reference file as the scorer builds it on exclusions-v1 (the 1,013), for the checks of the
+    instrument against fixed outside references. Built in memory; nothing is written."""
+    loaded = json.loads(build(real_paths(exclusions=EXCLUSIONS_V1)).reference)
+    assert isinstance(loaded, dict)
+    return loaded
 
 
 @pytest.fixture
@@ -125,8 +137,8 @@ def test_one_changed_byte_fails_naming_the_file_and_the_line(
     shutil.copy(COMMITTED_REFERENCE, ref)
     shutil.copy(COMMITTED_PAGE, pg)
     body = bytearray(ref.read_bytes())
-    where = body.index(b"884")  # a count inside the file
-    body[where : where + 3] = b"885"
+    where = body.index(b"842")  # a count inside the file
+    body[where : where + 3] = b"843"
     ref.write_bytes(bytes(body))
     expected_line = bytes(body[:where]).count(b"\n") + 1
 
@@ -385,14 +397,35 @@ def test_the_committed_reference_file_holds_the_known_answers_as_published_on_10
     assert pair(figures["evidence"]["recall"]) == (519, 627)
 
 
-def test_the_committed_reference_file_holds_the_rescore_on_1013() -> None:
+def test_the_committed_reference_file_holds_the_rescore_on_959() -> None:
+    """The figures ``make score`` gave on exclusions-v2 (Phase 2 step 3c), read as integers from the file."""
     doc = reference()
-    assert doc["n"] == 1013
+    assert doc["n"] == 959
     assert list(doc["results"]) == ["gpt-4"]
     gpt4 = doc["results"]["gpt-4"]
     assert gpt4["role"] == "reference" and gpt4["gpt4_anchoring"] is True
     assert (gpt4["cost"], gpt4["time"], gpt4["one_time_costs"]) == (None, None, None)
     figures = gpt4["figures"]
+    assert pair(figures["accuracy"]) == (842, 959)
+    assert pair(figures["inclusion"]) == (293, 327)
+    assert pair(figures["exclusion"]) == (549, 632)
+    assert pair(figures["ruling_out_recall"]) == (27, 32)
+    assert pair(figures["ruling_out_precision"]) == (27, 40)
+    assert pair(figures["evidence"]["precision"]) == (481, 481)
+    assert figures["evidence"]["rows"] == 377
+    assert pair(figures["nei_recall"]) == (239, 274)
+    assert pair(figures["rates"]["wrong label"]) == (117, 959)
+    for failure in ("unparseable", "missing", "invalid label", "cut off", "refused", "no reply"):
+        assert pair(figures["rates"][failure]) == (0, 959), failure
+
+
+def test_the_rescore_on_1013_under_exclusions_v1_is_still_what_step_3_knew() -> None:
+    """The 1,013's figures are fixed references for the instrument, so they are checked on v1, where they
+    still exist (the committed files are on v2). Built in memory through ``score.build``; nothing is
+    written."""
+    doc = real_build_v1()
+    assert doc["n"] == 1013
+    figures = doc["results"]["gpt-4"]["figures"]
     assert pair(figures["accuracy"]) == (884, 1013)
     assert pair(figures["inclusion"]) == (320, 356)
     assert pair(figures["exclusion"]) == (564, 657)
@@ -404,20 +437,46 @@ def test_the_committed_reference_file_holds_the_rescore_on_1013() -> None:
     assert pair(figures["rates"]["wrong label"]) == (129, 1013)
     for failure in ("unparseable", "missing", "invalid label", "cut off", "refused", "no reply"):
         assert pair(figures["rates"][failure]) == (0, 1013), failure
+    assert pair(doc["floor"]) == (656, 1013)
+    before = doc["comparisons"]["before_run"]
+    assert (before["with_power"], before["line_only"]) == (0.055681, 0.041198)  # 5.6 and 4.1 points
+    assert doc["inputs"]["exclusions"]["version"] == 1
 
 
-def test_the_committed_floor_is_656_of_1013() -> None:
-    assert pair(reference()["floor"]) == (656, 1013)
+def test_the_committed_floor_is_624_of_959() -> None:
+    assert pair(reference()["floor"]) == (624, 959)
 
 
-def test_the_two_exclusions_are_listed_with_the_lists_own_reasons() -> None:
+def test_the_excluded_list_is_exclusions_v2_and_the_files_record_its_hash() -> None:
+    """The reference file lists exactly the entries of exclusions-v2, sorted by annotation ID, and records
+    that file's version and SHA-256. Compared entry by entry; a mismatch names annotation IDs, never a
+    reason."""
+    listed = load_exclusions(EXCLUSIONS_V2)
     excluded = reference()["excluded"]
-    assert [(e["annotation_id"], e["patient_id"], e["trial_id"]) for e in excluded] == [
+    assert [e["annotation_id"] for e in excluded] == sorted(e.annotation_id for e in listed.entries)
+    wanted = {e.annotation_id: e for e in listed.entries}
+    differing = [
+        e["annotation_id"]
+        for e in excluded
+        if (e["patient_id"], e["trial_id"], e["reason"], e["source"])
+        != (
+            wanted[e["annotation_id"]].patient_id,
+            wanted[e["annotation_id"]].trial_id,
+            wanted[e["annotation_id"]].reason,
+            wanted[e["annotation_id"]].source,
+        )
+    ]
+    assert differing == []
+    assert len(excluded) == len(listed.entries) == 56
+    assert reference()["inputs"]["exclusions"] == {"sha256": listed.sha256, "version": 2}
+    assert (
+        listed.sha256 == hashlib.sha256(EXCLUSIONS_V2.read_bytes()).hexdigest()
+    )  # the bytes that were parsed
+    assert reference()["inputs"]["labels"]["id"] == LABELS_ID
+    assert {(e["annotation_id"], e["patient_id"], e["trial_id"]) for e in excluded} >= {
         (883, "sigir-201519", "NCT02213809"),
         (886, "sigir-201519", "NCT00806091"),
-    ]
-    assert reference()["inputs"]["exclusions"]["version"] == 1
-    assert reference()["inputs"]["labels"]["id"] == LABELS_ID
+    }  # v1's two rows are still in it
 
 
 def test_the_accuracy_interval_on_1015_equals_step_3s_reference_to_six_places() -> None:
@@ -425,8 +484,13 @@ def test_the_accuracy_interval_on_1015_equals_step_3s_reference_to_six_places() 
     block = reference()["as_published"]["figures"]["accuracy"]
     assert block["interval"] == {"high": round(high, 6), "level": 0.95, "low": round(low, 6)}
     assert (round(low, 6), round(high, 6)) == (0.834101, 0.906578)
+
+
+def test_the_accuracy_interval_on_1013_under_v1_equals_step_3s_reference_to_six_places() -> None:
+    """The outside reference for the 1,013 exists only for v1's list, so it is compared with the scorer's
+    build on v1 (``real_build_v1``), not with the committed file, which is on v2."""
     low13, high13 = REFERENCE[("1013", ALPHA_95)]
-    again = reference()["results"]["gpt-4"]["figures"]["accuracy"]["interval"]
+    again = real_build_v1()["results"]["gpt-4"]["figures"]["accuracy"]["interval"]
     assert (again["low"], again["high"]) == (round(low13, 6), round(high13, 6))
 
 
@@ -439,8 +503,8 @@ def test_the_primaries_are_absent_with_their_missing_ids_named_on_real_data() ->
     ]
     assert comparisons["secondaries"] == [] and comparisons["teacher_rule"] is None
     before = comparisons["before_run"]
-    assert before["n"] == 1013 == comparisons["n"]
-    assert (before["with_power"], before["line_only"]) == (0.055681, 0.041198)  # 5.6 and 4.1 points
+    assert before["n"] == 959 == comparisons["n"]
+    assert (before["with_power"], before["line_only"]) == (0.057228, 0.042342)  # 5.7 and 4.2 points
     assert reference()["memorization"] is None
 
 
@@ -477,7 +541,7 @@ def test_the_page_file_has_its_keys_and_the_two_figures_equal_the_reference_file
     }
     assert doc["schema"] == "nightingale-coxcomb/page/v1"
     assert pair(doc["gpt4_all_judgments"]) == (886, 1015)
-    assert pair(doc["gpt4_after_exclusions"]) == (884, 1013)
+    assert pair(doc["gpt4_after_exclusions"]) == (842, 959)
     assert doc["published_accuracy"] == 0.873
     ref = reference()
     assert doc["gpt4_all_judgments"] == ref["as_published"]["figures"]["accuracy"]
