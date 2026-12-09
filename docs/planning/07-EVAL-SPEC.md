@@ -33,6 +33,9 @@
 - **Patched 2026-12-07 (his, before Phase 1 step 3):** §6.1 the object taken is one whose keys are a subset of the
   call's criterion numbers, not exactly them, so a skipped criterion counts as "missing" on that criterion alone.
   §5 the local arms' reply cap (`num_predict`) is a TBD-BAKEOFF row (Phase 1 step 5, his).
+- **Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D1, D3, D6):** §4 the alignment rules and the measured
+  review size; §5 every local sampling option sent in the request, `presence_penalty` 0; §5 the context-size and
+  reply-cap rule.
 - **Patched 2026-12-03 (publishability, before the public repo):** §15 a quote of his reply removed (the decisions stand).
 - **Read after:** `06`. **Read before:** `09`. **Owner of:** `04` §1.1-§1.8 and §2.3-§2.4.
 - **Why this doc exists:** it fixes, before any official run, every choice that could otherwise be made after seeing a
@@ -121,7 +124,11 @@ settings file, so anyone re-running gets the same draw.
   `sigir-201519` with `NCT02213809`) or the single word "none" (`annotation_id` 886, `sigir-201519` with `NCT00806091`). Neither is a rule a model
   can judge. **That leaves 1,013.**
 - **Excluded after the alignment review, if any** (TBD in Phase 2, `04` §1.3): each with its row, its reason, and the
-  count. The four test pairs missing from `sigir/retrieved_trials.json` are found in `trial_info.json` or excluded the
+  count. *Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D1, §7.1):* the rules are fixed before the review: a
+  criterion inside exactly one numbered criterion is matched to it; identical duplicates go to the lowest number;
+  **every judgment on a numbered criterion that would carry two or more is excluded** (12 criteria, 32 judgments
+  measured 2026-12-09), since one answer cannot be scored as judgments that may carry different labels; an unmatched
+  criterion is excluded with its reason. The review is about 113 rows, not the 44 of `01` §2. The four test pairs missing from `sigir/retrieved_trials.json` are found in `trial_info.json` or excluded the
   same way.
 - **Every exclusion applies to every arm, and to GPT-4's re-score,** which is recomputed on the final set and reported
   beside the published 0.873.
@@ -137,10 +144,10 @@ settings file, so anyone re-running gets the same draw.
 | Claude arms: `max_tokens` | **TBD-PILOT**: the pilot's largest thinking at the chosen level, plus its largest visible tokens per criterion times the test set's largest criterion count, plus 50%, rounded up to the next 500 (*patched 2026-12-06*, Phase 2.5 decision 3: this said "the pilot's largest reply plus headroom", which sizes the cap on TREC calls with far fewer criteria than the test set's largest) | `03` §3.1; checked under `03` §4.1's two-check rule, so it is not capped by line 2's worst case (*`09` F1*) |
 | Claude arms: other sampling | the API's defaults, recorded | NIH used temperature 0 for GPT-4; thinking models may not allow it, so it is not forced |
 | Local arms: model | **TBD-BAKEOFF** (recommended Qwen3.5-4B, `01` §4) | publisher's weights, exported to GGUF `q4_k_m` by one path for both arms (`05` §4.5) |
-| Local arms: context size | **TBD-BAKEOFF**: largest test prompt plus its answer, with headroom | the same for both arms; truncation check on every call (`04` §1.5) |
-| Local arms: reply cap (`num_predict`) | **TBD-BAKEOFF**: the bake-off's largest reply, plus headroom, within the context size above (*added 2026-12-07*, his: no row capped the local reply, and Ollama's default is unlimited, so a looping model might never stop with `done_reason` "length", the only signal for §6.1's "cut off" on a local arm) | the same for both arms; a reply that reaches it counts as "cut off" (§6.1) |
+| Local arms: context size | **TBD-BAKEOFF**: largest test prompt plus its answer, with headroom. *Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D6):* the largest test prompt in the model's own tokenizer, plus the chat template's measured overhead, plus the reply cap, × 1.2, up to the next 1,024 | the same for both arms; truncation check on every call (`04` §1.5) |
+| Local arms: reply cap (`num_predict`) | **TBD-BAKEOFF**: the bake-off's largest reply, plus headroom, within the context size above. *Patched 2026-12-09 (D6):* the largest visible reply tokens per criterion × the test set's largest criterion count × 1.5, up to the next 256 (*added 2026-12-07*, his: no row capped the local reply, and Ollama's default is unlimited, so a looping model might never stop with `done_reason` "length", the only signal for §6.1's "cut off" on a local arm) | the same for both arms; a reply that reaches it counts as "cut off" (§6.1) |
 | Local arms: thinking | **off, for both arms** (decided 2026-12-03, `08` M2) | the teacher answers with thinking off (§10), so the student never learns to think; running the base arm with thinking and the fine-tuned arm without would break the pairing. The bake-off still times thinking on and off, for the methods page only (`04` §1.8) |
-| Local arms: sampling | temperature 0, seed fixed | so a re-run gives the same answers |
+| Local arms: sampling | temperature 0, seed fixed. *Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D3):* **every option sent in each request, never left to a Modelfile**: `top_k` 20 and `top_p` 0.95 (inert at temperature 0), **`presence_penalty` 0** (the library model ships 1.5, which penalizes repeating label words across criteria) | so a re-run gives the same answers, and no Modelfile or later Ollama default changes either arm unseen |
 | Fallbacks | **none for any arm** (*added 2026-12-06*, Phase 1 scope doc decision 5); a reply whose answering model differs from the one requested is an error, not an answer | Opus 5.5 and Sonnet 5.5 accept a server-side setting that re-answers a refused request on another model; here that would put another model's answer under an arm's name |
 | Output format constraint | none for any arm: every arm gets the same prompt and is parsed the same way | `04` §1.4; if the bake-off shows the local model cannot produce NIH's format at all, this row is reopened before the tag, for every arm at once |
 

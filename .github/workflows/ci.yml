@@ -39,18 +39,23 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
-      # The label file, and only it (Phase 1.5 IMPLEMENTATION doc §12.6): 176 KB from Hugging Face, so the scorer's
-      # known-answer checks run here rather than skip. The cache is keyed on the manifest, so a re-pinned file is
-      # fetched fresh; a cached copy is never trusted, since `fetch` checks its size and SHA-256 either way.
-      # tests/inputs.py's IN_CI lists the same IDs (tests/test_ci_inputs.py keeps the two equal).
-      - name: Cache the label file
+      # The label file and the SIGIR trials file, and only them (Phase 1.5 IMPLEMENTATION doc §12.6; the second
+      # added 2026-12-09, Phase 2 IMPLEMENTATION doc §5.3): 176 KB from Hugging Face and 8.6 MB from NIH's GitHub,
+      # so the scorer's known-answer checks and the test set's builder checks run here rather than skip. NIH's
+      # 1.2 GB trial file is on request in the manifest and CI never fetches it (tests/test_ci_inputs.py). The
+      # cache is keyed on the manifest, so a re-pinned file is fetched fresh; a cached copy is never trusted,
+      # since `fetch` checks its size and SHA-256 either way. tests/inputs.py's IN_CI lists the same IDs
+      # (tests/test_ci_inputs.py keeps the two equal).
+      - name: Cache the label file and the SIGIR trials file
         uses: actions/cache@v6
         with:
-          path: benchmark/inputs/raw/hf-labels
-          key: hf-labels-${{ hashFiles('benchmark/inputs/manifest.toml') }}
+          path: |
+            benchmark/inputs/raw/hf-labels
+            benchmark/inputs/raw/nih-github/dataset/sigir/retrieved_trials.json
+          key: ci-inputs-${{ hashFiles('benchmark/inputs/manifest.toml') }}
 
-      - name: Fetch and verify the label file
-        run: uv run --no-sync python -m nightingale_coxcomb.fetch fetch --only hf-criterion-labels
+      - name: Fetch and verify the label file and the SIGIR trials file
+        run: uv run --no-sync python -m nightingale_coxcomb.fetch fetch --only hf-criterion-labels --only sigir-retrieved-trials
 
       # Node for web/ (Phase 1.5 IMPLEMENTATION doc §12.6): the exact version his laptop runs, so a green local
       # `make check` predicts a green one here. npm's download cache is keyed on web/'s lock file.
@@ -67,6 +72,6 @@ jobs:
         run: npm --prefix web ci
 
       # The same target as local. GitHub sets CI=true, so `make check` skips `doctor` by name and says so.
-      # CI fetches the label file above and nothing else (the 46 MB TREC file stays local; tests/inputs.py).
+      # CI fetches the two inputs above and nothing else (the 46 MB TREC file stays local; tests/inputs.py).
       - name: make check
         run: make check

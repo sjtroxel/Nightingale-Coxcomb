@@ -9,8 +9,12 @@
 # Punkt's data (added 2026-12-07, Phase 1 step 1): `git_blob` read from nltk/nltk_data's tree at the pinned commit,
 # the last one to change the file on its `gh-pages` branch; `sha256` from bytes that matched it the same morning.
 #
-# Not fetched: TREC 2022, sigir/corpus.jsonl, the retrieval and ranking code, and the FTP's trial_info.json
-# (Phase 0 scope doc, decision 4).
+# NIH's trial_info.json (added 2026-12-09, Phase 2 step 1): the FTP folder has no commits, so its source has no pin.
+# The anchors are the first download's SHA-256 (trusted on first use, 2026-12-09), and the size and the server's
+# Last-Modified date read at that download. The date is recorded, not re-checked: the SHA-256 pins the bytes exactly.
+# The file is 1.17 GB, so it is `on_request`: `make fetch` skips it and says so; `fetch --only nih-trial-info` gets it.
+#
+# Not fetched: TREC 2022, sigir/corpus.jsonl, and the retrieval and ranking code (Phase 0 scope doc, decision 4).
 
 [pins]
 nih_github_commit = "1b3242cd50c153a9c324661d4a0bd94fc68a4226"  # github.com/ncbi-nlp/TrialGPT
@@ -123,3 +127,13 @@ dest = "nltk-data/packages/tokenizers/punkt_tab.zip"
 bytes = 4319076
 git_blob = "5e5ff6137d5ee6025e400d1c3a7b21914c48b635"
 sha256 = "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106"
+
+[[file]]  # the 3 trials the SIGIR file lacks, and Phase 5's splitter check (Phase 2); 1.17 GB, on request
+id = "nih-trial-info"
+source = "nih-ftp"
+url = "https://ftp.ncbi.nlm.nih.gov/pub/lu/TrialGPT/trial_info.json"
+dest = "nih-ftp/trial_info.json"
+bytes = 1172415692
+sha256 = "7e927cd9b6d00c2998efcf0651b713400137cb1e94e59374604a863b0dfe05eb"
+last_modified = "2024-05-28T11:14:46Z"
+on_request = true

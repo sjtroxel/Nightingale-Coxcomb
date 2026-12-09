@@ -2,7 +2,49 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-08 ~4:50 PM (PHASE 1.5 CLOSED; v0.1.5; LIVE)
+## START HERE — where things stood, 2026-12-09 ~12:30 PM (PHASE 2 STEP 1 BUILT AND REVIEWED)
+
+> **Phase 2 step 1 is built (Sonnet) and reviewed (Opus), uncommitted; `make check` green.** `fetch.py` has the
+> pinless `nih-ftp` source and `on_request` files; `testset/` holds the SIGIR loader, the `trial_info.json` reader, the
+> extract (`benchmark/testset/trials-from-trial-info-v1.json`, the 3 absent trials, checked against the real file) and
+> the two narrow readers; CI fetches the SIGIR file; five architecture rules. The as-built record is the IMPLEMENTATION
+> doc's §14a. **Two corrections to the doc, applied:** `last_modified` is recorded, not checked against the server
+> (§5.1); annotation 883's text is **null**, not empty (§2), so step 3 says "no text". **The review added** a refusal
+> to the trial index (a top-level key it would have skipped) and `extract.py` to `STDLIB_ONLY`. **Next: his commit
+> C1** (the approved doc, step 0's patches, step 1), then its CI read (the first run's cache is cold), **then step 2**
+> (the test-set builder), from a new `scratch/` prompt. Against the calendar: about five days ahead.
+
+## 2026-12-09 ~12:05 PM — Phase 2 approved; step 1 handed to Sonnet (the START HERE block as it stood)
+
+> **Phase 2's IMPLEMENTATION doc is APPROVED, 2026-12-09 ~11:47 AM (his, D1-D7 all as recommended).** Step 0 done: the
+> scope doc's amendment block and the `planning/07` §4 and §5 patches. **Step 1:** `trial_info.json` downloaded by Opus
+> and in place (`benchmark/inputs/raw/nih-ftp/`, 1,172,415,692 bytes, SHA-256 `7e927cd9...dfe05eb`, trusted on first
+> use; all 3 absent trials in it; the doc's §14a). **Its code is handed to Sonnet** from
+> `scratch/p2-s1-inputs-readers-prompt.md` (gitignored): `fetch.py`'s pinless, on-request source; `testset/` with the
+> SIGIR loader, the `trial_info.json` reader, the extract, the two narrow readers; CI's SIGIR fetch; the fixers'
+> exclusion; five architecture rules. **Next: Sonnet builds step 1; Opus reviews; his commit C1** (it carries the
+> approved doc, step 0's patches and step 1). Against the calendar: Phase 2 was planned for week 2 and started
+> Wednesday of week 1, about five days early.
+
+## 2026-12-09 ~11:30 AM — Phase 2 IMPLEMENTATION doc drafted (the START HERE block as it stood)
+
+> **Phase 1.5's last read is done:** its closing commit `cb98869` is green in CI (run 48177798452, 2026-12-08), so DoD
+> item 7 is met and the phase is closed with nothing pending of its own.
+>
+> **Phase 2's IMPLEMENTATION doc is DRAFTED, not approved** (`docs/phases/phase-2-test-set-and-local-model-IMPLEMENTATION.md`,
+> written 2026-12-09). **Seven decisions for him in its §15 (D1-D7), each with a recommendation**, and §3's amendments
+> to the scope doc. No Phase 2 code exists. What writing it found, measured that morning (counts and IDs only; no label
+> column read): **the alignment review is about 113 rows, not 44** (by the definition that matters, a match to a
+> numbered criterion; 63 of them sit inside one criterion), and 12 criteria would carry 32 judgments between them;
+> **3 trials are missing, not 4**; **the pinned Punkt reproduces the label file's numbering on 52 of 52 notes**;
+> **Ollama updated itself to 0.40.21** (Phase 1 measured 0.40.17); **the library model ships `presence_penalty 1.5`**,
+> which our requests do not override; **Ollama's own import no longer makes `q4_K_M`**, so llama.cpp's converter is
+> the one export route; and **the bits-per-weight loose end is closed**: the 3.4 GB includes a 676 MB vision projector,
+> and the model alone is 4.90 bits a weight, as the explainer says. **Next: his read of the doc and D1-D7; then step 1.**
+> Against the calendar: Phase 2 was planned for week 2 (12/14-12/20) and starts on Wednesday of week 1, about five
+> days early.
+
+## 2026-12-08 ~4:50 PM — Phase 1.5 closed (the START HERE block as it stood)
 
 > **Phase 1.5 is closed** (on his closing commit, C6): **DoD 1-8 met** (`docs/phases/phase-1.5-score-and-publish-IMPLEMENTATION.md`
 > §13a; **item 7's CI run on the closing commit is to be read**). **Spent: $0** (the ledger unchanged since

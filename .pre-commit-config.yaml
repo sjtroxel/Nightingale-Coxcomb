@@ -56,11 +56,13 @@ repos:
       - id: detect-private-key
       # The two fixers rewrite files, so they never touch a write-once record: the raw replies and request bodies
       # under benchmark/runs/, the demo's snapshots under demo/, the outside review's raw record (Phase 1
-      # scope doc amendment item 9), and `models-check`'s evidence, written read-only (added 2026-12-07: the fixer
-      # crashed on it). tests/test_precommit_config.py keeps this exclusion in place.
+      # scope doc amendment item 9), `models-check`'s evidence, written read-only (added 2026-12-07: the fixer
+      # crashed on it), and the test set's files under benchmark/testset/ (added 2026-12-09, Phase 2: its calls
+      # and extracts are write-once, hashed, and a rewritten byte would break the hash).
+      # tests/test_precommit_config.py keeps this exclusion in place.
       - id: end-of-file-fixer
-        exclude: ^(benchmark/runs/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/models-check\.json$)
+        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/models-check\.json$)
       - id: trailing-whitespace
-        exclude: ^(benchmark/runs/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/models-check\.json$)
+        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/models-check\.json$)
 
 # Deliberately NOT included: no-commit-to-branch. He commits directly to main.

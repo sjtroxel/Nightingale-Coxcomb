@@ -1,0 +1,619 @@
+# Phase 2 — The Test Set and the Local Model (v0.2): IMPLEMENTATION
+
+> **Plan, and the as-built record as the build goes.** Written 2026-12-09, immediately before the build, from the
+> approved scope doc `phase-2-test-set-and-local-model.md` (its findings 1-10, Delivers 1-8, decisions 1-7 and its
+> "Left for the IMPLEMENTATION doc" list), the amendment blocks of the Phase 1, 1.5, 2.5, 3, 4 and 5 scope docs that
+> name this phase, `planning/01` §1, §2 and §4, `planning/04` §1.3-§1.8, `planning/05` §2, §3.1, §4.2 and §4.5,
+> `planning/07` §3-§5 and §14, `planning/09` F4 and §4, and the code Phase 2 builds on (`instrument/request_builder.py`,
+> `instrument/sentences.py`, `instrument/labels.py`, `instrument/request_body.py`, `fetch.py`, `run/backends.py`,
+> `run/records.py`, `run/cli.py`), read the same morning. Every version and outside fact below was checked live that
+> day (§2). **APPROVED 2026-12-09 ~11:47 AM (his), D1-D7 all as recommended (§15).** Each step is marked `[done]` with its date when it
+> lands. It may turn out wrong; it may not be silently wrong.
+
+## 1. What this phase delivers
+
+**The test set built, aligned and hashed, the local model chosen and exported, and its context size fixed, all on
+free, local work, with no arm having seen a test patient.** In detail:
+- NIH's `trial_info.json`, fetched on request and pinned, and the 3 trials the SIGIR file lacks read from it (§5);
+- the two narrow readers of the label file: the numbered notes, and the criterion texts, neither ever reading a label
+  column (§5.3);
+- the test set: 210 calls, written once to a versioned file, rebuilt byte for byte by `make testset-check` in CI (§6);
+- the alignment map and the exclusion list's second version, decided by rules written in this doc, every row outside
+  the plain prefix matches read by him, with no label in view (§7);
+- the code that applies the alignment map, in `instrument/` so the lock freezes it (§7.6);
+- the export of the publisher's Qwen3.5-4B weights to a `q4_k_m` GGUF loaded into Ollama, inside one timeboxed
+  session, or the decided fallback (§8);
+- the bake-off on TREC 2021 calls, and his choice of model with its measurements (§9);
+- the context size and the reply cap for both local arms, counted, never measured by sending a test prompt (§10);
+- exact input-token counts for every test call per Claude model, and line 2 re-projected on them (§11);
+- the plain-English explanation of quantization and the export (§12).
+
+**$0.** Token counting is free, NIH's file is free, and the export and the bake-off run on the laptop. The definition
+of done is the scope doc's eight items; §13 maps each to its proof.
+
+**Nothing here is a result.** No arm reads a test prompt. The bake-off reads TREC 2021 replies for format, fit and
+speed, never for accuracy, which TREC cannot show at the criterion level (scope finding 2).
+
+## 2. Versions and facts, checked live 2026-12-09
+
+| Thing | Found | Checked against |
+|---|---|---|
+| **Ollama** | **0.40.21**, not the 0.40.17 Phase 1 measured: the Windows app updated itself between 12/07 and today | `GET /api/version` |
+| Ollama's library `qwen3.5:4b` | digest `96f38c742e0a...`, `Q4_K_M` (file type 15), 4,326,350,848 weights, `qwen35` architecture; **renderer and parser `qwen3.5`**, template `{{ .Prompt }}`; **its own parameters `presence_penalty 1.5`, `top_k 20`, `top_p 0.95`, `temperature 1`** (our requests override only the temperature); capabilities completion, vision, tools, thinking | `POST /api/show` |
+| Its layers in Ollama's registry | **model 2,648,593,216 bytes; vision projector 675,569,120 bytes** | `registry.ollama.ai/v2/library/qwen3.5/manifests/4b` |
+| `gemma4:e4b` (not pulled) | model 5,493,439,296 bytes, projector 991,552,256, a 98,653,280-byte draft model | its registry manifest |
+| Pulled already | `qwen3.5:4b` 3.4 GB, `qwen3:8b` 5.2 GB, `qwen3:14b` 9.3 GB | `GET /api/tags` |
+| **The publisher's weights** | `Qwen/Qwen3.5-4B` at revision **`851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`** (last modified 2026-03-02), Apache-2.0, not gated; architecture `Qwen3_5ForConditionalGeneration` (**a vision-language model**), 4,659,865,088 weights in bf16 across two safetensors files (5,329,398,688 and 3,990,429,408 bytes, each with its LFS SHA-256 in the tree); `tokenizer.json` 12,807,982 bytes; `chat_template.jinja` | Hugging Face model API and tree API |
+| **llama.cpp** | builds tagged daily (newest `b13101`, 2026-12-09); **its converter registers `Qwen3_5ForConditionalGeneration`** twice: the text model (`conversion/qwen.py`) and the vision projector (`conversion/qwen3vl.py`, written only with `--mmproj`); the converter's requirements pin `torch==2.11.0` (CPU index), `transformers==4.57.6`, `numpy~=2.2.6`, `sentencepiece`, `gguf`, `protobuf`; an `ubuntu-x64` CPU release tarball carries `llama-quantize` | GitHub API (releases, contents), raw files on `master` |
+| **Ollama's own import** | `ollama create` can import a safetensors folder, but **its create-time quantization now offers only MLX types** (`nvfp4`, `mxfp8`, `mxfp4`, `int4`, `int8`), not `q4_K_M`; a GGUF is imported as it is, quantized beforehand by llama.cpp's tools | Ollama's docs through Context7 (`/ollama/ollama`: `docs/api.md`, `server/create.go`) |
+| `tokenizers` (Hugging Face) | **0.23.3** (2026-10-09) | PyPI JSON API |
+| **NIH's `trial_info.json`** | `https://ftp.ncbi.nlm.nih.gov/pub/lu/TrialGPT/trial_info.json`: HTTP 200, **1,172,415,692 bytes, `Last-Modified: Tue, 28 May 2024 11:14:46 GMT`**, `Accept-Ranges: bytes`, no ETag or checksum file in the folder (it holds only this file and the two TREC corpora). **Its first 1,500 bytes** (a range request): one JSON object keyed by NCT ID, indented 4 spaces, each value holding `brief_title`, `phase`, `drugs`, `drugs_list`, `diseases`, `diseases_list`, `enrollment`, `inclusion_criteria`, `exclusion_criteria`, `brief_summary`, ... in NIH's format | `curl -I`; `curl -r 0-1500`; the folder's index |
+| The laptop | WSL shows **7 GB** of RAM and 2 GB of swap, 22 threads, **883 GB free**; RTX 4050 Laptop GPU, 6,141 MiB, driver 621.24; `C:\Users\sjtroxel\.wslconfig` holds only `networkingMode=mirrored` (no memory line) | `free -g`, `df -h`, `nvidia-smi`, the file |
+| Anthropic's `count_tokens` | free and already built (`run/backends.count_input_tokens`, Phase 1); **its rate limit for this account is unverified** (not in the claude-api reference, cached 2026-11-03) | the code; the reference |
+
+**The bits-per-weight loose end (KNOWN-GAPS, carried item (4)) closes here.** The 3.4 GB `ollama list` shows is the
+model layer plus the 676 MB vision projector. The model layer alone is 2,648,593,216 bytes × 8 / 4,326,350,848 weights
+= **4.90 bits a weight**, which is what `docs/local-inference-explained.md` says. The explainer is right; §12 adds one
+line saying why the listed size looks larger.
+
+**The test-set inputs, read 2026-12-09 for structure and counts only.** A throwaway script in the scratchpad read the
+label file's `annotation_id`, `patient_id`, `trial_id`, `criterion_type`, `criterion_text` and `note` columns and the
+two SIGIR files. **No label column was read** (none of `expert_eligibility`, `expert_sentences`, `gpt4_eligibility`,
+`gpt4_sentences`, `gpt4_explanation`, `explanation_correctness`), and no note, criterion text or trial text was printed:
+only counts and IDs. `planning/05` §2's last row allows reading test-set inputs in this phase; the label-blind rule
+(scope decision 2) is about labels, and it held.
+
+| Measured | Count |
+|---|---|
+| Label rows, pairs, patients | 1,015; 105; 53 |
+| Patients whose note differs between their rows | **0** |
+| Notes whose every line is `<n>. ` numbered 0 to n-1 | **53 of 53** |
+| Notes whose last numbered sentence is the consent sentence (`benchmark/prompts/matching-v1/consent.txt`) | **53 of 53**, so the builder never appends it |
+| Sentences per note | 3 to 14, median 6 |
+| SIGIR patients in `sigir/queries.jsonl`; of the 53, how many are there | 59; **52** (one test patient has no entry there) |
+| **The pinned Punkt re-split of `queries.jsonl`'s text, consent appended, equal byte for byte to the label file's note** | **52 of 52**: no disagreement on any note that can be checked |
+| Trials in `sigir/retrieved_trials.json`; trials whose record differs between two patients' lists | 2,991; **0** |
+| **Label pairs with no record in their patient's list there** | **4**: `sigir-201426`/`NCT00373048`, `sigir-201426`/`NCT00497471`, `sigir-20145`/`NCT01935141`, `sigir-20153`/`NCT01139632` |
+| Of those, **trials absent from the whole file** | **3** (`NCT00373048`, `NCT00497471`, `NCT01139632`); `NCT01935141` is there under other patients, and records do not differ between lists |
+| Label rows on the 3 absent trials | **28** |
+| Calls built from the SIGIR file (102 pairs); criteria shown; the most in one call | 204; 1,061; **29** |
+| Calls carrying no labeled judgment | **0** of 210 |
+| Calls with zero numbered criteria | **2**, each carrying only one of the two rows already excluded (883 and 886) |
+
+**How the 987 rows with a trial in the file line up with NIH's numbered criteria** (`parse_criteria`'s items, the
+numbers the model answers by), the measurement that matters for alignment:
+
+| Category | Rows |
+|---|---|
+| **A.** The criterion's first 60 characters equal exactly one numbered criterion's | **900** (865 of them equal in full) |
+| **B.** No prefix match, but the criterion text lies inside exactly one numbered criterion | **63** (59 a fragment, 4 a whole sentence of it) |
+| **C.** The prefix matches two or more numbered criteria **with identical text** | **8** |
+| **D.** The prefix matches two or more, and the full text picks exactly one | **3** |
+| **F.** None of those: not found in that kind's text (6), contains whole numbered criteria (3), matches on 30 characters but not 60 (1), in the raw text but in no numbered criterion (1) | **11** |
+| The two excluded rows (883 with no text, 886 "none"; *as built, step 1:* 883's text is **null**, not an empty string, and no row's is empty) | 2 |
+| **E (overlapping A and B).** Numbered criteria that A or B would give **more than one judgment** | **12 criteria, 32 judgments** |
+
+The 87 B, C, D and F rows sit on 29 trials, up to 11 on one.
+
+## 3. Where the measurements differ from the scope doc, and the amendments
+
+Each is put to him here, and written into the scope doc as a dated amendment block on his approval.
+
+1. **"The 44" is not the review's size.** `planning/01` §2's "971 of the 1,015 match on the first 60 characters"
+   (12/01; its method is not recorded) does not reproduce as a match to a *numbered criterion*. By that definition,
+   the review is **85 rows plus the 28 on the absent trials, about 113**, and its largest part, B, has one obvious
+   candidate each. The sample of 100 is drawn from **A's 900**, not "the 971". DoD 3 reads "every row outside A
+   decided with its reason and read by him". The rule of three is unchanged.
+2. **3 trials are missing, not 4.** The fourth pair's trial is in the file under other patients, with an identical
+   record; the builder takes it from there and records that it did.
+3. **Decision 3's risk did not happen.** The pinned Punkt reproduces the label file's numbering exactly on every note
+   that can be checked. The label file's numbering still governs (one patient can only be numbered from it), and the
+   methods page can say the two agree.
+4. **Ollama moved under us** (0.40.17 to 0.40.21). Phase 1's truncation measurement must be re-run on the version the
+   phase ends on, with the chosen model exported (scope finding 5 planned the re-run; the version change makes it
+   required). And Ollama's own update must be held still before Phase 3 (§10.4).
+5. **The library model carries sampling parameters our requests do not override**, among them `presence_penalty
+   1.5`, which acts even at temperature 0 and penalizes repeating the same label words across criteria. `planning/07`
+   §5 says only "temperature 0, seed fixed". D3.
+6. **The export has one route to `q4_k_m`, not two.** The scope doc's "Unsloth's GGUF export or llama.cpp's converter"
+   are the same converter (Unsloth calls llama.cpp's), and Ollama's own import no longer makes `q4_K_M`. And the
+   publisher's model is a vision-language model whose text model and vision projector convert separately, which
+   answers scope finding 7's first question in part: the text-only export simply does not write the projector.
+
+## 4. The layout
+
+```
+src/nightingale_coxcomb/
+    instrument/                    frozen by Phase 2.5's lock
+        request_builder.py         + build_test(): SIGIR label-file patients only; refuses TREC; one prompt path (§6.1)
+        sentences.py               + NUMBERING_LABEL_FILE, from_label_file(): reads the numbering, never makes it (§6.1)
+        request_body.py            + the local arms' sampling options, sent explicitly (D3); think taken as a parameter (§9)
+        alignment.py               NEW: reads the alignment map, applies it: parsed replies -> one Prediction per judgment (§7.6)
+    testset/                       NEW, not instrument: builds files the lock hashes; never imported by run/
+        trial_info.py              the 1.17 GB file's index and reader, standard library only (§5.2)
+        notes.py                   narrow reader 1: patient_id and note, nothing else (§5.3)
+        criteria.py                narrow reader 2: the five criterion-text columns, never a label (§5.3)
+        build.py                   the test-set builder and its check (§6)
+        align.py                   the label-blind review: categories, proposals, the sample, the map's writer (§7)
+        tokens.py                  the open model's tokenizer count, the only importer of `tokenizers` (§10.2)
+    run/cli.py                     + count-tokens (his terminal), pick-bakeoff, local --settings --calls (§9, §11)
+benchmark/
+    inputs/manifest.toml           + trial_info.json (on request), + Qwen3.5-4B's tokenizer.json (§5.1, §10.2)
+    testset/testset-v1.jsonl       the 210 calls, one per line, write-once (§6.2)
+    testset/testset-v1.toml        its inputs' hashes, counts and the file's own hash
+    testset/trials-from-trial-info-v1.json   the 3 records, exactly as sliced, with their offsets (§5.2)
+    alignment/alignment-v1.jsonl   each kept judgment -> request ID and criterion number, with the rule that placed it
+    exclusions/exclusions-v2.toml  v1's two rows plus the review's, each with its reason and source
+    export/                        the pinned export script, its tool versions, the Modelfile (§8)
+    settings/bakeoff.toml          the bake-off's candidates, calls and options (§9)
+docs/
+    quantization-explained.md      the plain-English layer (§12)
+    phases/evidence/phase-2/       the review sheet, the export record, the bake-off and the counts
+```
+
+**The root stays at 15 of 16.** New architecture rules (`tests/test_architecture.py`, each shown failing first):
+`testset/` is never imported by `run/` or `instrument/`; `run/` never opens `benchmark/testset/` (a read of the path
+is refused by a test over the source, as the `SIGIR` guard is); only `testset/tokens.py` imports `tokenizers`; only
+`testset/criteria.py`, `testset/notes.py` and `instrument/labels.py` import `pyarrow`; `testset/trial_info.py` is
+standard library only.
+
+**Why the readers and the builder are not in `instrument/`:** the lock freezes what decides a figure. The test set,
+the map and the exclusion list are frozen as files by their hashes, and `testset-check` proves the files come from
+the code; what turns a reply into a scored judgment (the request builder that makes each call, the map's applier) is
+in `instrument/`, so the lock freezes it as code too.
+
+## 5. The inputs
+
+### 5.1 `trial_info.json`, fetched on request (scope decision 7, finding 8)
+
+- **A new manifest source, `nih-ftp`,** with no pin: the FTP folder has no commits or revisions, so the URL is fixed
+  and the file is anchored by `bytes` (1,172,415,692), a new field **`last_modified`** (`2024-05-28T11:14:46Z`; *as built,
+  step 1: recorded, not checked against the server at a later download*, since the recorded `sha256` pins the bytes
+  exactly and a changed file fails on its hash whatever its date; refused on a pinned source) and its `sha256`, **trusted on first use**: the
+  first download's hash, recorded the day it is taken. `parse_manifest` allows a pinless URL for this source only,
+  and requires `last_modified` there.
+- **A new field `on_request = true`**: `make fetch` skips it and says so; `fetch --only nih-trial-info` fetches it.
+  CI never fetches it (`IN_CI` unchanged for it; `tests/test_ci_inputs.py` checks the workflow does not name it).
+- **The first download (Opus, step 1):** `curl` to the scratchpad, size and `Last-Modified` checked, SHA-256 taken,
+  the manifest entry written with it, the file moved into `benchmark/inputs/raw/nih-ftp/`, then `fetch --only`
+  verifies it like any other input. About 1.2 GB; minutes on his connection.
+
+### 5.2 The reader and the extract (`testset/trial_info.py`)
+
+`fetch.read_verified` reads the whole file into memory once (1.17 GB; WSL has 7 GB) and hashes it, as every input is
+read. `json.loads` of all of it would build several gigabytes of Python objects, so the reader does not parse the
+whole file. **Every top-level key sits on its own line as `\n    "NCT<8 digits>": {`** (`json.dump` with an indent of
+4); a JSON string can hold no raw newline, and nested keys are indented 8 or more, so that byte pattern can only be a
+top-level key. The reader:
+- builds an index of every such key's offset in one pass (`re.finditer` over the bytes), and **refuses a key that
+  appears twice** or a file that does not start with `{` and end with `}`;
+- reads one trial by slicing from its key to the next key (or the closing brace), dropping the trailing comma, and
+  `json.loads` of that slice alone, which must be a JSON object;
+- a test builds a small file in the same shape, with a trap (a string value holding `"NCT..."` text), and checks the
+  index, the slices and that `json.loads` of the whole small file gives the same records.
+
+**The extract.** The 3 absent trials are written to `benchmark/testset/trials-from-trial-info-v1.json`: for each, the
+NCT ID, its byte offset and length in `trial_info.json`, the SHA-256 of the slice, and the record itself; the file
+names `trial_info.json`'s SHA-256. **So CI and a stranger can rebuild the test set without the 1.17 GB file**, and
+`testset-check --with-trial-info` (on request, not in CI) proves the extract equals the slices. The builder gives each
+extracted record the `NCTID` key from its index key (the SIGIR file's records carry it; `trial_info.json`'s do not), and
+records that it did.
+
+**Tripwire, not a decision (§16 choice 2):** the builder also compares, for the other 102 pairs, the SIGIR file's
+record with `trial_info.json`'s on the fields `print_trial` reads. If they differ on more than 5 trials, the build
+stops and the question goes to him (which file NIH's labels were made from); if not, the SIGIR file stays the source
+(it is the file NIH's `run_matching.py` reads for this cohort) and the count is recorded.
+
+Phase 5 reuses this reader for the splitter's known answer (its finding 5).
+
+### 5.3 The two narrow readers (Phase 1.5 scope amendment item 2)
+
+As `instrument/labels.py` is built: verified bytes, `read_table(..., columns=list(COLUMNS))`, the result's names
+checked to be exactly `COLUMNS`, plain frozen records out, errors that name a row's ID and field and never a value.
+- **`testset/notes.py`**: `COLUMNS = ("patient_id", "note")`. Returns one note per patient and **refuses a patient
+  whose rows disagree** (0 today).
+- **`testset/criteria.py`**: `COLUMNS = ("annotation_id", "patient_id", "trial_id", "criterion_type",
+  "criterion_text")`. Returns one record per row.
+
+Each has the label reader's tests: the constant pinned; a recording stand-in sees exactly those columns asked for;
+a parquet fixture whose label columns hold a sentinel string comes back with the sentinel nowhere in the result.
+**No module outside `instrument/labels.py` names a label column** (a test greps `src/` for the six names). The
+memorization probe (Phase 3) reads its notes through `notes.py`.
+
+**CI gains the SIGIR file** (`sigir-retrieved-trials`, 8.6 MB) in `IN_CI` and the workflow's `--only` list, cached as
+the label file is, so `testset-check` runs in CI. `sigir-queries` is not needed (the label file's notes govern).
+
+## 6. The test-set builder (`testset/build.py`)
+
+### 6.1 One prompt path, opened for building only
+
+- **`sentences.from_label_file(patient_id, note, consent)`** reads the label file's numbering and never makes it: every
+  line must be `<n>. <text>` with n running 0 to the last, and the last sentence must equal the consent sentence; any
+  other note is refused, naming the patient. It returns a `NumberedNote` with `numbering = "label-file"`.
+- **`request_builder.build_test(...)`** takes the same arguments as `build` and a `test_ids` set (the label file's 53
+  patients). It **refuses any patient not in `test_ids`, and any TREC patient**, and a note whose numbering is not
+  `label-file`; then it calls the same private function `build` uses, so a test call and a TREC call are made by one
+  code path with one prompt. `build` is unchanged and still refuses every SIGIR patient.
+- **The dev runner still refuses every SIGIR patient** (`backends.check_calls`, unchanged), and the official gate
+  stays closed. No runner command can read `benchmark/testset/` (§4's rule). A test builds a test call and hands it to
+  `check_calls`: refused.
+
+### 6.2 The files
+
+- **`testset-v1.jsonl`**: one call per line, sorted by request ID, each line the canonical serialization of
+  `request_builder`'s request body inputs: `request_id`, `patient_id`, `nct_id`, `kind`, `system`, `user`,
+  `criterion_count`, `prompt_version`, `prompt_sha256`, `numbering`, and `trial_source` (`sigir-retrieved-trials`,
+  `sigir-retrieved-trials (another patient's list)` or `trial-info`). 210 lines, about 1 MB. Write-once: a change is
+  `testset-v2`. Excluded from the two pre-commit fixers (Phase 1 scope amendment item 9; the test in
+  `tests/test_precommit_config.py` gains it).
+- **`testset-v1.toml`**: the SHA-256 of every input the build read (the label file, the SIGIR file, the extract, the
+  prompt's hash), the build's code version, the call count, criteria shown, the largest criterion count (scope finding
+  9), the calls with zero criteria, and the JSONL's SHA-256.
+- **`make testset`** writes both once (refuses to overwrite); **`make testset-check`** rebuilds in memory and compares
+  byte for byte, in `make check` and CI (about a second).
+
+### 6.3 What the build records for later phases
+
+The largest criterion count (Phase 2.5's `max_tokens` rule); the 2 calls with zero numbered criteria, each holding only
+an excluded row (KNOWN-GAPS carried item (1), "calls with no criteria", is Phase 2.5's to decide; these 2 are its test-set
+instances); the Punkt agreement (52 of 52) and the one patient numbered from the label file alone, for the methods page.
+
+## 7. Alignment, label-blind (scope decision 2; `planning/04` §1.3)
+
+### 7.1 The rules, written before the review
+
+Every row is placed by one rule, and the rule is recorded on its map line. The rules for B, C and E are D1; the rest
+follow the scope doc.
+
+| Rule | Rows | What happens | Read by him |
+|---|---|---|---|
+| **A**, a unique 60-character prefix match | 900 | matched to that criterion | a seeded sample of 100 (§7.3) |
+| **B**, inside exactly one criterion | 63 | **matched to that criterion, marked "part of criterion n"** (D1a) | every one |
+| **C**, identical-text duplicates | 8 | **matched to the lowest-numbered of them; two judgments on one set of duplicates take them in annotation-ID order** (D1b) | every one |
+| **D**, the full text picks one | 3 | matched to it | every one |
+| **E**, a criterion that would carry two or more judgments | 12 criteria, 32 judgments | **every judgment on it excluded**: one answer cannot be scored as two judgments that may have different labels, and whether they do could only be seen by reading the labels (D1c) | every one |
+| **F**, none of the above | 11 | **excluded with its reason**, unless he finds the match by eye, which is then recorded as his match with its reason | every one |
+| On the 3 trials from `trial_info.json` | 28 | the same rules, once the records are read | every one outside A |
+| 883, 886 | 2 | stay excluded (v1) | no |
+
+"Every one" means he reads that row's criterion text beside its trial's numbered criteria and the proposal, and
+either agrees or overrules, with a reason. **About 113 rows**, an hour or two, in his own time; nothing else waits on it
+except the map (§14).
+
+### 7.2 The review sheet (`testset/align.py`)
+
+Reads the criterion texts through `criteria.py` and the trials through the builder, never a label. Writes
+`docs/phases/evidence/phase-2/alignment-review.md`: for each row outside A, its annotation ID, patient, trial and kind;
+the criterion text; the trial's numbered criteria of that kind; the rule, the proposal and the reason. Rows are grouped
+by rule, so he reads like with like. **His answer goes in the sheet** (a column he fills: `agree`, or his match or
+exclusion and reason), and `align.py` reads the sheet back into the map. Committed with the map: it is the record that
+alignment was decided without the answer key in view.
+
+### 7.3 The sample of A
+
+**100 of the 900, drawn by `random.Random(20261202)` over A's rows sorted by annotation ID** (the project's evaluation
+seed, `planning/07` §3). Before the eye check, code flags any sampled row whose full text differs from its criterion's
+(35 of the 900 do); he reads all 100. **If none is wrong, A's error rate is under about 3% at 95% confidence; if any is
+wrong, all 900 are checked**, code first (every A row whose full text differs from its criterion's, and every A row
+whose prefix is shared by a criterion of the other kind), then by eye on what the code flags.
+
+### 7.4 The files
+
+- **`alignment-v1.jsonl`**: one line per kept judgment: `annotation_id`, `patient_id`, `trial_id`, `kind`,
+  `request_id`, `criterion_number`, `rule`, and, for B, C, D and his own matches, a short `note`. Sorted by annotation
+  ID; write-once.
+- **`exclusions-v2.toml`**: v1's two rows unchanged, then each E and F exclusion with its reason and source (`Phase 2
+  IMPLEMENTATION doc §7.1, rule E; read by him 2026-12-..`). v1 stays on disk; `score.py`'s default moves to v2.
+
+### 7.5 The final N
+
+1,015 less v2's rows. On today's counts: 1,013, less E's 32, less F's 11 (unless he matches some by eye), less any of
+the 28 that rules E or F take, so **at most about 970** (the build gives the number). `make score` is re-run on v2, so `reference-gpt4.json` gives GPT-4's
+re-score on the final N; `page.json` changes only in its hashes and its after-exclusions figure, which the page does
+not show (§16 choice 5: no redeploy in this phase).
+
+### 7.6 The applier (`instrument/alignment.py`)
+
+`load_map(path)` reads the bytes once, hashes and parses them; `check_map(map, judgments, exclusions, testset)` refuses
+unless **every judgment of the label file is in exactly one of the map and the exclusion list**, each map line's
+patient, trial and kind equal its judgment's, its request ID is in the test set with that kind, and its criterion
+number is below that call's count; and **no two map lines share a request ID and criterion number** (rule E's
+guarantee, by construction). `predictions(map, parsed)` turns each call's parsed answers into one `Prediction` per
+judgment through Phase 1.5's `from_answer`, passing a call-level failure to every judgment of the call, and refuses a
+judgment with no call. Tests on constructed maps and calls; one test runs `check_map` over the real files in CI. This
+closes Phase 1.5's "reply → parse → align → `Prediction`" (its IMPLEMENTATION doc §17).
+
+## 8. The export, first, timeboxed (`planning/05` §4.5, `planning/09` F4)
+
+### 8.1 The path
+
+All tools outside the project's environment, in a throwaway venv and checkout under `~/nc-export/` (never in
+`uv.lock`); the script and the record committed under `benchmark/export/`, so Phase 4 runs the same steps on the
+rented machine.
+1. **The weights:** the two safetensors files and every non-weight file at revision `851bf6e...`, by `curl` from
+   `resolve/<revision>/`, each checked against the tree's size and LFS SHA-256 (about 9.3 GB).
+2. **The tools:** llama.cpp at one build tag, chosen on the export day as the newest build at least 7 days old whose
+   `conversion/qwen.py` registers `Qwen3_5ForConditionalGeneration`; its commit, `convert_hf_to_gguf.py`'s SHA-256 and
+   the pip freeze of its requirements recorded; `llama-quantize` from the same tag's `ubuntu-x64` CPU tarball, its
+   SHA-256 recorded.
+3. **Convert:** `convert_hf_to_gguf.py <weights> --outtype bf16 --outfile base-bf16.gguf`, text model only (no
+   `--mmproj`), under `/usr/bin/time -v` for its peak memory; **quantize:** `llama-quantize base-bf16.gguf
+   base-q4_k_m.gguf Q4_K_M`; the GGUF's SHA-256 and its tensor-type counts (from `gguf`'s reader) recorded.
+4. **Load:** a committed Modelfile, `FROM ./base-q4_k_m.gguf`, `TEMPLATE {{ .Prompt }}`, `RENDERER qwen3.5`, `PARSER
+   qwen3.5`, and the library copy's parameter lines (D3 makes the requests set them anyway); `ollama create
+   nc-qwen3.5-4b-base`. `POST /api/show` on both models, compared field by field except the weights.
+5. **"Parses like the library copy"** (`planning/08` L4): both copies answer the same 20 bake-off calls (§9) at the same
+   settings; **the exported copy passes if its count of calls that parse in full is no more than one below the library
+   copy's** (§16 choice 3). The two copies' label agreement is recorded for the methods page; it is not a score.
+
+**Memory.** The converter loads tensors lazily by default, so its peak may be far under the 10 GB `planning/05` §4.5
+estimated (*unverified*). **WSL's 7 GB is tried first.** If the converter is killed for memory, his edit: add
+`memory=12GB` under `[wsl2]` in `C:\Users\sjtroxel\.wslconfig`, then `wsl --shutdown` from Windows, then the step again.
+
+### 8.2 The timebox and the fallback (D4)
+
+**One session: three hours of his and Claude's time from the first converter command**, the downloads done beforehand
+and not counted. Inside it, in order: the path above; if Ollama will not load the file, whether llama.cpp's own
+`llama-cli` loads it (that says whether the file or Ollama is the problem, for the record). **If the session ends
+without step 5 passing, the fallback is taken the same day:** the base arm is the library `qwen3.5:4b`, its provenance
+saying so; arm 5 moves to v1.1 in `ROADMAP.md`; and the record says what failed. A rental is not part of this path
+unless memory is the only failure and the `.wslconfig` line did not fix it (then it is his decision, from Phase 4's $8,
+`planning/05` §4.5 step 0).
+
+## 9. The bake-off (`planning/01` §4, `planning/04` §1.5, §1.8)
+
+- **Calls:** `pick-bakeoff` draws **4 TREC 2021 patients by `random.Random(20261209)`** over the sorted patient IDs,
+  then **5 calls per patient by the same generator**, plus **the TREC call with the most criteria**: 21 calls, written
+  to `benchmark/settings/bakeoff.toml` with the seed. Never redrawn.
+- **Candidates:** `qwen3.5:4b`, `gemma4:e4b` (pulled first, about 6.6 GB) and `qwen3:8b`, each from the library; then
+  the exported copy (§8.1 step 5). `local --settings benchmark/settings/bakeoff.toml --model <name> --calls bakeoff
+  --run <id>`: Phase 1's runner and backend, its every check, one run folder per model, committed as Phase 1's were.
+- **Settings:** thinking off, temperature 0, seed 20261209, the explicit sampling options of D3, `num_ctx` **16,384**
+  (larger than the final size will be, so a model that fits here fits at the final size) and `num_predict` 4,096.
+- **Measured, per model:** `ollama ps`'s GPU share and memory while it answers; seconds per call and per criterion
+  (the one-time load apart); calls that parse in full, and each failure kind; visible reply tokens per criterion
+  (`eval_count` over the call's criterion count), the input to §10.1; and, **for the methods page only**, 3 of the
+  calls again with thinking on (`num_predict` 8,192), timed. The thinking-on replies are kept and used for nothing.
+- **The choice (D5):** written before the runs. **Qwen3.5-4B, unless it does not fit fully on the card at the final
+  context, or another candidate that does fit fully parses in full on at least 3 more of the 21 calls.** His choice
+  either way, recorded beside the measurements. If another model is chosen, §8 runs again for it.
+- **Valid output at all:** if no candidate produces NIH's format on most calls, `planning/07` §5's output-format row is
+  reopened for every arm before the tag (scope, "not in this phase"); this phase stops and brings it to him.
+
+## 10. The context size, the reply cap, and the truncation check
+
+### 10.1 The rule (D6)
+
+- **`num_predict`** = the bake-off's largest visible reply tokens per criterion for the chosen model × the test set's
+  largest criterion count (29), × 1.5, rounded up to the next 256.
+- **`num_ctx`** = the largest test prompt's tokens in the chosen model's own tokenizer (§10.2), plus the chat template's
+  measured overhead, plus `num_predict`, × 1.2, rounded up to the next 1,024; at least Phase 1's floor of 2,048.
+- The same two numbers for both local arms; written into the settings file Phase 2.5 freezes.
+
+### 10.2 Counting without a model (scope finding 5)
+
+- **The tokenizer:** Qwen3.5-4B's `tokenizer.json` at revision `851bf6e...`, added to the manifest under a new source
+  `hf-qwen` (pinned like the label file's revision), read through `fetch.read_verified` by `testset/tokens.py` with
+  `tokenizers` 0.23.3, a new dependency (one wheel, no runtime dependency to check at install).
+- **The prompt as Ollama sees it:** Qwen's chat form written out in code (system turn, user turn, the assistant turn
+  opened with thinking off), not by running the Jinja template; the code's count is then **calibrated on TREC calls**:
+  for the bake-off's 21 calls, Ollama's reported `prompt_eval_count` against the code's count. **The difference must be
+  the same constant on all 21** (that constant is the overhead §10.1 adds); if it varies, the rendering is wrong, and it
+  is fixed before any test prompt is counted.
+- **Then every test prompt is counted** by the code alone, never sent to Ollama, and the largest recorded.
+
+### 10.3 The truncation check at that size
+
+`measure-ollama` (Phase 1's) is re-run **on Ollama's version that day, with the exported model** (or the fallback):
+the over-long prompt refused with HTTP 400 under `"truncate": false`, the window check, the floor. Then **the smallest
+TREC call whose count is at least the largest test prompt's** is run at the fixed `num_ctx`: no refusal, the window
+check passes, and its `prompt_eval_count` equals the code's count plus the overhead. If 0.40.21 no longer refuses an
+over-long prompt, this phase stops and the rule comes back to him and Opus, as it did on 12/07.
+
+**The reference count is not added to the per-call check** (D7): the refusal and the window check already stop a
+truncated or window-filled reply, and the count would put the tokenizer in the run path. The count serves the sizing
+and this proof.
+
+### 10.4 Holding Ollama still
+
+Before Phase 3's local runs (Phase 3 Delivers 3 stops a run on a version change), Ollama's automatic update is turned
+off in the Windows app, his step, checked live then (*how the current app exposes it is unverified*). Phase 2 records
+the version its measurements were made on; Phase 2.5's lock records the version and the digest.
+
+## 11. The Claude counts (`planning/03` §6 check 2)
+
+- **`count-tokens`**, a new runner command, **run by him in his own terminal** (the key typed into `getpass`, as
+  `models-check` is): every test call's body, for each of the three Claude models, through
+  `backends.count_input_tokens`, the free endpoint. **It reads `testset-v1.jsonl`, which no other runner command may**,
+  and it is the only one: a dated exception to §4's rule, with its own test, because a count returns a number and no
+  answer (scope finding 5). It also counts the TREC call with the most criteria (the pilot's fixed call); the pilot's 4
+  seeded calls are counted by Phase 2.5's runner when they are drawn (§16 choice 4).
+- One call at a time, a pause between calls, a 429 stopping the command with the counts so far saved and a rerun
+  skipping them (the rate limit is unverified). 633 calls. Writes `docs/phases/evidence/phase-2/token-counts.json`.
+- **Line 2 re-projected** on the real input counts: the input share of `planning/03` §3.1's scenarios recomputed from
+  the counts at the live Batch prices (`benchmark/prices.toml`), output still the scenarios' estimate; a dated patch to
+  `planning/03` §2.1 and §3.1 replaces the 3.5-characters-per-token figures.
+
+## 12. The plain-English explanation (`docs/quantization-explained.md`)
+
+What bf16, GGUF and `q4_k_m` mean; why the base arm is exported from the publisher's weights rather than downloaded
+from Ollama's library (so the base and fine-tuned arms differ only by the adapter); what the vision projector is and
+why the listed size looked larger than 4.9 bits a weight (§2); the sampling options and why they are pinned (D3). With
+a short check; his answers, and Q2 of the local-inference check revisited (KNOWN-GAPS), go with it.
+
+## 13. Definition of done, and the proof of each
+
+| # | Scope doc item (as §3 amends it) | Proof |
+|---|---|---|
+| 1 | The missing pairs found or excluded; `trial_info.json` pinned | the manifest entry; the extract; `testset-check --with-trial-info` once |
+| 2 | The test set built and hashed, numbered from the label file, the Punkt agreement recorded, criterion counts recorded | `testset-v1.*`; `make testset-check` in CI |
+| 3 | Every row outside A decided with its reason and read by him; the sample of 100 (and all 900 if it fired); the map and v2 committed; the final N known; no label displayed | the review sheet with his column filled; `check_map` in CI; the readers' tests |
+| 4 | Token counts for every test call per Claude model and the pilot's fixed call; the largest prompt in the open model's tokenizer; the largest criterion count; line 2 re-projected | `token-counts.json`; the tokenizer evidence; `testset-v1.toml`; the `03` patch |
+| 5 | The export parses like the library copy inside one session, or the fallback taken and arm 5 in v1.1 | `evidence/phase-2/export.md`; `ROADMAP.md` if the fallback |
+| 6 | The bake-off measured, his choice recorded, the context size fixed, the truncation check passing at that size | `evidence/phase-2/bakeoff.md`; the settings; the re-run of `measure-ollama` |
+| 7 | `make check` and CI green; $0 (or a rental in the ledger) | CI's run on the closing commit; `make ledger-check` |
+| 8 | The explanation of quantization and the export | `docs/quantization-explained.md` |
+
+## 14. Order of work
+
+| Step | What | Who | Commit |
+|---|---|---|---|
+| 0 **[done 2026-12-09 ~11:47 AM: all seven as recommended; the scope amendment and the `07` patches applied]** | He reads this doc and takes D1-D7; the scope doc's amendment block (§3) | him | C1 |
+| 1 **[done 2026-12-09 ~12:30 PM; reviewed by Opus]** | `nih-ftp` and `on_request` in `fetch.py`; the first download and its manifest entry; `testset/trial_info.py` and the extract; the two narrow readers; `IN_CI` and CI's SIGIR fetch; the architecture rules | Opus (the download), Sonnet (the code, from a `scratch/` prompt); Opus reviews | C1 |
+| 2 | `sentences.from_label_file`, `request_builder.build_test`, `testset/build.py`, the two files, `make testset`, `make testset-check` | Sonnet; Opus reviews | C2 |
+| 3a | `testset/align.py`, the review sheet; Opus checks each proposal against the sheet before he reads it | Sonnet (tool), Opus (proposals) | C3 |
+| 3b | **His read of every row outside A, and of the sample of 100** | him | C4 |
+| 3c | `alignment-v1.jsonl`, `exclusions-v2.toml`, `instrument/alignment.py`, `score.py` on v2, `make score` | Sonnet; Opus reviews | C4 |
+| 4 | **The export session** (§8), with him for the `.wslconfig` line if it is needed | Opus, him | C5 |
+| 5 | `request_body` options (D3), `pick-bakeoff`, `local --settings --calls`, the bake-off runs, the summary; **his choice** | Sonnet (code), Opus (runs); him | C6 |
+| 6 | The tokenizer and `testset/tokens.py`, the calibration, the sizes, `measure-ollama` again, the truncation proof; **`count-tokens` in his terminal**; the `03` patch | Sonnet (code), Opus (runs); him (the counts) | C7 |
+| 7 | `docs/quantization-explained.md`, version `0.2.0`, `ROADMAP.md`, `KNOWN-GAPS.md`, the DoD audit | Opus | C7 |
+
+**The commits are his**, each after `make check` passes, `phase 2: ...`. **Steps 4-6 do not wait on his reading (3b)**:
+the export and the bake-off read no test-set file. The model reminder: Sonnet for steps 1, 2, 3a's tool, 3c and 5-6's
+code; Opus for the proposals, the reviews, the export session and the bake-off runs.
+
+**Against the calendar:** Phase 2 was planned for week 2 (12/14-12/20), beside the 12/17 re-plan. It starts on
+Wednesday of week 1, about five days early. Estimated 4 to 6 sessions; his reading and the export session are the
+two pieces that could stretch it.
+
+### 14a. As built (newest last)
+
+**Step 0, 2026-12-09 ~11:47 AM (his approval).** D1-D7 all as recommended. Applied the same hour: the scope doc's
+amendment block (2026-12-09, items 1-5, §3 of this doc); `planning/07`'s status line, §4 (the alignment rules) and §5
+(the context-size, reply-cap and sampling rows, D1, D3 and D6).
+
+**Step 1, the download, 2026-12-09 ~11:48 AM (Opus).** `trial_info.json` fetched by `curl` to the scratchpad:
+**1,172,415,692 bytes, `Last-Modified: Tue, 28 May 2024 11:14:46 GMT`, SHA-256
+`7e927cd9b6d00c2998efcf0651b713400137cb1e94e59374604a863b0dfe05eb`** (trusted on first use), then moved to
+`benchmark/inputs/raw/nih-ftp/` (ignored by git). On the real file: it starts `{\n` and ends `}\n}` (no closing
+newline); **448,631 top-level keys, all `NCT` + 8 digits, all distinct**, every one matching `\n    "NCT<8>": {`, and
+no other key at 4 spaces, so §5.2's index holds. **All 3 absent trials are in it** (`NCT00373048`, `NCT00497471`,
+`NCT01139632`), each NCT ID appearing once in the whole file. The code is handed to Sonnet from
+`scratch/p2-s1-inputs-readers-prompt.md`, with one change from §5.1: `last_modified` is recorded, not re-checked
+against the server, because the recorded SHA-256 already pins the bytes exactly.
+
+**Step 1, the code, 2026-12-09 ~12:07 PM (Sonnet, from the `scratch/` prompt; reviewed by Opus ~12:30 PM).** Built as
+§5 says, with these as-built facts:
+- **`fetch.py`:** `nih-ftp` has no pin and requires `last_modified` (§5.1 as corrected above); `on_request` is allowed on
+  any source; a plain `fetch` skips such a file and names `fetch --only <id>`; `run_check` counts them (`13 files, all
+  pinned, 1,232,641,842 bytes in all (1 on request)`); `read_verified` hashes the body without copying it. `fetch --only
+  nih-trial-info` verified the file in 1.9 s with no download.
+- **`testset/`:** `sources.py` (the SIGIR loader: **3,141 (patient, trial) pairs over 2,991 trials**, no record differing
+  between lists), `trial_info.py`, `notes.py`, `criteria.py`, and **`extract.py`, which the prompt did not list** (the
+  missing pairs, the write and the check). `extract.py` joined `STDLIB_ONLY` at the review. **`Criterion.text` is `str |
+  None`:** annotation 883's text is null (the file's only null; no row's text is an empty string), and it is not
+  defaulted; a test pins that exactly 883 has none. Step 3's sheet and `exclusions-v2.toml`'s reason say "no text".
+- **The extract** (`benchmark/testset/trials-from-trial-info-v1.json`): 4 label pairs with no record in their patient's
+  list, 3 trials absent from the whole file, each with all six fields (`inclusion_criteria`, `exclusion_criteria`,
+  `brief_title`, `brief_summary`, `diseases_list`, `drugs_list`) and no `NCTID` key: `NCT00373048` (offset 247,900,251,
+  1,518 bytes), `NCT00497471` (268,912,157; 1,274), `NCT01139632` (373,535,189; 1,969). `extract-trials` took 1.4 s at
+  1.38 GB peak memory; `check-trials` 3.1 s at 1.33 GB. A second `extract-trials` refused (exit 2) and changed nothing.
+  `check-trials` takes the manifest's SHA-256 as a fourth argument and does not recompute the absent set; the CI-safe
+  test pins the three IDs.
+- **Opus's review added one refusal to `trial_info.index`:** the count of lines at 4 spaces opening a string must equal
+  the matched keys, and the first key must sit right after the opening `{`. Before, a top-level key of another form,
+  or one whose value was not an object, was skipped without a word and its bytes folded into the trial before it. The
+  real file passes (448,631 of 448,631).
+- **CI** fetches the SIGIR file too (`--only` twice; the cache path is a list, its key renamed, so the first run is
+  cold); the workflow never names the trial file (a test). The fixers exclude `benchmark/testset/`. Five architecture
+  rules, each shown failing on a temporary edit and restored.
+- **`make check`:** 1,758 passed before, **1,962 after Sonnet's work** (1,954 passed and 8 skipped under `CI=true`).
+
+## 15. Decisions for him
+
+Recommendations are Claude's; each decision is his. **All seven DECIDED 2026-12-09 (his): (a), as recommended.**
+
+- **D1. The alignment rules for the rows that do not line up plainly** (§7.1), written before he reads them.
+  - (a) **Recommended: B matched, marked "part of criterion n" (63 rows, less those rule E takes); C matched to the
+    lowest-numbered identical criterion (8); E excluded, every judgment on a criterion that would carry two or more
+    (32).** B keeps NIH's
+    numbering and its own prompt: the physicians labeled part of a rule the model sees whole, the same for every arm,
+    and the count is published. E cannot be scored honestly: one answer would stand for two judgments that may carry
+    different labels, and checking whether they do means reading the labels. C's choice is arbitrary but label-blind,
+    and identical rules make it matter little.
+  - (b) Exclude B as well (about 6% more of the key): stricter about like-for-like, at the cost of N, and the
+    excluded set would lean toward long, compound rules.
+  - (c) Keep E, scoring the one answer against each of its judgments: N stays higher, but some judgments would be
+    marked wrong by construction.
+- **D2. Where the test prompts' trials come from.**
+  - (a) **Recommended: the SIGIR file** (`sigir/retrieved_trials.json`, what NIH's `run_matching.py` reads for this
+    cohort), the fourth pair from the same file's record under another patient, and `trial_info.json` only for the 3
+    absent trials, with §5.2's tripwire.
+  - (b) `trial_info.json` for all 105: one source, but not the file NIH's pipeline reads for SIGIR.
+- **D3. The local arms' sampling options.**
+  - (a) **Recommended: every option sent in each request, never left to a Modelfile:** temperature 0, the seed,
+    `top_k` 20 and `top_p` 0.95 as the library ships (inert at temperature 0, sent so a Modelfile cannot change them),
+    and **`presence_penalty` 0**: at the library's 1.5 it penalizes repeating the same label words across criteria,
+    which a 29-criterion reply must do. The bake-off records the parse rate at 0 and at 1.5 for Qwen3.5-4B, for the
+    record. A dated patch to `planning/07` §5's sampling row.
+  - (b) Keep the library's 1.5, sent explicitly: matches what Phase 1 ran, and Qwen's own advice for chat.
+  - (c) Leave the options to the Modelfile, as now: then the exported Modelfile must copy the library's exactly, and
+    any later Ollama default would change both arms unseen.
+- **D4. The export's timebox.**
+  - (a) **Recommended: three hours of working time from the first converter command, downloads not counted**, the
+    ladder in §8.2, and the fallback recorded the same day.
+  - (b) One calendar day: more room, and a day the bake-off and the counts cannot use.
+- **D5. How the open model is chosen.**
+  - (a) **Recommended: a rule written now** (§9): Qwen3.5-4B unless it does not fit fully at the final context, or a
+    candidate that fits parses in full on at least 3 more of the 21 calls. His choice confirms or overrules it, on the
+    record.
+  - (b) His choice after the measurements, with no rule: simpler, and the bake-off has no accuracy to tempt it.
+- **D6. The headroom rule** (§10.1).
+  - (a) **Recommended: `num_predict` 1.5 × the largest per-criterion reply × 29, up to the next 256; `num_ctx` 1.2 ×
+    (prompt + overhead + `num_predict`), up to the next 1,024.** Enough for a long-winded reply on the largest call,
+    small enough that the card's memory is not spent on unused window.
+  - (b) A flat `num_ctx` of 16,384 and `num_predict` 4,096, the skeleton's: no arithmetic, but more window than any call
+    needs, which a 6 GB card may not hold at full speed.
+- **D7. The reference count in the per-call check** (scope finding 5, as amended 2026-12-07).
+  - (a) **Recommended: not added** (§10.3), provided the re-run on Ollama's current version shows the refusal still
+    holds. The count is used for the sizes and for the proof.
+  - (b) Added: every local call compared with the tokenizer's count, the tokenizer then in the run path and the lock.
+
+## 16. Smaller choices made in this doc (any of them his to overrule)
+
+1. **`trial_info.json` read by a byte-pattern index**, not a full parse or a streaming library: standard library, low
+   memory, and tested against a full parse on a small file.
+2. **The trial-text tripwire at more than 5 trials** (§5.2), beyond which the source question goes to him.
+3. **"Parses like" means within one call of 20** (§8.1 step 5).
+4. **The pilot's 4 seeded calls counted in Phase 2.5**, not here; only its fixed call (the most criteria) is counted now.
+5. **No redeploy in this phase.** `page.json` changes only in hashes and a figure the page does not show; the live page
+   shows the commit it was built from, so it stays true. Phase 6 deploys once, complete.
+6. **The bake-off's seed `20261209`** and its 21 calls; the sample of A on the evaluation seed `20261202`.
+7. **The export tools outside `uv.lock`**: the project never imports torch or llama.cpp; the script and the recorded
+   versions are what Phase 4 reruns.
+
+## 17. Deliberately not in this phase
+
+Everything in the scope doc's "Explicitly not in this phase", and also:
+- **Sending any test prompt to any model**, for an answer, a prefill, a token count from Ollama, or anything else; the
+  Claude counting endpoint is the one recorded exception (finding 5).
+- **Deciding the calls with no scored judgment** (the 2 here, and TREC's 4.1%): Phase 2.5, carried item (1).
+- **The settings file and its format**, the pilot, `07` filled, the lock: Phase 2.5. This phase hands it numbers.
+- **A llama.cpp-server backend**, if Ollama will not load the export: not built; the fallback is F4's.
+- **Ollama's auto-update setting**: recorded here, turned off before Phase 3 (§10.4).
+
+## 18. What is uncertain, named
+
+- **Whether Ollama 0.40.21 loads a llama.cpp-made `qwen35` GGUF.** Ollama runs this architecture through its own
+  engine and a compatibility layer for llama.cpp's metadata; whether `qwen35` is covered is not documented where it was
+  read. The timebox meets this first.
+- **Whether the converter's pinned `transformers` 4.57.6 reads Qwen3.5's tokenizer files**, a model released after it.
+  The converter reads the config itself; the tokenizer may need a newer `transformers`, which would be recorded.
+- **The converter's peak memory** in 7 GB (§8.1).
+- **Why the labels' criterion units are finer than NIH's numbered criteria** on 63 rows. The likeliest reading is that
+  NIH's annotation tool split trial text differently from the pinned `parse_criteria`; it cannot be checked without
+  NIH's annotation code. Every arm sees the pinned prompt, and the methods page says so.
+- **The counting endpoint's rate limit** for this account (§11).
+- **How the Windows app turns off Ollama's updates** (§10.4).
+- **Whether `trial_info.json` holds the 3 trials at all.** If one is absent, its rows are excluded with that reason,
+  and the 105 pairs become 104 or fewer.
+
+## Sources checked live 2026-12-09
+
+Ollama's `/api/version`, `/api/tags` and `/api/show` on his machine; Ollama's registry manifests for `qwen3.5:4b` and
+`gemma4:e4b`; Ollama's docs through Context7 (`/ollama/ollama`); the Hugging Face model and tree APIs for
+`Qwen/Qwen3.5-4B`; the GitHub API and raw files for `ggml-org/llama.cpp` (releases, `conversion/qwen.py`,
+`conversion/qwen3vl.py`, the converter's requirements); PyPI for `tokenizers` and `gguf`; NIH's FTP folder, the
+headers and first 1,500 bytes of `trial_info.json`; `free`, `df`, `nvidia-smi` and `.wslconfig` on the laptop; the
+label file's six non-label columns named in §2 and the two SIGIR files, for counts and IDs only.

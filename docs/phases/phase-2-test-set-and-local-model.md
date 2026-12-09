@@ -14,6 +14,22 @@
 > decisions were made on this doc before the split and are recorded here; decisions 4-6 are Phase 2.5's to build.
 > Recorded in `planning/05`'s status line and `docs/ROADMAP.md` §3.
 >
+> **Amended 2026-12-09 (his, approving the IMPLEMENTATION doc; its §2-§3 give the measurements).** Measured that
+> morning from the inputs (counts and IDs only; no label column read):
+> 1. **The alignment review is about 113 rows, not "the 44".** Matched against NIH's *numbered* criteria, 900 rows
+>    match on a unique 60-character prefix (rule A), and the rest are 63 inside one criterion, 8 on identical
+>    duplicates, 3 settled by full text, 11 unmatched, and 28 on the trials read from `trial_info.json`. Delivers 3 and
+>    DoD 3 read "every row outside rule A", and the sample of 100 is drawn from A's 900, not "the 971". The rules for
+>    each kind are the IMPLEMENTATION doc's §7.1 (D1): part-of matched, duplicates to the lowest number, **every
+>    judgment on a criterion that would carry two or more excluded** (12 criteria, 32 judgments).
+> 2. **3 trials are missing, not 4** (Delivers 1, DoD 1): the fourth pair's trial is in the SIGIR file under other
+>    patients, with an identical record.
+> 3. **Decision 3's risk did not happen:** the pinned Punkt reproduces the label file's numbering on 52 of 52 notes;
+>    one test patient is in the label file only.
+> 4. **Ollama is 0.40.21** (it updated itself); the truncation measurement is re-run on the version the phase ends on.
+> 5. **The local requests send every sampling option** (D3; the library model's `presence_penalty 1.5` acted
+>    unseen), and **the export has one route to `q4_k_m`**, llama.cpp's converter, text model only (finding 7).
+>
 > **The third scope doc of the series** (after Phases 1 and 1.5). Phase 2.5's follows, then Phases 3-7, one at a time,
 > then the calendar check. This phase's IMPLEMENTATION doc is written and approved immediately before it is built.
 

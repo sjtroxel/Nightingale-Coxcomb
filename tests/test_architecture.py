@@ -40,6 +40,26 @@ not in ``instrument/``: the lock does not freeze it.
 
 *Changed 2026-12-08 (Phase 1.5 step 7):* ``deploy.py`` (``make deploy-check``, §12.7) joins the list: it
 runs git and the Vercel CLI as subprocesses and reads their output with the standard library alone.
+
+*Changed 2026-12-09 (Phase 2 IMPLEMENTATION doc §4, step 1):* ``testset/`` joins the package, and five rules
+come with it:
+
+- ``testset/trial_info.py`` (the 1.17 GB file's reader), ``testset/sources.py`` (the SIGIR loader) and
+  ``testset/extract.py`` (the extract's writer and checker; added at Opus's review) join the
+  standard-library-only list: what the test set is built from must not depend on an installed library
+  whose update could change a slice or a record;
+- ``pyarrow`` may be imported by three modules, not one: ``instrument/labels.py`` and the two narrow
+  readers of the same file, ``testset/notes.py`` and ``testset/criteria.py`` (each asks for its own columns
+  and no others). The first rule below is renamed to say so (the old name said "the label reader");
+- nothing under ``run/`` or ``instrument/`` imports ``nightingale_coxcomb.testset``: the lock freezes
+  ``instrument/`` as code and the test set as files, and a run must never reach a build tool;
+- no source file under ``run/`` contains the string ``benchmark/testset``: no runner command can read the
+  test set (§4). Step 6's ``count-tokens`` will be the one dated exception, and is not built yet. The scan
+  is of the text, so it sees a comment or a docstring too; a path built from two separate strings is not
+  seen, which is the same limit the SIGIR guard has;
+- no module other than ``instrument/labels.py`` contains any of the six answer-column names: the answer key is
+  read in one place. ``testset/notes.py`` and ``testset/criteria.py`` name their own columns and refer to the
+  rest only as "an answer column".
 """
 
 from __future__ import annotations
@@ -69,9 +89,12 @@ STDLIB_ONLY = (
     "score.py",
     "wording.py",
     "deploy.py",
+    "testset/trial_info.py",
+    "testset/sources.py",
+    "testset/extract.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
-PYARROW_ALLOWED = {"instrument/labels.py"}
+PYARROW_ALLOWED = {"instrument/labels.py", "testset/notes.py", "testset/criteria.py"}
 
 
 def imports(source: str, package_parts: tuple[str, ...] = ()) -> list[tuple[int, str]]:
@@ -301,7 +324,9 @@ def test_only_the_backends_import_anthropic() -> None:
     assert not offenders, f"anthropic imported outside run/backends.py: {offenders}"
 
 
-def test_only_the_label_reader_imports_pyarrow() -> None:
+def test_only_the_three_label_file_readers_import_pyarrow() -> None:
+    """Renamed 2026-12-09 from ``test_only_the_label_reader_imports_pyarrow``: the two narrow readers of the
+    same file (``testset/notes.py``, ``testset/criteria.py``) join ``instrument/labels.py``."""
     offenders = [
         f"{path.relative_to(PACKAGE).as_posix()}:{line} {module}"
         for path in _modules()
@@ -309,7 +334,116 @@ def test_only_the_label_reader_imports_pyarrow() -> None:
         for line, module in imports(path.read_text(encoding="utf-8"))
         if module.split(".")[0] == "pyarrow"
     ]
-    assert not offenders, f"pyarrow imported outside instrument/labels.py: {offenders}"
+    assert not offenders, f"pyarrow imported outside {sorted(PYARROW_ALLOWED)}: {offenders}"
+
+
+def test_the_pyarrow_readers_exist_so_the_rule_is_not_vacuous() -> None:
+    scanned = {path.relative_to(PACKAGE).as_posix() for path in _modules()}
+    assert scanned >= PYARROW_ALLOWED
+    for name in PYARROW_ALLOWED:
+        modules = [module for _, module in imports((PACKAGE / name).read_text(encoding="utf-8"))]
+        assert "pyarrow" in modules, f"{name} no longer imports pyarrow: shrink PYARROW_ALLOWED"
+
+
+# --- the test set stays out of the run path (added 2026-12-09, Phase 2 step 1) ----------------------------
+
+TESTSET_PACKAGE = "nightingale_coxcomb.testset"
+TESTSET_PATH = "benchmark/testset"
+ANSWER_COLUMNS = (
+    "expert_eligibility",
+    "expert_sentences",
+    "gpt4_eligibility",
+    "gpt4_sentences",
+    "gpt4_explanation",
+    "explanation_correctness",
+)
+ANSWER_COLUMNS_ALLOWED = {"instrument/labels.py"}
+
+
+def imports_of_the_testset(source: str, package_parts: tuple[str, ...]) -> list[tuple[int, str]]:
+    """(line, name) for each import of ``nightingale_coxcomb.testset`` or anything inside it."""
+    return [
+        (line, name)
+        for line, name in package_names(source, package_parts)
+        if name == TESTSET_PACKAGE or name.startswith(TESTSET_PACKAGE + ".")
+    ]
+
+
+def test_nothing_in_run_or_instrument_imports_the_testset() -> None:
+    offenders = [
+        f"{path.relative_to(PACKAGE).as_posix()}:{line} {name}"
+        for path in _modules()
+        if path.relative_to(PACKAGE).as_posix().startswith(("run/", "instrument/"))
+        for line, name in imports_of_the_testset(
+            path.read_text(encoding="utf-8"), _package_parts(path)
+        )
+    ]
+    assert not offenders, f"run/ or instrument/ imports the test set's build tools: {offenders}"
+
+
+def test_the_testset_import_rule_has_teeth() -> None:
+    """Every spelling, absolute and relative, as seen from a module in ``run/`` and in ``instrument/``."""
+    source = (
+        "import nightingale_coxcomb.testset\n"
+        "import nightingale_coxcomb.testset.notes\n"
+        "from nightingale_coxcomb import testset\n"
+        "from nightingale_coxcomb.testset import criteria\n"
+        "from nightingale_coxcomb.testset.sources import load_sigir_trials\n"
+        "from .. import testset\n"
+        "from ..testset import notes\n"
+        "from ..testset.criteria import load_criteria\n"
+        "from nightingale_coxcomb import fetch\n"
+        "from nightingale_coxcomb.run import store\n"
+        "from . import testsets\n"
+        "import json\n"
+    )
+    for parts in (("nightingale_coxcomb", "run"), ("nightingale_coxcomb", "instrument")):
+        assert sorted(line for line, _ in imports_of_the_testset(source, parts)) == [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+        ]
+
+
+def test_no_run_module_names_the_testset_folder() -> None:
+    offenders = [
+        f"{path.relative_to(PACKAGE).as_posix()}"
+        for path in _modules()
+        if path.relative_to(PACKAGE).as_posix().startswith("run/")
+        and TESTSET_PATH in path.read_text(encoding="utf-8")
+    ]
+    assert not offenders, (
+        f"run/ names {TESTSET_PATH}: no runner command may read the test set (§4): {offenders}"
+    )
+
+
+def test_the_run_scan_sees_the_run_package() -> None:
+    """Without this, a wrong path would make the rule above pass on zero files."""
+    runs = [path for path in _modules() if path.relative_to(PACKAGE).as_posix().startswith("run/")]
+    assert len(runs) >= 8
+    assert any(path.name == "backends.py" for path in runs)
+
+
+def test_only_the_label_reader_names_an_answer_column() -> None:
+    offenders = [
+        f"{path.relative_to(PACKAGE).as_posix()}: {name}"
+        for path in _modules()
+        if path.relative_to(PACKAGE).as_posix() not in ANSWER_COLUMNS_ALLOWED
+        for name in ANSWER_COLUMNS
+        if name in path.read_text(encoding="utf-8")
+    ]
+    assert not offenders, f"an answer column is named outside instrument/labels.py: {offenders}"
+
+
+def test_the_label_reader_does_name_the_answer_columns() -> None:
+    """The rule above is not vacuous: the one allowed module does name all six."""
+    text = (PACKAGE / "instrument/labels.py").read_text(encoding="utf-8")
+    assert all(name in text for name in ANSWER_COLUMNS)
 
 
 def test_the_check_catches_third_party_imports() -> None:
