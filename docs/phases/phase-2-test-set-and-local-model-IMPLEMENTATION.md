@@ -460,7 +460,7 @@ a short check; his answers, and Q2 of the local-inference check revisited (KNOWN
 |---|---|---|---|
 | 0 **[done 2026-12-09 ~11:47 AM: all seven as recommended; the scope amendment and the `07` patches applied]** | He reads this doc and takes D1-D7; the scope doc's amendment block (§3) | him | C1 |
 | 1 **[done 2026-12-09 ~12:30 PM; reviewed by Opus]** | `nih-ftp` and `on_request` in `fetch.py`; the first download and its manifest entry; `testset/trial_info.py` and the extract; the two narrow readers; `IN_CI` and CI's SIGIR fetch; the architecture rules | Opus (the download), Sonnet (the code, from a `scratch/` prompt); Opus reviews | C1 |
-| 2 | `sentences.from_label_file`, `request_builder.build_test`, `testset/build.py`, the two files, `make testset`, `make testset-check` | Sonnet; Opus reviews | C2 |
+| 2 **[done 2026-12-09 ~12:51 PM; reviewed by Opus]** | `sentences.from_label_file`, `request_builder.build_test`, `testset/build.py`, the two files, `make testset`, `make testset-check` | Sonnet; Opus reviews | C2 |
 | 3a | `testset/align.py`, the review sheet; Opus checks each proposal against the sheet before he reads it | Sonnet (tool), Opus (proposals) | C3 |
 | 3b | **His read of every row outside A, and of the sample of 100** | him | C4 |
 | 3c | `alignment-v1.jsonl`, `exclusions-v2.toml`, `instrument/alignment.py`, `score.py` on v2, `make score` | Sonnet; Opus reviews | C4 |
@@ -519,6 +519,42 @@ against the server, because the recorded SHA-256 already pins the bytes exactly.
   cold); the workflow never names the trial file (a test). The fixers exclude `benchmark/testset/`. Five architecture
   rules, each shown failing on a temporary edit and restored.
 - **`make check`:** 1,758 passed before, **1,962 after Sonnet's work** (1,954 passed and 8 skipped under `CI=true`).
+
+**Step 2, the test-set builder, 2026-12-09 ~12:51 PM (Sonnet, from `scratch/p2-s2-testset-builder-prompt.md`;
+reviewed by Opus ~12:55 PM).** Built as §6 says, with these as-built facts:
+- **`sentences.from_label_file`** reads the label file's numbering and never makes one (`NUMBERING_LABEL_FILE =
+  "label-file"`); anything else raises `NumberingError` (a `ValueError`) naming the patient and the line, never the
+  text. **All 53 notes pass; the pinned Punkt gives the same lines on 52 of 52**; the one patient not in
+  `queries.jsonl` is **`sigir-201426`**, numbered from the label file alone. This agreement is recorded by a local
+  test (it skips in CI, which fetches neither Punkt nor `queries.jsonl`) and by this entry, not by the TOML.
+- **`request_builder.build_test`** refuses before any text is read (an empty `test_ids` or one holding a non-`sigir-`
+  ID, a patient outside it, a note not numbered by the label file), then calls the private `_build` that `build` also
+  calls; `build`'s output is unchanged (the NIH comparisons pass unedited). A test call handed to
+  `backends.check_calls` is refused, and `run_anthropic_standard` sends nothing for it. **A sixth architecture rule:**
+  only `instrument/request_builder.py` and `testset/build.py` may name `build_test`.
+- **`testset/build.py`** and `python -m nightingale_coxcomb.testset build | check [--with-trial-info]`; exit 0 ok,
+  1 a difference or inputs that do not make a test set, 2 a file missing or already there. `load_inputs` also checks
+  that the extract's recorded source hash equals the manifest's hash of `trial_info.json` (a read of the manifest,
+  not of the 1.17 GB file). The TOML's "code version" is `builder_version = 1`, a constant, not the package version.
+- **The files:** `testset-v1.jsonl` **1,008,624 bytes, 210 lines, SHA-256
+  `f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7`**; `testset-v1.toml` 1,282 bytes, SHA-256
+  `90b1d79cb539688ef194d9eda540ad8767d314312e60fb1d87eb6ed5b779ad65`. **210 calls over 53 patients; 202 / 2 / 6 by
+  trial source; 1,094 criteria shown; the most in one call 29 (`sigir-201520__NCT00880347__exc`); zero criteria in
+  `sigir-201519__NCT00806091__exc` and `sigir-201519__NCT02213809__exc`; `NCTID` added to `NCT00373048`,
+  `NCT00497471`, `NCT01139632`**: every count equal to Opus's pre-measurement. A second `make testset` refused (exit 2)
+  and changed nothing; `make testset-check` takes 0.4 s and is in `make check`; `check --with-trial-info` ran once and
+  passed (§13 item 1's proof).
+- **The size estimate was Opus's error, not the file's:** the ~1,013,896 bytes measured beforehand was not the
+  canonical serialization. The same records with `json`'s default separators and ASCII escaping come to 1,013,498;
+  the canonical bytes are 5,272 smaller. The file is 985 KB, under the large-file hook's 1,024 KB.
+- **Opus's review checks** (counts only): every call's `user` holds its patient's label-file note verbatim (210 of
+  210); the three extract records, with `NCTID` added, have the same keys and value types as every SIGIR record.
+- **The large-file and key-check hooks pass vacuously on untracked files** (they read staged content); Sonnet ran the
+  large-file hook's code with `--enforce-all` (passes at 985 KB; fails a control at 980 KB). The commit runs both for
+  real.
+- **`make score` was needed:** the two result files record each `instrument/` file's SHA-256, and two changed; their
+  diff is those two hash lines only, no figure. They go in C2.
+- **`make check`:** 1,965 passed before, **2,030 after**. Ten guards removed one at a time, each failing a test.
 
 ## 15. Decisions for him
 

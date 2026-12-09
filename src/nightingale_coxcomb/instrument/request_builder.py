@@ -14,6 +14,12 @@ and user strings equal NIH's own functions' byte for byte.
 **The guard** (``planning/05`` §3.1): ``build`` refuses any patient ID that is not in TREC 2021's
 ``queries.jsonl`` before it looks at any text, so no test patient can be built into a request. The runner
 checks each request's patient ID again before it sends.
+
+**The one door that opens onto the test patients** (Phase 2 step 2, 2026-12-09): ``build_test`` builds a test
+patient's call for the test-set builder and nothing else. It refuses a TREC patient, a patient outside the
+set it is given and any note not numbered by the label file, and then calls the same private ``_build`` that
+``build`` does, so a test call and a TREC call are made by one code path with one prompt. The runner still
+refuses every SIGIR patient (``run.backends.check_calls``), and the official gate stays shut.
 """
 
 from __future__ import annotations
@@ -28,7 +34,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from nightingale_coxcomb import fetch
-from nightingale_coxcomb.instrument.sentences import NumberedNote
+from nightingale_coxcomb.instrument.sentences import NUMBERING_LABEL_FILE, NumberedNote
 
 PROMPT_VERSION = "matching-v1"
 PROMPTS = Path("benchmark/prompts")
@@ -220,6 +226,62 @@ def build(
             f"patient {patient_id!r} is not a TREC 2021 patient: development runs accept TREC 2021 "
             "patients only (planning/05 §3.1)"
         )
+    return _build(
+        patient_id=patient_id, nct_id=nct_id, trial=trial, kind=kind, note=note, prompt=prompt
+    )
+
+
+def build_test(
+    *,
+    patient_id: str,
+    nct_id: str,
+    trial: Mapping[str, Any],
+    kind: Kind,
+    note: NumberedNote,
+    prompt: Prompt,
+    test_ids: frozenset[str],
+) -> MatchingCall:
+    """One call for one test patient: the test-set builder's path, and nothing else's.
+
+    Why it exists: the test set (210 calls over the 53 SIGIR patients) is built once and written to a file
+    (``testset/build.py``), and ``build`` refuses every SIGIR patient by design. This is the build tool's
+    door, and it is narrow. Before any text is read it refuses a ``test_ids`` that is empty or holds any ID
+    not starting ``sigir-`` (so a TREC ID can never be let in through the set), a patient not in
+    ``test_ids``, and a note whose numbering is not the label file's. Then it calls the same ``_build`` as
+    ``build``.
+
+    It sends nothing. The dev runner still refuses every SIGIR patient (``run.backends.check_calls``,
+    unchanged), no runner command reads the test set's files, and the official gate stays shut.
+    """
+    if not test_ids or not all(i.startswith("sigir-") for i in test_ids):
+        raise Refused(
+            "test_ids must be a non-empty set of sigir- patient IDs: a TREC patient can never be let in "
+            "through it"
+        )
+    if patient_id not in test_ids:
+        raise Refused(
+            f"patient {patient_id!r} is not in the test set's patients: build_test builds only those"
+        )
+    if note.numbering != NUMBERING_LABEL_FILE:
+        raise Refused(
+            f"the note is numbered {note.numbering!r}, not {NUMBERING_LABEL_FILE!r}: a test note's "
+            "numbering is the label file's"
+        )
+    return _build(
+        patient_id=patient_id, nct_id=nct_id, trial=trial, kind=kind, note=note, prompt=prompt
+    )
+
+
+def _build(
+    *,
+    patient_id: str,
+    nct_id: str,
+    trial: Mapping[str, Any],
+    kind: Kind,
+    note: NumberedNote,
+    prompt: Prompt,
+) -> MatchingCall:
+    """The one code path behind both public builders, after each has made its own guard."""
     if note.patient_id != patient_id:
         raise ValueError(f"the note is {note.patient_id!r}'s, not {patient_id!r}'s")
     if trial["NCTID"] != nct_id:

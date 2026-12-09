@@ -18,6 +18,7 @@ from nightingale_coxcomb import fetch
 from nightingale_coxcomb.instrument import request_builder as rb
 from nightingale_coxcomb.instrument import sentences
 from tests import inputs
+from tests.testset_fixtures import made_up_trial
 
 PROMPTS = inputs.ROOT / "benchmark/prompts"
 # The hash of matching-v1, recorded 2026-12-07 when the files were written. The files are never edited in
@@ -227,3 +228,154 @@ def test_request_ids_are_valid_custom_ids() -> None:
         rb.request_id("trec 20211", "NCT01234567", "inclusion")
     with pytest.raises(ValueError, match="not a valid request ID"):
         rb.request_id("x" * 60, "NCT01234567", "inclusion")
+
+
+# --- build_test: the test-set builder's door, and no other (Phase 2 step 2) -----------------------------
+
+
+def a_label_file_note(patient: str = "sigir-1") -> sentences.NumberedNote:
+    consent = prompt().consent
+    return sentences.from_label_file(patient, f"0. A quokka coughs.\n1. {consent}", consent)
+
+
+def a_trial(nct_id: str = "NCT00000001") -> dict[str, Any]:
+    return made_up_trial(nct_id, NCTID=nct_id)
+
+
+class UntouchableLabelNote(sentences.NumberedNote):
+    @property
+    def text(self) -> str:
+        raise AssertionError("build_test read the note before refusing")
+
+
+def test_build_test_builds_a_call_for_a_test_patient() -> None:
+    call = rb.build_test(
+        patient_id="sigir-1",
+        nct_id="NCT00000001",
+        trial=a_trial(),
+        kind="inclusion",
+        note=a_label_file_note(),
+        prompt=prompt(),
+        test_ids=frozenset({"sigir-1", "sigir-2"}),
+    )
+    assert call.request_id == "sigir-1__NCT00000001__inc"
+    assert call.numbering == sentences.NUMBERING_LABEL_FILE
+    assert call.criterion_count == 2
+
+
+@pytest.mark.parametrize(
+    ("test_ids", "numbering", "message"),
+    [
+        (frozenset(), sentences.NUMBERING_LABEL_FILE, "non-empty set of sigir-"),
+        (
+            frozenset({"sigir-1", "trec-20211"}),
+            sentences.NUMBERING_LABEL_FILE,
+            "non-empty set of sigir-",
+        ),
+        (frozenset({"trec-20211"}), sentences.NUMBERING_LABEL_FILE, "non-empty set of sigir-"),
+        (frozenset({"sigir-2"}), sentences.NUMBERING_LABEL_FILE, "not in the test set"),
+        (frozenset({"sigir-1"}), sentences.NUMBERING_NLTK, "not 'label-file'"),
+    ],
+)
+def test_build_test_refuses_before_any_text_is_read(
+    test_ids: frozenset[str], numbering: str, message: str
+) -> None:
+    with pytest.raises(rb.Refused, match=message):
+        rb.build_test(
+            patient_id="sigir-1",
+            nct_id="NCT00000001",
+            trial=Untouchable(),
+            kind="inclusion",
+            note=UntouchableLabelNote("sigir-1", (), numbering),
+            prompt=prompt(),
+            test_ids=test_ids,
+        )
+
+
+def test_a_trec_patient_cannot_be_built_by_build_test_even_through_the_set() -> None:
+    with pytest.raises(rb.Refused):
+        rb.build_test(
+            patient_id="trec-20211",
+            nct_id="NCT00000001",
+            trial=Untouchable(),
+            kind="inclusion",
+            note=UntouchableLabelNote("trec-20211", (), sentences.NUMBERING_LABEL_FILE),
+            prompt=prompt(),
+            test_ids=frozenset({"trec-20211"}),
+        )
+
+
+@pytest.mark.parametrize("kind", rb.KINDS)
+def test_a_test_call_has_the_same_system_and_user_strings_as_build_for_the_same_text(
+    kind: rb.Kind,
+) -> None:
+    the_prompt = prompt()
+    lines = a_label_file_note().lines
+    trec_note = sentences.NumberedNote("trec-20211", lines, sentences.NUMBERING_NLTK)
+    trial = a_trial()
+    from_build = rb.build(
+        patient_id="trec-20211",
+        nct_id="NCT00000001",
+        trial=trial,
+        kind=kind,
+        note=trec_note,
+        prompt=the_prompt,
+        trec_ids=frozenset({"trec-20211"}),
+    )
+    from_build_test = rb.build_test(
+        patient_id="sigir-1",
+        nct_id="NCT00000001",
+        trial=trial,
+        kind=kind,
+        note=a_label_file_note(),
+        prompt=the_prompt,
+        test_ids=frozenset({"sigir-1"}),
+    )
+    assert from_build_test.system == from_build.system
+    assert from_build_test.user == from_build.user
+    assert from_build_test.criterion_count == from_build.criterion_count
+
+
+def test_both_public_builders_go_through_the_one_private_function(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seen: list[str] = []
+    real = rb._build
+
+    def spy(**arguments: Any) -> rb.MatchingCall:
+        seen.append(arguments["patient_id"])
+        return real(**arguments)
+
+    monkeypatch.setattr(rb, "_build", spy)
+    rb.build(
+        patient_id="trec-20211",
+        nct_id="NCT00000001",
+        trial=a_trial(),
+        kind="inclusion",
+        note=sentences.NumberedNote("trec-20211", ("0. x",), sentences.NUMBERING_NLTK),
+        prompt=prompt(),
+        trec_ids=frozenset({"trec-20211"}),
+    )
+    rb.build_test(
+        patient_id="sigir-1",
+        nct_id="NCT00000001",
+        trial=a_trial(),
+        kind="inclusion",
+        note=a_label_file_note(),
+        prompt=prompt(),
+        test_ids=frozenset({"sigir-1"}),
+    )
+    assert seen == ["trec-20211", "sigir-1"]
+
+
+def test_build_still_refuses_a_test_patient_even_with_a_label_file_note() -> None:
+    with pytest.raises(rb.Refused, match="not a TREC 2021 patient"):
+        rb.build(
+            patient_id="sigir-1",
+            nct_id="NCT00000001",
+            trial=a_trial(),
+            kind="inclusion",
+            note=a_label_file_note(),
+            prompt=prompt(),
+            trec_ids=frozenset({"trec-20211"}),
+        )

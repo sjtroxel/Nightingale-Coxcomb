@@ -1,4 +1,4 @@
-"""``python -m nightingale_coxcomb.testset extract-trials | check-trials``: the SIGIR file's missing trials.
+"""``python -m nightingale_coxcomb.testset extract-trials | check-trials | build | check``: the test set.
 
 - ``extract-trials``: find the label pairs the SIGIR file lacks, read the trials absent from the whole file
   out of ``trial_info.json``, and write ``benchmark/testset/trials-from-trial-info-v1.json`` once (it
@@ -6,9 +6,18 @@
 - ``check-trials``: prove the committed extract equals ``trial_info.json``: every slice's bytes and
   SHA-256, every record, and the source hash.
 
-Both read ``trial_info.json`` through ``fetch.read_verified``, so it must be present and match the manifest
-(``fetch --only nih-trial-info`` puts it there; it is 1.17 GB and on request). They print counts, IDs,
-offsets, lengths and hashes, never a note, a criterion or a trial's text.
+- ``build`` (``make testset``): build the 210 calls and write ``benchmark/testset/testset-v1.jsonl`` and
+  ``testset-v1.toml`` once (it refuses to overwrite either, before writing anything).
+- ``check`` (``make testset-check``): rebuild both in memory and compare them byte for byte with the committed
+  ones, naming the file and the first differing line number. ``check --with-trial-info`` also runs
+  ``check-trials``' work (the extract against ``trial_info.json``): Phase 2 §13 item 1's proof, run once
+  locally, never in CI.
+
+``extract-trials`` and ``check-trials`` read ``trial_info.json`` through ``fetch.read_verified``, so it must
+be present and match the manifest (``fetch --only nih-trial-info`` puts it there; it is 1.17 GB and on
+request); ``build`` and ``check`` never read it. All four print counts, IDs, offsets, lengths, sizes and
+hashes, never a
+note, a criterion, a trial's text or a line of the test set.
 
 Exit codes, as ``fetch.py``'s: 0 done or every check passed; 1 a check failed (or a trial is not in the file);
 2 it could not run (an input missing or changed, the extract already there).
@@ -22,7 +31,10 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from nightingale_coxcomb import fetch
-from nightingale_coxcomb.testset import criteria
+from nightingale_coxcomb.instrument import request_builder as rb
+from nightingale_coxcomb.instrument.sentences import NumberingError
+from nightingale_coxcomb.testset import build as builder
+from nightingale_coxcomb.testset import criteria, notes
 from nightingale_coxcomb.testset.extract import (
     EXTRACT_PATH,
     TRIAL_INFO_ID,
@@ -94,26 +106,71 @@ def _check_trials(manifest: Path, raw: Path, target: Path) -> int:
     return EXIT_OK
 
 
+def _build(manifest: Path, raw: Path, extract: Path, directory: Path) -> int:
+    built = builder.write(builder.load_inputs(manifest, raw, extract), directory)
+    for line in builder.summary(built):
+        print(f"build: {line}")
+    print(f"build: wrote {directory / builder.JSONL_NAME} and {directory / builder.TOML_NAME}")
+    return EXIT_OK
+
+
+def _check(manifest: Path, raw: Path, extract: Path, directory: Path) -> int:
+    built = builder.check(builder.load_inputs(manifest, raw, extract), directory)
+    for line in builder.summary(built):
+        print(f"check: {line}")
+    print(
+        f"check: {directory / builder.JSONL_NAME} and {directory / builder.TOML_NAME} equal the rebuild"
+    )
+    return EXIT_OK
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m nightingale_coxcomb.testset",
-        description="Extract, and check, the trials the SIGIR file lacks, from NIH's trial_info.json.",
+        description="Build and check the test set; extract and check the trials the SIGIR file lacks.",
     )
-    parser.add_argument("mode", choices=["extract-trials", "check-trials"])
+    parser.add_argument("mode", choices=["extract-trials", "check-trials", "build", "check"])
     parser.add_argument("--manifest", type=Path, default=fetch.MANIFEST)
     parser.add_argument("--raw", type=Path, default=fetch.RAW)
     parser.add_argument("--extract", type=Path, default=EXTRACT_PATH)
+    parser.add_argument(
+        "--out", type=Path, default=builder.TESTSET_DIR, help="build and check only"
+    )
+    parser.add_argument(
+        "--with-trial-info",
+        action="store_true",
+        help="check only: also prove the extract against trial_info.json (1.17 GB, never in CI)",
+    )
     args = parser.parse_args(argv)
-    run = _extract_trials if args.mode == "extract-trials" else _check_trials
+    if args.with_trial_info and args.mode != "check":
+        parser.error("--with-trial-info is for `check` only")
     try:
+        if args.mode == "build":
+            return _build(args.manifest, args.raw, args.extract, args.out)
+        if args.mode == "check":
+            code = _check(args.manifest, args.raw, args.extract, args.out)
+            if args.with_trial_info:
+                code = max(code, _check_trials(args.manifest, args.raw, args.extract))
+            return code
+        run = _extract_trials if args.mode == "extract-trials" else _check_trials
         return run(args.manifest, args.raw, args.extract)
     except fetch.CheckFailed as error:
         # The input is missing or is not the pinned file; the message names the command that fetches it.
         print(f"{args.mode} COULD NOT RUN: {error}", file=sys.stderr)
         return EXIT_ERROR
-    except (fetch.ManifestError, criteria.CriteriaFileError, SigirFileError) as error:
+    except (
+        fetch.ManifestError,
+        criteria.CriteriaFileError,
+        notes.NotesFileError,
+        SigirFileError,
+        builder.NotRunnable,
+    ) as error:
         print(f"{args.mode} COULD NOT RUN: {error}", file=sys.stderr)
         return EXIT_ERROR
+    except (builder.BuilderError, NumberingError, rb.Refused) as error:
+        # The inputs do not make a test set, or a committed file differs: a failed check. Never text.
+        print(f"{args.mode} FAILED: {error}", file=sys.stderr)
+        return EXIT_FAILED
     except (ExtractError, TrialInfoError) as error:
         print(f"{args.mode} FAILED: {error}", file=sys.stderr)
         return EXIT_FAILED

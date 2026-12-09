@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check wording-check keys root-check ledger-check runs-check manifest-check web-check deploy-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check testset testset-check wording-check keys root-check ledger-check runs-check manifest-check web-check deploy-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -42,6 +42,13 @@ score: ## Re-score NIH's saved GPT-4 answers and write the two committed result 
 
 score-check: ## The committed result files equal what the scorer produces, byte for byte (inside check; CI runs it)
 	@$(PY).score check
+
+# Write-once: refuses to overwrite either file (a change is testset-v2). Sends nothing to any model.
+testset: ## Build the test set once: benchmark/testset/testset-v1.jsonl and .toml (refuses to overwrite)
+	@$(PY).testset build
+
+testset-check: ## The committed test set equals what the builder makes, byte for byte (inside check; CI runs it)
+	@$(PY).testset check
 
 wording-check: ## No never word (planning/06 4.1) in the site's own words, web/src/copy.json (inside check; CI runs it)
 	@$(PY).wording check
@@ -83,7 +90,7 @@ doctor: ## Check the hooks are installed; report Ollama's version (never a failu
 
 # CI never has the hooks, so `doctor` is skipped there BY NAME, and says so (scope doc, decision 2).
 # Everything else is identical, so a green local `make check` predicts a green check on GitHub.
-check: lint typecheck test score-check wording-check keys root-check ledger-check runs-check manifest-check web-check ## Everything CI runs, plus doctor when not in CI
+check: lint typecheck test score-check testset-check wording-check keys root-check ledger-check runs-check manifest-check web-check ## Everything CI runs, plus doctor when not in CI
 ifdef CI
 	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
 else

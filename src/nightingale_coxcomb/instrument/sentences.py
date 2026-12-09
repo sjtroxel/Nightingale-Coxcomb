@@ -10,12 +10,14 @@ nltk's loader decodes them, and ``tests/test_sentences.py`` checks the output ag
 own loop on every TREC 2021 note.
 
 The request builder takes the numbered sentences as input and never numbers them itself (Phase 1 scope doc
-amendment item 1): Phase 2 numbers the test notes as the label file does.
+amendment item 1): Phase 2 numbers the test notes as the label file does. ``from_label_file`` (added
+2026-12-09, Phase 2 step 2) reads that numbering and never makes one.
 """
 
 from __future__ import annotations
 
 import io
+import re
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -28,8 +30,11 @@ from nightingale_coxcomb import fetch
 PUNKT_ID = "nltk-punkt-tab"
 LANGUAGE_DIR = "punkt_tab/english/"
 
-# How a note's sentences were numbered; recorded with every request. Phase 2 adds the label file's.
+# How a note's sentences were numbered; recorded with every request.
 NUMBERING_NLTK = "nltk-punkt-tab"
+# Added 2026-12-09 (Phase 2 step 2): the SIGIR test notes come numbered, a sentence a line, in the label
+# file; the build reads that numbering as it is (``from_label_file``) and never makes its own.
+NUMBERING_LABEL_FILE = "label-file"
 
 
 @dataclass(frozen=True)
@@ -91,3 +96,45 @@ def number_trec_note(patient_id: str, note: str, consent: str, splitter: Splitte
         tuple(f"{index}. {sentence}" for index, sentence in enumerate(sentences)),
         NUMBERING_NLTK,
     )
+
+
+class NumberingError(ValueError):
+    """A label-file note is not ``0. ...``, ``1. ...`` and so on, ending with the consent sentence.
+
+    The message names the patient and the line's position, never the note's words.
+    """
+
+
+# A line is its number (decimal, no leading zero), a full stop, one space, then a non-empty sentence.
+_NUMBERED_LINE = re.compile(r"(0|[1-9][0-9]*)\. (.+)", re.DOTALL)
+
+
+def from_label_file(patient_id: str, note: str, consent: str) -> NumberedNote:
+    """The label file's own numbering, read and checked, never made (Phase 2 IMPLEMENTATION doc §6.1).
+
+    The note is split on ``"\\n"``. Every line must be ``<n>. <text>``, ``n`` running 0, 1, 2 and on with no
+    gap, written in decimal with no leading zero, and ``<text>`` non-empty; the last line's text must equal
+    ``consent`` exactly (the label file's notes already end with it, so it is never appended). Any other note
+    raises ``NumberingError`` naming the patient and the line, never the text. The result's ``text`` equals
+    ``note`` exactly: no trailing newline, nothing stripped.
+    """
+    lines = note.split("\n")
+    last_text = ""
+    for position, line in enumerate(lines):
+        where = f"patient {patient_id}, line {position}"
+        found = _NUMBERED_LINE.fullmatch(line)
+        if found is None:
+            raise NumberingError(
+                f"{where}: not `<n>. <text>` with a number and a non-empty sentence"
+            )
+        if found.group(1) != str(position):
+            raise NumberingError(f"{where}: the number is not {position}")
+        last_text = found.group(2)
+    if last_text != consent:
+        raise NumberingError(
+            f"patient {patient_id}, line {len(lines) - 1}: the last sentence is not the consent sentence"
+        )
+    numbered = NumberedNote(patient_id, tuple(lines), NUMBERING_LABEL_FILE)
+    if numbered.text != note:
+        raise NumberingError(f"patient {patient_id}: the lines do not join back to the note")
+    return numbered

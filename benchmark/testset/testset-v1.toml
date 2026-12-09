@@ -1,0 +1,41 @@
+# The test set's record: what the build read and what it made (Phase 2 IMPLEMENTATION doc §6.2).
+# Written once by `make testset`; `make testset-check` rebuilds it and compares byte for byte.
+# Write-once: a change is testset-v2 and a bump of builder_version, never an edit of this file.
+
+version = 1
+builder_version = 1
+
+[inputs]
+label_file_sha256 = "14c547184fac9b013cd17441fd028845b40150c76b022e58334f5494077e5234"
+sigir_trials_sha256 = "8516049da9f4663b1288086532cc885da232532bd2e081a2b70f54fb035ddb81"
+trial_extract_sha256 = "4a7e6e8722a594d9031e0e198836ba47d73ed304edddf16f9fdb0061c44f604f"
+prompt_version = "matching-v1"
+prompt_sha256 = "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59"
+
+[calls]
+count = 210
+criteria_shown = 1094
+largest_criterion_count = 29
+largest_criterion_request_ids = [
+  "sigir-201520__NCT00880347__exc",
+]
+zero_criteria = [
+  "sigir-201519__NCT00806091__exc",
+  "sigir-201519__NCT02213809__exc",
+]
+nctid_added = [
+  "NCT00373048",
+  "NCT00497471",
+  "NCT01139632",
+]
+
+[calls.by_trial_source]
+"sigir-retrieved-trials" = 202
+"sigir-retrieved-trials (another patient's list)" = 2
+"trial-info" = 6
+
+[file]
+name = "testset-v1.jsonl"
+bytes = 1008624
+lines = 210
+sha256 = "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"

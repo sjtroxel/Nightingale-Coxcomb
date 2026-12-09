@@ -21,6 +21,7 @@ import pytest
 from nightingale_coxcomb import fetch
 from nightingale_coxcomb.instrument import sentences
 from nightingale_coxcomb.instrument.request_builder import load_prompt
+from nightingale_coxcomb.testset import notes as real_notes
 from tests import inputs
 
 
@@ -126,3 +127,96 @@ def test_the_loop_extractor_reads_nihs_four_lines() -> None:
     assert "sents = sent_tokenize(patient)" in text
     assert "sents.append(" in text
     assert "sents = [f'{idx}. {sent}' for idx, sent in enumerate(sents)]" in text
+
+
+# --- the label file's numbering: read, checked, never made (Phase 2 step 2) -----------------------------
+
+CONSENT = "Zebra consent sentence."
+GOOD_NOTE = f"0. A quokka coughs.\n1. It is tired.\n2. {CONSENT}"
+# Nonsense words that appear in no error message's template: a message that holds one has quoted the note.
+NOTE_WORDS = ("quokka", "coughs", "tired", "Zebra")
+
+
+def test_a_good_label_file_note_round_trips() -> None:
+    note = sentences.from_label_file("sigir-1", GOOD_NOTE, CONSENT)
+    assert note.lines == ("0. A quokka coughs.", "1. It is tired.", f"2. {CONSENT}")
+    assert note.text == GOOD_NOTE
+    assert note.patient_id == "sigir-1"
+    assert note.numbering == sentences.NUMBERING_LABEL_FILE == "label-file"
+
+
+def test_a_note_of_only_the_consent_sentence_is_good() -> None:
+    assert sentences.from_label_file("sigir-1", f"0. {CONSENT}", CONSENT).text == f"0. {CONSENT}"
+
+
+def test_a_note_with_ten_or_more_sentences_numbers_in_decimal() -> None:
+    lines = [f"{n}. s{n}" for n in range(11)] + [f"11. {CONSENT}"]
+    note = sentences.from_label_file("sigir-1", "\n".join(lines), CONSENT)
+    assert len(note.lines) == 12
+
+
+BAD_NOTES = {
+    "a gap": f"0. A quokka coughs.\n2. {CONSENT}",
+    "a start at 1": f"1. A quokka coughs.\n2. {CONSENT}",
+    "a leading zero": f"0. A quokka coughs.\n01. {CONSENT}",
+    "a zero-padded start": f"00. A quokka coughs.\n1. {CONSENT}",
+    "a line with no number": f"0. A quokka coughs.\nIt is tired.\n2. {CONSENT}",
+    "no full stop": f"0 A quokka coughs.\n1. {CONSENT}",
+    "no space after the full stop": f"0.A quokka coughs.\n1. {CONSENT}",
+    "an empty sentence": f"0. A quokka coughs.\n1. \n2. {CONSENT}",
+    "a sentence-less line": f"0. A quokka coughs.\n1.\n2. {CONSENT}",
+    "a last line that is not the consent": "0. A quokka coughs.\n1. It is tired.",
+    "a consent that differs by one character": f"0. A quokka coughs.\n1. {CONSENT[:-1]}",
+    "a trailing newline": GOOD_NOTE + "\n",
+    "a blank line between": f"0. A quokka coughs.\n\n1. {CONSENT}",
+    "an empty note": "",
+    "a non-decimal number": f"0. A quokka coughs.\n{chr(0x661)}. {CONSENT}",
+}
+
+
+@pytest.mark.parametrize("name", list(BAD_NOTES))
+def test_a_note_the_label_file_does_not_number_so_is_refused_without_quoting_it(name: str) -> None:
+    with pytest.raises(sentences.NumberingError, match=r"^patient sigir-7") as raised:
+        sentences.from_label_file("sigir-7", BAD_NOTES[name], CONSENT)
+    message = str(raised.value)
+    assert not [word for word in NOTE_WORDS if word in message], "the error quotes the note"
+
+
+def test_the_error_names_the_line_and_is_a_value_error() -> None:
+    with pytest.raises(sentences.NumberingError, match="line 1:"):
+        sentences.from_label_file("sigir-7", BAD_NOTES["a gap"], CONSENT)
+    assert issubclass(sentences.NumberingError, ValueError)
+
+
+def test_every_real_label_file_note_is_numbered_and_agrees_with_punkt() -> None:
+    """53 of 53 notes pass; for the 52 that `queries.jsonl` has, the pinned Punkt gives the same lines.
+
+    This records Phase 2 §6.3's Punkt agreement. It reads the test patients' notes and never prints one: a
+    disagreement is reported by patient ID only.
+    """
+    inputs.require("hf-criterion-labels", "sigir-queries", "nltk-punkt-tab")
+    consent = load_prompt(prompts=inputs.ROOT / "benchmark/prompts").consent
+    notes = real_notes.load_notes(inputs.MANIFEST, inputs.RAW).by_patient
+    assert len(notes) == 53
+    numbered = {
+        patient: sentences.from_label_file(patient, note, consent)
+        for patient, note in notes.items()
+    }
+    assert all(n.numbering == sentences.NUMBERING_LABEL_FILE for n in numbered.values())
+
+    queries, _ = fetch.read_verified("sigir-queries", inputs.MANIFEST, inputs.RAW)
+    texts = {
+        row["_id"]: row["text"]
+        for row in (json.loads(line) for line in queries.decode("utf-8").splitlines() if line)
+    }
+    splitter = sentences.load_splitter(inputs.MANIFEST, inputs.RAW)
+    shared = sorted(set(notes) & set(texts))
+    disagree = [
+        patient
+        for patient in shared
+        if sentences.number_trec_note(patient, texts[patient], consent, splitter).lines
+        != numbered[patient].lines
+    ]
+    assert disagree == []
+    assert len(shared) == 52
+    assert len(set(notes) - set(texts)) == 1

@@ -2,7 +2,30 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-09 ~12:30 PM (PHASE 2 STEP 1 BUILT AND REVIEWED)
+## START HERE — where things stood, 2026-12-09 ~1:00 PM (STEP 2 BUILT AND REVIEWED; HIS C2 NEXT)
+
+> **Phase 2 step 2, the test-set builder, is built (Sonnet) and reviewed (Opus), uncommitted; `make check` green
+> (2,030 passed).** `benchmark/testset/testset-v1.jsonl` (1,008,624 bytes, 210 lines, SHA-256 `f0dd0e1e...bc31adc7`) and
+> `testset-v1.toml` are written once; `make testset-check` rebuilds them byte for byte in 0.4 s and is in `make check`.
+> **Every count equals the pre-measurement** (210 calls; 202 / 2 / 6 by source; 1,094 criteria shown; 29 the most; 2
+> with none); the Punkt agreement is 52 of 52, `sigir-201426` the one patient from the label file alone. The size
+> pre-estimate (~1,013,896) was Opus's mismeasure, not the file's. The two result files carry two new instrument hash
+> lines (`make score`), no figure changed. The as-built record is the IMPLEMENTATION doc's §14a. **Next: his commit
+> C2, then its CI read, then step 3a** (the alignment review sheet). About five days ahead.
+
+## 2026-12-09 ~12:55 PM — step 1 committed; step 2 handed to Sonnet (the START HERE block as it stood)
+
+> **Step 1 is committed (`82c7863`, C1) and CI is green** (run 48375496956). **Step 2, the test-set builder, is handed
+> to Sonnet** from `scratch/p2-s2-testset-builder-prompt.md` (gitignored): `sentences.from_label_file`,
+> `request_builder.build_test` (one private `_build` behind both guards), `testset/build.py`, `testset-v1.jsonl` and
+> `.toml`, `make testset` and `make testset-check` (in `make check`). **Measured by Opus first, counts only:** 210 calls
+> (202 own SIGIR list, 2 another patient's, 6 the extract), 1,094 criteria shown, 29 the most, 2 with none; **the JSONL
+> is about 990 KB, under the large-file hook's 1,024 KB with about 3% to spare** (a bigger v2 would need a dated
+> exclusion). Two choices in the prompt, his to overrule: the Punkt agreement (52 of 52) is recorded by a local test and
+> the as-built entry, not the TOML (CI fetches neither Punkt nor `queries.jsonl`); the TOML records a `builder_version`
+> constant, not the package version. **Next: Sonnet builds; Opus reviews; his C2.** About five days ahead.
+
+## 2026-12-09 ~12:30 PM — Phase 2 step 1 built and reviewed (the START HERE block as it stood)
 
 > **Phase 2 step 1 is built (Sonnet) and reviewed (Opus), uncommitted; `make check` green.** `fetch.py` has the
 > pinless `nih-ftp` source and `on_request` files; `testset/` holds the SIGIR loader, the `trial_info.json` reader, the

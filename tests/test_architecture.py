@@ -429,6 +429,27 @@ def test_the_run_scan_sees_the_run_package() -> None:
     assert any(path.name == "backends.py" for path in runs)
 
 
+# Added 2026-12-09 (Phase 2 step 2): build_test is the test-set builder's door onto the test patients
+# (instrument/request_builder.py), so nothing else may name it: the runner, the scorer and the rest of the
+# instrument have no way to build a test call.
+BUILD_TEST_ALLOWED = {"instrument/request_builder.py", "testset/build.py"}
+
+
+def test_only_the_test_set_builder_names_build_test() -> None:
+    offenders = [
+        path.relative_to(PACKAGE).as_posix()
+        for path in _modules()
+        if path.relative_to(PACKAGE).as_posix() not in BUILD_TEST_ALLOWED
+        and "build_test" in path.read_text(encoding="utf-8")
+    ]
+    assert not offenders, f"build_test is named outside {sorted(BUILD_TEST_ALLOWED)}: {offenders}"
+
+
+def test_the_build_test_rule_is_not_vacuous() -> None:
+    for name in BUILD_TEST_ALLOWED:
+        assert "build_test" in (PACKAGE / name).read_text(encoding="utf-8"), name
+
+
 def test_only_the_label_reader_names_an_answer_column() -> None:
     offenders = [
         f"{path.relative_to(PACKAGE).as_posix()}: {name}"
