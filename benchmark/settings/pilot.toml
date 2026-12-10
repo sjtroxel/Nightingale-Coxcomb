@@ -1,0 +1,40 @@
+# Drawn by `pick-pilot` on 2026-12-10: the pilot's 5 TREC 2021 calls (Phase 2.5 IMPLEMENTATION
+# doc §5.1, D1). Written once, never redrawn: `pick-pilot` refuses when this file exists.
+#
+# The rule: the fixed call is the TREC call with the most criteria at or below the test set's largest
+# (29), ties to the lowest request ID. random.Random(20261210) then draws 4 distinct
+# positions over every other TREC 2021 call with 1 to that many criteria, sorted by request ID, by the same
+# position loop as the skeleton's and the bake-off's draws. The 4 are listed in draw order, the fixed call last.
+# The same 5 calls go to all three arms at both effort levels.
+
+# The template: `pilot-submit` and `pilot-collect` replace the model (per arm) and the effort (per level) in
+# memory, so each run's run.json and every reply's provenance carry what was sent. max_tokens is the pilot's.
+[anthropic]
+model = "claude-haiku-5-5"
+effort = "medium"
+max_tokens = 7500
+
+# The settings model requires this section; the pilot never reads it (it sends nothing to Ollama).
+[ollama]
+host = "http://localhost:11434"
+model = "qwen3.5:4b"
+num_ctx = 16384
+num_predict = 4096
+seed = 20261207
+top_k = 20
+top_p = 0.95
+presence_penalty = 0.0
+think = false
+
+[pilot]
+seed = 20261210
+fixed_call = "trec-202111__NCT00625846__exc"
+test_set_largest = 29
+max_tokens = 7500
+calls = [
+  "trec-202175__NCT04023201__inc",  # 2 criteria
+  "trec-202153__NCT01130181__inc",  # 4 criteria
+  "trec-202131__NCT04461678__inc",  # 2 criteria
+  "trec-202146__NCT04630145__exc",  # 5 criteria
+  "trec-202111__NCT00625846__exc",  # 29 criteria
+]

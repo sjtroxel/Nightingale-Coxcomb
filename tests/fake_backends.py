@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Callable
+from datetime import UTC, datetime
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, cast
@@ -132,6 +133,10 @@ class FakeBatches:
         self.result_items: list[MessageBatchIndividualResponse] = []
         self.retrieved = 0
         self.next_id = 1
+        # The Batch object's own times (Phase 2.5, finding 8): the SDK gives datetimes; `ended_at` is None
+        # until the Batch has ended. A test sets either to a string, a naive datetime or None.
+        self.created_at: Any = datetime(2026, 12, 10, 14, 0, 5, tzinfo=UTC)
+        self.ended_at: Any = datetime(2026, 12, 10, 14, 7, 35, tzinfo=UTC)
 
     def create(self, *, requests: list[dict[str, Any]]) -> SimpleNamespace:
         self.created.append(requests)
@@ -142,7 +147,13 @@ class FakeBatches:
     def retrieve(self, batch_id: str) -> SimpleNamespace:
         self.retrieved += 1
         counts = SimpleNamespace(processing=2, succeeded=0, errored=0, expired=0, canceled=0)
-        return SimpleNamespace(id=batch_id, processing_status=self.status, request_counts=counts)
+        return SimpleNamespace(
+            id=batch_id,
+            processing_status=self.status,
+            request_counts=counts,
+            created_at=self.created_at,
+            ended_at=self.ended_at if self.status == "ended" else None,
+        )
 
     def results(self, batch_id: str) -> list[MessageBatchIndividualResponse]:
         return list(self.result_items)

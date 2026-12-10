@@ -5,7 +5,8 @@
 # `date_read` is more than 30 days before today: re-read the page, change the figures and the date, and say what
 # changed in the commit.
 #
-# Claude Haiku 5.5 only. Phase 2.5 adds the other two models, each from the same page on its own date.
+# All three Claude arms are priced here: Haiku 5.5 (read 2026-12-07, confirmed unchanged 2026-12-10), and Sonnet 5.5
+# and Opus 5.5 (added in Phase 2.5, read 2026-12-10 from the same page). The file has one `date_read` for all three.
 #
 # Haiku 5.5 is priced by prompt length: a request whose prompt is over 100,000 tokens pays higher prices (the
 # page, "Long context pricing"). The prices below are for prompts up to `max_prompt_tokens`; the runner refuses
@@ -13,7 +14,7 @@
 # 5,800 tokens.)
 
 source_url = "https://platform.claude.com/docs/en/about-claude/pricing"
-date_read = "2026-12-07"
+date_read = "2026-12-10"
 
 [models."claude-haiku-5-5"]
 max_prompt_tokens = 100000
@@ -25,3 +26,29 @@ output = "0.50"
 [models."claude-haiku-5-5".batch]
 input = "0.05"
 output = "0.25"
+
+# Sonnet 5.5 and Opus 5.5 have no prompt-length tier: the page says "Claude 4.6 and later models (except Claude Haiku
+# 5.5) ... include the full 1M token context window at standard pricing", so `max_prompt_tokens` below is the context
+# window (1,000,000), not a price boundary. Read 2026-12-10.
+
+[models."claude-sonnet-5-5"]
+max_prompt_tokens = 1000000
+
+[models."claude-sonnet-5-5".standard]
+input = "2"
+output = "10"
+
+[models."claude-sonnet-5-5".batch]
+input = "1"
+output = "5"
+
+[models."claude-opus-5-5"]
+max_prompt_tokens = 1000000
+
+[models."claude-opus-5-5".standard]
+input = "4"
+output = "20"
+
+[models."claude-opus-5-5".batch]
+input = "2"
+output = "10"

@@ -28,6 +28,19 @@
 > printed worst case, the typed yes and the refusal to save an empty reply built in, so Phase 7's pre-launch review
 > reuses it unchanged with the rest of line 7 (Phase 7 decision 3).
 >
+> **Amended 2026-12-10 (his, IMPLEMENTATION doc D1-D6, all as recommended; its §3):** **(A1, D1)** the pilot's fixed
+> call is the TREC call with the most criteria **at or below the test set's largest (29)**, ties to the lowest request
+> ID, `trec-202111__NCT00625846__exc`, not the 141-criterion call finding 3 and decision 3 (a) name, which would be cut
+> off on every arm. **(A2, D2)** decision 1's projection scales to the test set: input counted exactly, thinking per
+> call, visible output per criterion (pooled) × the test set's 1,094 criteria, × 1.5; the unscaled figure is printed
+> beside it. **(A3, D3)** Delivers 2: **six Batches, one per arm and level**, not one per arm, in the fixed order, each
+> after the previous one's charge is in the ledger, enforced in code. **(A4, D4)** decision 3's `max_tokens`: 1.5 ×
+> max(the largest thinking at the chosen level + the largest visible reply to the 29-criterion call, the largest total
+> output), up to the next 500, not a per-criterion maximum × 29. **(A5, D5)** the extra Haiku runs by a rule: four if
+> line 2's projection with them stays at or under $13.00, else one, else none; his confirmation recorded. **(A6)**
+> finding 5 is closed (the usage object reports `thinking_tokens`); the frozen set adds `score.py`, `fetch.py` and the
+> inputs manifest. The reviewer (D6) is `google/gemini-4-carbon`.
+>
 > **Phase 2.5 is the second half of `planning/05`'s Phase 2.** Its IMPLEMENTATION doc is written and approved
 > immediately before it is built.
 

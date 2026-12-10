@@ -26,7 +26,8 @@ from tests.runs import a_call, anthropic_message, provenance, reply_record
 ROOT = Path(__file__).resolve().parents[1]
 HEADER = "date,kind,provider,line,amount_usd,source,note"
 TODAY = date(2026, 12, 8)
-PRICES = pricing.load_prices(ROOT / pricing.PRICES, today=TODAY)
+# The real price file was read 2026-12-10 (Phase 2.5), after this module's TODAY: loaded as of its own day.
+PRICES = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 10))
 MODEL = "claude-haiku-5-5"
 YES_PROMPT = "Type yes to spend: "
 BALANCE_PROMPT = "Prepaid credit balance now: $"
@@ -39,9 +40,7 @@ ROOMY = (OPENROUTER, BALANCE, MONTH)
 
 # One request: 1,000 counted input tokens and the settings' max_tokens of 8,000.
 ONE = [spend.Counted("r1", 1000, 8000)]
-# Its figures at the standard price: expected (1000 x 0.10 + 4000 x 0.50) / 1e6; worst
-# ((1000 x 1.05 + 100) x 0.10 + 8000 x 0.50) / 1e6.
-ONE_EXPECTED = Decimal("0.0021")
+# Its worst case at the standard price: ((1000 x 1.05 + 100) x 0.10 + 8000 x 0.50) / 1e6.
 ONE_WORST = Decimal("0.004115")
 
 
@@ -77,6 +76,7 @@ def authorize(
     today: date = TODAY,
     mode: pricing.Mode = "standard",
     ask: Any = None,
+    line: str = "1",
 ) -> Run:
     run = Run(write_ledger(tmp_path, *rows))
     answers = iter(typed)
@@ -95,6 +95,7 @@ def authorize(
         ask=ask or default_ask,
         say=run.said.append,
         label="test run",
+        line=line,
     )
     return run
 
@@ -119,6 +120,7 @@ def refused(tmp_path: Path, rows: Sequence[str], **kwargs: Any) -> tuple[Run, st
             ask=ask,
             say=run.said.append,
             label="test run",
+            line=kwargs.pop("line", "1"),
         )
     return run, str(caught.value)
 
@@ -155,22 +157,19 @@ def test_an_environment_without_them_passes() -> None:
 # --- the arithmetic --------------------------------------------------------------------
 
 
-def test_the_expected_cost_and_the_worst_case_of_one_request() -> None:
+def test_the_worst_case_of_one_request() -> None:
     rates = PRICES.rates(MODEL, "standard")
-    assert spend.expected_cost(ONE, rates) == ONE_EXPECTED
     assert spend.worst_case(ONE, rates) == ONE_WORST
 
 
 def test_the_batch_price_halves_both() -> None:
     rates = PRICES.rates(MODEL, "batch")
-    assert spend.expected_cost(ONE, rates) == ONE_EXPECTED / 2
     assert spend.worst_case(ONE, rates) == ONE_WORST / 2
 
 
 def test_the_figures_add_across_requests() -> None:
     rates = PRICES.rates(MODEL, "standard")
     three = [spend.Counted(f"r{n}", 1000, 8000) for n in range(3)]
-    assert spend.expected_cost(three, rates) == ONE_EXPECTED * 3
     assert spend.worst_case(three, rates) == ONE_WORST * 3
 
 
@@ -330,20 +329,21 @@ def test_everything_passes_and_is_printed_before_the_yes_is_asked(tmp_path: Path
     run = authorize(tmp_path)
     assert run.asked == [YES_PROMPT]
     assert run.figures is not None
-    assert (run.figures.expected, run.figures.worst) == (ONE_EXPECTED, ONE_WORST)
+    assert (run.figures.line, run.figures.worst) == ("1", ONE_WORST)
     screen = run.screen
     for expected in (
         f"Requests: 1 to {MODEL}, by the standard API",
         "Prices: $0.10 in, $0.50 out, per million tokens",
-        "2026-12-07 from https://platform.claude.com/docs/en/about-claude/pricing",
-        "Assumption: each reply is 4,000 output tokens (there is no pilot to measure it from)",
-        "Expected cost  $0.0021   line 1's room $1.2500",
+        "2026-12-10 from https://platform.claude.com/docs/en/about-claude/pricing",
+        "Line 1's check is the true worst case",
         "Worst case     $0.0041",
+        "Line 1's room $1.2500",
         "computed balance          $10.8500  (reading of 2026-12-05 less $0.0000 charged since)",
         "workspace's room          $19.0000  (limit $19.0000 less $0.0000 charged in the last 31 days)",
         "organization's room       $15.0000  (limit $20.0000 less $5.0000 read 2026-12-07",
     ):
         assert expected in screen, expected
+    assert "Expected cost" not in screen and "4,000 output tokens" not in screen
 
 
 def test_a_batch_says_so_and_prints_the_batch_price(tmp_path: Path) -> None:
@@ -382,7 +382,7 @@ def test_a_model_the_price_file_does_not_name_is_refused(tmp_path: Path) -> None
     with pytest.raises(pricing.PriceError):
         spend.authorize(
             counted=ONE,
-            model="claude-opus-5-5",
+            model="claude-nonesuch-9",
             mode="standard",
             prices=PRICES,
             ledger_path=write_ledger(tmp_path, *ROOMY),
@@ -390,28 +390,64 @@ def test_a_model_the_price_file_does_not_name_is_refused(tmp_path: Path) -> None
             ask=lambda _p: "yes",
             say=lambda _l: None,
             label="x",
+            line="1",
         )
 
 
 # --- the refusals: each one says which, by how much, and asks for no yes -----------------
 
 
-def test_the_expected_cost_over_line_1s_room_is_refused(tmp_path: Path) -> None:
-    rows = (OPENROUTER, "2026-12-03,charge,anthropic,1,1.249,runner,nearly the cap", BALANCE, MONTH)
+def test_the_worst_case_over_line_1s_room_is_refused_though_an_expected_cost_would_fit(
+    tmp_path: Path,
+) -> None:
+    """Line 1's room is $0.0040: the worst case ($0.004115) is over it by $0.0001, while the old expected cost
+    ($0.0021, 4,000 output tokens assumed) would have fitted."""
+    rows = (OPENROUTER, "2026-12-03,charge,anthropic,1,1.246,runner,room is 0.004", BALANCE, MONTH)
     run, message = refused(tmp_path, rows)
-    assert "the expected cost $0.0021 is over line 1's room $0.0010 by $0.0011" in message
+    assert "the worst case $0.0041 is over line 1's room $0.0040 by $0.0001" in message
     assert "nothing was sent" in message
     assert YES_PROMPT not in run.asked
 
 
-def test_the_expected_cost_exactly_at_the_room_passes(tmp_path: Path) -> None:
+def test_the_worst_case_exactly_at_line_1s_room_passes(tmp_path: Path) -> None:
     rows = (
         OPENROUTER,
-        "2026-12-03,charge,anthropic,1,1.2479,runner,room is 0.0021",
+        "2026-12-03,charge,anthropic,1,1.245885,runner,room is exactly the worst case",
         BALANCE,
         MONTH,
     )
-    assert authorize(tmp_path, rows).asked == [YES_PROMPT]
+    run = authorize(tmp_path, rows)
+    assert run.asked == [YES_PROMPT]
+    assert run.figures is not None and run.figures.line_room == run.figures.worst == ONE_WORST
+
+
+@pytest.mark.parametrize("line", ["2", "0", "7", "", "one"])
+def test_any_line_but_1_is_refused_before_the_ledger_is_read(tmp_path: Path, line: str) -> None:
+    path = tmp_path / "does-not-exist.csv"  # never read: the refusal comes first
+    with pytest.raises(spend.SpendRefused, match=r"Line 2's projection check .* is Phase 3's"):
+        spend.authorize(
+            counted=ONE,
+            model=MODEL,
+            mode="standard",
+            prices=PRICES,
+            ledger_path=path,
+            today=TODAY,
+            ask=lambda _p: "yes",
+            say=lambda _l: None,
+            label="x",
+            line=line,
+        )
+    assert not path.exists()
+
+
+def test_the_other_three_checks_still_govern_line_1(tmp_path: Path) -> None:
+    """The organization's room (here $0.01) refuses a worst case that line 1's own room ($1.25) would hold."""
+    rows = (OPENROUTER, BALANCE, "2026-12-07,month_spend,anthropic,,19.99,Console,org nearly full")
+    big = [spend.Counted("r1", 1000, 100_000)]  # worst $0.050115
+    run, message = refused(tmp_path, rows, counted=big, typed=["10.85", "19.99"])
+    assert "over the organization's room" in message
+    assert "over line 1's room" not in message
+    assert YES_PROMPT not in run.asked
 
 
 def test_the_worst_case_over_the_computed_balance_is_refused_even_after_a_fresh_reading(
@@ -680,6 +716,7 @@ def test_a_ledger_with_a_row_after_today_is_refused_before_any_prompt(tmp_path: 
             ask=ask,
             say=lambda _l: None,
             label="x",
+            line="1",
         )
     assert asked == [] and path.read_bytes() == before
 
@@ -703,6 +740,7 @@ def test_a_malformed_ledger_is_never_read_past(tmp_path: Path) -> None:
             ask=lambda _p: "yes",
             say=lambda _l: None,
             label="x",
+            line="1",
         )
 
 

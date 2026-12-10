@@ -5,6 +5,7 @@
 | ``measure-ollama [--settings ... --proof-call ID]`` | no | Step 6's measurements; the proof call (§10.3) |
 | ``pick-pair`` | no | Draws the skeleton's pair (seeded), writes it to the settings (step 8 runs it) |
 | ``pick-bakeoff`` | no | Draws the bake-off's 21 calls (seeded); writes ``bakeoff.toml`` once |
+| ``pick-pilot`` | no | Draws the pilot's 5 calls (seeded); writes ``pilot.toml`` once (Phase 2.5) |
 | ``local --run ID [--pairs N]`` | no | The local backend over the skeleton's pair, or N seeded pairs |
 | ``local --run ID --settings PATH --calls bakeoff`` | no | The bake-off's calls, with per-run overrides |
 | ``bakeoff-summary --runs ID ... [--compare LIB EXPORTED]`` | no | Reads saved bake-off runs; sends nothing |
@@ -13,6 +14,9 @@
 | ``standard --run ID`` | yes | Haiku 5.5, standard API |
 | ``batch-submit --run ID`` | yes | Haiku 5.5 by Batch: submit |
 | ``batch-collect --run ID`` | no (needs the key) | Collect the Batch, and append its charge |
+| ``pilot-submit --arm A --effort E`` | yes | One pilot Batch (run ``pilot-A-E``), in the pilot's order only |
+| ``pilot-collect --arm A --effort E`` | no (needs the key) | Collect that Batch, and append its charge |
+| ``pilot-summary [--write]`` | no | The three rules over the six runs; ``--write`` saves the JSON once |
 | ``official ...`` | - | Always refused in this phase, with the reason (``gate.py``) |
 
 **The paid commands are run by him in his own terminal, never through Claude Code**, so the key never passes
@@ -55,16 +59,18 @@ from nightingale_coxcomb import ledger
 from nightingale_coxcomb.instrument import request_builder as rb
 from nightingale_coxcomb.instrument.request_body import anthropic_body
 from nightingale_coxcomb.instrument.sentences import NumberedNote, load_splitter, number_trec_note
-from nightingale_coxcomb.run import backends, bakeoff, gate, spend, store, truncation
+from nightingale_coxcomb.run import backends, bakeoff, gate, pilot, spend, store, truncation
 from nightingale_coxcomb.run import count_tokens as counting
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run.records import (
     SETTINGS,
+    AnthropicSettings,
     Backend,
     CollectedRecord,
     GitState,
     NotAnAnswer,
     OllamaSettings,
+    PilotSettings,
     ReplyRecord,
     Settings,
     git_state,
@@ -187,6 +193,17 @@ def build_calls_for(pairs: Sequence[Pair]) -> list[rb.MatchingCall]:
 
 
 @dataclass(frozen=True)
+class _Target:
+    """What a paid command sends and under which settings, when it is not the skeleton's pair: the pilot's
+    5 calls at one arm and level. ``settings`` is the pilot file's with ``[anthropic]`` replaced and validated
+    again, so ``run.json``'s pin and every reply's provenance carry what was sent."""
+
+    settings: Settings
+    calls: list[rb.MatchingCall]
+    command: str  # the command's own name, for the printout's label
+
+
+@dataclass(frozen=True)
 class _Plan:
     """What a paid command holds once the typed ``yes`` is in: nothing has been sent yet."""
 
@@ -219,6 +236,8 @@ class Runner:
     build_calls: Callable[[Sequence[Pair]], list[rb.MatchingCall]] = build_calls_for
     all_calls: Callable[[], list[rb.MatchingCall]] = all_trec_calls
     bakeoff_path: Path = BAKEOFF_SETTINGS
+    pilot_path: Path = pilot.PILOT_SETTINGS
+    pilot_summary_out: Path = pilot.SUMMARY_JSON
     test_set_largest: int = TEST_SET_LARGEST
     trec_ids: Callable[[], frozenset[str]] = rb.load_trec_patient_ids
     git: Callable[[], GitState] = git_state
@@ -352,6 +371,40 @@ class Runner:
         if missing:
             raise SetupError(f"the builder did not make these bake-off calls: {missing}")
         return [built[request_id] for request_id in ids]
+
+    def pick_pilot(self) -> int:
+        """Draw the pilot's 5 calls and write ``benchmark/settings/pilot.toml``, once (§5.1, D1)."""
+        if self.pilot_path.exists():  # first, before anything is read
+            raise SetupError(
+                f"{self.pilot_path} already exists: the pilot's calls are drawn once and never "
+                "redrawn. Nothing was read and nothing was written"
+            )
+        settings = self._settings()
+        largest = self.test_set_largest
+        draw = pilot.draw_pilot(self.all_calls(), test_set_largest=largest)
+        text = pilot.render_toml(draw, settings, self.today())
+        try:  # the file must read as settings before it is written: a bad draw fails here, not on disk
+            Settings.model_validate(tomllib.loads(text))
+        except ValueError as error:
+            raise SetupError(f"the drawn settings do not validate: {error}") from error
+        try:
+            with self.pilot_path.open("x", encoding="utf-8") as handle:
+                handle.write(text)
+        except FileExistsError:
+            raise SetupError(
+                f"{self.pilot_path} appeared while drawing: nothing was written"
+            ) from None
+        self.say(
+            f"pick-pilot: wrote {self.pilot_path}; the fixed call is the TREC call with the most criteria "
+            f"at or below the test set's largest ({largest}), and the 4 drawn calls have 1 to {largest}"
+        )
+        for position, request_id in enumerate(draw.calls, start=1):
+            note = "  (the fixed call)" if request_id == draw.fixed_call else ""
+            count = draw.criteria[request_id]
+            self.say(
+                f"  {position}. {request_id}: {count} {'criterion' if count == 1 else 'criteria'}{note}"
+            )
+        return EXIT_OK
 
     def local(
         self,
@@ -507,14 +560,17 @@ class Runner:
 
     # --- the paid commands ---
 
-    def _plan(self, run_id: str, mode: pricing.Mode) -> _Plan | None:
-        """Everything up to and including the typed ``yes``; None if every request already has a reply."""
+    def _plan(self, run_id: str, mode: pricing.Mode, target: _Target | None = None) -> _Plan | None:
+        """Everything up to and including the typed ``yes``; None if every request already has a reply.
+
+        With no ``target`` it is the skeleton's pair under the skeleton's settings; the pilot passes its own.
+        """
         spend.refuse_key_in_environment(self.environ)
-        settings = self._settings()
+        settings = self._settings() if target is None else target.settings
         prices = pricing.load_prices(self.prices_path, today=self.today())
         directory = self._directory(run_id)
         ctx = self._context(directory, settings)
-        calls = self._skeleton_calls(settings)
+        calls = self._skeleton_calls(settings) if target is None else target.calls
         # A test patient stops here: no prompt, client or backend yet.
         backends.check_calls(calls, ctx)
         backend: Backend = "anthropic-batch" if mode == "batch" else "anthropic-standard"
@@ -546,7 +602,13 @@ class Runner:
             )
             for call in pending
         ]
-        command = "batch-submit" if mode == "batch" else "standard"
+        command = (
+            target.command
+            if target is not None
+            else "batch-submit"
+            if mode == "batch"
+            else "standard"
+        )
         spend.authorize(
             counted=counted,
             model=s.model,
@@ -557,6 +619,7 @@ class Runner:
             ask=self.ask,
             say=self.say,
             label=f"{command} run {run_id}",
+            line=spend.LINE,
         )
         return _Plan(ctx, calls, client, prices, directory)
 
@@ -638,12 +701,17 @@ class Runner:
             raise problems[0]
 
     def batch_collect(self, run_id: str) -> int:
+        return self._collect(run_id, None)
+
+    def _collect(self, run_id: str, target: _Target | None) -> int:
+        """Collect a run's open Batch and charge every collected Batch the ledger does not name. With no
+        ``target`` it is the skeleton's pair under the skeleton's settings; the pilot passes its own."""
         spend.refuse_key_in_environment(self.environ)
-        settings = self._settings()
+        settings = self._settings() if target is None else target.settings
         prices = pricing.load_prices(self.prices_path, today=self.today())
         directory = self._directory(run_id)
         ctx = self._context(directory, settings)
-        calls = self._skeleton_calls(settings)
+        calls = self._skeleton_calls(settings) if target is None else target.calls
         backends.check_calls(calls, ctx)
         if not directory.is_dir():
             self.say(f"no run folder for {run_id}: nothing to collect")
@@ -654,6 +722,120 @@ class Runner:
             backends.batch_collect(client, calls, ctx)
         finally:
             self._charge_collected_batches(directory, run_id, prices)
+        return EXIT_OK
+
+    # --- the pilot (Phase 2.5, §5) ---
+
+    def _pilot_file(self, path: Path | None) -> tuple[Settings, PilotSettings]:
+        """``pilot.toml`` (or ``path``), read as settings; a file without its ``[pilot]`` is refused."""
+        loaded = self._settings(path or self.pilot_path)
+        if loaded.pilot is None:
+            raise SetupError(
+                f"{path or self.pilot_path} has no [pilot]: `pick-pilot` writes it (the pilot's calls)"
+            )
+        return loaded, loaded.pilot
+
+    def _pilot_target(
+        self, arm: str, effort: str, settings_path: Path | None, command: str
+    ) -> tuple[str, _Target, PilotSettings]:
+        """The run ID, and what the run sends: the pilot's 5 calls, in the file's order, under the file's
+        settings with ``[anthropic]`` replaced by this arm's model, this level and the pilot's ``max_tokens``,
+        and validated again **before** the context is built."""
+        run_id = pilot.run_id_for(arm, effort)
+        loaded, chosen = self._pilot_file(settings_path)
+        try:
+            anthropic = AnthropicSettings.model_validate(
+                {"model": pilot.MODELS[arm], "effort": effort, "max_tokens": chosen.max_tokens}
+            )
+        except ValueError as error:
+            raise SetupError(f"the pilot's settings for {run_id} are refused: {error}") from error
+        settings = loaded.model_copy(update={"anthropic": anthropic})
+        pairs: list[Pair] = []
+        for request_id in chosen.calls:
+            patient, nct, _ = request_id.split("__")
+            if (patient, nct) not in pairs:
+                pairs.append((patient, nct))
+        built = {call.request_id: call for call in self.build_calls(pairs)}
+        missing = [request_id for request_id in chosen.calls if request_id not in built]
+        if missing:
+            raise SetupError(f"the builder did not make these pilot calls: {missing}")
+        calls = [built[request_id] for request_id in chosen.calls]
+        return run_id, _Target(settings, calls, command), chosen
+
+    def pilot_submit(self, arm: str, effort: str, settings: Path | None = None) -> int:
+        """One pilot Batch, and only when every run before it in the pilot's order is complete (D3).
+
+        The order check runs **before the key is asked for**, after the key-variable refusal and the pilot's
+        settings are read. Everything after it is what ``batch-submit`` does: the price file, the calls built
+        and ``check_calls`` (TREC only), the free counts, the checks (line 1's worst case), the typed ``yes``.
+        """
+        spend.refuse_key_in_environment(self.environ)
+        run_id, target, chosen = self._pilot_target(arm, effort, settings, "pilot-submit")
+        rows = ledger.read_rows(self.ledger_path)
+        pilot.refuse_out_of_order(self.runs_base, arm, effort, chosen.calls, rows)
+        plan = self._plan(run_id, "batch", target)
+        if plan is None:
+            return EXIT_OK
+        plan.directory.mkdir(parents=True, exist_ok=True)
+        record = backends.batch_submit(plan.client, plan.calls, plan.ctx)
+        if record is not None:
+            self.say(
+                f"pilot-submit {run_id}: {record.batch_id}; "
+                f"collect it with `pilot-collect --arm {arm} --effort {effort}`"
+            )
+        return EXIT_OK
+
+    def pilot_collect(self, arm: str, effort: str, settings: Path | None = None) -> int:
+        """Collect a pilot Batch and charge it to line 1: ``batch-collect`` over the run's own 5 calls."""
+        spend.refuse_key_in_environment(self.environ)
+        run_id, target, _ = self._pilot_target(arm, effort, settings, "pilot-collect")
+        return self._collect(run_id, target)
+
+    def pilot_summary(self, write: bool, settings: Path | None = None) -> int:
+        """Read the six run folders and apply the three rules (§6). Free: no key, nothing sent.
+
+        Without ``write`` it only prints. With it, and only when all six runs are complete, it writes the
+        JSON once and prints a short table for ``pilot-summary.md``.
+        """
+        _, chosen = self._pilot_file(settings)
+        pilot_file = settings or self.pilot_path
+        prices = pricing.load_prices(self.prices_path, today=self.today())
+        rows = ledger.read_rows(self.ledger_path)
+        runs = [
+            pilot.read_run(self.runs_base, arm, effort, chosen.calls, rows, prices)
+            for arm, effort in pilot.PILOT_ORDER
+        ]
+        counts = pilot.load_test_counts(self.token_counts_out)
+        summary = pilot.summarize(
+            runs,
+            fixed_call=chosen.fixed_call,
+            prices=prices,
+            opus_counts=counts[pilot.MODELS["opus"]],
+        )
+        for line in pilot.lines(summary):
+            self.say(line)
+        if not write:
+            return EXIT_OK
+        if not summary.all_complete:
+            late = [run.run_id for run in summary.runs if not run.complete]
+            raise pilot.PilotError(
+                f"--write is refused: {len(late)} of the six runs are not complete ({', '.join(late)}). "
+                "Nothing was written"
+            )
+        if self.pilot_summary_out.exists():
+            raise store.AlreadyWritten(
+                f"{self.pilot_summary_out} already exists: the pilot's summary is written once"
+            )
+        self.pilot_summary_out.parent.mkdir(parents=True, exist_ok=True)
+        store.write_once(
+            self.pilot_summary_out,
+            pilot.document_bytes(
+                summary, pilot_sha256=pilot.sha256_of(pilot_file), calls=chosen.calls
+            ),
+        )
+        self.say(f"pilot-summary: wrote {self.pilot_summary_out}")
+        for line in pilot.markdown(summary):
+            self.say(line)
         return EXIT_OK
 
     def official(self) -> int:
@@ -772,6 +954,7 @@ def exit_code_for(error: BaseException, err: Callable[[str], None]) -> int | Non
         | store.AlreadyWritten
         | ledger.LedgerError
         | bakeoff.BakeoffError
+        | pilot.PilotError
         | counting.CountTokensError
         | SetupError,
     ):
@@ -812,6 +995,7 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
         help="after the measurements, send this one TREC 2021 call at the settings' num_ctx (§10.3)",
     )
     commands.add_parser("pick-pair", help="Draw the skeleton's pair into the settings (free)")
+    commands.add_parser("pick-pilot", help="Draw the pilot's 5 calls into pilot.toml, once (free)")
     commands.add_parser(
         "pick-bakeoff", help="Draw the bake-off's 21 calls into bakeoff.toml, once (free)"
     )
@@ -864,6 +1048,27 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
         ("batch-collect", "Collect the Batch and record its charge (needs the key)"),
     ):
         commands.add_parser(name, help=text).add_argument("--run", required=True, help="the run ID")
+    for name, text in (
+        ("pilot-submit", "One pilot Batch: the next in the pilot's order only (PAID)"),
+        ("pilot-collect", "Collect a pilot Batch and record its charge (needs the key)"),
+    ):
+        pilot_command = commands.add_parser(name, help=text)
+        pilot_command.add_argument("--arm", required=True, choices=list(pilot.MODELS))
+        pilot_command.add_argument("--effort", required=True, choices=list(pilot.EFFORTS))
+        pilot_command.add_argument(
+            "--settings", type=Path, default=None, help="default: benchmark/settings/pilot.toml"
+        )
+    pilot_read = commands.add_parser(
+        "pilot-summary", help="Read the six pilot runs and apply the three rules (free)"
+    )
+    pilot_read.add_argument(
+        "--write",
+        action="store_true",
+        help="with all six runs complete, write the summary JSON once (default: print only)",
+    )
+    pilot_read.add_argument(
+        "--settings", type=Path, default=None, help="default: benchmark/settings/pilot.toml"
+    )
     commands.add_parser("official", help="Always refused in this phase, with the reason")
     args, extra = parser.parse_known_args(argv)
     try:
@@ -884,6 +1089,14 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
             return runner.pick_pair()
         if args.command == "pick-bakeoff":
             return runner.pick_bakeoff()
+        if args.command == "pick-pilot":
+            return runner.pick_pilot()
+        if args.command == "pilot-submit":
+            return runner.pilot_submit(args.arm, args.effort, args.settings)
+        if args.command == "pilot-collect":
+            return runner.pilot_collect(args.arm, args.effort, args.settings)
+        if args.command == "pilot-summary":
+            return runner.pilot_summary(args.write, args.settings)
         if args.command == "local":
             return runner.local(
                 args.run,

@@ -41,6 +41,7 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal, NoReturn
 
@@ -580,6 +581,25 @@ def _error_of(result: Any) -> tuple[str, str]:
     return str(inner.type), str(getattr(inner, "message", ""))[:MESSAGE_LIMIT]
 
 
+def _batch_time(value: Any) -> str | None:
+    """A Batch object's ``created_at`` or ``ended_at`` as ``2026-12-10T16:04:05Z`` (UTC, to the second).
+
+    The SDK gives a ``datetime``; an ISO-8601 string is read too. Anything missing or unreadable is None: the
+    time is a record of the Batch's turnaround, never an input to a check, so it fails to "not recorded".
+    """
+    if isinstance(value, str):
+        try:
+            value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if not isinstance(value, datetime):
+        return None
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=UTC)
+    stamp: str = value.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return stamp
+
+
 def batch_collect(
     client: anthropic.Anthropic, calls: Sequence[MatchingCall], ctx: Context
 ) -> CollectedRecord | None:
@@ -729,6 +749,8 @@ def batch_collect(
         n=n,
         batch_id=batch_record.batch_id,
         collected_utc=ctx.utc(),
+        batch_created_utc=_batch_time(getattr(batch, "created_at", None)),
+        batch_ended_utc=_batch_time(getattr(batch, "ended_at", None)),
         succeeded=tuple(succeeded),
         resubmit=tuple(resubmit),
         no_reply=tuple(no_reply),

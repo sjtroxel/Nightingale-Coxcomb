@@ -2,7 +2,48 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-09 ~9:15 PM (PHASE 2 CLOSED, v0.2.0; HIS COMMIT, THEN PHASE 2.5)
+## START HERE — where things stand, 2026-12-10 ~8:40 AM (STEP 1 BUILT, REVIEWED, PILOT DRAWN; HIS C2 NEXT)
+
+> **Phase 2.5 step 1 is built (Sonnet) and reviewed (Opus), uncommitted; `make check` green, 2,544.** The two new
+> prices, line 1 checked by the true worst case, the Batch times, `run/pilot.py` (the draw, the order check, the
+> reading, **the three rules in code**) and the four pilot commands. **The review found no defect**, checked against
+> Phase 1's real replies as well as the fakes (the thinking-token field is real; the cost matches by hand). **One
+> change at review, his call (~8:30 AM): a level that is not assessable stops Rule 1** (it chooses nothing rather than
+> falling through to `medium`; IMPLEMENTATION doc §6.1, amended). **`pick-pilot` run (free):**
+> `benchmark/settings/pilot.toml`, 4 drawn calls (2, 4, 2, 5 criteria) and the fixed call
+> `trec-202111__NCT00625846__exc` (29). All in the IMPLEMENTATION doc's §14a, step 1. **Next: his C2** (step 0's
+> amendments, step 1's code, `pilot.toml`), **pushed and CI green before the first Batch** (the rules are committed
+> before the run that informs them); **then step 2, the pilot, in his terminal**: six Batches, cheapest first,
+> `pilot-submit` then `pilot-collect` for each; Opus reads each back. No money spent yet in this phase. About four days
+> ahead.
+
+## 2026-12-10 ~7:55 AM — step 1 to Sonnet (the START HERE block as it stood)
+
+> **Phase 2.5's IMPLEMENTATION doc is APPROVED (his, ~7:35 AM): D1-D6 all as recommended** (the 29-criterion fixed
+> call; the effort rule's projection scaled to the test set; six Batches, one per arm and level, order enforced in
+> code; `max_tokens` from the largest thinking plus the largest 29-criterion visible reply; the extra Haiku runs by a
+> rule; Gemini 4 Carbon as reviewer). **Step 0 done:** the amendments applied (a dated block on the scope doc;
+> `planning/03` §5 and status line; `planning/07` §5, §9, §14 and status line; `ROADMAP.md`). **No C1 (his call,
+> ~7:50 AM): step 0's changes stay uncommitted and fold into C2.** **Next: step 1's code by Sonnet** from
+> `scratch/p2.5-s1-pilot-code-prompt.md` (gitignored): prices, `pick-pilot`, `pilot-submit` / `pilot-collect` with the
+> order check, line 1 by worst case, the Batch times, `pilot-summary` with the three rules in code. Then Opus reviews,
+> Opus runs `pick-pilot`, his C2, and the pilot (step 2) in his terminal. No money spent yet in this phase. About four
+> days ahead.
+
+## 2026-12-10 ~8:00 AM — Phase 2.5 IMPLEMENTATION doc drafted (the START HERE block as it stood)
+
+> **Phase 2's closing commit is in: `6f0575a`, pushed, CI green** (item 7 read 12/10). **Phase 2.5's IMPLEMENTATION doc
+> is drafted, not approved:** `docs/phases/phase-2.5-pilot-and-tag-IMPLEMENTATION.md`. **Next: his six decisions (its
+> §15)**, then step 0 (the amendments in its §3 applied), then step 1's code (Sonnet). The headline findings: the
+> literal "most criteria" fixed call has 141 criteria and would be cut off everywhere (D1: the 29-criterion call); the
+> usage object reports thinking tokens, so scope finding 5 is closed; the pilot's worst case on real counts is about
+> $1.21 against line 1's $1.23 room, safe because each batch is checked against the room left; the official
+> `max_tokens` decides whether Phase 3 can send Opus in one Batch (about $17.48 worst case at 8,000). **Prices checked
+> live 12/10, unchanged.** **His, 12/10:** the README status line updated by Claude at his say-so (Phases 1.5 and 2);
+> the quantization check's answers and the export byte-count mismatch left open, his call ("I don't care about these
+> things"). About four days ahead (Phase 2.5 was planned for week 2, 12/14-12/20).
+
+## 2026-12-09 ~9:15 PM — Phase 2 closed (the START HERE block as it stood)
 
 > **Phase 2 is closed, uncommitted: DoD 1-8 met (the IMPLEMENTATION doc's §13a), $0, version `0.2.0`.** Steps 6 and 7
 > since `07ad3e4`: the token counts and the proof (§14a, step 6), `docs/quantization-explained.md` (his answers to its

@@ -11,8 +11,12 @@ without a terminal.
 1. refuse if ``ANTHROPIC_API_KEY`` or ``ANTHROPIC_AUTH_TOKEN`` is set at all (even empty);
 2. refuse a request whose padded input could pass the price file's prompt-length tier (it would be priced
    at a rate the file does not hold);
-3. the **expected cost**, counted input plus an assumed 4,000 output tokens a call, against **line 1's
-   room**: the $1.25 cap less line 1's charges;
+3. **line 1's check is the true worst case** (Phase 2.5 IMPLEMENTATION doc finding 7, ``planning/03`` §4.1:
+   "the pilot has nothing to project from, so it is checked by its true worst case"): the worst case below,
+   against **line 1's room**, the $1.25 cap less line 1's charges. ``authorize`` takes the line as a parameter
+   and **refuses any line but "1"**: line 2's projection check against its cap is Phase 3's. (Until Phase 2.5
+   this item checked an *expected* cost, counted input plus an assumed 4,000 output tokens a reply; that
+   assumption, and the function that made it, are gone: nothing else used them);
 4. the **worst case**, counted input x 1.05 + 100 plus the full ``max_tokens``, for every request, against
    **three rooms**: the computed balance (the last ``balance`` reading less this project's Anthropic charges
    after it, by the ledger's order); the **workspace's** (``WORKSPACE_LIMIT`` less this project's Anthropic
@@ -58,8 +62,6 @@ ORGANIZATION_LIMIT = Decimal("20")
 
 PROVIDER = "anthropic"
 LINE = "1"  # the skeleton and pilot (planning/03 §4)
-# A reply's length, assumed: there is no pilot to measure it from (§9 item 4).
-OUTPUT_TOKENS_ASSUMED = 4000
 INPUT_MARGIN = Decimal("1.05")  # the count is an estimate: the worst case pads it by 5 %...
 INPUT_PAD = 100  # ...and by 100 tokens (§9 item 5)
 READING_MAX_AGE_DAYS = 7
@@ -112,7 +114,7 @@ class Figures:
     requests: int
     mode: pricing.Mode
     model: str
-    expected: Decimal
+    line: str
     worst: Decimal
     line_room: Decimal
     balance: Decimal | None
@@ -236,12 +238,6 @@ def padded_input(input_tokens: int) -> int:
     return math.ceil(Decimal(input_tokens) * INPUT_MARGIN) + INPUT_PAD
 
 
-def expected_cost(counted: Sequence[Counted], rates: pricing.Rates) -> Decimal:
-    return sum(
-        (pricing.cost(rates, c.input_tokens, OUTPUT_TOKENS_ASSUMED) for c in counted), Decimal(0)
-    )
-
-
 def worst_case(counted: Sequence[Counted], rates: pricing.Rates) -> Decimal:
     return sum(
         (pricing.cost(rates, padded_input(c.input_tokens), c.max_tokens) for c in counted),
@@ -354,14 +350,24 @@ def authorize(
     ask: Callable[[str], str],
     say: Callable[[str], None],
     label: str,
+    line: str,
 ) -> Figures:
     """Items 3-6: refuse, or print everything and wait for the typed ``yes``. Returns what it checked.
+
+    ``line`` is the ledger line the spend belongs to. **Only line 1 is built** (the worst case against its
+    room); any other line is ``SpendRefused`` before anything is read, because line 2's projection check
+    against its cap is Phase 3's and a guess here would be a check nobody reviewed.
 
     Raises ``SpendRefused`` (a check failed: it says which, by how much, and the fix), ``Declined``
     (anything but exactly ``yes``), ``ledger.LedgerError`` (the ledger cannot be read or appended to) or
     ``pricing.PriceError`` (no price for the model). **Nothing is sent by this function in any case**: it
     only reads the ledger, and appends the two reading rows if a fresh reading was due and typed.
     """
+    if line != LINE:
+        raise SpendRefused(
+            f"line {line!r} is refused: only line {LINE}'s check is built here (the true worst case against "
+            f"its room). Line 2's projection check against its cap is Phase 3's. Nothing was sent"
+        )
     if not counted:
         raise ValueError("no requests: the caller says 'nothing to send' and spends nothing")
     model_prices = prices.for_model(model)
@@ -374,7 +380,7 @@ def authorize(
             "where this model's price changes and the price file holds only the lower tier. "
             "Nothing was sent"
         )
-    expected, worst = expected_cost(counted, rates), worst_case(counted, rates)
+    worst = worst_case(counted, rates)
 
     rows = ledger.read_rows(ledger_path)
     refuse_rows_after_today(rows, today)  # the callers check this before the key prompt too
@@ -397,7 +403,7 @@ def authorize(
         requests=len(counted),
         mode=mode,
         model=model,
-        expected=expected,
+        line=line,
         worst=worst,
         line_room=room_line,
         balance=balance,
@@ -414,12 +420,14 @@ def authorize(
         f"{prices.date_read} from {prices.source_url}"
     )
     say(
-        f"Assumption: each reply is {OUTPUT_TOKENS_ASSUMED:,} output tokens (there is no pilot to "
-        "measure it from). The worst case assumes nothing: every reply runs to its full max_tokens."
+        f"Line {line}'s check is the true worst case: it assumes nothing about a reply's length, every "
+        "reply runs to its full max_tokens (planning/03 §4.1)."
     )
-    say(f"Expected cost  {_usd(expected)}   line 1's room {_usd(room_line)}")
     say(
         f"Worst case     {_usd(worst)}   (counted input x 1.05 + 100, plus max_tokens, per request)"
+    )
+    say(
+        f"Line {line}'s room {_usd(room_line)}   (the cap {_usd(ledger.CAPS[line])} less line {line}'s charges)"
     )
     if balance is not None and balance_row is not None:
         since = f"(reading of {balance_row.date} less {_usd(balance_since)} charged since)"
@@ -440,10 +448,10 @@ def authorize(
         say("  organization's room       NONE: no usable month_spend reading")
 
     failures: list[str] = []
-    if expected > room_line:
+    if worst > room_line:
         failures.append(
-            f"the expected cost {_usd(expected)} is over line 1's room {_usd(room_line)} by "
-            f"{_usd(expected - room_line)} (the cap is {_usd(ledger.CAPS[LINE])}, less line 1's charges)"
+            f"the worst case {_usd(worst)} is over line {line}'s room {_usd(room_line)} by "
+            f"{_usd(worst - room_line)} (the cap is {_usd(ledger.CAPS[line])}, less line {line}'s charges)"
         )
     if balance is None:
         failures.append("the balance cannot be computed: the ledger has no balance reading")

@@ -231,6 +231,39 @@ class BakeoffSettings(_Frozen):
         return self
 
 
+PILOT_CALLS = 5  # the 4 seeded calls and the fixed one (Phase 2.5 IMPLEMENTATION doc §5.1)
+PILOT_MAX_TOKENS = (
+    7500  # the pilot's cap (planning/03 §2.1); the official `max_tokens` is set from the pilot
+)
+
+
+class PilotSettings(_Frozen):
+    """The pilot's 5 calls, drawn once by ``pick-pilot`` (Phase 2.5 IMPLEMENTATION doc §5.1, D1)."""
+
+    seed: int  # the seed the draw was made with, for the record
+    fixed_call: str  # the TREC call with the most criteria at or below the test set's largest
+    test_set_largest: int  # the test set's largest criterion count, read from its record when drawn
+    max_tokens: int  # the pilot's reply cap, the same on every arm and level
+    calls: tuple[
+        str, ...
+    ]  # the request IDs, in order: the 4 seeded calls, then the fixed call last
+
+    @model_validator(mode="after")
+    def _the_five(self) -> Self:
+        if len(self.calls) != PILOT_CALLS or len(set(self.calls)) != PILOT_CALLS:
+            raise ValueError(f"the pilot is {PILOT_CALLS} distinct calls, not {len(self.calls)}")
+        if self.calls[-1] != self.fixed_call:
+            raise ValueError("the fixed call is the last of the pilot's calls")
+        bad = [call for call in self.calls if not TREC_REQUEST_ID.fullmatch(call)]
+        if bad:
+            raise ValueError(f"not TREC 2021 request IDs: {bad}")
+        if self.test_set_largest < 1:
+            raise ValueError("test_set_largest must be positive")
+        if self.max_tokens != PILOT_MAX_TOKENS:
+            raise ValueError(f"the pilot's max_tokens is {PILOT_MAX_TOKENS}, not {self.max_tokens}")
+        return self
+
+
 class Settings(_Frozen):
     anthropic: AnthropicSettings
     ollama: OllamaSettings
@@ -238,6 +271,9 @@ class Settings(_Frozen):
     skeleton: SkeletonSettings | None = None
     # Absent until `pick-bakeoff` writes bakeoff.toml. `local --calls bakeoff` refuses a file without it.
     bakeoff: BakeoffSettings | None = None
+    # Absent until `pick-pilot` writes pilot.toml. `pilot-submit`, `pilot-collect` and `pilot-summary` refuse
+    # a file without it.
+    pilot: PilotSettings | None = None
 
 
 def load_settings(path: Path = SETTINGS) -> Settings:
@@ -416,6 +452,20 @@ class CollectedRecord(_Frozen):
     no_reply: tuple[str, ...]  # the fourth failure: a "no reply" record was written
     rejected: tuple[str, ...]  # `invalid_request_error`: our request; the run stops
     canceled: tuple[str, ...]  # we never cancel, so a person reads this
+    # Phase 2.5 (finding 8): the Batch object's own `created_at` and `ended_at`, ISO-8601 UTC to the second,
+    # read at collect so the pilot can report a Batch's turnaround. **Optional, so Phase 1's committed files
+    # (which hold neither) still load unchanged**; a new collect fills both, and `ended` is None only if the
+    # Batch object did not carry one.
+    batch_created_utc: str | None = None
+    batch_ended_utc: str | None = None
+
+    @model_validator(mode="after")
+    def _times_look_like_times(self) -> Self:
+        for name in ("batch_created_utc", "batch_ended_utc"):
+            value = getattr(self, name)
+            if value is not None and not _UTC.fullmatch(value):
+                raise ValueError(f"{name} must look like 2026-12-07T16:04:05Z: {value!r}")
+        return self
 
     @property
     def filename(self) -> str:

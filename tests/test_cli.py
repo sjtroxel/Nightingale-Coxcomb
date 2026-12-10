@@ -172,7 +172,7 @@ def make_rig(
     prices_path.write_text(
         (ROOT / "benchmark/prices.toml")
         .read_text(encoding="utf-8")
-        .replace("2026-12-07", prices_date),
+        .replace('date_read = "2026-12-10"', f'date_read = "{prices_date}"'),
         encoding="utf-8",
     )
 

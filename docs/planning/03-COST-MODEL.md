@@ -25,6 +25,8 @@
 - **Patched 2026-12-09 (Phase 2 step 6, IMPLEMENTATION doc §11):** §2.1, §3.1 and §4 line 2's central estimate
   re-projected on exact input counts from the free counting endpoint (`docs/phases/evidence/phase-2/token-counts.json`)
   at Batch prices checked live the same evening (unchanged from the table); §6 checks 1 and 2 done for line 2.
+- **Patched 2026-12-10 (his, Phase 2.5 IMPLEMENTATION doc D1 and D3):** §5 the pilot's fixed call is the TREC call
+  with the most criteria at or below 29, and the pilot runs as six Batches; §6 check 1 re-done for all three prices.
 
 ---
 
@@ -279,7 +281,10 @@ the arms' scores incomparable.
   sample (*patched 2026-12-03, `09` F2*: "10 calls ... at two levels" was ambiguous, and either reading failed the
   runner's check). *Patched 2026-12-06 (Phase 2.5 decision 3):* at each level, **the TREC 2021 call with the most
   criteria plus 4 chosen by seed**, the same 5 at both levels; "largest" means the most criteria, since the reply grows
-  with them. **No test patient is touched**, so nothing about the test set is seen
+  with them. *Patched 2026-12-10 (his, Phase 2.5 IMPLEMENTATION doc D1):* **the most criteria at or below the test
+  set's largest (29)**, ties to the lowest request ID: `trec-202111__NCT00625846__exc`, 3,656 input tokens. The call with
+  the most criteria overall has 141 and would be cut off on every arm. The 4 seeded calls come from the TREC 2021 calls
+  with 1 to 29 criteria, seed `20261210`. *(D3:)* six Batches, one per arm and level, cheapest first. **No test patient is touched**, so nothing about the test set is seen
   before the official runs.
 - **It measures:** input and output tokens as billed, how much of the output is thinking, and whether the replies
   parse. It does this at the effort level proposed for the official runs, and at one level below. *Patched
@@ -287,7 +292,9 @@ the arms' scores incomparable.
   about low"), so the pilot runs **`medium` and `high`**, and the official level is chosen by `07` §5's rule.
 - **It fixes, before `07` is tagged:** the effort level (one value for all three arms), `max_tokens`, and a
   re-projected line 2 of §4.
-- **Cost:** at most about **$1.19**, with the pilot's `max_tokens` at **7,500** (*patched 2026-12-03, `09` F2*: at 8,000
+- **Cost:** at most about **$1.19** (*re-computed 2026-12-10 on counted inputs: about **$1.21** at the pool's average
+  call size, $1.30 at its largest, against line 1's $1.23 room; each Batch is checked by its worst case against the room
+  left after the previous one's charge, so line 1 cannot overrun*), with the pilot's `max_tokens` at **7,500** (*patched 2026-12-03, `09` F2*: at 8,000
   the worst case was about $1.26, a cent over line 1's cap). A reply that reaches 7,500 is itself the finding: that
   level thinks heavily.
 
