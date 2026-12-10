@@ -61,6 +61,12 @@ come with it:
   read in one place. ``testset/notes.py`` and ``testset/criteria.py`` name their own columns and refer to the
   rest only as "an answer column".
 
+*Changed 2026-12-09 (Phase 2 step 5):* ``run/bakeoff.py`` (the draw and the reading of saved bake-off runs)
+gets a rule of its own: it may import ``instrument/`` and ``run/`` and nothing else of the package, and
+nothing in ``instrument/`` imports it. The run/ rule above stays without exception: ``pick-bakeoff``'s "test
+set's largest criterion count" is a literal in ``run/cli.py``, checked against the test set's record by a
+test.
+
 *Changed 2026-12-09 (Phase 2 step 3c):* ``instrument/alignment.py`` (the map's applier) joins the
 standard-library-only list: it reads the map with ``json`` and ``instrument/`` alone, and the lock freezes it.
 A new rule keeps the alignment label-blind at its root: no module under ``testset/`` imports
@@ -427,6 +433,31 @@ def test_no_run_module_names_the_testset_folder() -> None:
     assert not offenders, (
         f"run/ names {TESTSET_PATH}: no runner command may read the test set (§4): {offenders}"
     )
+
+
+# *Added 2026-12-09 (Phase 2 step 5):* run/bakeoff.py reads saved records through instrument/ (``parse`` over
+# ``ollama_view``, exactly as scoring will) and the run/ records and store. It never reaches the test set, a
+# build tool, a paid model or the answer key, and nothing in instrument/ may import it.
+BAKEOFF_MAY_IMPORT = {"instrument", "run"}
+
+
+def test_run_bakeoff_follows_the_run_rules() -> None:
+    path = PACKAGE / "run/bakeoff.py"
+    source = path.read_text(encoding="utf-8")
+    names = package_names(source, _package_parts(path))
+    assert any(name.startswith("nightingale_coxcomb.instrument") for _, name in names), (
+        "run/bakeoff.py no longer imports the instrument: the reading must go through its parser"
+    )
+    assert not outside(names, BAKEOFF_MAY_IMPORT), outside(names, BAKEOFF_MAY_IMPORT)
+    assert not imports_of_the_testset(source, _package_parts(path))
+    assert "anthropic" not in {name.split(".")[0] for _, name in imports(source)}
+    assert TESTSET_PATH not in source
+    for column in ANSWER_COLUMNS:
+        assert column not in source
+    for module in _modules():
+        if module.relative_to(PACKAGE).as_posix().startswith("instrument/"):
+            text = module.read_text(encoding="utf-8")
+            assert "run.bakeoff" not in text and "run import bakeoff" not in text
 
 
 def test_the_run_scan_sees_the_run_package() -> None:

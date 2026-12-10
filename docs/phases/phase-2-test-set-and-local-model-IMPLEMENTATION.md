@@ -390,7 +390,22 @@ passed**, and step 5's bake-off is the head-to-head. `benchmark/export/record.md
 
 - **Calls:** `pick-bakeoff` draws **4 TREC 2021 patients by `random.Random(20261209)`** over the sorted patient IDs,
   then **5 calls per patient by the same generator**, plus **the TREC call with the most criteria**: 21 calls, written
-  to `benchmark/settings/bakeoff.toml` with the seed. Never redrawn.
+  to `benchmark/settings/bakeoff.toml` with the seed. Never redrawn. **[Patched 2026-12-09 ~6:05 PM (his, as
+  recommended): the 21st call is the TREC call with the most criteria at or below the test set's largest (29), ties
+  broken by the lowest request ID: `trec-202111__NCT00625846__exc`, 29 criteria.** TREC's largest call has 141
+  criteria (762 of the 30,874 TREC calls are over 29), so every model would be cut off on it at the 4,096 reply cap,
+  and it would test nothing the test set presents. The 20 seeded calls are drawn from the rest. The same question
+  stands for Phase 2.5's pilot, whose fixed call is "the TREC 2021 call with the most criteria" (Phase 2.5 decision 3,
+  `planning/03` §5) and for §11's count of it: **open, for Phase 2.5's IMPLEMENTATION doc; KNOWN-GAPS carries it.**]**
+  **[Patched 2026-12-09 ~6:20 PM (his, as recommended): no seeded call has more criteria than the test set's
+  largest (29) either, and none has zero** (1,278 TREC calls have none; they test nothing). The first draw held
+  `trec-202172__NCT01969136__exc` at 36 criteria, beyond anything the test set presents, which a wordy model could
+  lose to the reply cap and so to D5's count. **No model had seen that draw and nothing was committed**; it was
+  redrawn under this rule, which only criterion counts informed. The same 4 patients come out (`trec-202142`,
+  `trec-202152`, `trec-202158`, `trec-202172`) and the same first 5 calls; 136 criteria in all (was 183), the
+  largest seeded call 21. `pick-bakeoff` takes 29 from a literal in `run/cli.py` that a test checks against
+  `benchmark/testset/testset-v1.toml`, so no run/ module names the test set's folder (Sonnet's build had added an
+  exception to that architecture rule; Opus's review took it out).]**
 - **Candidates:** `qwen3.5:4b`, `gemma4:e4b` (pulled first, about 6.6 GB) and `qwen3:8b`, each from the library; then
   the exported copy (§8.1 step 5). `local --settings benchmark/settings/bakeoff.toml --model <name> --calls bakeoff
   --run <id>`: Phase 1's runner and backend, its every check, one run folder per model, committed as Phase 1's were.

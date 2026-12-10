@@ -2,7 +2,41 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-09 ~5:50 PM (STEP 4, THE EXPORT, PASSED; HIS COMMIT C5 NEXT)
+## START HERE — where things stood, 2026-12-09 ~6:35 PM (STEP 5'S CODE REVIEWED; BAKE-OFF REDRAWN)
+
+> **Step 5's code is built (Sonnet) and reviewed (Opus), uncommitted; `make check` green (2,315 passed; 2,305 + 10
+> skipped under `CI=true`: the 9 TREC-input tests as before, and the real-file rebuild of `bakeoff.toml`).** No model
+> has been run. **His call, ~6:16 PM: the bake-off redrawn so no call has more than 29 criteria** (the first draw held
+> a 36-criteria call; no model had seen it; §9's second dated patch). Same 4 patients and first 5 calls; 136
+> criteria in all; fixed call `trec-202111__NCT00625846__exc` (29). **Opus's review changes:** the architecture rule
+> that no run/ module names the test set's folder is back to no exceptions (29 is a literal in `run/cli.py`,
+> checked against `testset-v1.toml` by a test); "1 criterion" in the file and printout. Everything else held: D3's
+> four options reach body, pin and provenance; Phase 1's records load (`PhaseOneOllamaSettings`, both models
+> forbid extra keys) and cannot resume; a failed `/api/ps` read never stops a run; `--compare` refuses mismatched
+> runs. A call's `seconds` includes the `/api/ps` read (milliseconds). **Next: his commit C6, so the runs pin a
+> clean commit; then Opus runs the bake-off with him** (5 runs of 21 calls, then 3 thinking-on calls per candidate),
+> **then his choice (D5).** About five days ahead.
+
+## 2026-12-09 ~6:20 PM — step 5's code handed to Sonnet (the START HERE block as it stood)
+
+> **C5 is committed (`969de68`) and CI is green.** **Step 5's code is handed to Sonnet** from
+> `scratch/p2-s5-bakeoff-code-prompt.md` (gitignored): D3's options in every Ollama request (`instrument/request_body.py`,
+> so `make score` re-runs for the hash), the four options in the settings and provenance (Phase 1's records must still
+> load), `pick-bakeoff` (writes `benchmark/settings/bakeoff.toml` once), `local --settings --calls bakeoff` with
+> per-run overrides, a `/api/ps` reading per call, and `bakeoff-summary` (with `--compare`, §8.1 step 5's check).
+> **His call, ~6:05 PM: the bake-off's 21st call is the TREC call with the most criteria at or below 29**
+> (`trec-202111__NCT00625846__exc`), not TREC's largest (141 criteria, cut off for every model); a dated patch to §9.
+> The prompt also leaves zero-criterion TREC calls out of the draw (1,278 of 30,874; they test nothing), Opus's
+> choice, his to overrule. `gemma4:e4b` is being pulled. **Next: Sonnet builds; Opus reviews; then Opus runs the
+> bake-off with him** (5 runs of 21 calls: the three library candidates, the export, and `qwen3.5:4b` at
+> `presence_penalty` 1.5; then 3 calls with thinking on per candidate), **then his choice (D5)**. About five days
+> ahead.
+>
+> **Carried, open: Phase 2.5's pilot fixed call** is "the TREC 2021 call with the most criteria" (Phase 2.5 decision
+> 3; `planning/03` §5), and so is §11's count of it here. At 141 criteria it would be cut off on Claude at the pilot's
+> caps, too. For Phase 2.5's IMPLEMENTATION doc to settle; the bake-off's patch is the likely precedent.
+
+## 2026-12-09 ~5:50 PM — step 4 passed (the START HERE block as it stood)
 
 > **C4 is committed (`e0be01f`) and CI is green.** **Step 4 passed in about 21 minutes of its three-hour timebox.**
 > The publisher's Qwen3.5-4B (revision `851bf6e...`, every file checked) was converted by llama.cpp `b12931` at a

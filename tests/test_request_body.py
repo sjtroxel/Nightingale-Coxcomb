@@ -51,6 +51,10 @@ def ollama(**changes: Any) -> dict[str, Any]:
         "num_ctx": 16384,
         "num_predict": 4096,
         "seed": 20261207,
+        "top_k": 20,
+        "top_p": 0.95,
+        "presence_penalty": 0,
+        "think": False,
     }
     return ollama_body(a_call(), **{**settings, **changes})
 
@@ -88,6 +92,9 @@ def test_a_changed_value_changes_the_hash() -> None:
     assert body_sha256(anthropic()) != body_sha256(anthropic(max_tokens=8001))
     assert body_sha256(anthropic()) != body_sha256(anthropic(effort="high"))
     assert body_sha256(ollama()) != body_sha256(ollama(seed=1))
+    # D3: each of the four new values is part of the request's fingerprint.
+    for change in ({"top_k": 40}, {"top_p": 0.9}, {"presence_penalty": 1.5}, {"think": True}):
+        assert body_sha256(ollama()) != body_sha256(ollama(**change))
 
 
 def test_the_hash_is_the_same_in_another_process() -> None:
@@ -146,8 +153,11 @@ def test_no_body_carries_a_forbidden_key_at_any_depth() -> None:
         "output_format",
     }
     assert not keys(anthropic()) & set(FORBIDDEN_KEYS)
-    # The Ollama body sends temperature, by design (07 §5), and only inside its options.
-    assert (keys(ollama()) & set(FORBIDDEN_KEYS)) == {"temperature"}
+    # The Ollama body sends temperature (07 §5) and, since D3 (2026-12-09), top_k and top_p, by design, and
+    # only inside its options. Nothing else of the list reaches it, at any depth.
+    assert (keys(ollama()) & set(FORBIDDEN_KEYS)) == {"temperature", "top_k", "top_p"}
+    assert {"temperature", "top_k", "top_p"} <= set(ollama()["options"])
+    assert not {"temperature", "top_k", "top_p"} & set(ollama())  # never at the top level
     assert "temperature" not in ollama()
 
 
@@ -178,8 +188,69 @@ def test_the_ollama_body_has_exactly_the_listed_keys() -> None:
         "stream": False,
         "think": False,
         "truncate": False,
-        "options": {"num_ctx": 16384, "num_predict": 4096, "temperature": 0, "seed": 20261207},
+        "options": {
+            "num_ctx": 16384,
+            "num_predict": 4096,
+            "temperature": 0,
+            "seed": 20261207,
+            "top_k": 20,
+            "top_p": 0.95,
+            "presence_penalty": 0,
+        },
     }
+
+
+def test_think_is_a_top_level_key_taken_from_the_argument_both_ways() -> None:
+    """D3 (2026-12-09): ``think`` is no longer fixed in code; it stays top level, never inside ``options``."""
+    off, on = ollama(think=False), ollama(think=True)
+    assert off["think"] is False and on["think"] is True
+    assert "think" not in off["options"] and "think" not in on["options"]
+    assert {**off, "think": True} == on  # nothing else differs
+
+
+def test_every_sampling_option_is_required_with_no_default() -> None:
+    """D3: a caller that forgets one gets a TypeError, so no Modelfile or later default decides unseen."""
+    import inspect
+
+    parameters = inspect.signature(ollama_body).parameters
+    for name in (
+        "model",
+        "num_ctx",
+        "num_predict",
+        "seed",
+        "top_k",
+        "top_p",
+        "presence_penalty",
+        "think",
+    ):
+        assert parameters[name].kind is inspect.Parameter.KEYWORD_ONLY, name
+        assert parameters[name].default is inspect.Parameter.empty, name
+    full: dict[str, Any] = {
+        "model": "m",
+        "num_ctx": 4096,
+        "num_predict": 512,
+        "seed": 1,
+        "top_k": 20,
+        "top_p": 0.95,
+        "presence_penalty": 0,
+        "think": False,
+    }
+    assert ollama_body(a_call(), **full)
+    for name in ("top_k", "top_p", "presence_penalty", "think"):
+        with pytest.raises(TypeError, match=name):
+            ollama_body(a_call(), **{k: v for k, v in full.items() if k != name})
+
+
+def test_the_option_keys_are_the_seven_d3_names() -> None:
+    assert OLLAMA_OPTION_KEYS == (
+        "num_ctx",
+        "num_predict",
+        "temperature",
+        "seed",
+        "top_k",
+        "top_p",
+        "presence_penalty",
+    )
 
 
 def test_truncate_is_false_at_the_top_level_and_absent_from_options() -> None:

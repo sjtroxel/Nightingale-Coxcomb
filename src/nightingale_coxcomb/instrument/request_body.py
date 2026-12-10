@@ -11,9 +11,13 @@ from ``run/``.
 - *Anthropic*: ``model``, ``max_tokens``, ``system``, one ``user`` message and ``output_config.effort``, and
   nothing else, ever. Never ``temperature``, ``top_p`` or ``top_k`` (on API version ``2026-10-21`` any of
   them is a 400), ``thinking``, ``fallbacks``, stop sequences, tools or an output format.
-- *Ollama*: ``/api/chat`` with a system message and a user message, ``stream: false``, ``think: false``,
+- *Ollama*: ``/api/chat`` with a system message and a user message, ``stream: false``, ``think``,
   ``truncate: false`` and ``options``. Temperature 0 is fixed here in code (``planning/07`` §5), not a
   setting.
+  **D3 (2026-12-09, his):** every sampling option is sent in every request (``num_ctx``, ``num_predict``,
+  ``temperature``, ``seed``, ``top_k``, ``top_p`` and ``presence_penalty``), and ``think`` comes from the
+  caller, none of them with a default, so no Modelfile and no later Ollama default changes an arm unseen. A
+  Modelfile's own parameter lines are a fallback that is never relied on.
   ``truncate: false`` asks Ollama to refuse a prompt longer than its window (HTTP 400) rather than cut it. It
   is read **at the top level only**: inside ``options`` it does nothing (measured on Ollama 0.40.17,
   2026-12-07, ``docs/phases/evidence/phase-1/ollama-truncation.md`` fact 5; the rule chosen is its last
@@ -37,10 +41,20 @@ EFFORTS: tuple[Effort, ...] = ("medium", "high")
 
 ANTHROPIC_KEYS = ("model", "max_tokens", "system", "messages", "output_config")
 OLLAMA_KEYS = ("model", "messages", "stream", "think", "truncate", "options")
-OLLAMA_OPTION_KEYS = ("num_ctx", "num_predict", "temperature", "seed")
+OLLAMA_OPTION_KEYS = (
+    "num_ctx",
+    "num_predict",
+    "temperature",
+    "seed",
+    "top_k",
+    "top_p",
+    "presence_penalty",
+)
 
-# Sent to no arm, on any backend: a Claude arm must be answered by the model that was named, with the API's
-# own sampling, and the same prompt for every arm (planning/07 §5).
+# Sent to no Claude arm: a Claude arm must be answered by the model that was named, with the API's own
+# sampling, and the same prompt for every arm (planning/07 §5). **The Ollama body sends three of these on
+# purpose** (D3, 2026-12-09, his): ``temperature`` (0, in code), ``top_k`` and ``top_p``, inside ``options``
+# only, so a local arm's sampling is stated in every request rather than left to a Modelfile.
 FORBIDDEN_KEYS = (
     "temperature",
     "top_p",
@@ -85,9 +99,22 @@ def anthropic_body(
 
 
 def ollama_body(
-    call: MatchingCall, *, model: str, num_ctx: int, num_predict: int, seed: int
+    call: MatchingCall,
+    *,
+    model: str,
+    num_ctx: int,
+    num_predict: int,
+    seed: int,
+    top_k: int,
+    top_p: float,
+    presence_penalty: float,
+    think: bool,
 ) -> dict[str, Any]:
     """The ``/api/chat`` body for one call. Temperature is 0 here, in code (``planning/07`` §5).
+
+    **No argument has a default (D3, 2026-12-09, his):** a caller that forgot one would let a Modelfile or a
+    later Ollama default change the arm unseen, so it is a ``TypeError`` instead. ``think`` is a top-level
+    key, the rest are in ``options``.
 
     ``truncate`` is ``False`` at the top level (not in ``options``, where it does nothing): an over-long
     prompt is refused with a 400, never cut. ``shift`` is not sent: it changed nothing observable on
@@ -100,12 +127,15 @@ def ollama_body(
             {"role": "user", "content": call.user},
         ],
         "stream": False,
-        "think": False,
+        "think": think,
         "truncate": False,
         "options": {
             "num_ctx": num_ctx,
             "num_predict": num_predict,
             "temperature": 0,
             "seed": seed,
+            "top_k": top_k,
+            "top_p": top_p,
+            "presence_penalty": presence_penalty,
         },
     }

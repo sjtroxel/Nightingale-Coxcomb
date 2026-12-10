@@ -235,6 +235,12 @@ class FakeOllama:
         self.chat_bodies: list[dict[str, Any]] = []
         self.after_chat: Callable[[FakeOllama], None] | None = None
         self.tags_listed = True
+        # `GET /api/ps` (D3, 2026-12-09): what is loaded and how much of it is in the GPU's memory. A test
+        # sets `ps` to a reply or an error (a failure, a bad body), or `ps_listed` to say the model is absent.
+        self.ps_size = 4_000_000_000
+        self.ps_size_vram = 4_000_000_000
+        self.ps_listed = True
+        self.ps: Any = None  # an HttpReply or an exception to raise, instead of the usual answer
 
     def __call__(
         self, method: str, url: str, body: dict[str, Any] | None, timeout: float
@@ -257,6 +263,24 @@ class FakeOllama:
                 else []
             )
             return HttpReply(200, json.dumps({"models": models}).encode())
+        if path == "/api/ps":
+            if isinstance(self.ps, BaseException):
+                raise self.ps
+            if isinstance(self.ps, HttpReply):
+                return self.ps
+            loaded = (
+                [
+                    {
+                        "name": self.model,
+                        "model": self.model,
+                        "size": self.ps_size,
+                        "size_vram": self.ps_size_vram,
+                    }
+                ]
+                if self.ps_listed
+                else []
+            )
+            return HttpReply(200, json.dumps({"models": loaded}).encode())
         assert path == "/api/chat" and method == "POST" and body is not None
         self.chat_bodies.append(body)
         step = self.chat.pop(0) if self.chat else {}

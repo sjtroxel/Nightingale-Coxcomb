@@ -1,0 +1,57 @@
+# Drawn by `pick-bakeoff` on 2026-12-09: the bake-off's 21 TREC 2021 calls (Phase 2 IMPLEMENTATION
+# doc §9, with its 2026-12-09 patch on the 21st call). Written once, never redrawn: `pick-bakeoff` refuses
+# when this file exists.
+#
+# The rule: random.Random(20261209) draws 4 patients by position over the sorted TREC 2021
+# patient IDs, then 5 calls per patient over that patient's sorted request IDs (both kinds of every
+# pair), leaving out the fixed call, every call with no criteria, and every call with more criteria than the
+# test set's largest (29). The 21st call, the fixed one, is the TREC call with the most criteria
+# at or below 29, ties to the lowest request ID.
+# The fixed call is last, so the first three calls (the thinking-on runs use them) are seeded calls.
+# Patients drawn, in order: trec-202142, trec-202152, trec-202158, trec-202172.
+
+# The settings model requires this section; the bake-off never reads it (it sends nothing to Anthropic).
+[anthropic]
+model = "claude-haiku-5-5"
+effort = "medium"
+max_tokens = 8000
+
+[ollama]
+host = "http://localhost:11434"
+model = "qwen3.5:4b"
+num_ctx = 16384
+num_predict = 4096
+seed = 20261209
+# D3's four (2026-12-09, his).
+top_k = 20
+top_p = 0.95
+presence_penalty = 0
+think = false
+
+[bakeoff]
+seed = 20261209
+fixed_call = "trec-202111__NCT00625846__exc"
+test_set_largest = 29
+calls = [
+  "trec-202142__NCT03500588__inc",  # 1 criterion
+  "trec-202142__NCT01613807__inc",  # 3 criteria
+  "trec-202142__NCT03028883__inc",  # 3 criteria
+  "trec-202142__NCT03028883__exc",  # 2 criteria
+  "trec-202142__NCT03005600__inc",  # 1 criterion
+  "trec-202152__NCT02286245__exc",  # 4 criteria
+  "trec-202152__NCT00269399__exc",  # 3 criteria
+  "trec-202152__NCT01598311__inc",  # 5 criteria
+  "trec-202152__NCT01226992__exc",  # 21 criteria
+  "trec-202152__NCT01531218__inc",  # 8 criteria
+  "trec-202158__NCT02352519__exc",  # 1 criterion
+  "trec-202158__NCT01597336__exc",  # 3 criteria
+  "trec-202158__NCT02467959__exc",  # 6 criteria
+  "trec-202158__NCT01697059__inc",  # 2 criteria
+  "trec-202158__NCT03687502__inc",  # 5 criteria
+  "trec-202172__NCT04524273__inc",  # 9 criteria
+  "trec-202172__NCT04101578__exc",  # 7 criteria
+  "trec-202172__NCT00294658__inc",  # 4 criteria
+  "trec-202172__NCT01997229__inc",  # 12 criteria
+  "trec-202172__NCT04182984__inc",  # 7 criteria
+  "trec-202111__NCT00625846__exc",  # 29 criteria
+]

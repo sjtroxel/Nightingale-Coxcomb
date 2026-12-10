@@ -57,6 +57,10 @@ SETTINGS = Settings.model_validate(
             "num_ctx": 16384,
             "num_predict": 4096,
             "seed": 20261207,
+            "top_k": 20,
+            "top_p": 0.95,
+            "presence_penalty": 0,
+            "think": False,
         },
     }
 )
@@ -70,7 +74,15 @@ def anthropic_request_body(call: MatchingCall) -> dict[str, Any]:
 def ollama_request_body(call: MatchingCall) -> dict[str, Any]:
     s = SETTINGS.ollama
     return ollama_body(
-        call, model=s.model, num_ctx=s.num_ctx, num_predict=s.num_predict, seed=s.seed
+        call,
+        model=s.model,
+        num_ctx=s.num_ctx,
+        num_predict=s.num_predict,
+        seed=s.seed,
+        top_k=s.top_k,
+        top_p=s.top_p,
+        presence_penalty=s.presence_penalty,
+        think=s.think,
     )
 
 
@@ -116,6 +128,12 @@ def provenance(backend: str = "anthropic-standard", **changes: Any) -> Provenanc
             temperature=0,
             seed=20261207,
             load_duration_ns=1000,
+            top_k=20,
+            top_p=0.95,
+            presence_penalty=0,
+            think=False,
+            size_bytes=4_000_000_000,
+            size_vram_bytes=4_000_000_000,
         )
     else:
         fields["anthropic"] = AnthropicProvenance(

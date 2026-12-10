@@ -111,6 +111,10 @@ def test_extra_fields_go_where_they_are_told_and_nowhere_else() -> None:
         num_ctx=OLLAMA.num_ctx,
         num_predict=OLLAMA.num_predict,
         seed=OLLAMA.seed,
+        top_k=OLLAMA.top_k,
+        top_p=OLLAMA.top_p,
+        presence_penalty=OLLAMA.presence_penalty,
+        think=OLLAMA.think,
     )
     assert fake.chat_bodies[0] == {**plain, "shift": False}
     assert fake.chat_bodies[1] == {**plain, "options": {**plain["options"], "truncate": False}}

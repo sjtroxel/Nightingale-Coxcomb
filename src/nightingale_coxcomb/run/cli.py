@@ -4,7 +4,10 @@
 |---|---|---|
 | ``measure-ollama`` | no | Step 6's measurements, to a file |
 | ``pick-pair`` | no | Draws the skeleton's pair (seeded), writes it to the settings (step 8 runs it) |
+| ``pick-bakeoff`` | no | Draws the bake-off's 21 calls (seeded); writes ``bakeoff.toml`` once |
 | ``local --run ID [--pairs N]`` | no | The local backend over the skeleton's pair, or N seeded pairs |
+| ``local --run ID --settings PATH --calls bakeoff`` | no | The bake-off's calls, with per-run overrides |
+| ``bakeoff-summary --runs ID ... [--compare LIB EXPORTED]`` | no | Reads saved bake-off runs; sends nothing |
 | ``models-check`` | no (needs the key) | ``models.retrieve`` for the three Claude IDs, to evidence |
 | ``standard --run ID`` | yes | Haiku 5.5, standard API |
 | ``batch-submit --run ID`` | yes | Haiku 5.5 by Batch: submit |
@@ -39,6 +42,7 @@ import json
 import os
 import random
 import sys
+import tomllib
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date
@@ -49,7 +53,7 @@ from nightingale_coxcomb import ledger
 from nightingale_coxcomb.instrument import request_builder as rb
 from nightingale_coxcomb.instrument.request_body import anthropic_body
 from nightingale_coxcomb.instrument.sentences import NumberedNote, load_splitter, number_trec_note
-from nightingale_coxcomb.run import backends, gate, spend, store, truncation
+from nightingale_coxcomb.run import backends, bakeoff, gate, spend, store, truncation
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run.records import (
     SETTINGS,
@@ -57,6 +61,7 @@ from nightingale_coxcomb.run.records import (
     CollectedRecord,
     GitState,
     NotAnAnswer,
+    OllamaSettings,
     ReplyRecord,
     Settings,
     git_state,
@@ -75,6 +80,11 @@ MODELS_CHECK_OUT = Path("docs/phases/evidence/phase-1/models-check.json")
 # The three Claude arms (docs/phases/phase-2-test-set-and-local-model.md, the Models API check).
 CLAUDE_MODEL_IDS = ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5")
 PAIR_SEED = 20261207  # the skeleton's draw (IMPLEMENTATION doc §9, `pick-pair`)
+BAKEOFF_SETTINGS = Path("benchmark/settings/bakeoff.toml")
+# The test set's largest criterion count (IMPLEMENTATION doc §9 and its 2026-12-09 patches): no bake-off call
+# has more. A literal, so no run/ module names the test set's folder (tests/test_architecture.py, without
+# exception); tests/test_cli_bakeoff.py checks it equals the test set's record, so it cannot go stale.
+TEST_SET_LARGEST = 29
 
 
 class SetupError(Exception):
@@ -204,17 +214,21 @@ class Runner:
     models_check_out: Path = MODELS_CHECK_OUT
     pair_index: Callable[[], list[Pair]] = trec_pair_index
     build_calls: Callable[[Sequence[Pair]], list[rb.MatchingCall]] = build_calls_for
+    all_calls: Callable[[], list[rb.MatchingCall]] = all_trec_calls
+    bakeoff_path: Path = BAKEOFF_SETTINGS
+    test_set_largest: int = TEST_SET_LARGEST
     trec_ids: Callable[[], frozenset[str]] = rb.load_trec_patient_ids
     git: Callable[[], GitState] = git_state
     inputs: Callable[[], Mapping[str, str]] = manifest_inputs
 
     # --- shared pieces ---
 
-    def _settings(self) -> Settings:
+    def _settings(self, path: Path | None = None) -> Settings:
+        path = path or self.settings_path
         try:
-            return load_settings(self.settings_path)
+            return load_settings(path)
         except (OSError, ValueError) as error:  # pydantic's ValidationError is a ValueError
-            raise SetupError(f"cannot read the settings {self.settings_path}: {error}") from error
+            raise SetupError(f"cannot read the settings {path}: {error}") from error
 
     def _directory(self, run_id: str) -> Path:
         """The run's folder, validated and **not created**: a refused command writes nothing."""
@@ -272,22 +286,150 @@ class Runner:
         self.say(f"pick-pair: wrote [skeleton] to {self.settings_path}: {patient_id}, {nct_id}")
         return EXIT_OK
 
-    def local(self, run_id: str, pairs: int | None) -> int:
+    def pick_bakeoff(self) -> int:
+        """Draw the bake-off's 21 calls and write ``benchmark/settings/bakeoff.toml``, once (§9)."""
+        if self.bakeoff_path.exists():  # first, before anything is read
+            raise SetupError(
+                f"{self.bakeoff_path} already exists: the bake-off's calls are drawn once and never "
+                "redrawn. Nothing was read and nothing was written"
+            )
         settings = self._settings()
-        directory = self._directory(run_id)
-        ctx = self._context(directory, settings)
-        calls = (
-            self._skeleton_calls(settings)
-            if pairs is None
-            else self.build_calls(draw_pairs(self.pair_index(), pairs, PAIR_SEED))
+        largest = self.test_set_largest
+        calls = self.all_calls()
+        draw = bakeoff.draw_bakeoff(calls, test_set_largest=largest)
+        text = bakeoff.render_toml(draw, settings, self.today())
+        try:  # the file must read as settings before it is written: a bad draw fails here, not on disk
+            Settings.model_validate(tomllib.loads(text))
+        except ValueError as error:
+            raise SetupError(f"the drawn settings do not validate: {error}") from error
+        try:
+            with self.bakeoff_path.open("x", encoding="utf-8") as handle:
+                handle.write(text)
+        except FileExistsError:
+            raise SetupError(
+                f"{self.bakeoff_path} appeared while drawing: nothing was written"
+            ) from None
+        self.say(
+            f"pick-bakeoff: wrote {self.bakeoff_path}; no call has more criteria than the test set's "
+            f"largest ({largest}), and the fixed call is the TREC call with the most at or below it"
         )
-        backends.check_calls(calls, ctx)
+        self.say(f"  patients drawn, in order: {', '.join(draw.patients)}")
+        for position, request_id in enumerate(draw.calls, start=1):
+            note = "  (the fixed call)" if request_id == draw.fixed_call else ""
+            count = draw.criteria[request_id]
+            self.say(
+                f"  {position:2d}. {request_id}: {count} {'criterion' if count == 1 else 'criteria'}{note}"
+            )
+        return EXIT_OK
+
+    def _bakeoff_calls(self, settings: Settings, first: int | None) -> list[rb.MatchingCall]:
+        """The bake-off's calls, built by the existing builder and put in the file's order."""
+        chosen = settings.bakeoff
+        if chosen is None:
+            raise SetupError(
+                f"{self.settings_path} has no [bakeoff]: `--calls bakeoff` needs the settings that "
+                "`pick-bakeoff` wrote (--settings benchmark/settings/bakeoff.toml)"
+            )
+        ids = chosen.calls
+        if first is not None:
+            if not 1 <= first <= len(ids):
+                raise SetupError(f"--first must be between 1 and {len(ids)}, not {first}")
+            ids = ids[:first]
+        pairs: list[Pair] = []
+        for request_id in ids:
+            patient, nct, _ = request_id.split("__")
+            if (patient, nct) not in pairs:
+                pairs.append((patient, nct))
+        built = {call.request_id: call for call in self.build_calls(pairs)}
+        missing = [request_id for request_id in ids if request_id not in built]
+        if missing:
+            raise SetupError(f"the builder did not make these bake-off calls: {missing}")
+        return [built[request_id] for request_id in ids]
+
+    def local(
+        self,
+        run_id: str,
+        pairs: int | None,
+        *,
+        settings: Path | None = None,
+        calls: str | None = None,
+        first: int | None = None,
+        model: str | None = None,
+        think: bool = False,
+        num_predict: int | None = None,
+        presence_penalty: float | None = None,
+    ) -> int:
+        """The local backend. With no new argument it is what it was: the skeleton's pair, or ``pairs`` seeded
+        pairs, under ``skeleton.toml``. ``settings`` names another file; ``calls="bakeoff"`` takes that file's
+        ``[bakeoff]`` calls in its order (``first`` keeps the first N). ``model``, ``think``, ``num_predict``
+        and ``presence_penalty`` override the file **before** the context is built, so ``run.json``'s pin and
+        every reply's provenance carry the values actually sent.
+        """
+        if calls is not None and calls != "bakeoff":
+            raise SetupError(f"--calls takes `bakeoff`, not {calls!r}")
+        if calls is not None and pairs is not None:
+            raise SetupError("--pairs and --calls cannot be combined")
+        if first is not None and calls is None:
+            raise SetupError("--first keeps the first N of --calls bakeoff; it needs --calls")
+        loaded = self._settings(settings)
+        loaded = self._overridden(loaded, model, think, num_predict, presence_penalty)
+        directory = self._directory(run_id)
+        ctx = self._context(directory, loaded)
+        if calls is not None:
+            run_calls = self._bakeoff_calls(loaded, first)
+        elif pairs is None:
+            run_calls = self._skeleton_calls(loaded)
+        else:
+            run_calls = self.build_calls(draw_pairs(self.pair_index(), pairs, PAIR_SEED))
+        backends.check_calls(run_calls, ctx)
         directory.mkdir(parents=True, exist_ok=True)
-        summary = backends.run_ollama(self.http, calls, ctx)
+        summary = backends.run_ollama(self.http, run_calls, ctx)
         self.say(
             f"local {run_id}: sent {summary.sent}, skipped {summary.skipped} (already saved), "
             f"no reply {summary.no_reply}"
         )
+        return EXIT_OK
+
+    @staticmethod
+    def _overridden(
+        settings: Settings,
+        model: str | None,
+        think: bool,
+        num_predict: int | None,
+        presence_penalty: float | None,
+    ) -> Settings:
+        """The settings with the per-run overrides applied and **validated again** (a bad one is refused)."""
+        changes: dict[str, object] = {}
+        if model is not None:
+            changes["model"] = model
+        if think:
+            changes["think"] = True
+        if num_predict is not None:
+            changes["num_predict"] = num_predict
+        if presence_penalty is not None:
+            changes["presence_penalty"] = presence_penalty
+        if not changes:
+            return settings
+        try:
+            ollama = OllamaSettings.model_validate({**settings.ollama.model_dump(), **changes})
+        except ValueError as error:
+            raise SetupError(f"the overrides are refused: {error}") from error
+        return settings.model_copy(update={"ollama": ollama})
+
+    def bakeoff_summary(self, run_ids: Sequence[str], compare: Sequence[str] | None) -> int:
+        """Read saved bake-off runs and print one table row each; sends nothing, reads no test-set file."""
+        readings = {
+            run_id: bakeoff.read_run(self._directory(run_id), run_id)
+            for run_id in dict.fromkeys([*run_ids, *(compare or ())])
+        }
+        for line in bakeoff.summary_table([readings[run_id] for run_id in run_ids]):
+            self.say(line)
+        if compare is not None:
+            library, exported = compare
+            for line in bakeoff.comparison_lines(
+                bakeoff.compare(readings[library], readings[exported])
+            ):
+                self.say(line)
         return EXIT_OK
 
     def models_check(self) -> int:
@@ -531,6 +673,7 @@ def exit_code_for(error: BaseException, err: Callable[[str], None]) -> int | Non
         | backends.ModelsCheckFailed
         | store.AlreadyWritten
         | ledger.LedgerError
+        | bakeoff.BakeoffError
         | SetupError,
     ):
         err(f"REFUSED: {error}\nNothing was sent.{_also(error)}")
@@ -557,11 +700,45 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
     )
     measure.add_argument("--out", type=Path, default=MEASUREMENT_OUT, help="where the numbers go")
     commands.add_parser("pick-pair", help="Draw the skeleton's pair into the settings (free)")
+    commands.add_parser(
+        "pick-bakeoff", help="Draw the bake-off's 21 calls into bakeoff.toml, once (free)"
+    )
     local = commands.add_parser("local", help="The local backend over the skeleton's pair (free)")
     local.add_argument(
         "--run", required=True, help="the run ID: a folder under benchmark/runs/dev/"
     )
     local.add_argument("--pairs", type=int, default=None, help="N seeded pairs (the resume test)")
+    local.add_argument(
+        "--settings", type=Path, default=None, help="a settings file (default: the skeleton's)"
+    )
+    local.add_argument(
+        "--calls", default=None, help="`bakeoff`: the calls named in the settings' [bakeoff]"
+    )
+    local.add_argument("--first", type=int, default=None, help="keep the first N of --calls")
+    local.add_argument("--model", default=None, help="override the settings' model for this run")
+    local.add_argument(
+        "--think", action="store_true", help="override the settings' think: on for this run"
+    )
+    local.add_argument(
+        "--num-predict", type=int, default=None, help="override the settings' num_predict"
+    )
+    local.add_argument(
+        "--presence-penalty",
+        type=float,
+        default=None,
+        help="override the settings' presence_penalty",
+    )
+    summary = commands.add_parser(
+        "bakeoff-summary", help="Read saved bake-off runs into a table; sends nothing (free)"
+    )
+    summary.add_argument("--runs", nargs="+", required=True, metavar="ID", help="the run IDs")
+    summary.add_argument(
+        "--compare",
+        nargs=2,
+        default=None,
+        metavar=("LIBRARY_ID", "EXPORTED_ID"),
+        help="the export's check (§8.1 step 5): two of the runs, compared",
+    )
     commands.add_parser(
         "models-check", help="models.retrieve for the three Claude IDs (needs the key)"
     )
@@ -583,8 +760,22 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
         runner = runner or Runner()
         if args.command == "pick-pair":
             return runner.pick_pair()
+        if args.command == "pick-bakeoff":
+            return runner.pick_bakeoff()
         if args.command == "local":
-            return runner.local(args.run, args.pairs)
+            return runner.local(
+                args.run,
+                args.pairs,
+                settings=args.settings,
+                calls=args.calls,
+                first=args.first,
+                model=args.model,
+                think=args.think,
+                num_predict=args.num_predict,
+                presence_penalty=args.presence_penalty,
+            )
+        if args.command == "bakeoff-summary":
+            return runner.bakeoff_summary(args.runs, args.compare)
         if args.command == "models-check":
             return runner.models_check()
         if args.command == "standard":

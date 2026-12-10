@@ -123,6 +123,10 @@ def chat(
         num_ctx=num_ctx or settings.num_ctx,
         num_predict=num_predict or settings.num_predict,
         seed=settings.seed,
+        top_k=settings.top_k,
+        top_p=settings.top_p,
+        presence_penalty=settings.presence_penalty,
+        think=settings.think,
     )
     if user is not None:
         body["messages"][1]["content"] = user

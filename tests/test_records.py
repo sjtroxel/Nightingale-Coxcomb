@@ -22,11 +22,13 @@ from nightingale_coxcomb.run.records import (
     SETTINGS,
     AnthropicSettings,
     AttemptRecord,
+    BakeoffSettings,
     GitState,
     ModelMismatch,
     NotAnAnswer,
     OllamaProvenance,
     OllamaSettings,
+    PhaseOneOllamaSettings,
     Provenance,
     ReplyRecord,
     RequestRecord,
@@ -576,3 +578,202 @@ def test_git_state_reports_the_commit_and_whether_the_tree_is_clean(tmp_path: Pa
     (tmp_path / "untracked.txt").write_text("x\n")
     assert git_state(tmp_path).clean is False
     assert git_state(tmp_path).commit == head
+
+
+# --- D3 (2026-12-09): the four options in the settings and provenance ------------------------------------
+
+D3_FIELDS = ("top_k", "top_p", "presence_penalty", "think")
+BAKEOFF_SETTINGS = Path("benchmark/settings/bakeoff.toml")
+
+
+def test_the_skeleton_settings_carry_d3s_values_and_name_the_decision() -> None:
+    ollama = load_settings(ROOT / SETTINGS).ollama
+    assert (ollama.top_k, ollama.top_p, ollama.presence_penalty, ollama.think) == (
+        20,
+        0.95,
+        0,
+        False,
+    )
+    text = (ROOT / SETTINGS).read_text(encoding="utf-8")
+    assert "2026-12-09" in text and "D3" in text
+
+
+@pytest.mark.parametrize("missing", D3_FIELDS)
+def test_a_settings_file_missing_any_of_the_four_is_refused(tmp_path: Path, missing: str) -> None:
+    """No default when a settings file is read: a file that forgot one would let a Modelfile decide."""
+    lines = (ROOT / SETTINGS).read_text(encoding="utf-8").splitlines(keepends=True)
+    kept = [line for line in lines if not line.startswith(f"{missing} =")]
+    assert len(kept) == len(lines) - 1, "the file names it exactly once"
+    path = tmp_path / "missing.toml"
+    path.write_text("".join(kept), encoding="utf-8")
+    with pytest.raises(ValidationError, match=missing):
+        load_settings(path)
+
+
+def test_the_four_are_required_fields_of_the_ollama_settings_with_no_default() -> None:
+    for name in D3_FIELDS:
+        assert OllamaSettings.model_fields[name].is_required(), name
+    base = runs.SETTINGS.ollama.model_dump()
+    assert OllamaSettings.model_validate(base)
+    for name in D3_FIELDS:
+        with pytest.raises(ValidationError, match=name):
+            OllamaSettings.model_validate({k: v for k, v in base.items() if k != name})
+    for bad in ({"top_k": -1}, {"top_p": 1.5}, {"top_p": -0.1}):
+        with pytest.raises(ValidationError):
+            OllamaSettings.model_validate({**base, **bad})
+
+
+def test_the_bakeoff_settings_load_and_hold_the_21_calls_d3_and_the_bakeoffs_own_values() -> None:
+    settings = load_settings(ROOT / BAKEOFF_SETTINGS)
+    o = settings.ollama
+    assert (o.model, o.num_ctx, o.num_predict, o.seed) == ("qwen3.5:4b", 16384, 4096, 20261209)
+    assert (o.top_k, o.top_p, o.presence_penalty, o.think) == (20, 0.95, 0, False)
+    chosen = settings.bakeoff
+    assert chosen is not None and settings.skeleton is None
+    assert len(chosen.calls) == len(set(chosen.calls)) == 21
+    assert chosen.calls[-1] == chosen.fixed_call == "trec-202111__NCT00625846__exc"
+    assert (chosen.seed, chosen.test_set_largest) == (20261209, 29)
+    assert settings.anthropic == load_settings(ROOT / SETTINGS).anthropic, (
+        "copied from the skeleton"
+    )
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"calls": ()},  # not 21
+        {"calls": tuple(f"trec-20211__NCT{n:08d}__inc" for n in range(1, 22))},  # fixed not last
+        {"fixed_call": "trec-20211__NCT00000021__inc"},  # last is another call
+        {"test_set_largest": 0},
+    ],
+)
+def test_the_bakeoff_settings_refuse_a_malformed_draw(change: dict[str, Any]) -> None:
+    good: dict[str, Any] = {
+        "seed": 1,
+        "fixed_call": "trec-20211__NCT00000021__exc",
+        "test_set_largest": 29,
+        "calls": (
+            *(f"trec-20211__NCT{n:08d}__inc" for n in range(1, 21)),
+            "trec-20211__NCT00000021__exc",
+        ),
+    }
+    assert BakeoffSettings.model_validate(good)
+    with pytest.raises(ValidationError):
+        BakeoffSettings.model_validate({**good, **change})
+
+
+def test_the_bakeoff_settings_refuse_duplicates_and_ids_that_are_not_trec_2021() -> None:
+    ids = [f"trec-20211__NCT{n:08d}__inc" for n in range(1, 21)] + ["trec-20211__NCT00000021__exc"]
+    base: dict[str, Any] = {
+        "seed": 1,
+        "fixed_call": ids[-1],
+        "test_set_largest": 29,
+        "calls": tuple(ids),
+    }
+    with pytest.raises(ValidationError, match="21 distinct"):
+        BakeoffSettings.model_validate({**base, "calls": (*ids[:19], ids[0], ids[-1])})
+    for bad in ("sigir-201519__NCT00000001__inc", "trec-2019__NCT00000001__inc", "x"):
+        with pytest.raises(ValidationError, match="TREC 2021"):
+            BakeoffSettings.model_validate({**base, "calls": (bad, *ids[1:])})
+
+
+def test_the_settings_without_a_bakeoff_section_have_none() -> None:
+    assert load_settings(ROOT / SETTINGS).bakeoff is None
+
+
+def test_the_new_provenance_fields_are_none_when_a_record_does_not_carry_them() -> None:
+    """Phase 1's records predate D3: the four options and the two /api/ps sizes load as None."""
+    bare = {
+        "version": "0.40.17",
+        "model_digest": "96f38c742e0a",
+        "quantization": "Q4_K_M",
+        "host": "http://localhost:11434",
+        "num_ctx": 16384,
+        "num_predict": 4096,
+        "temperature": 0,
+        "seed": 20261207,
+        "load_duration_ns": 1000,
+    }
+    old = OllamaProvenance.model_validate(bare)
+    assert (old.top_k, old.top_p, old.presence_penalty, old.think) == (None, None, None, None)
+    assert (old.size_bytes, old.size_vram_bytes) == (None, None)
+
+
+# --- Phase 1's committed records still load and validate -------------------------------------------------
+
+PHASE_ONE_RUNS = sorted((ROOT / "benchmark/runs/dev").glob("*/"))
+RECORD_KINDS: tuple[tuple[str, type[RequestRecord] | type[ReplyRecord]], ...] = (
+    (".request.json", RequestRecord),
+    (".reply.json", ReplyRecord),
+)
+
+
+def test_the_committed_run_folders_are_found() -> None:
+    names = {path.name for path in PHASE_ONE_RUNS}
+    assert {"skeleton-local", "skeleton-standard", "skeleton-batch", "resume-test"} <= names
+
+
+@pytest.mark.parametrize("folder", PHASE_ONE_RUNS, ids=lambda path: path.name)
+def test_every_committed_run_folders_records_still_load_and_validate(folder: Path) -> None:
+    """A real-file test over every committed run folder (D3 changed the settings and the provenance, and
+    Phase 1's records, write-once, cannot change with them)."""
+    run = load(RunRecord, (folder / "run.json").read_bytes())
+    assert run.backend in ("ollama", "anthropic-standard", "anthropic-batch")
+    replies = sorted(folder.glob("*.reply.json"))
+    assert replies, f"{folder.name} holds no reply records"
+    for suffix, model in RECORD_KINDS:
+        for path in sorted(folder.glob(f"*{suffix}")):
+            record = load(model, path.read_bytes())
+            assert record.filename == path.name
+    for path in sorted(folder.glob("*.attempt-*.json")):
+        assert load(AttemptRecord, path.read_bytes()).filename == path.name
+    for path in replies:
+        record = load(ReplyRecord, path.read_bytes())
+        check_reply(record)  # every one of Phase 1's replies was an answer, and still is
+        view_of(record)
+        if record.provenance.ollama is not None:
+            part = record.provenance.ollama
+            assert (part.top_k, part.top_p, part.presence_penalty, part.think) == (None,) * 4
+            assert (part.size_bytes, part.size_vram_bytes) == (None, None)
+    if run.backend == "ollama":
+        assert isinstance(run.settings, PhaseOneOllamaSettings)
+        assert not isinstance(run.settings, OllamaSettings)
+        assert set(run.settings.model_dump()) == {"host", "model", "num_ctx", "num_predict", "seed"}
+
+
+def test_a_phase_one_pin_cannot_be_resumed_under_the_new_settings(tmp_path: Path) -> None:
+    """That is the pin doing its job (D3): the old five-field pin differs from every new one in the four."""
+    from nightingale_coxcomb.run import store
+
+    old = load(RunRecord, (ROOT / "benchmark/runs/dev/skeleton-local/run.json").read_bytes())
+    assert isinstance(old.settings, PhaseOneOllamaSettings)
+    folder = tmp_path / "skeleton-local"
+    folder.mkdir()
+    (folder / "run.json").write_bytes(
+        (ROOT / "benchmark/runs/dev/skeleton-local/run.json").read_bytes()
+    )
+    new = a_run_record("ollama", settings=load_settings(ROOT / SETTINGS).ollama)
+    with pytest.raises(store.RunSetupChanged, match=r"settings\.top_k: was '<absent>', now 20"):
+        store.pin_run(folder, new)
+    differences = run_differences(old, new)
+    assert [d.split(":")[0] for d in differences if d.startswith("settings.")] == [
+        "settings.presence_penalty",
+        "settings.think",
+        "settings.top_k",
+        "settings.top_p",
+    ]
+
+
+def test_a_new_ollama_pin_is_the_nine_field_settings_and_reads_back_as_it() -> None:
+    record = a_run_record("ollama")
+    assert isinstance(record.settings, OllamaSettings)
+    back = load(RunRecord, dump(record))
+    assert type(back.settings) is OllamaSettings and back == record
+    assert set(back.settings.model_dump()) == {
+        "host",
+        "model",
+        "num_ctx",
+        "num_predict",
+        "seed",
+        *D3_FIELDS,
+    }

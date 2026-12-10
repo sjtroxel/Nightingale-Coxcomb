@@ -21,6 +21,15 @@ the inputs. A resumed run must have the identical setup (``store.pin_run``), so 
 
 **The skeleton's settings** (``benchmark/settings/skeleton.toml``) are read here into a frozen model.
 
+**D3 (2026-12-09, his): the four sampling options.** ``OllamaSettings`` carries ``top_k``, ``top_p``,
+``presence_penalty`` and ``think`` as required fields: a settings file written from now on gives every one,
+and none has a default. **Phase 1's committed records predate them**, and must still load unchanged:
+``run.json`` files pin the old five-field settings, read by ``PhaseOneOllamaSettings`` (a separate model that
+exists only so an old pin can be read; no settings file is ever read into it, and a new run never writes
+one), and a reply's ``OllamaProvenance`` has the four (and the two ``/api/ps`` sizes) as ``None`` when the
+record does not carry them. A Phase 1 run folder cannot be resumed under the new settings: its pin differs
+(``run_differences`` names the four as absent), which is the pin doing its job.
+
 **Provenance fields that are taken once per run, not per call**: ``git_state()`` is called by the runner at
 the start of a run and passed down. Asked per reply it would say "dirty" from the second reply on, because
 the run's own first record is an untracked file.
@@ -125,7 +134,9 @@ class AnthropicSettings(_Frozen):
 FLOOR_CTX = 2048
 
 
-class OllamaSettings(_Frozen):
+class _OllamaBase(_Frozen):
+    """The five fields Phase 1 pinned, and the checks on them."""
+
     host: str
     model: str
     num_ctx: int
@@ -149,6 +160,32 @@ class OllamaSettings(_Frozen):
         return self
 
 
+class OllamaSettings(_OllamaBase):
+    """The local arms' settings: every option the request sends (D3, 2026-12-09), none defaulted."""
+
+    top_k: int
+    top_p: float
+    presence_penalty: float
+    think: bool
+
+    @model_validator(mode="after")
+    def _sampling_is_sane(self) -> Self:
+        if self.top_k < 0:
+            raise ValueError("top_k must not be negative")
+        if not 0 <= self.top_p <= 1:
+            raise ValueError("top_p must be between 0 and 1")
+        return self
+
+
+class PhaseOneOllamaSettings(_OllamaBase):
+    """What Phase 1's ``run.json`` files pin: the five fields, before D3. Read-only history.
+
+    Used only inside ``RunRecord`` so a committed Phase 1 pin loads unchanged. It is never read from a
+    settings file and never written by a new run; a pin of this shape differs from every new pin in the four
+    D3 fields, so such a folder cannot be resumed (``run_differences``).
+    """
+
+
 class SkeletonSettings(_Frozen):
     """The skeleton's one TREC 2021 pair, drawn by ``pick-pair`` (IMPLEMENTATION doc §9; step 8 runs it)."""
 
@@ -163,11 +200,44 @@ class SkeletonSettings(_Frozen):
         return self
 
 
+# A TREC 2021 request ID: the patient, the trial and the kind, as the request builder names them.
+TREC_REQUEST_ID = re.compile(r"trec-2021\d+__NCT\d{8}__(inc|exc)")
+BAKEOFF_CALLS = 21  # 4 patients x 5 calls, and the fixed call (IMPLEMENTATION doc §9)
+
+
+class BakeoffSettings(_Frozen):
+    """The bake-off's 21 calls, drawn once by ``pick-bakeoff`` (IMPLEMENTATION doc §9, patched 2026-12-09)."""
+
+    seed: int  # the seed the draw was made with, for the record
+    fixed_call: str  # the TREC call with the most criteria at or below the test set's largest
+    test_set_largest: int  # the test set's largest criterion count, read from its record when drawn
+    calls: tuple[
+        str, ...
+    ]  # the request IDs, in order: the 20 seeded calls, then the fixed call last
+
+    @model_validator(mode="after")
+    def _the_twenty_one(self) -> Self:
+        if len(self.calls) != BAKEOFF_CALLS or len(set(self.calls)) != BAKEOFF_CALLS:
+            raise ValueError(
+                f"the bake-off is {BAKEOFF_CALLS} distinct calls, not {len(self.calls)}"
+            )
+        if self.calls[-1] != self.fixed_call:
+            raise ValueError("the fixed call is the last of the bake-off's calls")
+        bad = [call for call in self.calls if not TREC_REQUEST_ID.fullmatch(call)]
+        if bad:
+            raise ValueError(f"not TREC 2021 request IDs: {bad}")
+        if self.test_set_largest < 1:
+            raise ValueError("test_set_largest must be positive")
+        return self
+
+
 class Settings(_Frozen):
     anthropic: AnthropicSettings
     ollama: OllamaSettings
     # Absent until step 8's `pick-pair` writes it. The paid and local commands refuse a run without it.
     skeleton: SkeletonSettings | None = None
+    # Absent until `pick-bakeoff` writes bakeoff.toml. `local --calls bakeoff` refuses a file without it.
+    bakeoff: BakeoffSettings | None = None
 
 
 def load_settings(path: Path = SETTINGS) -> Settings:
@@ -199,6 +269,16 @@ class OllamaProvenance(_Frozen):
     temperature: float
     seed: int
     load_duration_ns: int | None  # the reply's own `load_duration`; None for "no reply"
+    # D3 (2026-12-09): the other options the request sent, and the model's memory as `GET /api/ps` showed it
+    # right after the answered call. **None only because a record can lack them**: every Phase 1 record does,
+    # and must still load. A new answered call always carries the options; the two sizes are None for a "no
+    # reply" record, a failed `/api/ps` read, or a model `/api/ps` does not list.
+    top_k: int | None = None
+    top_p: float | None = None
+    presence_penalty: float | None = None
+    think: bool | None = None
+    size_bytes: int | None = None
+    size_vram_bytes: int | None = None
 
 
 class Provenance(_Frozen):
@@ -354,7 +434,8 @@ class RunRecord(_Frozen):
     """
 
     backend: Backend
-    settings: AnthropicSettings | OllamaSettings  # the backend's own section, every field
+    # The backend's own section, every field. A Phase 1 pin is the old five-field Ollama shape (D3).
+    settings: AnthropicSettings | OllamaSettings | PhaseOneOllamaSettings
     prompt_version: str
     prompt_sha256: str
     inputs: dict[str, str]  # manifest file ID -> SHA-256
@@ -362,10 +443,11 @@ class RunRecord(_Frozen):
 
     @model_validator(mode="after")
     def _settings_match_the_backend(self) -> Self:
-        want = OllamaSettings if self.backend == "ollama" else AnthropicSettings
+        want: type[_Frozen] = _OllamaBase if self.backend == "ollama" else AnthropicSettings
         if not isinstance(self.settings, want):
+            name = "OllamaSettings" if self.backend == "ollama" else want.__name__
             raise ValueError(
-                f"backend {self.backend!r} needs {want.__name__}, has {type(self.settings).__name__}"
+                f"backend {self.backend!r} needs {name}, has {type(self.settings).__name__}"
             )
         if not _HEX64.fullmatch(self.prompt_sha256):
             raise ValueError("prompt_sha256 must be 64 lowercase hex characters")

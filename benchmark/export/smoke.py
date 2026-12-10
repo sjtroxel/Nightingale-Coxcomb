@@ -33,7 +33,8 @@ def main() -> int:
     parser.add_argument(
         "--d3",
         action="store_true",
-        help="also send D3's decided sampling options (presence_penalty 0, top_k 20, top_p 0.95)",
+        help="send D3's decided sampling options (presence_penalty 0, top_k 20, top_p 0.95) instead of "
+        "the library's own (presence_penalty 1.5, top_k 20, top_p 0.95)",
     )
     args = parser.parse_args()
     settings = load_settings(SETTINGS)
@@ -46,15 +47,19 @@ def main() -> int:
     for model in (args.library, args.exported):
         labels[model] = {}
         for call in calls:
+            # D3 (2026-12-09) made every option required in the body. The two modes keep their meaning: the
+            # default sends the library copy's own values (what a bare Modelfile gave), `--d3` sends D3's.
             body = ollama_body(
                 call,
                 model=model,
                 num_ctx=settings.ollama.num_ctx,
                 num_predict=settings.ollama.num_predict,
                 seed=settings.ollama.seed,
+                top_k=20,
+                top_p=0.95,
+                presence_penalty=0 if args.d3 else 1.5,
+                think=False,
             )
-            if args.d3:
-                body["options"].update({"presence_penalty": 0, "top_k": 20, "top_p": 0.95})
             request = urllib.request.Request(
                 f"{settings.ollama.host}/api/chat",
                 data=canonical_bytes(body),

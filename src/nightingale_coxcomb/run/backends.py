@@ -74,6 +74,9 @@ from nightingale_coxcomb.run.records import (
 MAX_ATTEMPTS = 4  # the first try and at most 3 retries (planning/07 §6.2)
 BACKOFF_SECONDS = (5, 20, 60)  # the wait after the 1st, 2nd and 3rd failed attempt
 OLLAMA_TIMEOUT_SECONDS = 900.0
+PS_TIMEOUT_SECONDS = (
+    30.0  # `GET /api/ps`: a small read of what is loaded, never allowed to hold up a run
+)
 MESSAGE_LIMIT = 2000  # an error's message is kept to this many characters
 
 
@@ -837,6 +840,52 @@ def _saved_identities(directory: Path) -> set[OllamaIdentity]:
     return found
 
 
+@dataclass(frozen=True)
+class MemoryReading:
+    """The model's entry in ``GET /api/ps``: its size, and how much of it is in the GPU's memory.
+
+    ``problem`` is set when the read failed or the model is not listed; both sizes are then ``None``. A failed
+    read never stops a run (it is a measurement, not an answer), so the caller records the ``None`` and says
+    so once.
+    """
+
+    size_bytes: int | None
+    size_vram_bytes: int | None
+    problem: str | None
+
+
+def _whole_count(value: Any) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else None
+
+
+def read_memory(http: Http, host: str, model: str) -> MemoryReading:
+    """The model's ``size`` and ``size_vram`` from ``/api/ps`` (matched by ``name`` or ``model``, as
+    ``read_identity`` does). Never raises: any failure is a reading with a ``problem`` and no sizes.
+
+    Called right after an answered call, while Ollama still has the model loaded (D3's bake-off measures how
+    much of the model fits on the card; IMPLEMENTATION doc §2.4, §9).
+    """
+    try:
+        reply = http("GET", f"{host}/api/ps", None, PS_TIMEOUT_SECONDS)
+    except HttpFailure as error:
+        return MemoryReading(None, None, f"/api/ps did not answer ({error})")
+    if reply.status != 200:
+        return MemoryReading(None, None, f"/api/ps answered HTTP {reply.status}")
+    try:
+        models = json.loads(reply.body)["models"]
+        entry = next((m for m in models if model in (m.get("name"), m.get("model"))), None)
+        if entry is None:
+            return MemoryReading(None, None, f"/api/ps does not list {model!r}")
+        size, vram = _whole_count(entry.get("size")), _whole_count(entry.get("size_vram"))
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        return MemoryReading(None, None, f"/api/ps could not be read ({type(error).__name__})")
+    if size is None or vram is None:
+        return MemoryReading(
+            None, None, f"/api/ps lists {model!r} without usable size and size_vram"
+        )
+    return MemoryReading(size, vram, None)
+
+
 def _compare_identity(expected: OllamaIdentity, found: OllamaIdentity, when: str) -> None:
     if found != expected:
         raise OllamaChanged(
@@ -846,8 +895,13 @@ def _compare_identity(expected: OllamaIdentity, found: OllamaIdentity, when: str
 
 
 def _ollama_part(
-    ctx: Context, identity: OllamaIdentity, body: dict[str, Any], load_duration: int | None
+    ctx: Context,
+    identity: OllamaIdentity,
+    body: dict[str, Any],
+    load_duration: int | None,
+    memory: MemoryReading | None = None,
 ) -> OllamaProvenance:
+    """Every option from the body actually sent, so the record carries what the model was given (D3)."""
     options = body["options"]
     return OllamaProvenance(
         version=identity.version,
@@ -859,15 +913,33 @@ def _ollama_part(
         temperature=options["temperature"],
         seed=options["seed"],
         load_duration_ns=load_duration,
+        top_k=options["top_k"],
+        top_p=options["top_p"],
+        presence_penalty=options["presence_penalty"],
+        think=body["think"],
+        size_bytes=memory.size_bytes if memory else None,
+        size_vram_bytes=memory.size_vram_bytes if memory else None,
     )
 
 
 def _ollama_call(
-    http: Http, call: MatchingCall, identity: OllamaIdentity, ctx: Context
+    http: Http,
+    call: MatchingCall,
+    identity: OllamaIdentity,
+    ctx: Context,
+    note_memory_problem: Callable[[str], None] = lambda _problem: None,
 ) -> Literal["reply", "no reply"]:
     s = ctx.settings.ollama
     body = ollama_body(
-        call, model=s.model, num_ctx=s.num_ctx, num_predict=s.num_predict, seed=s.seed
+        call,
+        model=s.model,
+        num_ctx=s.num_ctx,
+        num_predict=s.num_predict,
+        seed=s.seed,
+        top_k=s.top_k,
+        top_p=s.top_p,
+        presence_penalty=s.presence_penalty,
+        think=s.think,
     )
     request = _request_record(call, "ollama", body)
     store.save_request(ctx.directory, request)
@@ -932,6 +1004,12 @@ def _ollama_call(
     if not isinstance(parsed, dict) or ("error" in parsed and "message" not in parsed):
         fail(HttpFailure(f"not a chat reply: {reply.body[:300]!r}"), reply.status)
 
+    # `/api/ps` is read now, while the model is still loaded and before the reply record is written (records
+    # are write-once, so the two sizes must be in it). It cannot lose or change the reply: a failed read is a
+    # None, said once, and the run goes on.
+    memory = read_memory(http, s.host, s.model)
+    if memory.problem is not None:
+        note_memory_problem(memory.problem)
     model = parsed.get("model")
     load_duration = parsed.get("load_duration")
     record = ReplyRecord(
@@ -947,7 +1025,11 @@ def _ollama_call(
             seconds=ctx.clock() - t0,
             attempts=failed + 1,
             ollama_part=_ollama_part(
-                ctx, identity, body, load_duration if isinstance(load_duration, int) else None
+                ctx,
+                identity,
+                body,
+                load_duration if isinstance(load_duration, int) else None,
+                memory,
             ),
         ),
     )
@@ -962,6 +1044,10 @@ def run_ollama(http: Http, calls: Sequence[MatchingCall], ctx: Context) -> Summa
     **Identity** is read before the first call and after every call, and any change raises ``OllamaChanged``
     (the reply already received is saved first). It is compared with the run's saved reply records if there
     are any (a resumed run), otherwise with the first reading.
+
+    **After each answered call** (D3, 2026-12-09) ``GET /api/ps`` is read and the model's ``size`` and
+    ``size_vram`` go into the reply's provenance; a failed read never stops the run (the two fields are
+    ``None`` and the command says so once).
 
     **The truncation check** (his rule, 2026-12-07; the evidence file's last section) has two parts. *A
     prompt longer than the window*: the body asks for ``truncate: false``, and Ollama 0.40.17 answers an
@@ -991,12 +1077,22 @@ def run_ollama(http: Http, calls: Sequence[MatchingCall], ctx: Context) -> Summa
         _compare_identity(next(iter(saved)), identity, "since this run's saved replies")
     done = store.saved_replies(ctx.directory)
     sent = skipped = no_reply = 0
+    problems: list[str] = []
+
+    def note_memory_problem(problem: str) -> None:
+        problems.append(problem)
+        if len(problems) == 1:  # once per command, not once per call
+            ctx.say(
+                f"note: {problem}; the model's size in memory is recorded as None for any call "
+                "whose /api/ps read fails (the run goes on)"
+            )
+
     for call in calls:
         if call.request_id in done:
             skipped += 1
             continue
         check_calls([call], ctx)  # the second guard, just before sending
-        outcome = _ollama_call(http, call, identity, ctx)
+        outcome = _ollama_call(http, call, identity, ctx, note_memory_problem)
         sent += 1
         no_reply += outcome == "no reply"
         _compare_identity(identity, read_identity(http, s.host, s.model), "during the run")

@@ -33,7 +33,9 @@ from nightingale_coxcomb.run.records import (
     AttemptRecord,
     ModelMismatch,
     NotAnAnswer,
+    OllamaSettings,
     ReplyRecord,
+    RequestRecord,
     Settings,
     WindowFilled,
     WindowUnknown,
@@ -75,7 +77,17 @@ def test_a_reply_is_saved_with_the_identity_and_the_settings_in_its_provenance(
     assert (summary.sent, summary.no_reply) == (1, 0)
     assert seen == [True], "the request record is saved before the request is sent"
     assert fake.chat_bodies == [
-        ollama_body(CALL, model="qwen3.5:4b", num_ctx=16384, num_predict=4096, seed=20261207)
+        ollama_body(
+            CALL,
+            model="qwen3.5:4b",
+            num_ctx=16384,
+            num_predict=4096,
+            seed=20261207,
+            top_k=20,
+            top_p=0.95,
+            presence_penalty=0,
+            think=False,
+        )
     ]
     record = store.read_reply(tmp_path, CALL.request_id)
     p = record.provenance
@@ -104,7 +116,10 @@ def test_identity_is_read_before_the_first_call_and_after_every_call(tmp_path: P
     chat = [i for i, (_, path) in enumerate(fake.requests) if path == "/api/chat"]
     assert [path for _, path in fake.requests[: chat[0]]] == ["/api/version", "/api/tags"]
     for position in chat:
-        assert [path for _, path in fake.requests[position + 1 : position + 3]] == [
+        # D3 (2026-12-09): `/api/ps` is read right after the answered call, before its reply is saved (the two
+        # sizes are in the write-once record); the identity reads follow it, as before.
+        assert [path for _, path in fake.requests[position + 1 : position + 4]] == [
+            "/api/ps",
             "/api/version",
             "/api/tags",
         ]
@@ -139,6 +154,153 @@ def test_resume_skips_saved_replies(tmp_path: Path) -> None:
     summary = run(tmp_path, second)
     assert (summary.sent, summary.skipped) == (1, 1)
     assert len(second.chat_bodies) == 1
+
+
+# --- D3 (2026-12-09): the sampling options sent and recorded, and /api/ps after each call -------------
+
+
+def with_settings(tmp_path: Path, **changes: Any) -> backends.Context:
+    """A context whose Ollama settings carry these changes (validated again, as the overrides are)."""
+    ctx = context(tmp_path)
+    ollama = OllamaSettings.model_validate({**ctx.settings.ollama.model_dump(), **changes})
+    return dataclasses.replace(ctx, settings=ctx.settings.model_copy(update={"ollama": ollama}))
+
+
+def test_every_option_the_settings_name_is_in_the_body_and_in_the_provenance(
+    tmp_path: Path,
+) -> None:
+    ctx = with_settings(
+        tmp_path, top_k=40, top_p=0.9, presence_penalty=1.5, think=True, num_predict=8192
+    )
+    fake = FakeOllama()
+    run_ollama(fake, [CALL], ctx)
+    (body,) = fake.chat_bodies
+    assert body["think"] is True
+    assert body["options"] == {
+        "num_ctx": 16384,
+        "num_predict": 8192,
+        "temperature": 0,
+        "seed": 20261207,
+        "top_k": 40,
+        "top_p": 0.9,
+        "presence_penalty": 1.5,
+    }
+    part = store.read_reply(tmp_path, CALL.request_id).provenance.ollama
+    assert part is not None
+    assert (part.top_k, part.top_p, part.presence_penalty, part.think) == (40, 0.9, 1.5, True)
+    assert (part.num_predict, part.temperature) == (8192, 0)
+    request = load(RequestRecord, (tmp_path / f"{CALL.request_id}.request.json").read_bytes())
+    assert request.body == body, "the request record is the body as sent"
+
+
+def test_the_default_settings_send_d3s_values_and_record_them(tmp_path: Path) -> None:
+    fake = FakeOllama()
+    run(tmp_path, fake, TWO[:1])
+    (body,) = fake.chat_bodies
+    assert body["think"] is False
+    assert {k: body["options"][k] for k in ("top_k", "top_p", "presence_penalty")} == {
+        "top_k": 20,
+        "top_p": 0.95,
+        "presence_penalty": 0,
+    }
+    part = store.read_reply(tmp_path, TWO[0].request_id).provenance.ollama
+    assert part is not None and (part.top_k, part.top_p, part.presence_penalty) == (20, 0.95, 0)
+    assert part.think is False
+
+
+def test_api_ps_is_read_after_the_answered_call_and_its_sizes_are_recorded(tmp_path: Path) -> None:
+    fake = FakeOllama()
+    fake.ps_size, fake.ps_size_vram = 5_000_000_000, 4_000_000_000
+    saved_when_read: list[bool] = []
+    inner = fake.__call__
+
+    def watching(method: str, url: str, body: dict[str, Any] | None, timeout: float) -> HttpReply:
+        if url.endswith("/api/ps"):
+            assert method == "GET" and body is None and timeout == backends.PS_TIMEOUT_SECONDS
+            saved_when_read.append((tmp_path / f"{CALL.request_id}.reply.json").is_file())
+        return inner(method, url, body, timeout)
+
+    run_ollama(watching, [CALL], context(tmp_path))
+    assert saved_when_read == [False], (
+        "read while the model is loaded, before the write-once record"
+    )
+    paths = [path for _, path in fake.requests]
+    assert paths.index("/api/chat") < paths.index("/api/ps") < len(paths)
+    part = store.read_reply(tmp_path, CALL.request_id).provenance.ollama
+    assert part is not None
+    assert (part.size_bytes, part.size_vram_bytes) == (5_000_000_000, 4_000_000_000)
+
+
+def test_api_ps_is_read_once_per_answered_call_and_matches_the_model_by_name_or_model(
+    tmp_path: Path,
+) -> None:
+    fake = FakeOllama()
+    run(tmp_path, fake)
+    assert [path for _, path in fake.requests].count("/api/ps") == 2
+    assert (
+        backends.read_memory(fake, "http://localhost:11434", "qwen3.5:4b").size_bytes
+        == 4_000_000_000
+    )
+    only_model_key = HttpReply(
+        200,
+        json.dumps({"models": [{"model": "x:1", "size": 7, "size_vram": 6}]}).encode(),
+    )
+    assert backends.read_memory(
+        lambda *_: only_model_key, "http://h", "x:1"
+    ) == backends.MemoryReading(7, 6, None)
+
+
+@pytest.mark.parametrize(
+    ("ps", "listed", "words"),
+    [
+        (HttpFailure("connection refused"), True, "did not answer"),
+        (HttpReply(500, b"boom"), True, "HTTP 500"),
+        (HttpReply(200, b"not json"), True, "could not be read"),
+        (HttpReply(200, b'{"models": [{"name": "qwen3.5:4b"}]}'), True, "without usable size"),
+        (
+            HttpReply(200, b'{"models": [{"name": "qwen3.5:4b", "size": true, "size_vram": 1}]}'),
+            True,
+            "without usable",
+        ),
+        (
+            HttpReply(200, b'{"models": [{"name": "qwen3.5:4b", "size": -1, "size_vram": 1}]}'),
+            True,
+            "without usable",
+        ),
+        (None, False, "does not list"),
+    ],
+    ids=["refused", "500", "not-json", "no-sizes", "bool-size", "negative", "model-not-listed"],
+)
+def test_a_failed_api_ps_read_is_none_and_never_stops_the_run_and_is_said_once(
+    tmp_path: Path, ps: Any, listed: bool, words: str
+) -> None:
+    fake = FakeOllama()
+    fake.ps, fake.ps_listed = ps, listed
+    said: list[str] = []
+    ctx = dataclasses.replace(context(tmp_path), say=said.append)
+    summary = run_ollama(fake, TWO, ctx)
+    assert (summary.sent, summary.no_reply) == (2, 0), "the run went on"
+    for call in TWO:
+        record = store.read_reply(tmp_path, call.request_id)
+        assert record.outcome == "reply"
+        part = record.provenance.ollama
+        assert part is not None and (part.size_bytes, part.size_vram_bytes) == (None, None)
+        assert part.top_k == 20, "the rest of the provenance is intact"
+    assert len(said) == 1 and words in said[0] and said[0].startswith("note:"), said
+    assert [path for _, path in fake.requests].count("/api/ps") == 2, "every call still tries"
+
+
+def test_a_no_reply_record_has_no_sizes(tmp_path: Path) -> None:
+    fake = FakeOllama([HttpFailure("down")])
+    with pytest.raises(RunStopped):
+        run_ollama(fake, [CALL], context(tmp_path))
+    assert "/api/ps" not in [path for _, path in fake.requests], "nothing answered, nothing read"
+    for _ in range(3):
+        with pytest.raises(RunStopped):
+            run_ollama(FakeOllama([HttpFailure("down")]), [CALL], context(tmp_path))
+    part = store.read_reply(tmp_path, CALL.request_id).provenance.ollama
+    assert part is not None and (part.size_bytes, part.size_vram_bytes) == (None, None)
+    assert part.top_k == 20 and part.think is False, "the options sent are recorded even so"
 
 
 # --- identity changes ---------------------------------------------------------
