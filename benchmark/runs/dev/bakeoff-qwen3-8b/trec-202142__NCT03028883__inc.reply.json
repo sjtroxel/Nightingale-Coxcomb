@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3:8b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 8017400,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 7837287709,
+      "size_vram_bytes": 4243566100,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0b392ae78263184f7bbb6b4c864c43d8d20b99e16df1e1cfbe97c3c0cef78fe7",
+    "requested_model": "qwen3:8b",
+    "seconds": 20.71655057300086,
+    "started_utc": "2026-12-10T00:47:00Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:47:20.9804225Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 221,
+    "eval_duration": 18957212000,
+    "load_duration": 8017400,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The inclusion criterion is 'Pregnant'. The patient note states that the patient is 'G1P1 at 32+ 6 weeks of gestational age', which directly confirms that she is pregnant. Therefore, the criterion is met.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The inclusion criterion is 'opiod-dependent'. The patient note does not mention any history of opioid use or dependence. While the patient is being treated for preeclampsia, there is no evidence of opioid dependence. Therefore, the criterion is not met.\",\n    [],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The inclusion criterion is 'being treated at same location'. The patient note does not specify the location of treatment. However, since the patient is presenting to an OB clinic, it is possible that she is being treated at the same location. However, there is no direct evidence to confirm this. Therefore, there is not enough information.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3:8b",
+    "prompt_eval_cached_count": 840,
+    "prompt_eval_count": 962,
+    "prompt_eval_duration": 511121000,
+    "total_duration": 19484641600
+  },
+  "request_id": "trec-202142__NCT03028883__inc"
+}

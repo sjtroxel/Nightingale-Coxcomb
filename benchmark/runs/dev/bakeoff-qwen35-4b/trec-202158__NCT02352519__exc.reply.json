@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11933700,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d8245289af9f05d42c46c3a44e923ae4bd31195c6dc6d6f90ab7785d741f9b1a",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 11.692625486997713,
+    "started_utc": "2026-12-10T00:39:53Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:40:05.4838618Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 581,
+    "eval_duration": 10510153000,
+    "load_duration": 11933700,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion states patients not scheduled for Single Incision Laparoscopic Appendectomy (SILA) are excluded. The patient note explicitly states he is a candidate for emergent laparoscopic appendectomy and underwent diagnostic laparoscopy revealing no other abnormalities, implying the procedure is SILA. There is no evidence he is scheduled for a different procedure. Therefore, the premise of this criterion (not being scheduled for SILA) is not met.\",\n    [4, 5, 6],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion states patients with allergies to local anesthetics are excluded. The patient note mentions he is a candidate for surgery under general anesthesia but does not mention any history of allergies to local anesthetics. In the absence of direct evidence of an allergy, and given that the note does not mention medically important facts like allergies, we assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion states patients who do not understand or cannot use the pain rating scale due to developmental delay, language, or other issues are excluded. The patient is a 17-year-old boy, which indicates he is of age and likely has the cognitive capacity to understand and use a pain rating scale. There is no evidence in the note suggesting developmental delay or language issues. Therefore, the premise of this criterion is not met.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion states patients with concomitant major cardio-respiratory disorders are excluded. The patient note describes abdominal symptoms, lab results (elevated WBC), and CT findings of appendicitis. There is no mention of heart or respiratory conditions. In the absence of evidence for such disorders, we assume the patient does not have them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion states patients judged incapable of using the PCA device are excluded. The patient note states he will comply with the trial protocol without practical issues and is a candidate for the surgery. There is no specific mention of PCA device capability, but the statement about compliance without practical issues implies he can manage the study requirements, including devices if needed. There is no evidence he is incapable.\",\n    [6, 7],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion states patients who refuse to participate are excluded. The patient note explicitly states he will provide informed consent and comply with the protocol. This directly contradicts the premise of refusal. Therefore, the patient does not meet this criterion.\",\n    [7],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 870,
+    "prompt_eval_duration": 411233000,
+    "total_duration": 10990111500
+  },
+  "request_id": "trec-202158__NCT02352519__exc"
+}

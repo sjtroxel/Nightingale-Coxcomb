@@ -701,7 +701,11 @@ def test_the_new_provenance_fields_are_none_when_a_record_does_not_carry_them() 
 
 # --- Phase 1's committed records still load and validate -------------------------------------------------
 
-PHASE_ONE_RUNS = sorted((ROOT / "benchmark/runs/dev").glob("*/"))
+COMMITTED_RUNS = sorted((ROOT / "benchmark/runs/dev").glob("*/"))
+# The run folders committed before D3 (2026-12-09), in the old shape. Every later folder carries D3's four.
+PHASE_ONE_NAMES = frozenset(
+    {"resume-test", "resume-test-2", "skeleton-batch", "skeleton-local", "skeleton-standard"}
+)
 RECORD_KINDS: tuple[tuple[str, type[RequestRecord] | type[ReplyRecord]], ...] = (
     (".request.json", RequestRecord),
     (".reply.json", ReplyRecord),
@@ -709,14 +713,16 @@ RECORD_KINDS: tuple[tuple[str, type[RequestRecord] | type[ReplyRecord]], ...] = 
 
 
 def test_the_committed_run_folders_are_found() -> None:
-    names = {path.name for path in PHASE_ONE_RUNS}
-    assert {"skeleton-local", "skeleton-standard", "skeleton-batch", "resume-test"} <= names
+    names = {path.name for path in COMMITTED_RUNS}
+    assert names >= PHASE_ONE_NAMES
 
 
-@pytest.mark.parametrize("folder", PHASE_ONE_RUNS, ids=lambda path: path.name)
+@pytest.mark.parametrize("folder", COMMITTED_RUNS, ids=lambda path: path.name)
 def test_every_committed_run_folders_records_still_load_and_validate(folder: Path) -> None:
     """A real-file test over every committed run folder (D3 changed the settings and the provenance, and
-    Phase 1's records, write-once, cannot change with them)."""
+    Phase 1's records, write-once, cannot change with them). A folder written since D3 (the bake-off's,
+    2026-12-09) must carry the four options in its pin and in every Ollama reply."""
+    old = folder.name in PHASE_ONE_NAMES
     run = load(RunRecord, (folder / "run.json").read_bytes())
     assert run.backend in ("ollama", "anthropic-standard", "anthropic-batch")
     replies = sorted(folder.glob("*.reply.json"))
@@ -733,12 +739,18 @@ def test_every_committed_run_folders_records_still_load_and_validate(folder: Pat
         view_of(record)
         if record.provenance.ollama is not None:
             part = record.provenance.ollama
-            assert (part.top_k, part.top_p, part.presence_penalty, part.think) == (None,) * 4
-            assert (part.size_bytes, part.size_vram_bytes) == (None, None)
-    if run.backend == "ollama":
+            options = (part.top_k, part.top_p, part.presence_penalty, part.think)
+            if old:
+                assert options == (None,) * 4
+                assert (part.size_bytes, part.size_vram_bytes) == (None, None)
+            else:
+                assert None not in options
+    if run.backend == "ollama" and old:
         assert isinstance(run.settings, PhaseOneOllamaSettings)
         assert not isinstance(run.settings, OllamaSettings)
         assert set(run.settings.model_dump()) == {"host", "model", "num_ctx", "num_predict", "seed"}
+    elif run.backend == "ollama":
+        assert isinstance(run.settings, OllamaSettings)
 
 
 def test_a_phase_one_pin_cannot_be_resumed_under_the_new_settings(tmp_path: Path) -> None:

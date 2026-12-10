@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3:8b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 14615900,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 7837287709,
+      "size_vram_bytes": 4243566100,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1244669eb5f14a5545b0d8608cfc3a7b1c443e42ec2d870bf66da2d8702cecf1",
+    "requested_model": "qwen3:8b",
+    "seconds": 23.323096777996398,
+    "started_utc": "2026-12-10T00:52:25Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:52:46.5795071Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 220,
+    "eval_duration": 21417888000,
+    "load_duration": 14615900,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The exclusion criterion is about immune deficiency. The patient note does not mention any immune deficiency, and there is no information that would suggest the presence of immune deficiency. Therefore, the criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The exclusion criterion refers to another condition affecting surgical decision making or recovery. The patient note does not mention any such condition. The patient's condition is appendicitis, which is a surgical condition, and there is no indication of other conditions affecting surgery or recovery. Therefore, the criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The exclusion criterion is about the inability to place a drain. The patient note does not mention anything about the placement of a drain. The patient is being considered for laparoscopic appendectomy, which is a surgical procedure, and there is no indication that a drain is required or that it cannot be placed. Therefore, the criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3:8b",
+    "prompt_eval_cached_count": 641,
+    "prompt_eval_count": 788,
+    "prompt_eval_duration": 522120000,
+    "total_duration": 21965238600
+  },
+  "request_id": "trec-202158__NCT01597336__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9621100,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9ec631b6a963fa038c790f58419761805bca82f3f9c82a2a1660a188ad9d6f0a",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 30.156863717995293,
+    "started_utc": "2026-12-10T00:39:06Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:39:34.8346421Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1528,
+    "eval_duration": 27817622000,
+    "load_duration": 9621100,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with planned participation in another clinical trial. The patient note states that the patient will provide informed consent and comply with the trial protocol without practical issues, implying no conflict with another trial. There is no direct evidence of another trial, but the absence of such information in a note describing consent suggests it is not a barrier.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with neutropenia, graft versus host disease, or severe immunocompromise. The patient note shows severe dehydration (low BP, dry mucosa, reduced skin turgor) but does not mention white blood cell counts, neutrophil counts, or history of GVHD. While severe infection could imply immunocompromise, the specific mention of V. cholerae (bacterial) rather than a viral or opportunistic infection makes severe immunocompromise less likely, yet the note lacks specific lab data to confirm or rule out neutropenia or GVHD definitively.\",\n    [8, 9],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with more than one episode of severe or rapid-onset CDI. The patient note describes a single episode of diarrhea caused by V. cholerae, not Clostridium difficile. The target disease of the trial is CDI, and the patient's diagnosis is cholera. Therefore, this criterion regarding CDI history is not applicable to this patient's condition.\",\n    [],\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with ICU admission. The patient note describes symptoms and vitals indicating severe dehydration and shock (BP 75/40 standing), but it does not state that the patient was admitted to the ICU. It only says the patient 'comes to the clinic'. Without explicit mention of ICU admission, we cannot assume it occurred, but the note also doesn't explicitly confirm discharge from ICU. However, given the context of a clinic visit for acute symptoms, ICU admission is not stated.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with active, severe colitis unresponsive to oral vancomycin or hemorrhagic colitis. The patient has watery diarrhea and V. cholerae infection, not CDI. The symptoms (bloated, watery stool) are consistent with cholera, not necessarily severe colitis requiring enema contraindication. There is no evidence of hemorrhagic colitis (blood in stool was negative). The patient is not on vancomycin, so 'unresponsive to oral vancomycin' is not applicable. The diagnosis is cholera, not CDI colitis.\",\n    [2, 3, 4, 8],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients unable to tolerate fecal transplantation. The patient note states the patient will comply with the trial protocol without practical issues. There is no mention of physical limitations preventing the procedure.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients with hypersensitivity to oral vancomycin. The patient note does not mention any drug allergies or hypersensitivity reactions.\",\n    [],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The criterion excludes patients with underlying chronic gastrointestinal diseases causing diarrhea. The patient note describes an acute infection (V. cholerae) following travel, not a chronic underlying condition. There is no mention of chronic GI disease.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The criterion excludes patients with inflammatory bowel disease (IBD). The patient note does not mention IBD or chronic inflammatory conditions.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The criterion excludes patients with short gut syndrome. The patient note does not mention surgical history related to bowel resection or short gut.\",\n    [],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"The criterion excludes patients with severe motility disorders. The patient note does not mention conditions like achalasia or severe gastroparesis.\",\n    [],\n    \"not enough information\"\n  ],\n  \"11\": [\n    \"The criterion excludes patients with severe diverticular disease. The patient note does not mention diverticulitis or diverticular disease.\",\n    [],\n    \"not enough information\"\n  ],\n  \"12\": [\n    \"The criterion excludes patients with other chronic diarrhea NYD (not otherwise diagnosed). The patient's diarrhea is diagnosed as V. cholerae infection, which is acute, not chronic. There is no mention of chronic diarrhea.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The criterion excludes patients unable to record bowel movement frequency. The patient note does not state an inability to record this data.\",\n    [],\n    \"not enough information\"\n  ],\n  \"14\": [\n    \"The criterion excludes patients receiving investigational medication. The patient is being evaluated for a trial, not currently receiving an investigational drug.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The criterion excludes patients with planned therapy in the next 120 days causing diarrhea (e.g., chemotherapy). The patient note does not mention any planned chemotherapy or similar therapy.\",\n    [],\n    \"not enough information\"\n  ],\n  \"16\": [\n    \"The criterion excludes patients with planned surgery requiring perioperative antibiotics. The patient note does not mention planned surgery.\",\n    [],\n    \"not enough information\"\n  ],\n  \"17\": [\n    \"The criterion excludes pregnant patients. The patient is a 34-year-old man, so this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"18\": [\n    \"The criterion excludes patients requiring regular medications affecting bowel motility. The patient note does not mention regular use of metoclopramide, narcotics, or loperamide.\",\n    [],\n    \"not enough information\"\n  ],\n  \"19\": [\n    \"The criterion excludes patients with serious bleeding disorders or platelet counts below 50. The patient note does not mention coagulation studies or platelet counts.\",\n    [9],\n    \"not enough information\"\n  ],\n  \"20\": [\n    \"The criterion excludes patients with any condition posing a health risk. The patient has severe dehydration and shock, which are health risks, but these are symptoms of the acute infection being treated, not necessarily a pre-existing condition posing a risk to the trial itself (unless the infection is deemed too severe for the trial protocol, which isn't specified). The note implies the patient is fit to consent and comply. Without specific investigator opinion mentioned, we rely on the explicit medical facts.\",\n    [0, 5, 7],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 474,
+    "prompt_eval_count": 1389,
+    "prompt_eval_duration": 425785000,
+    "total_duration": 28327626400
+  },
+  "request_id": "trec-202152__NCT01226992__exc"
+}

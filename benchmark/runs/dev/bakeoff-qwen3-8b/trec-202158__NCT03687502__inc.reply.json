@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3:8b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 12444200,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 7837287709,
+      "size_vram_bytes": 4243566100,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1a88c59bf9c858cef89fbca10f38bd7d48c55182c0479a3d204d89f86ef4bf89",
+    "requested_model": "qwen3:8b",
+    "seconds": 54.66427293399465,
+    "started_utc": "2026-12-10T00:53:47Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:54:38.3418036Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 522,
+    "eval_duration": 50612012000,
+    "load_duration": 12444200,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The inclusion criterion requires the patient to present to Children's Mercy Adele Hall campus with a clinical concern for acute appendicitis. The patient note does not mention the specific location of the hospital or clinic where the patient is presenting. However, the patient is being evaluated for acute appendicitis, which is the target disease of the trial. Since the patient is being evaluated for acute appendicitis, it is reasonable to assume that the patient is presenting to a facility with a clinical concern for acute appendicitis. However, the note does not explicitly state that the patient is presenting to Children's Mercy Adele Hall campus. Therefore, there is not enough information to confirm this criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The inclusion criterion specifies that the patient must be between 8 and 17 years of age. The patient note states that the patient is a 17-year-old boy, which falls within the specified age range. Therefore, the patient meets this criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The inclusion criterion requires the patient to be seen between the IRB approval date and 12/31/2019. The patient note does not provide any information about the date when the patient was seen. Therefore, there is not enough information to determine if the patient meets this criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The inclusion criterion requires the patient to be seen Monday-Friday between 9:00 a.m. and 4:00 p.m. The patient note does not provide any information about the specific day or time when the patient was seen. Therefore, there is not enough information to determine if the patient meets this criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The inclusion criterion requires the patient to have had an IV catheter placed as part of their standard of care. The patient note does not mention whether an IV catheter was placed. However, the patient is being evaluated for acute appendicitis and is scheduled for an emergent laparoscopic appendectomy, which typically requires an IV catheter. Therefore, it is possible that the patient had an IV catheter placed, but the note does not explicitly state this. Since the note does not mention this, and there is no direct evidence, there is not enough information to confirm this criterion.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3:8b",
+    "prompt_eval_cached_count": 634,
+    "prompt_eval_count": 836,
+    "prompt_eval_duration": 713037000,
+    "total_duration": 51453381100
+  },
+  "request_id": "trec-202158__NCT03687502__inc"
+}

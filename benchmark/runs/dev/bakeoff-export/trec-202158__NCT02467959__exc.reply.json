@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base:latest",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9171900,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3419469250,
+      "size_vram_bytes": 3419469250,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "59553779c46b5bf7ceeba1b2e8374e8139766c26d3ae8411942dec6641dc57ce",
+    "requested_model": "nc-qwen3.5-4b-base:latest",
+    "seconds": 14.773982983002497,
+    "started_utc": "2026-12-10T01:05:45Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:05:59.7355445Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 508,
+    "eval_duration": 13508010000,
+    "load_duration": 9171900,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The patient note describes flank pain as 'severe migratory pain in the right lower quadrant of his abdomen', not flank pain. Flank pain typically refers to pain in the area between the ribs and hip on the side of the body. The patient's pain is localized to the right lower quadrant (RLQ), which is consistent with appendicitis, not flank pain. Therefore, this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient note states that the patient is a 17-year-old boy. There is no mention of a previous appendectomy. Since the patient has not had a previous appendectomy, this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention the patient's menstrual status or pregnancy test results. While the patient is a male, the criterion specifically mentions pregnancy, which is not applicable to males. However, since the criterion is about pregnancy, and the patient is male, this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The patient note mentions that the patient was febrile with tenderness, rebound tenderness, and guarding on palpation. These signs suggest instability or potential peritonitis, but the note does not explicitly state the patient's vital signs (e.g., blood pressure, heart rate). Without specific vital sign data, we cannot determine if the patient is unstable.\",\n    [2],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient note states that the CT scan showed evidence of acute perforated appendicitis with free fluid in the pelvis. Additionally, the diagnostic laparoscopy revealed phlegmon. These findings are consistent with frank peritonitis, which is a severe inflammation of the peritoneum. Therefore, the patient meets this exclusion criterion.\",\n    [4, 5],\n    \"excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention whether an ultrasound was performed before the emergency physician's examination. The trial aims to evaluate the diagnostic yield of bedside ultrasound, but there is no information about prior ultrasound use.\",\n    [],\n    \"not enough information\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base:latest",
+    "prompt_eval_cached_count": 358,
+    "prompt_eval_count": 785,
+    "prompt_eval_duration": 377927000,
+    "total_duration": 13901554700
+  },
+  "request_id": "trec-202158__NCT02467959__exc"
+}

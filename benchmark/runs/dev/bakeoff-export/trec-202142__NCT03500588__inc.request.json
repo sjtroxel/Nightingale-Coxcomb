@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 19 yo Hispanic female G1P1 at 32+ 6 weeks of gestational age presented to the OB clinic for routine follow up complaining of mild headache and leg swelling.\n1. Primary evaluation revealed BP of 146/99 and urine dipstick with 3+ proteins.\n2. Her BP and U/A were normal in previous visit.\n3. Repeat BP a few hours later is 150/100 mmHg.\n4. Laboratory studies showed a normal hematocrit, platelet count, and liver transaminase levels.\n5. She is complaining of fatigue but no fever or chills.\n6. She is also suffering of headaches with no vision changes.\n7. No shortness of breath, cough, chest pain, orthopnea and palpitations or skin rash were observed.\n8. Her physical exam was negative for abdominal pain, change in bowel habits, nausea, vomiting, dysuria, frequency, hematuria or frothy urine.\n9. Leg swelling was observed with no arthralgia or back pain.\n10. She has no specific past medical issues and only uses prenatal vitamins.\n11. Her family history is positive for DM type 2 and HTN.\n12. She is a social alcohol consumer with the negative history of smoking or drug use.\n13. She is only have one partner in past 2 years and didn't have any contraceptive methods since 2 years ago.\n14. Her BMI was 24 at the first visit when she was at 6 weeks of gestational age.\n15. She is getting weight normally during her pregnancies.\n16. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Vascular Endothelial Factor Gene Polymorphism in Preeclampsia\nTarget diseases: Preeclampsia\nInterventions: PCR, Doppler ultrasound\nSummary: In this study, the investigators assessed one of the released protein factors during the pathophysiology of preeclampsia. They evaluated vascular endothelial growth factor gene mutation which affects the angiogenesis in case of inadequate placentation and its association with Doppler changes in the pulsatility index of the umbilical artery.\nInclusion criteria:\n 0. More than 20 weeks gestation. Preeclamptic patients\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-4b-base:latest",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "seed": 20261209,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "56f9b60072ae6847f0efdba9e1f722246f016120cbaebd9da3a6f9c645a777cf",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT03500588",
+  "patient_id": "trec-202142",
+  "request_id": "trec-202142__NCT03500588__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "gemma4:e4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9453900,
+      "model_digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 256072744,
+      "size_vram_bytes": 256072744,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a455adf59bdf51db94ae89b823f4cf6f24cd8e7287a20757ec2b1c9e930e6d87",
+    "requested_model": "gemma4:e4b",
+    "seconds": 3.6243342599991593,
+    "started_utc": "2026-12-10T00:43:38Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:43:41.7137569Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 300,
+    "eval_duration": 3127431000,
+    "load_duration": 9453900,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The patient states they will provide informed consent and comply with the protocol, which implies they are able to read and sign the consent form.\",\n    [10],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is 34 years old, which falls within the required age range of 18 to <90 years.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient complains of severe diarrhea since yesterday, and sentence 3 mentions profuse watery diarrhea. This meets the criterion of having diarrhea at least 3 times a day or equivalent liquid stool.\",\n    [0, 3],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient note states that V. cholerae was seen in dark-field microscopy of a fresh stool specimen (Sentence 8). The trial requires a positive test for Clostridium difficile. Since the note specifies V. cholerae and not C. difficile, the patient does not meet this criterion based on the provided evidence.\",\n    [8],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The patient is a man, so the criteria regarding pregnancy or nursing status for females is not applicable.\",\n    [0],\n    \"not applicable\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "gemma4:e4b",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 1049,
+    "prompt_eval_duration": 221604000,
+    "total_duration": 3397188100
+  },
+  "request_id": "trec-202152__NCT01598311__inc"
+}

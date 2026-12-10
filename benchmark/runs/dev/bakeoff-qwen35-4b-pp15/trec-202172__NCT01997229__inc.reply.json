@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 12361000,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 1.5,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9528ad9f5bca6869db60ca93cb193fa44296614b282471bd38fb40878bd4b310",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 25.5978552979941,
+    "started_utc": "2026-12-10T01:15:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:15:38.2938404Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 871,
+    "eval_duration": 23603791000,
+    "load_duration": 12361000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires patients to be ≥18 years old. The patient note states the patient is a 16-year-old girl (Sentence 0). Since the patient's age does not meet the minimum requirement, this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The criterion requires a diagnosis of MG made by specific tests. The note confirms the diagnosis via positive anti-AChR antibody test (Sentence 2) and positive SFEMG (Sentence 2). This satisfies the diagnostic requirement.\",\n    [2],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires a positive serologic test for anti-AChR Abs. The note explicitly states she had a positive anti-AChR antibody test (Sentence 2).\",\n    [2],\n    \"included\"\n  ],\n  \"3\": [\n    \"This is a sub-criterion requiring one of several conditions. The patient meets condition 4: History of abnormal neuromuscular transmission test demonstrated by SFEMG (Sentence 2). She also meets condition 6: Subject has demonstrated improvement on oral cholinesterase inhibitors (implied by being 'on' treatment with symptoms but not refractory yet, though the text says she is 'on' treatment and still has symptoms, usually implying some response or at least adherence; however, strictly speaking, Sentence 3 says she is ON treatment, which implies compliance. Let's re-evaluate condition 6: 'demonstrated improvement'. The note doesn't explicitly state improvement occurred, only that she is on treatment. However, she meets condition 4 (SFEMG positive).\",\n    [2],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion requires SFEMG or repetitive nerve stimulation results. The note states her single fiber electromyography (SFEMG) was positive (Sentence 2).\",\n    [2],\n    \"included\"\n  ],\n  \"5\": [\n    \"This is a sub-criterion requiring a history of positive anticholinesterase test. The note does not mention an edrophonium chloride test or other specific anticholinesterase challenge tests.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The criterion requires demonstrated improvement in MG signs on oral cholinesterase inhibitors. The note states she is 'on' acetylcholinesterase inhibitor treatment (Sentence 3) but still has symptoms (Sentence 4). It does not explicitly state that improvement was demonstrated, only that she is currently taking the medication.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The criterion requires MGFA Clinical Classification Class II to IV. The note states the patient has 'myasthenia gravis, class IIa' (Sentence 0). This falls within the required range.\",\n    [0],\n    \"included\"\n  ],\n  \"8\": [\n    \"The criterion requires an MG-ADL total score ≥6. The patient note does not contain any information regarding the MG-ADL score.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"This is a sub-criterion requiring failure of treatment with at least two immunosuppressive agents OR failure of one agent plus need for plasma exchange/IVIg. The note states she is 'on' immunosuppressants (Sentence 3) and still has symptoms, but it does not specify the number of agents failed or if she requires chronic plasma exchange/IVIg.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"This is a sub-criterion requiring failure of treatment with at least one immunosuppressive agent and requirement for chronic plasma exchange or IVIg. The note does not mention her need for plasma exchange or IVIg.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 504,
+    "prompt_eval_count": 1063,
+    "prompt_eval_duration": 423972000,
+    "total_duration": 24096204500
+  },
+  "request_id": "trec-202172__NCT01997229__inc"
+}

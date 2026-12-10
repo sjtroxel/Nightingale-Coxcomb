@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 15160800,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 1.5,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "91320dbb056a9530cd142c6521eb6a484800910a8d8d8f1cad5eb27b2023d541",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 27.66224265799974,
+    "started_utc": "2026-12-10T01:14:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:14:40.6434763Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 927,
+    "eval_duration": 25269586000,
+    "load_duration": 15160800,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a diagnosis of MG with anti-AChR or anti-MuSK antibodies. The patient note explicitly states she has a positive anti-AChR antibody test (Sentence 2) and is diagnosed with myasthenia gravis (Sentence 0). There is no reason to believe this information would be missing from a good note for such a specific diagnostic finding.\",\n    [2],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires MGFA Clinical Classification Class II, III, or IV. The patient note states she is class IIa (Sentence 0). Class IIa falls within the acceptable range of II, III, or IV. It is medically standard to report the specific classification in a diagnosis note for such conditions.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires an MG-ADL score of 6 or greater with >50% attributed to non-ocular items. The patient note mentions weakness affecting upper extremities (Sentence 1) but does not provide the specific MG-ADL score or its breakdown between ocular and non-ocular symptoms. While she has symptoms, the exact numerical score required for this criterion is absent. It is possible a good note would omit a score if it wasn't relevant to the current context, but in a trial screening context, this data point is critical; however, without explicit mention, we cannot confirm the value.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires a QMG score of 11 or greater. The patient note does not mention the Quantitative Myasthenia Gravis (QMG) score. Similar to the MG-ADL score, this is a specific metric that might be omitted if not directly relevant to the narrative flow, but for trial eligibility, it is essential. Without explicit data, we cannot verify if she meets the threshold.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion requires subjects to be on corticosteroids only, or one allowed non-steroidal IST, or a combination thereof. The patient note states she is on acetylcholinesterase inhibitor treatment combined with immunosuppressants (Sentence 3). It does not specify if the immunosuppressant is a corticosteroid or a non-steroidal IST (like azathioprine), nor does it mention the duration of use or recent dose changes. The specific drug classes and timing details are missing.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The criterion allows corticosteroids only. The patient note indicates she is on immunosuppressants in addition to acetylcholinesterase inhibitors (Sentence 3). Since she is not described as being on corticosteroids *only*, and potentially on other agents, this specific option is likely not met. However, the exact composition of her 'immunosuppressants' is unknown.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The criterion allows one allowed non-steroidal IST (azathioprine, mycophenolate mofetil, or mycophenolic acid) with continuous use for at least 6 months. The patient note mentions immunosuppressants but does not identify them by name or confirm the 6-month duration of continuous use.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The criterion allows a combination of corticosteroids and one allowed non-steroidal IST with specific usage constraints. The patient note mentions she is on immunosuppressants but does not confirm the presence of both drug types, their specific identities, or the required duration and stability of dosing.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The criterion restricts allowed ISTs to azathioprine, mycophenolate mofetil, and mycophenolic acid. The patient note mentions immunosuppressants but does not specify which ones she is taking.\",\n    [3],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1069,
+    "prompt_eval_duration": 706152000,
+    "total_duration": 26059635600
+  },
+  "request_id": "trec-202172__NCT04524273__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base:latest",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 16041100,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3419469250,
+      "size_vram_bytes": 3419469250,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0a7b619ad551ebbbfe56ea4839a889590eb2842e6a7b097c4892b6d9d30fee26",
+    "requested_model": "nc-qwen3.5-4b-base:latest",
+    "seconds": 11.358851656004845,
+    "started_utc": "2026-12-10T01:05:35Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:05:45.7271017Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 383,
+    "eval_duration": 10221954000,
+    "load_duration": 16041100,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a known immune deficiency. The patient note describes acute appendicitis, fever, and elevated WBC, which are signs of infection but do not indicate a pre-existing immune deficiency. There is no direct evidence of immune deficiency, and it is medically reasonable to assume that if a patient has a known immune deficiency, it would be explicitly documented in the note. Therefore, the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion requires another condition affecting surgical decision making or recovery. The patient has acute perforated appendicitis with a phlegmon, which is the primary condition being treated. The note states the patient is a candidate for emergent laparoscopic appendectomy and will comply with the protocol without practical issues. There is no mention of other comorbidities (e.g., severe cardiac, respiratory, or neurological conditions) that would affect surgery or recovery. Based on the absence of such information and the explicit statement regarding compliance and candidacy, we infer no other disqualifying conditions exist.\",\n    [6, 7],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion requires a drain that cannot be placed. The patient note confirms the presence of free fluid and a phlegmon, indicating an abscess-like collection. The patient is scheduled for a diagnostic laparoscopy and emergent appendectomy, procedures that typically involve the placement of drains if necessary. There is no evidence in the note stating that a drain could not be placed. In the absence of evidence to the contrary, and given the planned surgical intervention, it is reasonable to assume a drain can be placed if needed.\",\n    [4, 5, 6],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base:latest",
+    "prompt_eval_cached_count": 358,
+    "prompt_eval_count": 797,
+    "prompt_eval_duration": 380664000,
+    "total_duration": 10689834200
+  },
+  "request_id": "trec-202158__NCT01597336__exc"
+}

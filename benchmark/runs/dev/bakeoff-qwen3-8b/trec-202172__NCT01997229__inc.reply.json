@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3:8b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10039200,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 7837287709,
+      "size_vram_bytes": 4243566100,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6ccd61bec2303d836812bcd9563556ab4471858c01bef24724d26e247a280492",
+    "requested_model": "qwen3:8b",
+    "seconds": 55.459493671005475,
+    "started_utc": "2026-12-10T00:57:14Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:58:06.9460418Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 521,
+    "eval_duration": 51324249000,
+    "load_duration": 10039200,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The inclusion criterion specifies that the patient must be ≥18 years old. The patient is a 16-year-old girl, which does not meet the age requirement. Therefore, this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The inclusion criterion requires a diagnosis of MG confirmed by specific tests. The patient note states that the patient is recently diagnosed with myasthenia gravis, class IIa, and provides evidence of anti-AChR antibody test and SFEMG positivity. These meet the criteria for MG diagnosis. Therefore, the patient is included.\",\n    [0, 2, 3],\n    \"included\"\n  ],\n  \"2\": [\n    \"The inclusion criterion requires a positive serologic test for anti-AChR Abs confirmed at screening. The patient note states that the patient had a positive anti-AChR antibody test, which confirms the criterion. Therefore, the patient is included.\",\n    [2],\n    \"included\"\n  ],\n  \"3\": [\n    \"The inclusion criterion requires one of the following: abnormal neuromuscular transmission test (SFEMG or repetitive nerve stimulation), positive anticholinesterase test, or improvement on cholinesterase inhibitors. The patient note states that the patient had a positive SFEMG, which satisfies this criterion. Therefore, the patient is included.\",\n    [2],\n    \"included\"\n  ],\n  \"4\": [\n    \"The inclusion criterion requires MGFA Clinical Classification Class II to IV. The patient note states that the patient is diagnosed with myasthenia gravis, class IIa, which falls within the required classification. Therefore, the patient is included.\",\n    [0],\n    \"included\"\n  ],\n  \"5\": [\n    \"The inclusion criterion requires an MG-ADL total score ≥6 at screening and randomization. The patient note does not provide any information about the MG-ADL score. Therefore, there is not enough information to determine eligibility.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The inclusion criterion requires that the patient has failed treatment with at least two immunosuppressive agents or failed with one and requires chronic plasma exchange or IVIg. The patient note states that the patient is on immunosuppressants but does not specify whether they have failed treatment or require plasma exchange/IVIg. Therefore, there is not enough information to determine eligibility.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3:8b",
+    "prompt_eval_cached_count": 720,
+    "prompt_eval_count": 1041,
+    "prompt_eval_duration": 867881000,
+    "total_duration": 52211723800
+  },
+  "request_id": "trec-202172__NCT01997229__inc"
+}

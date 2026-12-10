@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base:latest",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9147100,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3419469250,
+      "size_vram_bytes": 3419469250,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "471096fe276f73fced2b1eca2ac12cc6be6695ad9595c0cbdd0f240cd5cc3f25",
+    "requested_model": "nc-qwen3.5-4b-base:latest",
+    "seconds": 7.037437662998855,
+    "started_utc": "2026-12-10T01:03:02Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:03:08.286328Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 238,
+    "eval_duration": 6206094000,
+    "load_duration": 9147100,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The patient is pregnant (G1P1) but the gestational age is 32+ weeks. The criterion requires at least 13 weeks gestation. The patient meets the gestational age requirement. The criterion is applicable.\",\n        [0],\n        \"included\"\n    ],\n    \"1\": [\n        \"The patient note states she has 3+ proteinuria and elevated BP, which are signs of preeclampsia, not gestational diabetes. There is no mention of hyperglycemia or diabetes diagnosis. The criterion is not met based on available evidence.\",\n        [1],\n        \"not included\"\n    ],\n    \"2\": [\n        \"The patient note does not mention any history of diet therapy failure. However, since the patient has not been diagnosed with gestational diabetes (Criterion 1), she cannot have failed diet therapy for gestational diabetes. The lack of a diabetes diagnosis makes this criterion inapplicable in the context of the primary disease.\",\n        [],\n        \"not applicable\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base:latest",
+    "prompt_eval_cached_count": 492,
+    "prompt_eval_count": 1019,
+    "prompt_eval_duration": 406233000,
+    "total_duration": 6626387100
+  },
+  "request_id": "trec-202142__NCT01613807__inc"
+}

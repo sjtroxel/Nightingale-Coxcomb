@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 12250000,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 1.5,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ea410f3b30092ba5cc3943e4b4f7785cd14b4955a3c005c26d3209c6fcae3a32",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 12.527630743003101,
+    "started_utc": "2026-12-10T01:14:02Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:14:14.4707466Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 431,
+    "eval_duration": 11521376000,
+    "load_duration": 12250000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion specifies presentation at 'Children's Mercy Adele Hall campus'. The patient note describes the clinical condition and diagnosis but does not mention the specific hospital or campus where the patient presented. While the patient has acute appendicitis, the location of presentation is missing.\",\n    [],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to be between 8 and 17 years old. The patient note explicitly states in sentence 0 that 'The patient is a 17-year-old boy'. This falls within the required age range.\",\n    [\n      0\n    ],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires the patient to be seen between IRB approval date and 12/31/2019. The patient note does not contain any information regarding the date of presentation or the IRB approval date.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires the patient to be seen between 9:00 a.m. and 4:00 pm on weekdays. The patient note does not contain any information regarding the day of the week or the time of presentation.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion requires the patient to have had an IV catheter placed as part of standard care. The patient note mentions 'nausea and vomiting' (sentence 1) and 'febrile' status, which often necessitate IV fluids, but it does not explicitly state that an IV catheter was placed. However, given the diagnosis of acute perforated appendicitis with free fluid requiring emergent surgery, standard care almost invariably includes IV access for anesthesia and resuscitation. The absence of explicit mention is likely due to the note focusing on diagnostic findings rather than procedural setup details.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 622,
+    "prompt_eval_count": 848,
+    "prompt_eval_duration": 217521000,
+    "total_duration": 11802058900
+  },
+  "request_id": "trec-202158__NCT03687502__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "gemma4:e4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11304100,
+      "model_digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 256072744,
+      "size_vram_bytes": 256072744,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "04f6d50ce5affd06b486bb9f90c2f7a985e4e8edecd28cdc8c43a44235591d1b",
+    "requested_model": "gemma4:e4b",
+    "seconds": 3.9562481370012392,
+    "started_utc": "2026-12-10T00:43:32Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:43:36.1404744Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 348,
+    "eval_duration": 3470866000,
+    "load_duration": 11304100,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The criterion is for pregnancy. The patient is a 34-year-old man, so pregnancy is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The criterion lists several severe conditions: fever > 41 °C, disturbance of consciousness, rash, dyspnea, signs of dehydration, chest pain, neurological signs, or gastrointestinal bleeding. The patient has signs of dehydration (low BP, reduced skin turgor, tachycardia) and gastroenteritis symptoms, but the note does not explicitly state any of the listed severe criteria are met. The patient has no fever mentioned (Sentence 4). The signs of dehydration are present, which is one of the listed criteria. Since signs of dehydration are present, the criterion is met.\",\n    [\n      \"5\",\n      \"6\",\n      \"7\"\n    ],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"The criterion is about seeking advice from institutional correspondents (fire brigade, police, airport...). The patient is coming to the clinic, implying he is seeking advice from a primary care setting, not an institutional correspondent. There is no evidence to suggest otherwise.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion relates to communication difficulties (non-communicating patient, language barrier...). The patient is presenting to the clinic and is able to provide information (e.g., travel history, symptoms). There is no evidence of communication difficulties.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "gemma4:e4b",
+    "prompt_eval_cached_count": 465,
+    "prompt_eval_count": 981,
+    "prompt_eval_duration": 189016000,
+    "total_duration": 3715306700
+  },
+  "request_id": "trec-202152__NCT02286245__exc"
+}

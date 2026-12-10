@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "gemma4:e4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11190200,
+      "model_digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 256072744,
+      "size_vram_bytes": 256072744,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4593ec895b7100b56ad8f8e8322941f5e6aa5ce427fb0a3e6663a02142e01faa",
+    "requested_model": "gemma4:e4b",
+    "seconds": 2.0789256479984033,
+    "started_utc": "2026-12-10T00:43:36Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:43:38.2036384Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 166,
+    "eval_duration": 1747022000,
+    "load_duration": 11190200,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The patient note does not mention any previous episodes of clinically diagnosed Clostridium difficile within the past 6 months. There is no direct evidence to contradict this.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient presents with acute diarrhea associated with V. cholerae, not a chronic condition like IBD or IBS. There is no direct evidence of chronic diseases associated with diarrhea.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any prior therapy with agents for the treatment of Clostridium difficile. There is no direct evidence to contradict this.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "gemma4:e4b",
+    "prompt_eval_cached_count": 468,
+    "prompt_eval_count": 960,
+    "prompt_eval_duration": 180740000,
+    "total_duration": 1948461700
+  },
+  "request_id": "trec-202152__NCT00269399__exc"
+}

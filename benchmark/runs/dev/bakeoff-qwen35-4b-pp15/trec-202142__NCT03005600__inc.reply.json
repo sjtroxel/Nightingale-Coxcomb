@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10986900,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 1.5,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8aaea60533f9bb9d6b2f794ebf3191c499a1ddc4f0742ce3d302faa1a55a6f1c",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 2.4010597570013488,
+    "started_utc": "2026-12-10T01:11:19Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:11:22.0624892Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 82,
+    "eval_duration": 1704331000,
+    "load_duration": 10986900,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion specifies all pregnant women aged 18-50. The patient note states she is a 19-year-old female at 32+ weeks gestational age (Sentence 0). There is direct evidence confirming her pregnancy status and age within the required range.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 507,
+    "prompt_eval_count": 1336,
+    "prompt_eval_duration": 473418000,
+    "total_duration": 2254084700
+  },
+  "request_id": "trec-202142__NCT03005600__inc"
+}

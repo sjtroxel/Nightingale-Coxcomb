@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "gemma4:e4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 17122400,
+      "model_digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 256072744,
+      "size_vram_bytes": 256072744,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e0877f671b216cbb2d15bbe9ef1d5facdd2e2b20991eb6289e49beba13d505dc",
+    "requested_model": "gemma4:e4b",
+    "seconds": 5.215121512002952,
+    "started_utc": "2026-12-10T00:44:05Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:44:10.0675778Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 381,
+    "eval_duration": 4756084000,
+    "load_duration": 17122400,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The patient complains of severe migratory pain in the right lower quadrant of his abdomen, which is not flank pain. Direct evidence suggests the pain is in the RLQ, not the flank.\",\n    [\n      0\n    ],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient's history does not mention any previous appendectomy. There is no direct evidence of a prior appendectomy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is a male, so pregnancy is not applicable.\",\n    [\n      0\n    ],\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The patient's vital signs are not explicitly stated as unstable. While he is febrile and has signs of inflammation, there is no direct evidence of hemodynamic instability.\",\n    [\n      2\n    ],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient has signs of peritoneal irritation (tenderness, rebound tenderness, guarding) and the CT scan showed free fluid, which suggests peritonitis. However, the exclusion criterion specifies 'Frank peritonitis'. The note describes signs consistent with peritonitis, but whether it meets the threshold of 'Frank' is not explicitly stated.\",\n    [\n      2,\n      4\n    ],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The patient is currently being evaluated for an emergent laparoscopic appendectomy, and the note describes the findings of a CT scan and diagnostic laparoscopy. There is no mention of a bedside ultrasound being performed before the emergency physician's examination.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "gemma4:e4b",
+    "prompt_eval_cached_count": 657,
+    "prompt_eval_count": 774,
+    "prompt_eval_duration": 92880000,
+    "total_duration": 4875176200
+  },
+  "request_id": "trec-202158__NCT02467959__exc"
+}

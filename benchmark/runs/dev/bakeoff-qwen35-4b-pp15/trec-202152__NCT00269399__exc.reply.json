@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 8517900,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 1.5,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "51a42b329e736ff7f8d1fb28fa61335ed8c95febca9b40b7707aee7b9f428b32",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 11.731923391002056,
+    "started_utc": "2026-12-10T01:11:38Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:11:48.8047238Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 401,
+    "eval_duration": 10599642000,
+    "load_duration": 8517900,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a history of clinically diagnosed Clostridium difficile within the past 6 months. The patient note describes acute symptoms (dizziness, diarrhea) and confirms V. cholerae infection via microscopy. There is no mention of prior C. difficile diagnosis or treatment. If the patient had a recent C. difficile episode, it would likely be mentioned in the history or lab results given the severity of the current presentation. Therefore, we assume this criterion is not met.\",\n    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes subjects with chronic diseases causing diarrhea (e.g., IBD). The patient note describes an acute onset of symptoms following travel to Sudan, associated with V. cholerae infection. There is no evidence of chronic conditions like inflammatory bowel disease or IBS. Acute infectious diarrhea does not imply a chronic underlying condition. Therefore, we assume this criterion is not met.\",\n    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes subjects who have received therapy for Clostridium difficile prior to randomization. The patient note indicates a new diagnosis of V. cholerae and no mention of previous antibiotic use or C. difficile treatment. Given the acute nature of the illness and lack of history, we assume no prior therapy has occurred.\",\n    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 474,
+    "prompt_eval_count": 965,
+    "prompt_eval_duration": 397289000,
+    "total_duration": 11059591500
+  },
+  "request_id": "trec-202152__NCT00269399__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 13773600,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 1.5,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2894ecf3e59fdb572599511fdcd0cea8e2dfcc14ac5d17dcd7efad150f621363",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 51.4585122569988,
+    "started_utc": "2026-12-10T01:15:51Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:16:40.2713922Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1704,
+    "eval_duration": 47120641000,
+    "load_duration": 13773600,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The criterion excludes patients with >2 prior therapeutic regimens for anaplastic, differentiated, or medullary thyroid cancer. The patient note states the diagnosis is 'papillary thyroid cancer' (differentiated) and lists two prior treatments: XRT (19 sessions) and RAI ablation. Since papillary cancer is not anaplastic or medullary, this specific exclusion criterion does not apply to the patient's cancer type.\",\n    \"0\",\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The note states the patient will comply with the protocol without practical issues, implying no uncertainty regarding prior therapies that would require PI contact. However, it does not explicitly confirm the number of prior regimens or the timing of cessation relative to registration for the specific cancer type mentioned in the criterion.\",\n    \"2\",\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient has metastatic disease involving lymph nodes and adrenal glands, which implies measurable disease beyond physical examination alone. The note does not explicitly state that the disease is 'measurable by physical examination only', but the presence of metastases to distant organs (adrenal glands) suggests it is not limited to physical exam.\",\n    \"0\",\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion lists general conditions but provides no specific details in the text provided for this numbered item. It appears to be a header or incomplete list item in the source text, as items 4-28 follow with specific descriptions.\",\n    \"0\",\n    \"not applicable\"\n  ],\n  \"4\": [\n    \"The patient note states 's/p XRT 19 sessions' and 's/p RAI ablation'. It does not specify when these treatments occurred relative to the registration date. Without knowing if radiotherapy was within the last 4 weeks, we cannot determine eligibility based on this criterion alone.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The patient note states 's/p hernia repair' and 's/p tonsillectomy'. It does not specify when these surgeries occurred relative to the registration date. Without knowing if major surgery was within the last 4 weeks, we cannot determine eligibility based on this criterion alone.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The patient note mentions metastases to lymph nodes and adrenal glands but does not provide details about bone marrow involvement or radiation dose to the bone marrow. We cannot confirm if radiotherapy covered >=25% of bone marrow.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The patient note does not mention concurrent therapy with octreotide or tumor progression on such therapy.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The patient note does not mention any ongoing investigational agents other than the context of the trial itself.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient note does not mention a history of allergic reactions to pazopanib or similar compounds.\",\n    \"0\",\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not provide urine assessment results regarding proteinuria levels.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"11\": [\n    \"The patient note does not provide ECG results or mention QTc interval measurements.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"12\": [\n    \"The patient note does not list any concomitant medications, making it impossible to check for CYP450 interactive drugs.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"13\": [\n    \"The patient presents with dysphagia and poor oral intake but is taking oral medication (implied by the trial context and lack of IV alimentation mention). The criterion excludes those unable to swallow/retain oral meds. While dysphagia is present, it doesn't explicitly state an inability to take oral medication or require IV alimentation.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"14\": [\n    \"This item appears to be a header for a list of conditions (items 15-23) but contains no specific text itself.\",\n    \"0\",\n    \"not applicable\"\n  ],\n  \"15\": [\n    \"The patient note does not mention serious wounds, ulcers, or bone fractures.\",\n    \"0\",\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient note mentions 's/p hernia repair' and 's/p tonsillectomy' but does not specify if these involved abdominal fistula, perforation, bleeding, etc., or the timing relative to registration.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"17\": [\n    \"The patient note does not mention a history of cerebrovascular accident (CVA).\",\n    \"0\",\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient note mentions 'lethargy' and 'weight loss' but does not specify cardiac history like myocardial infarction, arrhythmia, or angina within the last 12 weeks.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"19\": [\n    \"The patient note does not mention a history of venous thrombosis.\",\n    \"0\",\n    \"not excluded\"\n  ],\n  \"20\": [\n    \"The patient note mentions 'lethargy' but does not specify heart failure class or NYHA status.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"21\": [\n    \"The patient note states 'high bleed risk' due to proximity to trachea and recurrent laryngeal nerve, likely related to tumor size and prior surgery. However, it does not explicitly state a history of bleeding disorder or coagulation abnormality.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"22\": [\n    \"The patient note does not mention depression, anxiety, or suicidal ideation.\",\n    \"0\",\n    \"not excluded\"\n  ],\n  \"23\": [\n    \"The patient note mentions metastases to lymph nodes and adrenal glands but does not explicitly state 'brain metastases'.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"24\": [\n    \"The patient note describes worsening dysphagia, poor oral intake, and weight loss. These could be considered uncontrolled intercurrent illness limiting compliance if severe, but the note also states the patient will comply without practical issues.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"25\": [\n    \"The patient is a male ('M'), so this criterion does not apply.\",\n    \"0\",\n    \"not applicable\"\n  ],\n  \"26\": [\n    \"The patient note does not mention HIV status or antiretroviral therapy.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"27\": [\n    \"The patient note does not list specific medications, making it impossible to check for those affecting GW786034 pharmacokinetics.\",\n    \"0\",\n    \"not enough information\"\n  ],\n  \"28\": [\n    \"The patient note does not list specific concomitant medications associated with QTc prolongation.\",\n    \"0\",\n    \"not enough information\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 474,
+    "prompt_eval_count": 2304,
+    "prompt_eval_duration": 1238578000,
+    "total_duration": 48474271200
+  },
+  "request_id": "trec-202111__NCT00625846__exc"
+}

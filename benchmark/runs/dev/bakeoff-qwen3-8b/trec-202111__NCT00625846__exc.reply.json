@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3:8b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10999500,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 7837287709,
+      "size_vram_bytes": 4243566100,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "90640e06610022dd1b5a1e1ba410be4e1e1e8e305b218703a27291385af2d38d",
+    "requested_model": "qwen3:8b",
+    "seconds": 221.1808073909997,
+    "started_utc": "2026-12-10T00:59:03Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:02:32.9311339Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1722,
+    "eval_duration": 204102597000,
+    "load_duration": 10999500,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The exclusion criterion is for patients with anaplastic, differentiated, or medullary thyroid cancer who have had more than 2 prior therapeutic regimens. The patient note states that the patient has had prior treatments including XRT, RAI ablation, and neck mass resection, but it does not specify the number of prior therapeutic regimens. Since the note does not provide enough information about the number of prior regimens, it is not possible to determine if the patient meets the exclusion criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The exclusion criterion is a note for the principal investigator to contact in case of uncertainty about eligibility based on prior therapies. The patient note does not mention any uncertainty about eligibility, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The exclusion criterion is for disease that is measurable only by physical examination. The patient note does not mention the method of measuring the disease, so it is not possible to determine if the patient meets the exclusion criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The exclusion criterion is for any of the following, but the specific criteria are not listed. The patient note does not provide enough information to determine if the patient meets any of the listed criteria.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The exclusion criterion is for radiotherapy within 4 weeks prior to registration. The patient note states that the patient had s/p XRT to the neck, but it does not specify the timing of the radiotherapy relative to registration. Since the note does not provide enough information about the timing, it is not possible to determine if the patient meets the exclusion criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The exclusion criterion is for major surgery within 4 weeks prior to registration. The patient note states that the patient had s/p hernia repair and s/p tonsillectomy, but it does not specify the timing of these surgeries relative to registration. Since the note does not provide enough information about the timing, it is not possible to determine if the patient meets the exclusion criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The exclusion criterion is for radiotherapy to >= 25% of bone marrow. The patient note does not mention any radiotherapy to bone marrow, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"The exclusion criterion is for concurrent therapy with octreotide unless tumor progression on this therapy has been demonstrated. The patient note does not mention octreotide or any prior therapy with this drug, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"8\": [\n    \"The exclusion criterion is for any other ongoing investigational agents. The patient note does not mention any ongoing investigational agents, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"9\": [\n    \"The exclusion criterion is for a history of allergic reactions to compounds similar to pazopanib. The patient note does not mention any allergic reactions, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"10\": [\n    \"The exclusion criterion is for proteinuria > +1 on two consecutive dipstick tests. The patient note does not mention proteinuria, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"11\": [\n    \"The exclusion criterion is for QTc prolongation or other significant ECG abnormalities. The patient note does not mention any ECG abnormalities, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"12\": [\n    \"The exclusion criterion is for receiving CYP interactive concomitant medications. The patient note does not mention any medications that interact with CYP, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"13\": [\n    \"The exclusion criterion is for any condition that impairs the ability to swallow and retain pazopanib. The patient note mentions that the patient has dysphagia for solids and poor oral intake, which suggests difficulty swallowing. This meets the exclusion criterion.\",\n    [0],\n    \"excluded\"\n  ],\n  \"14\": [\n    \"The exclusion criterion is for any of the following conditions, but the specific criteria are not listed. The patient note does not provide enough information to determine if the patient meets any of the listed criteria.\",\n    [],\n    \"not enough information\"\n  ],\n  \"15\": [\n    \"The exclusion criterion is for serious or non-healing wounds, ulcers, or bone fractures. The patient note does not mention any of these conditions, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"16\": [\n    \"The exclusion criterion is for history of abdominal fistula, gastrointestinal perforation, active diverticulitis, intra-abdominal abscess, or gastrointestinal tract bleeding within 28 days of registration. The patient note does not mention any of these conditions, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"17\": [\n    \"The exclusion criterion is for history of cerebrovascular accident (CVA) within 6 months. The patient note does not mention any CVA, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"18\": [\n    \"The exclusion criterion is for history of myocardial infarction, cardiac arrhythmia, admission for unstable angina, cardiac angioplasty, or stenting within the last 12 weeks. The patient note does not mention any of these conditions, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"19\": [\n    \"The exclusion criterion is for history of venous thrombosis within the last 12 weeks. The patient note does not mention any venous thrombosis, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"20\": [\n    \"The exclusion criterion is for class III or IV heart failure. The patient note does not mention heart failure, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"21\": [\n    \"The exclusion criterion is for history of bleeding disorders. The patient note does not mention any bleeding disorders, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"22\": [\n    \"The exclusion criterion is for poorly controlled depression or anxiety or recent suicidal ideation. The patient note does not mention any mental health conditions, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"23\": [\n    \"The exclusion criterion is for active or untreated brain metastases. The patient note does not mention brain metastases, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"24\": [\n    \"The exclusion criterion is for uncontrolled intercurrent illness, including ongoing infection or psychiatric illness. The patient note does not mention any uncontrolled illnesses, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"25\": [\n    \"The exclusion criterion is for pregnant women. The patient note does not mention pregnancy, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"26\": [\n    \"The exclusion criterion is for HIV-positive patients on combination antiretroviral therapy. The patient note does not mention HIV, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"27\": [\n    \"The exclusion criterion is for receiving medications that affect the activity or pharmacokinetics of pazopanib. The patient note does not mention any such medications, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"28\": [\n    \"The exclusion criterion is for receiving concomitant medications that risk QTc prolongation or Torsades de Pointes. The patient note does not mention any such medications, so this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3:8b",
+    "prompt_eval_cached_count": 481,
+    "prompt_eval_count": 2306,
+    "prompt_eval_duration": 3671491000,
+    "total_duration": 208168742500
+  },
+  "request_id": "trec-202111__NCT00625846__exc"
+}

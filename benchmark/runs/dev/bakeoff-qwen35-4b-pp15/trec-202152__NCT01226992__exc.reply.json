@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 14991200,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 1.5,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e9ab17ad1946e245f9b58e7933c18473ae33641f69fe4cdfe6ffef8fedd3e57a",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 36.96967080399918,
+    "started_utc": "2026-12-10T01:12:05Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:12:39.5841032Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1255,
+    "eval_duration": 34039082000,
+    "load_duration": 14991200,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with planned participation in another clinical trial. The patient note states he will provide informed consent and comply with the trial protocol without issues, implying no other trials are planned.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with neutropenia, GVHD, or severe immunocompromise. The patient note provides vital signs and stool findings but does not mention white blood cell count (neutrophils) or immune status.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with more than one episode of severe CDI. The patient note describes symptoms starting 'yesterday' after a trip to Sudan, suggesting a single acute episode rather than recurrent episodes.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients admitted to the intensive care unit (ICU). The patient is seen at the clinic with hypotension but there is no mention of ICU admission in the note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with active, severe colitis unresponsive to treatment or hemorrhagic colitis. The patient has watery diarrhea and low potassium but no evidence of blood (negative occult blood) or failure of prior vancomycin therapy is not mentioned.\",\n    [2, 3, 4],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients unable to tolerate fecal transplantation. The patient note indicates he will comply with the trial protocol without practical issues, suggesting no known contraindications to the procedure.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients hypersensitive to oral vancomycin. There is no mention of drug allergies in the patient note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The criterion excludes patients with chronic GI diseases causing diarrhea (e.g., IBD). The patient's symptoms started recently after travel, and stool leukocytes are negative, which is more consistent with an infectious etiology (Cholera) than a chronic inflammatory condition.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The criterion excludes patients with Inflammatory Bowel Disease. Similar to criterion 7, the acute onset and negative fecal leukocytes make IBD unlikely, but no direct evidence rules it out definitively without history.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The criterion excludes patients with short gut syndrome. There is no mention of prior abdominal surgeries or bowel resection in the patient note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"The criterion excludes patients with severe motility disorders. The patient has diarrhea, which is a symptom, not necessarily a primary motility disorder, and no history of such conditions is provided.\",\n    [],\n    \"not enough information\"\n  ],\n  \"11\": [\n    \"The criterion excludes patients with severe diverticular disease. There is no mention of abdominal pain patterns or surgical history suggestive of diverticulitis in the note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"12\": [\n    \"The criterion excludes patients with other chronic diarrhea NYD (Not Otherwise Diagnosed). The patient has a confirmed diagnosis of V. cholerae infection, which is an acute infectious cause, not typically classified as 'chronic' in this context.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The criterion excludes patients unable to record bowel movement frequency. The patient note does not state he cannot do this; it describes the nature of the diarrhea.\",\n    [],\n    \"not enough information\"\n  ],\n  \"14\": [\n    \"The criterion excludes patients receiving investigational medications. There is no mention of any current investigational drug use in the patient note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"15\": [\n    \"The criterion excludes patients with planned therapy causing diarrhea in the next 120 days (e.g., chemo). No future treatment plans are mentioned in the note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"16\": [\n    \"The criterion excludes patients with planned surgery requiring antibiotics. No surgical plans are mentioned in the patient note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"17\": [\n    \"The criterion excludes pregnant patients. The patient is a 34-year-old man, so this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"18\": [\n    \"The criterion excludes patients requiring regular bowel motility medications (e.g., loperamide). There is no mention of such medication use in the patient note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"19\": [\n    \"The criterion excludes patients with bleeding disorders or unmanageable anticoagulant/platelet issues. The patient has negative occult blood and no mention of coagulopathy.\",\n    [4],\n    \"not enough information\"\n  ],\n  \"20\": [\n    \"The criterion excludes patients posing a health risk in the investigator's opinion. While the patient is 'looking ill' with dehydration, this is part of the acute presentation being treated, not necessarily a contraindication to trial participation unless deemed too unstable, which is subjective.\",\n    [5],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 474,
+    "prompt_eval_count": 1389,
+    "prompt_eval_duration": 664023000,
+    "total_duration": 34800437100
+  },
+  "request_id": "trec-202152__NCT01226992__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3:8b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10805600,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 7837287709,
+      "size_vram_bytes": 4243566100,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4fc92607b2d696cb15c2b047cd1c7bb31b7000477cccd0d106d1fe8a3032d803",
+    "requested_model": "qwen3:8b",
+    "seconds": 87.51801724400138,
+    "started_utc": "2026-12-10T00:54:38Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:56:00.7828313Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 788,
+    "eval_duration": 80660777000,
+    "load_duration": 10805600,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The inclusion criterion requires a diagnosis of MG with anti-AChR or anti-MuSK antibody. The patient note states that the patient has a positive anti-AChR antibody test, which satisfies the criterion.\",\n    [2],\n    \"included\"\n  ],\n  \"1\": [\n    \"The inclusion criterion requires MGFA Clinical Classification Class II, III, or IV. The patient note states that the patient is diagnosed with myasthenia gravis, class IIa, which corresponds to Class II. This satisfies the criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The inclusion criterion requires a MG-ADL score of 6 or greater at screening and at randomization with > 50% of this score attributed to non-ocular items. The patient note does not provide any information about the MG-ADL score, so there is not enough information to determine eligibility.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The inclusion criterion requires a QMG score of 11 or greater. The patient note does not provide any information about the QMG score, so there is not enough information to determine eligibility.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The inclusion criterion requires the patient to be on corticosteroids only, with no dose increase within 4 weeks prior to randomization, or one allowed non-steroidal IST with continuous use for at least 6 months prior to randomization and no dose increase within 4 months prior to randomization, or a combination of corticosteroids and one allowed non-steroidal IST. The patient is on acetylcholinesterase inhibitor treatment combined with immunosuppressants. The note does not specify whether the immunosuppressants are allowed ISTs (azathioprine, mycophenolate mofetil, or mycophenolic acid). Therefore, there is not enough information to determine eligibility.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The inclusion criterion requires corticosteroids only, with no dose increase within 4 weeks prior to randomization. The patient is on acetylcholinesterase inhibitor treatment combined with immunosuppressants. The note does not specify whether the immunosuppressants are corticosteroids or whether the corticosteroid dose has increased within 4 weeks. Therefore, there is not enough information to determine eligibility.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The inclusion criterion requires one allowed non-steroidal IST with continuous use for at least 6 months prior to randomization and no dose increase within 4 months prior to randomization. The patient is on acetylcholinesterase inhibitor treatment combined with immunosuppressants. The note does not specify whether the immunosuppressants are allowed ISTs (azathioprine, mycophenolate mofetil, or mycophenolic acid) or whether the dose has increased within 4 months. Therefore, there is not enough information to determine eligibility.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The inclusion criterion requires the use of allowed ISTs (azathioprine, mycophenolate mofetil, or mycophenolic acid), alone or in combination with corticosteroids. The patient is on acetylcholinesterase inhibitor treatment combined with immunosuppressants. The note does not specify whether the immunosuppressants are among the allowed ISTs. Therefore, there is not enough information to determine eligibility.\",\n    [3],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3:8b",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 1050,
+    "prompt_eval_duration": 1556699000,
+    "total_duration": 82346119900
+  },
+  "request_id": "trec-202172__NCT04524273__inc"
+}

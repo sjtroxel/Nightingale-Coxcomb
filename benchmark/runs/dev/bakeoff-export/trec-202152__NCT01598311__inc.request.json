@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 34 year old man comes to the clinic complaining of dizziness and severe diarrhea since yesterday.\n1. He has returned from an international trip few days ago and was living in a camp in Sudan for a month.\n2. He developed abdominal pain followed by bloating and nausea as well as loose bowel movements.\n3. Soon he was having profuse watery diarrhea without odor.\n4. The stool is watery and white but the patient has no fever.\n5. Blood pressure is 95/62 lying down and drops to 75/40 standing.\n6. The skin turgor has reduced.\n7. HR is 110 and he looks ill with dry mucosa.\n8. V. cholerae was seen in dark-field microscopy of a fresh stool specimen.\n9. The lab study is as bellow:\nSodium                           137 meq/L\nPotassium                      2 meq/L\nChloride                         94meq/L\nCO2                                 15 meq/L\nFecal leukocytes           None seen\nFecal occult blood        Negative\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: A Study of CB-183,315 in Participants With Clostridium Difficile Associated Diarrhea (MK-4261-006)\nTarget diseases: Clostridium Difficile Infection\nInterventions: CB-183,315, Vancomycin, Placebo\nSummary: A total of 608 participants with Clostridium Difficile Associated Diarrhea (CDAD) will participate in this study; participants will receive either oral vancomycin or CB-183,315 in a blinded fashion. Treatment will last for 10 days and participants will be followed up for at least 40 days and a maximum of 100 days. The purpose of this study is to evaluate how well CB-183,315 treats CDAD as compared to vancomycin.\nInclusion criteria:\n 0. Is able to read and sign a consent form;\n1. Is from ≥18 to <90 years of age;\n2. Has diarrhea, at least 3 times during one day, or 200 mL or liquid stool if using a rectal device;\n3. Tests positive for Clostridium difficile;\n4. If female, must not be pregnant or nursing and take appropriate measures to not get pregnant during the study.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-4b-base:latest",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "seed": 20261209,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "d11838f42ece8a95f04bf92a2e65561c864085d095f5f1919991805534ecf5b0",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT01598311",
+  "patient_id": "trec-202152",
+  "request_id": "trec-202152__NCT01598311__inc"
+}

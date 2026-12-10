@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3:8b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9481200,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 7837287709,
+      "size_vram_bytes": 4243566100,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e1b4329a55bf70b4dc88de47566a03f29e6374cfd8097c7e32c414640b898099",
+    "requested_model": "qwen3:8b",
+    "seconds": 9.28590518400597,
+    "started_utc": "2026-12-10T00:52:15Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:52:24.4705552Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 68,
+    "eval_duration": 7010451000,
+    "load_duration": 9481200,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The exclusion criterion is not applicable because the patient is scheduled for SILA (single incision laparoscopic appendectomy), which is the procedure being studied in the trial. The other exclusion criteria are not relevant to the patient's condition or history.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3:8b",
+    "prompt_eval_cached_count": 24,
+    "prompt_eval_count": 860,
+    "prompt_eval_duration": 1575078000,
+    "total_duration": 8726591200
+  },
+  "request_id": "trec-202158__NCT02352519__exc"
+}

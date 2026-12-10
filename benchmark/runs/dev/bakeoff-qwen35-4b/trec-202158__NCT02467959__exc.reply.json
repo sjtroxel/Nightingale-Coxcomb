@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 14353400,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "007e96620243602a9ccf463e33fc8f4e74a0667ef8a4494a9871b7ee759b7358",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 10.184831115002453,
+    "started_utc": "2026-12-10T00:40:14Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:40:23.6087538Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 515,
+    "eval_duration": 9319901000,
+    "load_duration": 14353400,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion specifies flank pain, but the patient note explicitly states the pain is in the right lower quadrant of the abdomen. Flank pain and lower quadrant pain are distinct locations, so this criterion is not applicable to this patient.\",\n    0,\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient note states he is a 17-year-old boy and does not mention any history of appendectomy. While the absence of explicit mention is usually treated as the fact not being true, the note does not definitively confirm a lack of prior surgery history. However, given the acute presentation and lack of mention, it is reasonable to assume no prior appendectomy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes the patient as a 17-year-old boy. There is no mention of pregnancy status. Pregnancy is only relevant for females, and the patient is male, making this criterion not applicable.\",\n    0,\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The patient note mentions the patient was febrile, had elevated WBC, and required emergent surgery under general anesthesia. While these suggest instability, the note does not provide specific vital sign values (e.g., blood pressure, heart rate) to confirm frank instability. It is possible a good note would omit specific vitals if they were borderline, so we cannot definitively conclude instability based solely on the text provided.\",\n    2,\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient note explicitly states 'CT scan showed evidence of acute perforated appendicitis with free fluid in the pelvis' and 'Diagnostic laparoscopy revealed phlegmon'. Perforated appendicitis with free fluid and phlegmon constitutes frank peritonitis. Therefore, the patient meets this exclusion criterion.\",\n    4, 5,\n    \"excluded\"\n  ],\n  \"5\": [\n    \"The study aims to evaluate bedside ultrasound performed by an emergency physician. The patient note mentions a CT scan and diagnostic laparoscopy were performed, but does not mention whether a bedside ultrasound was performed by an emergency physician prior to these procedures. There is no direct evidence to confirm or deny if this exclusion criterion was met.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 358,
+    "prompt_eval_count": 785,
+    "prompt_eval_duration": 241657000,
+    "total_duration": 9583274500
+  },
+  "request_id": "trec-202158__NCT02467959__exc"
+}

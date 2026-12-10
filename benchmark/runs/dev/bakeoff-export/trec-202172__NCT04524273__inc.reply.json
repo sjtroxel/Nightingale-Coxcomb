@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base:latest",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10780100,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3419469250,
+      "size_vram_bytes": 3419469250,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "860117040189d0f3c0aff10588c8f5b2cbf4e26fcc42a8f904787e0cc6f27e70",
+    "requested_model": "nc-qwen3.5-4b-base:latest",
+    "seconds": 19.176900484002545,
+    "started_utc": "2026-12-10T01:06:45Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:07:03.5862054Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 641,
+    "eval_duration": 17197761000,
+    "load_duration": 10780100,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\"The patient note states she has a positive anti-AChR antibody test, which directly satisfies the criterion of having anti-AChR or anti-MuSK antibodies.\", [2], \"included\"],\n    \"1\": [\"The patient note states she is a 16-year-old girl with class IIa myasthenia gravis. Class IIa falls under Class II, which is one of the allowed classes (II, III, or IV).\", [0], \"included\"],\n    \"2\": [\"The patient note does not provide information about the MG-ADL score or the attribution of symptoms to non-ocular items. It is possible that a good patient note might omit this specific score if it's not critical for the general summary, but it is crucial for trial eligibility. Without this information, we cannot confirm if the score is 6 or greater with >50% non-ocular items.\", [], \"not enough information\"],\n    \"3\": [\"The patient note does not provide information about the QMG score. It is possible that a good patient note might omit this specific score if it's not critical for the general summary, but it is crucial for trial eligibility. Without this information, we cannot confirm if the score is 11 or greater.\", [], \"not enough information\"],\n    \"4\": [\"The patient note states she is on acetylcholinesterase inhibitor treatment combined with immunosuppressants. This does not directly match the requirement for corticosteroids only or specific ISTs mentioned in the criteria.\", [3], \"not enough information\"],\n    \"5\": [\"The patient note does not specify if she is on corticosteroids only or if there was a dose increase within 4 weeks prior to randomization. It is possible that a good patient note might omit the specific timing of dose increases if not relevant to the general summary, but it is crucial for trial eligibility.\", [3], \"not enough information\"],\n    \"6\": [\"The patient note does not specify if she is on one allowed non-steroidal IST with continuous use for at least 6 months prior to randomization and no dose increase within 4 months. It is possible that a good patient note might omit the specific duration and dose history if not relevant to the general summary, but it is crucial for trial eligibility.\", [3], \"not enough information\"],\n    \"7\": [\"The patient note does not specify if she is on a combination of corticosteroids and one allowed non-steroidal IST with the required duration and no dose increase. It is possible that a good patient note might omit the specific duration and dose history if not relevant to the general summary, but it is crucial for trial eligibility.\", [3], \"not enough information\"],\n    \"8\": [\"The patient note does not specify which ISTs she is on, if any. It is possible that a good patient note might omit the specific IST names if not relevant to the general summary, but it is crucial for trial eligibility.\", [3], \"not enough information\"]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base:latest",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1069,
+    "prompt_eval_duration": 766404000,
+    "total_duration": 18043508500
+  },
+  "request_id": "trec-202172__NCT04524273__inc"
+}

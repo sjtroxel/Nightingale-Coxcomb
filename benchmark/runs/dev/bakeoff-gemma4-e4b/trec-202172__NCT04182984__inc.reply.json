@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "gemma4:e4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 12162200,
+      "model_digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 256072744,
+      "size_vram_bytes": 256072744,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4b64114a2512a7b0574ca5076b20820b3fcf7dd43be69479ea898bea4eb7386c",
+    "requested_model": "gemma4:e4b",
+    "seconds": 8.66224397699989,
+    "started_utc": "2026-12-10T00:44:41Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:44:49.5004836Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 571,
+    "eval_duration": 7865481000,
+    "load_duration": 12162200,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The patient is 16 years old. The criterion requires age >18 years. Therefore, the patient does not meet this criterion.\",\n    [\n      0\n    ],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient has been diagnosed with myasthenia gravis, class IIa, and presents with diplopia and weakness in upper extremities. The criterion specifies ocular muscle type MG, with specific symptom limitations. The patient has diplopia (an ocular symptom) and weakness in upper extremities (a non-ocular symptom). The note does not explicitly state that the symptoms are limited to extraocular muscles, except for drooping eyelids and diplopia. Since the patient has weakness in upper extremities, this suggests involvement beyond just ocular muscles, which might disqualify them based on criterion (1). However, the patient has positive antibody and SFEMG findings, which satisfy criteria (3) and (5). Given the ambiguity regarding the strict limitation of symptoms to extraocular muscles, I will check for direct evidence of the required findings.\",\n    [\n      0,\n      1,\n      2\n    ],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient has a positive anti-AChR antibody test (Criterion 2-3) and a positive SFEMG (Criterion 2-5). The patient has received treatment (acetylcholinesterase inhibitor combined with immunosuppressants), which contradicts the requirement of 'never received treatment'.\",\n    [\n      2,\n      3\n    ],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The patient note does not explicitly state her willingness to undergo sample collection, imaging studies, or other disease-related examinations, although she is participating in a trial.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient is female. Sentence 8 confirms Beta hcg is negative for pregnancy. Sentence 6 mentions regular menses. The note does not explicitly state that effective contraception was used by the patient and her spouse during the study period.\",\n    [\n      8\n    ],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"Sentence 9 explicitly states that the patient will provide informed consent and comply with the protocol.\",\n    [\n      9\n    ],\n    \"included\"\n  ],\n  \"6\": [\n    \"The patient's current medical status and prognosis are not detailed in the provided note, so predicted survival time cannot be assessed.\",\n    [],\n    \"not enough information\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "gemma4:e4b",
+    "prompt_eval_cached_count": 541,
+    "prompt_eval_count": 1109,
+    "prompt_eval_duration": 231535000,
+    "total_duration": 8143258500
+  },
+  "request_id": "trec-202172__NCT04182984__inc"
+}

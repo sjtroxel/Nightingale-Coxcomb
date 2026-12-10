@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 16-year-old girl recently diagnosed with myasthenia gravis, class IIa.\n1. She complains of diplopia and weakness affecting in her upper extremities.\n2. She had a positive anti-AChR antibody test, and her single fiber electromyography (SFEMG) was positive.\n3. She is on acetylcholinesterase inhibitor treatment combined with immunosuppressants.\n4. But she still has some symptoms.\n5. She does not smoke or use illicit drugs.\n6. She is not sexually active, and her menses are regular.\n7. Her physical exam and lab studies are not remarkable for any other abnormalities.\n8. BP: 110/75\nHgb: 11 g/dl\nWBC: 8000 /mm3\nPlt: 300000 /ml\nCreatinine: 0.5 mg/dl\nBUN: 10 mg/dl\nBeta hcg: negative for pregnancy\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Myasthenia Gravis Inebilizumab Trial\nTarget diseases: Myasthenia Gravis\nInterventions: inebilizumab, IV Placebo\nSummary: Randomized, double-blind, placebo-controlled, Phase 3, parallel-group study with optional open-label extension.\nInclusion criteria:\n 0. Diagnosis of MG with anti-AChR or anti-MuSK antibody.\n1. MGFA Clinical Classification Class II, III, or IV.\n2. MG-ADL score of 6 or greater at screening and at randomization with > 50% of this score attributed to non-ocular items.\n3. QMG score of 11 or greater.\n4. Subjects must be on:\n5. Corticosteroids only, with no dose increase within 4 weeks prior to randomization, or\n6. One allowed non-steroidal IST, with continuous use for at least 6 months prior to randomization and no dose increase within 4 months prior to randomization, or\n7. Combination of (1) corticosteroids with no dose increase within 4 weeks prior to randomization and (2) one allowed non-steroidal IST with continuous use for at least 6 months prior to randomization and no dose increase within 4 months prior to randomization.\n8. Allowed ISTs, alone or in combination with corticosteroids, are azathioprine, mycophenolate mofetil, and mycophenolic acid.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "qwen3.5:4b",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 1.5,
+      "seed": 20261209,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "91320dbb056a9530cd142c6521eb6a484800910a8d8d8f1cad5eb27b2023d541",
+  "criterion_count": 9,
+  "kind": "inclusion",
+  "nct_id": "NCT04524273",
+  "patient_id": "trec-202172",
+  "request_id": "trec-202172__NCT04524273__inc"
+}

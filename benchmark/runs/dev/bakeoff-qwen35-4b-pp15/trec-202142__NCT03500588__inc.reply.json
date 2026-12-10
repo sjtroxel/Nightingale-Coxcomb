@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 12014344500,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 1.5,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0756d19f36c2aeda25ff224d9fbdef04060aeed9419503e145b6ea90adc9618b",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 16.945224458002485,
+    "started_utc": "2026-12-10T01:10:46Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:11:03.1365334Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 171,
+    "eval_duration": 3222665000,
+    "load_duration": 12014344500,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"Reasoning: The criterion requires gestational age >20 weeks and a diagnosis of preeclampsia. For gestational age, the patient note states she is at 32+6 weeks (Sentence 0), which satisfies the condition. For preeclampsia, the definition typically involves new-onset hypertension after 20 weeks plus proteinuria or other symptoms. The patient has BP 146/99 and urine dipstick 3+ proteins (Sentence 1), with normal BP previously (Sentence 2). This meets the clinical definition of preeclampsia. There is no reason to believe this information would be missing from a good note.\",\n    [0, 1, 2],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1004,
+    "prompt_eval_duration": 688948000,
+    "total_duration": 15939238800
+  },
+  "request_id": "trec-202142__NCT03500588__inc"
+}

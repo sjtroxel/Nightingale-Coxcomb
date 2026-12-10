@@ -2,7 +2,19 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-09 ~6:35 PM (STEP 5'S CODE REVIEWED; BAKE-OFF REDRAWN)
+## START HERE — where things stood, 2026-12-09 ~7:50 PM (STEP 5 DONE: D5 DECIDED, QWEN3.5-4B)
+
+> **C6 is committed (`44d7b7a`, step 5's code).** **The bake-off ran** (Opus, about 50 minutes of local runs, $0):
+> `qwen3.5:4b` 18 of 21 parsed in full, fits fully; `gemma4:e4b` 20 of 21, GPU fit not measurable (`/api/ps` reports
+> 256 MB); `qwen3:8b` 18 of 21, 54% on the GPU; the export 19 of 21, **its check passes**; `qwen3.5:4b` at
+> `presence_penalty` 1.5, 18 of 21. **His call, ~7:43 PM: D5, Qwen3.5-4B, as the rule gives.** The two Qwen copies
+> agree on only 60 of 124 labels (quantization fragility; recorded, and a bf16 run of the export offered, not run).
+> Everything is in the IMPLEMENTATION doc's §14a, step 5. **`make check` green, 2,323.** **Next: his commit C6b (the
+> eight run folders, the record, a test fix), then step 6**, which starts by reconsidering D6's `num_predict` rule: its
+> "largest tokens per criterion" is 581 on the chosen model (a 1-criterion unparsed call), which would give over 25,000
+> tokens. About five days ahead.
+
+## 2026-12-09 ~6:35 PM — step 5's code reviewed; bake-off redrawn (the START HERE block as it stood)
 
 > **Step 5's code is built (Sonnet) and reviewed (Opus), uncommitted; `make check` green (2,315 passed; 2,305 + 10
 > skipped under `CI=true`: the 9 TREC-input tests as before, and the real-file rebuild of `bakeoff.toml`).** No model

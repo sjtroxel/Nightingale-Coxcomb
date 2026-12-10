@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3:8b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 15369900,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 7837287709,
+      "size_vram_bytes": 4243566100,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8b775f7c8ff5d5a43ece007a2c28b0d7e88aad204e4725e63f84b0ffb785c957",
+    "requested_model": "qwen3:8b",
+    "seconds": 37.91357999500178,
+    "started_utc": "2026-12-10T00:55:59Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:56:36.6162946Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 352,
+    "eval_duration": 34345017999,
+    "load_duration": 15369900,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The exclusion criterion is not applicable because the patient has myasthenia gravis, which is the target disease of the trial. The criterion refers to other neurological disorders, which the patient does not have.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient is 16 years old, which is above the age limit of 14 years specified in the exclusion criterion. Therefore, the patient does not meet the exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient does not have a history of severe anxiety, depression, or schizophrenia. The criterion is not met, so the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient's physical exam and lab studies are not remarkable for any other abnormalities, and there is no mention of cognitive impairment or MMSE score. Therefore, the patient does not meet the exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has no evidence of severe systemic illness with life expectancy less than 4 years. The criterion is not met, so the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient will provide informed consent, which means she is willing to consent for collection of biological samples. Therefore, the patient does not meet the exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient will provide informed consent, which means she is able to provide informed consent. Therefore, the patient does not meet the exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3:8b",
+    "prompt_eval_cached_count": 487,
+    "prompt_eval_count": 952,
+    "prompt_eval_duration": 909013000,
+    "total_duration": 35670660800
+  },
+  "request_id": "trec-202172__NCT04101578__exc"
+}

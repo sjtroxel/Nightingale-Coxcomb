@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3:8b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 14623600,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 7837287709,
+      "size_vram_bytes": 4243566100,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "99fcafbea61d0b033cc856db6447a23ddf9ebff7aee76de08c598512e8ea3c34",
+    "requested_model": "qwen3:8b",
+    "seconds": 138.97580241700052,
+    "started_utc": "2026-12-10T00:49:15Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:51:26.3347298Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1234,
+    "eval_duration": 129462507000,
+    "load_duration": 14623600,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The exclusion criterion is not applicable because the patient is not participating in another clinical trial. The patient note does not mention any other clinical trial participation.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient note does not mention any conditions such as neutropenia, graft versus host disease, or severe immunocompromise. There is no direct evidence, and it is not possible to infer such conditions from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has a single episode of CDI, which is not more than one episode. There is no direct evidence of severe or rapid onset, and the note does not mention ICU admission. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any ICU admission. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has ongoing diarrhea that is not responsive to oral vancomycin, which meets the exclusion criterion. The patient note mentions ongoing watery diarrhea without odor, which is consistent with active, severe colitis.\",\n    [8],\n    \"excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any inability to tolerate the fecal transplantation procedure. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention any hypersensitivity or intolerance to oral vancomycin. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention any underlying chronic gastrointestinal diseases that cause diarrhea. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention inflammatory bowel disease. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention short gut syndrome. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention severe motility disorders. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention severe diverticular disease. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention other chronic diarrhea NYD. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention any inability to record frequency of bowel movements. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note does not mention receiving an investigational medication. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient note does not mention any planned therapy in the next 120 days that may cause diarrhea. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient note does not mention any planned surgery requiring perioperative antibiotics within 120 days. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The patient note does not mention pregnancy. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient note does not mention any regular use of medications that affect bowel motility before onset of CDI. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"The patient note does not mention any serious bleeding disorder, anticoagulant use, or serious platelet disorder. There is no direct evidence, and it is not possible to infer such a condition from the note. Therefore, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"20\": [\n    \"The exclusion criterion is not applicable because the patient does not have any condition that would pose a health risk. The patient note does not mention any such condition.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3:8b",
+    "prompt_eval_cached_count": 741,
+    "prompt_eval_count": 1376,
+    "prompt_eval_duration": 1055876000,
+    "total_duration": 130779417200
+  },
+  "request_id": "trec-202152__NCT01226992__exc"
+}

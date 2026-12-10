@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3:8b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10505900,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 7837287709,
+      "size_vram_bytes": 4243566100,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a5d388f86e31f78f70dee2d0322acebade88cb7296d0370522bbafaa4d220faa",
+    "requested_model": "qwen3:8b",
+    "seconds": 44.55975211899931,
+    "started_utc": "2026-12-10T00:48:33Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:49:15.441691Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 401,
+    "eval_duration": 40354036000,
+    "load_duration": 10505900,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The inclusion criterion checks if the patient is able to read and sign a consent form. The patient note states that the patient will provide informed consent, and will comply with the trial protocol without any practical issues. This indicates that the patient is able to read and sign a consent form. Therefore, the patient meets the inclusion criterion.\",\n    [10],\n    \"included\"\n  ],\n  \"1\": [\n    \"The inclusion criterion checks if the patient is between 18 and 90 years of age. The patient note states that the patient is 34 years old, which falls within the specified age range. Therefore, the patient meets the inclusion criterion.\",\n    [],\n    \"included\"\n  ],\n  \"2\": [\n    \"The inclusion criterion checks if the patient has diarrhea, at least 3 times during one day, or 200 mL or liquid stool if using a rectal device. The patient note states that the patient has severe diarrhea since yesterday and is having profuse watery diarrhea without odor. This indicates that the patient has diarrhea, and the frequency and volume meet the criteria. Therefore, the patient meets the inclusion criterion.\",\n    [0, 3],\n    \"included\"\n  ],\n  \"3\": [\n    \"The inclusion criterion checks if the patient tests positive for Clostridium difficile. The patient note states that V. cholerae was seen in dark-field microscopy of a fresh stool specimen. This indicates that the patient has cholera, not Clostridium difficile. Therefore, the patient does not meet the inclusion criterion.\",\n    [8],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The inclusion criterion checks if the patient is female and not pregnant or nursing, and takes appropriate measures to not get pregnant during the study. The patient note states that the patient is a man. Therefore, the criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3:8b",
+    "prompt_eval_cached_count": 474,
+    "prompt_eval_count": 1034,
+    "prompt_eval_duration": 1398286000,
+    "total_duration": 41919749900
+  },
+  "request_id": "trec-202152__NCT01598311__inc"
+}

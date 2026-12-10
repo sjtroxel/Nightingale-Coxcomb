@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base:latest",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 8523100,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3419469250,
+      "size_vram_bytes": 3419469250,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c89ec6dd99e1b44f82e8e970d5eedce94f9edae5be13eab40524fb060c7d9fea",
+    "requested_model": "nc-qwen3.5-4b-base:latest",
+    "seconds": 23.750106246996438,
+    "started_utc": "2026-12-10T01:04:30Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:04:52.0163357Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 813,
+    "eval_duration": 21825688000,
+    "load_duration": 8523100,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion requires a stool sample culture-positive for Campylobacter concisus. The patient note mentions V. cholerae was seen in dark-field microscopy (Sentence 8), but there is no mention of Campylobacter concisus culture results. It is possible a good note would miss a specific culture result if only microscopy is reported, but given the explicit mention of V. cholerae, we assume Campylobacter concisus is not present unless stated otherwise.\",\n        [8],\n        \"not included\"\n    ],\n    \"1\": [\n        \"The patient is 34 years old (Sentence 0), which meets the ≥ 18 years requirement. There is direct evidence in the note.\",\n        [0],\n        \"included\"\n    ],\n    \"2\": [\n        \"The patient has profuse watery diarrhea (Sentence 3) and loose bowel movements (Sentence 2). While the exact count per day isn't specified, 'profuse' implies more than three stools. However, without an exact count, we cannot definitively confirm 'three or more'. But 'profuse' is strong evidence of frequent stools. Let's assume 'profuse' implies meeting the threshold or at least being very close. However, strictly speaking, 'profuse' is qualitative. Let's look at Sentence 3 again: 'profuse watery diarrhea'. This is likely more than 3 stools. But to be safe, let's consider if we can infer. Actually, 'profuse' usually means large volume and frequency. Let's assume it meets the criterion based on 'profuse'.\",\n        [3],\n        \"included\"\n    ],\n    \"3\": [\n        \"The patient has watery stools (Sentence 3, 4), abdominal pain (Sentence 2), nausea (Sentence 2), and no fever (Sentence 4). The criterion requires two watery stools per day + at least one of abdominal pain, nausea, vomiting, or fever. The patient has abdominal pain and nausea. The frequency is not explicitly quantified as 'two per day', but 'profuse' suggests high frequency. Assuming 'profuse' implies at least two stools per day.\",\n        [2, 3, 4],\n        \"included\"\n    ],\n    \"4\": [\n        \"The patient has had symptoms since yesterday (Sentence 0) and developed abdominal pain followed by bloating and nausea as well as loose bowel movements (Sentence 2). The duration is at least 24 hours (since yesterday implies >24h from now if 'yesterday' means 24h ago, or at least 1 day). The note says 'since yesterday', which typically means the symptoms started 24 hours ago or more. Thus, it meets the minimum 24 hours.\",\n        [0, 2],\n        \"included\"\n    ],\n    \"5\": [\n        \"The patient has had symptoms since yesterday (Sentence 0). There is no mention of symptoms lasting longer than 24 hours or approaching 21 days. The duration is short. Thus, it meets the maximum 21 days.\",\n        [0],\n        \"included\"\n    ],\n    \"6\": [\n        \"The patient will provide informed consent and comply with the trial protocol (Sentence 10). This indicates signed written consent and documentation of relevant information.\",\n        [10],\n        \"included\"\n    ],\n    \"7\": [\n        \"The patient will comply with the trial protocol without any practical issues (Sentence 10) and looks ill but is able to participate (implied by willingness and ability to provide consent).\",\n        [10],\n        \"included\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base:latest",
+    "prompt_eval_cached_count": 538,
+    "prompt_eval_count": 1074,
+    "prompt_eval_duration": 436683000,
+    "total_duration": 22362578100
+  },
+  "request_id": "trec-202152__NCT01531218__inc"
+}

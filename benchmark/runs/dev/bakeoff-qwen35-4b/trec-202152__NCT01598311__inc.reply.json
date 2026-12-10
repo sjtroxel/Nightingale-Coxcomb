@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 15729600,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ed6b3c70dd8640e9cff409881ce3733476563ab4cae48d9ca4b65dfdd73001ab",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 10.770459819999814,
+    "started_utc": "2026-12-10T00:38:55Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:39:06.3666408Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 533,
+    "eval_duration": 9579173000,
+    "load_duration": 15729600,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The criterion requires the patient to be able to read and sign a consent form. The patient note states in sentence 10 that the patient will provide informed consent and comply with the protocol without issues. This implies the patient has the capacity to sign. There is no reason to believe a good patient note would omit this if it were true, so we assume the criterion is met.\",\n    [10],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to be between 18 and 90 years old. Sentence 0 states the patient is 34 years old. This is direct evidence that the patient meets the age requirement. A good patient note would not omit the age if it were true.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires at least 3 episodes of diarrhea per day or 200 mL of liquid stool. Sentence 3 mentions 'profuse watery diarrhea' and sentence 4 describes 'watery' stool. While 'profuse' suggests a large volume, the specific count of 3 times or volume of 200 mL is not explicitly stated. However, 'profuse' in the context of severe dehydration (low BP, low CO2, dry mucosa) strongly implies significant volume and frequency. It is unlikely a good note would omit such a critical symptom description if it were true. Thus, we infer the patient meets this criterion.\",\n    [3, 4],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires a positive test for Clostridium difficile. Sentence 8 states 'V. cholerae was seen in dark-field microscopy'. This indicates the patient has a Cholera infection, not Clostridium difficile. There is no mention of C. difficile testing results. A good patient note would likely mention a positive C. difficile test if the patient had it, especially given the trial's focus. Since the note explicitly mentions V. cholerae and does not mention C. difficile, we assume the patient does not meet this criterion.\",\n    [8],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion applies only if the patient is female. Sentence 0 identifies the patient as a 'man'. Therefore, this criterion is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1050,
+    "prompt_eval_duration": 461973000,
+    "total_duration": 10129655100
+  },
+  "request_id": "trec-202152__NCT01598311__inc"
+}

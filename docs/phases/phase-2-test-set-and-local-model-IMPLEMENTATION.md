@@ -417,7 +417,10 @@ passed**, and step 5's bake-off is the head-to-head. `benchmark/export/record.md
   calls again with thinking on (`num_predict` 8,192), timed. The thinking-on replies are kept and used for nothing.
 - **The choice (D5):** written before the runs. **Qwen3.5-4B, unless it does not fit fully on the card at the final
   context, or another candidate that does fit fully parses in full on at least 3 more of the 21 calls.** His choice
-  either way, recorded beside the measurements. If another model is chosen, §8 runs again for it.
+  either way, recorded beside the measurements. If another model is chosen, §8 runs again for it. **[Decided
+  2026-12-09 ~7:43 PM (his, as the rule gives): Qwen3.5-4B.** It fits fully and parses 18 of 21 in full; `gemma4:e4b`
+  parses 20 (2 more, under the rule's 3, and its fit cannot be confirmed); `qwen3:8b` does not fit (54%). §14a, step
+  5.]**
 - **Valid output at all:** if no candidate produces NIH's format on most calls, `planning/07` §5's output-format row is
   reopened for every arm before the tag (scope, "not in this phase"); this phase stops and brings it to him.
 
@@ -506,7 +509,7 @@ a short check; his answers, and Q2 of the local-inference check revisited (KNOWN
 | 3b **[done 2026-12-09 ~2:37 PM: filled by Opus (amended, his); the heading-span policy DECIDED (his), as recommended]** | **His read of every row outside A, and of the sample of 100** *(amended: Opus fills every answer; he decides the disagreements)* | Opus; him | C4 |
 | 3c **[done 2026-12-09 ~3:10 PM; reviewed by Opus ~3:30 PM, fixes ~3:45 PM]** | `alignment-v1.jsonl`, `exclusions-v2.toml`, `instrument/alignment.py`, `score.py` on v2, `make score` | Sonnet; Opus reviews | C4 |
 | 4 **[done 2026-12-09 ~5:41 PM: passed, his call; about 21 minutes]** | **The export session** (§8), with him for the `.wslconfig` line if it is needed | Opus, him | C5 |
-| 5 | `request_body` options (D3), `pick-bakeoff`, `local --settings --calls`, the bake-off runs, the summary; **his choice** | Sonnet (code), Opus (runs); him | C6 |
+| 5 **[done 2026-12-09 ~7:43 PM: code by Sonnet, reviewed by Opus; runs by Opus; D5 DECIDED (his): Qwen3.5-4B]** | `request_body` options (D3), `pick-bakeoff`, `local --settings --calls`, the bake-off runs, the summary; **his choice** | Sonnet (code), Opus (runs); him | C6 |
 | 6 | The tokenizer and `testset/tokens.py`, the calibration, the sizes, `measure-ollama` again, the truncation proof; **`count-tokens` in his terminal**; the `03` patch | Sonnet (code), Opus (runs); him (the counts) | C7 |
 | 7 | `docs/quantization-explained.md`, version `0.2.0`, `ROADMAP.md`, `KNOWN-GAPS.md`, the DoD audit | Opus | C7 |
 
@@ -732,6 +735,55 @@ brief:
 - **For step 5 and §12:** label agreement between the copies on the two calls is 0 of 3 and 5 of 11: different
   layouts and quantizer choices make different numbers, and at temperature 0 one early token changes a reply. The
   bake-off's 20 calls give the reported figure. §12's explainer gains the layout point.
+
+**Step 5, the bake-off, 2026-12-09 (code by Sonnet, reviewed by Opus; runs by Opus; his choice).**
+- **The code** (C6, `44d7b7a`): D3's options in every Ollama request (`instrument/request_body.py`; `make score`
+  re-run, one hash line per result file); `OllamaSettings` gains the four, none defaulted, and Phase 1's pins load as
+  `PhaseOneOllamaSettings` (both models forbid extra keys, so neither shape can be read as the other; a Phase 1 folder
+  cannot be resumed); `OllamaProvenance` gains the four and `/api/ps`'s two sizes, read after each answered call and
+  before the reply is saved (so a call's `seconds` includes that read, milliseconds); `pick-bakeoff`; `local
+  --settings --calls bakeoff --first --model --think --num-predict --presence-penalty`; `bakeoff-summary` with
+  `--compare`. **Opus's review:** Sonnet had added an exception to the architecture rule that no run/ module names the
+  test set's folder (my prompt asked it to read 29 from `testset-v1.toml`); the exception is gone, 29 is a literal in
+  `run/cli.py`, and a test checks it against the record. **His call, ~6:16 PM: the draw redrawn** with every call at
+  or below 29 criteria (§9's second patch; the first draw's 36-criteria call no model saw).
+- **`bakeoff.toml`:** patients `trec-202142`, `trec-202152`, `trec-202158`, `trec-202172`; 21 calls, 136 criteria;
+  the largest seeded call 21; the fixed call `trec-202111__NCT00625846__exc` (29), last.
+- **The runs** (Ollama 0.40.21; `num_ctx` 16,384, `num_predict` 4,096, seed 20261209, temperature 0, D3's options,
+  thinking off), one folder each under `benchmark/runs/dev/`, `bakeoff-summary`'s figures:
+
+| Run | Model (digest) | Parsed in full | Criteria by status | s per call, median (largest) | s per criterion | GPU share | Wall time |
+|---|---|---|---|---|---|---|---|
+| `bakeoff-qwen35-4b` | `qwen3.5:4b` (`96f38c742e0a`) | 18 of 21 | ok 129; missing 5; invalid label 1; unparseable 1 | 10.3 (46.7) | 2.00 | 100% (3.55 GB) | 4.5 min |
+| `bakeoff-gemma4-e4b` | `gemma4:e4b` (`dc35e8d9c606`) | 20 of 21 | ok 107; unparseable 29 (the fixed call) | 4.0 (21.1) | 0.85 | not confirmed (below) | 2.5 min |
+| `bakeoff-qwen3-8b` | `qwen3:8b` (`500a1f067a9f`) | 18 of 21 | ok 129; missing 7 | 37.9 (221.2) | 7.75 | 54.1% | 17 min |
+| `bakeoff-export` | `nc-qwen3.5-4b-base` (`2270a565fa0d`) | 19 of 21 | ok 130; unparseable 6 | 14.8 (93.0) | 3.19 | 100% (3.42 GB) | 7 min |
+| `bakeoff-qwen35-4b-pp15` | `qwen3.5:4b`, `presence_penalty` 1.5 | 18 of 21 | ok 130; missing 1; invalid label 4; unparseable 1 | 15.4 (51.5) | 2.65 | 100% | about 6 min |
+
+- **Thinking on, for the methods page only** (the first 3 calls, `num_predict` 8,192; `bakeoff-think-*`):
+  `qwen3.5:4b` 2 of 3 in full, median 165 s per call, one reply cut off at 8,192 (5,781 tokens on a 1-criterion call
+  in another); `gemma4:e4b` 3 of 3, median 12 s; `qwen3:8b` 2 of 3, median 90 s. `eval_count` includes the thinking.
+- **The export's check (§8.1 step 5): passes**, 19 in full against the library copy's 18 over the 21 calls both
+  answered. **Label agreement between the two copies: 60 of 124** criteria both parsed (for the methods page, not a
+  score). The prompts are equal token for token on all 21 calls (`prompt_eval_count`), and the runner, template and
+  architecture metadata are the same; the replies part within the first few characters on most calls. The largest
+  disagreement is the library's "not enough information" against the export's "not excluded" (36). Read as step 4
+  did: two Q4_K_M files of different layout and quantizer choices are different numbers, and a 4B model's labels at
+  4 bits are fragile to them. Both local arms come through the export path, so they share it; it adds noise to their
+  paired difference, not bias. **Not run, offered:** the export's bf16 file on the same 21 calls, which would show
+  whether either 4-bit copy sits nearer the full-precision model.
+- **`/api/ps` cannot measure `gemma4:e4b`:** it reports its size as 256,072,744 bytes against a 6.6 GB file
+  (`nvidia-smi` showed 3.7 GB in use), so the summary's "fits fully" for it is wrong. The likely reason is that
+  Gemma's E models keep their per-layer embeddings off the GPU and Ollama does not count them; not checked further,
+  since D5 did not turn on it.
+- **D5, his call, ~7:43 PM: Qwen3.5-4B**, as the rule written before the runs gives (§9).
+- **Open for step 6, D6:** §10.1's `num_predict` takes "the largest visible reply tokens per criterion". On the
+  chosen model that is 581 (the export: 1,566), from a 1-criterion call that did not parse, where a reply's fixed
+  length falls on one criterion; × 29 × 1.5 it gives over 25,000 tokens. The rule is reconsidered at step 6, before
+  any size is fixed.
+- **A test fixed in review:** the real-file test of every committed run folder assumed all were Phase 1's shape, so
+  the first D3 folders failed it; it now names Phase 1's five and checks every later folder for D3's four.
+  **`make check`: 2,219 before step 5, 2,323 after** (with the eight bake-off folders).
 
 ## 15. Decisions for him
 

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base:latest",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 8950900,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3419469250,
+      "size_vram_bytes": 3419469250,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3f44e7e4873dce3df9e0fe1f4a32bd1df965ef2c96d502cb57be438d19dfbc70",
+    "requested_model": "nc-qwen3.5-4b-base:latest",
+    "seconds": 6.611967840995931,
+    "started_utc": "2026-12-10T01:06:00Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:06:06.0562689Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 199,
+    "eval_duration": 5322567000,
+    "load_duration": 8950900,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion specifies a maximum 48-hour history of abdominal pain. The patient note states the pain started four days ago (Sentence 0). Four days exceeds the 48-hour limit. There is no ambiguity or missing information regarding the duration.\",\n        [0],\n        \"not included\"\n    ],\n    \"1\": [\n        \"The criterion requires a diagnosis of acute appendicitis based on clinical, laboratory, and/or radiologic criteria. The patient note provides evidence: tenderness and guarding on palpation (Sentence 2), elevated WBC with neutrophils (Sentence 3), and a CT scan showing acute perforated appendicitis (Sentence 4). This constitutes a diagnosis based on clinical, laboratory, and radiologic criteria. There is no missing information.\",\n        [2, 3, 4],\n        \"included\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base:latest",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1134,
+    "prompt_eval_duration": 790606000,
+    "total_duration": 6217670700
+  },
+  "request_id": "trec-202158__NCT01697059__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base:latest",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 19799200,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3419469250,
+      "size_vram_bytes": 3419469250,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "52b6fe3c30d5c3537e9b6f11bd201d3c01c1a223a18655ee756e1b45a8e83ad8",
+    "requested_model": "nc-qwen3.5-4b-base:latest",
+    "seconds": 7.053372381000372,
+    "started_utc": "2026-12-10T01:03:15Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:03:22.4851407Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 222,
+    "eval_duration": 5918965000,
+    "load_duration": 19799200,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The patient note explicitly states in sentence 0 that the patient is '32+ 6 weeks of gestational age' and presents to an OB clinic. This directly confirms she is pregnant. Therefore, the exclusion criterion 'Not pregnant' is not applicable to her.\",\n        [0],\n        \"not applicable\"\n    ],\n    \"1\": [\n        \"The patient note states in sentence 12 that she is a 'social alcohol consumer' with a 'negative history of smoking or drug use'. There is no mention of opioid use, dependence, or history of opioid maintenance. While the note does not explicitly state she has never used opioids, the explicit mention of negative drug use history suggests no opioid dependence. However, without explicit confirmation of zero opioid exposure, there is a slight possibility of missing information, but based on the principle of assuming negative facts if not mentioned, she likely does not meet the exclusion criterion.\",\n        [12],\n        \"not excluded\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base:latest",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 983,
+    "prompt_eval_duration": 650720000,
+    "total_duration": 6630995500
+  },
+  "request_id": "trec-202142__NCT03028883__exc"
+}

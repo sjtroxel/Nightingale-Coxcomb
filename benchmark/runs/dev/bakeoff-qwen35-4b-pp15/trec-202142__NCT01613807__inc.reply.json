@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11331600,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 1.5,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2a47539a2d6920e61678492a70ef41a4d2ad45048dac17202117a9b002f76db7",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 5.864627625000139,
+    "started_utc": "2026-12-10T01:11:03Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:11:08.7580682Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 273,
+    "eval_duration": 5214027000,
+    "load_duration": 11331600,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion requires the patient to be pregnant and at least 13 weeks gestation. The patient note states she is at 32+6 weeks of gestational age (Sentence 0), which satisfies the pregnancy status and the gestational age requirement (>13 weeks).\",\n        [0],\n        \"included\"\n    ],\n    \"1\": [\n        \"The criterion requires a diagnosis of gestational diabetes mellitus. The patient note mentions proteinuria, hypertension, and fatigue but does not explicitly state a diagnosis of Gestational Diabetes Mellitus (GDM) or provide blood glucose levels indicative of GDM. While she has risk factors (HTN family history), the absence of explicit diagnostic data means we cannot confirm the diagnosis.\",\n        [],\n        \"not enough information\"\n    ],\n    \"2\": [\n        \"The criterion requires failure of diet therapy. The patient note mentions she is taking prenatal vitamins and getting weight normally, but it does not mention any dietary restrictions, attempts at diet therapy, or a specific diagnosis of GDM that would necessitate such therapy. Without evidence of prior failed diet therapy for GDM, this criterion cannot be confirmed.\",\n        [],\n        \"not enough information\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 492,
+    "prompt_eval_count": 1019,
+    "prompt_eval_duration": 284036000,
+    "total_duration": 5515771200
+  },
+  "request_id": "trec-202142__NCT01613807__inc"
+}

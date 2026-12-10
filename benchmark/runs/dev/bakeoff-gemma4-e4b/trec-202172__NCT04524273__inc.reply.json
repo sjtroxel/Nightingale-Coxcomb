@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "gemma4:e4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10219900,
+      "model_digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 256072744,
+      "size_vram_bytes": 256072744,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "131ae30257987c03b087a057d6fbcd45f7eaa943b95acb9b7d08185bee975955",
+    "requested_model": "gemma4:e4b",
+    "seconds": 7.903387050995661,
+    "started_utc": "2026-12-10T00:44:16Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:44:23.8118237Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 630,
+    "eval_duration": 7114111000,
+    "load_duration": 10219900,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The patient was recently diagnosed with myasthenia gravis, class IIa, and the note states she had a positive anti-AChR antibody test (Sentence 2). Therefore, she meets this criterion.\",\n    [2],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient was diagnosed with myasthenia gravis, class IIa (Sentence 0). The criterion requires Class II, III, or IV. Since IIa is a subtype of Class II, she meets this criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note does not mention the MGFA Clinical Classification score or the distribution of symptoms related to non-ocular items. This information is not present.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient note does not mention the QMG score. This information is not present.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient is currently on 'acetylcholinesterase inhibitor treatment combined with immunosuppressants' (Sentence 3). This does not specify that she is on 'Corticosteroids only' as required by this criterion.\",\n    [3],\n    \"not included\"\n  ],\n  \"5\": [\n    \"The patient is on 'acetylcholinesterase inhibitor treatment combined with immunosuppressants' (Sentence 3). This does not meet the requirement of being on 'Corticosteroids only'.\",\n    [3],\n    \"not included\"\n  ],\n  \"6\": [\n    \"The patient is on 'acetylcholinesterase inhibitor treatment combined with immunosuppressants' (Sentence 3). This does not specify that she is on 'one allowed non-steroidal IST' with the required duration of use. The current treatment includes an acetylcholinesterase inhibitor, which is not listed as an allowed IST.\",\n    [3],\n    \"not included\"\n  ],\n  \"7\": [\n    \"The patient is on 'acetylcholinesterase inhibitor treatment combined with immunosuppressants' (Sentence 3). This does not confirm the required combination of (1) corticosteroids and (2) an allowed non-steroidal IST with the specified duration of use. The current treatment includes an acetylcholinesterase inhibitor, which is not listed as an allowed IST.\",\n    [3],\n    \"not included\"\n  ],\n  \"8\": [\n    \"The patient is on 'acetylcholinesterase inhibitor treatment combined with immunosuppressants' (Sentence 3). The allowed ISTs are azathioprine, mycophenolate mofetil, and mycophenolic acid. The note does not confirm if the immunosuppressants she is on are among the allowed ISTs.\",\n    [3],\n    \"not enough information\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "gemma4:e4b",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 1056,
+    "prompt_eval_duration": 287217000,
+    "total_duration": 7439253600
+  },
+  "request_id": "trec-202172__NCT04524273__inc"
+}

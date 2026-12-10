@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3:8b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 12073200,
+      "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 7837287709,
+      "size_vram_bytes": 4243566100,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "89391cf34101f885a4a875b20ca9e5315b28423c92c99f763c1dfa39841555e6",
+    "requested_model": "qwen3:8b",
+    "seconds": 40.31908428600582,
+    "started_utc": "2026-12-10T00:56:36Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:57:14.6492934Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 383,
+    "eval_duration": 37118725000,
+    "load_duration": 12073200,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The inclusion criterion specifies that the patient must be male or female with MG and age greater than 18 and less than 65 years. The patient is a 16-year-old girl, which does not meet the age requirement. Therefore, this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The inclusion criterion requires that the onset of generalized MG be within the last 5 years. The patient note states that the patient is a 16-year-old girl recently diagnosed with myasthenia gravis, class IIa. The term 'recently diagnosed' suggests that the onset is within the last 5 years. However, the note does not explicitly state the exact time of onset. If the criterion is true, it is possible that a good patient note might miss such information. Therefore, there is not enough information.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The inclusion criterion requires a positive serum anti-acetylcholine receptor binding antibodies (AchRAb) test with levels of 0.50-0.99 nmol/L acceptable if there is another confirmatory test for MG. The patient note states that the patient had a positive anti-AChR antibody test. This directly satisfies the criterion. Therefore, the patient is included.\",\n    [2],\n    \"included\"\n  ],\n  \"3\": [\n    \"The inclusion criterion requires MGFA class II-IV at entry. The patient note states that the patient is a 16-year-old girl recently diagnosed with myasthenia gravis, class IIa. The MGFA class IIa falls within the range of class II-IV specified in the criterion. Therefore, the patient is included.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3:8b",
+    "prompt_eval_cached_count": 720,
+    "prompt_eval_count": 1000,
+    "prompt_eval_duration": 618188000,
+    "total_duration": 37941899300
+  },
+  "request_id": "trec-202172__NCT00294658__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "gemma4:e4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 13329300,
+      "model_digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 256072744,
+      "size_vram_bytes": 256072744,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2b7adee269c37ff2851ade09e72c0b0004f9243e71e201203567972f184088a1",
+    "requested_model": "gemma4:e4b",
+    "seconds": 21.13908504000574,
+    "started_utc": "2026-12-10T00:44:50Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:45:09.4942796Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1571,
+    "eval_duration": 19113101000,
+    "load_duration": 13329300,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The criterion specifies a limit on the number of prior therapeutic regimens for Anaplastic, differentiated, or medullary cancer. The patient has metastatic papillary thyroid cancer, which is a differentiated cancer, but the note does not specify the number of prior regimens. The note mentions s/p XRT, s/p neck mass resection, s/p RAI ablation, and s/p hernia repair/tonsillectomy, but these are not clearly defined as 'therapeutic regimens' in the context of the exclusion criterion for advanced thyroid cancer types. There is no direct evidence of the total number of prior therapeutic regimens.\",\n    [\n      ]\n    ],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"This criterion is a note for the PI and does not apply to patient eligibility assessment based on the note content.\",\n    [],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The patient's cancer is metastatic papillary thyroid cancer, which is a differentiated cancer. The note indicates the cancer is metastatic to lymph nodes and adrenal glands (Sentence 1). The criterion excludes 'Disease that is measurable by physical examination only'. Since the cancer is metastatic to lymph nodes and adrenal glands, it is measurable beyond physical examination.\",\n    [\n      1\n    ],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"This is a header for the following criteria and does not apply to patient eligibility assessment.\",\n    [],\n    \"not applicable\"\n  ],\n  \"4\": [\n    \"The patient has undergone XRT (radiation therapy) (Sentence 0 and Sentence 1). The note states s/p XRT 19 sessions (Sentence 0). It does not specify when this XRT was administered relative to the registration date, so we cannot determine if it was <= 4 weeks prior.\",\n    [\n      0,\n      1\n    ],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The patient has undergone neck mass resection (Sentence 1). The note does not specify when this major surgery occurred relative to the registration date, so we cannot determine if it was <= 4 weeks prior.\",\n    [\n      1\n    ],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"There is no information in the patient note regarding radiotherapy to >= 25% of bone marrow.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"There is no mention of concurrent therapy with octreotide in the patient note.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"There is no mention of any other ongoing investigational agents the patient is receiving.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"There is no information in the patient note regarding a history of allergic reactions to compounds similar to pazopanib or other study agents.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"There is no information in the patient note regarding proteinuria levels.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"There is no information in the patient note regarding QTc interval prolongation or other significant ECG abnormalities.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"There is no information in the patient note regarding the patient receiving CYP interactive concomitant medications.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient presented with worsening dysphagia for solids and poor oral intake (Sentence 0). This suggests a potential impairment in swallowing/retaining oral medication. However, the note does not confirm this condition meets the specific criteria (e.g., inability to swallow/retain oral medication) or if it is due to a condition that would impair absorption.\",\n    [\n      0\n    ],\n    \"not enough information\"\n  ],\n  \"14\": [\n    \"This is a header for the following criteria and does not apply to patient eligibility assessment.\",\n    [],\n    \"not applicable\"\n  ],\n  \"15\": [\n    \"There is no mention of a serious or non-healing wound, ulcer, or bone fracture in the patient note.\",\n    [],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"There is no mention of a history of abdominal fistula, GI perforation, active diverticulitis, intra-abdominal abscess, or GI tract bleeding within the last 28 days.\",\n    [],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"There is no mention of a history of cerebrovascular accident (CVA) within the last 6 months.\",\n    [],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"There is no mention of a history of myocardial infarction, cardiac arrhythmia, unstable angina, cardiac angioplasty, or stenting within the last 12 weeks.\",\n    [],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"There is no mention of a history of venous thrombosis in the last 12 weeks.\",\n    [],\n    \"not excluded\"\n  ],\n  \"20\": [\n    \"There is no information in the patient note regarding NYHA functional classification for heart failure.\",\n    [],\n    \"not excluded\"\n  ],\n  \"21\": [\n    \"There is no mention of a history of bleeding disorder or coagulation abnormality in the patient note.\",\n    [],\n    \"not excluded\"\n  ],\n  \"22\": [\n    \"There is no mention of poorly controlled depression, anxiety disorder, or recent suicidal ideation.\",\n    [],\n    \"not excluded\"\n  ],\n  \"23\": [\n    \"There is no mention of known active and/or untreated brain metastases in the patient note.\",\n    [],\n    \"not excluded\"\n  ],\n  \"24\": [\n    \"The patient presents with lethargy and poor oral intake, which could potentially be related to an underlying illness, but there is no explicit mention of an 'uncontrolled intercurrent illness' or psychiatric/social situation that would reasonably limit compliance.\",\n    [\n      0\n    ],\n    \"not excluded\"\n  ],\n  \"25\": [\n    \"The patient's gender is male (M) (Sentence 0), so the criterion regarding pregnant women does not apply.\",\n    [\n      0\n    ],\n    \"not applicable\"\n  ],\n  \"26\": [\n    \"There is no information in the patient note regarding HIV status or antiretroviral therapy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"27\": [\n    \"There is no mention of receiving medications or substances known to affect the pharmacokinetics of pazopanib.\",\n    [],\n    \"not excluded\"\n  ],\n  \"28\": [\n    \"There is no mention of receiving concomitant medications associated with a risk of QTc prolongation or Torsades de Pointes.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "gemma4:e4b",
+    "prompt_eval_cached_count": 448,
+    "prompt_eval_count": 2188,
+    "prompt_eval_duration": 703609000,
+    "total_duration": 19885704400
+  },
+  "request_id": "trec-202111__NCT00625846__exc"
+}

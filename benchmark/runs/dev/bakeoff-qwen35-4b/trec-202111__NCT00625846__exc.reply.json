@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 15626700,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "270e868f94ca979eab2bf2fb6494afeceb944c2d3ef8322a4cf483d5f8d0b5d3",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 46.74733735299378,
+    "started_utc": "2026-12-10T00:41:49Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:42:32.2994683Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1794,
+    "eval_duration": 42669527000,
+    "load_duration": 15626700,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion excludes patients with > 2 prior therapeutic regimens. The patient note states 's/p XRT 19 sessions' and 's/p RAI ablation'. This counts as at least 2 prior regimens (Radiation and Radioactive Iodine). The note does not mention a third regimen. Therefore, the patient meets the exclusion criterion.\",\n        [0, 1],\n        \"excluded\"\n    ],\n    \"1\": [\n        \"The criterion requires contacting the PI for uncertainty regarding prior therapies. The patient has clear evidence of prior therapies (XRT and RAI) in the note, so there is no uncertainty requiring PI contact based on the provided text.\",\n        [],\n        \"not applicable\"\n    ],\n    \"2\": [\n        \"The criterion excludes disease measurable by physical exam only. The patient has metastatic cancer with lymph node and adrenal involvement, which is generally measurable by imaging, not just physical exam. The note mentions 'right neck mass' but also 'Metastatic to lymph nodes and adrenal glands', implying imaging was used. Thus, the disease is not measurable by physical exam only.\",\n        [0, 1],\n        \"not excluded\"\n    ],\n    \"3\": [\n        \"This is a general header for specific exclusion criteria listed below (4-28). It does not contain specific information to evaluate independently.\",\n        [],\n        \"not applicable\"\n    ],\n    \"4\": [\n        \"The criterion excludes patients who received radiotherapy within 4 weeks prior to registration. The patient note states 's/p XRT 19 sessions' but does not specify the timing relative to registration. Without knowing if the XRT was within 4 weeks, we cannot determine eligibility.\",\n        [0],\n        \"not enough information\"\n    ],\n    \"5\": [\n        \"The criterion excludes patients who had major surgery within 4 weeks prior to registration. The patient note mentions 's/p neck mass resection', 's/p hernia repair', and 's/p tonsillectomy'. However, the timing of these surgeries relative to registration is not provided.\",\n        [0, 1],\n        \"not enough information\"\n    ],\n    \"6\": [\n        \"The criterion excludes patients with radiotherapy to >= 25% of bone marrow. The patient received XRT to the neck. There is no information about the extent of bone marrow irradiation.\",\n        [0],\n        \"not enough information\"\n    ],\n    \"7\": [\n        \"The criterion excludes patients on octreotide unless tumor progression is demonstrated. There is no mention of octreotide use in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"8\": [\n        \"The criterion excludes patients on ongoing investigational agents. There is no mention of other investigational agents in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"9\": [\n        \"The criterion excludes patients with allergic reactions to pazopanib or similar agents. There is no mention of allergies in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"10\": [\n        \"The criterion excludes patients with > +1 proteinuria. There is no mention of urine assessments or proteinuria in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"11\": [\n        \"The criterion excludes patients with QTc >= 480 msecs or significant ECG abnormalities. There is no mention of ECG results in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"12\": [\n        \"The criterion excludes patients on CYP interactive medications. There is no mention of concomitant medications in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"13\": [\n        \"The criterion excludes patients unable to swallow/retain oral medication due to GI disease or prior surgery affecting absorption. The patient has 'worsening dysphagia for solids' and 'poor oral intake', which suggests an inability to take oral medication effectively. This meets the exclusion criterion.\",\n        [0],\n        \"excluded\"\n    ],\n    \"14\": [\n        \"This is a general header for specific conditions listed below (15-28). It does not contain specific information to evaluate independently.\",\n        [],\n        \"not applicable\"\n    ],\n    \"15\": [\n        \"The criterion excludes patients with serious wounds, ulcers, or bone fractures. There is no mention of such conditions in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"16\": [\n        \"The criterion excludes patients with GI bleeding or perforation within 28 days. There is no mention of such conditions in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"17\": [\n        \"The criterion excludes patients with CVA within 6 months. There is no mention of CVA in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"18\": [\n        \"The criterion excludes patients with MI, arrhythmia, etc. within 12 weeks. There is no mention of cardiac history in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"19\": [\n        \"The criterion excludes patients with venous thrombosis within 12 weeks. There is no mention of thrombosis in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"20\": [\n        \"The criterion excludes Class III/IV heart failure. The patient note mentions 'lethargy' but does not specify heart failure status. However, lethargy alone does not confirm Class III/IV HF.\",\n        [0],\n        \"not enough information\"\n    ],\n    \"21\": [\n        \"The criterion excludes patients with bleeding disorders. The patient note mentions 'high bleed risk' due to tumor proximity, but this is not a bleeding disorder like hemophilia. There is no mention of a bleeding disorder.\",\n        [0, 1],\n        \"not enough information\"\n    ],\n    \"22\": [\n        \"The criterion excludes patients with poor depression/anxiety or recent suicidal ideation. There is no mention of psychiatric history in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"23\": [\n        \"The criterion excludes patients with active brain metastases requiring ongoing therapy. The patient note mentions metastases to lymph nodes and adrenal glands, but does not mention brain metastases.\",\n        [0, 1],\n        \"not enough information\"\n    ],\n    \"24\": [\n        \"The criterion excludes patients with uncontrolled intercurrent illness. The patient has 'worsening dysphagia', 'poor oral intake', and 'weight loss', which could be considered uncontrolled illness. However, the criterion specifies 'ongoing or active infection or psychiatric illness'. Dysphagia and weight loss are symptoms, not necessarily an infection or psychiatric illness. Without more context, it's unclear if this meets the specific exclusion criteria.\",\n        [0],\n        \"not enough information\"\n    ],\n    \"25\": [\n        \"The criterion excludes pregnant women. The patient is a 75-year-old male ('M'), so this criterion is not applicable.\",\n        [0],\n        \"not applicable\"\n    ],\n    \"26\": [\n        \"The criterion excludes HIV-positive patients on combination antiretroviral therapy. There is no mention of HIV status in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"27\": [\n        \"The criterion excludes patients on medications affecting GW786034 pharmacokinetics. There is no mention of such medications in the patient note.\",\n        [],\n        \"not enough information\"\n    ],\n    \"28\": [\n        \"The criterion excludes patients on medications associated with QTc prolongation. There is no mention of such medications in the patient note.\",\n        [],\n        \"not enough information\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 358,
+    "prompt_eval_count": 2304,
+    "prompt_eval_duration": 1192843000,
+    "total_duration": 43966530400
+  },
+  "request_id": "trec-202111__NCT00625846__exc"
+}

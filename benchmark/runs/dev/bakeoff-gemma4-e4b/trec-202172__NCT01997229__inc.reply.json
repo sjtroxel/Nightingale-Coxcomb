@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "gemma4:e4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 15176100,
+      "model_digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 256072744,
+      "size_vram_bytes": 256072744,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5e4c6644b4610fc34b0318f43fd96c9ed02c974d5710877408a49dc5c40a4ee5",
+    "requested_model": "gemma4:e4b",
+    "seconds": 8.793830208000145,
+    "started_utc": "2026-12-10T00:44:32Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:44:41.2537317Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 690,
+    "eval_duration": 7980533000,
+    "load_duration": 15176100,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The patient is a 16-year-old girl. The criterion requires patients to be $\\\\ge$18 years old. The patient does not meet this age requirement.\",\n    [\n      0\n    ],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient was recently diagnosed with myasthenia gravis (MG) (Sentence 0). This confirms a diagnosis of MG.\",\n    [\n      0\n    ],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient had a positive anti-AChR antibody test (Sentence 2). This directly meets the criterion.\",\n    [\n      2\n    ],\n    \"included\"\n  ],\n  \"3\": [\n    \"This criterion requires one of several conditions (4, 5, or 6) to be met. The patient's note provides evidence for criterion 4.\",\n    [\n      2\n    ],\n    \"included\"\n  ],\n  \"4\": [\n    \"The patient's SFEMG was positive (Sentence 2). This directly meets the criterion.\",\n    [\n      2\n    ],\n    \"included\"\n  ],\n  \"5\": [\n    \"There is no mention of a positive anticholinesterase test (e.g., edrophonium chloride test) in the patient note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The patient is currently on acetylcholinesterase inhibitor treatment (Sentence 3). However, the note does not state that she demonstrated improvement in MG signs on this treatment, only that she still has some symptoms (Sentence 4).\",\n    [\n      3,\n      4\n    ],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The patient was diagnosed with myasthenia gravis, class IIa (Sentence 0). This falls within the required range of Class II to IV.\",\n    [\n      0\n    ],\n    \"included\"\n  ],\n  \"8\": [\n    \"The MG-ADL total score is not mentioned in the patient note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient is currently on acetylcholinesterase inhibitor treatment combined with immunosuppressants (Sentence 3). The note does not state that she has failed treatment with at least two immunosuppressive agents, nor does it mention chronic plasma exchange or IVIg.\",\n    [\n      3\n    ],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"The patient is currently on immunosuppressants (Sentence 3). The note does not state that she has failed treatment with at least two immunosuppressive agents.\",\n    [\n      3\n    ],\n    \"not enough information\"\n  ],\n  \"11\": [\n    \"The patient is on immunosuppressants (Sentence 3). The note does not mention chronic plasma exchange or IVIg.\",\n    [\n      3\n    ],\n    \"not enough information\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "gemma4:e4b",
+    "prompt_eval_cached_count": 542,
+    "prompt_eval_count": 1047,
+    "prompt_eval_duration": 263706000,
+    "total_duration": 8268118500
+  },
+  "request_id": "trec-202172__NCT01997229__inc"
+}

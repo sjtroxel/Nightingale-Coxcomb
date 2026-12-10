@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base:latest",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11876300,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3419469250,
+      "size_vram_bytes": 3419469250,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1a6f7c442411b3a9f22801d632e8cc910dd696b4c6a8adb8e6803d4fdea171e1",
+    "requested_model": "nc-qwen3.5-4b-base:latest",
+    "seconds": 32.33037361800234,
+    "started_utc": "2026-12-10T01:03:59Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:04:29.5449599Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1102,
+    "eval_duration": 29646628000,
+    "load_duration": 11876300,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The patient note does not mention any other planned clinical trial participation. Since the criterion is about future plans and there is no evidence of such plans, we assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"1\": [\n        \"The patient note does not mention neutropenia, graft versus host disease, or severe immunocompromise. These are specific medical conditions that would be explicitly noted in a patient note if present. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"2\": [\n        \"The patient note indicates this is the first episode of diarrhea (since yesterday) and does not mention more than one episode of CDI. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"3\": [\n        \"The patient note does not mention ICU admission. Since ICU admission is a significant event, it would likely be noted in the patient note if it occurred. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"4\": [\n        \"The patient note describes ongoing diarrhea but does not mention hemorrhagic colitis or diarrhea unresponsive to oral vancomycin. The patient is currently being evaluated, so we assume the diarrhea is responsive to treatment or not severe enough to be unresponsive. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"5\": [\n        \"The patient note does not mention any reason why the patient would be unable to tolerate the fecal transplantation procedure. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"6\": [\n        \"The patient note does not mention any hypersensitivity or intolerance to oral vancomycin. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"7\": [\n        \"The patient note does not mention any underlying chronic gastrointestinal diseases that cause diarrhea. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"8\": [\n        \"The patient note does not mention inflammatory bowel disease. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"9\": [\n        \"The patient note does not mention short gut syndrome. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"10\": [\n        \"The patient note does not mention severe motility disorders. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"11\": [\n        \"The patient note does not mention severe diverticular disease. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"12\": [\n        \"The patient note does not mention other chronic diarrhea NYD. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"13\": [\n        \"The patient note does not mention an inability to record the frequency of bowel movements. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"14\": [\n        \"The patient note does not mention the use of any investigational medication. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"15\": [\n        \"The patient note does not mention any planned therapy in the next 120 days that may cause diarrhea. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"16\": [\n        \"The patient note does not mention any planned surgery requiring perioperative antibiotics within 120 days. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"17\": [\n        \"The patient note states the patient is a 34-year-old man, so the patient is not pregnant. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"18\": [\n        \"The patient note does not mention the regular use of medications that affect bowel motility. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"19\": [\n        \"The patient note does not mention any serious bleeding disorder, anticoagulant use, or serious platelet disorder. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"20\": [\n        \"The patient note does not mention any condition that would pose a health risk to the subject. We assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base:latest",
+    "prompt_eval_cached_count": 474,
+    "prompt_eval_count": 1389,
+    "prompt_eval_duration": 674214000,
+    "total_duration": 30418699500
+  },
+  "request_id": "trec-202152__NCT01226992__exc"
+}

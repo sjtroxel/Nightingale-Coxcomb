@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 16878500,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 1.5,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "eb34651e6a65af3c9cc49a3454a5292ea6bfcd95fb1dc4802b608af18042999b",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 19.84777688900067,
+    "started_utc": "2026-12-10T01:14:41Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T01:14:59.4273532Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 665,
+    "eval_duration": 18177745000,
+    "load_duration": 16878500,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion specifies a history of chronic degenerative, psychiatric, or neurologic disorder other than MG that can produce weakness or fatigue. The patient note mentions she has myasthenia gravis (MG) and is on treatment for it, but does not mention any other such disorders. Her physical exam and lab studies are noted as not remarkable for abnormalities. There is no direct evidence of another qualifying disorder.\",\n        [0, 1, 2, 3, 4, 5, 6, 7, 8],\n        \"not excluded\"\n    ],\n    \"1\": [\n        \"The criterion excludes patients aged 14 years or younger. The patient note explicitly states the patient is a 16-year-old girl.\",\n        [0],\n        \"not excluded\"\n    ],\n    \"2\": [\n        \"The criterion excludes patients with severe anxiety, depression, or schizophrenia. The patient note does not mention any psychiatric symptoms or history of these conditions. Her physical exam and lab studies are not remarkable for abnormalities, which implies no obvious signs of such severe mental health issues.\",\n        [0, 1, 2, 3, 4, 5, 6, 7, 8],\n        \"not excluded\"\n    ],\n    \"3\": [\n        \"The criterion excludes patients with cognitive impairment or an MMSE score ≤24. The patient note does not provide information about her cognitive status or MMSE score. However, she is a 16-year-old girl who will provide informed consent and comply with the trial protocol without practical issues, suggesting she has sufficient cognitive capacity to understand and participate in the study.\",\n        [0, 1, 2, 3, 4, 5, 6, 7, 8],\n        \"not excluded\"\n    ],\n    \"4\": [\n        \"The criterion excludes patients with severe systemic illness with a life expectancy less than 4 years. The patient note states her physical exam and lab studies are not remarkable for any other abnormalities, and she is on treatment for MG without mention of other severe illnesses. There is no evidence suggesting a life expectancy less than 4 years.\",\n        [0, 1, 2, 3, 4, 5, 6, 7, 8],\n        \"not excluded\"\n    ],\n    \"5\": [\n        \"The criterion excludes patients unwilling to consent for collection of biological samples. The patient note states she will provide informed consent and comply with the trial protocol without any practical issues.\",\n        [0, 1, 2, 3, 4, 5, 6, 7, 8],\n        \"not excluded\"\n    ],\n    \"6\": [\n        \"The criterion excludes patients unable to provide informed consent. The patient note explicitly states she will provide informed consent.\",\n        [0, 1, 2, 3, 4, 5, 6, 7, 8],\n        \"not excluded\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 474,
+    "prompt_eval_count": 974,
+    "prompt_eval_duration": 397664000,
+    "total_duration": 18693645800
+  },
+  "request_id": "trec-202172__NCT04101578__exc"
+}

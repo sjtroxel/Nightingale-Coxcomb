@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "gemma4:e4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 13049500,
+      "model_digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 256072744,
+      "size_vram_bytes": 256072744,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "399e8436b2e5d30a7b6a1ae2ab401e2cca2be747aec48dd9597477f7b9d5f5f9",
+    "requested_model": "gemma4:e4b",
+    "seconds": 2.1855125079964637,
+    "started_utc": "2026-12-10T00:43:59Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:44:02.2408774Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 142,
+    "eval_duration": 1653667000,
+    "load_duration": 13049500,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The criterion has two parts. Part 1: Patients who are not scheduled to undergo the procedure of SILA. The patient note states he is a candidate for emergent laparoscopic appendectomy (Sentence 6), which aligns with the procedure type. Part 2: Patients with allergies to local anesthetics. The patient note does not mention any allergies. Since the patient is scheduled for the procedure, the first part is not met. For the second part, there is no evidence of allergies, so we assume he does not have them.\",\n    [\n      6\n    ],\n    \"not excluded\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "gemma4:e4b",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 858,
+    "prompt_eval_duration": 355927000,
+    "total_duration": 2054744300
+  },
+  "request_id": "trec-202158__NCT02352519__exc"
+}

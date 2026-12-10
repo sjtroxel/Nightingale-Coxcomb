@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 16686400,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a19423ccde15967974ac6e05f92d9523460008320b98bab1096db142ed37f752",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 6.766423929002485,
+    "started_utc": "2026-12-10T00:38:48Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:38:56.0989762Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 339,
+    "eval_duration": 6072016000,
+    "load_duration": 16686400,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a history of Clostridium difficile within the past 6 months. The patient note confirms a current diagnosis of V. cholerae infection with severe diarrhea but does not mention any prior episodes of Clostridium difficile. Since the absence of such history is not explicitly stated, we cannot confirm the patient has not met this criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion excludes subjects with chronic diseases like IBD or IBS causing diarrhea. The patient note describes acute symptoms (dizziness, diarrhea, abdominal pain) following a trip to Sudan, with a confirmed acute bacterial infection (V. cholerae). There is no mention of chronic conditions or long-term diarrhea patterns. Based on the acute nature of the presentation and lack of evidence for chronic disease, the patient does not meet this criterion.\",\n    [0, 2, 3, 4, 5, 6, 7, 8],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes subjects who have received therapy for Clostridium difficile prior to randomization. The patient note indicates a current infection with V. cholerae and does not mention any previous treatment for Clostridium difficile. Given the acute onset and lack of prior treatment history mentioned, it is reasonable to assume the patient has not received such therapy.\",\n    [0, 2, 3, 4, 5, 6, 7, 8],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 474,
+    "prompt_eval_count": 965,
+    "prompt_eval_duration": 261005000,
+    "total_duration": 6357204000
+  },
+  "request_id": "trec-202152__NCT00269399__exc"
+}

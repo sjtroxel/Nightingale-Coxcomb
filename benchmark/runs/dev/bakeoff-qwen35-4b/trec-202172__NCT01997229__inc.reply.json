@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 12404300,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e76990475021abb272642efd8f3a9087321643e0c373c77259726fba529186bb",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 14.25754603400128,
+    "started_utc": "2026-12-10T00:41:22Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:41:36.8693818Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 603,
+    "eval_duration": 12955753000,
+    "load_duration": 12404300,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires patients to be ≥18 years old. The patient note states the patient is a 16-year-old girl. Since the patient is under 18, she does not meet the age requirement.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The criterion requires a diagnosis of MG made by specific tests. The note mentions a positive anti-AChR antibody test and positive SFEMG, which supports the diagnosis, but the note does not explicitly state that the diagnosis was 'made by' these tests as a formal conclusion at screening. However, the presence of these confirmatory tests strongly implies the diagnosis is established. Given the explicit mention of the diagnostic tests in the context of the diagnosis, we can infer the diagnosis is made.\",\n    [0, 2],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires a positive serologic test for anti-AChR Abs. The note explicitly states: 'She had a positive anti-AChR antibody test'. This is direct evidence.\",\n    [2],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires one of several conditions (SFEMG, anticholinesterase test, or improvement on inhibitors). The note states SFEMG was positive (satisfying condition 4) and she is on acetylcholinesterase inhibitors (satisfying condition 6 contextually, though improvement isn't explicitly stated, the SFEMG alone satisfies the 'OR' condition).\",\n    [2, 3],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion requires MGFA Clinical Classification Class II to IV. The note states the patient has 'myasthenia gravis, class IIa'. This falls within the Class II to IV range.\",\n    [0],\n    \"included\"\n  ],\n  \"5\": [\n    \"The criterion requires an MG-ADL total score ≥6. The patient note contains no information regarding the MG-ADL score.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The criterion requires failure of treatment with at least two immunosuppressive agents or failure with one plus plasma exchange/IVIg. The note states she is on 'acetylcholinesterase inhibitor treatment combined with immunosuppressants' and 'still has some symptoms'. While she has symptoms despite treatment, the note does not specify the number of immunosuppressive agents she has failed or if she has failed two agents. It mentions she is currently on them, but not the history of failure count required by the criterion.\",\n    [3, 4],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 504,
+    "prompt_eval_count": 1063,
+    "prompt_eval_duration": 397032000,
+    "total_duration": 13411439800
+  },
+  "request_id": "trec-202172__NCT01997229__inc"
+}

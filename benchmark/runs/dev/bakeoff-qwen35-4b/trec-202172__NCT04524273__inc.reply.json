@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "qwen3.5:4b",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "44d7b7acb10d499de7f433d5a3cc018b5b432bc6",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10201400,
+      "model_digest": "96f38c742e0a10e194b237d2ffb8b55925ebfeed9d27df72688f565e773569e7",
+      "num_ctx": 16384,
+      "num_predict": 4096,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261209,
+      "size_bytes": 3553760377,
+      "size_vram_bytes": 3553760377,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.21"
+    },
+    "package_version": "0.1.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b636222ce4c09a28a93f8f8b3aad20066d0983667833c5e7eb38e369799c9e83",
+    "requested_model": "qwen3.5:4b",
+    "seconds": 23.240238946003956,
+    "started_utc": "2026-12-10T00:40:37Z"
+  },
+  "reply": {
+    "created_at": "2026-12-10T00:40:58.9381622Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1057,
+    "eval_duration": 21249645000,
+    "load_duration": 10201400,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a diagnosis of MG with anti-AChR or anti-MuSK antibodies. The patient note explicitly states she has a diagnosis of myasthenia gravis (sentence 0) and a positive anti-AChR antibody test (sentence 2). There is no evidence of anti-MuSK, but the presence of anti-AChR satisfies the 'or' condition. The information is direct and sufficient.\",\n    [0, 2],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires MGFA Clinical Classification Class II, III, or IV. The patient note states she is class IIa (sentence 0). Class IIa falls within the required range (II, III, or IV). The information is direct and sufficient.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires an MG-ADL score of 6 or greater with >50% attributed to non-ocular items. The patient note mentions weakness in upper extremities (sentence 1) but does not provide any specific MG-ADL score or breakdown of ocular vs. non-ocular symptoms. While she has symptoms, the specific numerical score required for this criterion is absent. It is possible a good note would omit a score if it wasn't relevant to the specific trial context, but here it is a strict inclusion criterion. Without the number, we cannot verify the score is >= 6 or the percentage is > 50%.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires a QMG score of 11 or greater. The patient note does not mention a QMG score. Similar to criterion 2, while she has symptoms, the specific numerical value required is not in the note. It is possible a note might miss a score if it wasn't deemed critical for the general description, but for a specific trial inclusion, its absence prevents verification. We cannot assume the score is >= 11.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion requires subjects to be on corticosteroids only, or one allowed non-steroidal IST, or a combination. The patient note states she is on 'acetylcholinesterase inhibitor treatment combined with immunosuppressants' (sentence 3). It does not specify if the immunosuppressants are corticosteroids or non-steroidal ISTs (like azathioprine, mycophenolate, etc.), nor does it mention the duration of use or dose stability required by the criterion. The type of immunosuppressant and the duration of use are missing.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The criterion allows corticosteroids only. The patient note indicates she is on immunosuppressants combined with acetylcholinesterase inhibitors (sentence 3). It does not confirm she is on corticosteroids alone. In fact, the mention of 'combined' treatment suggests she might be on more than just corticosteroids, but we don't know the exact drugs. We cannot confirm she meets the 'corticosteroids only' requirement.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The criterion allows one allowed non-steroidal IST (azathioprine, mycophenolate mofetil, mycophenolic acid) with continuous use for at least 6 months. The patient note mentions 'immunosuppressants' (sentence 3) but does not identify them as any of the allowed ISTs, nor does it state the duration of use (6 months) or lack of dose increase. We cannot verify if she meets this specific sub-criterion.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The criterion allows a combination of corticosteroids and one allowed non-steroidal IST with specific duration and stability requirements. The patient note mentions combined treatment (sentence 3) but lacks the specific drug names (to verify if they are corticosteroids and an allowed IST) and the duration/dose stability details. We cannot confirm she meets this complex requirement.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The criterion restricts allowed ISTs to azathioprine, mycophenolate mofetil, and mycophenolic acid. The patient note mentions 'immunosuppressants' (sentence 3) but does not specify which ones. They could be allowed ISTs, disallowed ISTs, or something else entirely. Without the specific drug names, we cannot determine if she is using an allowed IST.\",\n    [3],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "qwen3.5:4b",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1069,
+    "prompt_eval_duration": 536926000,
+    "total_duration": 21844408400
+  },
+  "request_id": "trec-202172__NCT04524273__inc"
+}
