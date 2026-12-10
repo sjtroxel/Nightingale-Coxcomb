@@ -1,0 +1,761 @@
+{
+  "a2_calibration": {
+    "cache_keys": [
+      "prompt_eval_cached_count"
+    ],
+    "done_reason": "length",
+    "effective_ctx": 16384,
+    "error": null,
+    "eval_count": 1,
+    "fields": {},
+    "label": "calibration",
+    "load_duration_ns": 15504100,
+    "num_ctx": 16384,
+    "num_predict": 1,
+    "prompt_eval_cached_count": 2735,
+    "prompt_eval_count": 4018,
+    "response_keys": [
+      "created_at",
+      "done",
+      "done_reason",
+      "eval_count",
+      "eval_duration",
+      "load_duration",
+      "message",
+      "model",
+      "prompt_eval_cached_count",
+      "prompt_eval_count",
+      "prompt_eval_duration",
+      "total_duration"
+    ],
+    "seconds": 0.68,
+    "status": 200,
+    "user_chars": 13637
+  },
+  "a2_variants": [
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 2048,
+      "error": "request (4018 tokens) exceeds the available context size (2048 tokens), try increasing it",
+      "eval_count": null,
+      "fields": {},
+      "label": "as ollama_body builds it",
+      "load_duration_ns": null,
+      "num_ctx": 2048,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 12.39,
+      "status": 400
+    },
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 2048,
+      "error": "request (4018 tokens) exceeds the available context size (2048 tokens), try increasing it",
+      "eval_count": null,
+      "fields": {
+        "truncate": false
+      },
+      "label": "truncate=false (top level)",
+      "load_duration_ns": null,
+      "num_ctx": 2048,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 0.03,
+      "status": 400
+    },
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 2048,
+      "error": "the prompt is longer than the context length currently available to the model; shorten the prompt, adjust the context length in settings, or use a model with a longer context length",
+      "eval_count": null,
+      "fields": {
+        "shift": false
+      },
+      "label": "shift=false (top level)",
+      "load_duration_ns": null,
+      "num_ctx": 2048,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 0.03,
+      "status": 400
+    },
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 2048,
+      "error": "the prompt is longer than the context length currently available to the model; shorten the prompt, adjust the context length in settings, or use a model with a longer context length",
+      "eval_count": null,
+      "fields": {
+        "shift": false,
+        "truncate": false
+      },
+      "label": "truncate=false and shift=false (top level)",
+      "load_duration_ns": null,
+      "num_ctx": 2048,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 0.03,
+      "status": 400
+    },
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 2048,
+      "error": "request (4018 tokens) exceeds the available context size (2048 tokens), try increasing it",
+      "eval_count": null,
+      "fields": {
+        "options.truncate": false
+      },
+      "label": "truncate=false (in options)",
+      "load_duration_ns": null,
+      "num_ctx": 2048,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 0.02,
+      "status": 400
+    },
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 2048,
+      "error": "request (4018 tokens) exceeds the available context size (2048 tokens), try increasing it",
+      "eval_count": null,
+      "fields": {
+        "options.shift": false
+      },
+      "label": "shift=false (in options)",
+      "load_duration_ns": null,
+      "num_ctx": 2048,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 0.03,
+      "status": 400
+    },
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 2048,
+      "error": "request (4018 tokens) exceeds the available context size (2048 tokens), try increasing it",
+      "eval_count": null,
+      "fields": {
+        "options.shift": false,
+        "options.truncate": false
+      },
+      "label": "both false (in options)",
+      "load_duration_ns": null,
+      "num_ctx": 2048,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 0.02,
+      "status": 400
+    }
+  ],
+  "a3_calibration": {
+    "cache_keys": [
+      "prompt_eval_cached_count"
+    ],
+    "done_reason": "length",
+    "effective_ctx": 16384,
+    "error": null,
+    "eval_count": 1,
+    "fields": {},
+    "label": "calibration",
+    "load_duration_ns": 12207300,
+    "num_ctx": 16384,
+    "num_predict": 1,
+    "prompt_eval_cached_count": 1187,
+    "prompt_eval_count": 1783,
+    "response_keys": [
+      "created_at",
+      "done",
+      "done_reason",
+      "eval_count",
+      "eval_duration",
+      "load_duration",
+      "message",
+      "model",
+      "prompt_eval_cached_count",
+      "prompt_eval_count",
+      "prompt_eval_duration",
+      "total_duration"
+    ],
+    "seconds": 0.36,
+    "status": 200,
+    "user_chars": 5033
+  },
+  "a3_variants": [
+    {
+      "cache_keys": [
+        "prompt_eval_cached_count"
+      ],
+      "done_reason": "length",
+      "effective_ctx": 2048,
+      "error": null,
+      "eval_count": 265,
+      "fields": {},
+      "label": "as ollama_body builds it",
+      "load_duration_ns": 11672837600,
+      "num_ctx": 2048,
+      "num_predict": 600,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 1783,
+      "response_keys": [
+        "created_at",
+        "done",
+        "done_reason",
+        "eval_count",
+        "eval_duration",
+        "load_duration",
+        "message",
+        "model",
+        "prompt_eval_cached_count",
+        "prompt_eval_count",
+        "prompt_eval_duration",
+        "total_duration"
+      ],
+      "seconds": 18.72,
+      "status": 200
+    },
+    {
+      "cache_keys": [
+        "prompt_eval_cached_count"
+      ],
+      "done_reason": "length",
+      "effective_ctx": 2048,
+      "error": null,
+      "eval_count": 265,
+      "fields": {
+        "truncate": false
+      },
+      "label": "truncate=false (top level)",
+      "load_duration_ns": 22409300,
+      "num_ctx": 2048,
+      "num_predict": 600,
+      "prompt_eval_cached_count": 1779,
+      "prompt_eval_count": 1783,
+      "response_keys": [
+        "created_at",
+        "done",
+        "done_reason",
+        "eval_count",
+        "eval_duration",
+        "load_duration",
+        "message",
+        "model",
+        "prompt_eval_cached_count",
+        "prompt_eval_count",
+        "prompt_eval_duration",
+        "total_duration"
+      ],
+      "seconds": 5.31,
+      "status": 200
+    },
+    {
+      "cache_keys": [
+        "prompt_eval_cached_count"
+      ],
+      "done_reason": "length",
+      "effective_ctx": 2048,
+      "error": null,
+      "eval_count": 265,
+      "fields": {
+        "shift": false
+      },
+      "label": "shift=false (top level)",
+      "load_duration_ns": 11260500,
+      "num_ctx": 2048,
+      "num_predict": 600,
+      "prompt_eval_cached_count": 1779,
+      "prompt_eval_count": 1783,
+      "response_keys": [
+        "created_at",
+        "done",
+        "done_reason",
+        "eval_count",
+        "eval_duration",
+        "load_duration",
+        "message",
+        "model",
+        "prompt_eval_cached_count",
+        "prompt_eval_count",
+        "prompt_eval_duration",
+        "total_duration"
+      ],
+      "seconds": 5.31,
+      "status": 200
+    },
+    {
+      "cache_keys": [
+        "prompt_eval_cached_count"
+      ],
+      "done_reason": "length",
+      "effective_ctx": 2048,
+      "error": null,
+      "eval_count": 265,
+      "fields": {
+        "shift": false,
+        "truncate": false
+      },
+      "label": "truncate=false and shift=false (top level)",
+      "load_duration_ns": 11749000,
+      "num_ctx": 2048,
+      "num_predict": 600,
+      "prompt_eval_cached_count": 1779,
+      "prompt_eval_count": 1783,
+      "response_keys": [
+        "created_at",
+        "done",
+        "done_reason",
+        "eval_count",
+        "eval_duration",
+        "load_duration",
+        "message",
+        "model",
+        "prompt_eval_cached_count",
+        "prompt_eval_count",
+        "prompt_eval_duration",
+        "total_duration"
+      ],
+      "seconds": 5.3,
+      "status": 200
+    }
+  ],
+  "a_calibration": {
+    "cache_keys": [
+      "prompt_eval_cached_count"
+    ],
+    "done_reason": "length",
+    "effective_ctx": 16384,
+    "error": null,
+    "eval_count": 1,
+    "fields": {},
+    "label": "calibration",
+    "load_duration_ns": 8717400,
+    "num_ctx": 16384,
+    "num_predict": 1,
+    "prompt_eval_cached_count": 1355,
+    "prompt_eval_count": 1976,
+    "response_keys": [
+      "created_at",
+      "done",
+      "done_reason",
+      "eval_count",
+      "eval_duration",
+      "load_duration",
+      "message",
+      "model",
+      "prompt_eval_cached_count",
+      "prompt_eval_count",
+      "prompt_eval_duration",
+      "total_duration"
+    ],
+    "seconds": 0.36,
+    "status": 200,
+    "user_chars": 5928
+  },
+  "a_variants": [
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 1024,
+      "error": "request (1976 tokens) exceeds the available context size (1024 tokens), try increasing it",
+      "eval_count": null,
+      "fields": {},
+      "label": "as ollama_body builds it",
+      "load_duration_ns": null,
+      "num_ctx": 1024,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 9.72,
+      "status": 400
+    },
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 1024,
+      "error": "request (1976 tokens) exceeds the available context size (1024 tokens), try increasing it",
+      "eval_count": null,
+      "fields": {
+        "truncate": false
+      },
+      "label": "truncate=false (top level)",
+      "load_duration_ns": null,
+      "num_ctx": 1024,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 0.03,
+      "status": 400
+    },
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 1024,
+      "error": "the prompt is longer than the context length currently available to the model; shorten the prompt, adjust the context length in settings, or use a model with a longer context length",
+      "eval_count": null,
+      "fields": {
+        "shift": false
+      },
+      "label": "shift=false (top level)",
+      "load_duration_ns": null,
+      "num_ctx": 1024,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 0.03,
+      "status": 400
+    },
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 1024,
+      "error": "the prompt is longer than the context length currently available to the model; shorten the prompt, adjust the context length in settings, or use a model with a longer context length",
+      "eval_count": null,
+      "fields": {
+        "shift": false,
+        "truncate": false
+      },
+      "label": "truncate=false and shift=false (top level)",
+      "load_duration_ns": null,
+      "num_ctx": 1024,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 0.03,
+      "status": 400
+    },
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 1024,
+      "error": "request (1976 tokens) exceeds the available context size (1024 tokens), try increasing it",
+      "eval_count": null,
+      "fields": {
+        "options.truncate": false
+      },
+      "label": "truncate=false (in options)",
+      "load_duration_ns": null,
+      "num_ctx": 1024,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 0.02,
+      "status": 400
+    },
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 1024,
+      "error": "request (1976 tokens) exceeds the available context size (1024 tokens), try increasing it",
+      "eval_count": null,
+      "fields": {
+        "options.shift": false
+      },
+      "label": "shift=false (in options)",
+      "load_duration_ns": null,
+      "num_ctx": 1024,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 0.02,
+      "status": 400
+    },
+    {
+      "cache_keys": [],
+      "done_reason": null,
+      "effective_ctx": 1024,
+      "error": "request (1976 tokens) exceeds the available context size (1024 tokens), try increasing it",
+      "eval_count": null,
+      "fields": {
+        "options.shift": false,
+        "options.truncate": false
+      },
+      "label": "both false (in options)",
+      "load_duration_ns": null,
+      "num_ctx": 1024,
+      "num_predict": 16,
+      "prompt_eval_cached_count": null,
+      "prompt_eval_count": null,
+      "response_keys": [
+        "error"
+      ],
+      "seconds": 0.02,
+      "status": 400
+    }
+  ],
+  "b_other_call": {
+    "cache_keys": [
+      "prompt_eval_cached_count"
+    ],
+    "done_reason": "length",
+    "effective_ctx": 16384,
+    "error": null,
+    "eval_count": 1,
+    "fields": {},
+    "label": "other call trec-20211__NCT00002620__inc",
+    "load_duration_ns": 12092800,
+    "num_ctx": 16384,
+    "num_predict": 1,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1064,
+    "response_keys": [
+      "created_at",
+      "done",
+      "done_reason",
+      "eval_count",
+      "eval_duration",
+      "load_duration",
+      "message",
+      "model",
+      "prompt_eval_cached_count",
+      "prompt_eval_count",
+      "prompt_eval_duration",
+      "total_duration"
+    ],
+    "seconds": 0.61,
+    "status": 200
+  },
+  "b_twice": [
+    {
+      "cache_keys": [
+        "prompt_eval_cached_count"
+      ],
+      "done_reason": "length",
+      "effective_ctx": 16384,
+      "error": null,
+      "eval_count": 1,
+      "fields": {},
+      "label": "normal, call 1",
+      "load_duration_ns": 11652820600,
+      "num_ctx": 16384,
+      "num_predict": 1,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 1537,
+      "response_keys": [
+        "created_at",
+        "done",
+        "done_reason",
+        "eval_count",
+        "eval_duration",
+        "load_duration",
+        "message",
+        "model",
+        "prompt_eval_cached_count",
+        "prompt_eval_count",
+        "prompt_eval_duration",
+        "total_duration"
+      ],
+      "seconds": 13.38,
+      "status": 200
+    },
+    {
+      "cache_keys": [
+        "prompt_eval_cached_count"
+      ],
+      "done_reason": "length",
+      "effective_ctx": 16384,
+      "error": null,
+      "eval_count": 1,
+      "fields": {},
+      "label": "normal, call 2",
+      "load_duration_ns": 14622400,
+      "num_ctx": 16384,
+      "num_predict": 1,
+      "prompt_eval_cached_count": 1533,
+      "prompt_eval_count": 1537,
+      "response_keys": [
+        "created_at",
+        "done",
+        "done_reason",
+        "eval_count",
+        "eval_duration",
+        "load_duration",
+        "message",
+        "model",
+        "prompt_eval_cached_count",
+        "prompt_eval_count",
+        "prompt_eval_duration",
+        "total_duration"
+      ],
+      "seconds": 0.09,
+      "status": 200
+    }
+  ],
+  "calls_built": 30874,
+  "d_reply_cap": {
+    "cache_keys": [
+      "prompt_eval_cached_count"
+    ],
+    "done_reason": "length",
+    "effective_ctx": 16384,
+    "error": null,
+    "eval_count": 64,
+    "fields": {},
+    "label": "num_predict 64",
+    "load_duration_ns": 13527400,
+    "num_ctx": 16384,
+    "num_predict": 64,
+    "prompt_eval_cached_count": 1533,
+    "prompt_eval_count": 1537,
+    "response_keys": [
+      "created_at",
+      "done",
+      "done_reason",
+      "eval_count",
+      "eval_duration",
+      "load_duration",
+      "message",
+      "model",
+      "prompt_eval_cached_count",
+      "prompt_eval_count",
+      "prompt_eval_duration",
+      "total_duration"
+    ],
+    "seconds": 1.42,
+    "status": 200
+  },
+  "e_largest": {
+    "cache_keys": [
+      "prompt_eval_cached_count"
+    ],
+    "done_reason": "length",
+    "effective_ctx": 16384,
+    "error": null,
+    "eval_count": 1,
+    "fields": {},
+    "label": "largest",
+    "load_duration_ns": 11699900,
+    "num_ctx": 16384,
+    "num_predict": 1,
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 5760,
+    "response_keys": [
+      "created_at",
+      "done",
+      "done_reason",
+      "eval_count",
+      "eval_duration",
+      "load_duration",
+      "message",
+      "model",
+      "prompt_eval_cached_count",
+      "prompt_eval_count",
+      "prompt_eval_duration",
+      "total_duration"
+    ],
+    "seconds": 2.69,
+    "status": 200
+  },
+  "identity": {
+    "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+    "quantization": "Q4_K_M",
+    "version": "0.40.21"
+  },
+  "largest_call": {
+    "chars": 22579,
+    "criterion_count": 40,
+    "request_id": "trec-202154__NCT02834013__inc"
+  },
+  "normal_call": {
+    "chars": 6348,
+    "request_id": "trec-20211__NCT00002569__inc"
+  },
+  "proof_call": {
+    "chars": 8289,
+    "criterion_count": 21,
+    "done_reason": "length",
+    "eval_count": 8192,
+    "num_ctx": 16384,
+    "num_predict": 8192,
+    "probe": {
+      "cache_keys": [
+        "prompt_eval_cached_count"
+      ],
+      "done_reason": "length",
+      "effective_ctx": 16384,
+      "error": null,
+      "eval_count": 8192,
+      "fields": {},
+      "label": "proof call",
+      "load_duration_ns": 12519900,
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_count": 1930,
+      "response_keys": [
+        "created_at",
+        "done",
+        "done_reason",
+        "eval_count",
+        "eval_duration",
+        "load_duration",
+        "message",
+        "model",
+        "prompt_eval_cached_count",
+        "prompt_eval_count",
+        "prompt_eval_duration",
+        "total_duration"
+      ],
+      "seconds": 214.36,
+      "status": 200
+    },
+    "prompt_eval_count": 1930,
+    "refused": false,
+    "request_id": "trec-202175__NCT04284436__exc",
+    "window_check": "ok"
+  },
+  "settings": {
+    "num_ctx": 16384,
+    "num_predict": 8192
+  }
+}

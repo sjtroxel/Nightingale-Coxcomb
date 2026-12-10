@@ -114,6 +114,7 @@ FTP = "https://ftp.ncbi.nlm.nih.gov/pub/lu/TrialGPT/"
 COMMIT = "1" * 40
 REVISION = "2" * 40
 NLTK_COMMIT = "3" * 40
+QWEN_REVISION = "4" * 40
 
 
 @dataclass(frozen=True)
@@ -159,6 +160,7 @@ def write_world(
         f'nih_github_commit = "{COMMIT}"',
         f'hf_revision = "{REVISION}"',
         f'nltk_data_commit = "{NLTK_COMMIT}"',
+        f'qwen_revision = "{QWEN_REVISION}"',
     ]
     for file_id, source, prefix, path, body, _ in files:
         dest = f"{source}/{path}"

@@ -29,6 +29,14 @@
   ``check-trials``' work (the extract against ``trial_info.json``): Phase 2 §13 item 1's proof, run once
   locally, never in CI.
 
+- ``count-local`` (``make count-local``): count every test prompt and every TREC 2021 prompt in Qwen3.5-4B's
+  own tokenizer, calibrated against the saved bake-off runs, and write
+  ``docs/phases/evidence/phase-2/local-token-counts.json`` once (it refuses if the file exists, before reading
+  anything; a calibration whose difference is not one constant writes nothing and prints the pattern).
+  ``count-local --check`` recomputes in memory and compares byte for byte (local only: the tokenizer and the
+  TREC inputs are not fetched in CI). It sends nothing to any model and prints counts and request IDs only.
+  See ``testset/tokens.py``.
+
 ``extract-trials`` and ``check-trials`` read ``trial_info.json`` through ``fetch.read_verified``, so it must
 be present and match the manifest (``fetch --only nih-trial-info`` puts it there; it is 1.17 GB and on
 request); ``build`` and ``check`` never read it. All four print counts, IDs, offsets, lengths, sizes and
@@ -38,14 +46,17 @@ note, a criterion, a trial's text or a line of the test set.
 Exit codes, as ``fetch.py``'s: 0 done or every check passed; 1 a check failed (or a trial is not in the
 file; for ``align-status``, the sheet was changed outside an answer line, an answer does not parse, or two
 judgments are matched onto one numbered criterion; for ``align-map``, a blank answer or a collision; for
-``align-check``, a committed map file differs from the rebuild); 2 it could not run (an input missing or
-changed, the extract already there, the sheet already there or missing, a map file already there for
-``align-map`` or missing for ``align-check``).
+``align-check``, a committed map file differs from the rebuild; for ``count-local``, the calibration's
+difference is not one constant, or ``--check`` finds the evidence differs); 2 it could not run (an input
+missing or changed, the extract already there, the sheet already there or missing, a map file already
+there for ``align-map`` or missing for ``align-check``, the evidence already there for ``count-local`` or
+missing for ``--check``).
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -53,7 +64,7 @@ from pathlib import Path
 from nightingale_coxcomb import fetch
 from nightingale_coxcomb.instrument import request_builder as rb
 from nightingale_coxcomb.instrument.sentences import NumberingError
-from nightingale_coxcomb.testset import align, criteria, notes
+from nightingale_coxcomb.testset import align, criteria, notes, tokens
 from nightingale_coxcomb.testset import build as builder
 from nightingale_coxcomb.testset.extract import (
     EXTRACT_PATH,
@@ -230,6 +241,24 @@ def _align_check(
     return EXIT_OK
 
 
+def _count_local(paths: tokens.Paths, *, check: bool) -> int:
+    """Count the prompts and write the evidence once, or (``check``) recompute and compare it."""
+    run = tokens.check if check else tokens.write
+    document = run(paths)
+    prefix = "count-local --check" if check else "count-local"
+    for line in tokens.headline_lines(document):
+        print(f"{prefix}: {line}")
+    if check:
+        print(f"{prefix}: {paths.evidence} equals the recomputation, byte for byte")
+    else:
+        body = paths.evidence.read_bytes()
+        print(
+            f"{prefix}: wrote {paths.evidence} ({len(body):,} bytes, "
+            f"sha256 {hashlib.sha256(body).hexdigest()})"
+        )
+    return EXIT_OK
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m nightingale_coxcomb.testset",
@@ -246,6 +275,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "align-status",
             "align-map",
             "align-check",
+            "count-local",
         ],
     )
     parser.add_argument("--manifest", type=Path, default=fetch.MANIFEST)
@@ -271,6 +301,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         help="align-map and align-check only: the second exclusion list (an output)",
     )
     parser.add_argument(
+        "--counts",
+        type=Path,
+        default=tokens.EVIDENCE_PATH,
+        help="count-local only: the evidence file (written once)",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        dest="check_counts",
+        help="count-local only: recompute in memory and compare with the evidence byte for byte",
+    )
+    parser.add_argument(
         "--with-trial-info",
         action="store_true",
         help="check only: also prove the extract against trial_info.json (1.17 GB, never in CI)",
@@ -278,7 +320,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.with_trial_info and args.mode != "check":
         parser.error("--with-trial-info is for `check` only")
+    if args.check_counts and args.mode != "count-local":
+        parser.error("--check is for `count-local` only")
     try:
+        if args.mode == "count-local":
+            paths = tokens.Paths(manifest=args.manifest, raw=args.raw, evidence=args.counts)
+            return _count_local(paths, check=args.check_counts)
         if args.mode == "align-sheet":
             return _align_sheet(args.manifest, args.raw, args.extract, args.sheet, args.exclusions)
         if args.mode == "align-status":
@@ -317,10 +364,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         align.SheetMissing,
         align.MapExists,
         align.MapMissing,
+        tokens.TokensError,
+        tokens.EvidenceExists,
+        tokens.EvidenceMissing,
     ) as error:
         print(f"{args.mode} COULD NOT RUN: {error}", file=sys.stderr)
         return EXIT_ERROR
-    except (builder.BuilderError, NumberingError, rb.Refused, align.AlignError) as error:
+    except (
+        builder.BuilderError,
+        NumberingError,
+        rb.Refused,
+        align.AlignError,
+        tokens.CalibrationError,
+        tokens.EvidenceDiffers,
+    ) as error:
         # The inputs do not make a test set, or a committed file differs: a failed check. Never text.
         print(f"{args.mode} FAILED: {error}", file=sys.stderr)
         return EXIT_FAILED

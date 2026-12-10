@@ -13,13 +13,21 @@ from typing import Any
 
 import pytest
 
+from nightingale_coxcomb.instrument import request_builder
 from nightingale_coxcomb.instrument.request_body import ollama_body
 from nightingale_coxcomb.run import backends, cli, truncation
 from nightingale_coxcomb.run.backends import HttpFailure, HttpReply
-from nightingale_coxcomb.run.records import OllamaSettings
+from nightingale_coxcomb.run.records import (
+    NotAnAnswer,
+    OllamaSettings,
+    WindowFilled,
+    WindowUnknown,
+    check_reply,
+    window_state,
+)
 from tests import inputs
 from tests.fake_backends import FakeOllama
-from tests.runs import SETTINGS, a_call
+from tests.runs import SETTINGS, TREC_ID, a_call, counted_ollama_record
 
 OLLAMA: OllamaSettings = SETTINGS.ollama
 
@@ -220,3 +228,207 @@ def test_every_trec_call_is_built_both_kinds_in_sorted_order() -> None:
     assert [c.kind for c in built[:4]] == ["inclusion", "exclusion", "inclusion", "exclusion"]
     assert built[0].patient_id < built[-1].patient_id
     assert len({c.request_id for c in built}) == len(built)
+
+
+# --- the proof call (Phase 2 step 6, IMPLEMENTATION doc §10.3) ---------------------------------------------
+
+
+def test_the_proof_call_records_what_ollama_did_and_the_window_check_passes() -> None:
+    fake, said = Proportional(), []  # type: ignore[var-annotated]
+    call = a_call("NCT00000009", "exclusion")
+    result = truncation.prove(fake, OLLAMA, call, say=said.append)
+    assert result["request_id"] == call.request_id and result["criterion_count"] == 2
+    assert result["refused"] is False and result["window_check"] == "ok"
+    assert result["prompt_eval_count"] == (len(call.system) + len(call.user)) // 4
+    assert (result["eval_count"], result["done_reason"]) == (OLLAMA.num_predict, "stop")
+    assert (result["num_ctx"], result["num_predict"]) == (OLLAMA.num_ctx, OLLAMA.num_predict)
+    assert result["probe"]["status"] == 200 and result["chars"] == len(call.system) + len(call.user)
+    (body,) = fake.chat_bodies
+    assert body["options"]["num_ctx"] == OLLAMA.num_ctx and body["truncate"] is False
+    assert any("(f) the proof call" in line for line in said)
+
+
+def test_the_proof_call_records_a_refusal_and_does_not_raise() -> None:
+    result = truncation.prove(Proportional(400), OLLAMA, a_call(), say=lambda _line: None)
+    assert result["refused"] is True and result["window_check"] == "no reply"
+    assert result["prompt_eval_count"] is None and result["eval_count"] is None
+    assert "longer than the context" in result["probe"]["error"]
+
+
+def test_the_proof_call_records_an_unanswered_connection() -> None:
+    def down(method: str, url: str, body: dict[str, Any] | None, timeout: float) -> HttpReply:
+        raise HttpFailure("refused")
+
+    result = truncation.prove(down, OLLAMA, a_call(), say=lambda _line: None)
+    assert result["refused"] is False and result["window_check"] == "no reply"
+    assert result["probe"]["status"] is None
+
+
+def test_the_proof_call_reports_a_reply_that_filled_the_window() -> None:
+    small = OLLAMA.model_copy(update={"num_ctx": 2048, "num_predict": 4096})
+    result = truncation.prove(Proportional(), small, a_call(), say=lambda _line: None)
+    assert result["window_check"] == "filled"  # prompt + 4,096 reached the 2,048 window
+
+
+def test_the_proof_call_reports_counts_it_cannot_read() -> None:
+    def odd(method: str, url: str, body: dict[str, Any] | None, timeout: float) -> HttpReply:
+        if url.endswith("/api/chat"):
+            return HttpReply(200, json.dumps({"model": "m", "message": {"content": "x"}}).encode())
+        return HttpReply(404, b"{}")
+
+    result = truncation.prove(odd, OLLAMA, a_call(), say=lambda _line: None)
+    assert result["refused"] is False and result["window_check"] == "unknown"
+
+
+@pytest.mark.parametrize(
+    ("prompt", "generated", "num_ctx", "state"),
+    [
+        (100, 50, 16384, "ok"),
+        (100, 16284, 16384, "filled"),  # exactly the window: the same >= rule
+        (100, 16283, 16384, "ok"),
+        (None, 50, 16384, "unknown"),
+        (100, None, 16384, "unknown"),
+        (True, 5, 16384, "unknown"),
+        (-1, 5, 16384, "unknown"),
+        ("100", 5, 16384, "unknown"),
+    ],
+)
+def test_the_window_state_is_the_verdict_check_reply_gives(
+    prompt: Any, generated: Any, num_ctx: int, state: str
+) -> None:
+    call = a_call()
+    record = counted_ollama_record(call, prompt, generated, num_ctx=num_ctx)
+    assert record.reply is not None
+    assert window_state(record.reply, num_ctx) == state
+    expected = {"ok": None, "filled": WindowFilled, "unknown": WindowUnknown}[state]
+    if expected is None:
+        check_reply(record)
+    else:
+        with pytest.raises(expected):
+            check_reply(record)
+    assert issubclass(WindowFilled, NotAnAnswer)
+
+
+def test_the_measurement_sends_the_proof_call_last_and_only_when_asked() -> None:
+    plain = Proportional()
+    assert "proof_call" not in truncation.measure_ollama(
+        plain, OLLAMA, calls(), say=lambda _l: None
+    )
+    proof = a_call("NCT00000077")
+    fake = Proportional()
+    results = truncation.measure_ollama(
+        fake, OLLAMA, calls(), say=lambda _line: None, proof_call=proof
+    )
+    assert results["proof_call"]["request_id"] == proof.request_id
+    assert fake.chat_bodies[-1]["messages"][1]["content"] == proof.user
+    assert fake.chat_bodies[-1]["options"]["num_predict"] == OLLAMA.num_predict
+    assert results["e_largest"]["num_predict"] == 1, "(e) still ran before it"
+    assert len(fake.chat_bodies) == len(plain.chat_bodies) + 1
+
+
+# --- the command's new options -------------------------------------------------------------------------
+
+
+def settings_file(tmp_path: Path, **ollama: Any) -> Path:
+    text = (ROOT / "benchmark/settings/skeleton.toml").read_text(encoding="utf-8")
+    for key, value in ollama.items():
+        lines = [
+            f"{key} = {json.dumps(value)}" if line.startswith(f"{key} =") else line
+            for line in text.splitlines()
+        ]
+        text = "\n".join(lines) + "\n"
+    path = tmp_path / "chosen.toml"
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+@pytest.fixture
+def measuring(monkeypatch: pytest.MonkeyPatch) -> Proportional:
+    fake = Proportional()
+    fake.model = "nc-qwen3.5-4b-base:latest"
+    monkeypatch.setattr(cli, "all_trec_calls", calls)
+    monkeypatch.setattr(backends, "urllib_http", fake)
+    monkeypatch.setattr(request_builder, "load_trec_patient_ids", lambda: frozenset({TREC_ID}))
+    return fake
+
+
+def test_the_options_choose_the_settings_the_model_and_the_reply_cap_and_name_the_proof_call(
+    tmp_path: Path, measuring: Proportional
+) -> None:
+    out = tmp_path / "proof.json"
+    chosen = settings_file(tmp_path, num_ctx=16384)
+    proof = calls()[1].request_id
+    argv = [
+        "measure-ollama",
+        "--settings",
+        str(chosen),
+        "--model",
+        "nc-qwen3.5-4b-base:latest",
+        "--num-predict",
+        "8192",
+        "--proof-call",
+        proof,
+        "--out",
+        str(out),
+    ]
+    assert cli.main(argv) == cli.EXIT_OK
+    results = json.loads(out.read_text())
+    assert results["identity"]["model_digest"] == "d" * 64
+    assert results["settings"] == {"num_ctx": 16384, "num_predict": 8192}
+    assert results["proof_call"]["request_id"] == proof
+    assert (results["proof_call"]["num_ctx"], results["proof_call"]["num_predict"]) == (16384, 8192)
+    assert {body["model"] for body in measuring.chat_bodies} == {"nc-qwen3.5-4b-base:latest"}
+    assert measuring.chat_bodies[-1]["options"]["num_predict"] == 8192
+
+
+def test_the_defaults_are_what_they_were_phase_ones_file_and_no_proof_call(
+    tmp_path: Path, measuring: Proportional, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    measuring.model = "qwen3.5:4b"
+    monkeypatch.chdir(ROOT)
+    assert Path("scratch/ollama-measure.json") == cli.MEASUREMENT_OUT
+    out = tmp_path / "m.json"
+    assert cli.main(["measure-ollama", "--out", str(out)]) == cli.EXIT_OK
+    results = json.loads(out.read_text())
+    assert "proof_call" not in results
+    assert results["settings"] == {"num_ctx": 16384, "num_predict": 4096}
+
+
+def test_a_proof_call_that_is_not_a_trec_2021_call_is_refused_before_ollama_is_asked_anything(
+    tmp_path: Path, measuring: Proportional, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out = tmp_path / "m.json"
+    code = cli.main(
+        ["measure-ollama", "--proof-call", "sigir-201520__NCT00880347__exc", "--out", str(out)]
+    )
+    assert code == cli.EXIT_FAILED and measuring.requests == [] and not out.exists()
+    err = capsys.readouterr().err
+    assert "REFUSED" in err and "is not a TREC 2021 call" in err and "Nothing was sent" in err
+
+
+def test_a_proof_call_whose_patient_is_not_a_trec_patient_is_stopped_by_check_calls(
+    tmp_path: Path, measuring: Proportional, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Defence in depth: even a call that somehow got into the list is checked against the TREC list."""
+    stray = a_call("NCT00000055", patient="sigir-201520")
+    monkeypatch.setattr(cli, "all_trec_calls", lambda: [*calls(), stray])
+    code = cli.main(
+        ["measure-ollama", "--proof-call", stray.request_id, "--out", str(tmp_path / "m.json")]
+    )
+    assert code == cli.EXIT_FAILED and measuring.requests == []
+
+
+def test_a_bad_override_or_settings_file_is_refused_before_ollama_is_asked_anything(
+    tmp_path: Path, measuring: Proportional, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out = str(tmp_path / "m.json")
+    assert cli.main(["measure-ollama", "--num-predict", "0", "--out", out]) == cli.EXIT_FAILED
+    assert cli.main(
+        ["measure-ollama", "--settings", str(tmp_path / "none.toml"), "--out", out]
+    ) == (cli.EXIT_FAILED)
+    err = capsys.readouterr().err
+    assert "the overrides are refused" in err and "cannot read the settings" in err
+    assert measuring.requests == []

@@ -14,12 +14,17 @@
 # Last-Modified date read at that download. The date is recorded, not re-checked: the SHA-256 pins the bytes exactly.
 # The file is 1.17 GB, so it is `on_request`: `make fetch` skips it and says so; `fetch --only nih-trial-info` gets it.
 #
+# Qwen3.5-4B's tokenizer (added 2026-12-09, Phase 2 step 6): pinned to the revision the export was made from. It is a
+# Git LFS file, so its git blob is the pointer; the anchor is `sha256` (and `bytes`), the tree's LFS SHA-256 as read on
+# 2026-12-09 at step 4, which the exported copy's bytes were then checked against. Only `testset/tokens.py` reads it.
+#
 # Not fetched: TREC 2022, sigir/corpus.jsonl, and the retrieval and ranking code (Phase 0 scope doc, decision 4).
 
 [pins]
 nih_github_commit = "1b3242cd50c153a9c324661d4a0bd94fc68a4226"  # github.com/ncbi-nlp/TrialGPT
 hf_revision = "1cfcafde94a1560a33b4addc1638664fe28fc059"  # huggingface.co/datasets/ncbi/TrialGPT-Criterion-Annotations
 nltk_data_commit = "4f15a3d89eefe9748ec1c05be495d91289197155"  # github.com/nltk/nltk_data, gh-pages, 2025-02-17
+qwen_revision = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"  # huggingface.co/Qwen/Qwen3.5-4B
 
 [[file]]  # the license (DATA-LICENSES.md)
 id = "nih-license"
@@ -137,3 +142,11 @@ bytes = 1172415692
 sha256 = "7e927cd9b6d00c2998efcf0651b713400137cb1e94e59374604a863b0dfe05eb"
 last_modified = "2024-05-28T11:14:46Z"
 on_request = true
+
+[[file]]  # the open model's tokenizer: the token counts of Phase 2 step 6 (IMPLEMENTATION doc §10.2)
+id = "qwen-tokenizer"
+source = "hf-qwen"
+url = "https://huggingface.co/Qwen/Qwen3.5-4B/resolve/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/tokenizer.json"
+dest = "hf-qwen/tokenizer.json"
+bytes = 12807982
+sha256 = "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"

@@ -428,6 +428,18 @@ passed**, and step 5's bake-off is the head-to-head. `benchmark/export/record.md
 
 ### 10.1 The rule (D6)
 
+**[Revised 2026-12-09 ~7:50 PM (his, as recommended, after the bake-off): fixed sizes, not the formula below.
+`num_predict` 8,192 and `num_ctx` 16,384, for both local arms**, provided the largest test prompt (§10.2: the code's
+count plus the measured overhead) plus 8,192 fits in 16,384; if it does not, `num_ctx` rises to the next 1,024 that
+fits and the GPU share is measured again there. Why: the formula's input, "the largest visible reply tokens per
+criterion", was 581 on the library copy and 1,566 on the export (each a 1-criterion call that did not parse), giving
+25,344 or 68,224; limited to calls parsed in full it was 312 or 144. It turns one rambling short call into a setting.
+What the bake-off did measure: the longest reply was 3,144 tokens (the export, the 29-criterion call, parsed in full,
+77% of 4,096), so 8,192 is 2.6× it and about the Claude arms' 8,000; and the export fits fully on the card at 16,384
+(3.42 GB). A reply that loops to the cap costs about 2.5 minutes at about 51 tokens a second, and no money. §10.2's
+calibration still gives the overhead, and its count still gives the largest prompt, for the proviso and §10.3. The
+formula, as first decided, for the record:]**
+
 - **`num_predict`** = the bake-off's largest visible reply tokens per criterion for the chosen model × the test set's
   largest criterion count (29), × 1.5, rounded up to the next 256.
 - **`num_ctx`** = the largest test prompt's tokens in the chosen model's own tokenizer (§10.2), plus the chat template's
@@ -438,7 +450,11 @@ passed**, and step 5's bake-off is the head-to-head. `benchmark/export/record.md
 
 - **The tokenizer:** Qwen3.5-4B's `tokenizer.json` at revision `851bf6e...`, added to the manifest under a new source
   `hf-qwen` (pinned like the label file's revision), read through `fetch.read_verified` by `testset/tokens.py` with
-  `tokenizers` 0.23.3, a new dependency (one wheel, no runtime dependency to check at install).
+  `tokenizers` 0.23.3, a new dependency (one wheel, no runtime dependency to check at install). **[Corrected
+  2026-12-09 at step 6: the lock gained four packages, not one: `tokenizers` declares `huggingface-hub` (2.6.0),
+  which brings `fsspec` and `hf-xet`. All install from wheels. The code never imports them: the tokenizer is built
+  from the verified bytes with `Tokenizer.from_str`, with no download path. Kept, as recommended: recent
+  `tokenizers` releases all declare the same dependency.]**
 - **The prompt as Ollama sees it:** Qwen's chat form written out in code (system turn, user turn, the assistant turn
   opened with thinking off), not by running the Jinja template; the code's count is then **calibrated on TREC calls**:
   for the bake-off's 21 calls, Ollama's reported `prompt_eval_count` against the code's count. **The difference must be
@@ -473,7 +489,10 @@ the version its measurements were made on; Phase 2.5's lock records the version 
   answer (scope finding 5). It also counts the TREC call with the most criteria (the pilot's fixed call); the pilot's 4
   seeded calls are counted by Phase 2.5's runner when they are drawn (§16 choice 4).
 - One call at a time, a pause between calls, a 429 stopping the command with the counts so far saved and a rerun
-  skipping them (the rate limit is unverified). 633 calls. Writes `docs/phases/evidence/phase-2/token-counts.json`.
+  skipping them (the rate limit is unverified). 633 calls. **[Step 6, 2026-12-09: 636, two TREC calls a model, not
+  one: the one with the most criteria and `trec-202111__NCT00625846__exc` (29), since which is the pilot's fixed
+  call is open (KNOWN-GAPS). The rate limit, checked live: 5,000 requests a minute at the lowest tier, free and
+  separate from message creation, so the 0.2 s pause is far inside it.]** Writes `docs/phases/evidence/phase-2/token-counts.json`.
 - **Line 2 re-projected** on the real input counts: the input share of `planning/03` §3.1's scenarios recomputed from
   the counts at the live Batch prices (`benchmark/prices.toml`), output still the scenarios' estimate; a dated patch to
   `planning/03` §2.1 and §3.1 replaces the 3.5-characters-per-token figures.
@@ -498,6 +517,27 @@ a short check; his answers, and Q2 of the local-inference check revisited (KNOWN
 | 7 | `make check` and CI green; $0 (or a rental in the ledger) | CI's run on the closing commit; `make ledger-check` |
 | 8 | The explanation of quantization and the export | `docs/quantization-explained.md` |
 
+### 13a. The DoD audit, 2026-12-09 ~9:15 PM (at the close)
+
+Two proofs live elsewhere than the table above names: there is no `evidence/phase-2/export.md` or `bakeoff.md`. The
+export's record is `benchmark/export/record.md`, and the bake-off's is §14a, step 5, with its eight run folders under
+`benchmark/runs/dev/`.
+
+| # | Met? | The proof |
+|---|---|---|
+| 1 | **yes** | The 4 pairs: 1 found in another patient's list, 3 trials taken from `trial_info.json` (pinned, `on_request`, SHA-256 `7e927cd9...`); the extract `benchmark/testset/trials-from-trial-info-v1.json`; `testset-check --with-trial-info` ran once and passed (step 2) |
+| 2 | **yes** | `benchmark/testset/testset-v1.jsonl` and `.toml`, numbered from the label file; the Punkt re-split agreed on 52 of 52 checkable notes (§2); criterion counts in the `.toml` (largest 29); `make testset-check` in `make check` |
+| 3 | **yes, as amended** | Every row outside A, the sample of 100 and the rest of A decided with reasons in `evidence/phase-2/alignment-review.md` (filled by Opus, his amendment of 2026-12-09; he decided the 16 disagreements and the heading-span policy); `alignment-v1.jsonl` and `exclusions-v2.toml` committed; `make align-check` in `make check`; **N 959**; no label read or displayed in the review |
+| 4 | **yes** | `evidence/phase-2/token-counts.json` (636 counts: every test call per Claude model, and both candidate pilot calls); `evidence/phase-2/local-token-counts.json` (the largest prompt in Qwen3.5-4B's tokenizer, 1,930); the largest criterion count, 29, in `testset-v1.toml`; `planning/03` patched (line 2, central $9.17) |
+| 5 | **yes** | `benchmark/export/record.md`: the export loads fully on the GPU and parsed in full on both smoke calls, in about 21 minutes of the three-hour box; the bake-off's check (§8.1 step 5) passed, 19 of 21 in full against the library copy's 18. No fallback, so arm 5 stays in v1 |
+| 6 | **yes** | The bake-off measured (§14a step 5); **D5, his: Qwen3.5-4B**; the context size fixed by D6 as revised (§10.1: 16,384 and 8,192; the proviso holds at 1,930 + 8,192); the re-run of `measure-ollama` with the proof call passing on 0.40.21 (`evidence/phase-2/ollama-measure-export.json`). The two numbers go into the settings file Phase 2.5 freezes; no settings file carries them yet |
+| 7 | **yes, pending one read** | `make check` exit 0 at the close, 2,419 passed; CI green through `07ad3e4`. **Item 7's CI run on the closing commit is read after his commit.** `docs/spend-ledger.csv` unchanged since `a3e8fcd` (Phase 1), no rental: **$0** in this phase |
+| 8 | **yes** | `docs/quantization-explained.md`, with a four-question check that also revisits Phase 1's Q2 (his answers pending) |
+
+**No test patient was sent to any model in this phase.** The only things sent anywhere about the test set were its
+prompts to Anthropic's free counting endpoint (§11, the dated exception, scope finding 5), which returns a number and
+no answer.
+
 ## 14. Order of work
 
 | Step | What | Who | Commit |
@@ -510,8 +550,8 @@ a short check; his answers, and Q2 of the local-inference check revisited (KNOWN
 | 3c **[done 2026-12-09 ~3:10 PM; reviewed by Opus ~3:30 PM, fixes ~3:45 PM]** | `alignment-v1.jsonl`, `exclusions-v2.toml`, `instrument/alignment.py`, `score.py` on v2, `make score` | Sonnet; Opus reviews | C4 |
 | 4 **[done 2026-12-09 ~5:41 PM: passed, his call; about 21 minutes]** | **The export session** (§8), with him for the `.wslconfig` line if it is needed | Opus, him | C5 |
 | 5 **[done 2026-12-09 ~7:43 PM: code by Sonnet, reviewed by Opus; runs by Opus; D5 DECIDED (his): Qwen3.5-4B]** | `request_body` options (D3), `pick-bakeoff`, `local --settings --calls`, the bake-off runs, the summary; **his choice** | Sonnet (code), Opus (runs); him | C6 |
-| 6 | The tokenizer and `testset/tokens.py`, the calibration, the sizes, `measure-ollama` again, the truncation proof; **`count-tokens` in his terminal**; the `03` patch | Sonnet (code), Opus (runs); him (the counts) | C7 |
-| 7 | `docs/quantization-explained.md`, version `0.2.0`, `ROADMAP.md`, `KNOWN-GAPS.md`, the DoD audit | Opus | C7 |
+| 6 **[done 2026-12-09 ~8:50 PM: code reviewed, proof passed, `count-tokens` run by him, `03` patched]** | The tokenizer and `testset/tokens.py`, the calibration, the sizes, `measure-ollama` again, the truncation proof; **`count-tokens` in his terminal**; the `03` patch | Sonnet (code), Opus (runs); him (the counts) | C7 |
+| 7 **[done 2026-12-09 ~9:15 PM: his answers to the check pending]** | `docs/quantization-explained.md`, version `0.2.0`, `ROADMAP.md`, `KNOWN-GAPS.md`, the DoD audit | Opus | C7 |
 
 **The commits are his**, each after `make check` passes, `phase 2: ...`. **Steps 4-6 do not wait on his reading (3b)**:
 the export and the bake-off read no test-set file. The model reminder: Sonnet for steps 1, 2, 3a's tool, 3c and 5-6's
@@ -780,10 +820,70 @@ brief:
 - **Open for step 6, D6:** §10.1's `num_predict` takes "the largest visible reply tokens per criterion". On the
   chosen model that is 581 (the export: 1,566), from a 1-criterion call that did not parse, where a reply's fixed
   length falls on one criterion; × 29 × 1.5 it gives over 25,000 tokens. The rule is reconsidered at step 6, before
-  any size is fixed.
+  any size is fixed. **[Settled 2026-12-09 ~7:50 PM (his): fixed sizes, 8,192 and 16,384; §10.1.]**
 - **A test fixed in review:** the real-file test of every committed run folder assumed all were Phase 1's shape, so
   the first D3 folders failed it; it now names Phase 1's five and checks every later folder for D3's four.
   **`make check`: 2,219 before step 5, 2,323 after** (with the eight bake-off folders).
+
+**Step 6, the counts and the proof, 2026-12-09 (code by Sonnet, reviewed by Opus; the proof run by Opus).**
+
+- **Built:** the tokenizer pinned (`qwen-tokenizer`, source `hf-qwen`, revision `851bf6e...`, SHA-256
+  `5f9e4d49...cb42`, copied from step 4's checked download and verified by `fetch`); `testset/tokens.py` (Qwen's chat
+  form in code, from `chat_template.jinja`'s thinking-off branch, lines 61-65, 88 and 147-150); `count-local` and
+  `count-local --check` (`make count-local`, `make count-local-check`; local only, not in `check`); `measure-ollama
+  --settings --model --num-predict --proof-call`; `count-tokens` (`run/count_tokens.py`, wired in `run/cli.py`, the
+  one dated exception to §4's rule, pinned by its own architecture test); `records.window_state`, kept equal to
+  `check_reply` by a test. **`make check`: 2,323 before, 2,419 after** (under `CI=true` 2,404 and 15 skipped: the 10
+  before and 5 new, each needing the tokenizer or the TREC inputs).
+- **The calibration: the constant is 0 on all 42 calls** (both runs on the Qwen3.5-4B weights, 21 each): the code's
+  count equals Ollama's `prompt_eval_count` exactly. Opus's suspicion that a prompt cache would make
+  `prompt_eval_count` count only the uncached part did not hold: 29 of the 42 had a nonzero
+  `prompt_eval_cached_count` (up to 622), and every one still differs by 0.
+- **The counts** (`docs/phases/evidence/phase-2/local-token-counts.json`, 42,186 bytes, SHA-256 `efea991a...428c`,
+  written once; `count-local --check` recomputed it byte for byte in review): the 210 test calls run from 661 to
+  **1,930** tokens (median 905.5), the largest `sigir-201421__NCT00997100__exc`; the 30,874 TREC calls' largest is
+  `trec-202154__NCT02834013__inc` at 5,760. **The proviso holds:** 1,930 + 8,192 = 10,122 ≤ 16,384, so `num_ctx`
+  stays 16,384.
+- **The proof (§10.3), on Ollama 0.40.21 and the export** (`nc-qwen3.5-4b-base`, digest `2270a565...`, Q4_K_M;
+  `docs/phases/evidence/phase-2/ollama-measure-export.json`): **every over-long prompt was refused with HTTP 400**
+  (at 1,024 and 2,048, as `ollama_body` builds it and under every variant), so Phase 1's rule stands on this
+  version. **The proof call `trec-202175__NCT04284436__exc`** (1,930 by the code, tying the longest test prompt; 21
+  criteria) **was not refused, its `prompt_eval_count` was 1,930, and the window check passed** (1,930 + 8,192 under
+  16,384). The largest TREC call, sent at 16,384 with a 1-token reply, gave `prompt_eval_count` 5,760, the code's
+  count again.
+- **Found by the proof: its reply ran to the cap.** `eval_count` 8,192, `done_reason` "length", 214 seconds (about 38
+  tokens a second, not §10.1's 51). The proof's three conditions do not depend on the reply, so it passes; under
+  `planning/07` §6.1 such a reply on a test call counts as "cut off". The bake-off's longest reply on the export was
+  3,144 tokens, so this is the first one seen to run out, on a 21-criterion call, thinking off. The reply's text was
+  not saved (`measure-ollama` keeps counts only). Phase 3's time budget should assume some test calls take about 3.6
+  minutes each.
+- **Review:** every number re-run; the four new architecture rules read; `measure-ollama`'s proof refuses a
+  non-TREC ID before sending; `count-tokens` asks for the key only after every local check, and refuses a saved file
+  made with different settings rather than merging it. One slip in the build, caught and undone by Sonnet: it wrote
+  its tests over `tests/test_count_tokens.py` (Phase 1's) without reading it, restored that file from `HEAD`, and moved
+  them to `tests/test_count_tokens_command.py`. `--out` on `measure-ollama` still overwrites (Phase 1's behavior), so
+  the proof was written to a new file.
+- **`count-tokens`, run by him, ~8:44 PM** (`docs/phases/evidence/phase-2/token-counts.json`, 636 counts, none
+  failed): **the 210 test calls are 305,851 input tokens per model, the same on Haiku, Sonnet and Opus 5.5 call by
+  call**, largest 2,832 (`sigir-201421__NCT00997100__exc`, the same call as the open model's largest), median 1,351.
+  That three models gave the same counts was checked against the code, not taken on trust: each body names its own
+  model, and a test keeps them distinct. The pilot's two candidates: 6,455 (`trec-202134__NCT04141696__inc`, the most
+  criteria) and 3,656 (`trec-202111__NCT00625846__exc`).
+- **Line 2 re-projected** (`planning/03` §2.1, §3.1, §4, §6, dated): the Batch prices were checked live and are
+  unchanged; input is 15% above the 3.5-characters-a-token estimate (the real ratio is 3.03), which adds about 12
+  cents to every scenario: light $3.75, central **$9.17**, heavy $19.39, ceiling $26.55. Line 2's cap ($13) and the
+  $29.97 total of caps are unchanged; the central total is about $21.47. `planning/05` still quotes $21.35 as of
+  2026-12-03, a dated reference left as it is.
+
+**Step 7, the close, 2026-12-09 ~9:00-9:15 PM (Opus).** `docs/quantization-explained.md` (bf16, GGUF, `Q4_K_M` on
+this export, the vision projector, why the base arm is exported, D3's options, counting without the model; a
+four-question check revisiting Phase 1's Q2, his answers pending); version **`0.2.0`** (`pyproject.toml`,
+`__init__.py`, `uv.lock` by `uv lock --offline`); `docs/ROADMAP.md`; `docs/KNOWN-GAPS.md`; the DoD audit (§13a).
+**Found while writing it:** the export record's reading of the library copy's text tensors (2,710,300,672 bytes) is
+larger than the library's whole model layer as §2 read it from the registry (2,648,593,216), so one of the two
+readings is not what it says; the explainer avoids comparing them, and KNOWN-GAPS carries it. Nothing measured on the
+export depends on it. **Phase 2 closed**, item 7's CI read pending on his one closing commit (his call, ~8:41 PM:
+steps 6 and 7 together with everything since `07ad3e4`).
 
 ## 15. Decisions for him
 
@@ -824,7 +924,8 @@ Recommendations are Claude's; each decision is his. **All seven DECIDED 2026-12-
     candidate that fits parses in full on at least 3 more of the 21 calls. His choice confirms or overrules it, on the
     record.
   - (b) His choice after the measurements, with no rule: simpler, and the bake-off has no accuracy to tempt it.
-- **D6. The headroom rule** (§10.1).
+- **D6. The headroom rule** (§10.1). **[Revised 2026-12-09 ~7:50 PM (his): fixed sizes, `num_predict` 8,192 and
+  `num_ctx` 16,384, with the proviso in §10.1; (a) below was taken at step 0 and set aside after the bake-off.]**
   - (a) **Recommended: `num_predict` 1.5 × the largest per-criterion reply × 29, up to the next 256; `num_ctx` 1.2 ×
     (prompt + overhead + `num_predict`), up to the next 1,024.** Enough for a long-winded reply on the largest call,
     small enough that the card's memory is not spent on unused window.

@@ -21,10 +21,17 @@ ROOT = Path(__file__).resolve().parents[1]
 COMMIT = "1" * 40
 REVISION = "2" * 40
 NLTK_COMMIT = "3" * 40
-PINS = {"nih_github_commit": COMMIT, "hf_revision": REVISION, "nltk_data_commit": NLTK_COMMIT}
+QWEN_REVISION = "4" * 40
+PINS = {
+    "nih_github_commit": COMMIT,
+    "hf_revision": REVISION,
+    "nltk_data_commit": NLTK_COMMIT,
+    "qwen_revision": QWEN_REVISION,
+}
 GH = f"https://raw.githubusercontent.com/ncbi-nlp/TrialGPT/{COMMIT}/"
 HF = f"https://huggingface.co/datasets/ncbi/TrialGPT-Criterion-Annotations/resolve/{REVISION}/"
 FTP = "https://ftp.ncbi.nlm.nih.gov/pub/lu/TrialGPT/"
+QWEN = f"https://huggingface.co/Qwen/Qwen3.5-4B/resolve/{QWEN_REVISION}/"
 
 # Content that must never appear in any output (the test set rule: hash, never print).
 MARKER = b"PATIENT-TEXT-MUST-NOT-BE-PRINTED"
@@ -77,6 +84,20 @@ def ftp_entry(path: str, body: bytes, **override: Any) -> dict[str, Any]:
         "bytes": len(body),
         "sha256": sha_of(body),
         "last_modified": "2024-05-28T11:14:46Z",
+    }
+    entry.update(override)
+    return {k: v for k, v in entry.items() if v is not None}
+
+
+def qwen_entry(path: str, body: bytes, **override: Any) -> dict[str, Any]:
+    """The open model's tokenizer (added 2026-12-09, Phase 2 step 6): pinned by revision, held by SHA-256."""
+    entry: dict[str, Any] = {
+        "id": "qwen-" + path.replace("/", "-"),
+        "source": "hf-qwen",
+        "url": QWEN + path,
+        "dest": f"hf-qwen/{path}",
+        "bytes": len(body),
+        "sha256": sha_of(body),
     }
     entry.update(override)
     return {k: v for k, v in entry.items() if v is not None}
@@ -139,12 +160,18 @@ def assert_never_printed(capsys: pytest.CaptureFixture[str]) -> tuple[str, str]:
 
 def test_the_real_manifest_passes(capsys: pytest.CaptureFixture[str]) -> None:
     entries = fetch.load_manifest(ROOT / fetch.MANIFEST)
-    assert len(entries) == 13
-    assert {e.source for e in entries} == {"nih-github", "hf-labels", "nltk-data", "nih-ftp"}
+    assert len(entries) == 14
+    assert {e.source for e in entries} == {
+        "nih-github",
+        "hf-labels",
+        "nltk-data",
+        "nih-ftp",
+        "hf-qwen",
+    }
     assert all(e.git_blob for e in entries if e.source in fetch.BLOB_REQUIRED)
     assert fetch.run_check(ROOT / fetch.MANIFEST) == fetch.EXIT_OK
     out = capsys.readouterr().out
-    assert "13 files, all pinned" in out
+    assert "14 files, all pinned" in out
     assert "(1 on request)" in out
 
 
@@ -268,6 +295,44 @@ def test_an_nltk_data_url_must_name_its_commit_and_carry_a_blob() -> None:
         fetch.parse_manifest(toml_of([no_blob]))
     with pytest.raises(fetch.ManifestError, match="nltk_data_commit"):
         fetch.parse_manifest(toml_of([good], pins={**PINS, "nltk_data_commit": "gh-pages"}))
+
+
+def test_the_real_manifest_pins_the_qwen_tokenizer_by_revision_and_sha256() -> None:
+    """The tokenizer is the file step 4 checked against the tree's LFS SHA-256 (IMPLEMENTATION doc §10.2)."""
+    entries = {e.id: e for e in fetch.load_manifest(ROOT / fetch.MANIFEST)}
+    entry = entries["qwen-tokenizer"]
+    assert entry.source == "hf-qwen"
+    assert entry.sha256 == "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+    assert entry.bytes == 12807982
+    assert entry.git_blob is None
+    assert not entry.on_request  # 12.8 MB, fetched with the rest
+    assert "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a" in entry.url
+
+
+def test_a_qwen_tokenizer_url_must_name_its_revision() -> None:
+    (entry,) = fetch.parse_manifest(toml_of([qwen_entry("tokenizer.json", b"tok")]))
+    assert entry.source == "hf-qwen"
+    branch = qwen_entry(
+        "tokenizer.json",
+        b"tok",
+        url="https://huggingface.co/Qwen/Qwen3.5-4B/resolve/main/tokenizer.json",
+    )
+    with pytest.raises(fetch.ManifestError, match="qwen_revision"):
+        fetch.parse_manifest(toml_of([branch]))
+    other_model = qwen_entry(
+        "tokenizer.json",
+        b"tok",
+        url=f"https://huggingface.co/Qwen/Qwen3.5-9B/resolve/{QWEN_REVISION}/tokenizer.json",
+    )
+    with pytest.raises(fetch.ManifestError, match="qwen_revision"):
+        fetch.parse_manifest(toml_of([other_model]))
+    with pytest.raises(fetch.ManifestError, match="qwen_revision"):
+        fetch.parse_manifest(
+            toml_of([qwen_entry("tokenizer.json", b"tok")], pins={**PINS, "qwen_revision": "main"})
+        )
+    no_pin = {k: v for k, v in PINS.items() if k != "qwen_revision"}
+    with pytest.raises(fetch.ManifestError, match="qwen_revision"):
+        fetch.parse_manifest(toml_of([qwen_entry("tokenizer.json", b"tok")], pins=no_pin))
 
 
 def test_hugging_face_files_may_omit_the_git_blob() -> None:

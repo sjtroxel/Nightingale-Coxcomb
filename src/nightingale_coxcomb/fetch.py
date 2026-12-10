@@ -81,6 +81,9 @@ SOURCES: dict[str, tuple[str, str | None]] = {
     # NIH's FTP folder: no commits, so no pin. The file is held by `bytes`, `sha256` and a recorded
     # `last_modified` (added 2026-12-09, Phase 2 IMPLEMENTATION doc §5.1).
     "nih-ftp": ("https://ftp.ncbi.nlm.nih.gov/pub/lu/TrialGPT/", None),
+    # The open model's tokenizer, pinned to the revision the export was made from (added 2026-12-09, Phase 2
+    # IMPLEMENTATION doc §10.2). A model repo's LFS file has no usable git blob, so it is held by `sha256`.
+    "hf-qwen": ("https://huggingface.co/Qwen/Qwen3.5-4B/resolve/", "qwen_revision"),
 }
 # Sources whose files all have a published git blob id. Hugging Face stores large files in LFS, where the
 # git blob is the pointer, not the file, so a blob id is optional there.

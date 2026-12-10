@@ -488,6 +488,20 @@ def _count(reply: dict[str, Any], key: str) -> int | None:
     return value
 
 
+def window_state(reply: dict[str, Any], num_ctx: int) -> Literal["ok", "filled", "unknown"]:
+    """The window check's verdict on one Ollama reply, the rule ``check_reply`` applies, without a record.
+
+    ``"unknown"``: ``prompt_eval_count`` or ``eval_count`` is absent, not an integer, a ``bool`` or negative
+    (``WindowUnknown``). ``"filled"``: their sum reaches ``num_ctx`` (``WindowFilled``). Otherwise ``"ok"``.
+    ``measure-ollama``'s proof call (Phase 2 step 6) reports it; ``tests/test_truncation.py`` keeps it equal
+    to ``check_reply``'s own verdict.
+    """
+    prompt, generated = _count(reply, "prompt_eval_count"), _count(reply, "eval_count")
+    if prompt is None or generated is None:
+        return "unknown"
+    return "filled" if prompt + generated >= num_ctx else "ok"
+
+
 def check_reply(record: ReplyRecord) -> None:
     """Raise ``NotAnAnswer`` if a saved reply is not an answer. A "no reply" record passes.
 

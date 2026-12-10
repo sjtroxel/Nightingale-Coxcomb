@@ -72,6 +72,18 @@ standard-library-only list: it reads the map with ``json`` and ``instrument/`` a
 A new rule keeps the alignment label-blind at its root: no module under ``testset/`` imports
 ``instrument.labels``, in any spelling (a ``from`` import is read as each name it brings in as well as the
 module, which ``imports()`` alone does not do).
+
+*Changed 2026-12-09 (Phase 2 step 6):* two rules move.
+
+- ``tokenizers`` arrives for the open model's token count, and only ``testset/tokens.py`` may import it (one
+  typed edge, as ``pyarrow`` has, so nothing else comes to depend on it; ``tokens.py`` is not standard
+  library only, so it is not in that list).
+- ``count-tokens`` (§11) is the one runner command that reads the test set, so **the "no ``run/`` module
+  names the test set's folder" rule gets exactly one dated exception: ``run/count_tokens.py``**, which names
+  one file (``benchmark/testset/testset-v1.jsonl``), once, as ``TEST_SET_PATH``. Its own test pins that: the
+  folder's name appears in that module once and only as that file, and it imports nothing from ``testset/``.
+  Every other ``run/`` module, ``run/cli.py`` included, still names it nowhere (``cli`` reaches the path
+  through ``count_tokens.TEST_SET_PATH``).
 """
 
 from __future__ import annotations
@@ -108,6 +120,7 @@ STDLIB_ONLY = (
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py", "testset/notes.py", "testset/criteria.py"}
+TOKENIZERS_ALLOWED = {"testset/tokens.py"}
 
 
 def imports(source: str, package_parts: tuple[str, ...] = ()) -> list[tuple[int, str]]:
@@ -358,6 +371,49 @@ def test_the_pyarrow_readers_exist_so_the_rule_is_not_vacuous() -> None:
         assert "pyarrow" in modules, f"{name} no longer imports pyarrow: shrink PYARROW_ALLOWED"
 
 
+def test_only_the_token_counter_imports_tokenizers() -> None:
+    """Added 2026-12-09 (Phase 2 step 6): the open model's tokenizer library has one door."""
+    offenders = [
+        f"{path.relative_to(PACKAGE).as_posix()}:{line} {module}"
+        for path in _modules()
+        if path.relative_to(PACKAGE).as_posix() not in TOKENIZERS_ALLOWED
+        for line, module in imports(path.read_text(encoding="utf-8"))
+        if module.split(".")[0] == "tokenizers"
+    ]
+    assert not offenders, f"tokenizers imported outside {sorted(TOKENIZERS_ALLOWED)}: {offenders}"
+
+
+def test_the_token_counter_exists_so_the_tokenizers_rule_is_not_vacuous() -> None:
+    scanned = {path.relative_to(PACKAGE).as_posix() for path in _modules()}
+    assert scanned >= TOKENIZERS_ALLOWED
+    for name in TOKENIZERS_ALLOWED:
+        modules = [module for _, module in imports((PACKAGE / name).read_text(encoding="utf-8"))]
+        assert "tokenizers" in modules, (
+            f"{name} no longer imports tokenizers: shrink TOKENIZERS_ALLOWED"
+        )
+
+
+def test_the_tokenizers_rule_has_teeth() -> None:
+    """Every spelling of an import of the library is seen, so a second door could not be opened quietly."""
+    source = (
+        "import tokenizers\n"
+        "import tokenizers.models\n"
+        "from tokenizers import Tokenizer\n"
+        "from tokenizers.pre_tokenizers import Whitespace\n"
+        "import json\n"
+        "from nightingale_coxcomb.testset import tokens\n"
+        "def later():\n"
+        "    import tokenizers\n"
+    )
+    assert [line for line, module in imports(source) if module.split(".")[0] == "tokenizers"] == [
+        1,
+        2,
+        3,
+        4,
+        8,
+    ]
+
+
 # --- the test set stays out of the run path (added 2026-12-09, Phase 2 step 1) ----------------------------
 
 TESTSET_PACKAGE = "nightingale_coxcomb.testset"
@@ -423,16 +479,61 @@ def test_the_testset_import_rule_has_teeth() -> None:
         ]
 
 
-def test_no_run_module_names_the_testset_folder() -> None:
-    offenders = [
-        f"{path.relative_to(PACKAGE).as_posix()}"
-        for path in _modules()
-        if path.relative_to(PACKAGE).as_posix().startswith("run/")
-        and TESTSET_PATH in path.read_text(encoding="utf-8")
+# *Added 2026-12-09 (Phase 2 step 6): the one dated exception.* ``count-tokens`` counts the test set's prompts
+# with Anthropic's free counting endpoint (§11), so ``run/count_tokens.py`` names the test set's one file.
+COUNT_TOKENS_MODULE = "run/count_tokens.py"
+TESTSET_FILE = "benchmark/testset/testset-v1.jsonl"
+
+
+def run_modules_naming_the_testset(sources: dict[str, str]) -> list[str]:
+    """The ``run/`` modules (path -> text) that name the test set's folder, apart from the one exception."""
+    return [
+        name
+        for name, text in sources.items()
+        if name.startswith("run/") and name != COUNT_TOKENS_MODULE and TESTSET_PATH in text
     ]
+
+
+def test_no_run_module_names_the_testset_folder_but_count_tokens() -> None:
+    sources = {
+        path.relative_to(PACKAGE).as_posix(): path.read_text(encoding="utf-8")
+        for path in _modules()
+    }
+    offenders = run_modules_naming_the_testset(sources)
     assert not offenders, (
-        f"run/ names {TESTSET_PATH}: no runner command may read the test set (§4): {offenders}"
+        f"run/ names {TESTSET_PATH}: no runner command but count-tokens may read the test set (§4): "
+        f"{offenders}"
     )
+
+
+def test_the_testset_folder_rule_has_teeth() -> None:
+    """A second ``run/`` module that names the folder is caught, in code or in a comment; the exception is
+    exactly one module; modules outside ``run/`` are not this rule's business."""
+    sources = {
+        "run/cli.py": "x = 1\n",
+        "run/count_tokens.py": f'TEST = "{TESTSET_FILE}"\n',
+        "run/backends.py": f"# reads {TESTSET_PATH}/x\n",
+        "run/spend.py": f'p = "{TESTSET_PATH}"\n',
+        "testset/build.py": f'DIR = "{TESTSET_PATH}"\n',
+    }
+    assert run_modules_naming_the_testset(sources) == ["run/backends.py", "run/spend.py"]
+    assert run_modules_naming_the_testset({"run/cli.py": f'p = "{TESTSET_FILE}"\n'}) == [
+        "run/cli.py"
+    ]
+
+
+def test_count_tokens_names_one_file_once_and_imports_nothing_from_the_testset_package() -> None:
+    """The exception is pinned to that one command's one read: the folder's name appears once, as the file."""
+    path = PACKAGE / COUNT_TOKENS_MODULE
+    source = path.read_text(encoding="utf-8")
+    assert source.count(TESTSET_PATH) == 1 and source.count(TESTSET_FILE) == 1
+    assert 'TEST_SET_PATH = Path("benchmark/testset/testset-v1.jsonl")' in source
+    assert not imports_of_the_testset(source, _package_parts(path))
+    assert "anthropic" not in {name.split(".")[0] for _, name in imports(source)}
+    for column in ANSWER_COLUMNS:
+        assert column not in source
+    cli = (PACKAGE / "run/cli.py").read_text(encoding="utf-8")
+    assert "counting.TEST_SET_PATH" in cli and TESTSET_PATH not in cli
 
 
 # *Added 2026-12-09 (Phase 2 step 5):* run/bakeoff.py reads saved records through instrument/ (``parse`` over

@@ -2,13 +2,14 @@
 
 | Command | Paid | What it does |
 |---|---|---|
-| ``measure-ollama`` | no | Step 6's measurements, to a file |
+| ``measure-ollama [--settings ... --proof-call ID]`` | no | Step 6's measurements; the proof call (§10.3) |
 | ``pick-pair`` | no | Draws the skeleton's pair (seeded), writes it to the settings (step 8 runs it) |
 | ``pick-bakeoff`` | no | Draws the bake-off's 21 calls (seeded); writes ``bakeoff.toml`` once |
 | ``local --run ID [--pairs N]`` | no | The local backend over the skeleton's pair, or N seeded pairs |
 | ``local --run ID --settings PATH --calls bakeoff`` | no | The bake-off's calls, with per-run overrides |
 | ``bakeoff-summary --runs ID ... [--compare LIB EXPORTED]`` | no | Reads saved bake-off runs; sends nothing |
 | ``models-check`` | no (needs the key) | ``models.retrieve`` for the three Claude IDs, to evidence |
+| ``count-tokens`` | no (needs the key) | The free count of every test call per Claude model (§11) |
 | ``standard --run ID`` | yes | Haiku 5.5, standard API |
 | ``batch-submit --run ID`` | yes | Haiku 5.5 by Batch: submit |
 | ``batch-collect --run ID`` | no (needs the key) | Collect the Batch, and append its charge |
@@ -42,6 +43,7 @@ import json
 import os
 import random
 import sys
+import time
 import tomllib
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -54,6 +56,7 @@ from nightingale_coxcomb.instrument import request_builder as rb
 from nightingale_coxcomb.instrument.request_body import anthropic_body
 from nightingale_coxcomb.instrument.sentences import NumberedNote, load_splitter, number_trec_note
 from nightingale_coxcomb.run import backends, bakeoff, gate, spend, store, truncation
+from nightingale_coxcomb.run import count_tokens as counting
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run.records import (
     SETTINGS,
@@ -220,6 +223,10 @@ class Runner:
     trec_ids: Callable[[], frozenset[str]] = rb.load_trec_patient_ids
     git: Callable[[], GitState] = git_state
     inputs: Callable[[], Mapping[str, str]] = manifest_inputs
+    # `count-tokens` (Phase 2 step 6, §11): the one command that reads the test set's file, and its output.
+    test_set_path: Path = counting.TEST_SET_PATH
+    token_counts_out: Path = counting.COUNTS_PATH
+    sleep: Callable[[float], None] = time.sleep
 
     # --- shared pieces ---
 
@@ -450,6 +457,54 @@ class Runner:
         )
         return EXIT_OK
 
+    def count_tokens(self) -> int:
+        """The Claude arms' input-token counts of every test call and two TREC calls (§11). He runs it.
+
+        The order: the key-variable refusal; the settings; the test set read (a refusal here is before the key
+        is asked for); the TREC calls chosen; the saved counts read and checked against this setup; and, only
+        if something is left to count, the key typed into ``getpass``. Free: ``count_tokens`` is not a send.
+        """
+        spend.refuse_key_in_environment(self.environ)
+        s = self._settings().anthropic
+        test_calls, test_sha256 = counting.read_test_calls(self.test_set_path)
+        setup = counting.Setup(
+            models=CLAUDE_MODEL_IDS,
+            effort=s.effort,
+            max_tokens=s.max_tokens,
+            test_sha256=test_sha256,
+            test_calls=tuple(test_calls),
+            trec_calls=tuple(counting.choose_trec_calls(self.all_calls())),
+        )
+        saved_started, counts = counting.load_saved(self.token_counts_out, setup)
+        started = saved_started or self.today().isoformat()
+        todo = counting.pending(setup, counts)
+        if not todo:
+            self.say(
+                f"count-tokens: nothing to count: all {setup.total} counts are saved in "
+                f"{self.token_counts_out}"
+            )
+        else:
+            self.say(
+                f"count-tokens: {len(todo)} of {setup.total} counts to make, one at a time "
+                f"({counting.PAUSE_SECONDS} s apart); free, and saved after each"
+            )
+            client = self._client()
+            try:
+                counting.count_pending(
+                    client,
+                    setup,
+                    counts,
+                    path=self.token_counts_out,
+                    started=started,
+                    sleep=self.sleep,
+                )
+            finally:
+                done = sum(len(model_counts) for model_counts in counts.values())
+                self.say(f"count-tokens: {done} of {setup.total} counts are saved")
+        for line in counting.totals(setup, counts):
+            self.say(line)
+        return EXIT_OK
+
     # --- the paid commands ---
 
     def _plan(self, run_id: str, mode: pricing.Mode) -> _Plan | None:
@@ -609,11 +664,54 @@ class Runner:
 # --- the command that existed before step 7 ------------------------------------
 
 
-def measure_ollama_command(out: Path) -> int:
-    settings = load_settings()
+def _guard_context(settings: Settings, trec_ids: frozenset[str]) -> backends.Context:
+    """A ``Context`` for ``check_calls`` alone, which reads only ``trec_ids``: nothing is run or written."""
+    return backends.Context(
+        directory=Path(),
+        settings=settings,
+        trec_ids=trec_ids,
+        git=GitState("0" * 40, False),
+        inputs={},
+    )
+
+
+def measure_ollama_command(
+    out: Path,
+    *,
+    settings_path: Path | None = None,
+    model: str | None = None,
+    num_predict: int | None = None,
+    proof_call: str | None = None,
+) -> int:
+    """Phase 1's measurements, and (Phase 2 step 6, §10.3) the same on another settings file, model and reply
+    cap, with an optional proof call. With no option it is what it was: the skeleton's settings, to ``out``.
+
+    ``--proof-call`` must name a TREC 2021 call (``all_trec_calls`` is where it is looked up, and
+    ``check_calls`` is run on it); anything else is refused before Ollama is asked anything. The overrides
+    make a new validated ``OllamaSettings``, as ``local``'s do.
+    """
+    try:
+        settings = load_settings(settings_path or SETTINGS)
+    except (OSError, ValueError) as error:  # pydantic's ValidationError is a ValueError
+        raise SetupError(
+            f"cannot read the settings {settings_path or SETTINGS}: {error}"
+        ) from error
+    settings = Runner._overridden(settings, model, False, num_predict, None)
     try:
         calls = all_trec_calls()
-        results = truncation.measure_ollama(backends.urllib_http, settings.ollama, calls)
+        proof = None
+        if proof_call is not None:
+            by_id = {call.request_id: call for call in calls}
+            if proof_call not in by_id:
+                raise SetupError(
+                    f"--proof-call {proof_call!r} is not a TREC 2021 call: nothing was sent"
+                )
+            proof = by_id[proof_call]
+            # The TREC 2021 patient list itself, not the list of calls just built from it.
+            backends.check_calls([proof], _guard_context(settings, rb.load_trec_patient_ids()))
+        results = truncation.measure_ollama(
+            backends.urllib_http, settings.ollama, calls, proof_call=proof
+        )
     except backends.RunStopped as error:
         print(f"measure-ollama COULD NOT RUN: {error}", file=sys.stderr)
         return EXIT_ERROR
@@ -674,6 +772,7 @@ def exit_code_for(error: BaseException, err: Callable[[str], None]) -> int | Non
         | store.AlreadyWritten
         | ledger.LedgerError
         | bakeoff.BakeoffError
+        | counting.CountTokensError
         | SetupError,
     ):
         err(f"REFUSED: {error}\nNothing was sent.{_also(error)}")
@@ -699,6 +798,19 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
         help="Measure how the local Ollama treats an over-long prompt and a repeated one (free)",
     )
     measure.add_argument("--out", type=Path, default=MEASUREMENT_OUT, help="where the numbers go")
+    measure.add_argument(
+        "--settings", type=Path, default=None, help="a settings file (default: the skeleton's)"
+    )
+    measure.add_argument("--model", default=None, help="override the settings' model")
+    measure.add_argument(
+        "--num-predict", type=int, default=None, help="override the settings' num_predict"
+    )
+    measure.add_argument(
+        "--proof-call",
+        default=None,
+        metavar="REQUEST_ID",
+        help="after the measurements, send this one TREC 2021 call at the settings' num_ctx (§10.3)",
+    )
     commands.add_parser("pick-pair", help="Draw the skeleton's pair into the settings (free)")
     commands.add_parser(
         "pick-bakeoff", help="Draw the bake-off's 21 calls into bakeoff.toml, once (free)"
@@ -742,6 +854,10 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
     commands.add_parser(
         "models-check", help="models.retrieve for the three Claude IDs (needs the key)"
     )
+    commands.add_parser(
+        "count-tokens",
+        help="The free token count of every test call per Claude model (his terminal; needs the key)",
+    )
     for name, text in (
         ("standard", "Haiku 5.5 through the standard API (PAID)"),
         ("batch-submit", "Haiku 5.5 by Batch: submit (PAID)"),
@@ -756,7 +872,13 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
         if extra:
             parser.error(f"unrecognized arguments: {' '.join(extra)}")
         if args.command == "measure-ollama":
-            return measure_ollama_command(args.out)
+            return measure_ollama_command(
+                args.out,
+                settings_path=args.settings,
+                model=args.model,
+                num_predict=args.num_predict,
+                proof_call=args.proof_call,
+            )
         runner = runner or Runner()
         if args.command == "pick-pair":
             return runner.pick_pair()
@@ -778,6 +900,8 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
             return runner.bakeoff_summary(args.runs, args.compare)
         if args.command == "models-check":
             return runner.models_check()
+        if args.command == "count-tokens":
+            return runner.count_tokens()
         if args.command == "standard":
             return runner.standard(args.run)
         if args.command == "batch-submit":

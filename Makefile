@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check testset testset-check align-sheet align-status align-map align-check wording-check keys root-check ledger-check runs-check manifest-check web-check deploy-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check web-check deploy-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -66,6 +66,14 @@ align-map: ## Write the alignment map and exclusions-v2.toml once from the answe
 # Rebuilds both in memory from the committed sheet, so CI needs only the inputs testset-check already reads.
 align-check: ## The committed map and exclusions-v2.toml equal what the sheet and the rules make, byte for byte (inside check)
 	@$(PY).testset align-check
+
+# Write-once, local only (CI does not fetch the tokenizer or TREC). Sends nothing to any model: it reads the pinned tokenizer,
+# the test set, TREC 2021 and the saved bake-off records, and counts. Not in `check`; `count-local-check` recomputes it.
+count-local: ## Count every test and TREC prompt in Qwen3.5-4B's tokenizer, calibrated on the bake-off; write the evidence once
+	@$(PY).testset count-local
+
+count-local-check: ## The committed local token counts equal the recomputation, byte for byte (local only; not in check)
+	@$(PY).testset count-local --check
 
 wording-check: ## No never word (planning/06 4.1) in the site's own words, web/src/copy.json (inside check; CI runs it)
 	@$(PY).wording check

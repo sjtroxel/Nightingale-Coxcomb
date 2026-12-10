@@ -21,7 +21,11 @@ measurement (b) comes before any rule is written.
 - (b) the same normal prompt twice in a row, and a different call straight after;
 - (c) the stand-in's tokenizer: deferred (Phase 2 pins the real model's);
 - (d) the reply cap, ``num_predict`` 64;
-- (e) the largest TREC call, against the settings' ``num_ctx``.
+- (e) the largest TREC call, against the settings' ``num_ctx``;
+- (f) *added 2026-12-09, Phase 2 step 6 (§10.3):* the proof call, when one is named: one TREC 2021 call,
+  sent at the settings' ``num_ctx`` and ``num_predict`` (the overrides included), recording whether Ollama
+  refused it, the window check's verdict (``records.window_state``, the rule ``run_ollama`` applies),
+  ``prompt_eval_count``, ``eval_count`` and ``done_reason``.
 
 ``measure_ollama`` takes an injected ``Http`` and calls, so a test exercises it with a fake and no server.
 """
@@ -37,7 +41,7 @@ from typing import Any
 from nightingale_coxcomb.instrument.request_body import ollama_body
 from nightingale_coxcomb.instrument.request_builder import MatchingCall
 from nightingale_coxcomb.run.backends import Http, HttpFailure, OllamaIdentity, read_identity
-from nightingale_coxcomb.run.records import FLOOR_CTX, OllamaSettings
+from nightingale_coxcomb.run.records import FLOOR_CTX, OllamaSettings, window_state
 
 SMALL_CTX = 1024  # (a): the window the first over-long prompt is measured against, as the step 6 prompt asked
 OVERLONG_FACTOR = 2  # (a), (a2): the prompt is about this many times the requested window
@@ -255,11 +259,13 @@ def measure_ollama(
     calls: Sequence[MatchingCall],
     *,
     say: Callable[[str], None] = print,
+    proof_call: MatchingCall | None = None,
 ) -> dict[str, Any]:
-    """All the measurements (a), (a2), (a3), (b), (d) and (e). (c), the tokenizer, is deferred.
+    """All the measurements (a), (a2), (a3), (b), (d), (e) and, if ``proof_call`` is given, (f).
 
-    ``calls`` is every TREC 2021 call, both kinds; the first is the "normal" call, and the one with the most
-    characters (system plus user) is the largest for (e).
+    (c), the tokenizer, is deferred (Phase 2 counts it, in ``testset/tokens.py``). ``calls`` is every TREC
+    2021 call, both kinds; the first is the "normal" call, and the one with the most characters (system plus
+    user) is the largest for (e). ``proof_call`` is sent last, once, with no overrides beyond ``settings``.
     """
     identity: OllamaIdentity = read_identity(http, settings.host, settings.model)
     normal = calls[0]
@@ -344,4 +350,44 @@ def measure_ollama(
 
     say(f"(e) the largest TREC call, {largest.request_id}, at num_ctx {settings.num_ctx}")
     results["e_largest"] = chat(http, settings, largest, label="largest", num_predict=1).as_dict()
+    if proof_call is not None:
+        results["proof_call"] = prove(http, settings, proof_call, say=say)
     return results
+
+
+def prove(
+    http: Http, settings: OllamaSettings, call: MatchingCall, *, say: Callable[[str], None] = print
+) -> dict[str, Any]:
+    """(f) The proof call: one call at the settings' ``num_ctx`` and ``num_predict``, with what it showed.
+
+    ``refused``: Ollama answered with a status of 400 or more. ``window_check``: ``records.window_state``'s
+    verdict on the reply (``ok``, ``filled`` or ``unknown``), or ``no reply`` if there was no reply to check.
+    Nothing here raises for a refusal: the refusal is the measurement.
+    """
+    say(
+        f"(f) the proof call {call.request_id} at num_ctx {settings.num_ctx}, "
+        f"num_predict {settings.num_predict}"
+    )
+    probe = chat(http, settings, call, label="proof call")
+    answered = probe.status == 200
+    verdict = (
+        window_state(
+            {"prompt_eval_count": probe.prompt_eval_count, "eval_count": probe.eval_count},
+            probe.num_ctx,
+        )
+        if answered
+        else "no reply"
+    )
+    return {
+        "request_id": call.request_id,
+        "criterion_count": call.criterion_count,
+        "chars": len(call.system) + len(call.user),
+        "num_ctx": probe.num_ctx,
+        "num_predict": probe.num_predict,
+        "refused": probe.status is not None and probe.status >= 400,
+        "window_check": verdict,
+        "prompt_eval_count": probe.prompt_eval_count,
+        "eval_count": probe.eval_count,
+        "done_reason": probe.done_reason,
+        "probe": probe.as_dict(),
+    }

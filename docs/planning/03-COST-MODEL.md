@@ -22,6 +22,9 @@
   pilot runs `medium` and `high` on the same calls, the call with the most criteria among them; §4.2 lever 1.
 - **Patched 2026-12-06 (his, Phase 3 scope doc decision 3):** §4.1 item 3, a third check against the monthly limits.
 - **Patched 2026-12-07 (his, Phase 1 step 7):** §4.1 item 3, how the third check reads the two months' room.
+- **Patched 2026-12-09 (Phase 2 step 6, IMPLEMENTATION doc §11):** §2.1, §3.1 and §4 line 2's central estimate
+  re-projected on exact input counts from the free counting endpoint (`docs/phases/evidence/phase-2/token-counts.json`)
+  at Batch prices checked live the same evening (unchanged from the table); §6 checks 1 and 2 done for line 2.
 
 ---
 
@@ -64,6 +67,12 @@ output is priced on all of them.
 **Tokens.** Characters are converted at **3.5 per token**. That is deliberately pessimistic for English (4 is the
 common rule of thumb), because current Claude models use a tokenizer that produces somewhat more tokens than older
 ones. Before any spend, Anthropic's free token-counting endpoint replaces this ratio with exact counts (§6).
+**[Measured 2026-12-09 (Phase 2 step 6): the 210 test calls are 305,851 input tokens per arm, the same count on
+Haiku, Sonnet and Opus 5.5 call by call (they count text alike). That is 926,947 characters at 3.03 per token, so
+the 3.5 assumed was not pessimistic enough: input is about 15% above the estimate below. The largest call is 2,832
+tokens (`sigir-201421__NCT00997100__exc`), the median 1,351, far under Haiku's 100,000-token price tier. The two
+candidate pilot calls: `trec-202134__NCT04141696__inc` (the most criteria) 6,455 tokens, and
+`trec-202111__NCT00625846__exc` (29 criteria) 3,656.]**
 
 - **Input per arm:** about 931,500 characters, so **about 0.27M tokens.**
 - **Visible output per arm:** each criterion's answer is its reasoning plus sentence IDs and a label, about 235
@@ -100,12 +109,16 @@ them live.
 
 ### 3.1 The criterion test, three Claude arms (210 calls each)
 
+*Re-projected 2026-12-09 (Phase 2 step 6): input is now the measured 305,851 tokens per arm (was about 266,000);
+output is still each scenario's estimate. Every row rises by about 12 cents; the first figures, for the record,
+were $3.63, $9.05, $19.26 and $26.43.*
+
 | scenario | output tokens per arm | Haiku 5.5 | Sonnet 5.5 | Opus 5.5 | all three |
 |---|---|---|---|---|---|
-| light (80K visible, 500 thinking per call) | 0.19M | $0.06 | $1.19 | $2.38 | **$3.63** |
-| central (120K visible, 2,000 thinking per call) | 0.54M | $0.15 | $2.97 | $5.93 | **$9.05** |
-| heavy (160K visible, 5,000 thinking per call) | 1.21M | $0.32 | $6.32 | $12.63 | **$19.26** |
-| ceiling (every call hits `max_tokens` = 8,000) | 1.68M | $0.43 | $8.67 | $17.33 | **$26.43** |
+| light (80K visible, 500 thinking per call) | 0.19M | $0.06 | $1.23 | $2.46 | **$3.75** |
+| central (120K visible, 2,000 thinking per call) | 0.54M | $0.15 | $3.01 | $6.01 | **$9.17** |
+| heavy (160K visible, 5,000 thinking per call) | 1.21M | $0.32 | $6.36 | $12.71 | **$19.39** |
+| ceiling (every call hits `max_tokens` = 8,000) | 1.68M | $0.44 | $8.71 | $17.41 | **$26.55** |
 
 **Opus 5.5 is about two-thirds of this line in every scenario.** The ceiling row is a true bound, because
 `max_tokens` caps what a call can bill. But a call that hits the cap is cut off mid-answer and fails to parse.
@@ -174,13 +187,13 @@ Listed in the order the money is spent. "Cap" is the most this line may spend be
 |---|---|---|---|
 | 0 | **Outside review of `00`-`07`** (`08`, Gemini 4 Carbon via OpenRouter, 2026-12-02): **spent** | $0.97 | $0.97 |
 | 1 | Skeleton and pilot: the walking skeleton's Haiku 5.5 calls (under a cent at worst), then the pilot's 10 calls per Claude arm, **non-test patients** (TREC 2021) | $0.40 | $1.25 |
-| 2 | Criterion test, three Claude arms | $9.05 | $13.00 |
+| 2 | Criterion test, three Claude arms (*central re-projected 2026-12-09, was $9.05*) | $9.17 | $13.00 |
 | 3 | Teacher answers, 3,000 calls (*now an open-weights teacher, `04` §2.1; re-priced in `05`*) | $1.33 | $3.00 |
 | 4 | Fine-tune GPU | $3.00 | $5.00 |
 | 5 | Demo prompt development on Haiku 5.5 | $0.50 | $0.50 |
 | 6 | Demo, two Sonnet 5.5 builds | $5.10 | $5.00 |
 | 7 | **Outside reviews, pre-tag and pre-launch**: a review of the filled `07` before `eval-v1` (at most $0.25, Phase 2.5), then the pre-launch review (`05` Phase 7), via OpenRouter | $1.00 | $1.25 |
-| | **Total** | **about $21.35** | **$29.97** |
+| | **Total** | **about $21.47** | **$29.97** |
 
 **What changed on 2026-12-03 (his decision, `08` §5 item 3):** every outside review counts inside the $30, today's
 $0.97 included, so there is one total to watch rather than two. To make room: the pilot's cap drops from $1.50 to
@@ -285,7 +298,9 @@ The pilot results are published with the methods, like every other run.
 1. **Prices, live,** from Anthropic's pricing page. The table here is dated 2026-11-03.
 2. **Exact token counts** for all 210 test prompts and the pilot prompts, from the free token-counting endpoint.
    This replaces the 3.5 characters-per-token ratio. It needs the API key set up locally, which it is not as of
-   2026-12-01.
+   2026-12-01. *[Done for the 210 test prompts and both candidate pilot calls, 2026-12-09 (§2.1); the pilot's
+   seeded calls are counted by Phase 2.5's runner when drawn. Check 1 also done that evening for the three Batch
+   prices.]*
 3. **The account: prepaid credit, auto-reload off, the project's own key, the starting balance in the ledger** (§4.1;
    *patched 2026-12-03, `09` F6*). Whose money: decided 2026-12-03 (`00` §9,
    item 4).

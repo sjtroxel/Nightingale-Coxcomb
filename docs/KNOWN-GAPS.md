@@ -2,7 +2,61 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stood, 2026-12-09 ~7:50 PM (STEP 5 DONE: D5 DECIDED, QWEN3.5-4B)
+## START HERE — where things stood, 2026-12-09 ~9:15 PM (PHASE 2 CLOSED, v0.2.0; HIS COMMIT, THEN PHASE 2.5)
+
+> **Phase 2 is closed, uncommitted: DoD 1-8 met (the IMPLEMENTATION doc's §13a), $0, version `0.2.0`.** Steps 6 and 7
+> since `07ad3e4`: the token counts and the proof (§14a, step 6), `docs/quantization-explained.md` (his answers to its
+> four-question check pending), `ROADMAP.md`. `make check` green, 2,419. **Next: his one commit, and item 7's CI read
+> on it; then, tomorrow, Phase 2.5's IMPLEMENTATION doc** (`docs/phases/phase-2.5-pilot-and-tag.md` is its scope doc;
+> the `start-a-phase` skill), approved before any code. **Carried into it:** the pilot's fixed call, still "the TREC
+> call with the most criteria" (`trec-202134__NCT04141696__inc`, 6,455 tokens on Claude) or the bake-off's 29-criterion
+> call (3,656); both are counted. **Carried, open, small:** the export record reads the library copy's text tensors at
+> 2,710,300,672 bytes, more than the library's whole model layer as §2 read it from the registry (2,648,593,216); one
+> reading is wrong, nothing measured on the export depends on it. **For Phase 2.5's item 4:** `planning/07` §5's three
+> `TBD-BAKEOFF` rows are left marked on purpose (2.5 fills every one with the run it came from): the model, Qwen3.5-4B
+> (D5, `bakeoff-*` runs); 16,384 and 8,192 (D6 revised, the proof in `evidence/phase-2/ollama-measure-export.json`).
+> **His, not done:** the README's status line stops at Phase 1 (closed 2026-12-07); Phase 1.5 (12/08) and Phase 2
+> (12/09) are missing. The README is his words, so it was left for him. About five days ahead of the calendar (Phase 2
+> was planned for week 2, 12/14-12/20).
+
+## 2026-12-09 ~8:50 PM — step 6 done (the START HERE block as it stood)
+
+> **Step 6 is done, uncommitted (his call, ~8:41 PM: one commit at the end of Phase 2).** **He ran `count-tokens`**
+> (~8:44 PM, 636 counts, free): the test set is **305,851 input tokens per Claude model**, identical on all three call
+> by call, largest 2,832. **Line 2 re-projected** in `planning/03` (dated): Batch prices checked live, unchanged;
+> input 15% over the old estimate; **central $9.17** (was $9.05), ceiling $26.55; cap $13 and the $29.97 total
+> unchanged. `make check` green. Everything in the IMPLEMENTATION doc's §14a, step 6. **Next: step 7**
+> (`docs/quantization-explained.md` with its short check, version `0.2.0`, `ROADMAP.md`, the DoD audit), **then his
+> one Phase 2 commit.** About five days ahead.
+
+## 2026-12-09 ~8:30 PM — step 6's code reviewed, proof passed (the START HERE block as it stood)
+
+> **Step 6's code is built (Sonnet) and reviewed (Opus), uncommitted; `make check` green, 2,419.** **The calibration
+> constant is 0 on all 42 bake-off calls** (the code's count equals Ollama's `prompt_eval_count`, cached prefix or
+> not). **The largest test prompt is 1,930 tokens**, so the proviso holds (10,122 ≤ 16,384) and **`num_ctx` stays
+> 16,384**. **The proof passed on 0.40.21 and the export** (Opus, $0): over-long prompts refused with HTTP 400; the
+> proof call `trec-202175__NCT04284436__exc` (1,930) not refused, `prompt_eval_count` 1,930, window check passed.
+> **Found:** the proof call's reply ran to the 8,192 cap (214 s, about 38 tokens a second), the first reply seen to
+> run out; it would count as "cut off" on a test call, and Phase 3's time budget should allow for it. **Corrected:**
+> `tokenizers` brought four packages, not one (`huggingface-hub` and two of its own; never imported); `count-tokens`
+> makes 636 counts, not 633. All in the IMPLEMENTATION doc's §14a, step 6. **Next: he runs `count-tokens` in his own
+> terminal (free; the key typed in); then Opus re-projects line 2 (`planning/03`); then step 7.** About five days
+> ahead.
+
+## 2026-12-09 ~8:05 PM — D6 revised; step 6's code handed to Sonnet (the START HERE block as it stood)
+
+> **C6b is committed (`07ad3e4`, the bake-off runs and D5).** **His call, ~7:50 PM: D6 revised to fixed sizes,
+> `num_predict` 8,192 and `num_ctx` 16,384** (the formula's input swung 2-4× between two copies of the same model;
+> the longest bake-off reply was 3,144 tokens; the export fits fully at 16,384), provided the largest test prompt plus
+> 8,192 fits; patched in the IMPLEMENTATION doc's §10.1 and §15 and `planning/07` §5 (dated). **Step 6's code is
+> handed to Sonnet** from `scratch/p2-s6-tokens-counts-prompt.md` (gitignored): the tokenizer pinned (`hf-qwen`,
+> copied from step 4's checked download), `testset/tokens.py` (Qwen's chat form in code, calibrated against the
+> bake-off's 42 saved `prompt_eval_count`s; a non-constant difference stops it), `count-local`, `measure-ollama
+> --proof-call`, and `count-tokens` (his terminal; 636 free counts, the test set plus both candidate pilot calls).
+> **Next: Sonnet builds; Opus reviews; Opus runs the proof on the export; he runs `count-tokens`; Opus re-projects
+> line 2 (`planning/03`).** About five days ahead.
+
+## 2026-12-09 ~7:50 PM — step 5 done, D5 decided (the START HERE block as it stood)
 
 > **C6 is committed (`44d7b7a`, step 5's code).** **The bake-off ran** (Opus, about 50 minutes of local runs, $0):
 > `qwen3.5:4b` 18 of 21 parsed in full, fits fully; `gemma4:e4b` 20 of 21, GPU fit not measurable (`/api/ps` reports
