@@ -2,7 +2,17 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-10 ~8:40 AM (STEP 1 BUILT, REVIEWED, PILOT DRAWN; HIS C2 NEXT)
+## START HERE — where things stand, 2026-12-11 ~9:10 AM (C2 IN; STEP 2, THE PILOT, STARTING)
+
+> **His C2 is in: `08142ac` ("phase 2.5: pilot code, three rules, pilot.toml (step 1)"), pushed 2026-12-10 ~8:30
+> AM, CI green.** The rules are committed before the run that informs them. **Now: step 2, the pilot, in his
+> terminal:** six Batches in the fixed order (`pilot-haiku-medium`, `pilot-haiku-high`, `pilot-sonnet-medium`,
+> `pilot-sonnet-high`, `pilot-opus-medium`, `pilot-opus-high`), each `pilot-submit` then `pilot-collect`, the order
+> enforced in code; Opus reads each back. Line 1's room before the first Batch is $1.23 (the IMPLEMENTATION doc's
+> §5.3). No money spent yet in this phase. Prices last checked live 2026-12-10. About three days ahead (Phase 2.5 was
+> planned for 12/14-12/20).
+
+## 2026-12-10 ~8:40 AM — step 1 built, reviewed, pilot drawn (the START HERE block as it stood)
 
 > **Phase 2.5 step 1 is built (Sonnet) and reviewed (Opus), uncommitted; `make check` green, 2,544.** The two new
 > prices, line 1 checked by the true worst case, the Batch times, `run/pilot.py` (the draw, the order check, the

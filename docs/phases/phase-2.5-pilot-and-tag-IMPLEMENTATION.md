@@ -547,7 +547,7 @@ replies are kept and read by frozen code). With a short check.
 | Step | What | Who | Commit |
 |---|---|---|---|
 | 0 **[done 2026-12-10 ~7:45 AM: D1-D6 as recommended; the amendments applied]** | He reads this doc and takes D1-D6; the amendments (§3) applied | him; Opus | ~~C1~~ C2 (his, 2026-12-10 ~7:50 AM: folded into C2) |
-| 1 **[done 2026-12-10 ~8:35 AM: built (Sonnet), reviewed (Opus), `pick-pilot` run; §14a]** | Prices; `pick-pilot` and its draw; `pilot-submit` / `pilot-collect` with the order check; the line-1 worst-case check; the Batch times; `pilot-summary` with **the three rules in code**; tests | Sonnet (from a `scratch/` prompt); Opus reviews; Opus runs `pick-pilot` | C2 |
+| 1 **[done 2026-12-10 ~8:35 AM: built (Sonnet), reviewed (Opus), `pick-pilot` run; §14a]** | Prices; `pick-pilot` and its draw; `pilot-submit` / `pilot-collect` with the order check; the line-1 worst-case check; the Batch times; `pilot-summary` with **the three rules in code**; tests | Sonnet (from a `scratch/` prompt); Opus reviews; Opus runs `pick-pilot` | C2 **[`08142ac`, pushed 2026-12-10 ~8:30 AM, CI green]** |
 | 2 | **The pilot:** six Batches in order, each submitted and collected in his terminal | him (Opus reads each result back) | C3 |
 | 3 | `pilot-summary`; the rules' results; his confirmation (effort, extra runs); `eval-v1.toml`; `07` filled; `03` re-projected | Opus; him | C4 |
 | 4 | `run/lock.py`, `lock`, `lock-check`, the gate, the official dry run, the tag-checkout guard, `review.py`; tests | Sonnet; Opus reviews | C5 |
