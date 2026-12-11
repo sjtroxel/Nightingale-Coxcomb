@@ -1,0 +1,73 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01JjSd3dAqKBGihtxo1JDGDn",
+      "effort": "medium",
+      "max_tokens": 7500,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "12e94d593fa5657194f21f16319dde1e0f7a6759",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": null,
+    "package_version": "0.2.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0fbd15a08412126946da0c64a486f4493cc2d8120e0bbc91c0bba2554c5ba914",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-11T15:36:57Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"Patient has had XRT to the neck (19 sessions) and RAI ablation, which is at most two prior therapeutic regimens. The note does not describe any further regimens, so the threshold of more than two is not met.\", [0, 1], \"not excluded\"],\n  \"1\": [\"This is an instruction to contact the PI for eligibility uncertainty, not a patient criterion.\", [], \"not applicable\"],\n  \"2\": [\"The patient has metastases to lymph nodes and adrenal glands, which are typically assessed by imaging rather than physical exam alone. No note of purely clinically measurable disease.\", [1], \"not excluded\"],\n  \"3\": [\"This is a section header ('Any of the following') with no standalone condition.\", [], \"not applicable\"],\n  \"4\": [\"The patient received XRT (19 sessions), but the timing relative to registration is not stated. Recency cannot be determined from the note.\", [0, 1], \"not enough information\"],\n  \"5\": [\"The patient had a neck mass resection, hernia repair, and tonsillectomy, but no dates are given. No recent major surgery is described, so none is inferred within 4 weeks.\", [1], \"not excluded\"],\n  \"6\": [\"The patient received neck XRT, which is not expected to cover 25% or more of bone marrow. No marrow-directed radiotherapy is mentioned.\", [1], \"not excluded\"],\n  \"7\": [\"No octreotide or somatostatin analogue therapy is mentioned.\", [], \"not excluded\"],\n  \"8\": [\"No ongoing investigational agents are mentioned.\", [], \"not excluded\"],\n  \"9\": [\"No history of allergic reactions to pazopanib or similar compounds is mentioned.\", [], \"not excluded\"],\n  \"10\": [\"No proteinuria or urine assessment results are mentioned.\", [], \"not excluded\"],\n  \"11\": [\"No QTc prolongation or ECG abnormalities are mentioned.\", [], \"not excluded\"],\n  \"12\": [\"No concomitant medications are listed, so no CYP-interacting medications are documented.\", [], \"not excluded\"],\n  \"13\": [\"The patient has 2 days of worsening dysphagia for solids, poor oral intake, and weight loss, indicating an impaired ability to swallow and retain oral medication.\", [0], \"excluded\"],\n  \"14\": [\"This is a section header ('Any of the following conditions') with no standalone condition.\", [], \"not applicable\"],\n  \"15\": [\"No serious or non-healing wound, ulcer, or fracture is mentioned.\", [], \"not excluded\"],\n  \"16\": [\"No abdominal fistula, GI perforation, diverticulitis, abscess, or recent GI bleeding is mentioned.\", [], \"not excluded\"],\n  \"17\": [\"No history of cerebrovascular accident is mentioned.\", [], \"not excluded\"],\n  \"18\": [\"No myocardial infarction, arrhythmia, unstable angina, or cardiac intervention is mentioned.\", [], \"not excluded\"],\n  \"19\": [\"No history of venous thrombosis is mentioned.\", [], \"not excluded\"],\n  \"20\": [\"No heart failure diagnosis is mentioned.\", [], \"not excluded\"],\n  \"21\": [\"No bleeding disorder or coagulopathy is mentioned.\", [], \"not excluded\"],\n  \"22\": [\"No depression, anxiety, or suicidal ideation is mentioned.\", [], \"not excluded\"],\n  \"23\": [\"Metastases are documented only in lymph nodes and adrenal glands. No brain metastases are mentioned.\", [], \"not excluded\"],\n  \"24\": [\"Lethargy, weight loss, and dysphagia are noted, but no active infection or psychiatric illness is described. The patient states they will comply with the protocol.\", [2], \"not excluded\"],\n  \"25\": [\"The patient is male, so the pregnancy criterion does not apply.\", [], \"not applicable\"],\n  \"26\": [\"HIV status and antiretroviral therapy are not mentioned.\", [], \"not excluded\"],\n  \"27\": [\"No medications or substances affecting pazopanib activity or pharmacokinetics are listed.\", [], \"not excluded\"],\n  \"28\": [\"No concomitant medications associated with QTc prolongation or Torsades de Pointes are listed.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011ChvBn9xSP7H2xd5FKighh",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 3656,
+      "output_tokens": 3571,
+      "output_tokens_details": {
+        "thinking_tokens": 2133
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-202111__NCT00625846__exc"
+}

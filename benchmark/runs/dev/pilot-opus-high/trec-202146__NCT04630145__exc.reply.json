@@ -1,0 +1,68 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01SSLsZhimeiXbi5e2BYVTyL",
+      "effort": "high",
+      "max_tokens": 7500,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "12e94d593fa5657194f21f16319dde1e0f7a6759",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": null,
+    "package_version": "0.2.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d3fb6768ddd552abc11e9440db05eec7381bc2bc30e86234afac3b40095ee4e3",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-11T16:13:18Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note describes a previously healthy man with newly diagnosed TB and does not mention any prior bedaquiline use. Prior bedaquiline exposure would be important history and would likely be recorded, so it is assumed absent.\", [2], \"not excluded\"], \"1\": [\"The patient has active pulmonary TB: cough, night sweats, fever, a cavitary lung infiltrate, and a sputum culture positive for Mycobacterium tuberculosis.\", [0, 4, 5, 6], \"excluded\"], \"2\": [\"The patient is previously healthy, and no cystic fibrosis, COPD, bronchiectasis, asthma or other unstable respiratory disease is mentioned. His oxygen saturation is 97%.\", [2, 4], \"not excluded\"], \"3\": [\"The chest X-ray shows a cavitated infiltrate 1.8 cm in diameter, which is smaller than 2 cm. However, the criterion specifies a chest CT scan, and no CT result is reported. Based on the available imaging, the cavity is under the 2 cm threshold.\", [5], \"not excluded\"], \"4\": [\"The patient has just been diagnosed and no prior aminoglycoside treatment is mentioned. His TB is sensitive to first-line drugs, including streptomycin, which is an injectable aminoglycoside. Since he has drug-sensitive TB, he is not necessarily a candidate for an aminoglycoside, and there is no evidence that one is currently part of his treatment.\", [2, 6], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011ChvEYx44f8pVXDYW1hksD",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1814,
+      "output_tokens": 512,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-202146__NCT04630145__exc"
+}

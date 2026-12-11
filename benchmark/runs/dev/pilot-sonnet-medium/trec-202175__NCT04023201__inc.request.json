@@ -1,0 +1,23 @@
+{
+  "backend": "anthropic-batch",
+  "body": {
+    "max_tokens": 7500,
+    "messages": [
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 55-year-old man who was recently diagnosed with Parkinson's disease.\n1. He is complaining of slowness of movement and tremors.\n2. His disease is ranked as mild, Hoehn-Yahr Stage I.\n3. His past medical history is significant for hypertension and hypercholesterolemia.\n4. He lives with his wife.\n5. They have three children.\n6. He used to be active with gardening before his diagnosis.\n7. He complains of shaking and slow movement.\n8. He had difficulty entering through a door, as he was frozen and needed guidance to step in.\n9. His handwriting is getting smaller.\n10. He is offered Levodopa and Trihexyphenidyl.\n11. He is an alert and cooperative man who does not have any signs of dementia.\n12. He does not smoke or use any illicit drugs.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Nocturnal Symptoms and Quality of Life in Patients With Parkinson's Disease in Shanghai\nTarget diseases: Parkinson's Disease\nInterventions: Nocturnal symptoms\nSummary: This is a cross-sectional, retrospective clinical observation study focusing on the incidence and influencing factors of nocturnal symptoms in patients with Parkinson's disease.\nInclusion criteria:\n 0. Parkinson's disease patients diagnosed according to the diagnostic criteria of MDS\n1. Signing informed consent\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "output_config": {
+      "effort": "medium"
+    },
+    "system": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}."
+  },
+  "body_sha256": "defb1651768921abb401bf7de398ae6909a6ae58b1568a22fce63bce0ce732c3",
+  "criterion_count": 2,
+  "kind": "inclusion",
+  "nct_id": "NCT04023201",
+  "patient_id": "trec-202175",
+  "request_id": "trec-202175__NCT04023201__inc"
+}

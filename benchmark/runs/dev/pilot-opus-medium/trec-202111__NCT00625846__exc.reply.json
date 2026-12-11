@@ -1,0 +1,73 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_0119XBi7SyTkbNGbBXfbxwz8",
+      "effort": "medium",
+      "max_tokens": 7500,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "12e94d593fa5657194f21f16319dde1e0f7a6759",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": null,
+    "package_version": "0.2.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9190ed7b1e2c62686b898df6d18532e350374af986b7296baa1c54ddc6501e86",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-11T16:07:46Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient's prior treatments are neck mass resection, neck radiotherapy (XRT) and radioactive iodine (RAI) ablation. No cytotoxic or targeted systemic regimens are documented. Even if RAI counts as a regimen, the total does not exceed 2.\", [0, 1], \"not excluded\"], \"1\": [\"This is a note to contact the PI, not an exclusion criterion in itself.\", [], \"not applicable\"], \"2\": [\"The disease has metastasized to the lymph nodes and adrenal glands, which implies imaging-measurable disease rather than disease measurable only by physical exam.\", [1], \"not excluded\"], \"3\": [\"This is a header for the sub-criteria that follow.\", [], \"not applicable\"], \"4\": [\"The patient is s/p 19 XRT sessions, but the timing relative to registration is not specified. The XRT may have been recent given the current presentation.\", [0, 1], \"not enough information\"], \"5\": [\"The surgeries (neck mass resection, hernia repair, tonsillectomy) have no recent timing documented. The neck resection preceded XRT and RAI, so it is unlikely to be within 4 weeks.\", [1], \"not excluded\"], \"6\": [\"Radiotherapy was to the neck, which is unlikely to involve >=25% of bone marrow.\", [0, 1], \"not excluded\"], \"7\": [\"No octreotide therapy is mentioned.\", [], \"not excluded\"], \"8\": [\"No investigational agents are mentioned.\", [], \"not excluded\"], \"9\": [\"No allergy history is mentioned.\", [], \"not excluded\"], \"10\": [\"No proteinuria is documented.\", [], \"not excluded\"], \"11\": [\"No QTc prolongation or ECG abnormalities are documented.\", [], \"not excluded\"], \"12\": [\"No CYP-interacting medications are mentioned.\", [], \"not excluded\"], \"13\": [\"The patient presents with worsening dysphagia for solids and poor oral intake, which may impair his ability to swallow and retain oral pazopanib.\", [0], \"excluded\"], \"14\": [\"This is a header for the sub-criteria that follow.\", [], \"not applicable\"], \"15\": [\"No serious or non-healing wound, ulcer, or fracture is mentioned.\", [], \"not excluded\"], \"16\": [\"No GI fistula, perforation, abscess, or bleeding is mentioned.\", [], \"not excluded\"], \"17\": [\"No CVA is mentioned.\", [], \"not excluded\"], \"18\": [\"No recent MI, arrhythmia, unstable angina, angioplasty, or stenting is mentioned.\", [], \"not excluded\"], \"19\": [\"No venous thrombosis is mentioned.\", [], \"not excluded\"], \"20\": [\"No heart failure is mentioned.\", [], \"not excluded\"], \"21\": [\"The 'high bleed risk' noted refers to surgical risk from the tumor's location, not a coagulation disorder. No bleeding disorder is documented.\", [1], \"not excluded\"], \"22\": [\"No depression, anxiety, or suicidal ideation is mentioned.\", [], \"not excluded\"], \"23\": [\"Metastases are to the lymph nodes and adrenal glands only; no brain metastases are mentioned.\", [1], \"not excluded\"], \"24\": [\"No uncontrolled infection or psychiatric illness is documented, and the patient is expected to comply with the protocol.\", [0, 2], \"not excluded\"], \"25\": [\"The patient is male.\", [0], \"not applicable\"], \"26\": [\"No HIV or antiretroviral therapy is mentioned.\", [], \"not excluded\"], \"27\": [\"No medications affecting pazopanib pharmacokinetics are mentioned.\", [], \"not excluded\"], \"28\": [\"No QT-prolonging medications are mentioned.\", [], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011ChvEAFtySUosotPvyem1C",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 3656,
+      "output_tokens": 1815,
+      "output_tokens_details": {
+        "thinking_tokens": 543
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-202111__NCT00625846__exc"
+}

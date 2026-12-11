@@ -1,0 +1,23 @@
+{
+  "backend": "anthropic-batch",
+  "body": {
+    "max_tokens": 7500,
+    "messages": [
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 37-year-old woman who came to the clinic for a routine Pap smear.\n1. The test revealed stage 1B of cervical cancer.\n2. The patient tested positive for HPV 16.\n3. She has three sexual partners and   four children.\n4. She underwent tubal ligation.\n5. She smokes 30 packs/year and drinks alcohol frequently.\n6. She is otherwise healthy.\n7. She was offered a radical hysterectomy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Clinical Trial for Registration of HPV Nucleic Acid Genotyping Assay Kit\nTarget diseases: Cervical Cancer\nInterventions: HPV Genotyping Nucleic Acid Assay Kit\nSummary: The objective of this study is to verify the clinical effectiveness of HPV Genotyping Nucleic Acid Assay Kit. This is a multi-center clinical study involving at least three study centers, each with screening sites. The protocol describes two study phases: Phase I is a baseline study of the screened population and ASCUS referral population (if necessary), the data of which will be submitted after the baseline study is completed; Phase II is a three-year follow-up study of the screened population, the data of which will be submitted again after the follow-up is completed.\nInclusion criteria:\n 0. Female subjects ≥ 21 of age and < 65 of age\n1. Subjects who have signed the inform consent form\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "output_config": {
+      "effort": "medium"
+    },
+    "system": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}."
+  },
+  "body_sha256": "86490f4a7f806a80d7f34beae8a0e15a874d85db1ed7f9c1c9cd41e3dccb6bd6",
+  "criterion_count": 2,
+  "kind": "inclusion",
+  "nct_id": "NCT04461678",
+  "patient_id": "trec-202131",
+  "request_id": "trec-202131__NCT04461678__inc"
+}

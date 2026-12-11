@@ -597,6 +597,41 @@ that wait on something outside.
   the fixed call is 29 of the pilot's 42 criteria and dominates the pooled visible-per-criterion figure, as D2's
   formula has it.
 
+**Step 2 (2026-12-11 ~9:35-10:18 AM, done; his terminal, Opus reading each run back).** Order and charges as in
+§5.2; all six runs 5 of 5 replies, **none of the 30 cut off, all 30 parsed in full**, no refusals. **Line 1 spent
+$0.17** (six rows), room left $1.06.
+
+- **`pilot-haiku-medium`** `msgbatch_01JjSd3dAqKBGihtxo1JDGDn`, 83 s; **`pilot-haiku-high`**
+  `msgbatch_01SUpxUwRJBZyMGDTqkB3PkG`, 169 s; **`pilot-sonnet-medium`** `msgbatch_01XZNqVjoa4DiBey7i1Y2pnE`, 103 s;
+  **`pilot-sonnet-high`** `msgbatch_01UqXJvoJDFqMPfhvWHvfndd`, 122 s. $0.01, $0.01, $0.02, $0.02 in the ledger (each
+  rounded up to the cent; Haiku's true cost is about a quarter of a cent). **`pilot-opus-medium`**
+  `msgbatch_0119XBi7SyTkbNGbBXfbxwz8`, 116 s, $0.05; **`pilot-opus-high`** `msgbatch_01SSLsZhimeiXbi5e2BYVTyL`, 104 s,
+  $0.06. Opus thought on 1 of 5 at `medium` (the 29-criterion call, 543) and 3 of 5 at `high` (916 on that call).
+- **`pilot-summary` (printed, not yet `--write`; that is step 3):** Rule 1 **`high`** (projection $3.5994, medium
+  $3.0649; 0 of 15 cut off at each); Rule 2 **`max_tokens` 6,000** (T 2,354, V29 1,535, L 3,889, all Haiku `high`;
+  1.5 x 3,889 = 5,833.5), the Opus Batch's true worst case at 6,000 $13.28; Rule 3 **4 extra Haiku runs** (room
+  $9.4006, one run $0.1263). All three go to him for confirmation at step 3.
+- **Sonnet 5.5 did not think at either level: `thinking_tokens` 0 and no thinking block on all 10 replies.** Haiku
+  thought on 8 of 10 (both misses are 2-criterion calls at `medium`). The requests are as designed (no `thinking`
+  field; `output_config.effort` only). **Checked live 2026-12-11** (platform.claude.com `thinking.md`,
+  `adaptive-thinking.md`, `prompting-claude-sonnet-5-5.md`): with no `thinking` field Sonnet 5.5 runs adaptive
+  thinking, and the prompting page's "Reasoning tasks with JSON output" says that on a JSON answer to a task needing
+  a few steps "the model often answers without thinking first, particularly at `low` and `medium` effort", with lower
+  accuracy; its remedies are a "Think the problem through before you answer." line or `xhigh`. NIH's prompt ends
+  "Plain JSON output:", and its per-criterion explanation carries Sonnet's reasoning in the visible text.
+- **His decision (~10:05 AM): option 1, the design unchanged.** The prompt stays NIH's and the same for every arm; no
+  `xhigh`; Rule 1 as committed. Sonnet's not thinking is a result, reported on the methods page with the docs cited.
+  Rejected: the "think first" line in the shared prompt (a new prompt version for every arm, all six runs redone,
+  worst case past line 1's room) and an `xhigh` level (reopens the committed rule).
+- **One test fixed at C3 (Opus):** `test_every_committed_collected_record_still_loads_without_the_new_fields` assumed
+  no pilot record was committed; it now requires the Batch times absent on Phase 1's records and present on the
+  pilot's. `make check` green, 2,550.
+- **Small, for step 4:** a second `pilot-submit` on a run with an uncollected Batch is refused correctly, but the
+  message says "run batch-collect first"; for the pilot it should name `pilot-collect`.
+- **Note for step 3:** §14's "the pilot's replies record whether the tree was clean, and they should" cannot hold for
+  a Batch: the collect step reads `git status` after submit has written the run's own untracked files, so every
+  Batch reply records `git_clean: false` (Phase 1's `skeleton-batch` replies do too).
+
 ## 15. Decisions for him
 
 Recommendations are Claude's; each decision is his. **All six DECIDED 2026-12-10 ~7:35 AM (his): (a), as recommended.**

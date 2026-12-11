@@ -1,0 +1,73 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01SUpxUwRJBZyMGDTqkB3PkG",
+      "effort": "high",
+      "max_tokens": 7500,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "12e94d593fa5657194f21f16319dde1e0f7a6759",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": null,
+    "package_version": "0.2.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2879a01c6d39f48cd908410a7a62f37b35e2dc1be7239651e1a5673fb7ff8093",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-11T15:42:19Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The criterion requires age ≥18 years. The patient is a 34-year-old woman, so she meets it.\", [0], \"included\"], \"1\": [\"The criterion requires an expected ICU stay of at least 48 hours. The patient is an outpatient who comes to clinic for non-specific bone and joint pain, with no critical illness or ICU admission mentioned. A good note would mention a critical illness or ICU need, so the criterion is assumed not to be met.\", [0], \"not included\"], \"2\": [\"The criterion requires 25(OH)D ≤20 ng/ml. The note reports Vit D of 14 ng/ml, which is within the deficiency range, so the patient meets it.\", [4], \"included\"], \"3\": [\"The criterion applies only when oral food intake is not possible, requiring nasogastric tube administration. The patient is an ambulatory outpatient with no mention of impaired oral intake, so the conditional premise does not apply.\", [0], \"not applicable\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011ChvCEoTQLvcdcSoe8VeSs",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1217,
+      "output_tokens": 1069,
+      "output_tokens_details": {
+        "thinking_tokens": 745
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-202153__NCT01130181__inc"
+}

@@ -346,11 +346,17 @@ def test_sonnet_and_opus_are_priced_at_the_batch_prices_of_2026_12_10() -> None:
 
 
 def test_every_committed_collected_record_still_loads_without_the_new_fields() -> None:
+    """Records collected before the Batch times existed (Phase 1's) load with both as None; the pilot's,
+    collected after, carry both (2026-12-11: the test first assumed no pilot record was committed)."""
     found = sorted((ROOT / "benchmark/runs").rglob("batch-*.collected.json"))
-    assert found  # Phase 1's skeleton Batch, at least
+    older = [path for path in found if not path.parent.name.startswith("pilot-")]
+    assert older  # Phase 1's skeleton Batch, at least
     for path in found:
         record = load(CollectedRecord, path.read_bytes())
-        assert record.batch_created_utc is None and record.batch_ended_utc is None
+        if path in older:
+            assert record.batch_created_utc is None and record.batch_ended_utc is None
+        else:
+            assert record.batch_created_utc is not None and record.batch_ended_utc is not None
         assert dump(record) != b""
 
 

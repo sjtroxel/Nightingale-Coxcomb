@@ -1,0 +1,73 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01SSLsZhimeiXbi5e2BYVTyL",
+      "effort": "high",
+      "max_tokens": 7500,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "12e94d593fa5657194f21f16319dde1e0f7a6759",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": null,
+    "package_version": "0.2.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "21367ad2718e05efe1ef0c824cf7bd2cd96df77b080d3ee49680f296c96c2d69",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-11T16:13:18Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient's prior treatments are neck mass resection, neck radiotherapy (XRT) and radioactive iodine (RAI) ablation. Even if XRT and RAI are counted as therapeutic regimens, the total is at most 2, so the patient does not exceed the limit. No systemic cytotoxic or targeted agents are mentioned.\", [0, 1], \"not excluded\"], \"1\": [\"This is a note to contact the principal investigator if prior-therapy eligibility is uncertain. It is not an exclusion condition itself.\", [], \"not applicable\"], \"2\": [\"The disease is metastatic to lymph nodes and adrenal glands, which implies imaging-detectable disease. It is therefore not measurable by physical examination only.\", [1], \"not excluded\"], \"3\": [\"This is a header for the sub-criteria that follow.\", [], \"not applicable\"], \"4\": [\"The patient had 19 sessions of XRT, and the current dysphagia may be radiation-related. However, the timing of the radiotherapy relative to registration is not stated.\", [0, 1], \"not enough information\"], \"5\": [\"Neck mass resection preceded both XRT (19 sessions) and RAI ablation, so it is very unlikely to have been within 4 weeks. No other recent major surgery is mentioned.\", [1], \"not excluded\"], \"6\": [\"Radiotherapy was given to the neck only, which does not involve 25% or more of the bone marrow.\", [1], \"not excluded\"], \"7\": [\"No octreotide therapy is mentioned.\", [], \"not excluded\"], \"8\": [\"No ongoing investigational agents are mentioned.\", [], \"not excluded\"], \"9\": [\"No history of allergy to pazopanib or similar compounds is mentioned.\", [], \"not excluded\"], \"10\": [\"No urine protein assessments are reported.\", [], \"not enough information\"], \"11\": [\"No ECG or QTc data are reported.\", [], \"not enough information\"], \"12\": [\"No concomitant medications are listed, so there is no evidence of CYP-interactive drugs.\", [], \"not excluded\"], \"13\": [\"The patient has worsening dysphagia for solids, poor oral intake and 20 lb weight loss. These impair the ability to swallow and retain oral pazopanib.\", [0], \"excluded\"], \"14\": [\"This is a header for the sub-criteria that follow.\", [], \"not applicable\"], \"15\": [\"No serious or non-healing wound, ulcer or fracture is mentioned.\", [], \"not excluded\"], \"16\": [\"No history of fistula, perforation, diverticulitis, abscess or recent GI bleeding is mentioned.\", [], \"not excluded\"], \"17\": [\"No history of stroke is mentioned.\", [], \"not excluded\"], \"18\": [\"No recent MI, arrhythmia, unstable angina or cardiac intervention is mentioned.\", [], \"not excluded\"], \"19\": [\"No venous thrombosis is mentioned.\", [], \"not excluded\"], \"20\": [\"No heart failure is mentioned.\", [], \"not excluded\"], \"21\": [\"The 'high bleed risk' refers to surgical risk from the tumor's size and proximity to the trachea and recurrent laryngeal nerve. It is not a coagulation disorder, and no bleeding disorder is mentioned.\", [1], \"not excluded\"], \"22\": [\"No depression, anxiety or suicidal ideation is mentioned.\", [], \"not excluded\"], \"23\": [\"Metastases are to lymph nodes and adrenal glands only; no brain metastases are mentioned.\", [1], \"not excluded\"], \"24\": [\"No uncontrolled infection or psychiatric or social issues are mentioned, and the note states the patient will comply with the protocol.\", [2], \"not excluded\"], \"25\": [\"The patient is male.\", [0], \"not applicable\"], \"26\": [\"No HIV infection or antiretroviral therapy is mentioned.\", [], \"not excluded\"], \"27\": [\"No medications affecting pazopanib pharmacokinetics are mentioned.\", [], \"not excluded\"], \"28\": [\"No QTc-prolonging medications are mentioned.\", [], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011ChvEYzHkmFREyf7Lcm94R",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 3656,
+      "output_tokens": 2293,
+      "output_tokens_details": {
+        "thinking_tokens": 916
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-202111__NCT00625846__exc"
+}

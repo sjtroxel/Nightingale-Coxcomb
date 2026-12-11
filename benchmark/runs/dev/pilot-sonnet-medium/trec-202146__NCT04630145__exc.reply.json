@@ -1,0 +1,68 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01XZNqVjoa4DiBey7i1Y2pnE",
+      "effort": "medium",
+      "max_tokens": 7500,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "12e94d593fa5657194f21f16319dde1e0f7a6759",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": null,
+    "package_version": "0.2.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "82cdaf8480962a0402a3ef2325a6fd0d2970ee3c27ef6fc4bf0ac10655eab9b8",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-11T15:51:08Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"No mention of prior bedaquiline exposure; previously healthy man with newly diagnosed TB, so exposure is unlikely.\", [2, 6], \"not excluded\"], \"1\": [\"Patient has culture-positive Mycobacterium tuberculosis with cavitary infiltrate, i.e., active TB disease.\", [5, 6], \"excluded\"], \"2\": [\"No cystic fibrosis or chronic respiratory disease such as COPD, bronchiectasis or asthma is mentioned; patient described as previously healthy.\", [2], \"not excluded\"], \"3\": [\"The cavity is on chest X-ray, with infiltrate diameter 1.8 cm (<2 cm); no CT is reported. The cavity does not meet the >=2 cm criterion.\", [5], \"not excluded\"], \"4\": [\"Patient has not been treated yet. Streptomycin sensitivity is noted, but there is no evidence of current aminoglycoside treatment, and the investigator's judgment about candidacy is not given.\", [6], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011ChvCsyrWZnvhsfsyVdrug",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1814,
+      "output_tokens": 353,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-202146__NCT04630145__exc"
+}

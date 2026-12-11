@@ -1,0 +1,73 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01SSLsZhimeiXbi5e2BYVTyL",
+      "effort": "high",
+      "max_tokens": 7500,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "12e94d593fa5657194f21f16319dde1e0f7a6759",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": null,
+    "package_version": "0.2.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b6853449fb121e72c8a03f4064511107cc4d3dd0cbc56cb21e48ef5686a69556",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-11T16:13:18Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS9AYKEAgUGAI4AUIIdGhpbmtpbmcSDM+iZVmvYgL2br5r8xoMZiue9XX1lGL6tkvVIjCI5TlnHeX0TSXECIAImc/eJNB1BiJ8BO/oxhTpnO9OY37/UEA9wBU33Pir7HGZwBwqkQapqyY21vz7tOofusSADI8e3/Z5K9abjVOO3LaZ/iJsRTLEccwj2+FA+YEXBePCZ1hdy7O1uz+o1UmphT6B+vXrL5MaJGVwTx3YVygnJDUmxwSDuYSOHrZdszEI+E+iy5AG05JRux7SqHKviZnDqCr8gKdVmDPU0tnhg+UT90qPRkKUWSqVz4p3gjT0RgXFKAK3C1A3j2LCZNZDjPlftHrTXJl8HnT8o6M8HDkLxjippHGrumNhRGX+hWeh4Gee17EXlOVv+H1D7qRUKh49xUScQXv7JIW+DQpnuT/hOZ9exwBCRXfnqR/8KWIIArROCj9yad5MFozvetclmXpLQD3c6ilStXU9/0yhkfPiO6uoCKg1CieRlhNZ4qN9MQQ9i9QHH/XWcYPCs4BgbTgEMyvDxGlwQsAjXYgzcjTOXceJuPNddKp64xFeNLA8LUdTyxGrhTqEycfFfnoIUw/wu4yWhjSWCUOmpaoGlV3RCGITggP/44sQ+gP8f/XcmDPo7eznCzHj0f2XBcIU9gM39guNMKm40b5YWjk67o1IlVPE3rRe5lgfc2c6wUpeP39MfHzO8II9H716wWRmxZx4fFAAGUxQEaPBuzLb8f9rGrKALfooxZHnUS4DQt0E3biOrYnx2XgZqmoRXQVVd7jlbyooGhkHkqfx2ZkHQ/iaGtwCHh+SrFlE0tHHOFyuNMoqTa+ClE1YtzrxNJZ9P3fHI28uoQ3CtenRoMy1DZepzGWtEX3QofQ/Ur939JJ0hJeDCziWoUefP3sGWCM2hcvfVJtN58StuSmHg7RAcXCnE7lwBrrjYrknHny2ultsonDSvO5gLXaTtNBTxTdJWr+/cBtJyauOvyfVzziGv7672EWY7OdER2qWha/7Zvixt0lylRCCAs7Umvb7QMC+1Ds9xBZya/9iV4oZhpJr/PrDap+F4sQnJZW9lqYY8NnkP54xiK5o9XwtSUJbNb9Yt+UsQEKxn4E/NMlbPA5ym9YWN8hWF66WKl0WiSMnEb8Xh39HS9kwxrHuc12VEnVEPy1PmnsXgBgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient was recently diagnosed with Parkinson's disease and has bradykinesia (slowness of movement), tremor, freezing, and micrographia. Bradykinesia plus tremor fits the MDS clinical diagnostic criteria for parkinsonism, and he is being treated with Levodopa. The note does not explicitly say the MDS criteria were used, but the diagnosis and features are consistent with them.\", [0, 1, 2, 7, 8, 9, 10], \"included\"], \"1\": [\"The note states the patient will provide informed consent.\", [13], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011ChvEYzMUee8tXPjy6RkyX",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1230,
+      "output_tokens": 314,
+      "output_tokens_details": {
+        "thinking_tokens": 117
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-202175__NCT04023201__inc"
+}

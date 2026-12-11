@@ -2,7 +2,17 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-11 ~9:10 AM (C2 IN; STEP 2, THE PILOT, STARTING)
+## START HERE — where things stand, 2026-12-11 ~10:20 AM (THE PILOT RAN; HIS C3 NEXT)
+
+> **Step 2 is done: all six pilot Batches submitted and collected in his terminal, 30 of 30 replies, none cut off,
+> all parsed in full, $0.17 on line 1** (room left $1.06). Each run read back by Opus; the as-built record is the
+> IMPLEMENTATION doc's §14a, step 2. **Sonnet 5.5 did not think at either level** (documented Sonnet 5.5 behavior on
+> JSON answers, checked live); **his decision (~10:05 AM): the design unchanged**, reported as a result. **The rules,
+> printed (not yet written):** effort `high`, `max_tokens` 6,000, 4 extra Haiku runs. **Next: his C3** (the six run
+> folders, the ledger rows, §14a and this block); **then step 3**: `pilot-summary --write`, his confirmation of the
+> three results, `eval-v1.toml`, `07` filled, `03` re-projected (C4). About three days ahead.
+
+## 2026-12-11 ~9:10 AM — C2 in, the pilot starting (the START HERE block as it stood)
 
 > **His C2 is in: `08142ac` ("phase 2.5: pilot code, three rules, pilot.toml (step 1)"), pushed 2026-12-10 ~8:30
 > AM, CI green.** The rules are committed before the run that informs them. **Now: step 2, the pilot, in his

@@ -1,0 +1,68 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01UqXJvoJDFqMPfhvWHvfndd",
+      "effort": "high",
+      "max_tokens": 7500,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "12e94d593fa5657194f21f16319dde1e0f7a6759",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": null,
+    "package_version": "0.2.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "137a1d4b5c8eac92b9158c0de7c49730f1c27b6288b763aca6be6c438fa5a151",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-11T15:56:47Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note does not list prior systemic regimens. The patient has had RAI ablation and XRT, but the number of regimens and their timing cannot be determined.\", [1], \"not enough information\"], \"1\": [\"This is a note to contact the PI and not a criterion that applies to the patient.\", [], \"not applicable\"], \"2\": [\"The patient has metastases to lymph nodes and the adrenal glands, which are likely measurable by imaging. There is no indication that disease is measurable by physical exam only.\", [1], \"not excluded\"], \"3\": [\"This is a header with no content, so it is not applicable.\", [], \"not applicable\"], \"4\": [\"The patient had XRT of 19 sessions, but its timing is not given. It may have been recent, since the dysphagia may be related to it.\", [0, 1], \"not enough information\"], \"5\": [\"No recent major surgery is documented. The neck mass resection, hernia repair and tonsillectomy have no dates and appear to be historical.\", [1], \"not excluded\"], \"6\": [\"The XRT was to the neck only, which is unlikely to cover 25% of bone marrow.\", [0, 1], \"not excluded\"], \"7\": [\"No octreotide use is mentioned.\", [], \"not excluded\"], \"8\": [\"No investigational agents are mentioned.\", [], \"not excluded\"], \"9\": [\"No allergy history is mentioned.\", [], \"not excluded\"], \"10\": [\"No urine protein data are available.\", [], \"not enough information\"], \"11\": [\"No ECG or QTc data are available.\", [], \"not enough information\"], \"12\": [\"No medications are listed.\", [], \"not enough information\"], \"13\": [\"The patient has worsening dysphagia for solids, poor oral intake and weight loss. This likely impairs the ability to swallow and retain oral pazopanib.\", [0], \"excluded\"], \"14\": [\"This is a header with no content, so it is not applicable.\", [], \"not applicable\"], \"15\": [\"No wounds, ulcers or fractures are mentioned.\", [], \"not excluded\"], \"16\": [\"No GI fistula, perforation, diverticulitis, abscess or GI bleeding is mentioned.\", [], \"not excluded\"], \"17\": [\"No CVA history is mentioned.\", [], \"not excluded\"], \"18\": [\"No cardiac history is mentioned.\", [], \"not excluded\"], \"19\": [\"No venous thrombosis is mentioned.\", [], \"not excluded\"], \"20\": [\"No heart failure is mentioned.\", [], \"not excluded\"], \"21\": [\"No bleeding disorder is mentioned. Bleeding risk was due to tumor location, not a coagulation disorder.\", [1], \"not excluded\"], \"22\": [\"No depression, anxiety or suicidal ideation is mentioned.\", [], \"not excluded\"], \"23\": [\"Metastases are to lymph nodes and the adrenal glands, with no brain metastases mentioned.\", [1], \"not excluded\"], \"24\": [\"No active infection or psychiatric illness is mentioned, and the patient is stated to comply with the protocol. Lethargy is non-specific.\", [0, 2], \"not excluded\"], \"25\": [\"The patient is a 75-year-old male, so pregnancy does not apply.\", [0], \"not applicable\"], \"26\": [\"No HIV is mentioned.\", [], \"not excluded\"], \"27\": [\"No medications are listed.\", [], \"not enough information\"], \"28\": [\"No medications are listed.\", [], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011ChvDJHYYmSkJkg2365sqB",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 3656,
+      "output_tokens": 1135,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-202111__NCT00625846__exc"
+}

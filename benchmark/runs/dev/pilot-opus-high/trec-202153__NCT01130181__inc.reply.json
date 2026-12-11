@@ -1,0 +1,73 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01SSLsZhimeiXbi5e2BYVTyL",
+      "effort": "high",
+      "max_tokens": 7500,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "12e94d593fa5657194f21f16319dde1e0f7a6759",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": null,
+    "package_version": "0.2.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a70cf1635558fd5274394b2848f19538f7fee896b07e43640f217b3db52d5e83",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-11T16:13:18Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSqAcKEAgUGAI4AUIIdGhpbmtpbmcSDOc10Qu4g0dFoGkv9xoMf5SIWMs27/sa1P/hIjA3x7IdS/1l3oQlEm9TN2VgIQeYKsk7SwEpUmQvxHbSp5m5bR7vHOqaMt1loFP/fvAqxQZrq7xRHhQO2b8C7wYroatxay7p4EmMZYKJPbK0Q6NRBAcddWC/PAi7+d9wxbo+31CeNNURL8bK43QzjSYZMaCFhrGXwfsV0Ywn2sPvPD7k9ujDVMQQbMpVL0LiyohZx+FpeG0JgVj1ZK//hqGAQrnjeNl59KuD0xK75o8zEcS5yC4pTtMp246zewtuVFrEzaKCPPRFddjyAlOSA94sjMuUyMvOwgEjnWGFfSRaXTXnGUsqdDCEpwGU6Bx0RnilnNqFnrD3qMKDgRA1160wsUu2awb2Ux3WATjKN2ctaSnm6/071ixT6OixJ3InDZhisDbcXuUhD7rrp/9IzuX8oawhgWVqSZhiuuwcL6QgjiZep1lu1bbHzxPEmAYTHQROvgXdy1lfMlKb4n42p9QIu6nqDtMbxsNU1cFdPQjU3UCDbyjzCPMb0XIhUL+iSUJIO/axWO5q5sv/P66Qqq45wcdpG+KJlH/w67OPnx2PXXQrBxWE/sP+vCdPwoRSe/SPOh4k7Hk016fDpNFvYYBExBtn8Cg4rkXumJyGsDh37LSqLocHKkfACotLeQTKzxkMK/p1YbB3NXn78fWbr/W4kGSaWQ/1DBtcpJWM1I9kDzq6QAfdIwmmRRxEsY7lMmW1NVTOIICIRW7dZY+I3azO+O4c3zDgEv1FdgI7uU9LmhvbWjC5xUEKFtSB9Gf6PkzfEFHuwy8uCJhvzikpnDT/dkz9V84MRf2YWCzf98wqm4LB9GPoYEyH6KAkEYKyYT8orNMmLw91rinfa3QfxARae/XyxSkQxq8mErU8TFhSbBHoBpCNbHa6ri0yNvs/uGPybXkKZaFFHpLn8u/OVIxLfccyATdqMatjyYw3qe5aLZ7oVJ6aK1Ps7gyQcEEc1Aij8LQwofhpN+gsQT0YtbNnuXiOfvW/fC1ZfXIs8QdB1EhQjd4zPp6hSb+2KYPESX/gPPFCwrUVIRgRrRLT2v+M7NohSZZtecbeJtvBNDw2tayZwYH1NjD5Q9Z+wbhSsiee/4ZaFwDWIqnKZ6yaffQ4uVdbmJ8fZEKMyH+fp5rErs6vWrA6pBHfiaVOEkPwPFlBtzMTpy+Zy7xo7t3UHKmtXmbvo05CtIUYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is 34 years old, which meets the requirement of age 18 or older.\", [0], \"included\"], \"1\": [\"The patient is seen in an outpatient clinic for non-specific bone and joint pain. Her vital signs are stable and she is otherwise healthy, with no critical illness. An ICU stay of 48 hours or more is not expected.\", [0, 2, 3, 4], \"not included\"], \"2\": [\"Her vitamin D level is 14 ng/ml, which is at or below the 20 ng/ml threshold for deficiency.\", [4], \"included\"], \"3\": [\"This criterion applies only when oral food intake is not possible. The patient is a healthy outpatient with no reason to think she cannot eat, so the premise is not met.\", [0, 2, 4], \"not applicable\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011ChvEYzQhLGHpNkLQnZV6z",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1217,
+      "output_tokens": 397,
+      "output_tokens_details": {
+        "thinking_tokens": 131
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-202153__NCT01130181__inc"
+}

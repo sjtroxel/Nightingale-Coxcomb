@@ -1,0 +1,68 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01XZNqVjoa4DiBey7i1Y2pnE",
+      "effort": "medium",
+      "max_tokens": 7500,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "12e94d593fa5657194f21f16319dde1e0f7a6759",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": null,
+    "package_version": "0.2.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a9ba283e31722f1b56429e57dcf8c8eb612d7349f5ffbeb83a7e2a20b2c38918",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-11T15:51:08Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"Prior therapies: RAI ablation, XRT, resection; no systemic regimens documented. Likely <=2 regimens.\", [1], \"not excluded\"], \"1\": [\"This is a note, not a criterion applicable to the patient.\", [], \"not applicable\"], \"2\": [\"Metastatic disease to lymph nodes and adrenal glands is likely measurable by imaging, not physical exam only; not stated explicitly.\", [1], \"not excluded\"], \"3\": [\"Header only, not a criterion.\", [], \"not applicable\"], \"4\": [\"Patient is s/p XRT of 19 sessions, but timing relative to registration is not given.\", [0, 1], \"not enough information\"], \"5\": [\"No recent major surgery documented; the prior surgeries appear remote.\", [1], \"not excluded\"], \"6\": [\"XRT was to the neck; bone marrow fraction is unlikely to be >=25%.\", [0, 1], \"not excluded\"], \"7\": [\"No octreotide mentioned.\", [], \"not excluded\"], \"8\": [\"No investigational agents mentioned.\", [], \"not excluded\"], \"9\": [\"No allergy history mentioned.\", [], \"not excluded\"], \"10\": [\"No proteinuria data; unlikely to be documented in the note.\", [], \"not excluded\"], \"11\": [\"No ECG data available.\", [], \"not enough information\"], \"12\": [\"No medications listed.\", [], \"not enough information\"], \"13\": [\"The patient has worsening dysphagia for solids with poor oral intake and weight loss, which likely impairs the ability to swallow and retain oral pazopanib.\", [0], \"excluded\"], \"14\": [\"Header only, not a criterion.\", [], \"not applicable\"], \"15\": [\"No wound, ulcer or fracture mentioned.\", [], \"not excluded\"], \"16\": [\"No GI fistula, perforation or bleeding history mentioned.\", [], \"not excluded\"], \"17\": [\"No CVA history mentioned.\", [], \"not excluded\"], \"18\": [\"No cardiac history mentioned.\", [], \"not excluded\"], \"19\": [\"No venous thrombosis mentioned.\", [], \"not excluded\"], \"20\": [\"No heart failure mentioned.\", [], \"not excluded\"], \"21\": [\"No bleeding disorder mentioned; the high bleed risk was due to the tumor's proximity to vessels and large size, not a coagulation disorder.\", [1], \"not excluded\"], \"22\": [\"No depression or anxiety mentioned.\", [], \"not excluded\"], \"23\": [\"Metastases are only to lymph nodes and adrenal glands; no brain metastases.\", [1], \"not excluded\"], \"24\": [\"No active infection is mentioned, and the patient is stated to be able to comply with the protocol.\", [2], \"not excluded\"], \"25\": [\"The patient is a male, so pregnancy does not apply.\", [0], \"not applicable\"], \"26\": [\"HIV status is not mentioned; assumed not present.\", [], \"not excluded\"], \"27\": [\"No medications listed.\", [], \"not enough information\"], \"28\": [\"No QT-prolonging medications mentioned.\", [], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011ChvCsyn3MZ5pPzijNB5NC",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 3656,
+      "output_tokens": 1035,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-202111__NCT00625846__exc"
+}
