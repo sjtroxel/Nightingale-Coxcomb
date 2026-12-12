@@ -548,8 +548,8 @@ replies are kept and read by frozen code). With a short check.
 |---|---|---|---|
 | 0 **[done 2026-12-10 ~7:45 AM: D1-D6 as recommended; the amendments applied]** | He reads this doc and takes D1-D6; the amendments (§3) applied | him; Opus | ~~C1~~ C2 (his, 2026-12-10 ~7:50 AM: folded into C2) |
 | 1 **[done 2026-12-10 ~8:35 AM: built (Sonnet), reviewed (Opus), `pick-pilot` run; §14a]** | Prices; `pick-pilot` and its draw; `pilot-submit` / `pilot-collect` with the order check; the line-1 worst-case check; the Batch times; `pilot-summary` with **the three rules in code**; tests | Sonnet (from a `scratch/` prompt); Opus reviews; Opus runs `pick-pilot` | C2 **[`08142ac`, pushed 2026-12-10 ~8:30 AM, CI green]** |
-| 2 | **The pilot:** six Batches in order, each submitted and collected in his terminal | him (Opus reads each result back) | C3 |
-| 3 | `pilot-summary`; the rules' results; his confirmation (effort, extra runs); `eval-v1.toml`; `07` filled; `03` re-projected | Opus; him | C4 |
+| 2 **[done 2026-12-11 ~10:18 AM; §14a]** | **The pilot:** six Batches in order, each submitted and collected in his terminal | him (Opus reads each result back) | C3 **[`7f566d0`, pushed, CI green]** |
+| 3 **[done 2026-12-11 ~12:40 PM; §14a]** | `pilot-summary`; the rules' results; his confirmation (effort, extra runs); `eval-v1.toml`; `07` filled; `03` re-projected | Opus; him | C4 |
 | 4 | `run/lock.py`, `lock`, `lock-check`, the gate, the official dry run, the tag-checkout guard, `review.py`; tests | Sonnet; Opus reviews | C5 |
 | 5 | The brief; the test call and the review (his terminal, his OpenRouter key); the resolutions; fixes | Opus; him | C6 |
 | 6 | Tag day (§11) | him; Opus reads back | P, R |
@@ -631,6 +631,33 @@ $0.17** (six rows), room left $1.06.
 - **Note for step 3:** §14's "the pilot's replies record whether the tree was clean, and they should" cannot hold for
   a Batch: the collect step reads `git status` after submit has written the run's own untracked files, so every
   Batch reply records `git_clean: false` (Phase 1's `skeleton-batch` replies do too).
+
+**Step 3 (2026-12-11 ~12:20-12:40 PM, Opus; his confirmation ~12:22 PM).** `make check` green, **2,569 passed**
+(2,550 before the step).
+
+- **`pilot-summary --write`** wrote `docs/phases/evidence/phase-2.5/pilot-summary.json` (write-once, read-only). Opus
+  recomputed every rule's figure by hand from the run numbers before he was asked; each matched.
+- **His confirmation, on the record: effort `high`, `max_tokens` 6,000, 4 extra Haiku runs**, all as the rules chose.
+  Recorded in `docs/phases/evidence/phase-2.5/pilot-summary.md` (the short table, the rules, the hand check).
+- **Built (Opus, not Sonnet: small, and he was leaving):** `run/eval_settings.py`, the `EvalSettings` model (every
+  field required, unknown keys refused; the Claude arms checked against `pilot.MODELS`, `max_tokens` a multiple of
+  500, thinking off for the local arms) and the builder that reads every value from its file: the rules' results
+  from the written summary, the local model, digests, quantization and Ollama version from `benchmark/export/record.md`
+  (each must appear in exactly one form), the context size and reply cap from Phase 2's proof, the seeds from
+  `intervals.SEED`, `pilot.toml` and `07` §3. **`pilot-summary --write-settings`** writes it once after a read-back
+  check, refused before the summary exists. 19 tests in `tests/test_eval_settings.py`.
+- **`benchmark/settings/eval-v1.toml` written** (write-once, read-only); every value matches §6.5's expected ones.
+  `models_check` names the file tag day writes (§11 step 1); it does not exist yet.
+- **`planning/07` filled:** the four §5 rows (effort, `max_tokens`, the local model, context size, reply cap) with
+  their sources; §9 the four extra runs; a new §14.1, "The settings file and the lock"; the status line. **`grep TBD`
+  finds none** (DoD 3): five older mentions of the markers in patch notes and prose reworded to say what they waited
+  on, as the status line records.
+- **`planning/03` re-projected:** §3.1 from the pilot at `high` (the three arms $3.60, the extra Haiku runs $0.51,
+  line 2 **$4.11**; the ceiling at 6,000 **$20.15**, governed by the two-check rule as before); §4 line 1 spent $0.19,
+  line 2 central $4.11, the total central about **$16.20** (was $21.47); the $15 re-plan point now crossed at line 6
+  rather than line 5. Caps unchanged.
+- **Left for later steps:** the Models API read for `07`'s model-ID row and `models-check.json` (tag day, needs his
+  key); the review (step 5).
 
 ## 15. Decisions for him
 

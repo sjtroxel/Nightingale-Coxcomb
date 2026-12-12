@@ -26,6 +26,8 @@ RECORDS = (
     "docs/phases/evidence/phase-1/models-check.json",  # written read-only by `models-check` (2026-12-07)
     "benchmark/testset/trials-from-trial-info-v1.json",  # write-once and hashed (Phase 2, 2026-12-09)
     "benchmark/testset/testset-v1.jsonl",  # the test set's calls, Phase 2 step 2
+    "docs/phases/evidence/phase-2.5/pilot-summary.json",  # written read-only, once (2026-12-11)
+    "benchmark/settings/eval-v1.toml",  # the official settings, written read-only, once (2026-12-11)
 )
 NOT_A_RECORD = "docs/KNOWN-GAPS.md"
 

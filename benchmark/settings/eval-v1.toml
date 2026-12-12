@@ -1,0 +1,35 @@
+# The official settings (Phase 2.5 IMPLEMENTATION doc §6.5). Written once by
+# `pilot-summary --write-settings` from the files in [inputs] and the export record; frozen at the
+# lock. Never edited by hand: a change is a new file, a new lock and a new tag.
+
+[claude]  # the three Claude arms; effort, max_tokens and extra_haiku_runs by the pilot's three rules
+models = { haiku = "claude-haiku-5-5", sonnet = "claude-sonnet-5-5", opus = "claude-opus-5-5" }
+effort = "high"
+max_tokens = 6000
+extra_haiku_runs = 4  # his confirmation, 2026-12-11
+fallbacks = "none"  # planning/07 §5
+
+[local]  # arms 4 and 5 share everything here but the model
+host = "http://localhost:11434"
+base_model = "nc-qwen3.5-4b-base"
+base_digest = "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1"
+gguf_sha256 = "added93fb73e9a0db709b49e8373d7d684b45e15f14e8a1f37061b32a5cc8718"
+quantization = "Q4_K_M"
+ollama_version = "0.40.21"
+num_ctx = 16384
+num_predict = 8192
+seed = 20261202  # the evaluation seed (smaller choice 6)
+top_k = 20
+top_p = 0.95
+presence_penalty = 0.0
+think = false
+
+[seeds]  # every seed the analysis or a later draw uses (planning/07 §3)
+bootstrap = 20261202  # instrument/intervals.py SEED; also the memorization probe's
+held_out_slice = 20261202
+pilot = 20261210  # for the record
+
+[inputs]  # what the settings came from
+pilot_summary = "docs/phases/evidence/phase-2.5/pilot-summary.json"
+models_check = "docs/phases/evidence/phase-2.5/models-check.json"  # written on tag day (§11 step 1)
+local_proof = "docs/phases/evidence/phase-2/ollama-measure-export.json"

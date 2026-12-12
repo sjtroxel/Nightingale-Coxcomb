@@ -1,8 +1,14 @@
 # 07 — Evaluation Spec
 
-- **Status:** APPROVED 2026-12-02 (his five decisions in §15). **Not yet taggable:** the values marked **TBD-PILOT** and **TBD-BAKEOFF** are filled
-  in during Phase 2 (`05` §5), from runs on TREC 2021 patients only. When every TBD is filled, this file and the files
-  it names are hashed and tagged `eval-v1` (§14), and only then does any arm see a test patient.
+- **Status:** APPROVED 2026-12-02 (his five decisions in §15). **Filled 2026-12-11; taggable once reviewed and read**
+  (§14): every value that waited on the pilot or the bake-off is filled from the run it came from, on TREC 2021
+  patients only (`05` §5). The model-ID row's Models API record is taken on tag day (§14.1). Then this file and the
+  files it names are hashed and tagged `eval-v1` (§14), and only then does any arm see a test patient.
+- **Filled 2026-12-11 (Phase 2.5 step 3, his confirmation ~12:22 PM):** §5 effort `high`, `max_tokens` 6,000 (the
+  pilot's rules, `docs/phases/evidence/phase-2.5/pilot-summary.json`); §5 the local model, context size and reply cap
+  (Phase 2's bake-off and export); §9 four extra Haiku runs; §14.1 the settings file and the lock. The markers that
+  stood for these values are removed, and the older patch notes that named them reworded to say what they waited
+  on.
 - **Patched 2026-12-03 (his, `08` §5):** §1 the floor is 0.648 (M1); §5 both local arms think off (M2); §6.1 the
   parse rule (M3); §6.3 the 33 ruling-out judgments and the jointly parsed accuracy (M6, L3); §6.4 tests of the scorer
   itself (`08` §8, A6); §7.2 the smallest detectable difference (M5); §8 both prices (L5); §9 the noise-run note
@@ -32,7 +38,7 @@
   teacher-beats-base rule is applied before its TREC answers; §10 arm 5's settings live in a dated, hashed addendum.
 - **Patched 2026-12-07 (his, before Phase 1 step 3):** §6.1 the object taken is one whose keys are a subset of the
   call's criterion numbers, not exactly them, so a skipped criterion counts as "missing" on that criterion alone.
-  §5 the local arms' reply cap (`num_predict`) is a TBD-BAKEOFF row (Phase 1 step 5, his).
+  §5 the local arms' reply cap (`num_predict`) is a row the bake-off fills (Phase 1 step 5, his).
 - **Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D1, D3, D6):** §4 the alignment rules and the measured
   review size; §5 every local sampling option sent in the request, `presence_penalty` 0; §5 the context-size and
   reply-cap rule.
@@ -134,7 +140,7 @@ settings file, so anyone re-running gets the same draw.
 - **Excluded by rule now** (*proposed*, §15 item 2): two rows whose criterion text is empty (`annotation_id` 883,
   `sigir-201519` with `NCT02213809`) or the single word "none" (`annotation_id` 886, `sigir-201519` with `NCT00806091`). Neither is a rule a model
   can judge. **That leaves 1,013.**
-- **Excluded after the alignment review, if any** (TBD in Phase 2, `04` §1.3): each with its row, its reason, and the
+- **Excluded after the alignment review, if any** (filled in Phase 2, `04` §1.3): each with its row, its reason, and the
   count. *Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D1, §7.1):* the rules are fixed before the review: a
   criterion inside exactly one numbered criterion is matched to it; identical duplicates go to the lowest number;
   **every judgment on a numbered criterion that would carry two or more is excluded** (12 criteria, 32 judgments
@@ -160,12 +166,12 @@ settings file, so anyone re-running gets the same draw.
 |---|---|---|
 | Prompt | NIH's matching prompt, verbatim from `trialgpt_matching/TrialGPT.py` at commit `1b3242c`, with the consent sentence `run_matching.py` appends (`01` §2) | file `prompts/matching-v1`, hashed; one call per trial for inclusion and one for exclusion; NIH's criterion numbering. *Patched 2026-12-06 (Phase 2 scope doc decision 3):* **test notes are numbered as the label file numbers them** (the numbering the physicians' evidence refers to), each note where an nltk re-split disagrees recorded; TREC notes are numbered by nltk, as NIH's pipeline does |
 | Claude arms: model IDs | Opus 5.5, Sonnet 5.5, Haiku 5.5: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, recorded at tag time with the Models API's record of each, and the model every reply reports (*patched 2026-12-06*: this said "exact dated IDs"; the 5.5 IDs carry no date) | Message Batches API |
-| Claude arms: effort | **TBD-PILOT**, one value for all three: **`high` if it passes both tests at the pilot (no more than one of its 15 replies cut off at 7,500 tokens; line 2's projection, as `03` §4.1 computes it, at or under $13.00), else `medium` if it passes them; never `low` unless he chooses it** (*patched 2026-12-06*, his: "I've heard bad things about low"; Phase 2 decision 4 as amended, Phase 2.5 decision 1). The pilot runs `medium` and `high`. *Patched 2026-12-10 (his, Phase 2.5 IMPLEMENTATION doc D2):* **the projection is scaled to the test set**: per arm, 1.5 × [305,851 input tokens × the input price + (210 × the level's mean thinking tokens per call + 1,094 × its visible tokens per criterion, pooled over its replies) × the output price], summed over the three arms; the unscaled figure (cost per call × 210 × 1.5) is printed beside it. The pilot's calls show about twice the test calls' criteria, so the unscaled figure could pick `medium` when `high` fits | `03` §5 |
-| Claude arms: `max_tokens` | **TBD-PILOT**: the pilot's largest thinking at the chosen level, plus its largest visible tokens per criterion times the test set's largest criterion count, plus 50%, rounded up to the next 500 (*patched 2026-12-06*, Phase 2.5 decision 3: this said "the pilot's largest reply plus headroom", which sizes the cap on TREC calls with far fewer criteria than the test set's largest). *Patched 2026-12-10 (his, Phase 2.5 IMPLEMENTATION doc D1, D4):* **1.5 × max(the largest thinking among the chosen level's 15 replies + the largest visible reply (output less thinking) to the 29-criterion fixed call `trec-202111__NCT00625846__exc` at that level, the largest total output among the 15), up to the next 500.** No per-criterion ratio: on a 1-criterion reply it inflates the figure, as Phase 2's bake-off showed | `03` §3.1; checked under `03` §4.1's two-check rule, so it is not capped by line 2's worst case (*`09` F1*) |
+| Claude arms: effort | **`high`** (*filled 2026-12-11*: both levels passed, 0 of 15 cut off at each; projection $3.5994 at `high`, $3.0649 at `medium`; `pilot-summary.json`, rule 1; runs `pilot-*-medium` and `pilot-*-high`; his confirmation). The rule, one value for all three: **`high` if it passes both tests at the pilot (no more than one of its 15 replies cut off at 7,500 tokens; line 2's projection, as `03` §4.1 computes it, at or under $13.00), else `medium` if it passes them; never `low` unless he chooses it** (*patched 2026-12-06*, his: "I've heard bad things about low"; Phase 2 decision 4 as amended, Phase 2.5 decision 1). The pilot runs `medium` and `high`. *Patched 2026-12-10 (his, Phase 2.5 IMPLEMENTATION doc D2):* **the projection is scaled to the test set**: per arm, 1.5 × [305,851 input tokens × the input price + (210 × the level's mean thinking tokens per call + 1,094 × its visible tokens per criterion, pooled over its replies) × the output price], summed over the three arms; the unscaled figure (cost per call × 210 × 1.5) is printed beside it. The pilot's calls show about twice the test calls' criteria, so the unscaled figure could pick `medium` when `high` fits | `03` §5 |
+| Claude arms: `max_tokens` | **6,000** (*filled 2026-12-11*: T 2,354 + V29 1,535 = 3,889 = L, all Haiku `high`; 1.5 × 3,889 = 5,833.5, up to 6,000; the Opus official Batch's true worst case at 6,000 is $13.28; `pilot-summary.json`, rule 2; his confirmation). The rule as first written: the pilot's largest thinking at the chosen level, plus its largest visible tokens per criterion times the test set's largest criterion count, plus 50%, rounded up to the next 500 (*patched 2026-12-06*, Phase 2.5 decision 3: this said "the pilot's largest reply plus headroom", which sizes the cap on TREC calls with far fewer criteria than the test set's largest). *Patched 2026-12-10 (his, Phase 2.5 IMPLEMENTATION doc D1, D4):* **1.5 × max(the largest thinking among the chosen level's 15 replies + the largest visible reply (output less thinking) to the 29-criterion fixed call `trec-202111__NCT00625846__exc` at that level, the largest total output among the 15), up to the next 500.** No per-criterion ratio: on a 1-criterion reply it inflates the figure, as Phase 2's bake-off showed | `03` §3.1; checked under `03` §4.1's two-check rule, so it is not capped by line 2's worst case (*`09` F1*) |
 | Claude arms: other sampling | the API's defaults, recorded | NIH used temperature 0 for GPT-4; thinking models may not allow it, so it is not forced |
-| Local arms: model | **TBD-BAKEOFF** (recommended Qwen3.5-4B, `01` §4) | publisher's weights, exported to GGUF `q4_k_m` by one path for both arms (`05` §4.5) |
-| Local arms: context size | **TBD-BAKEOFF**: largest test prompt plus its answer, with headroom. ~~*Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D6):* the largest test prompt in the model's own tokenizer, plus the chat template's measured overhead, plus the reply cap, × 1.2, up to the next 1,024~~ **Patched 2026-12-09 ~7:50 PM (his, D6 revised): 16,384**, provided the largest test prompt (the model's own tokenizer plus the template's measured overhead) plus the reply cap fits in it, else up to the next 1,024 that fits; the bake-off measured the exported model fully on the GPU at 16,384 | the same for both arms; truncation check on every call (`04` §1.5) |
-| Local arms: reply cap (`num_predict`) | **TBD-BAKEOFF**: the bake-off's largest reply, plus headroom, within the context size above. ~~*Patched 2026-12-09 (D6):* the largest visible reply tokens per criterion × the test set's largest criterion count × 1.5, up to the next 256~~ **Patched 2026-12-09 ~7:50 PM (his, D6 revised): 8,192**, 2.6× the bake-off's longest reply (3,144 tokens, the export on its 29-criterion call) and about the Claude arms' 8,000 (*added 2026-12-07*, his: no row capped the local reply, and Ollama's default is unlimited, so a looping model might never stop with `done_reason` "length", the only signal for §6.1's "cut off" on a local arm) | the same for both arms; a reply that reaches it counts as "cut off" (§6.1) |
+| Local arms: model | **Qwen3.5-4B** (*filled 2026-12-11*, from the bake-off, Phase 2 D5, runs `bakeoff-*`): exported as `nc-qwen3.5-4b-base`, `Q4_K_M`, manifest digest `2270a565...`, GGUF SHA-256 `added93f...`, Ollama 0.40.21 (`benchmark/export/record.md`; the full values in the settings file) (recommended Qwen3.5-4B, `01` §4) | publisher's weights, exported to GGUF `q4_k_m` by one path for both arms (`05` §4.5) |
+| Local arms: context size | **16,384** (*filled 2026-12-11*, D6 revised, below; the proof `docs/phases/evidence/phase-2/ollama-measure-export.json`). The rule as first written: largest test prompt plus its answer, with headroom. ~~*Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D6):* the largest test prompt in the model's own tokenizer, plus the chat template's measured overhead, plus the reply cap, × 1.2, up to the next 1,024~~ **Patched 2026-12-09 ~7:50 PM (his, D6 revised): 16,384**, provided the largest test prompt (the model's own tokenizer plus the template's measured overhead) plus the reply cap fits in it, else up to the next 1,024 that fits; the bake-off measured the exported model fully on the GPU at 16,384 | the same for both arms; truncation check on every call (`04` §1.5) |
+| Local arms: reply cap (`num_predict`) | **8,192** (*filled 2026-12-11*, D6 revised, below; the same proof). The rule as first written: the bake-off's largest reply, plus headroom, within the context size above. ~~*Patched 2026-12-09 (D6):* the largest visible reply tokens per criterion × the test set's largest criterion count × 1.5, up to the next 256~~ **Patched 2026-12-09 ~7:50 PM (his, D6 revised): 8,192**, 2.6× the bake-off's longest reply (3,144 tokens, the export on its 29-criterion call) and about the Claude arms' 8,000 (*added 2026-12-07*, his: no row capped the local reply, and Ollama's default is unlimited, so a looping model might never stop with `done_reason` "length", the only signal for §6.1's "cut off" on a local arm) | the same for both arms; a reply that reaches it counts as "cut off" (§6.1) |
 | Local arms: thinking | **off, for both arms** (decided 2026-12-03, `08` M2) | the teacher answers with thinking off (§10), so the student never learns to think; running the base arm with thinking and the fine-tuned arm without would break the pairing. The bake-off still times thinking on and off, for the methods page only (`04` §1.8) |
 | Local arms: sampling | temperature 0, seed fixed. *Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D3):* **every option sent in each request, never left to a Modelfile**: `top_k` 20 and `top_p` 0.95 (inert at temperature 0), **`presence_penalty` 0** (the library model ships 1.5, which penalizes repeating label words across criteria) | so a re-run gives the same answers, and no Modelfile or later Ollama default changes either arm unseen |
 | Fallbacks | **none for any arm** (*added 2026-12-06*, Phase 1 scope doc decision 5); a reply whose answering model differs from the one requested is an error, not an answer | Opus 5.5 and Sonnet 5.5 accept a server-side setting that re-answers a refused request on another model; here that would put another model's answer under an arm's name |
@@ -321,6 +327,8 @@ it. A comparison chosen after seeing which arm did best would be a forking path 
   its cap (*`09` F3*). *Patched 2026-12-10 (his, Phase 2.5 IMPLEMENTATION doc D5):* **by a rule written before
   the pilot: four extra runs if line 2's projection at the chosen level (§5) plus four Haiku runs projected the same
   way stays at or under $13.00; else one; else none**, his confirmation recorded. Run in Phase 3, after the three arms.
+  **Filled 2026-12-11: four extra runs** (five Haiku runs in all): line 2's room after the projection $9.4006, one
+  Haiku run projected the same way $0.1263 (`pilot-summary.json`, rule 3); his confirmation ~12:22 PM.
 - **Every run that started is reported,** including any that failed or were abandoned, and why.
 
 ## 10. Arm 5's protocol
@@ -406,7 +414,7 @@ re-score them.
 
 ## 14. The tag
 
-**Before the tag:** every TBD in this file filled from the Phase 2 runs, each with the run it came from; the alignment
+**Before the tag:** every value that waits on a run filled from the Phase 2 runs, each with the run it came from; the alignment
 map and exclusion list frozen; the settings file written. *Patched 2026-12-06 (his, Phase 2 scope doc decisions 5 and
 6):* **a review by another vendor's model** of the filled file, the settings file and the pilot's summary, capped at
 $0.25 from `03` §4 line 7, each finding fixed or answered before the lock; **his read** of the filled file; then **a
@@ -435,6 +443,19 @@ run-code fixes.) The runner refuses an official run whose hashes do not match (`
 bug), and then: it is logged in a **deviations** section at the end of this file with its date and reason; every arm
 is re-scored; and the old and new numbers are both published. Anything else, such as a new prompt, a new setting or a
 new comparison, is exploratory and published separately (`05` §2).
+
+### 14.1 The settings file and the lock (*added 2026-12-11, Phase 2.5 IMPLEMENTATION doc §7*)
+
+- **The settings file is `benchmark/settings/eval-v1.toml`**, written once by `pilot-summary --write-settings` from
+  the pilot's summary, the export record and Phase 2's proof, and read by a model that refuses an unknown or missing
+  key. It holds every value §5 fixes for an official run: the Claude arms' models, effort, `max_tokens`, the extra
+  Haiku runs and no fallbacks; the local arms' model, digests, quantization, Ollama version, context size, reply cap,
+  seed and sampling options, thinking off; and the seeds of §3.
+- **The Models API's record of each Claude ID** is read on tag day into
+  `docs/phases/evidence/phase-2.5/models-check.json`, which the settings file names.
+- **The lock is `benchmark/lock.json`**, and **it is the authority for every hash**: this file, the prompt, the test
+  set, the alignment map, the exclusion list, the settings file and the frozen code. A hash quoted anywhere else is a
+  copy.
 
 ## 15. Decisions for him
 
@@ -470,4 +491,4 @@ new comparison, is exploratory and published separately (`05` §2).
   Both go on the methods page. Neither stops the project, and the five arms are fairly compared with each other.
 - **Everything a score could tempt us to change is fixed here first:** what counts as correct, no re-drawing, the three
   headline comparisons, the wording each result earns, and arm 5 scored once.
-- **The TBDs are the pilot's and the bake-off's to fill,** on TREC patients only. Then the tag, then the test set.
+- **The values left open were the pilot's and the bake-off's to fill** (filled 2026-12-11), on TREC patients only. Then the tag, then the test set.

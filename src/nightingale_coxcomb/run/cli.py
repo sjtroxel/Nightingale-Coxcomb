@@ -17,6 +17,7 @@
 | ``pilot-submit --arm A --effort E`` | yes | One pilot Batch (run ``pilot-A-E``), in the pilot's order only |
 | ``pilot-collect --arm A --effort E`` | no (needs the key) | Collect that Batch, and append its charge |
 | ``pilot-summary [--write]`` | no | The three rules over the six runs; ``--write`` saves the JSON once |
+| ``pilot-summary --write-settings`` | no | ``eval-v1.toml``, once, from the summary and the export record |
 | ``official ...`` | - | Always refused in this phase, with the reason (``gate.py``) |
 
 **The paid commands are run by him in his own terminal, never through Claude Code**, so the key never passes
@@ -61,6 +62,7 @@ from nightingale_coxcomb.instrument.request_body import anthropic_body
 from nightingale_coxcomb.instrument.sentences import NumberedNote, load_splitter, number_trec_note
 from nightingale_coxcomb.run import backends, bakeoff, gate, pilot, spend, store, truncation
 from nightingale_coxcomb.run import count_tokens as counting
+from nightingale_coxcomb.run import eval_settings as official_settings
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run.records import (
     SETTINGS,
@@ -238,6 +240,9 @@ class Runner:
     bakeoff_path: Path = BAKEOFF_SETTINGS
     pilot_path: Path = pilot.PILOT_SETTINGS
     pilot_summary_out: Path = pilot.SUMMARY_JSON
+    eval_settings_out: Path = official_settings.EVAL_SETTINGS
+    export_record: Path = official_settings.EXPORT_RECORD
+    local_proof: Path = official_settings.LOCAL_PROOF
     test_set_largest: int = TEST_SET_LARGEST
     trec_ids: Callable[[], frozenset[str]] = rb.load_trec_patient_ids
     git: Callable[[], GitState] = git_state
@@ -791,6 +796,35 @@ class Runner:
         run_id, target, _ = self._pilot_target(arm, effort, settings, "pilot-collect")
         return self._collect(run_id, target)
 
+    def pilot_write_settings(self, settings: Path | None = None) -> int:
+        """Write ``eval-v1.toml`` once (§6.5) from the written pilot summary, the export record and Phase 2's
+        proof. Free: no key, nothing sent. Refused before the summary is written, or if the file exists."""
+        _, chosen = self._pilot_file(settings)
+        if not self.pilot_summary_out.exists():
+            raise official_settings.EvalSettingsError(
+                f"{self.pilot_summary_out} does not exist: run `pilot-summary --write` first. Nothing was written"
+            )
+        if self.eval_settings_out.exists():
+            raise store.AlreadyWritten(
+                f"{self.eval_settings_out} already exists: the official settings are written once"
+            )
+        built = official_settings.build(
+            json.loads(self.pilot_summary_out.read_text(encoding="utf-8")),
+            self.export_record.read_text(encoding="utf-8"),
+            json.loads(self.local_proof.read_text(encoding="utf-8")),
+            pilot_seed=chosen.seed,
+            pilot_summary=self.pilot_summary_out,
+            local_proof=self.local_proof,
+        )
+        text = official_settings.render(built)
+        official_settings.check_round_trip(built, text)
+        self.eval_settings_out.parent.mkdir(parents=True, exist_ok=True)
+        store.write_once(self.eval_settings_out, text.encode("utf-8"))
+        self.say(f"pilot-summary: wrote {self.eval_settings_out}")
+        for line in text.splitlines():
+            self.say(line)
+        return EXIT_OK
+
     def pilot_summary(self, write: bool, settings: Path | None = None) -> int:
         """Read the six run folders and apply the three rules (§6). Free: no key, nothing sent.
 
@@ -955,6 +989,7 @@ def exit_code_for(error: BaseException, err: Callable[[str], None]) -> int | Non
         | ledger.LedgerError
         | bakeoff.BakeoffError
         | pilot.PilotError
+        | official_settings.EvalSettingsError
         | counting.CountTokensError
         | SetupError,
     ):
@@ -1067,6 +1102,11 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
         help="with all six runs complete, write the summary JSON once (default: print only)",
     )
     pilot_read.add_argument(
+        "--write-settings",
+        action="store_true",
+        help="write benchmark/settings/eval-v1.toml once, from the written summary (free)",
+    )
+    pilot_read.add_argument(
         "--settings", type=Path, default=None, help="default: benchmark/settings/pilot.toml"
     )
     commands.add_parser("official", help="Always refused in this phase, with the reason")
@@ -1096,6 +1136,12 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
         if args.command == "pilot-collect":
             return runner.pilot_collect(args.arm, args.effort, args.settings)
         if args.command == "pilot-summary":
+            if args.write_settings:
+                if args.write:
+                    parser.error(
+                        "--write and --write-settings are separate steps: run --write first"
+                    )
+                return runner.pilot_write_settings(args.settings)
             return runner.pilot_summary(args.write, args.settings)
         if args.command == "local":
             return runner.local(

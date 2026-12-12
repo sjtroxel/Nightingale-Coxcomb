@@ -59,10 +59,12 @@ repos:
       # scope doc amendment item 9), `models-check`'s evidence, written read-only (added 2026-12-07: the fixer
       # crashed on it), and the test set's files under benchmark/testset/ (added 2026-12-09, Phase 2: its calls
       # and extracts are write-once, hashed, and a rewritten byte would break the hash).
+      # Added 2026-12-11 (Phase 2.5 step 3; the fixer crashed on them at commit): the pilot's summary and the
+      # official settings file, both written read-only, once.
       # tests/test_precommit_config.py keeps this exclusion in place.
       - id: end-of-file-fixer
-        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/models-check\.json$)
+        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check|pilot-summary)\.json$|benchmark/settings/eval-v[0-9]+\.toml$)
       - id: trailing-whitespace
-        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/models-check\.json$)
+        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check|pilot-summary)\.json$|benchmark/settings/eval-v[0-9]+\.toml$)
 
 # Deliberately NOT included: no-commit-to-branch. He commits directly to main.

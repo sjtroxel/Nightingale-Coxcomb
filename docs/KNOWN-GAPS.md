@@ -2,7 +2,17 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-11 ~10:20 AM (THE PILOT RAN; HIS C3 NEXT)
+## START HERE — where things stand, 2026-12-11 ~12:45 PM (STEP 3 DONE, UNCOMMITTED; HIS C4 NEXT)
+
+> **C3 is in: `7f566d0`, pushed, CI green. Step 3 is done, uncommitted; `make check` green, 2,569.** His confirmation
+> (~12:22 PM): **effort `high`, `max_tokens` 6,000, 4 extra Haiku runs**, as the pilot's rules chose (hand-checked by
+> Opus). Written once: `pilot-summary.json` and **`benchmark/settings/eval-v1.toml`** (new `run/eval_settings.py`,
+> `pilot-summary --write-settings`, 19 tests); `pilot-summary.md`. **`planning/07` filled** (no `TBD` left; new §14.1)
+> and **`planning/03` re-projected** (line 2 $4.11; total central about $16.20). All in the IMPLEMENTATION doc's §14a,
+> step 3. **Next: his C4 (tomorrow, 12/12; he is away today), then step 4**: `run/lock.py`, `lock` / `lock-check`, the
+> gate, the official dry run, the tag-checkout guard, `review.py` (Sonnet; Opus reviews). About three days ahead.
+
+## 2026-12-11 ~10:20 AM — the pilot ran (the START HERE block as it stood)
 
 > **Step 2 is done: all six pilot Batches submitted and collected in his terminal, 30 of 30 replies, none cut off,
 > all parsed in full, $0.17 on line 1** (room left $1.06). Each run read back by Opus; the as-built record is the
