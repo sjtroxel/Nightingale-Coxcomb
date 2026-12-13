@@ -551,7 +551,7 @@ replies are kept and read by frozen code). With a short check.
 | 2 **[done 2026-12-11 ~10:18 AM; §14a]** | **The pilot:** six Batches in order, each submitted and collected in his terminal | him (Opus reads each result back) | C3 **[`7f566d0`, pushed, CI green]** |
 | 3 **[done 2026-12-11 ~12:40 PM; §14a]** | `pilot-summary`; the rules' results; his confirmation (effort, extra runs); `eval-v1.toml`; `07` filled; `03` re-projected | Opus; him | C4 **[`50f30cd`, pushed 2026-12-12 ~1:49 AM, CI green]** |
 | 4 **[done 2026-12-13 ~9:55 AM: built (Sonnet), reviewed (Opus), three fixes at review; §14a]** | `run/lock.py`, `lock`, `lock-check`, the gate, the official dry run, the tag-checkout guard, `review.py`; tests | Sonnet; Opus reviews | C5 |
-| 5 | The brief; the test call and the review (his terminal, his OpenRouter key); the resolutions; fixes | Opus; him | C6 |
+| 5 **[done 2026-12-13 ~1:00 PM: three review steps, $0.57 on line 7; nine findings resolved, his decisions; `07` patched; §14a]** | The brief; the test call and the review (his terminal, his OpenRouter key); the resolutions; fixes | Opus; him | C6 |
 | 6 | Tag day (§11) | him; Opus reads back | P, R |
 
 **Step 4 may be built while the pilot's Batches run** only in a separate worktree: the pilot's replies record whether
@@ -765,6 +765,78 @@ call (~9:31 AM): stay on Ollama 0.40.22** ("I don't like the idea of going backw
   (dated, status line and the local-model row).
 - **His, before the tag:** in the Ollama app's Settings, turn off "Auto-download updates", and do not click "Restart
   to update" until Phase 4 is done.
+
+**Step 5, the first review attempt and the fix (2026-12-13 ~10:00-10:45 AM).** `e760a0d` (the Ollama change) pushed,
+CI green. **The brief** (`docs/phases/evidence/phase-2.5/review-brief.md`, Opus, 4,360 characters; it states one fact
+the inputs do not carry: the local proof call ran to its 8,192 cap) and **the outline** (`instrument-outline.txt`,
+2,341 bytes, written without a trailing blank line so the end-of-file fixer cannot change hashed bytes). A free dry
+run of `review` priced it live ($4 / $20 a million, unchanged) at a worst case of $0.2488 against $0.25.
+
+- **His run, ~10:17 AM (`scratch/run-review.sh`): the test call answered (18 reasoning tokens, $0.000936); the
+  review came back EMPTY.** Gemini 4 Carbon spent all 6,500 tokens of `max_tokens` reasoning (`finish_reason`
+  `length`, native `MAX_TOKENS`), although `reasoning.max_tokens` was 3,000. 17,788 input tokens. Charged $0.201152
+  ($0.21 in the ledger, rounded up; with the test call, **$0.22 on line 7**). Both replies are kept raw in
+  `docs/phases/evidence/phase-2.5/review/`. The reasoning came back encrypted, so nothing could be salvaged from it.
+- **Why, read live afterward (OpenRouter's Gemini 4 migration guide, through Context7):** "**No reasoning budget.**
+  `reasoning.max_tokens` does not set a thinking budget, and reasoning cannot be turned off. Use `reasoning.effort`."
+  The public model list agrees: Carbon's `reasoning` entry is `mandatory`, efforts `high`, `medium`, `low`, and has no
+  `supports_max_tokens`. **§2 of this doc (read 2026-12-10) was wrong for Gemini 4**, and step 4's prompt had Sonnet
+  re-check `reasoning.exclude` but not the cap: Opus's miss, and the same lesson as `08`'s empty review. **The test
+  call could not catch it:** it reasoned 18 tokens, far under its cap, so it showed nothing about whether the cap
+  holds. The review was also served by another provider ("Google AI Studio", the test call by "Google").
+- **The guide also says a length stop can be resumed:** the reply carries a continuation token
+  (`reasoning_details`, id `gemini-continuation`); the same request, with the stopped turn appended and `max_tokens`
+  set above the output so far, continues it.
+- **The fix in `review.py` (Opus; his instruction, ~10:27 AM: fix it, no report pieced from fragments).** (1) **A
+  reasoning cap is refused for a model the live list does not mark `supports_max_tokens`**: the command then needs
+  `--reasoning-effort`, which is sent instead and is shown as not capping anything. Today's run would have been
+  refused before any spend. (2) **A length stop with a continuation token is continued**, each step saved raw and
+  charged (`review-2.raw.json`, ...), the visible text of every step joined, **each step sent only if its worst case
+  fits what `--cap` has left**, counting all of `max_tokens` at the output price (fail closed: the guide reads it as
+  cumulative, which would cost less); a step that writes more than its room stops the review; `--max-steps`
+  (default 4). (3) **`review resume --out-dir DIR --cap --line`** continues a stopped review from its saved request
+  and replies, with no test call. 18 new tests (65 in `test_review.py`), one of them reading today's real saved reply:
+  it would resume at `max_tokens` 13,000, worst case $0.353. `make check` green, 2,735.
+- **For his decision:** resume today's stopped review (`scratch/resume-review.sh`, `--cap 0.36`). Worst case $0.353;
+  under the guide's reading about $0.20 (17,788 input tokens again, about $0.071, and at most 6,500 new output
+  tokens, $0.13). That puts this review at up to $0.58 against the plan's "at most $0.25" (`03` line 7, §8.1): the
+  line's $1.25 cap is unchanged, and at least $0.67 would stay for Phase 7's review.
+
+**Step 5, the resume (2026-12-13 ~11:36 AM, his terminal, his yes to up to $0.36).** Step 2 ran: **$0.22716
+($0.23 in the ledger; line 7 now $0.45)**. It finished reasoning (5,963 tokens) and **began the review** (about 537
+visible tokens, starting "## 1. Verdict ... **Not safe to freeze yet.**"), then stopped at its room. The script then
+refused step 3, as built. **Two facts read from the real steps, and the worst case corrected to them:** a
+continuation **re-bills the last step's input and output as input** (step 2: 24,290 prompt tokens = 17,788 + 6,502),
+which the estimate had missed (the over-pessimistic output figure hid it); and **`max_tokens` is cumulative** (step 2
+stopped at exactly 6,500 new tokens under 13,000), so the worst case had been about double. Now: the input counted is
+at least the last step's input plus output, the new output the step's room, and the check that a step writes no more
+than its room stays. Two tests changed or added; `make check` green, 2,736. **Step 3's worst case: $0.2532**
+((24,290 + 6,500) in, 6,500 out); `scratch/resume-review.sh` now `--cap 0.26`. This review would then total up to
+$0.71 on line 7, leaving at least $0.54 for Phase 7.
+
+**Step 5, a step past the cap asks again (2026-12-13 ~11:45 AM; his design, Opus had built a dead end).** He asked
+why the script stops at the cap instead of re-estimating and asking him. It now does: a continuation step whose worst
+case would pass the cap prints what has been spent, what is written so far and the step's new worst case, and asks
+"Type yes to spend up to $X more on step N"; his `yes` raises the cap by exactly that amount, a `no` stops with every
+step kept. The line's room and the $30 limit are checked first and are never raised by a `yes`. Three tests (68 in
+`test_review.py`).
+
+**Step 5, the review finished and resolved (2026-12-13 ~11:48 AM - 1:00 PM).** Step 3 (~11:48 AM, his terminal):
+**$0.1137588, $0.12 in the ledger**; no reasoning, 4,142 answer tokens, `finish_reason` `stop`; 24,274 of its 30,790
+input tokens were served from cache (about a twentieth of the price), which steps 1-2 were not. **The review:**
+`review/review.md`, 15,727 characters, the three steps' text joined; **$0.543 billed, $0.57 on line 7** (each call
+rounded up), against the plan's $0.25. Line 7 has $0.68 left for Phase 7.
+- **Verdict "not safe to freeze yet", nine findings, each checked against the repository by Opus**
+  (`docs/phases/evidence/phase-2.5/review-resolutions.md`): 3 confirmed (1, 4, 8; 9's six points), 5 partly right
+  (2, 3, 5, 6, and 1's cause), 1 rejected as a fix (7). Two of the reviewer's failure scenarios were wrong on the code:
+  temperature 0 is in the frozen request builder (2), and the bootstrap already handles zero denominators (6).
+- **Finding 1 shown, not argued:** the proof call re-sent with the official local settings and its reply kept
+  (`proof-call-0.40.22.raw.json`, SHA-256 `c8232344...`): a repetition loop inside the first criterion's reasoning.
+- **His decisions (~12:52 PM): every recommendation, Option A for finding 1** (settings kept; the loop recorded; local
+  comparisons read beside cut-off rates). Applied to `07` as dated patches (status line lists them); no frozen value
+  changed. Finding 3's three exact values were Opus's, accepted with the rest.
+- `tests/test_review.py` pins the finished record (three steps, the last `stop`, `review.md` their text joined).
+  `make check` green, 2,738.
 
 ## 15. Decisions for him
 

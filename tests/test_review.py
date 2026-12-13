@@ -49,15 +49,20 @@ def reply(
     cost: Any = 0.0812,
     status: int = 200,
     usage: bool = True,
+    completion: int = 500,
+    continuation: str | None = None,
 ) -> review.Response:
-    document: dict[str, Any] = {
-        "choices": [{"message": {"content": content}, "finish_reason": finish}]
-    }
+    message: dict[str, Any] = {"content": content}
+    if continuation is not None:
+        message["reasoning_details"] = [
+            {"type": "reasoning.encrypted", "id": review.CONTINUATION_ID, "data": continuation}
+        ]
+    document: dict[str, Any] = {"choices": [{"message": message, "finish_reason": finish}]}
     if usage:
         details = {} if reasoning is None else {"reasoning_tokens": reasoning}
         document["usage"] = {
             "prompt_tokens": 1000,
-            "completion_tokens": 500,
+            "completion_tokens": completion,
             "completion_tokens_details": details,
         }
         if cost is not None:
@@ -72,6 +77,10 @@ class Fake:
     replies: list[Any] = field(default_factory=lambda: [reply(cost=0.0012), reply()])
     pricing: dict[str, Any] = field(default_factory=lambda: dict(PRICING))
     listed: str = MODEL
+    # What the live list says the model's reasoning takes (added 2026-12-13): a budget, by default.
+    reasoning: dict[str, Any] | None = field(
+        default_factory=lambda: {"supports_max_tokens": True, "supported_efforts": ["high", "low"]}
+    )
     posts: list[tuple[str, dict[str, str], dict[str, Any]]] = field(default_factory=list)
     gets: list[str] = field(default_factory=list)
 
@@ -81,9 +90,10 @@ class Fake:
         if method == "GET":
             self.gets.append(url)
             assert not headers and body is None  # the public list: no key
-            return review.Response(
-                200, json.dumps({"data": [{"id": self.listed, "pricing": self.pricing}]}).encode()
-            )
+            entry: dict[str, Any] = {"id": self.listed, "pricing": self.pricing}
+            if self.reasoning is not None:
+                entry["reasoning"] = self.reasoning
+            return review.Response(200, json.dumps({"data": [entry]}).encode())
         assert body is not None
         self.posts.append((url, dict(headers), json.loads(body)))
         step = self.replies.pop(0)
@@ -497,3 +507,267 @@ def test_the_real_outline_names_every_instrument_module_and_sends_nothing() -> N
     assert paths == sorted(paths)
     assert {Path(line).name for line in paths} == {p.name for p in review.INSTRUMENT.glob("*.py")}
     assert "(no docstring)" not in said
+
+
+# --- added 2026-12-13 ~10:40 AM: no reasoning budget, and a length stop continued ----------------------
+# The first Phase 2.5 review spent all 6,500 tokens reasoning on Gemini 4 Carbon, which takes no reasoning
+# budget, and came back empty ($0.22). These pin the fix.
+
+STOPPED: dict[str, Any] = {
+    "content": None,
+    "finish": "length",
+    "reasoning": 6500,
+    "completion": 6500,
+    "cost": 0.2,
+}
+
+
+def test_a_cap_on_a_model_that_takes_no_budget_is_refused_before_anything_is_sent(
+    tmp_path: Path,
+) -> None:
+    fake = Fake(reasoning={"mandatory": True, "supported_efforts": ["high", "medium", "low"]})
+    rig = make_rig(tmp_path, fake)
+    with pytest.raises(review.ReviewRefused, match=r"takes no reasoning budget.*high, medium, low"):
+        rig.run()
+    nothing_sent(rig)
+
+
+def test_a_model_listed_with_no_reasoning_entry_is_treated_as_taking_no_budget(
+    tmp_path: Path,
+) -> None:
+    rig = make_rig(tmp_path, Fake(reasoning=None))
+    with pytest.raises(review.ReviewRefused, match="takes no reasoning budget"):
+        rig.run()
+    nothing_sent(rig)
+
+
+def test_an_effort_is_sent_instead_of_a_cap_and_the_test_cap_check_is_not_made(
+    tmp_path: Path,
+) -> None:
+    fake = Fake(
+        [reply(reasoning=5000, cost=0.001), reply()],
+        reasoning={"supported_efforts": ["high", "medium", "low"]},
+    )
+    rig = make_rig(tmp_path, fake, reasoning_effort="low")
+    assert rig.run() == review.EXIT_OK
+    (_, _, test), (_, _, main_call) = fake.posts
+    assert test["reasoning"] == main_call["reasoning"] == {"effort": "low", "exclude": True}
+    assert main_call["max_tokens"] == 6500
+    assert any("NOT capped" in line for line in rig.said)
+
+
+def test_an_effort_the_model_does_not_list_is_refused(tmp_path: Path) -> None:
+    rig = make_rig(
+        tmp_path, Fake(reasoning={"supported_efforts": ["high"]}), reasoning_effort="low"
+    )
+    with pytest.raises(review.ReviewRefused, match="not 'low'"):
+        rig.run()
+    nothing_sent(rig)
+
+
+def test_a_length_stop_is_continued_and_the_steps_joined(tmp_path: Path) -> None:
+    fake = Fake(
+        [
+            reply(cost=0.001),
+            reply(**{**STOPPED, "content": "First half, "}, continuation="TOKEN-1"),
+            reply("second half.", completion=3000, cost=0.1),
+        ]
+    )
+    rig = make_rig(tmp_path, fake, cap=Decimal("1.00"))
+    assert rig.run() == review.EXIT_OK
+    _, (_, _, first), (_, _, second) = fake.posts
+    assert second["max_tokens"] == 6500 + 6500
+    assert second["reasoning"] == first["reasoning"] and second["model"] == first["model"]
+    assert second["messages"][:-1] == first["messages"]
+    assert second["messages"][-1] == {
+        "role": "assistant",
+        "content": "",
+        "reasoning_details": [
+            {"type": "reasoning.encrypted", "id": review.CONTINUATION_ID, "data": "TOKEN-1"}
+        ],
+    }
+    assert (rig.out / "review.md").read_text(encoding="utf-8") == "First half, second half.\n"
+    assert (rig.out / "review-2.raw.json").exists() and (rig.out / "review-2.meta.json").exists()
+    assert [str(r.amount) for r in rig.charges()] == ["0.01", "0.20", "0.10"]
+
+
+def answers(*typed: str) -> Any:
+    """An ``ask`` that gives each answer in turn."""
+    queue = list(typed)
+    return lambda _prompt: queue.pop(0)
+
+
+# *Changed 2026-12-13 ~11:45 AM (his ask): a step past the cap asks again instead of stopping.*
+def test_a_step_past_the_cap_asks_again_and_a_no_stops_with_everything_kept(tmp_path: Path) -> None:
+    fake = Fake([reply(cost=0.001), reply(**STOPPED, continuation="TOKEN-1")])
+    rig = make_rig(tmp_path, fake)  # --cap 0.25: 0.01 + 0.20 spent; step 2 does not fit
+    rig.tools = replace(rig.tools, ask=answers("yes", "no"))
+    with pytest.raises(review.ReviewFailed, match=r"you declined step 2.*review resume --out-dir"):
+        rig.run()
+    assert len(fake.posts) == 2 and not (rig.out / "review.md").exists()
+    assert (rig.out / "review.raw.json").exists() and len(rig.charges()) == 2
+    assert any("step 2 would pass the cap" in line for line in rig.said)
+
+
+def test_a_yes_past_the_cap_sends_the_step_and_finishes(tmp_path: Path) -> None:
+    fake = Fake(
+        [
+            reply(cost=0.001),
+            reply(**STOPPED, continuation="TOKEN-1"),
+            reply("The end.", completion=2000, cost=0.05),
+        ]
+    )
+    rig = make_rig(tmp_path, fake)
+    rig.tools = replace(rig.tools, ask=answers("yes", "yes"))
+    assert rig.run() == review.EXIT_OK
+    assert len(fake.posts) == 3
+    assert (rig.out / "review.md").read_text(encoding="utf-8") == "The end.\n"
+
+
+def test_a_step_over_the_lines_room_is_not_offered(tmp_path: Path) -> None:
+    fake = Fake([reply(cost=0.001), reply(**STOPPED, continuation="TOKEN-1")])
+    rows = ("2026-12-13,charge,openrouter,7,0.90,test,earlier",)  # 1.25 - 0.90 - 0.21 = 0.14 left
+    rig = make_rig(tmp_path, fake, rows=rows, cap=Decimal("0.24"))
+    asked: list[str] = []
+
+    def ask(prompt: str) -> str:
+        asked.append(prompt)
+        return "yes"
+
+    rig.tools = replace(rig.tools, ask=ask)
+    with pytest.raises(review.ReviewFailed, match="over line 7's room"):
+        rig.run()
+    assert len(asked) == 1 and len(fake.posts) == 2  # only the first "yes"; step 2 never offered
+
+
+def test_continuations_stop_at_max_steps(tmp_path: Path) -> None:
+    stopped = [reply(**STOPPED, continuation=f"T{n}") for n in range(3)]
+    rig = make_rig(tmp_path, Fake([reply(cost=0.001), *stopped]), cap=Decimal("10"), max_steps=2)
+    with pytest.raises(review.ReviewFailed, match="2 times, the most --max-steps allows"):
+        rig.run()
+    assert len(rig.fake.posts) == 3 and not (rig.out / "review.md").exists()
+
+
+def test_a_step_that_writes_more_than_its_room_stops_the_review(tmp_path: Path) -> None:
+    fake = Fake(
+        [reply(cost=0.001), reply(**STOPPED, continuation="T1"), reply("x", completion=9000)]
+    )
+    rig = make_rig(tmp_path, fake, cap=Decimal("10"))
+    with pytest.raises(review.ReviewFailed, match="more than its room of 6,500"):
+        rig.run()
+    assert not (rig.out / "review.md").exists()
+
+
+def test_a_length_stop_with_no_continuation_token_fails_as_before(tmp_path: Path) -> None:
+    rig = make_rig(tmp_path, Fake([reply(cost=0.001), reply(**STOPPED)]), cap=Decimal("10"))
+    with pytest.raises(review.ReviewFailed, match="EMPTY"):
+        rig.run()
+    assert len(rig.fake.posts) == 2
+
+
+# --- resume ----------------------------------------------------------------------------------------
+
+
+def stopped_folder(tmp_path: Path, cap: str = "0.25") -> Rig:
+    """A review that stopped at its length limit after the test call, as on 2026-12-13."""
+    rig = make_rig(tmp_path, Fake([reply(cost=0.001), reply(**STOPPED, continuation="TOKEN-1")]))
+    rig.tools = replace(rig.tools, ask=answers("yes", "no"))  # no to the step past the cap
+    with pytest.raises(review.ReviewFailed, match="you declined step 2"):
+        rig.run()
+    rig.tools = replace(rig.tools, ask=lambda _prompt: "yes")
+    return rig
+
+
+def test_resume_continues_from_the_saved_request_with_no_test_call(tmp_path: Path) -> None:
+    rig = stopped_folder(tmp_path)
+    first = json.loads((rig.out / "review.meta.json").read_text(encoding="utf-8"))["request"]
+    fake = Fake([reply("The review.", completion=4000, cost=0.15)])
+    tools = replace(rig.tools, transport=fake)
+    assert review.resume(tools, rig.out, Decimal("0.40"), "7") == review.EXIT_OK
+    ((_, _, sent),) = fake.posts
+    assert sent["max_tokens"] == 13000 and sent["messages"][:-1] == first["messages"]
+    assert sent["reasoning"] == first["reasoning"]
+    assert sent["messages"][-1]["reasoning_details"][0]["data"] == "TOKEN-1"
+    assert (rig.out / "review.md").read_text(encoding="utf-8") == "The review.\n"
+    assert [str(r.amount) for r in rig.charges()] == ["0.01", "0.20", "0.15"]
+
+
+def test_resume_says_its_worst_case_and_sends_nothing_without_yes(tmp_path: Path) -> None:
+    rig = stopped_folder(tmp_path)
+    fake = Fake([])
+    said: list[str] = []
+    tools = replace(rig.tools, transport=fake, ask=lambda _p: "no", say=said.append)
+    with pytest.raises(review.ReviewRefused, match="not exactly 'yes'"):
+        review.resume(tools, rig.out, Decimal("0.40"), "7")
+    assert fake.posts == [] and not (rig.out / "review-2.raw.json").exists()
+    assert any("max_tokens 13,000" in line and "worst case" in line for line in said)
+
+
+def test_resume_over_its_cap_is_refused_before_the_key(tmp_path: Path) -> None:
+    rig = stopped_folder(tmp_path)
+    tools = replace(rig.tools, transport=Fake([]))
+    with pytest.raises(review.ReviewRefused, match="over --cap"):
+        review.resume(tools, rig.out, Decimal("0.10"), "7")
+
+
+@pytest.mark.parametrize("problem", ["finished", "not-stopped", "empty-folder", "key"])
+def test_resume_refuses_what_it_cannot_continue(tmp_path: Path, problem: str) -> None:
+    rig = stopped_folder(tmp_path)
+    tools = replace(rig.tools, transport=Fake([]))
+    out = rig.out
+    if problem == "finished":
+        (out / "review.md").write_text("done\n", encoding="utf-8")
+    elif problem == "not-stopped":
+        out = tmp_path / "other"
+        out.mkdir()
+        (out / "review.raw.json").write_bytes(reply().body)
+        (out / "review.meta.json").write_text(
+            json.dumps(
+                {"status": 200, "request": {"model": MODEL, "max_tokens": 6500, "messages": []}}
+            ),
+            encoding="utf-8",
+        )
+    elif problem == "empty-folder":
+        out = tmp_path / "empty"
+        out.mkdir()
+    else:
+        tools = replace(tools, environ={review.KEY_VARIABLE: KEY})
+    with pytest.raises(review.ReviewRefused):
+        review.resume(tools, out, Decimal("0.40"), "7")
+
+
+def test_a_fresh_review_into_a_stopped_folder_points_to_resume(tmp_path: Path) -> None:
+    rig = stopped_folder(tmp_path)
+    with pytest.raises(review.ReviewRefused, match="continued with `resume`"):
+        review.review(replace(rig.tools, transport=Fake([])), rig.request)
+
+
+def test_the_real_review_is_three_steps_and_review_md_is_their_text_joined() -> None:
+    """The 2026-12-13 review: two steps stopped at their room, the third finished. Read only, nothing sent."""
+    out = Path(__file__).resolve().parents[1] / "docs/phases/evidence/phase-2.5/review"
+    body, done = review._load_steps(out)
+    assert [(a.prompt_tokens, a.completion_tokens) for a in done] == [
+        (17788, 6500),
+        (24290, 6500),
+        (30790, 4142),
+    ]
+    assert [a.finish_reason for a in done] == ["length", "length", "stop"]
+    assert body["reasoning"] == {"max_tokens": 3000, "exclude": True}
+    joined = "".join(a.text for a in done)
+    assert (out / "review.md").read_text(encoding="utf-8") == joined + (
+        "" if joined.endswith("\n") else "\n"
+    )
+    price = review.Price(Decimal("0.000004"), Decimal("0.00002"), Decimal(0))
+    assert (
+        review._next_step(body, done, price, body["max_tokens"], 23250) is None
+    )  # nothing to resume
+
+
+def test_the_next_steps_input_counts_the_last_steps_output_again() -> None:
+    body = {"model": MODEL, "max_tokens": 100, "messages": [{"role": "user", "content": "x"}]}
+    stopped = review.Answer(
+        "", "length", 90, prompt_tokens=1000, completion_tokens=100, continuation={"id": "c"}
+    )
+    price = review.Price(Decimal(1), Decimal(10), Decimal(0))
+    following = review._next_step(body, [stopped], price, 100, 1)
+    assert following is not None and following.worst == Decimal(1100 + 100 * 10)

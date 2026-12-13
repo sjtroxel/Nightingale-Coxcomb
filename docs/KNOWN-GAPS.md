@@ -2,7 +2,43 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-13 ~9:50 AM (C5 IN; OLLAMA 0.40.22 SETTLED; HIS COMMIT)
+## START HERE — where things stand, 2026-12-13 ~1:00 PM (STEP 5 DONE; HIS C6; THEN TAG DAY)
+
+> **Step 5 is done, uncommitted.** The outside review finished ($0.57 on line 7, three steps); its nine findings were
+> checked by Opus and **decided by him (~12:52 PM): every recommendation, Option A for the local model's loop**; the
+> fixes applied to `07` as dated patches, no frozen value changed (`docs/phases/evidence/phase-2.5/
+> review-resolutions.md`; the IMPLEMENTATION doc's §14a). `review.py` continues a stopped reply and asks again past
+> its cap. `make check` green, 2,738. **Next: his C6, pushed, CI green.** Then **step 6, tag day** (§11): first his
+> read of the filled `07` (recorded with the time), Ollama's "Auto-download updates" off, `models-check`; then the
+> lock. **Calendar:** Phase 2.5 was planned for 12/14-12/20; about three days ahead of 2027-01-17. **Spent (the ledger):** $0.19
+> line 1 (Phase 1 $0.02, the pilot $0.17), $0.57 line 7, $0.97 line 0; **$1.73 of $30** in all.
+
+## 2026-12-13 ~12:00 PM — the review in, nine findings (the START HERE block as it stood)
+
+> **The outside review finished** (three steps; $0.543 billed, **$0.57 on line 7**; `docs/phases/evidence/phase-2.5/
+> review/review.md`). Verdict "not safe to freeze yet", nine findings. **Every finding checked against the repo by
+> Opus** in `docs/phases/evidence/phase-2.5/review-resolutions.md`: 3 confirmed, 5 partly right, 1 rejected as a fix.
+> **The biggest, confirmed with new evidence:** the local base model loops (the proof call, re-sent and kept:
+> `proof-call-0.40.22.raw.json`). `review.py` now continues a stopped reply and asks again past its cap (his design).
+> All uncommitted; `make check` green, 2,738. **Next: his decisions in the resolutions table**, the accepted fixes to
+> `07`, then C6. **His, before the tag:** Ollama's "Auto-download updates" off. **Calendar:** about three days ahead
+> of 2027-01-17. **Spent:** $0.17 line 1, $0.57 line 7, $0.97 line 0.
+
+## 2026-12-13 ~10:45 AM — the review came back empty, fixed (the START HERE block as it stood)
+
+> **`e760a0d` (Ollama 0.40.22) is in, pushed, CI green.** **Step 5's first review came back EMPTY ($0.22 on line
+> 7):** Gemini 4 Carbon spent all 6,500 tokens reasoning, because **Gemini 4 takes no reasoning budget** (OpenRouter's
+> Gemini 4 guide, read live after the run; the plan's §2 said it did). The test call could not catch it (18 reasoning
+> tokens). **Fixed in `review.py`, uncommitted, `make check` green (2,735):** a cap on a model that takes none is
+> refused before any spend; a length stop is continued from its continuation token, each step under the cap;
+> `review resume` continues the stopped reply. All in the IMPLEMENTATION doc's §14a, "Step 5, the first review
+> attempt and the fix". **~11:36 AM: step 2 ran ($0.23; line 7 now $0.45): reasoning done, the review begun, stopped at its
+> room; the worst case corrected from the real steps.** **Next: his decision on step 3** (`bash scratch/resume-review.sh`,
+> `--cap 0.26`, worst case $0.2532), then the resolutions and his commit C6. **His, before the tag:** turn off
+> "Auto-download updates" in the Ollama app. **Calendar:** about three days ahead of the v1.0 target, 2027-01-17.
+> **Spent:** $0.17 on line 1 (the pilot), $0.45 on line 7 (this review so far), $0.97 on line 0 (`08`).
+
+## 2026-12-13 ~9:50 AM — C5 in, Ollama 0.40.22 settled (the START HERE block as it stood)
 
 > **C5 is in: `87533d5`** (step 4: the lock, the gate, the official dry run, `review.py`). **His call (~9:31 AM):
 > stay on Ollama 0.40.22.** Done since, uncommitted: **the local proof re-run on 0.40.22, every result equal to

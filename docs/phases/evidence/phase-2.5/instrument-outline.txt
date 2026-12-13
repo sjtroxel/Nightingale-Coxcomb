@@ -1,0 +1,47 @@
+src/nightingale_coxcomb/instrument/__init__.py
+The instrument: what turns the benchmark's inputs into requests, and replies into answers.
+
+src/nightingale_coxcomb/instrument/alignment.py
+The alignment map and its applier: which numbered criterion of which call stands for each judgment.
+
+src/nightingale_coxcomb/instrument/analysis.py
+The figures for one arm: every per-arm number of ``planning/07`` §6.3, and the floor.
+
+src/nightingale_coxcomb/instrument/comparisons.py
+The comparisons: the three primaries and their wording, the secondaries, the teacher-beats-base rule.
+
+src/nightingale_coxcomb/instrument/costs.py
+Cost and time (``planning/07`` §8), as pure functions of numbers handed in.
+
+src/nightingale_coxcomb/instrument/exclusions.py
+The exclusion list: judgments left out of every score, each with its reason and source.
+
+src/nightingale_coxcomb/instrument/intervals.py
+The interval code: seeded patient re-draws, the percentile interval, and its paired form.
+
+src/nightingale_coxcomb/instrument/labels.py
+The label reader: NIH's physician-labeled judgments, eight named columns, and never a patient note.
+
+src/nightingale_coxcomb/instrument/memorization.py
+The memorization probe's rule: which notes, where to cut, what counts as a match, and what an unprobeable note does to the summary. ``planning/07`` §11 and §10, Phase 1.5 IMPLEMENTATION doc §10 (D7, decided (a)).
+
+src/nightingale_coxcomb/instrument/parser.py
+The parser: one saved reply to one matching call, as one answer per criterion, each with its kind.
+
+src/nightingale_coxcomb/instrument/predictions.py
+A prediction: what one arm answered for one labeled judgment, as the scorer reads it.
+
+src/nightingale_coxcomb/instrument/request_body.py
+The exact request body for each backend, and the hash over it.
+
+src/nightingale_coxcomb/instrument/request_builder.py
+NIH's matching prompt, built for one patient and one trial, inclusion and exclusion as separate calls.
+
+src/nightingale_coxcomb/instrument/results.py
+The results JSON and the page's data: the one shape every published figure is written in.
+
+src/nightingale_coxcomb/instrument/scorer.py
+The scorer: one prediction per labeled judgment, each counted correct or wrong of a kind.
+
+src/nightingale_coxcomb/instrument/sentences.py
+A patient note's numbered sentences, as NIH's pipeline numbers a TREC note.

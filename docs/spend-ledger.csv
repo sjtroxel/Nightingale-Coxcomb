@@ -11,3 +11,7 @@ date,kind,provider,line,amount_usd,source,note
 2026-12-11,charge,anthropic,1,0.02,"runner, billed usage","run pilot-sonnet-high; 5 billed replies, 9142 input and 2077 output tokens; batch msgbatch_01UqXJvoJDFqMPfhvWHvfndd"
 2026-12-11,charge,anthropic,1,0.05,"runner, billed usage","run pilot-opus-medium; 5 billed replies, 9142 input and 2786 output tokens; batch msgbatch_0119XBi7SyTkbNGbBXfbxwz8"
 2026-12-11,charge,anthropic,1,0.06,"runner, billed usage","run pilot-opus-high; 5 billed replies, 9142 input and 3615 output tokens; batch msgbatch_01SSLsZhimeiXbi5e2BYVTyL"
+2026-12-13,charge,openrouter,7,0.01,"review.py, billed usage","test call, google/gemini-4-carbon; 64 in, 34 out tokens; usage.cost; docs/phases/evidence/phase-2.5/review"
+2026-12-13,charge,openrouter,7,0.21,"review.py, billed usage","review call, google/gemini-4-carbon; 17788 in, 6500 out tokens; usage.cost; docs/phases/evidence/phase-2.5/review"
+2026-12-13,charge,openrouter,7,0.23,"review.py, billed usage","review step 2 call, google/gemini-4-carbon; 24290 in, 6500 out tokens; usage.cost; docs/phases/evidence/phase-2.5/review"
+2026-12-13,charge,openrouter,7,0.12,"review.py, billed usage","review step 3 call, google/gemini-4-carbon; 30790 in, 4142 out tokens; usage.cost; docs/phases/evidence/phase-2.5/review"

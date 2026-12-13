@@ -23,6 +23,27 @@ Standard library only. Read live on 2026-12-13 (OpenRouter's docs): ``usage`` is
 ``usage.cost`` is the charge in dollars; reasoning tokens are in
 ``usage.completion_tokens_details.reasoning_tokens`` and count against ``max_tokens``;
 ``reasoning.exclude`` leaves the reasoning text out of the reply, and the tokens are still billed.
+
+*Changed 2026-12-13 ~10:40 AM, after the first Phase 2.5 review came back empty ($0.22: Gemini 4 Carbon
+spent all 6,500 tokens reasoning although ``reasoning.max_tokens`` was 3,000).* Read live then: **Gemini
+4 has no reasoning budget** (OpenRouter's Gemini 4 migration guide: "``reasoning.max_tokens`` does not
+set a thinking budget ... Use ``reasoning.effort``"), and the public model list says which models take
+one (``reasoning.supports_max_tokens``). So:
+- ``--reasoning-tokens`` is the room kept for reasoning inside ``max_tokens``. It is **sent as a cap
+  only to a model the live list says takes one**; for any other model the command is refused unless
+  ``--reasoning-effort`` is given, and then the effort is sent and nothing caps the reasoning. The test
+  call's check on its reasoning cap is made only where a cap was sent.
+- **A length stop is resumed, not lost.** Gemini 4 returns a continuation token (``reasoning_details``
+  entry ``gemini-continuation``) when it stops at ``max_tokens``; the same request, with the stopped
+  turn appended and ``max_tokens`` raised to the output so far plus the step's room, continues it. Each
+  step is saved raw and charged like the first (``review-2.raw.json``, ...), the visible text of every
+  step is joined, and **before each step its worst case is checked against what ``--cap`` has left**.
+  *Corrected 2026-12-13 ~11:45 AM from the real steps:* the worst case counts the input re-sent with all
+  output so far (a continuation bills it again) and the step's room as new output (``max_tokens`` is
+  cumulative: step 2 stopped at exactly its room).
+- ``python -m nightingale_coxcomb.review resume --out-dir DIR --cap DOLLARS --line L`` continues a
+  stopped review in ``DIR`` from its saved request and reply, with no test call (the request is the one
+  already sent).
 """
 
 from __future__ import annotations
@@ -36,7 +57,7 @@ import sys
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from decimal import ROUND_CEILING, Decimal, InvalidOperation
 from getpass import getpass as _hidden_input
@@ -57,6 +78,8 @@ TEST_QUESTION = (
 TEST_REASONING_TOKENS = 1024
 TEST_ANSWER_TOKENS = 256
 TIMEOUT_SECONDS = 900.0
+CONTINUATION_ID = "gemini-continuation"
+MAX_STEPS = 4  # the review call and at most three continuations, each still under --cap
 CENT = Decimal("0.01")
 # The ledger lines a charge can name: CAPS' keys, with the pooled "3+4" named by its two lines.
 LINES = tuple(sorted({key for key in ledger.CAPS if "+" not in key} | set(ledger.POOLS)))
@@ -135,15 +158,21 @@ class Request:
     out_dir: Path
     test_reasoning_tokens: int = TEST_REASONING_TOKENS
     test_answer_tokens: int = TEST_ANSWER_TOKENS
+    reasoning_effort: str | None = (
+        None  # sent instead of a cap, for a model that takes no reasoning budget
+    )
+    max_steps: int = MAX_STEPS
 
 
 @dataclass(frozen=True)
 class Price:
-    """Dollars a token, and a fee a request."""
+    """Dollars a token, and a fee a request; and what the live list says the model's reasoning accepts."""
 
     prompt: Decimal
     completion: Decimal
     request: Decimal
+    reasoning_budget: bool = False  # ``reasoning.supports_max_tokens`` is true
+    efforts: tuple[str, ...] | None = None  # ``reasoning.supported_efforts``, when listed
 
 
 # --- the price -------------------------------------------------------------------------------------
@@ -192,7 +221,34 @@ def read_price(tools: Tools, model: str) -> Price:
     if "internal_reasoning" in pricing:
         completion = max(completion, _required_price(pricing, "internal_reasoning", model))
     fee = _required_price(pricing, "request", model) if "request" in pricing else Decimal(0)
-    return Price(_required_price(pricing, "prompt", model), completion, fee)
+    reasoning = entry.get("reasoning")
+    reasoning = reasoning if isinstance(reasoning, dict) else {}
+    efforts = reasoning.get("supported_efforts")
+    return Price(
+        _required_price(pricing, "prompt", model),
+        completion,
+        fee,
+        reasoning_budget=reasoning.get("supports_max_tokens") is True,
+        efforts=tuple(e for e in efforts if isinstance(e, str))
+        if isinstance(efforts, list)
+        else None,
+    )
+
+
+def check_reasoning_mode(request: Request, price: Price) -> None:
+    """Refuse a reasoning setting the live list says the model does not take (the 2026-12-13 failure)."""
+    effort = request.reasoning_effort
+    if effort is None and not price.reasoning_budget:
+        raise ReviewRefused(
+            f"{request.model} takes no reasoning budget (the live model list does not mark "
+            "reasoning.supports_max_tokens), so --reasoning-tokens would cap nothing and the reasoning could use "
+            "the whole of max_tokens. Pass --reasoning-effort"
+            + (f" (one of {', '.join(price.efforts)})" if price.efforts else "")
+        )
+    if effort is not None and price.efforts is not None and effort not in price.efforts:
+        raise ReviewRefused(
+            f"{request.model} takes reasoning effort {', '.join(price.efforts)}, not {effort!r}"
+        )
 
 
 def estimate_tokens(text: str) -> int:
@@ -234,10 +290,15 @@ def _save(path: Path, data: bytes) -> None:
 
 
 def _outputs(out_dir: Path) -> list[Path]:
-    names = [
-        f"{stem}.{end}" for stem in ("test-call", "review") for end in ("raw.json", "meta.json")
-    ]
-    return [out_dir / name for name in [*names, "review.md"]]
+    """Every file a review writes that is already in ``out_dir``."""
+    if not out_dir.is_dir():
+        return []
+    patterns = ("test-call.*", "review.*", "review-*")
+    return sorted({path for pattern in patterns for path in out_dir.glob(pattern)})
+
+
+def _step_stem(number: int) -> str:
+    return "review" if number == 1 else f"review-{number}"
 
 
 # --- the charge -----------------------------------------------------------------------------------
@@ -265,7 +326,7 @@ def _charge_amount(usage: Mapping[str, Any], price: Price) -> tuple[Decimal, str
 
 def _charge(
     tools: Tools, request: Request, label: str, usage: Mapping[str, Any], price: Price
-) -> None:
+) -> Decimal:
     priced = _charge_amount(usage, price)
     if priced is None:
         raise ReviewFailed(
@@ -305,6 +366,7 @@ def _charge(
             f"and it could not be added to {tools.ledger_path}: {error}. Add this row by hand, at the end:\n{row}"
         ) from error
     tools.say(f"ledger: charged ${amount} to line {request.line} for the {label} call")
+    return amount
 
 
 # --- one call -------------------------------------------------------------------------------------
@@ -315,17 +377,77 @@ class Answer:
     text: str
     finish_reason: str | None
     reasoning_tokens: int | None
+    prompt_tokens: int | None = None
+    completion_tokens: int | None = None
+    continuation: dict[str, Any] | None = (
+        None  # the ``gemini-continuation`` detail of a length stop
+    )
+    charged: Decimal = Decimal(0)
+    raw: Path | None = None
 
 
 def _body(
-    request: Request, messages: list[dict[str, str]], reasoning: int, answer: int
+    request: Request, messages: list[dict[str, Any]], reasoning: int, answer: int
 ) -> dict[str, Any]:
+    """``max_tokens`` is the reasoning room plus the answer's. The reasoning is capped only where the model
+    takes a cap; otherwise the effort is sent (``check_reasoning_mode`` has refused anything else)."""
+    setting: dict[str, Any] = (
+        {"effort": request.reasoning_effort}
+        if request.reasoning_effort is not None
+        else {"max_tokens": reasoning}
+    )
     return {
         "model": request.model,
         "messages": messages,
         "max_tokens": reasoning + answer,
-        "reasoning": {"max_tokens": reasoning, "exclude": True},
+        "reasoning": {**setting, "exclude": True},
     }
+
+
+def _read_answer(parsed: Any, raw: Path, label: str) -> Answer:
+    """What a saved, billed reply says. ``ReviewFailed`` if it has no answer structure at all."""
+    try:
+        choice = parsed["choices"][0]
+        message = choice["message"]
+        content = message["content"]
+        finish = choice.get("finish_reason")
+    except (KeyError, IndexError, TypeError, AttributeError) as error:
+        raise ReviewFailed(
+            f"the {label} call's reply has no answer: {error!r}. It is in {raw}"
+        ) from error
+    usage = parsed.get("usage") if isinstance(parsed, dict) else None
+    usage = usage if isinstance(usage, dict) else {}
+    details = usage.get("completion_tokens_details")
+    reasoning = _count(details.get("reasoning_tokens")) if isinstance(details, dict) else None
+    found = message.get("reasoning_details") if isinstance(message, dict) else None
+    continuation = None
+    if isinstance(found, list):
+        marked = [d for d in found if isinstance(d, dict) and d.get("id") == CONTINUATION_ID]
+        continuation = marked[-1] if marked else None
+    return Answer(
+        text=content if isinstance(content, str) else "",
+        finish_reason=finish,
+        reasoning_tokens=reasoning,
+        prompt_tokens=_count(usage.get("prompt_tokens")),
+        completion_tokens=_count(usage.get("completion_tokens")),
+        continuation=continuation,
+        raw=raw,
+    )
+
+
+def _require_complete(answer: Answer, label: str, text: str | None = None) -> None:
+    """An empty or unfinished answer is a failure: it is never written out as a review."""
+    shown = answer.text if text is None else text
+    if not shown.strip():
+        raise ReviewFailed(
+            f"the {label} call's answer is EMPTY (finish_reason {answer.finish_reason!r}, "
+            f"{answer.reasoning_tokens} reasoning tokens). The reply is in {answer.raw}"
+        )
+    if answer.finish_reason != "stop":
+        raise ReviewFailed(
+            f"the {label} call did not finish: finish_reason {answer.finish_reason!r} (a cut-off answer is "
+            f"not a review). The reply is in {answer.raw}"
+        )
 
 
 def _call(
@@ -338,7 +460,7 @@ def _call(
     stem: str,
     body: dict[str, Any],
 ) -> Answer:
-    """Send one call, save its reply raw, charge it, and only then read the answer."""
+    """Send one call, save its reply raw, charge it, and only then read the answer (not yet judged)."""
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     data = json.dumps(body, ensure_ascii=False).encode("utf-8")
     sent_utc = tools.utc()
@@ -370,40 +492,22 @@ def _call(
         parsed = None
     usage = parsed.get("usage") if isinstance(parsed, dict) else None
     ok = 200 <= response.status < 300
+    charged = Decimal(0)
     if isinstance(usage, dict):
-        _charge(tools, request, label, usage, price)
+        charged = _charge(tools, request, label, usage, price)
     elif ok:
         raise ReviewFailed(
             f"A PERSON MUST LOOK: the {label} call answered HTTP {response.status} with no usage, so nothing "
             f"was charged. Check OpenRouter's activity page. The reply is in {raw}"
         )
     if not ok:
-        charged = "it was charged" if isinstance(usage, dict) else "nothing was charged (no usage)"
-        raise ReviewFailed(
-            f"the {label} call failed: HTTP {response.status}; {charged}. The reply is in {raw}"
+        charged_text = (
+            "it was charged" if isinstance(usage, dict) else "nothing was charged (no usage)"
         )
-    try:
-        choice = parsed["choices"][0]
-        content = choice["message"]["content"]
-        finish = choice.get("finish_reason")
-    except (KeyError, IndexError, TypeError, AttributeError) as error:
         raise ReviewFailed(
-            f"the {label} call's reply has no answer: {error!r}. It is in {raw}"
-        ) from error
-    details = usage.get("completion_tokens_details") if isinstance(usage, dict) else None
-    reasoning = _count(details.get("reasoning_tokens")) if isinstance(details, dict) else None
-    text = content if isinstance(content, str) else ""
-    if not text.strip():
-        raise ReviewFailed(
-            f"the {label} call's answer is EMPTY (finish_reason {finish!r}, {reasoning} reasoning tokens). "
-            f"The reply is in {raw}"
+            f"the {label} call failed: HTTP {response.status}; {charged_text}. The reply is in {raw}"
         )
-    if finish != "stop":
-        raise ReviewFailed(
-            f"the {label} call did not finish: finish_reason {finish!r} (a cut-off answer is not a review). "
-            f"The reply is in {raw}"
-        )
-    return Answer(text, finish, reasoning)
+    return replace(_read_answer(parsed, raw, label), charged=charged)
 
 
 # --- the review ------------------------------------------------------------------------------------
@@ -424,18 +528,197 @@ def _line_room(tools: Tools, line: str) -> tuple[Decimal, Decimal]:
     return ledger.CAPS[pool] - summary.by_line[pool], ledger.HARD_LIMIT - summary.total
 
 
-def review(tools: Tools, request: Request) -> int:
+def _refuse_key_in_environment(tools: Tools) -> None:
     if KEY_VARIABLE in tools.environ:
         raise ReviewRefused(
             f"{KEY_VARIABLE} is set in the environment: the key is typed when asked, never exported. Unset it"
         )
-    taken = [path for path in _outputs(request.out_dir) if path.exists()]
+
+
+def _check_limits(tools: Tools, request: Request, total: Decimal) -> Decimal:
+    """Refuse a worst case over ``--cap``, the line's room or the $30 limit. The line's room."""
+    room, limit_room = _line_room(tools, request.line)
+    for name, limit in (
+        (f"--cap ${request.cap}", request.cap),
+        (f"line {request.line}'s room ${room}", room),
+        (f"the room under the $30 limit, ${limit_room}", limit_room),
+    ):
+        if total > limit:
+            raise ReviewRefused(
+                f"the worst case {_dollars(total)} is over {name}. Trim the inputs; never raise the caps"
+            )
+    return room
+
+
+def _ask_to_spend(tools: Tools) -> str:
+    if tools.ask("Type yes to spend: ") != "yes":
+        raise ReviewRefused("not exactly 'yes'")
+    key = tools.getpass("OpenRouter API key (typed hidden, used for this command only): ").strip()
+    if not key:
+        raise ReviewRefused("no key was typed")
+    return key
+
+
+@dataclass(frozen=True)
+class _Next:
+    """The next continuation step: its request body and its worst case."""
+
+    body: dict[str, Any]
+    worst: Decimal
+    output_so_far: int
+
+
+def _next_step(
+    body: dict[str, Any], done: list[Answer], price: Price, room: int, input_tokens: int
+) -> _Next | None:
+    """None when the last step did not stop at its length limit with a continuation token."""
+    last = done[-1]
+    if last.finish_reason != "length" or last.continuation is None:
+        return None
+    counts = [answer.completion_tokens for answer in done]
+    if any(count is None for count in counts):
+        raise ReviewFailed(
+            "a step reports no completion_tokens, so the next step's max_tokens cannot be set. Nothing more "
+            "was sent"
+        )
+    output = sum(count for count in counts if count is not None)
+    stopped = {"role": "assistant", "content": "", "reasoning_details": [last.continuation]}
+    step = {**body, "max_tokens": output + room, "messages": [*body["messages"], stopped]}
+    # Read from the 2026-12-13 steps: a continuation re-sends the last step's input AND its output as input
+    # (step 2's prompt_tokens were 17,788 + 6,502), and max_tokens is cumulative (step 2 stopped at exactly
+    # 6,500 new tokens under max_tokens 13,000). So the input is at least the last step's in plus out, and the
+    # new output is at most the step's room; a step that writes more than its room stops the review.
+    prompt = max(input_tokens, (last.prompt_tokens or 0) + (last.completion_tokens or 0))
+    worst = prompt * price.prompt + room * price.completion + price.request
+    return _Next(step, worst, output)
+
+
+def _ask_past_the_cap(
+    tools: Tools,
+    request: Request,
+    done: list[Answer],
+    following: _Next,
+    number: int,
+    spent: Decimal,
+    cap: Decimal,
+    room: int,
+    resume_line: str,
+) -> Decimal:
+    """Ask him whether to spend the next step's worst case past the cap. The new cap, or ``ReviewFailed``."""
+    kept = f"Nothing more was sent; every step is kept. To go on later: {resume_line}"
+    line_room, limit_room = _line_room(tools, request.line)
+    for name, limit in (
+        (f"line {request.line}'s room ${line_room}", line_room),
+        (f"the room under the $30 limit, ${limit_room}", limit_room),
+    ):
+        if following.worst > limit:
+            raise ReviewFailed(
+                f"step {number}'s worst case {_dollars(following.worst)} is over {name}. {kept}"
+            )
+    written = sum(len(answer.text) for answer in done)
+    tools.say(
+        f"step {number} would pass the cap: {_dollars(spent)} spent in this run of ${cap} allowed; "
+        f"step {number}'s worst case is {_dollars(following.worst)} (the input re-sent with all "
+        f"{following.output_so_far:,} output tokens so far, plus {room:,} new tokens). "
+        f"Answer written so far: {written:,} characters."
+    )
+    if (
+        tools.ask(f"Type yes to spend up to {_dollars(following.worst)} more on step {number}: ")
+        != "yes"
+    ):
+        raise ReviewFailed(f"you declined step {number}. {kept}")
+    return spent + following.worst
+
+
+def _steps(
+    tools: Tools,
+    request: Request,
+    key: str,
+    price: Price,
+    *,
+    body: dict[str, Any],
+    done: list[Answer],
+    spent: Decimal,
+    room: int,
+    input_tokens: int,
+) -> list[Answer]:
+    """The review's first step (when ``done`` is empty), then a continuation for each length stop, every
+    continuation checked first against what ``--cap`` has left.
+
+    *Changed 2026-12-13 ~11:45 AM (his ask): a step that would pass the cap is not a dead end.* Its new worst
+    case is printed with what has been spent and written so far, and **he is asked again**; his ``yes`` raises
+    the cap by exactly that step's worst case. The line's room and the $30 limit are still checked first, and
+    are never raised by a ``yes``."""
+    resume_line = (
+        f"python -m nightingale_coxcomb.review resume --out-dir {request.out_dir.as_posix()} "
+        f"--cap DOLLARS --line {request.line}"
+    )
+    cap = request.cap
+    while True:
+        number = len(done) + 1
+        step_body = body
+        if done:
+            following = _next_step(body, done, price, room, input_tokens)
+            if following is None:
+                return done
+            if number > request.max_steps:
+                raise ReviewFailed(
+                    f"the review stopped at its length limit {len(done)} times, the most --max-steps "
+                    f"allows. Nothing more was sent; every step is kept. To go on: {resume_line}"
+                )
+            if spent + following.worst > cap:
+                cap = _ask_past_the_cap(
+                    tools, request, done, following, number, spent, cap, room, resume_line
+                )
+            tools.say(
+                f"step {number}: continuing the stopped reply ({following.output_so_far:,} tokens so far, "
+                f"max_tokens {following.body['max_tokens']:,}, worst case {_dollars(following.worst)})"
+            )
+            step_body = following.body
+        answer = _call(
+            tools,
+            request,
+            key,
+            price,
+            label="review" if number == 1 else f"review step {number}",
+            stem=_step_stem(number),
+            body=step_body,
+        )
+        spent += answer.charged
+        if done and answer.completion_tokens is not None and answer.completion_tokens > room:
+            raise ReviewFailed(
+                f"step {number} wrote {answer.completion_tokens:,} tokens, more than its room of {room:,}: "
+                "max_tokens does not work on a continuation as the guide says. Stopped; the reply is in "
+                f"{answer.raw}"
+            )
+        done.append(answer)
+
+
+def _finish(tools: Tools, request: Request, done: list[Answer]) -> int:
+    """Join every step's visible text; write ``review.md`` only for an answer that finished."""
+    text = "".join(answer.text for answer in done)
+    _require_complete(done[-1], "review", text)
+    text = text if text.endswith("\n") else text + "\n"
+    out = request.out_dir / "review.md"
+    _save(out, text.encode("utf-8"))
+    reasoning = sum(answer.reasoning_tokens or 0 for answer in done)
+    tools.say(
+        f"review: {len(done)} step(s), {reasoning:,} reasoning tokens in all; the answer is in {out}"
+    )
+    return EXIT_OK
+
+
+def review(tools: Tools, request: Request) -> int:
+    _refuse_key_in_environment(tools)
+    taken = _outputs(request.out_dir)
     if taken:
         raise ReviewRefused(
-            f"{taken[0]} already exists: a review is never re-run into the same folder"
+            f"{taken[0]} already exists: a review is never re-run into the same folder "
+            "(a stopped one is continued with `resume`)"
         )
 
     price = read_price(tools, request.model)
+    check_reasoning_mode(request, price)
 
     brief, brief_sha = _read_text(request.brief)
     read = [(path, *_read_text(path)) for path in request.inputs]
@@ -451,36 +734,35 @@ def review(tools: Tools, request: Request) -> int:
         price, review_messages, request.reasoning_tokens + request.answer_tokens
     )
     total = test_worst + review_worst
-    room, limit_room = _line_room(tools, request.line)
+    input_tokens = sum(estimate_tokens(m["content"]) for m in review_messages)
     tools.say(
         f"{request.model}: ${price.prompt * 1_000_000} in and ${price.completion * 1_000_000} out, "
         "per million tokens (read now)"
     )
     tools.say(
-        f"  estimated input: {sum(estimate_tokens(m['content']) for m in review_messages):,} tokens"
+        "  reasoning: "
+        + (
+            f"effort {request.reasoning_effort!r}, NOT capped (the model takes no budget); "
+            f"{request.reasoning_tokens:,} of max_tokens kept for it"
+            if request.reasoning_effort is not None
+            else f"capped at {request.reasoning_tokens:,} tokens"
+        )
     )
+    tools.say(f"  estimated input: {input_tokens:,} tokens")
     tools.say(f"  worst case: test call {_dollars(test_worst)}, review {_dollars(review_worst)}")
+    room = _check_limits(tools, request, total)
     tools.say(
         f"  together {_dollars(total)}; cap ${request.cap}; line {request.line} has ${room} left"
     )
-    for name, limit in (
-        (f"--cap ${request.cap}", request.cap),
-        (f"line {request.line}'s room ${room}", room),
-        (f"the room under the $30 limit, ${limit_room}", limit_room),
-    ):
-        if total > limit:
-            raise ReviewRefused(
-                f"the worst case {_dollars(total)} is over {name}. Trim the inputs; never raise the caps"
-            )
+    tools.say(
+        f"  a length stop is continued (at most {request.max_steps} steps), each step only if its worst "
+        "case fits what the cap has left"
+    )
 
     tools.say(f"  {brief_sha}  {request.brief.as_posix()} (brief)")
     for path, _, sha in read:
         tools.say(f"  {sha}  {path.as_posix()}")
-    if tools.ask("Type yes to spend: ") != "yes":
-        raise ReviewRefused("not exactly 'yes'")
-    key = tools.getpass("OpenRouter API key (typed hidden, used for this command only): ").strip()
-    if not key:
-        raise ReviewRefused("no key was typed")
+    key = _ask_to_spend(tools)
 
     request.out_dir.mkdir(parents=True, exist_ok=True)
     test = _call(
@@ -494,31 +776,122 @@ def review(tools: Tools, request: Request) -> int:
             request, test_messages, request.test_reasoning_tokens, request.test_answer_tokens
         ),
     )
+    _require_complete(test, "test")
     if test.reasoning_tokens is None:
         raise ReviewFailed(
             "the test call does not report reasoning_tokens as a whole number: the review was NOT sent"
         )
-    if test.reasoning_tokens > request.test_reasoning_tokens:
+    if request.reasoning_effort is None and test.reasoning_tokens > request.test_reasoning_tokens:
         raise ReviewFailed(
             f"the test call reasoned for {test.reasoning_tokens} tokens, over its cap of "
             f"{request.test_reasoning_tokens}: the model does not honor the cap. The review was NOT sent"
         )
     tools.say(f"test call: answered, {test.reasoning_tokens} reasoning tokens. Sending the review")
 
-    answer = _call(
+    done = _steps(
         tools,
         request,
         key,
         price,
-        label="review",
-        stem="review",
         body=_body(request, review_messages, request.reasoning_tokens, request.answer_tokens),
+        done=[],
+        spent=test.charged,
+        room=request.reasoning_tokens + request.answer_tokens,
+        input_tokens=input_tokens,
     )
-    text = answer.text if answer.text.endswith("\n") else answer.text + "\n"
-    out = request.out_dir / "review.md"
-    _save(out, text.encode("utf-8"))
-    tools.say(f"review: {answer.reasoning_tokens} reasoning tokens; the answer is in {out}")
-    return EXIT_OK
+    return _finish(tools, request, done)
+
+
+def _load_steps(out_dir: Path) -> tuple[dict[str, Any], list[Answer]]:
+    """The first step's request as sent, and every saved step's reply, in order. Refused if unusable."""
+    answers: list[Answer] = []
+    first: dict[str, Any] | None = None
+    number = 1
+    while (out_dir / f"{_step_stem(number)}.raw.json").exists():
+        stem = _step_stem(number)
+        try:
+            meta = json.loads((out_dir / f"{stem}.meta.json").read_text(encoding="utf-8"))
+            raw = out_dir / f"{stem}.raw.json"
+            parsed = json.loads(raw.read_bytes(), parse_float=Decimal)
+        except (OSError, ValueError) as error:
+            raise ReviewRefused(f"step {number}'s saved files cannot be read: {error}") from error
+        if meta.get("status") != 200:
+            raise ReviewRefused(
+                f"step {number} answered HTTP {meta.get('status')}: nothing to resume"
+            )
+        if first is None:
+            first = meta
+        try:
+            answers.append(_read_answer(parsed, raw, f"step {number}"))
+        except ReviewFailed as error:
+            raise ReviewRefused(str(error)) from error
+        number += 1
+    if first is None:
+        raise ReviewRefused(f"{out_dir} holds no review.raw.json: nothing to resume")
+    body = first.get("request")
+    if not isinstance(body, dict) or not isinstance(body.get("max_tokens"), int):
+        raise ReviewRefused("the first step's saved request has no max_tokens: nothing to resume")
+    return body, answers
+
+
+def resume(tools: Tools, out_dir: Path, cap: Decimal, line: str, max_steps: int = MAX_STEPS) -> int:
+    """Continue a review that stopped at its length limit, from its saved request and replies (no test
+    call: the request is the one already sent). Each step is checked against ``cap`` first."""
+    _refuse_key_in_environment(tools)
+    if (out_dir / "review.md").exists():
+        raise ReviewRefused(f"{out_dir / 'review.md'} already exists: the review finished")
+    body, done = _load_steps(out_dir)
+    room = int(body["max_tokens"])
+    request = Request(
+        brief=Path(),
+        inputs=(),
+        model=str(body.get("model")),
+        reasoning_tokens=room,
+        answer_tokens=0,
+        cap=cap,
+        line=line,
+        out_dir=out_dir,
+        max_steps=max_steps,
+    )
+    price = read_price(tools, request.model)
+    input_tokens = sum(
+        estimate_tokens(m.get("content") or "") for m in body["messages"] if isinstance(m, dict)
+    )
+    following = _next_step(body, done, price, room, input_tokens)
+    if following is None:
+        raise ReviewRefused(
+            "the last saved step did not stop at its length limit with a continuation token: nothing to "
+            "resume"
+        )
+    if len(done) + 1 > max_steps:
+        raise ReviewRefused(f"{len(done)} steps are saved, and --max-steps is {max_steps}")
+    tools.say(
+        f"{request.model}: ${price.prompt * 1_000_000} in and ${price.completion * 1_000_000} out, "
+        "per million tokens (read now)"
+    )
+    tools.say(
+        f"  {len(done)} step(s) saved in {out_dir.as_posix()}, {following.output_so_far:,} output tokens "
+        f"so far, of them reasoning: {sum(a.reasoning_tokens or 0 for a in done):,}"
+    )
+    tools.say(
+        f"  next step: max_tokens {following.body['max_tokens']:,} ({room:,} more); worst case "
+        f"{_dollars(following.worst)} (the input re-sent with all output so far, plus {room:,} new tokens)"
+    )
+    line_room = _check_limits(tools, request, following.worst)
+    tools.say(f"  cap ${cap}; line {line} has ${line_room} left")
+    key = _ask_to_spend(tools)
+    done = _steps(
+        tools,
+        request,
+        key,
+        price,
+        body=body,
+        done=done,
+        spent=Decimal(0),
+        room=room,
+        input_tokens=input_tokens,
+    )
+    return _finish(tools, request, done)
 
 
 # --- the outline ----------------------------------------------------------------------------------
@@ -573,6 +946,12 @@ def _parse(argv: Sequence[str]) -> Request:
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--test-reasoning-tokens", type=_positive, default=TEST_REASONING_TOKENS)
     parser.add_argument("--test-answer-tokens", type=_positive, default=TEST_ANSWER_TOKENS)
+    parser.add_argument(
+        "--reasoning-effort",
+        default=None,
+        help="for a model that takes no reasoning budget (the live list says which): sent instead of a cap",
+    )
+    parser.add_argument("--max-steps", type=_positive, default=MAX_STEPS)
     args = parser.parse_args(argv)
     return Request(
         brief=args.brief,
@@ -585,7 +964,22 @@ def _parse(argv: Sequence[str]) -> Request:
         out_dir=args.out_dir,
         test_reasoning_tokens=args.test_reasoning_tokens,
         test_answer_tokens=args.test_answer_tokens,
+        reasoning_effort=args.reasoning_effort,
+        max_steps=args.max_steps,
     )
+
+
+def _resume(tools: Tools, argv: Sequence[str]) -> int:
+    parser = argparse.ArgumentParser(
+        prog="python -m nightingale_coxcomb.review resume",
+        description="Continue a review that stopped at its length limit (PAID; his own terminal).",
+    )
+    parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--cap", type=_cap, required=True, help="dollars, for this command's steps")
+    parser.add_argument("--line", choices=LINES, required=True, help="the ledger line charged")
+    parser.add_argument("--max-steps", type=_positive, default=MAX_STEPS)
+    args = parser.parse_args(argv)
+    return resume(tools, args.out_dir, args.cap, args.line, args.max_steps)
 
 
 def main(argv: Sequence[str] | None = None, tools: Tools | None = None) -> int:
@@ -596,6 +990,8 @@ def main(argv: Sequence[str] | None = None, tools: Tools | None = None) -> int:
             tools.say(line)
         return EXIT_OK
     try:
+        if arguments[:1] == ["resume"]:
+            return _resume(tools, arguments[1:])
         return review(tools, _parse(arguments))
     except ReviewRefused as error:
         print(f"REFUSED: {error}\nNothing was sent.", file=sys.stderr)

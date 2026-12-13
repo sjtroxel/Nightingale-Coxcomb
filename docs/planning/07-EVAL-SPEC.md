@@ -4,6 +4,14 @@
   (§14): every value that waited on the pilot or the bake-off is filled from the run it came from, on TREC 2021
   patients only (`05` §5). The model-ID row's Models API record is taken on tag day (§14.1). Then this file and the
   files it names are hashed and tagged `eval-v1` (§14), and only then does any arm see a test patient.
+- **Patched 2026-12-13 ~1:00 PM (his, accepting the outside review's resolutions,
+  `docs/phases/evidence/phase-2.5/review-resolutions.md`):** §2.1 Rule 4 and §17 qualified (finding 5); §5 the local
+  proof's repetition loop recorded with its evidence, Sonnet 5.5's zero thinking stated, a stale 8,000 corrected
+  (findings 1, 4, 9); §6.3 each arm's thinking reported, the 405 rows' scope (4, 9); §6.4 the floor on the final list
+  (9); §7.1 the cluster sizes on 959, the estimator, the zero rule, a coverage caveat (6, 9); §7.2 local comparisons
+  read beside cut-off rates (1); §9 the five runs' spread is Haiku's (4); §10 the fallback teacher's threshold, the
+  strata, a cap on training settings, §10.7's wording (3); §11 narrowed (8); §12 the bar is the base arm's (9); §14.1
+  where temperature is fixed (2). Finding 7 rejected, no change. Every value the tag freezes is unchanged.
 - **Patched 2026-12-13 (his, Phase 2.5 step 4's review):** §5 the local arms run on **Ollama 0.40.22**, not
   0.40.21: the Windows app updated itself, he chose to stay on it rather than reinstall, and the local proof was
   re-run on 0.40.22 with the same results (`docs/phases/evidence/phase-2.5/ollama-measure-export-0.40.22.json`).
@@ -114,7 +122,9 @@ for disagreeing with GPT-4 rather than with medicine. The size of that effect ca
 3. **The methods page states 2.1 in its first section**, beside contamination (§2.2).
 4. **The comparisons among the five arms are not affected in the same way,** because none of them was the one the
    physicians saw. They all face the same anchored key, so a difference between two of them is fairer than either's
-   difference from GPT-4.
+   difference from GPT-4. *(Qualified 2026-12-13, the outside review, finding 5:)* fairer, not fair: an arm whose answers
+   track GPT-4's more closely (through its training data, distillation, or having read the published labels, §2.2)
+   could still be favored by the anchored key, and that cannot be measured either.
 
 ### 2.2 The models may have seen the test set
 
@@ -171,12 +181,12 @@ settings file, so anyone re-running gets the same draw.
 |---|---|---|
 | Prompt | NIH's matching prompt, verbatim from `trialgpt_matching/TrialGPT.py` at commit `1b3242c`, with the consent sentence `run_matching.py` appends (`01` §2) | file `prompts/matching-v1`, hashed; one call per trial for inclusion and one for exclusion; NIH's criterion numbering. *Patched 2026-12-06 (Phase 2 scope doc decision 3):* **test notes are numbered as the label file numbers them** (the numbering the physicians' evidence refers to), each note where an nltk re-split disagrees recorded; TREC notes are numbered by nltk, as NIH's pipeline does |
 | Claude arms: model IDs | Opus 5.5, Sonnet 5.5, Haiku 5.5: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`, recorded at tag time with the Models API's record of each, and the model every reply reports (*patched 2026-12-06*: this said "exact dated IDs"; the 5.5 IDs carry no date) | Message Batches API |
-| Claude arms: effort | **`high`** (*filled 2026-12-11*: both levels passed, 0 of 15 cut off at each; projection $3.5994 at `high`, $3.0649 at `medium`; `pilot-summary.json`, rule 1; runs `pilot-*-medium` and `pilot-*-high`; his confirmation). The rule, one value for all three: **`high` if it passes both tests at the pilot (no more than one of its 15 replies cut off at 7,500 tokens; line 2's projection, as `03` §4.1 computes it, at or under $13.00), else `medium` if it passes them; never `low` unless he chooses it** (*patched 2026-12-06*, his: "I've heard bad things about low"; Phase 2 decision 4 as amended, Phase 2.5 decision 1). The pilot runs `medium` and `high`. *Patched 2026-12-10 (his, Phase 2.5 IMPLEMENTATION doc D2):* **the projection is scaled to the test set**: per arm, 1.5 × [305,851 input tokens × the input price + (210 × the level's mean thinking tokens per call + 1,094 × its visible tokens per criterion, pooled over its replies) × the output price], summed over the three arms; the unscaled figure (cost per call × 210 × 1.5) is printed beside it. The pilot's calls show about twice the test calls' criteria, so the unscaled figure could pick `medium` when `high` fits | `03` §5 |
+| Claude arms: effort | **`high`** (*filled 2026-12-11*: both levels passed, 0 of 15 cut off at each; projection $3.5994 at `high`, $3.0649 at `medium`; `pilot-summary.json`, rule 1; runs `pilot-*-medium` and `pilot-*-high`; his confirmation). The rule, one value for all three: **`high` if it passes both tests at the pilot (no more than one of its 15 replies cut off at 7,500 tokens; line 2's projection, as `03` §4.1 computes it, at or under $13.00), else `medium` if it passes them; never `low` unless he chooses it** (*patched 2026-12-06*, his: "I've heard bad things about low"; Phase 2 decision 4 as amended, Phase 2.5 decision 1). The pilot runs `medium` and `high`. *Patched 2026-12-10 (his, Phase 2.5 IMPLEMENTATION doc D2):* **the projection is scaled to the test set**: per arm, 1.5 × [305,851 input tokens × the input price + (210 × the level's mean thinking tokens per call + 1,094 × its visible tokens per criterion, pooled over its replies) × the output price], summed over the three arms; the unscaled figure (cost per call × 210 × 1.5) is printed beside it. The pilot's calls show about twice the test calls' criteria, so the unscaled figure could pick `medium` when `high` fits. *Patched 2026-12-13 (the outside review, finding 4):* one level is not the same thinking on the three models: at `high` in the pilot, Haiku thought about 968 tokens a call, Opus 233, and **Sonnet 5.5 none at all** (documented Sonnet 5.5 behavior on JSON answers; his decision 2026-12-11: the design unchanged, reported as a result). Each arm's thinking is reported (§6.3) | `03` §5 |
 | Claude arms: `max_tokens` | **6,000** (*filled 2026-12-11*: T 2,354 + V29 1,535 = 3,889 = L, all Haiku `high`; 1.5 × 3,889 = 5,833.5, up to 6,000; the Opus official Batch's true worst case at 6,000 is $13.28; `pilot-summary.json`, rule 2; his confirmation). The rule as first written: the pilot's largest thinking at the chosen level, plus its largest visible tokens per criterion times the test set's largest criterion count, plus 50%, rounded up to the next 500 (*patched 2026-12-06*, Phase 2.5 decision 3: this said "the pilot's largest reply plus headroom", which sizes the cap on TREC calls with far fewer criteria than the test set's largest). *Patched 2026-12-10 (his, Phase 2.5 IMPLEMENTATION doc D1, D4):* **1.5 × max(the largest thinking among the chosen level's 15 replies + the largest visible reply (output less thinking) to the 29-criterion fixed call `trec-202111__NCT00625846__exc` at that level, the largest total output among the 15), up to the next 500.** No per-criterion ratio: on a 1-criterion reply it inflates the figure, as Phase 2's bake-off showed | `03` §3.1; checked under `03` §4.1's two-check rule, so it is not capped by line 2's worst case (*`09` F1*) |
 | Claude arms: other sampling | the API's defaults, recorded | NIH used temperature 0 for GPT-4; thinking models may not allow it, so it is not forced |
 | Local arms: model | **Qwen3.5-4B** (*filled 2026-12-11*, from the bake-off, Phase 2 D5, runs `bakeoff-*`): exported as `nc-qwen3.5-4b-base`, `Q4_K_M`, manifest digest `2270a565...`, GGUF SHA-256 `added93f...`, ~~Ollama 0.40.21~~ **Ollama 0.40.22** (*patched 2026-12-13, his decision:* the Windows app updated itself, and he chose to stay on it; the proof re-run on 0.40.22 with the same results, `docs/phases/evidence/phase-2.5/ollama-measure-export-0.40.22.json`; the export itself was made on 0.40.21, as its record says) (`benchmark/export/record.md`; the full values in the settings file) (recommended Qwen3.5-4B, `01` §4) | publisher's weights, exported to GGUF `q4_k_m` by one path for both arms (`05` §4.5) |
-| Local arms: context size | **16,384** (*filled 2026-12-11*, D6 revised, below; the proof `docs/phases/evidence/phase-2/ollama-measure-export.json`). The rule as first written: largest test prompt plus its answer, with headroom. ~~*Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D6):* the largest test prompt in the model's own tokenizer, plus the chat template's measured overhead, plus the reply cap, × 1.2, up to the next 1,024~~ **Patched 2026-12-09 ~7:50 PM (his, D6 revised): 16,384**, provided the largest test prompt (the model's own tokenizer plus the template's measured overhead) plus the reply cap fits in it, else up to the next 1,024 that fits; the bake-off measured the exported model fully on the GPU at 16,384 | the same for both arms; truncation check on every call (`04` §1.5) |
-| Local arms: reply cap (`num_predict`) | **8,192** (*filled 2026-12-11*, D6 revised, below; the same proof). The rule as first written: the bake-off's largest reply, plus headroom, within the context size above. ~~*Patched 2026-12-09 (D6):* the largest visible reply tokens per criterion × the test set's largest criterion count × 1.5, up to the next 256~~ **Patched 2026-12-09 ~7:50 PM (his, D6 revised): 8,192**, 2.6× the bake-off's longest reply (3,144 tokens, the export on its 29-criterion call) and about the Claude arms' 8,000 (*added 2026-12-07*, his: no row capped the local reply, and Ollama's default is unlimited, so a looping model might never stop with `done_reason` "length", the only signal for §6.1's "cut off" on a local arm) | the same for both arms; a reply that reaches it counts as "cut off" (§6.1) |
+| Local arms: context size | **16,384** (*filled 2026-12-11*, D6 revised, below; the proof `docs/phases/evidence/phase-2/ollama-measure-export.json`). The rule as first written: largest test prompt plus its answer, with headroom. ~~*Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D6):* the largest test prompt in the model's own tokenizer, plus the chat template's measured overhead, plus the reply cap, × 1.2, up to the next 1,024~~ **Patched 2026-12-09 ~7:50 PM (his, D6 revised): 16,384**, provided the largest test prompt (the model's own tokenizer plus the template's measured overhead) plus the reply cap fits in it, else up to the next 1,024 that fits; the bake-off measured the exported model fully on the GPU at 16,384 (*Re-proved 2026-12-13 on Ollama 0.40.22, the same results: `docs/phases/evidence/phase-2.5/ollama-measure-export-0.40.22.json`.*) | the same for both arms; truncation check on every call (`04` §1.5) |
+| Local arms: reply cap (`num_predict`) | **8,192** (*filled 2026-12-11*, D6 revised, below; the same proof). The rule as first written: the bake-off's largest reply, plus headroom, within the context size above. ~~*Patched 2026-12-09 (D6):* the largest visible reply tokens per criterion × the test set's largest criterion count × 1.5, up to the next 256~~ **Patched 2026-12-09 ~7:50 PM (his, D6 revised): 8,192**, 2.6× the bake-off's longest reply (3,144 tokens, the export on its 29-criterion call) and about the Claude arms' 8,000 (since set to 6,000, above) (*added 2026-12-07*, his: no row capped the local reply, and Ollama's default is unlimited, so a looping model might never stop with `done_reason` "length", the only signal for §6.1's "cut off" on a local arm) **Patched 2026-12-13 (the outside review, finding 1; his decision, the settings kept):** the proof call (`trec-202175__NCT04284436__exc`, 21 criteria) ran to the cap on both Ollama versions; re-sent with these settings and kept (`docs/phases/evidence/phase-2.5/proof-call-0.40.22.raw.json`), it is **a repetition loop inside its first criterion's reasoning**, criteria 2-21 never reached. About 1 loop in 22 TREC calls seen (none in the bake-off's 21 export calls, 2 unparseable). The settings are not tuned on one loop; the loop rate is read beside every local comparison (§7.2) | the same for both arms; a reply that reaches it counts as "cut off" (§6.1) |
 | Local arms: thinking | **off, for both arms** (decided 2026-12-03, `08` M2) | the teacher answers with thinking off (§10), so the student never learns to think; running the base arm with thinking and the fine-tuned arm without would break the pairing. The bake-off still times thinking on and off, for the methods page only (`04` §1.8) |
 | Local arms: sampling | temperature 0, seed fixed. *Patched 2026-12-09 (his, Phase 2 IMPLEMENTATION doc D3):* **every option sent in each request, never left to a Modelfile**: `top_k` 20 and `top_p` 0.95 (inert at temperature 0), **`presence_penalty` 0** (the library model ships 1.5, which penalizes repeating label words across criteria) | so a re-run gives the same answers, and no Modelfile or later Ollama default changes either arm unseen |
 | Fallbacks | **none for any arm** (*added 2026-12-06*, Phase 1 scope doc decision 5); a reply whose answering model differs from the one requested is an error, not an answer | Opus 5.5 and Sonnet 5.5 accept a server-side setting that re-answers a refused request on another model; here that would put another model's answer under an arm's name |
@@ -241,7 +251,11 @@ second list's exclusions; on GPT-4's saved answers, recall 27 of 32 and precisio
 figure. "Parsed answers only" alone compares two arms on different subsets.
 
 **Descriptive only, not used to compare setups** (§2.1): evidence-sentence precision and recall against the
-consensus sentences, on the 405 rows that have any.
+consensus sentences, on the 405 rows that have any (405 in the whole file of 1,015, §2.1; fewer remain in the final
+959, counted by the scorer; *patched 2026-12-13*).
+
+*Added 2026-12-13 (the outside review, finding 4):* **each arm's thinking and visible output tokens per call** (mean, median
+and largest), read from the saved replies' usage, are reported descriptively beside its cost. No comparison uses them.
 
 **Not measured:** explanation correctness. The physicians graded only GPT-4's explanations, and nobody grades the
 new arms'. The methods page says so.
@@ -254,7 +268,8 @@ construction, and they run in CI from Phase 1:
 
 1. **An arm that answers nothing** (every reply empty or unparseable) scores **0**, and every failure is counted by
    kind. Nothing missing is ever counted as a pass.
-2. **The constant-per-type script** from §1 scores **exactly the floor**, 656 of 1,013.
+2. **The constant-per-type script** from §1 scores **exactly the floor**, 656 of 1,013 on the first list and **624 of 959** on the final one (*patched
+   2026-12-13*; the tests pin both).
 3. **An arm that copies the consensus** scores 1.000, and one that copies GPT-4's saved labels scores GPT-4's
    re-score on the final N.
 4. **A reply with an example JSON object before the real one,** a reply cut off mid-object, and a label from the other
@@ -265,9 +280,14 @@ construction, and they run in CI from Phase 1:
 
 ### 7.1 Intervals: clustered by patient
 
-Judgments are not independent: one patient contributes between 5 and 43 of them (median 18, *measured*), and a model
+Judgments are not independent: one patient contributes between 3 and 43 of them on the final 959 (median 18; 5 to 43 in the whole file;
+*measured, patched 2026-12-13*), and a model
 that misreads a patient tends to miss several of that patient's rules. So the interval is computed by **bootstrapping
-patients, not judgments**: 10,000 re-draws of the 53 patients with replacement, seed `20261202`, percentile interval.
+patients, not judgments**: 10,000 re-draws of the 53 patients with replacement, seed `20261202`, percentile interval. Each figure is
+a **ratio of per-patient sums** on the re-drawn set, never the mean of patients' ratios; a re-draw whose denominator is
+zero is left out of that figure and counted, and a zero on the data is "none predicted", with no interval
+(`instrument/intervals.py`, frozen; *stated here 2026-12-13, the outside review, finding 6*). With 53 patients, percentile
+intervals at the 98.3% level may cover a little less often than they claim; the methods page says so.
 
 **Measured on GPT-4's saved answers: 0.873, 95% interval 0.834 to 0.907,** about 3.6 points either way. Treating the
 judgments as independent would have given about 2 points either way, which is the figure `00` §4 principle 7 used and
@@ -297,6 +317,11 @@ distinguishable" P3 is read as "this benchmark can't tell", never as "they are t
 from the real disagreement rate when the arms are scored, and both figures are published. *(Computed 2026-12-09 at N =
 959 by `make score`, on the same assumptions: **5.7 points** with the power term (0.057228), 4.2 without (0.042342);
 5.6 and 4.1 at the first list's 1,013.)*
+
+**Comparisons with a local arm are read beside the cut-off rates** (*added 2026-12-13, the outside review, finding 1; his
+decision*): the local base model loops on some calls (§5, reply cap), and a looped call is wrong on every criterion in
+it (§6.1). P1 and P2 are always stated with both arms' cut-off rates beside them, and a P2 gain that comes mainly from
+fewer cut-off calls is named as that, not as better judgment.
 
 **Secondary, all descriptive, 95% intervals, no claim of difference in the headline:** every other pair of arms; each
 arm against GPT-4's saved answers (paired, on the same N), always with the §2.1 caveat; the teacher against the
@@ -334,6 +359,8 @@ it. A comparison chosen after seeing which arm did best would be a forking path 
   way stays at or under $13.00; else one; else none**, his confirmation recorded. Run in Phase 3, after the three arms.
   **Filled 2026-12-11: four extra runs** (five Haiku runs in all): line 2's room after the projection $9.4006, one
   Haiku run projected the same way $0.1263 (`pilot-summary.json`, rule 3); his confirmation ~12:22 PM.
+  *(Added 2026-12-13, finding 4:)* the five runs measure Haiku's run-to-run spread only; it is not assumed for Sonnet,
+  which did not think in the pilot, or for Opus.
 - **Every run that started is reported,** including any that failed or were abandoned, and why.
 
 ## 10. Arm 5's protocol
@@ -348,14 +375,19 @@ it. A comparison chosen after seeing which arm did best would be a forking path 
    lock and the addendum. The teacher's test run and its TREC answers use the same file, quantization, runtime and
    settings. Thinking off. As many calls as the Phase 4 cap buys (`05` §5.2). **The teacher
    is the dense Qwen3.5-27B by default** (*decided 2026-12-03, `08` H4*); the faster mixture-of-experts model replaces
-   it only if the 27B cannot run on the rented card or cannot produce valid output. **The calls are sampled stratified
+   it only if the 27B cannot run on the rented card or cannot produce valid output (*made exact 2026-12-13, the outside review, finding 3*: the replacement is
+   **Qwen3.5-35B-A3B**, `05` §5.2, and "cannot produce valid output" means **fewer than 18 of the 20 replies in the
+   teacher's TREC timing run**, `05` §5, parse under §6.1). **The calls are sampled stratified
    by TREC 2021's own trial-level relevance labels** (`08` M12), because most TREC candidate trials are ones the
    patient was not eligible for, and a plain random sample would teach a different mix of answers than the test set
    holds. The stratification and its seed are written into the settings file before any teacher call.
+   *(Made exact 2026-12-13, finding 3:)* **equal numbers of calls from each of TREC 2021's three trial-level labels**
+   (eligible, excluded, not relevant), as far as each label has calls; the addendum sets only the seed and the total.
 2. **The training file** drops replies that fail to parse by §6.1's rules, and records how many were dropped.
 3. **The training settings** (LoRA rank, learning rate, epochs and the rest) start from Unsloth's guide for Qwen3.5 in
    bf16 and are written into the settings file before training. They may change only on the held-out slice's loss,
-   before the arm is scored.
+   before the arm is scored. *(Made exact 2026-12-13, finding 3:)* **at most three settings are tried**, the guide's
+   first; every one tried is reported.
 4. **Stopping:** at the epoch with the lowest held-out loss.
 5. **The arm is scored on the test set once,** by the same scorer, settings and export path as the base arm (`05`
    §4.5). Any re-train after that score is seen is published as exploratory, never as arm 5 (`05` §2).
@@ -368,13 +400,16 @@ it. A comparison chosen after seeing which arm did best would be a forking path 
    scores (*added 2026-12-03, `08` H4*). A student trained by a teacher no better than itself measures nothing about
    distillation. The rule is fixed here so it cannot be chosen after the scores are seen. **If the rule fails, no
    student is trained**: the teacher's score and the rule's outcome are reported, and arm 5 is reported as
-   uninterpretable (*patched 2026-12-06, Phase 4 decision 3*).
+   uninterpretable (*patched 2026-12-06, Phase 4 decision 3*). *(Worded 2026-12-13, the outside review, finding 3:)* the outcome
+   is stated as "the teacher's advantage over the base is not distinguishable at N = 959", never as "the teacher is
+   no better": on §7.2's assumptions (about 1.8 points of standard error), a real advantage of 3 points would often fail the rule.
 
 ## 11. The memorization probe (proposed, local only, free)
 
 After the tag, on the open base model: give it the first half of each of 10 SIGIR patient notes, seeded, and let it
 continue for 50 tokens at temperature 0. Report how many continuations match the real note word for word for 10 or
-more words in a row. **A match is evidence of contamination and is reported. No match proves little,** and the methods
+more words in a row. **A match is evidence that the model saw the 2016 notes, and is reported** (not that it saw
+the 2024 labels; *narrowed 2026-12-13, the outside review, finding 8*). No match proves little,** and the methods
 page says both. It is not run on the Claude arms, where it would cost money and prove as little. *(§15 item 5.)*
 
 ## 12. The demo: checks, not accuracy
@@ -400,7 +435,9 @@ The demo has no answer key (`00` §6), so it gets no accuracy number. What is me
 - **Hard rules:** how many trials each story set aside, by reason.
 - **Human review:** how many explanations a person read, of how many shown (`04` §3.2).
 
-**When the local model may replace Sonnet 5.5 in the demo** (the bar `02` §2.6 left to this doc): only if (a) **the
+**When the local model may replace Sonnet 5.5 in the demo** (the bar `02` §2.6 left to this doc; *made exact
+2026-12-13, the outside review, finding 9:* the open base, arm 4, only; the fine-tuned arm is a measurement here, not a
+demo candidate): only if (a) **the
 lower end of the 95% interval of the paired difference, open base minus Sonnet 5.5, is above -3 points** on the
 benchmark (a non-inferiority margin, *patched 2026-12-03, `08` M4*: this said "not distinguishable", but failing to
 find a difference is not evidence of no difference, and an underpowered test passes that bar easily), and (b) on the
@@ -455,7 +492,9 @@ new comparison, is exploratory and published separately (`05` §2).
   the pilot's summary, the export record and Phase 2's proof, and read by a model that refuses an unknown or missing
   key. It holds every value §5 fixes for an official run: the Claude arms' models, effort, `max_tokens`, the extra
   Haiku runs and no fallbacks; the local arms' model, digests, quantization, Ollama version, context size, reply cap,
-  seed and sampling options, thinking off; and the seeds of §3.
+  seed and sampling options, thinking off; and the seeds of §3. *(Added 2026-12-13, the outside review, finding 2:)* two
+  values are fixed in the frozen request builder instead (`instrument/request_body.py`, hashed by the lock):
+  **temperature 0** for the local arms, and for the Claude arms **no sampling parameter at all** (the API's defaults).
 - **The Models API's record of each Claude ID** is read on tag day into
   `docs/phases/evidence/phase-2.5/models-check.json`, which the settings file names.
 - **The lock is `benchmark/lock.json`**, and **it is the authority for every hash**: this file, the prompt, the test
@@ -493,7 +532,8 @@ new comparison, is exploratory and published separately (`05` §2).
 - **The benchmark is what we thought,** and GPT-4's 0.873 reproduces exactly from the file. Ready to build on.
 - **Two findings make the claims smaller and more honest.** The uncertainty is about 3.5 points, not 2. And the
   physicians labeled with GPT-4's answers in front of them, so GPT-4 may have a home advantage that cannot be measured.
-  Both go on the methods page. Neither stops the project, and the five arms are fairly compared with each other.
+  Both go on the methods page. Neither stops the project, and the five arms are compared with each other more fairly than any of them with GPT-4
+  (*qualified 2026-12-13*, §2.1 Rule 4).
 - **Everything a score could tempt us to change is fixed here first:** what counts as correct, no re-drawing, the three
   headline comparisons, the wording each result earns, and arm 5 scored once.
 - **The values left open were the pilot's and the bake-off's to fill** (filled 2026-12-11), on TREC patients only. Then the tag, then the test set.
