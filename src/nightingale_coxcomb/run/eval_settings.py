@@ -5,11 +5,16 @@ Phase 2.5 IMPLEMENTATION doc §6.5. **Every value comes from a file, never from 
 - the Claude arms' effort, ``max_tokens`` and the extra Haiku runs from the pilot's written summary
   (``docs/phases/evidence/phase-2.5/pilot-summary.json``; the three rules of §6, his confirmation on
   2026-12-11 recorded in the IMPLEMENTATION doc's §14a and in ``pilot-summary.md``);
-- the local arms' model, digests, quantization and Ollama version from the export record
-  (``benchmark/export/record.md``), and the context size and reply cap from Phase 2's proof
-  (``docs/phases/evidence/phase-2/ollama-measure-export.json``);
+- the local arms' model, digests and quantization from the export record (``benchmark/export/record.md``), and
+  the context size, the reply cap and **Ollama's version** from the local proof (``LOCAL_PROOF``);
 - the seeds from where they already live (``instrument/intervals.py`` and ``pilot.toml``), and the held-out
   slice's from ``planning/07`` §3.
+
+*Changed 2026-12-13 (his decision, Phase 2.5 step 4's review): Ollama updated itself to 0.40.22, and he
+chose to stay on it.* The proof was re-run on 0.40.22 into ``evidence/phase-2.5/``; the version is read now
+from the proof's own ``identity`` (what ``/api/version`` said as it ran), not the export record, which
+says truly that the export was made on 0.40.21. The proof is refused unless it passed, and unless the model it
+measured has the record's digest and quantization. Phase 2's proof stays where it is.
 
 **The file is written once** (``store.write_once``, refused if it exists) and frozen at the lock.
 ``EvalSettings`` reads it: every field is required and an unknown key is refused, so nothing is defaulted.
@@ -36,7 +41,7 @@ from nightingale_coxcomb.run.records import FLOOR_CTX
 
 EVAL_SETTINGS = Path("benchmark/settings/eval-v1.toml")
 EXPORT_RECORD = Path("benchmark/export/record.md")
-LOCAL_PROOF = Path("docs/phases/evidence/phase-2/ollama-measure-export.json")
+LOCAL_PROOF = Path("docs/phases/evidence/phase-2.5/ollama-measure-export-0.40.22.json")
 MODELS_CHECK = Path("docs/phases/evidence/phase-2.5/models-check.json")
 
 LOCAL_HOST = "http://localhost:11434"
@@ -46,6 +51,7 @@ LOCAL_PRESENCE_PENALTY = 0.0
 HELD_OUT_SLICE_SEED = 20261202  # planning/07 §3, "Held-out training slice"
 
 _SHA256 = re.compile(r"[0-9a-f]{64}")
+_VERSION = re.compile(r"\d+\.\d+\.\d+")
 
 
 class EvalSettingsError(Exception):
@@ -146,18 +152,41 @@ def _one(pattern: str, text: str, what: str) -> str:
     return str(found[0])
 
 
+def _proof_version(proof: Mapping[str, Any], digest: str, quantization: str) -> str:
+    """Ollama's version from a proof that passed on the record's model. Refused otherwise."""
+    identity, call = proof.get("identity"), proof.get("proof_call")
+    if not isinstance(identity, Mapping) or not isinstance(call, Mapping):
+        raise EvalSettingsError("the local proof has no 'identity' or no 'proof_call'")
+    if call.get("refused") is not False or call.get("window_check") != "ok":
+        raise EvalSettingsError(
+            f"the local proof did not pass: refused {call.get('refused')!r}, "
+            f"window check {call.get('window_check')!r}"
+        )
+    if (identity.get("model_digest"), identity.get("quantization")) != (digest, quantization):
+        raise EvalSettingsError(
+            f"the local proof measured {identity.get('model_digest')!r} "
+            f"({identity.get('quantization')!r}), not the export record's {digest} ({quantization})"
+        )
+    version = identity.get("version")
+    if not isinstance(version, str) or not _VERSION.fullmatch(version):
+        raise EvalSettingsError(f"the local proof's Ollama version is not a version: {version!r}")
+    return version
+
+
 def local_from_record(record: str, proof: Mapping[str, Any], seed: int) -> LocalArms:
-    """The local arms' section, read from the export record's text and Phase 2's proof."""
+    """The local arms' section: the model from the export record's text; sizes and version from the proof."""
     settings = proof.get("settings")
     if not isinstance(settings, Mapping):
         raise EvalSettingsError("the local proof has no 'settings' object")
+    digest = _one(r"manifest digest `([0-9a-f]{64})`", record, "the manifest digest")
+    quantization = _one(r"Quantize to `([A-Za-z0-9_]+)`", record, "the quantization")
     return LocalArms(
         host=LOCAL_HOST,
         base_model=_one(r"ollama create ([A-Za-z0-9._:-]+)", record, "the model"),
-        base_digest=_one(r"manifest digest `([0-9a-f]{64})`", record, "the manifest digest"),
+        base_digest=digest,
         gguf_sha256=_one(r"\.gguf` \*\*[\d,]+ bytes, SHA-256 `([0-9a-f]{64})`", record, "the GGUF"),
-        quantization=_one(r"Quantize to `([A-Za-z0-9_]+)`", record, "the quantization"),
-        ollama_version=_one(r"Ollama (\d+\.\d+\.\d+) \(the Windows app\)", record, "Ollama"),
+        quantization=quantization,
+        ollama_version=_proof_version(proof, digest, quantization),
         num_ctx=int(settings["num_ctx"]),
         num_predict=int(settings["num_predict"]),
         seed=seed,

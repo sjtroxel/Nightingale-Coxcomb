@@ -858,7 +858,7 @@ def _json(reply: HttpReply, what: str) -> Any:
         ) from error
 
 
-def _is_model(entry: Mapping[str, Any], model: str) -> bool:
+def is_model(entry: Mapping[str, Any], model: str) -> bool:
     """Whether a ``/api/tags`` or ``/api/ps`` entry is ``model``. A name with no tag means ``:latest``, and
     both endpoints list the tag (changed 2026-12-13: ``eval-v1.toml`` names the model without it)."""
     wanted = model if ":" in model else f"{model}:latest"
@@ -879,7 +879,7 @@ def read_identity(http: Http, host: str, model: str) -> OllamaIdentity:
             f"Ollama is not answering ({error}). Restart Ollama and run again"
         ) from error
     try:
-        entry = next(m for m in tags["models"] if _is_model(m, model))
+        entry = next(m for m in tags["models"] if is_model(m, model))
         return OllamaIdentity(
             version=str(version["version"]),
             model_digest=str(entry["digest"]),
@@ -933,7 +933,7 @@ def read_memory(http: Http, host: str, model: str) -> MemoryReading:
         return MemoryReading(None, None, f"/api/ps answered HTTP {reply.status}")
     try:
         models = json.loads(reply.body)["models"]
-        entry = next((m for m in models if _is_model(m, model)), None)
+        entry = next((m for m in models if is_model(m, model)), None)
         if entry is None:
             return MemoryReading(None, None, f"/api/ps does not list {model!r}")
         size, vram = _whole_count(entry.get("size")), _whole_count(entry.get("size_vram"))

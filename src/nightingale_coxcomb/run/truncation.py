@@ -40,7 +40,13 @@ from typing import Any
 
 from nightingale_coxcomb.instrument.request_body import ollama_body
 from nightingale_coxcomb.instrument.request_builder import MatchingCall
-from nightingale_coxcomb.run.backends import Http, HttpFailure, OllamaIdentity, read_identity
+from nightingale_coxcomb.run.backends import (
+    Http,
+    HttpFailure,
+    OllamaIdentity,
+    is_model,
+    read_identity,
+)
 from nightingale_coxcomb.run.records import FLOOR_CTX, OllamaSettings, window_state
 
 SMALL_CTX = 1024  # (a): the window the first over-long prompt is measured against, as the step 6 prompt asked
@@ -94,12 +100,13 @@ def effective_context(http: Http, settings: OllamaSettings) -> int | None:
     """The window the runner actually has: ``context_length`` of the model in ``/api/ps``, or None.
 
     Measured 2026-12-07 on 0.40.17: a ``num_ctx`` below 2,048 is raised to 2,048, so the number requested is
-    not always the window in force.
+    not always the window in force. *Changed 2026-12-13:* a name with no tag means ``:latest``
+    (``backends.is_model``); the exact match found nothing for ``eval-v1.toml``'s untagged name.
     """
     try:
         reply = http("GET", f"{settings.host}/api/ps", None, 30.0)
         for entry in json.loads(reply.body)["models"]:
-            if settings.model in (entry.get("name"), entry.get("model")):
+            if is_model(entry, settings.model):
                 value = entry.get("context_length")
                 return value if isinstance(value, int) else None
     except (HttpFailure, ValueError, KeyError, TypeError):

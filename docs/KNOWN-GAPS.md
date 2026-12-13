@@ -2,7 +2,19 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-13 ~9:55 AM (STEP 4 BUILT AND REVIEWED; HIS C5)
+## START HERE — where things stand, 2026-12-13 ~9:50 AM (C5 IN; OLLAMA 0.40.22 SETTLED; HIS COMMIT)
+
+> **C5 is in: `87533d5`** (step 4: the lock, the gate, the official dry run, `review.py`). **His call (~9:31 AM):
+> stay on Ollama 0.40.22.** Done since, uncommitted: **the local proof re-run on 0.40.22, every result equal to
+> Phase 2's** (`docs/phases/evidence/phase-2.5/ollama-measure-export-0.40.22.json`); the settings now take Ollama's
+> version from the proof, not the export record; **`eval-v1.toml` rewritten, two lines changed** (the version and the
+> proof's path); `07` patched (dated); `truncation.py` reads `/api/ps` with the same `:latest` rule. All in the
+> IMPLEMENTATION doc's §14a, "Step 4, the Ollama version". **Next: his commit of this (unnumbered; step 5's commit stays C6), pushed, CI green.** **His, before
+> the tag:** turn off "Auto-download updates" in the Ollama app's Settings. Then step 5 (the review, his terminal and
+> OpenRouter key) and step 6 (tag day). **Calendar:** Phase 2.5 was planned for 12/14-12/20; about three days ahead
+> of the v1.0 target, 2027-01-17. Nothing spent since the pilot ($0.17 on line 1).
+
+## 2026-12-13 ~9:55 AM — step 4 built and reviewed (the START HERE block as it stood)
 
 > **Step 4 is built (Sonnet) and reviewed (Opus), uncommitted; `make check` green, 2,709.** The lock (`lock`,
 > `lock --write`, `lock-check` in `make check`), the gate, `official --arm ... --dry-run`, the tag-checkout guard,

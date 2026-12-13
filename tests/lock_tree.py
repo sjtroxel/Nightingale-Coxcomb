@@ -15,6 +15,9 @@ from tests.runs import git
 
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS_TEXT = (ROOT / eval_settings.EVAL_SETTINGS).read_text(encoding="utf-8")
+SETTINGS_VERSION = eval_settings.load_eval_settings(
+    ROOT / eval_settings.EVAL_SETTINGS
+).local.ollama_version
 
 PROMPT_FILE = f"{lock.PROMPT_DIR}/user.txt"
 PARSER = f"{lock.INSTRUMENT_DIR}/parser.py"

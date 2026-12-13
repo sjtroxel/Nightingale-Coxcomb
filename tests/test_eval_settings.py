@@ -54,7 +54,7 @@ def test_the_local_section_is_read_from_the_export_record_and_the_proof() -> Non
     assert local.base_digest == "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1"
     assert local.gguf_sha256 == "added93fb73e9a0db709b49e8373d7d684b45e15f14e8a1f37061b32a5cc8718"
     assert local.quantization == "Q4_K_M"
-    assert local.ollama_version == "0.40.21"
+    assert local.ollama_version == "0.40.22"  # from the proof, not the record (changed 2026-12-13)
     assert (local.num_ctx, local.num_predict) == (16384, 8192)
     assert (local.top_k, local.top_p, local.presence_penalty, local.think) == (20, 0.95, 0.0, False)
     assert local.seed == SEED
@@ -87,6 +87,37 @@ def test_a_record_naming_two_digests_is_refused() -> None:
     record = RECORD.read_text(encoding="utf-8") + "\nmanifest digest `" + "0" * 64 + "`\n"
     with pytest.raises(es.EvalSettingsError, match="manifest digest 2 ways"):
         es.local_from_record(record, json.loads(PROOF.read_text(encoding="utf-8")), seed=SEED)
+
+
+# *Added 2026-12-13:* Ollama's version comes from a proof that passed, on the export record's model.
+def _proof() -> dict[str, Any]:
+    data: dict[str, Any] = json.loads(PROOF.read_text(encoding="utf-8"))
+    return data
+
+
+@pytest.mark.parametrize(
+    ("part", "key", "value", "words"),
+    [
+        ("proof_call", "refused", True, "did not pass"),
+        ("proof_call", "window_check", "over", "did not pass"),
+        ("identity", "model_digest", "0" * 64, "not the export record's"),
+        ("identity", "quantization", "Q8_0", "not the export record's"),
+        ("identity", "version", "latest", "not a version"),
+        ("identity", "version", None, "not a version"),
+    ],
+)
+def test_a_proof_that_failed_or_measured_another_model_is_refused(
+    part: str, key: str, value: object, words: str
+) -> None:
+    proof = _proof()
+    proof[part][key] = value
+    with pytest.raises(es.EvalSettingsError, match=words):
+        es.local_from_record(RECORD.read_text(encoding="utf-8"), proof, seed=SEED)
+
+
+def test_the_record_still_says_the_export_was_made_on_0_40_21() -> None:
+    # The export record is history and stays true; the version in force is the proof's.
+    assert "Ollama 0.40.21 (the Windows app)" in RECORD.read_text(encoding="utf-8")
 
 
 def _as_dict() -> dict[str, Any]:

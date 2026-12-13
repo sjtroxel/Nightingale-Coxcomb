@@ -739,6 +739,33 @@ written, no review run. Sonnet's report: `scratch/p2.5-s4-report.md` (gitignored
 - **For step 5:** the four inputs are 52,704 characters (07 46,576; settings 1,574; pilot summary 2,217; outline
   2,337). The brief's room under the $0.25 cap is computed at step 5 from the price read live then.
 
+**Step 4, the Ollama version (2026-12-13 ~9:31-9:50 AM; his decision, Opus's work).** C5 is in: `87533d5`. **His
+call (~9:31 AM): stay on Ollama 0.40.22** ("I don't like the idea of going backwards"), over reinstalling 0.40.21.
+- **The proof re-run on 0.40.22** (Opus, free, local, about 5 minutes):
+  `measure-ollama --out docs/phases/evidence/phase-2.5/ollama-measure-export-0.40.22.json --settings
+  benchmark/settings/bakeoff.toml --model nc-qwen3.5-4b-base --num-predict 8192 --proof-call
+  trec-202175__NCT04284436__exc`. **Every result equals Phase 2's on 0.40.21:** all 14 over-long variants refused
+  with HTTP 400; the proof call not refused, `prompt_eval_count` 1,930, window check `ok`, `eval_count` 8,192
+  (`length`, as before; 203 seconds); the largest TREC call 5,760; all 22 window readings the same. Same model, digest
+  `2270a565...`, `Q4_K_M`. Phase 2's proof stays where it is. (Phase 2's record did not say which settings file it
+  ran with; seeds do not touch what the proof measures, so `bakeoff.toml` was used, and this time the command is
+  recorded.)
+- **A first run was discarded, uncommitted:** it read no window (`effective_ctx` null everywhere), because
+  `truncation.effective_context` matched `/api/ps` names exactly, the same `:latest` problem Sonnet fixed in
+  `backends.py`. Fixed (`backends.is_model`, shared; one test), the file deleted and the proof run again. The window
+  check itself never used that reading (it uses the request's `num_ctx`), so the verdicts did not change.
+- **Ollama echoes the untagged name:** one free 1-token chat with `nc-qwen3.5-4b-base` answered as
+  `nc-qwen3.5-4b-base`, so `check_reply`'s model-mismatch rule will not refuse the official base arm's replies (the
+  bake-off had always sent `:latest`, so this path was untried).
+- **The version now comes from the proof, not the export record** (`run/eval_settings.py`): the record says, truly,
+  that the export was made on 0.40.21. The proof is refused unless it passed and unless it measured the record's
+  digest and quantization (seven tests). `LOCAL_PROOF` names the new file.
+- **`eval-v1.toml` rewritten** (deleted, then `pilot-summary --write-settings`): exactly two lines differ from C4's,
+  `ollama_version` (0.40.22) and `[inputs] local_proof`. The live identity equals the new file's. **`07` patched**
+  (dated, status line and the local-model row).
+- **His, before the tag:** in the Ollama app's Settings, turn off "Auto-download updates", and do not click "Restart
+  to update" until Phase 4 is done.
+
 ## 15. Decisions for him
 
 Recommendations are Claude's; each decision is his. **All six DECIDED 2026-12-10 ~7:35 AM (his): (a), as recommended.**

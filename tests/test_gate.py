@@ -23,7 +23,7 @@ from tests.runs import a_call, git
 
 MODEL = "nc-qwen3.5-4b-base"
 DIGEST = "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1"
-VERSION = "0.40.21"
+VERSION = lock_tree.SETTINGS_VERSION  # the real settings file's (changed 2026-12-13: 0.40.22)
 CLAUDE_ARMS = ("haiku", "sonnet", "opus")
 
 
@@ -147,7 +147,7 @@ def test_a_dirty_tracked_tree_is_refused_and_an_untracked_file_elsewhere_is_not(
 
 
 def test_the_local_arm_refuses_another_ollama_version_or_digest(root: Path) -> None:
-    assert "Ollama's version differs" in refusal(root, "base", identity(version="0.40.22"))
+    assert "Ollama's version differs" in refusal(root, "base", identity(version="0.0.1"))
     assert "digest" in refusal(root, "base", identity(digest="0" * 64))
 
 

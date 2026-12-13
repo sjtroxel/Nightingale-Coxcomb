@@ -88,6 +88,24 @@ def test_chat_keeps_the_fields_the_rule_depends_on() -> None:
     assert probe.effective_ctx == 16384
 
 
+# *Added 2026-12-13:* the 0.40.22 proof's first run read no window, because /api/ps lists the untagged name as
+# ":latest" and this matched exactly.
+def test_an_untagged_model_finds_its_latest_entry_in_api_ps() -> None:
+    untagged = OLLAMA.model_copy(update={"model": "nc-model"})
+    http = Proportional()
+    original = http.__call__
+
+    def listed_as_latest(method: str, url: str, body: Any, timeout: float) -> Any:
+        if url.endswith("/api/ps"):
+            models = [
+                {"name": "nc-model:latest", "model": "nc-model:latest", "context_length": 16384}
+            ]
+            return HttpReply(200, json.dumps({"models": models}).encode())
+        return original(method, url, body, timeout)
+
+    assert truncation.effective_context(listed_as_latest, untagged) == 16384
+
+
 def test_the_effective_window_is_read_from_the_server_not_assumed_from_the_request() -> None:
     probe = truncation.chat(Proportional(), OLLAMA, a_call(), label="x", num_ctx=1024)
     assert (probe.num_ctx, probe.effective_ctx) == (1024, 2048)
