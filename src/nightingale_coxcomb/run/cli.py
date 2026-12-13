@@ -18,7 +18,10 @@
 | ``pilot-collect --arm A --effort E`` | no (needs the key) | Collect that Batch, and append its charge |
 | ``pilot-summary [--write]`` | no | The three rules over the six runs; ``--write`` saves the JSON once |
 | ``pilot-summary --write-settings`` | no | ``eval-v1.toml``, once, from the summary and the export record |
-| ``official ...`` | - | Always refused in this phase, with the reason (``gate.py``) |
+| ``lock [--write]`` | no | Every frozen hash; ``--write`` writes ``lock.json`` once (Phase 2.5 §9) |
+| ``lock-check`` | no | The frozen files against ``lock.json``; passes before a lock exists (CI) |
+| ``official --arm A --dry-run`` | no | The gate, the 210 test calls built and checked; sends nothing |
+| ``official --arm A`` | - | Refused: the official send path is Phase 3's |
 
 **The paid commands are run by him in his own terminal, never through Claude Code**, so the key never passes
 through the conversation (scope decision 2). The key is typed into ``getpass``, held in memory for the one
@@ -53,16 +56,18 @@ import tomllib
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import date
+from functools import partial
 from getpass import getpass as _hidden_input
 from pathlib import Path
 
 from nightingale_coxcomb import ledger
 from nightingale_coxcomb.instrument import request_builder as rb
-from nightingale_coxcomb.instrument.request_body import anthropic_body
+from nightingale_coxcomb.instrument.request_body import anthropic_body, ollama_body
 from nightingale_coxcomb.instrument.sentences import NumberedNote, load_splitter, number_trec_note
 from nightingale_coxcomb.run import backends, bakeoff, gate, pilot, spend, store, truncation
 from nightingale_coxcomb.run import count_tokens as counting
 from nightingale_coxcomb.run import eval_settings as official_settings
+from nightingale_coxcomb.run import lock as locking
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run.records import (
     SETTINGS,
@@ -87,7 +92,6 @@ EXIT_ERROR = 2
 EXIT_INTERRUPTED = 130
 
 MEASUREMENT_OUT = Path("scratch/ollama-measure.json")
-MODELS_CHECK_OUT = Path("docs/phases/evidence/phase-1/models-check.json")
 # The three Claude arms (docs/phases/phase-2-test-set-and-local-model.md, the Models API check).
 CLAUDE_MODEL_IDS = ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5")
 PAIR_SEED = 20261207  # the skeleton's draw (IMPLEMENTATION doc §9, `pick-pair`)
@@ -203,6 +207,7 @@ class _Target:
     settings: Settings
     calls: list[rb.MatchingCall]
     command: str  # the command's own name, for the printout's label
+    collect: str  # the command that collects this run's Batch, named when one is still open
 
 
 @dataclass(frozen=True)
@@ -233,7 +238,9 @@ class Runner:
     prices_path: Path = pricing.PRICES
     ledger_path: Path = ledger.LEDGER
     runs_base: Path = store.DEV_RUNS
-    models_check_out: Path = MODELS_CHECK_OUT
+    # None: the path ``eval-v1.toml``'s ``[inputs] models_check`` names, so the two cannot disagree.
+    models_check_out: Path | None = None
+    root: Path = Path()  # the checkout the lock, the gate and the official dry run read
     pair_index: Callable[[], list[Pair]] = trec_pair_index
     build_calls: Callable[[Sequence[Pair]], list[rb.MatchingCall]] = build_calls_for
     all_calls: Callable[[], list[rb.MatchingCall]] = all_trec_calls
@@ -499,20 +506,22 @@ class Runner:
 
     def models_check(self) -> int:
         spend.refuse_key_in_environment(self.environ)
+        out = self.models_check_out
+        if out is None:  # read before the key is asked for
+            settings = official_settings.load_eval_settings(self.root / locking.SETTINGS)
+            out = self.root / settings.inputs.models_check
         client = self._client()
         found = backends.retrieve_models(client, CLAUDE_MODEL_IDS)
         record = {"checked_on": self.today().isoformat(), "models": found}
         text = json.dumps(record, indent=2, sort_keys=True) + "\n"
-        self.models_check_out.parent.mkdir(parents=True, exist_ok=True)
-        store.write_once(self.models_check_out, text.encode("utf-8"))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        store.write_once(out, text.encode("utf-8"))
         for info in found:
             self.say(
                 f"  {info['id']}: {info.get('display_name')}, {info.get('lifecycle')}, "
                 f"max_input_tokens {info.get('max_input_tokens')}, max_tokens {info.get('max_tokens')}"
             )
-        self.say(
-            f"models-check: {len(found)} models read; the result is in {self.models_check_out}"
-        )
+        self.say(f"models-check: {len(found)} models read; the result is in {out}")
         return EXIT_OK
 
     def count_tokens(self) -> int:
@@ -591,9 +600,8 @@ class Runner:
             )
             return None
         if mode == "batch" and (open_ones := backends.open_batches(directory)):
-            raise backends.OpenBatch(
-                f"batch {open_ones[0]} was submitted and has not been collected: run batch-collect first"
-            )
+            collect = target.collect if target else f"batch-collect --run {run_id}"
+            raise backends.OpenBatch(backends.open_batch_message(open_ones[0], collect))
         client = self._client()
         s = settings.anthropic
         counted = [
@@ -664,7 +672,9 @@ class Runner:
         if plan is None:
             return EXIT_OK
         plan.directory.mkdir(parents=True, exist_ok=True)
-        record = backends.batch_submit(plan.client, plan.calls, plan.ctx)
+        record = backends.batch_submit(
+            plan.client, plan.calls, plan.ctx, collect_command=f"batch-collect --run {run_id}"
+        )
         if record is not None:
             self.say(
                 f"batch-submit {run_id}: {record.batch_id}; "
@@ -765,7 +775,8 @@ class Runner:
         if missing:
             raise SetupError(f"the builder did not make these pilot calls: {missing}")
         calls = [built[request_id] for request_id in chosen.calls]
-        return run_id, _Target(settings, calls, command), chosen
+        collect = f"pilot-collect --arm {arm} --effort {effort}"
+        return run_id, _Target(settings, calls, command, collect), chosen
 
     def pilot_submit(self, arm: str, effort: str, settings: Path | None = None) -> int:
         """One pilot Batch, and only when every run before it in the pilot's order is complete (D3).
@@ -782,11 +793,12 @@ class Runner:
         if plan is None:
             return EXIT_OK
         plan.directory.mkdir(parents=True, exist_ok=True)
-        record = backends.batch_submit(plan.client, plan.calls, plan.ctx)
+        record = backends.batch_submit(
+            plan.client, plan.calls, plan.ctx, collect_command=target.collect
+        )
         if record is not None:
             self.say(
-                f"pilot-submit {run_id}: {record.batch_id}; "
-                f"collect it with `pilot-collect --arm {arm} --effort {effort}`"
+                f"pilot-submit {run_id}: {record.batch_id}; collect it with `{target.collect}`"
             )
         return EXIT_OK
 
@@ -872,9 +884,93 @@ class Runner:
             self.say(line)
         return EXIT_OK
 
-    def official(self) -> int:
-        gate.check_official()
-        return EXIT_OK  # not reached in Phase 1: the gate always raises
+    # --- the lock and the official dry run (Phase 2.5, §9 and §10) ---
+
+    def _say_lock(self, lock: locking.LockFile) -> None:
+        self.say(f"written_from_commit  {lock.written_from_commit}")
+        for name, sha256 in sorted(lock.files.items()):
+            self.say(f"  {sha256}  {name}")
+        for set_name in locking.SET_NAMES:
+            frozen: locking.FrozenSet = getattr(lock.sets, set_name)
+            self.say(f"set {set_name}: {frozen.sha256} ({len(frozen.files)} files)")
+            for name, sha256 in sorted(frozen.files.items()):
+                self.say(f"  {sha256}  {name}")
+        for label, part in (("claude", lock.claude), ("local", lock.local)):
+            self.say(f"{label}: {json.dumps(part.model_dump(), sort_keys=True)}")
+        self.say(f"record only, uv.lock: {lock.record_only.uv_lock_sha256}")
+
+    def lock(self, write: bool) -> int:
+        """Print what the lock would hold; with ``write``, write it once. Free: no key, nothing sent."""
+        if write:
+            self._say_lock(locking.write(self.root))
+            self.say(f"lock: wrote {locking.LOCK}")
+            return EXIT_OK
+        self._say_lock(locking.compute(self.root))
+        self.say("lock: nothing written")
+        return EXIT_OK
+
+    def lock_check(self) -> int:
+        """The frozen files against the lock. Never looks at git, so CI can run it on any checkout."""
+        if not (self.root / locking.LOCK).exists():
+            self.say("lock-check: no lock yet; nothing to check")
+            return EXIT_OK
+        lock, _ = locking.load(self.root / locking.LOCK)
+        found = locking.differences(self.root, lock)
+        for line in found:
+            self.say(f"lock-check: {line}")
+        if found:
+            self.say(f"lock-check FAILED: {len(found)} differences from {locking.LOCK}")
+            return EXIT_FAILED
+        count = len(lock.files) + len(lock.sets.prompt.files) + len(lock.sets.instrument.files)
+        self.say(f"lock-check: {count} frozen files match {locking.LOCK}")
+        return EXIT_OK
+
+    def official(self, arm: str, dry_run: bool) -> int:
+        """``--dry-run`` only: the gate, then the test calls read, built as the arm would send them and
+        checked. **Nothing is sent, no key is asked for, no client is built and no file is written** (§10.2).
+        """
+        if not dry_run:  # first: nothing is read
+            raise gate.GateClosed("the official send path is Phase 3's; nothing was read or sent")
+        lock_sha256 = gate.check_official(
+            arm, root=self.root, reader=partial(backends.read_identity, self.http)
+        )
+        calls, test_sha256 = counting.read_test_calls(self.root / counting.TEST_SET_PATH)
+        locked, _ = locking.load(self.root / locking.LOCK)
+        if test_sha256 != locked.files[locking.TEST_SET]:
+            raise gate.GateClosed(
+                "official refused: the test set's bytes that were read are not the ones the lock names"
+            )
+        settings = gate.request_settings(
+            arm, official_settings.load_eval_settings(self.root / locking.SETTINGS)
+        )
+        built: list[rb.MatchingCall] = []
+        for call in calls:
+            if isinstance(settings, OllamaSettings):
+                ollama_body(
+                    call,
+                    model=settings.model,
+                    num_ctx=settings.num_ctx,
+                    num_predict=settings.num_predict,
+                    seed=settings.seed,
+                    top_k=settings.top_k,
+                    top_p=settings.top_p,
+                    presence_penalty=settings.presence_penalty,
+                    think=settings.think,
+                )
+            else:
+                anthropic_body(
+                    call,
+                    model=settings.model,
+                    effort=settings.effort,
+                    max_tokens=settings.max_tokens,
+                )
+            built.append(call)
+        backends.check_official_calls(built, [call.request_id for call in calls])
+        self.say(f"official {arm}: {json.dumps(settings.model_dump(), sort_keys=True)}")
+        self.say(f"  lock sha256: {lock_sha256}")
+        self.say(f"  test calls built and checked: {len(built)}")
+        self.say("dry run: nothing sent")
+        return EXIT_OK
 
 
 # --- the command that existed before step 7 ------------------------------------
@@ -990,6 +1086,7 @@ def exit_code_for(error: BaseException, err: Callable[[str], None]) -> int | Non
         | bakeoff.BakeoffError
         | pilot.PilotError
         | official_settings.EvalSettingsError
+        | locking.LockError
         | counting.CountTokensError
         | SetupError,
     ):
@@ -1109,13 +1206,28 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
     pilot_read.add_argument(
         "--settings", type=Path, default=None, help="default: benchmark/settings/pilot.toml"
     )
-    commands.add_parser("official", help="Always refused in this phase, with the reason")
+    lock_command = commands.add_parser(
+        "lock", help="Every frozen file's hash, the commit and the model identities (free)"
+    )
+    lock_command.add_argument(
+        "--write", action="store_true", help="write benchmark/lock.json, once (default: print only)"
+    )
+    commands.add_parser(
+        "lock-check", help="The frozen files against the lock (free; in make check)"
+    )
+    official = commands.add_parser(
+        "official", help="The official arms: only --dry-run in this phase"
+    )
+    official.add_argument("--arm", required=True, choices=list(gate.ARMS))
+    official.add_argument(
+        "--dry-run", action="store_true", help="the gate and the 210 calls; sends nothing"
+    )
     args, extra = parser.parse_known_args(argv)
     try:
-        if args.command == "official":  # refused first: nothing is read, asked for or built
-            return (runner or Runner()).official()
         if extra:
             parser.error(f"unrecognized arguments: {' '.join(extra)}")
+        if args.command == "official":  # without --dry-run it is refused before anything is read
+            return (runner or Runner()).official(args.arm, args.dry_run)
         if args.command == "measure-ollama":
             return measure_ollama_command(
                 args.out,
@@ -1125,6 +1237,10 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
                 proof_call=args.proof_call,
             )
         runner = runner or Runner()
+        if args.command == "lock":
+            return runner.lock(args.write)
+        if args.command == "lock-check":
+            return runner.lock_check()
         if args.command == "pick-pair":
             return runner.pick_pair()
         if args.command == "pick-bakeoff":

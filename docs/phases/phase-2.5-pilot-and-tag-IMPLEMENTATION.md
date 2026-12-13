@@ -400,7 +400,7 @@ recorded as such (scope Known risks).
 | **Alignment and exclusions** | `benchmark/alignment/alignment-v1.jsonl`, `benchmark/exclusions/exclusions-v2.toml` | each file |
 | **Settings** | `benchmark/settings/eval-v1.toml` | the file |
 | **Inputs** | `benchmark/inputs/manifest.toml` (the label file's and every input's SHA-256) | the file |
-| **Instrument and analysis** | every `.py` file under `src/nightingale_coxcomb/instrument/`, plus `score.py` and `fetch.py` | each file, and the set |
+| **Instrument and analysis** | every `.py` file under `src/nightingale_coxcomb/instrument/`, plus `score.py` and `fetch.py` (*changed 2026-12-13, Opus's review of step 4:* every file under `instrument/` except bytecode, since Python imports a compiled `.so` before the `.py`; only `.py` files are there, so no hash changed) | each file, and the set |
 | For the record only | `uv.lock`; the commit the lock was written from | the file; the hash |
 
 **Run code** (everything else in the package, `run/` included) may be fixed after the tag, each fix logged in `07`'s
@@ -549,8 +549,8 @@ replies are kept and read by frozen code). With a short check.
 | 0 **[done 2026-12-10 ~7:45 AM: D1-D6 as recommended; the amendments applied]** | He reads this doc and takes D1-D6; the amendments (§3) applied | him; Opus | ~~C1~~ C2 (his, 2026-12-10 ~7:50 AM: folded into C2) |
 | 1 **[done 2026-12-10 ~8:35 AM: built (Sonnet), reviewed (Opus), `pick-pilot` run; §14a]** | Prices; `pick-pilot` and its draw; `pilot-submit` / `pilot-collect` with the order check; the line-1 worst-case check; the Batch times; `pilot-summary` with **the three rules in code**; tests | Sonnet (from a `scratch/` prompt); Opus reviews; Opus runs `pick-pilot` | C2 **[`08142ac`, pushed 2026-12-10 ~8:30 AM, CI green]** |
 | 2 **[done 2026-12-11 ~10:18 AM; §14a]** | **The pilot:** six Batches in order, each submitted and collected in his terminal | him (Opus reads each result back) | C3 **[`7f566d0`, pushed, CI green]** |
-| 3 **[done 2026-12-11 ~12:40 PM; §14a]** | `pilot-summary`; the rules' results; his confirmation (effort, extra runs); `eval-v1.toml`; `07` filled; `03` re-projected | Opus; him | C4 |
-| 4 | `run/lock.py`, `lock`, `lock-check`, the gate, the official dry run, the tag-checkout guard, `review.py`; tests | Sonnet; Opus reviews | C5 |
+| 3 **[done 2026-12-11 ~12:40 PM; §14a]** | `pilot-summary`; the rules' results; his confirmation (effort, extra runs); `eval-v1.toml`; `07` filled; `03` re-projected | Opus; him | C4 **[`50f30cd`, pushed 2026-12-12 ~1:49 AM, CI green]** |
+| 4 **[done 2026-12-13 ~9:55 AM: built (Sonnet), reviewed (Opus), three fixes at review; §14a]** | `run/lock.py`, `lock`, `lock-check`, the gate, the official dry run, the tag-checkout guard, `review.py`; tests | Sonnet; Opus reviews | C5 |
 | 5 | The brief; the test call and the review (his terminal, his OpenRouter key); the resolutions; fixes | Opus; him | C6 |
 | 6 | Tag day (§11) | him; Opus reads back | P, R |
 
@@ -658,6 +658,86 @@ $0.17** (six rows), room left $1.06.
   rather than line 5. Caps unchanged.
 - **Left for later steps:** the Models API read for `07`'s model-ID row and `models-check.json` (tag day, needs his
   key); the review (step 5).
+- **Committed as C4, `50f30cd`** (his, 2026-12-12 ~1:49 AM), pushed, CI green.
+
+**Step 4, before the build (2026-12-13 ~9:00 AM, Opus).** Handed to a fresh Sonnet session through
+`scratch/p2.5-s4-lock-gate-review-prompt.md`. Opus reviews the result before his C5. Writing the prompt found the
+following, all within the approved design:
+
+- **The lock cannot name the test set's folder.** `tests/test_architecture.py` forbids the string `benchmark/testset`
+  anywhere in `run/` except `count_tokens.TEST_SET_PATH`, but §9.1 freezes both test-set files. `run/lock.py` builds
+  their paths from `TEST_SET_PATH` (the `.jsonl` and its `.toml` sibling). The dry run also checks that the bytes
+  `read_test_calls` read hash to the lock's value.
+- **`models-check` wrote Phase 1's path,** where a file already exists, so on tag day (§11 step 1) `write_once`
+  would have refused it. It now writes `docs/phases/evidence/phase-2.5/models-check.json`, the path that
+  `eval-v1.toml`'s `[inputs]` names.
+- **`lock --write` also refuses while a file named in `[inputs]` is missing** (today, `models-check.json`). Opus
+  added this from §11's order; it is not in §9.3, and it is his to overrule.
+- **Step 2's small fix is folded in:** the open-Batch refusal names the command that collects that run (`pilot-collect
+  --arm ... --effort ...` for the pilot, `batch-collect --run ...` for the skeleton).
+- **§8.2's open question, read live** (OpenRouter's docs through Context7, `/websites/openrouter_ai`):
+  **`usage.cost`** is the total charged to the account, and the reasoning tokens are in
+  `usage.completion_tokens_details.reasoning_tokens`. Usage comes back on every response; `usage: {include: true}` is
+  deprecated and has no effect. Whether `reasoning.exclude` still exists is left for Sonnet to check at build.
+- **The test call also checks that the reasoning did not exceed its cap** (§18's open question about whether Gemini
+  honors `reasoning.max_tokens`), as well as non-empty text and reasoning reported apart from the answer.
+
+**Step 4, as built (2026-12-13; built by Sonnet ~9:00-9:16 AM, reviewed by Opus ~9:20-9:55 AM).** `make check`
+green: 2,569 passed before, 2,706 after the build, **2,709 after the review** (web 145). Nothing sent, no lock
+written, no review run. Sonnet's report: `scratch/p2.5-s4-report.md` (gitignored).
+
+- **Built:** `run/lock.py` (`lock`, `lock --write`, `lock-check`, now in `make check`, so CI runs it unedited: the
+  workflow calls `make check` with `fetch-depth: 0`); `gate.check_official` with §10.1's five checks, all reported
+  together; `gate.check_tag_checkout`; `official --arm {haiku,sonnet,opus,base} --dry-run` (bare `official` is now a
+  usage error; without `--dry-run` it is refused before anything is read); `backends.check_official_calls`;
+  `models-check` taking its path from `eval-v1.toml`'s `[inputs]`; `review.py` and its free `outline`; step 2's
+  message fix. Tests: `tests/lock_tree.py` (a synthetic tree in `tmp_path`), `test_lock.py`, `test_gate.py` (the old
+  "no lock" gate tests moved here; `test_the_real_lock_does_not_exist_yet` is **the test tag day rewrites**),
+  `test_review.py`.
+- **Checked by Opus on the real repository:** all 29 file hashes from `lock` (the dry run) equal `sha256sum`; both
+  set hashes recomputed outside the module (prompt `ce8e5290...`, instrument `9eeabff7...`) equal `lock`'s; every
+  frozen path clean against `HEAD` (`50f30cd`); `official --arm haiku --dry-run` refused with `NO_LOCK`; the
+  `:latest` fix read live Ollama (below) and found the model, digest `2270a565...` equal to the settings file's.
+- **Sonnet's choices, kept:** the test set's two files sit in `files`, not a set; `gate.request_settings(arm,
+  EvalSettings)` maps the settings onto `AnthropicSettings` / `OllamaSettings`, and check 3 and the dry run's bodies
+  both use it; `read_test_calls` is pinned by an AST test (every mention of the name in `run/`, with its function,
+  equals `cli.count_tokens` and `cli.official`); the brief is the system message and the inputs one user message,
+  each under `===== FILE: path =====`; `reasoning.exclude` still exists (read through Context7 at build: the text is
+  left out, the tokens are billed and count against `max_tokens`) and is sent; `lock.json` is written read-only;
+  `lock-check` also fails on an edited lock; `--line` takes 0-7; `batch_submit` takes `collect_command`. **Added
+  beyond the prompt:** the tag guard refuses a `lock.json` not in `HEAD`; `review` also checks the $30 limit,
+  refuses a ledger dated after today, prices output at the dearer of `completion` and `internal_reasoning` plus any
+  request fee, and accepts only `finish_reason` `stop`; the end-of-file and whitespace fixers skip `review.py`'s
+  saved files, so committing them cannot rewrite a read-only record.
+- **Three fixes at review (Opus):** (1) **the official gate also refuses a lock that is not committed in `HEAD`**,
+  as the tag guard already did: an untracked lock passes check 4 (tracked files only), and the commit each reply
+  records would not hold it. (2) **The instrument set lists every file under `instrument/` except bytecode** (§9.1,
+  dated): Python imports a compiled `parser.*.so` before `parser.py`, and a `.py`-only list would not see it (found
+  by Sonnet, left open). Only `.py` files are there today, so no hash changed. (3) **`lock --write` also refuses a
+  modified or untracked `uv.lock`**, whose hash the lock records with the commit. One test each. And `CLAUDE.md`'s
+  line on official runs now says what `07` §14 has said since 12/06 (official runs from any commit whose frozen files
+  match the lock; official scoring from the tag).
+- **Where this doc was wrong:** §10.1 check 5 names `/api/show`, which returns no digest; the check reads
+  `/api/version` and `/api/tags` through the existing `read_identity`. §8.3's outline is about 2.3 KB, not 6 KB.
+  §10.2's ID check is not independent in the dry run (the expected IDs and the calls come from one read of one file);
+  what proves the set is the SHA-256 match with the lock, plus `read_test_calls`' count of 210.
+- **Found, his decision, before the lock: Ollama is 0.40.22, the settings file pins 0.40.21.** Read live
+  (`/api/version`). 0.40.22 was published 2026-12-05 and **updated llama.cpp**, the engine that runs the GGUF, so the
+  difference is not cosmetic. As things stand the `base` arm is refused at the gate. **Recommended:** turn off
+  "Auto-download updates" (the Ollama app's Settings; present in both versions, read from Ollama's source at each
+  tag), then reinstall 0.40.21 (`OllamaSetup.exe` is still on its GitHub release). The model store is kept across a
+  reinstall; the digest is read again afterward. The alternative, re-running the free local proof on 0.40.22 and
+  rewriting `eval-v1.toml`, means replacing a committed write-once file and amending `07`'s local-model row and the
+  export record, which says 0.40.21.
+- **Found and fixed by Sonnet, run code:** `eval-v1.toml` names `nc-qwen3.5-4b-base` without a tag, and Ollama lists
+  it as `nc-qwen3.5-4b-base:latest` (as the bake-off's requests sent it). `read_identity` matched exactly, so the gate
+  and Phase 3 would not have found the model. Now a name with no tag means `:latest`, for `/api/tags` and `/api/ps`.
+- **Tag day, corrected:** Sonnet's list ran the four dry runs right after `lock --write`. There they are refused (the
+  lock is not yet in `HEAD`, and the rewritten test is a modified tracked file). They belong where §11 puts them,
+  step 8, from a worktree of the tag. The order up to `P`: `models-check` (his), Ollama settled, `lock`, Opus checks it
+  against `sha256sum`, `lock --write` (his), `test_the_real_lock_does_not_exist_yet` rewritten, `make check`, `P`.
+- **For step 5:** the four inputs are 52,704 characters (07 46,576; settings 1,574; pilot summary 2,217; outline
+  2,337). The brief's room under the $0.25 cap is computed at step 5 from the price read live then.
 
 ## 15. Decisions for him
 

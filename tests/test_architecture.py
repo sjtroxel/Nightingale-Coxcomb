@@ -84,6 +84,12 @@ module, which ``imports()`` alone does not do).
   folder's name appears in that module once and only as that file, and it imports nothing from ``testset/``.
   Every other ``run/`` module, ``run/cli.py`` included, still names it nowhere (``cli`` reaches the path
   through ``count_tokens.TEST_SET_PATH``).
+
+*Changed 2026-12-13 (Phase 2.5 IMPLEMENTATION doc §10.2, step 4):* ``official --dry-run`` is the one command,
+besides ``count-tokens``, that calls ``read_test_calls``, and a new rule pins the two. It reaches the path
+through ``count_tokens.TEST_SET_PATH``, and ``run/lock.py`` builds the two paths it hashes from the same
+constant, so the folder is still named once. ``review.py`` (§8, the outside review) joins the
+standard-library-only list: it holds a key and spends money, and Phase 7 runs it unchanged.
 """
 
 from __future__ import annotations
@@ -117,6 +123,7 @@ STDLIB_ONLY = (
     "testset/sources.py",
     "testset/extract.py",
     "instrument/alignment.py",
+    "review.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py", "testset/notes.py", "testset/criteria.py"}
@@ -534,6 +541,53 @@ def test_count_tokens_names_one_file_once_and_imports_nothing_from_the_testset_p
         assert column not in source
     cli = (PACKAGE / "run/cli.py").read_text(encoding="utf-8")
     assert "counting.TEST_SET_PATH" in cli and TESTSET_PATH not in cli
+
+
+# *Added 2026-12-13 (Phase 2.5 step 4):* who may call the one reader of the test set's file.
+READ_TEST_CALLS = "read_test_calls"
+TEST_CALL_READERS = {("run/cli.py", "count_tokens"), ("run/cli.py", "official")}
+
+
+def uses_of_the_test_reader(source: str) -> list[str]:
+    """The function each use of ``read_test_calls`` sits in (``<module>`` outside one): a call, or any other
+    mention of the name, so binding it to another name is seen too."""
+    found: list[str] = []
+
+    def walk(node: ast.AST, inside: str) -> None:
+        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
+            inside = node.name
+        named = (
+            (isinstance(node, ast.Attribute) and node.attr == READ_TEST_CALLS)
+            or (isinstance(node, ast.Name) and node.id == READ_TEST_CALLS)
+            or (isinstance(node, ast.alias) and node.name == READ_TEST_CALLS)
+        )
+        if named:
+            found.append(inside)
+        for child in ast.iter_child_nodes(node):
+            walk(child, inside)
+
+    walk(ast.parse(source), "<module>")
+    return found
+
+
+def test_only_count_tokens_and_the_official_dry_run_read_the_test_calls() -> None:
+    found = {
+        (path.relative_to(PACKAGE).as_posix(), function)
+        for path in _modules()
+        for function in uses_of_the_test_reader(path.read_text(encoding="utf-8"))
+    }
+    assert found == TEST_CALL_READERS
+
+
+def test_the_test_reader_rule_has_teeth() -> None:
+    source = (
+        "from x import read_test_calls\n"
+        "def a():\n"
+        "    counting.read_test_calls(p)\n"
+        "def b():\n"
+        "    read = counting.read_test_calls\n"
+    )
+    assert uses_of_the_test_reader(source) == ["<module>", "a", "b"]
 
 
 # *Added 2026-12-09 (Phase 2 step 5):* run/bakeoff.py reads saved records through instrument/ (``parse`` over

@@ -104,6 +104,15 @@ def test_submitting_with_an_open_batch_is_refused_and_creates_nothing(tmp_path: 
     assert len(fake.batches.created) == 1
 
 
+def test_the_open_batch_message_names_the_command_the_caller_gives(tmp_path: Path) -> None:
+    fake = FakeAnthropic()
+    submitted(tmp_path, fake)
+    with pytest.raises(OpenBatch, match=r"run batch-collect --run r7 first"):
+        batch_submit(
+            as_client(fake), CALLS, context(tmp_path), collect_command="batch-collect --run r7"
+        )
+
+
 def test_only_requests_without_a_reply_are_submitted(tmp_path: Path) -> None:
     fake = FakeAnthropic()
     store.save_reply(tmp_path, reply_record(CALLS[0], "anthropic-batch"))

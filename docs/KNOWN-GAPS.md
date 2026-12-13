@@ -2,7 +2,34 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-11 ~12:45 PM (STEP 3 DONE, UNCOMMITTED; HIS C4 NEXT)
+## START HERE — where things stand, 2026-12-13 ~9:55 AM (STEP 4 BUILT AND REVIEWED; HIS C5)
+
+> **Step 4 is built (Sonnet) and reviewed (Opus), uncommitted; `make check` green, 2,709.** The lock (`lock`,
+> `lock --write`, `lock-check` in `make check`), the gate, `official --arm ... --dry-run`, the tag-checkout guard,
+> `models-check`'s Phase 2.5 path, `review.py`, step 2's message fix. **Checked on the real repository:** every hash
+> `lock` printed equals `sha256sum`, both set hashes recomputed outside the module; the official dry run refused with
+> `NO_LOCK`. **Three fixes at review:** the official gate wants the lock committed in `HEAD`; the instrument set lists
+> every file but bytecode (a `.so` would shadow a `.py`); `lock --write` refuses a modified `uv.lock`. All in the
+> IMPLEMENTATION doc's §14a, "Step 4, as built". **Next: his C5.** **Open, his, before the lock: Ollama updated itself
+> to 0.40.22** (12/05; it updated llama.cpp); the settings file pins 0.40.21, so the `base` arm is refused at the gate.
+> Recommended: turn off "Auto-download updates" in the Ollama app's Settings, then reinstall 0.40.21. Then step 5
+> (the review, his terminal and OpenRouter key) and step 6 (tag day). **Calendar:** Phase 2.5 was planned for
+> 12/14-12/20; about three days ahead of the v1.0 target, 2027-01-17. Nothing spent since the pilot ($0.17 on line 1).
+
+## 2026-12-13 ~9:00 AM — C4 in, step 4 handed to Sonnet (the START HERE block as it stood)
+
+> **C4 is in: `50f30cd`, committed 2026-12-12 ~1:49 AM, pushed, CI green.** Step 3 is closed: effort `high`,
+> `max_tokens` 6,000, 4 extra Haiku runs; `eval-v1.toml` written; `07` filled; `03` re-projected. **Step 4 (C5) is
+> handed to Sonnet** through `scratch/p2.5-s4-lock-gate-review-prompt.md`: `run/lock.py` (`lock`, `lock --write`,
+> `lock-check` in `make check`), the gate that verifies a lock, `official --arm ... --dry-run`, the tag-checkout guard,
+> `models-check` writing Phase 2.5's path, `review.py`, and step 2's small fix (the pilot's open-Batch refusal names
+> `pilot-collect`). What writing the prompt found, and OpenRouter's cost field read live, are in the
+> IMPLEMENTATION doc's §14a, "Step 4, before the build". **Next:** Sonnet builds; Opus reviews; Sonnet's free `lock`
+> dry run is checked against `sha256sum`; his C5. Then step 5 (the review, his terminal and OpenRouter key) and step
+> 6 (tag day). **Calendar:** Phase 2.5 was planned for week 2 (12/14-12/20) and is about three days ahead; v1.0
+> target 2027-01-17. Nothing spent since the pilot ($0.17 on line 1).
+
+## 2026-12-11 ~12:45 PM — step 3 done, uncommitted (the START HERE block as it stood)
 
 > **C3 is in: `7f566d0`, pushed, CI green. Step 3 is done, uncommitted; `make check` green, 2,569.** His confirmation
 > (~12:22 PM): **effort `high`, `max_tokens` 6,000, 4 extra Haiku runs**, as the pilot's rules chose (hand-checked by

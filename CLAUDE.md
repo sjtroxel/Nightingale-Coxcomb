@@ -30,8 +30,9 @@ neutral alternative.
 (`05` §2). A score seen early cannot be unseen.
 
 - The walking skeleton, the bake-off, the pilot and all development use **TREC 2021 patients only**.
-- The tag freezes the instrument (request builder, parser, scorer, interval code); official runs run from a
-  checkout of the tag, and the runner refuses one whose hashes do not match (`07` §14).
+- The tag freezes the instrument (request builder, parser, scorer, interval code); official runs are accepted from
+  any commit whose frozen files match the lock, official scoring runs from a checkout of the tag, and the runner
+  refuses either when a hash does not match (`07` §14, as patched 2026-12-06).
 
 ## The other one-way doors (`docs/planning/05` §3.1)
 

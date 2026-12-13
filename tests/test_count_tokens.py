@@ -1,4 +1,4 @@
-"""The free token count and the Models API check, against fakes (IMPLEMENTATION doc §9, items 3; the gate).
+"""The free token count and the Models API check, against fakes (IMPLEMENTATION doc §9, item 3).
 
 No test calls a method of a real ``anthropic.Anthropic`` client. One test reads the installed SDK's own
 signature (``inspect``, no call) to pin that the parameters we send are the ones ``count_tokens`` accepts.
@@ -7,14 +7,13 @@ signature (``inspect``, no call) to pin that the parameters we send are the ones
 from __future__ import annotations
 
 import inspect
-from pathlib import Path
 from typing import Any
 
 import anthropic
 import pytest
 from anthropic.resources.messages import Messages
 
-from nightingale_coxcomb.run import backends, gate
+from nightingale_coxcomb.run import backends
 from tests.fake_backends import FakeAnthropic, as_client, connection_error, status_error
 from tests.runs import a_call, anthropic_request_body
 
@@ -100,27 +99,3 @@ def test_a_model_that_cannot_be_retrieved_stops_the_check_and_returns_nothing() 
     fake.missing_models = {"claude-sonnet-5-5"}
     with pytest.raises(backends.ModelsCheckFailed, match="claude-sonnet-5-5"):
         backends.retrieve_models(as_client(fake), ["claude-haiku-5-5", "claude-sonnet-5-5"])
-
-
-# --- the official gate ------------------------------------------------------------------
-
-
-def test_the_official_gate_refuses_with_the_reason(tmp_path: Path) -> None:
-    with pytest.raises(gate.GateClosed) as caught:
-        gate.check_official(tmp_path / "no-lock.json")
-    assert str(caught.value) == "no lock: `eval-v1` is not tagged (Phase 2.5)"
-
-
-def test_a_lock_file_that_exists_is_still_refused_because_phase_1_cannot_verify_it(
-    tmp_path: Path,
-) -> None:
-    lock = tmp_path / "lock.json"
-    lock.write_text("{}", encoding="utf-8")
-    with pytest.raises(gate.GateClosed, match="cannot verify a lock"):
-        gate.check_official(lock)
-
-
-def test_the_real_lock_path_does_not_exist_in_phase_1() -> None:
-    assert not gate.LOCK.exists()
-    with pytest.raises(gate.GateClosed, match="no lock"):
-        gate.check_official()

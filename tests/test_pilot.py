@@ -1206,6 +1206,17 @@ def test_pilot_submit_refuses_a_file_without_a_pilot_section_and_a_bad_arm(tmp_p
 # --- pilot-submit and pilot-collect against fakes -------------------------------------------------
 
 
+def test_a_second_pilot_submit_names_pilot_collect_and_asks_for_no_key(tmp_path: Path) -> None:
+    rig = a_pilot_rig(tmp_path)
+    assert rig.runner.pilot_submit("haiku", "medium") == cli.EXIT_OK
+    events = list(rig.events)
+    with pytest.raises(backends.OpenBatch) as caught:
+        rig.runner.pilot_submit("haiku", "medium")
+    assert "run pilot-collect --arm haiku --effort medium first" in str(caught.value)
+    assert "batch-collect" not in str(caught.value)
+    assert rig.events == events and len(rig.client.batches.created) == 1
+
+
 @pytest.mark.parametrize(("arm", "effort"), pilot.PILOT_ORDER)
 def test_the_pinned_settings_and_the_request_carry_the_arms_model_the_level_and_7500(
     tmp_path: Path, arm: str, effort: str

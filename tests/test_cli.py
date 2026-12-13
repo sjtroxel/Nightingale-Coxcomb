@@ -20,7 +20,7 @@ import pytest
 
 from nightingale_coxcomb import ledger
 from nightingale_coxcomb.instrument.request_builder import MatchingCall, Refused
-from nightingale_coxcomb.run import backends, cli, gate, spend, store
+from nightingale_coxcomb.run import backends, cli, eval_settings, gate, spend, store
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run.records import (
     GitState,
@@ -589,7 +589,7 @@ def test_a_batch_cannot_be_submitted_while_one_is_open_and_asks_for_no_key(tmp_p
     rig = make_rig(tmp_path, typed=["yes", "yes"])
     rig.runner.batch_submit("r1")
     events = list(rig.events)
-    with pytest.raises(backends.OpenBatch, match="run batch-collect first"):
+    with pytest.raises(backends.OpenBatch, match="run batch-collect --run r1 first"):
         rig.runner.batch_submit("r1")
     assert rig.events == events and len(rig.client.batches.created) == 1
 
@@ -691,8 +691,7 @@ def test_a_changed_setup_says_start_a_new_run_id_too(
         (["standard", "--run", "r1"], {"prices_date": "2026-01-01"}, "re-read"),
         (["standard", "--run", "r1"], {"environ": {"ANTHROPIC_API_KEY": "x"}}, "ANTHROPIC_API_KEY"),
         (["local", "--run", "r1"], {"pair": None}, "pick-pair"),
-        (["official"], {}, "no lock: `eval-v1` is not tagged (Phase 2.5)"),
-        (["official", "--arm", "haiku", "--anything"], {}, "no lock"),
+        (["official", "--arm", "haiku"], {}, "the official send path is Phase 3's"),
     ],
     ids=[
         "test-patient",
@@ -701,7 +700,6 @@ def test_a_changed_setup_says_start_a_new_run_id_too(
         "env-key",
         "no-pair",
         "official",
-        "official-args",
     ],
 )
 def test_a_refused_check_says_what_was_refused_and_that_nothing_was_sent(
@@ -804,13 +802,21 @@ def test_the_three_kinds_of_stop_are_not_one_another() -> None:
 def test_the_official_command_refuses_with_a_runner_that_would_read_nothing(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    """``official`` is refused first: a default ``Runner`` (the real terminal and files) is never used."""
-    assert cli.main(["official"]) == cli.EXIT_FAILED
-    assert "no lock" in capsys.readouterr().err
+    """Without ``--dry-run`` it is refused before anything is read, even by a default ``Runner``."""
+    assert cli.main(["official", "--arm", "base"]) == cli.EXIT_FAILED
+    assert "nothing was read or sent" in capsys.readouterr().err
 
 
 def test_a_command_without_its_run_id_and_an_unknown_argument_are_usage_errors() -> None:
-    for argv in (["standard"], ["batch-collect"], ["local"], ["pick-pair", "--bogus"]):
+    for argv in (
+        ["standard"],
+        ["batch-collect"],
+        ["local"],
+        ["pick-pair", "--bogus"],
+        ["official"],
+        ["official", "--arm", "fine", "--dry-run"],
+        ["official", "--arm", "haiku", "--anything"],
+    ):
         with pytest.raises(SystemExit) as stop:
             cli.main(argv)
         assert stop.value.code == 2
@@ -941,6 +947,7 @@ def test_models_check_reads_the_three_ids_and_writes_the_evidence_once(tmp_path:
     assert rig.runner.models_check() == cli.EXIT_OK
     assert rig.client.retrieved == ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"]
     out = rig.runner.models_check_out
+    assert out is not None
     record = json.loads(out.read_text(encoding="utf-8"))
     assert record["checked_on"] == "2026-12-08"
     assert [m["id"] for m in record["models"]] == list(cli.CLAUDE_MODEL_IDS)
@@ -957,7 +964,35 @@ def test_models_check_writes_nothing_if_any_model_cannot_be_read(tmp_path: Path)
     rig = make_rig(tmp_path, client=client)
     with pytest.raises(backends.ModelsCheckFailed, match="claude-opus-5-5"):
         rig.runner.models_check()
-    assert not rig.runner.models_check_out.exists()
+    out = rig.runner.models_check_out
+    assert out is not None and not out.exists()
+
+
+def test_models_check_writes_where_the_settings_inputs_say(tmp_path: Path) -> None:
+    """With no path given, it is ``eval-v1.toml``'s ``[inputs] models_check``: Phase 2.5's, not Phase 1's."""
+    rig = make_rig(tmp_path)
+    settings = tmp_path / eval_settings.EVAL_SETTINGS
+    settings.parent.mkdir(parents=True)
+    settings.write_bytes((ROOT / eval_settings.EVAL_SETTINGS).read_bytes())
+    rig.runner.models_check_out = None
+    rig.runner.root = tmp_path
+    assert rig.runner.models_check() == cli.EXIT_OK
+    out = tmp_path / "docs/phases/evidence/phase-2.5/models-check.json"
+    assert json.loads(out.read_text(encoding="utf-8"))["models"]
+    assert eval_settings.load_eval_settings(settings).inputs.models_check == (
+        eval_settings.MODELS_CHECK.as_posix()
+    )
+
+
+def test_models_check_refuses_unreadable_settings_before_the_key_is_asked_for(
+    tmp_path: Path,
+) -> None:
+    rig = make_rig(tmp_path)
+    rig.runner.models_check_out = None
+    rig.runner.root = tmp_path
+    with pytest.raises(eval_settings.EvalSettingsError):
+        rig.runner.models_check()
+    assert rig.events == []
 
 
 # --- the guarantees that hold for the whole module --------------------------------------------

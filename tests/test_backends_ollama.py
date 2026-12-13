@@ -694,3 +694,26 @@ def test_a_reply_missing_either_count_stops_the_run_as_an_instrument_fault(
     assert not isinstance(stopped.value, WindowFilled)
     assert len(fake.chat_bodies) == 1
     assert store.read_reply(tmp_path, TWO[0].request_id).outcome == "reply", "saved first, raw"
+
+
+@pytest.mark.parametrize(
+    ("asked", "listed", "found"),
+    [
+        ("nc-model", "nc-model:latest", True),
+        ("nc-model:latest", "nc-model:latest", True),
+        ("nc-model", "nc-model", True),
+        ("nc-model", "nc-model:q8", False),
+        ("nc-model:q8", "nc-model:latest", False),
+    ],
+)
+def test_a_model_name_with_no_tag_means_latest(asked: str, listed: str, found: bool) -> None:
+    """``eval-v1.toml`` names the exported model without a tag; ``/api/tags`` and ``/api/ps`` list it with."""
+    fake = FakeOllama()
+    fake.model = listed
+    if found:
+        assert backends.read_identity(fake, "http://h", asked).model_digest == fake.digest
+        assert backends.read_memory(fake, "http://h", asked).problem is None
+    else:
+        with pytest.raises(RunStopped):
+            backends.read_identity(fake, "http://h", asked)
+        assert backends.read_memory(fake, "http://h", asked).problem is not None

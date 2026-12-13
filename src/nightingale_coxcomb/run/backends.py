@@ -39,7 +39,7 @@ import re
 import time
 import urllib.error
 import urllib.request
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -148,6 +148,31 @@ def check_calls(calls: Sequence[MatchingCall], ctx: Context) -> None:
         if call.request_id in seen:
             raise ValueError(f"request ID {call.request_id!r} appears twice in the run")
         seen.add(call.request_id)
+
+
+def check_official_calls(
+    calls: Sequence[MatchingCall], expected_request_ids: Collection[str]
+) -> None:
+    """``check_calls``' official form (Phase 2.5 IMPLEMENTATION doc §10.2): every call is a test call, and
+    the request IDs are exactly the frozen set's, none missing, none extra and none twice.
+    """
+    ids = [call.request_id for call in calls]
+    expected = set(expected_request_ids)
+    problems = {
+        "not a test call": [
+            call.request_id for call in calls if not call.patient_id.startswith("sigir-")
+        ],
+        "twice": sorted({request_id for request_id in ids if ids.count(request_id) > 1}),
+        "missing": sorted(expected - set(ids)),
+        "not in the frozen set": sorted(set(ids) - expected),
+    }
+    named = [
+        f"{what}: {', '.join(found[:5])} ({len(found)})"
+        for what, found in problems.items()
+        if found
+    ]
+    if named:
+        raise Refused("the official calls are not the frozen set's. " + "; ".join(named))
 
 
 def _request_record(call: MatchingCall, backend: Backend, body: dict[str, Any]) -> RequestRecord:
@@ -520,8 +545,16 @@ def open_batches(directory: Path) -> list[int]:
     return [n for n in submitted if n not in collected]
 
 
+def open_batch_message(number: int, collect_command: str) -> str:
+    return f"batch {number} was submitted and has not been collected: run {collect_command} first"
+
+
 def batch_submit(
-    client: anthropic.Anthropic, calls: Sequence[MatchingCall], ctx: Context
+    client: anthropic.Anthropic,
+    calls: Sequence[MatchingCall],
+    ctx: Context,
+    *,
+    collect_command: str = "batch-collect",
 ) -> BatchRecord | None:
     """Submit one Batch of the calls that have no reply file. None if there is nothing to send.
 
@@ -534,9 +567,7 @@ def batch_submit(
     _recheck_saved(ctx)
     open_ones = open_batches(ctx.directory)
     if open_ones:
-        raise OpenBatch(
-            f"batch {open_ones[0]} was submitted and has not been collected: run batch-collect first"
-        )
+        raise OpenBatch(open_batch_message(open_ones[0], collect_command))
     done = store.saved_replies(ctx.directory)
     pending = [call for call in calls if call.request_id not in done]
     if not pending:
@@ -827,6 +858,13 @@ def _json(reply: HttpReply, what: str) -> Any:
         ) from error
 
 
+def _is_model(entry: Mapping[str, Any], model: str) -> bool:
+    """Whether a ``/api/tags`` or ``/api/ps`` entry is ``model``. A name with no tag means ``:latest``, and
+    both endpoints list the tag (changed 2026-12-13: ``eval-v1.toml`` names the model without it)."""
+    wanted = model if ":" in model else f"{model}:latest"
+    return any(entry.get(key) in (model, wanted) for key in ("name", "model"))
+
+
 def read_identity(http: Http, host: str, model: str) -> OllamaIdentity:
     """The version from ``/api/version``; the digest and quantization from ``/api/tags``' entry for ``model``.
 
@@ -841,7 +879,7 @@ def read_identity(http: Http, host: str, model: str) -> OllamaIdentity:
             f"Ollama is not answering ({error}). Restart Ollama and run again"
         ) from error
     try:
-        entry = next(m for m in tags["models"] if model in (m.get("name"), m.get("model")))
+        entry = next(m for m in tags["models"] if _is_model(m, model))
         return OllamaIdentity(
             version=str(version["version"]),
             model_digest=str(entry["digest"]),
@@ -895,7 +933,7 @@ def read_memory(http: Http, host: str, model: str) -> MemoryReading:
         return MemoryReading(None, None, f"/api/ps answered HTTP {reply.status}")
     try:
         models = json.loads(reply.body)["models"]
-        entry = next((m for m in models if model in (m.get("name"), m.get("model"))), None)
+        entry = next((m for m in models if _is_model(m, model)), None)
         if entry is None:
             return MemoryReading(None, None, f"/api/ps does not list {model!r}")
         size, vram = _whole_count(entry.get("size")), _whole_count(entry.get("size_vram"))

@@ -28,6 +28,9 @@ RECORDS = (
     "benchmark/testset/testset-v1.jsonl",  # the test set's calls, Phase 2 step 2
     "docs/phases/evidence/phase-2.5/pilot-summary.json",  # written read-only, once (2026-12-11)
     "benchmark/settings/eval-v1.toml",  # the official settings, written read-only, once (2026-12-11)
+    "docs/phases/evidence/phase-2.5/review/test-call.raw.json",  # `review.py`'s saved replies (2026-12-13)
+    "docs/phases/evidence/phase-2.5/review/review.meta.json",
+    "docs/phases/evidence/phase-2.5/review/review.md",
 )
 NOT_A_RECORD = "docs/KNOWN-GAPS.md"
 
