@@ -31,6 +31,7 @@ RECORDS = (
     "docs/phases/evidence/phase-2.5/review/test-call.raw.json",  # `review.py`'s saved replies (2026-12-13)
     "docs/phases/evidence/phase-2.5/review/review.meta.json",
     "docs/phases/evidence/phase-2.5/review/review.md",
+    "benchmark/lock.json",  # the lock, written read-only, once (tag day, 2026-12-14)
 )
 NOT_A_RECORD = "docs/KNOWN-GAPS.md"
 

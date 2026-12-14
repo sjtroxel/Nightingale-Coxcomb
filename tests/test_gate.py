@@ -69,12 +69,13 @@ def test_with_no_lock_the_message_is_exactly_no_lock(tmp_path: Path) -> None:
     assert str(caught.value) == "no lock: `eval-v1` is not tagged (Phase 2.5)"
 
 
-# Tag day rewrites this test (IMPLEMENTATION doc §10.4, §11 step 3): once lock.json is committed it must
-# instead say that the real lock matches the real files.
-def test_the_real_lock_does_not_exist_yet() -> None:
-    assert not (lock_tree.ROOT / gate.LOCK).exists()
-    with pytest.raises(gate.GateClosed, match="no lock"):
-        gate.check_official("haiku", root=lock_tree.ROOT)
+# Rewritten on tag day, 2026-12-14 (IMPLEMENTATION doc §10.4, §11 step 3): this said the real lock did not
+# exist yet. The lock is committed, so it now says the real lock matches the real files. Only the lock and the
+# files: the whole gate also refuses an uncommitted tree, which a working checkout often is.
+def test_the_real_lock_matches_the_real_files() -> None:
+    locked, _ = lock.load(lock_tree.ROOT / gate.LOCK)
+    assert locked.protocol == "eval-v1"
+    assert lock.differences(lock_tree.ROOT, locked) == []
 
 
 @pytest.mark.parametrize("arm", gate.ARMS)

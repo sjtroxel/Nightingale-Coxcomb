@@ -2,13 +2,28 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-13 ~1:00 PM (STEP 5 DONE; HIS C6; THEN TAG DAY)
+## START HERE — where things stand, 2026-12-14 ~8:30 AM (TAG DAY: LOCK WRITTEN; HIS COMMIT P)
+
+> **Tag day (§11) is under way.** CI on C6 `512d6fe` green (run 49150909935). **Step 1 done ~8:14 AM:** `models-check`
+> (all three IDs `active`, none deprecated or retiring); Ollama's auto-update off (his, 12/13), `make doctor` 0.40.22;
+> **his sign-off on `07` after a skim, the full text not re-read** (six decisions confirmed; recorded so in the
+> IMPLEMENTATION doc's §11). **Step 2 done ~8:15 AM:** the `lock` dry run checked by Claude (29 file hashes against
+> `sha256sum`, both set hashes recomputed outside the project's code, identities against `eval-v1.toml`); then his
+> `lock --write`: `benchmark/lock.json`, written from `512d6fe`, identical to the dry run; `lock-check` 29 match.
+> `test_the_real_lock_does_not_exist_yet` rewritten as `test_the_real_lock_matches_the_real_files`; `lock.json`
+> excluded from both pre-commit fixers (the end-of-file fixer crashed on the read-only file before commit).
+> `make check` green, 2,738. **Next: his commit P, pushed, CI green with its run ID; then the ruleset (step 4), the
+> tag (5), Software Heritage (6), the release (7), the dry runs against the tag (8), R (9).** **Spent:** unchanged,
+> **$1.73 of $30** (tag day calls no model).
+
+## 2026-12-13 ~1:00 PM — step 5 done, C6 in (the START HERE block as it stood)
 
 > **Step 5 is done, uncommitted.** The outside review finished ($0.57 on line 7, three steps); its nine findings were
 > checked by Opus and **decided by him (~12:52 PM): every recommendation, Option A for the local model's loop**; the
 > fixes applied to `07` as dated patches, no frozen value changed (`docs/phases/evidence/phase-2.5/
 > review-resolutions.md`; the IMPLEMENTATION doc's §14a). `review.py` continues a stopped reply and asks again past
-> its cap. `make check` green, 2,738. **Next: his C6, pushed, CI green.** Then **step 6, tag day** (§11): first his
+> its cap. `make check` green, 2,738. **C6 is in: `512d6fe`, pushed 2026-12-13 ~1:05 PM** (CI queued then; read it
+> first tomorrow). He stopped for the day. **Next, 12/14: step 6, tag day** (§11), three commits (P, the tag, R): first his
 > read of the filled `07` (recorded with the time), Ollama's "Auto-download updates" off, `models-check`; then the
 > lock. **Calendar:** Phase 2.5 was planned for 12/14-12/20; about three days ahead of 2027-01-17. **Spent (the ledger):** $0.19
 > line 1 (Phase 1 $0.02, the pilot $0.17), $0.57 line 7, $0.97 line 0; **$1.73 of $30** in all.

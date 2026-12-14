@@ -498,7 +498,24 @@ back.
    `docs/phases/evidence/phase-2.5/models-check.json`; **Ollama's automatic update turned off** (his, the Windows
    app) and its version read; **his read of the filled `07`**, recorded with the time; the review's resolution
    committed (C6) with CI green.
+   **[done 2026-12-14 ~8:14 AM CST.]** `models-check` ~8:06 AM, his terminal: all three IDs `active`,
+   `deprecated_at` and `retires_at` null, `max_tokens` 128,000 each (the settings' 6,000 fits); the file written
+   read-only. Ollama's "Auto-download updates": off (his word: he turned it off 2026-12-13); `make doctor` read
+   **0.40.22**, equal to the settings' `ollama_version`. **His sign-off on `07`, ~8:14 AM, after a skim; the full
+   text not re-read:** he confirmed six decisions Claude listed as the ones the tag makes permanent (effort `high`
+   for all three Claude arms, Sonnet 5.5's zero thinking reported as a result; `max_tokens` 6,000; the local arm's
+   model, quantization, Ollama version, context, reply cap, temperature 0 and thinking off, the reply cap kept
+   despite the loop; P1-P3 at 98.3% with "this benchmark can't tell" wording; no fallbacks, no re-draws, arm 5
+   scored once; the two methods-page caveats). Every filled value had his confirmation when it was filled
+   (2026-12-09 to 12-13), and the outside review checked the file the day before. C6 `512d6fe`: CI green (run
+   49150909935).
 2. **`lock`** (dry run), checked by Claude against `sha256sum` of each frozen file; then **`lock --write`** (his).
+   **[done 2026-12-14 ~8:15 AM CST.]** The dry run's 29 file hashes each equal `sha256sum`'s; the prompt and
+   instrument set hashes (`ce8e5290...`, `9eeabff7...`) recomputed outside the project's code and equal; 4 prompt
+   files and 18 instrument files, none missing; no frozen path differs from `HEAD`; identities equal `eval-v1.toml`
+   and the export record's digest. His `lock --write` printed the same lines; `benchmark/lock.json` (read-only,
+   written from `512d6fe`); `lock-check`: 29 match. Found before `P`: the end-of-file fixer crashed on the read-only
+   lock, so both fixers now exclude it (`tests/test_precommit_config.py` lists it).
 3. **The lock commit `P`** (his): `lock.json` and the rewritten "no lock" tests; `make check` green; pushed; **CI green
    on `P`**, its run ID recorded.
 4. **The ruleset** (his, GitHub settings, Rules, New tag ruleset): `eval tags`, target `refs/tags/eval-*`; restrict

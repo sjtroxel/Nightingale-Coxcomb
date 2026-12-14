@@ -1,0 +1,63 @@
+{
+  "claude": {
+    "effort": "high",
+    "haiku": "claude-haiku-5-5",
+    "max_tokens": 6000,
+    "opus": "claude-opus-5-5",
+    "sonnet": "claude-sonnet-5-5"
+  },
+  "files": {
+    "benchmark/alignment/alignment-v1.jsonl": "9b31f1d19632b3d72146f80e5496b65680e4300179b9a6be4a330b90da02905d",
+    "benchmark/exclusions/exclusions-v2.toml": "d33799a538f42e29f861143810de54bfc81424436e2afc6b4aa836f082b60248",
+    "benchmark/inputs/manifest.toml": "d3372d879d2de35d7c11c0c332f0a2ddbc3532db9d2115e64839d8af0af14784",
+    "benchmark/settings/eval-v1.toml": "80f74db0518dd247d5c278ce5e63a08bb9e02427341b6c6530c2ec4c23a0ed13",
+    "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7",
+    "benchmark/testset/testset-v1.toml": "90b1d79cb539688ef194d9eda540ad8767d314312e60fb1d87eb6ed5b779ad65",
+    "docs/planning/07-EVAL-SPEC.md": "c73dd0aefbcb15c01e7026fa2f558c8e5a26140f0972d78c7abcd70f6b3acf1f"
+  },
+  "local": {
+    "base_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+    "base_model": "nc-qwen3.5-4b-base",
+    "ollama_version": "0.40.22"
+  },
+  "lock_version": 1,
+  "protocol": "eval-v1",
+  "record_only": {
+    "uv_lock_sha256": "299947b5517b2f591cac42100fb1e1bc5a89f9c69a435c1c044e547ec6c9e160"
+  },
+  "sets": {
+    "instrument": {
+      "files": {
+        "src/nightingale_coxcomb/fetch.py": "3e2637c90ddc9787a28a24193ec4143b1982f5f6ad7e5f9420e8a6f789c4e39d",
+        "src/nightingale_coxcomb/instrument/__init__.py": "3cf15dd03482f8e55f319aae14678e87288ddd3e8c47cbe4d8ac2d0112cdfe71",
+        "src/nightingale_coxcomb/instrument/alignment.py": "e09616fc40c88b008a58bb26ace742bf54fa90ef2b089532eab1281519799561",
+        "src/nightingale_coxcomb/instrument/analysis.py": "17bce581d70c6e74c3323e3f9232385f87ddf484bde5cf37990545fe3fbb14a1",
+        "src/nightingale_coxcomb/instrument/comparisons.py": "d3a783d0bc4f191077e5e65011c46453293e001dba09ead78e439ad41d7fc710",
+        "src/nightingale_coxcomb/instrument/costs.py": "cd1dbeab24d9ebe23246bb14acd98149453d2fdc9a0d3e6b7be5c5383246e51b",
+        "src/nightingale_coxcomb/instrument/exclusions.py": "40b218286eb57735cacb974cffd4773d73aa71c9e137ff4b226cb91ef104429a",
+        "src/nightingale_coxcomb/instrument/intervals.py": "7de8093eb03198104f62d9c8be6adcfa7255cc96f797793949e52b737ee5b7b3",
+        "src/nightingale_coxcomb/instrument/labels.py": "e45e8920146aa8b46aed57dd947ec70157855d01719eb91a859c422c760b15a3",
+        "src/nightingale_coxcomb/instrument/memorization.py": "53179f4180a8abb3018676ec7232bfcd2a7002cfba43cd41654c3c97e14f095c",
+        "src/nightingale_coxcomb/instrument/parser.py": "241429378cf697b6cd1dd0c02563652f09e77f70d724797f57c3d35783e06e3c",
+        "src/nightingale_coxcomb/instrument/predictions.py": "fd43a1ab5c212af4c1af74458bfd4018746a12c4da9a5f3c67eb284174481f21",
+        "src/nightingale_coxcomb/instrument/request_body.py": "8d623878ce214773ab6d6823e132ced5aee427154c425a0981e0d6daf866ce68",
+        "src/nightingale_coxcomb/instrument/request_builder.py": "a192cbe1f19f25385d72b58acf6600ccf6ccaef4ee78de1e58095c452bf2f9d4",
+        "src/nightingale_coxcomb/instrument/results.py": "f09336ba6843b31c328ae3a978280604cecf20263a51dbf00a43b7debba429b9",
+        "src/nightingale_coxcomb/instrument/scorer.py": "17260eea539ab7538e19660aeb6ce743205386064fb0a0394b0201d6f7ff4db1",
+        "src/nightingale_coxcomb/instrument/sentences.py": "8a0e2cde39c256671c5253fac794882c2966d3dd3591a5b48616020386275506",
+        "src/nightingale_coxcomb/score.py": "003cce73190252b3c3f1f5a0733317d0f95064b5b1e705a27ece8de9926e363c"
+      },
+      "sha256": "9eeabff7955d8f375096565851b29865c6a10a10a3930263acf3d6ffdc311a57"
+    },
+    "prompt": {
+      "files": {
+        "benchmark/prompts/matching-v1/consent.txt": "467822ed8b7547af6f19fb81363c1c350459b3c08ecb813e11fa7c285461d840",
+        "benchmark/prompts/matching-v1/system-exclusion.txt": "7c9bccf27f80576e02df1af85ce75d501f7dbe32f68fd2beddaa66ea0192bd43",
+        "benchmark/prompts/matching-v1/system-inclusion.txt": "e325759b843f99b28ee9b2312b3a60bb0f81c5c37bc625f8c1391609da661e86",
+        "benchmark/prompts/matching-v1/user.txt": "a757872ad8e633669f25548b322f8306b546400e6fbcb3e661217d7f244569d3"
+      },
+      "sha256": "ce8e5290a9d84df47a8624603c985ecbb6e37c8c63791fa3ad7f1318bce6f778"
+    }
+  },
+  "written_from_commit": "512d6fe16d17dd2d8c1f04530f47af9489dd1bb0"
+}
