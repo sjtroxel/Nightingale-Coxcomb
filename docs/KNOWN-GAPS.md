@@ -2,7 +2,22 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-14 ~8:30 AM (TAG DAY: LOCK WRITTEN; HIS COMMIT P)
+## START HERE — where things stand, 2026-12-14 ~9:00 AM (`eval-v1` TAGGED; HIS COMMIT R CLOSES PHASE 2.5)
+
+> **`eval-v1` exists and is checkable from outside.** The lock commit **P `948d16d`** (CI green, run `49310503326`);
+> the ruleset `eval tags` (`29484871`: no update, deletion or force push of `eval-*`, no bypass); the tag (object
+> `d3d1e09d` -> `948d16dc`); **Software Heritage snapshot `swh:1:snp:a8e0f151...`** (visit 14:42:27Z, the tag ->
+> `P`); the release (title `eval-v1`, empty body, his choice). The gate's dry runs from a worktree of the tag: four
+> arms accepted, five one-byte changes refused. Every value in `docs/phases/evidence/phase-2.5/tag-record.md`. **His
+> sign-off on `07` was a skim, recorded so.** **R is built, uncommitted:** the tag record, the DoD audit (IMPLEMENTATION
+> doc §13a: all 8 met; item 4 cost $0.57 against the $0.25 planned, inside line 7), `docs/freezing-explained.md` (a
+> four-question check, his answers pending), `ROADMAP.md`, version `0.2.5`. `make check` green. **Next: his commit R,
+> pushed, CI on R read; then Phase 3** (`official-runs`; scope doc approved 2026-12-06; its IMPLEMENTATION doc is
+> written and approved immediately before it is built). **The test set may now be sent, but only by the official
+> path.** **Calendar:** Phase 2.5 was planned for 12/14-12/20 and closes on 12/14; Phase 3 was planned for 12/21-12/27.
+> **Spent:** **$1.73 of $30** (line 1 $0.19, line 7 $0.57, line 0 $0.97); tag day called no model.
+
+## 2026-12-14 ~8:30 AM — tag day: lock written, his commit P (the START HERE block as it stood)
 
 > **Tag day (§11) is under way.** CI on C6 `512d6fe` green (run 49150909935). **Step 1 done ~8:14 AM:** `models-check`
 > (all three IDs `active`, none deprecated or retiring); Ollama's auto-update off (his, 12/13), `make doctor` 0.40.22;

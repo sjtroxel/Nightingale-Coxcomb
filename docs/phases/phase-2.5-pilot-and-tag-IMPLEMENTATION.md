@@ -518,21 +518,31 @@ back.
    lock, so both fixers now exclude it (`tests/test_precommit_config.py` lists it).
 3. **The lock commit `P`** (his): `lock.json` and the rewritten "no lock" tests; `make check` green; pushed; **CI green
    on `P`**, its run ID recorded.
+   **[done 2026-12-14 ~8:36 AM: `948d16d`, 7 files, `make check` green 2,738; CI run `49310503326` green. The
+   end-of-file fixer's crash on the read-only lock was found and fixed before the commit; `tag-record.md` §2.]**
 4. **The ruleset** (his, GitHub settings, Rules, New tag ruleset): `eval tags`, target `refs/tags/eval-*`; restrict
    updates, restrict deletions, block force pushes; no bypass list; **not** restrict creations (it would refuse the
    tag itself). Created before the tag. Read back with `gh api repos/{owner}/{repo}/rulesets/<id>`.
+   **[done 2026-12-14 8:38 AM: ruleset `29484871`, read back, every field as planned; `tag-record.md` §3.]**
 5. **The tag** (his): `git tag -a eval-v1 <P> -m "eval-v1: evaluation spec v1"`, then `git push origin eval-v1`.
+   **[done 2026-12-14 8:40 AM: tag object `d3d1e09d`, pointing to `P`; read back locally, by `ls-remote` and the API.]**
 6. **The archive** (his, one `curl` POST to Software Heritage's save endpoint, the exact command given on the day after
    reading the API's current page); Claude polls until `succeeded` and reads the snapshot: `refs/tags/eval-v1` must
    point to the tag object and through it to `P`.
+   **[done 2026-12-14 ~8:43 AM: request `2761242`, `succeeded`, visit `full` at 14:42:27Z; snapshot
+   `swh:1:snp:a8e0f151...`, `refs/tags/eval-v1` -> `d3d1e09d` -> `948d16dc`; `tag-record.md` §5.]**
 7. **The release** (his): on `eval-v1`; the title and notes are his words (Horizon Compact's was the tag name and an
    empty body).
+   **[done 2026-12-14 8:43 AM: title `eval-v1`, body empty, his choice; `tag-record.md` §6.]**
 8. **The dry runs against the tag**, from a worktree of `eval-v1` with its own environment (`uv sync --frozen`): all
    four arms accepted; then one byte changed in each of the spec, a prompt file, the test set, the settings and
    `instrument/parser.py`, each refused, undone before the next; each message kept verbatim.
+   **[done 2026-12-14 ~8:47 AM, by Claude: four arms accepted (210 calls each, lock `c1446de3...`), five one-byte
+   changes each refused, each file restored to its hash; `tag-record.md` §7. The worktree removed.]**
 9. **The record commit `R`** (his): `tag-record.md` (every value read back from git, the GitHub API and the Software
    Heritage API), the DoD audit, `ROADMAP.md`, START HERE, version `0.2.5`, `docs/freezing-explained.md`. `R` changes
    no frozen file.
+   **[built 2026-12-14 ~9 AM; his commit.]**
 
 **If something goes wrong on the day:** a tag on the wrong commit, before anything official has run, is deleted (his,
 after removing the ruleset) and remade, and the record says so. After the archive visit it cannot be quietly redone;
@@ -559,6 +569,19 @@ replies are kept and read by frozen code). With a short check.
 | 7 | No arm has seen a test patient | `runs-check`; a grep for `sigir-` across `benchmark/runs/` returning nothing; no line 2 row in the ledger |
 | 8 | `make check` and CI green; the explanation exists | CI on `R`; `docs/freezing-explained.md` |
 
+### 13a. The DoD audit, 2026-12-14 ~9:00 AM (tag day, before `R`)
+
+| # | Met? | The proof |
+|---|---|---|
+| 1 | **yes** | `benchmark/prices.toml` `date_read` 2026-12-10; `pilot.toml`; six run folders `benchmark/runs/dev/pilot-*`, 30 replies, all TREC; six line 1 ledger rows dated 2026-12-11 ($0.17 in all); cheapest first by `pilot-submit`'s order check |
+| 2 | **yes** | `pilot-summary.json`; effort `high`, `max_tokens` 6,000 and the extra Haiku runs confirmed by him (§14a, step 3); `planning/03` re-projected (C4 `50f30cd`) |
+| 3 | **yes** | `grep TBD docs/planning/07-EVAL-SPEC.md`: 0; `eval-v1.toml` read by `EvalSettings` in every dry run on tag day |
+| 4 | **yes, past its planned cap** | The test call, brief, raw reply and resolutions are in `evidence/phase-2.5/` (`review-brief.md`, `review/`, `review-resolutions.md`); all nine findings decided by him (2026-12-13 ~12:52 PM). **The review cost $0.57 against the $0.25 this phase planned for it**: the first reply came back empty (Gemini 4 takes no reasoning budget), and its continuation ran in two more steps, each capped and each his decision (§14a, step 5). Line 7's own cap, $1.00, held: $0.57 spent, $0.43 left for the pre-launch review |
+| 5 | **yes, his read as a skim** | `evidence/phase-2.5/tag-record.md`: his sign-off on `07` (~8:14 AM, after a skim, the full text not re-read, six decisions confirmed); the lock written, identical to its dry run; `eval-v1` on `P` with CI green (`49310503326`); ruleset `29484871`, archive snapshot `swh:1:snp:a8e0f151...`, release `481796607`; every value read back |
+| 6 | **yes** | §10.4's tests in `tests/test_gate.py` and `tests/test_lock.py` (CI green on `P`); tag day's dry runs from a worktree of the tag: four arms accepted, five one-byte changes refused (`tag-record.md` §7) |
+| 7 | **yes** | `grep -rl "sigir-" benchmark/runs/`: nothing; `runs-check`: 357 tracked records, none modified or deleted; no line 2 row in `docs/spend-ledger.csv` |
+| 8 | **yes, pending one read** | `make check` exit 0 before `R`; `docs/freezing-explained.md`, with a four-question check (his answers pending). **CI on `R` is read after his commit** |
+
 ## 14. Order of work
 
 | Step | What | Who | Commit |
@@ -569,7 +592,7 @@ replies are kept and read by frozen code). With a short check.
 | 3 **[done 2026-12-11 ~12:40 PM; §14a]** | `pilot-summary`; the rules' results; his confirmation (effort, extra runs); `eval-v1.toml`; `07` filled; `03` re-projected | Opus; him | C4 **[`50f30cd`, pushed 2026-12-12 ~1:49 AM, CI green]** |
 | 4 **[done 2026-12-13 ~9:55 AM: built (Sonnet), reviewed (Opus), three fixes at review; §14a]** | `run/lock.py`, `lock`, `lock-check`, the gate, the official dry run, the tag-checkout guard, `review.py`; tests | Sonnet; Opus reviews | C5 |
 | 5 **[done 2026-12-13 ~1:00 PM: three review steps, $0.57 on line 7; nine findings resolved, his decisions; `07` patched; §14a]** | The brief; the test call and the review (his terminal, his OpenRouter key); the resolutions; fixes | Opus; him | C6 |
-| 6 | Tag day (§11) | him; Opus reads back | P, R |
+| 6 **[done 2026-12-14 ~9:00 AM: §11 steps 1-8; `R` built; §13a]** | Tag day (§11) | him; Opus reads back | P **[`948d16d`, pushed, CI green]**, R |
 
 **Step 4 may be built while the pilot's Batches run** only in a separate worktree: the pilot's replies record whether
 the tree was clean, and they should. Otherwise it follows step 3. **The commits are his**, each after `make check`,
