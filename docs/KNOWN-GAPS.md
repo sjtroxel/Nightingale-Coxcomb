@@ -2,7 +2,43 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-14 ~9:00 AM (`eval-v1` TAGGED; HIS COMMIT R CLOSES PHASE 2.5)
+## START HERE — where things stand, 2026-12-15 ~10:40 AM (PHASE 3 CODE REVIEWED AND FIXED; HIS C2 NEXT)
+
+> **Phase 3's paid-path code is built (Opus, his call), reviewed by a second, separate Opus, and every finding
+> fixed** (his decisions ~10:09 AM: every fix, F2 (b), logged as the deviations log's entry 4). The review found no
+> way to send an official Batch past the gate, the scoring lock, the order check or the money checks. The biggest
+> fix (F1): each Batch now records its prices at submit, and the charge, the record checks and the scoring read
+> those, so a later price-file re-read can never turn `make check` red. The review, its brief, its mutation script
+> and the resolutions: `docs/phases/evidence/phase-3/`. Mutation rerun: 47 of 57 caught (26 before). `make check`
+> green, **2,824 passed**. **Next: his C2, pushed, CI read; then the rehearsal** (his terminal; `models-check` that
+> morning; about a cent on line 1), **`lock-scoring --write`, §13's checklist, C3, then the official runs.** No test
+> patient has been sent; nothing official exists. **Spent:** $1.73 of $30.
+
+## 2026-12-15 ~10:00 AM — Phase 3 code built, awaiting review (the START HERE block as it stood)
+
+> **Phase 3's paid-path code is built, uncommitted, and not yet reviewed.** Built by Opus in-session (his call ~9:28
+> AM, after objecting that he was not asked first; the IMPLEMENTATION doc §16a says so). **Next: a second, separate
+> Opus reviews it** (how, his choice), then his C2. Everything built and every departure from the doc:
+> `docs/phases/phase-3-official-runs-IMPLEMENTATION.md` §16b. `make check` green, **2,798 passed**. The assembly
+> reproduces GPT-4's 842 of 959 figure for figure on constructed replies. Found on real data (free, nothing sent):
+> a TREC note with a line break inside a sentence, fixed. **After C2:** the rehearsal (his terminal, about a cent on
+> line 1), `lock-scoring --write`, §13's checklist, C3, then the official runs. **No test patient has been sent;
+> nothing official exists.** **Spent:** $1.73 of $30. **Calendar:** about two weeks ahead of the calendar check.
+
+## 2026-12-15 ~9:10 AM — Phase 3 approved, step 0 done (the START HERE block as it stood)
+
+> **Phase 2.5 is closed:** his commit R `7c02632` is pushed and its CI is green (run `49314273176`); `eval-v1` stands
+> on `948d16d`. **Phase 3's IMPLEMENTATION doc is approved** (`docs/phases/phase-3-official-runs-IMPLEMENTATION.md`,
+> his ~9:02 AM, D1-D7 as recommended): Opus in two Batches of 105 (no top-up); the scoring assembly `assemble.py`
+> written now and frozen by `benchmark/lock-scoring.json` before the first official Batch (the tag holds no code that
+> reads a run folder); a rehearsal of the official path on 5 TREC calls first (about a cent); the probe as a raw
+> completion; the ledger may differ from `HEAD` by appended rows only; no cut forced. **Step 0 done:** the scope doc's
+> amendment block, `planning/05` §3.1 patched, **the deviations log created, `benchmark/deviations-eval-v1.md`**
+> (`07` is frozen; never edit it). **Next: steps 1-2, the code (Opus, this session), then his C2.** **No test patient
+> has been sent; nothing official exists.** His freezing-explained check answers: skipped by him (12/15).
+> **Spent:** $1.73 of $30. **Calendar:** about two weeks ahead of the calendar check (Phase 3's batches were week 4).
+
+## 2026-12-14 ~9:00 AM — `eval-v1` tagged; his commit R closes Phase 2.5 (the START HERE block as it stood)
 
 > **`eval-v1` exists and is checkable from outside.** The lock commit **P `948d16d`** (CI green, run `49310503326`);
 > the ruleset `eval tags` (`29484871`: no update, deletion or force push of `eval-*`, no bypass); the tag (object

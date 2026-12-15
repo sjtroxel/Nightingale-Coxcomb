@@ -59,20 +59,36 @@ from datetime import date
 from functools import partial
 from getpass import getpass as _hidden_input
 from pathlib import Path
+from typing import Any
 
-from nightingale_coxcomb import ledger
+from nightingale_coxcomb import assemble, ledger
+from nightingale_coxcomb.instrument import memorization
 from nightingale_coxcomb.instrument import request_builder as rb
 from nightingale_coxcomb.instrument.request_body import anthropic_body, ollama_body
 from nightingale_coxcomb.instrument.sentences import NumberedNote, load_splitter, number_trec_note
-from nightingale_coxcomb.run import backends, bakeoff, gate, pilot, spend, store, truncation
+from nightingale_coxcomb.run import (
+    backends,
+    bakeoff,
+    gate,
+    lock_scoring,
+    pilot,
+    probe,
+    record_checks,
+    spend,
+    store,
+    truncation,
+)
 from nightingale_coxcomb.run import count_tokens as counting
 from nightingale_coxcomb.run import eval_settings as official_settings
 from nightingale_coxcomb.run import lock as locking
+from nightingale_coxcomb.run import official as official_runs
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run.records import (
     SETTINGS,
     AnthropicSettings,
     Backend,
+    BatchPrices,
+    BatchRecord,
     CollectedRecord,
     GitState,
     NotAnAnswer,
@@ -84,6 +100,7 @@ from nightingale_coxcomb.run.records import (
     load,
     load_settings,
     manifest_inputs,
+    utc_now,
 )
 
 EXIT_OK = 0
@@ -258,6 +275,11 @@ class Runner:
     test_set_path: Path = counting.TEST_SET_PATH
     token_counts_out: Path = counting.COUNTS_PATH
     sleep: Callable[[float], None] = time.sleep
+    # Phase 3: where the official runs live, read relative to ``root`` (a test points both at tmp_path).
+    official_base: Path = official_runs.OFFICIAL_RUNS
+    evidence: Path = Path("docs/phases/evidence/phase-3")
+    utc: Callable[[], str] = utc_now
+    clock: Callable[[], float] = time.monotonic
 
     # --- shared pieces ---
 
@@ -683,7 +705,7 @@ class Runner:
         return EXIT_OK
 
     def _charge_collected_batches(
-        self, directory: Path, run_id: str, prices: pricing.PriceFile
+        self, directory: Path, run_id: str, prices: pricing.PriceFile, line: str = spend.LINE
     ) -> None:
         """Charge every collected Batch of this run that the ledger does not yet name, once each, from
         every one of its succeeded replies (the ones an interrupted collect wrote included).
@@ -698,20 +720,26 @@ class Runner:
             records: list[ReplyRecord] = [
                 store.read_reply(directory, request_id) for request_id in collected.succeeded
             ]
+            # Phase 3 (the second review's F1): a Batch that recorded its prices is charged at those.
+            submitted = load(BatchRecord, (directory / f"batch-{collected.n}.json").read_bytes())
+            charged_at = prices if submitted.prices is None else submitted.prices.as_price_file()
             try:
                 row = spend.record_charge(
                     ledger_path=self.ledger_path,
                     today=self.today(),
                     records=records,
-                    prices=prices,
+                    prices=charged_at,
                     run_id=run_id,
                     batch_id=collected.batch_id,
+                    line=line,
                 )
             except spend.UnreadableUsage as error:
                 problems.append(error)
                 continue
             if row is not None:
-                self.say(f"ledger: charged ${row.amount} to line 1 for batch {collected.batch_id}")
+                self.say(
+                    f"ledger: charged ${row.amount} to line {line} for batch {collected.batch_id}"
+                )
         if problems:
             raise problems[0]
 
@@ -923,6 +951,18 @@ class Runner:
             return EXIT_FAILED
         count = len(lock.files) + len(lock.sets.prompt.files) + len(lock.sets.instrument.files)
         self.say(f"lock-check: {count} frozen files match {locking.LOCK}")
+        # Phase 3 (D2): the scoring lock, once written, is checked the same way (its bytes against the tree;
+        # whether it is committed is the gate's question, so `make check` passes between write and commit).
+        scoring_path = lock_scoring.current(self.root)
+        if scoring_path is not None:
+            scoring = lock_scoring.load(self.root / scoring_path)
+            found = lock_scoring.differences(self.root, scoring)
+            for line in found:
+                self.say(f"lock-check: {line}")
+            if found:
+                self.say(f"lock-check FAILED: {len(found)} differences from {scoring_path}")
+                return EXIT_FAILED
+            self.say(f"lock-check: {len(scoring.files)} scoring file(s) match {scoring_path}")
         return EXIT_OK
 
     def official(self, arm: str, dry_run: bool) -> int:
@@ -934,12 +974,7 @@ class Runner:
         lock_sha256 = gate.check_official(
             arm, root=self.root, reader=partial(backends.read_identity, self.http)
         )
-        calls, test_sha256 = counting.read_test_calls(self.root / counting.TEST_SET_PATH)
-        locked, _ = locking.load(self.root / locking.LOCK)
-        if test_sha256 != locked.files[locking.TEST_SET]:
-            raise gate.GateClosed(
-                "official refused: the test set's bytes that were read are not the ones the lock names"
-            )
+        calls = self._official_calls()
         settings = gate.request_settings(
             arm, official_settings.load_eval_settings(self.root / locking.SETTINGS)
         )
@@ -971,6 +1006,461 @@ class Runner:
         self.say(f"  test calls built and checked: {len(built)}")
         self.say("dry run: nothing sent")
         return EXIT_OK
+
+    # --- Phase 3: the official runs (IMPLEMENTATION doc §6-§11) ---
+
+    def _official_calls(self) -> list[rb.MatchingCall]:
+        """The 210 test calls, in the file's order, through the one reader of the test set's file; the bytes
+        read must be the ones the lock names."""
+        calls, test_sha256 = counting.read_test_calls(self.root / counting.TEST_SET_PATH)
+        locked, _ = locking.load(self.root / locking.LOCK)
+        if test_sha256 != locked.files[locking.TEST_SET]:
+            raise gate.GateClosed(
+                "official refused: the test set's bytes that were read are not the ones the lock names"
+            )
+        return calls
+
+    def _rehearsal_calls(self) -> list[rb.MatchingCall]:
+        """The rehearsal's calls: the pilot's 5 TREC calls, built by the existing builder, in file order."""
+        _, chosen = self._pilot_file(None)
+        pairs: list[Pair] = []
+        for request_id in chosen.calls:
+            patient, nct, _ = request_id.split("__")
+            if (patient, nct) not in pairs:
+                pairs.append((patient, nct))
+        built = {call.request_id: call for call in self.build_calls(pairs)}
+        missing = [request_id for request_id in chosen.calls if request_id not in built]
+        if missing:
+            raise SetupError(f"the builder did not make these rehearsal calls: {missing}")
+        return [built[request_id] for request_id in chosen.calls]
+
+    def _eval_settings(self) -> official_settings.EvalSettings:
+        return official_settings.load_eval_settings(self.root / locking.SETTINGS)
+
+    def _official_folder(self, spec: official_runs.RunSpec) -> Path:
+        return (self.runs_base if spec.rehearsal else self.root / self.official_base) / spec.run_id
+
+    def _official_context(
+        self, spec: official_runs.RunSpec, calls: Sequence[rb.MatchingCall], lock_sha256: str
+    ) -> backends.Context:
+        """The run's context: both settings sections from the gate's ``request_settings``, the lock's hash,
+        and the official guard (an official run) or the TREC guard (the rehearsal)."""
+        settings = self._eval_settings()
+        claude_arm = spec.arm if spec.arm != "base" else "haiku"  # Settings needs both sections
+        anthropic = gate.request_settings(claude_arm, settings)
+        local = gate.request_settings("base", settings)
+        assert isinstance(anthropic, AnthropicSettings) and isinstance(local, OllamaSettings)
+        if spec.rehearsal:
+            return backends.Context(
+                directory=self._official_folder(spec),
+                settings=Settings(anthropic=anthropic, ollama=local),
+                trec_ids=self.trec_ids(),
+                git=self.git(),
+                inputs=self.inputs(),
+                lock_sha256=lock_sha256,
+                say=self.say,
+            )
+        locked, _ = locking.load(self.root / locking.LOCK)
+        return backends.Context(
+            directory=self._official_folder(spec),
+            settings=Settings(anthropic=anthropic, ollama=local),
+            trec_ids=frozenset(),
+            git=self.git(),
+            inputs={locking.TEST_SET: locked.files[locking.TEST_SET]},
+            lock_sha256=lock_sha256,
+            official_ids=frozenset(call.request_id for call in calls),
+            say=self.say,
+        )
+
+    def _official_open(
+        self, spec: official_runs.RunSpec
+    ) -> tuple[str, list[rb.MatchingCall], backends.Context]:
+        """The gate for the run's arm, the scoring lock (official runs only), the run's calls, its context.
+        Everything here is read before any key is asked for."""
+        lock_sha256 = gate.check_official(
+            spec.arm, root=self.root, reader=partial(backends.read_identity, self.http)
+        )
+        if spec.rehearsal:
+            calls = self._rehearsal_calls()
+            ready = not lock_scoring.check(self.root)
+            self.say(
+                f"rehearsal: the scoring lock is {'in place' if ready else 'not written yet'} "
+                "(an official run requires it; the rehearsal does not)"
+            )
+        else:
+            gate.check_scoring_lock(self.root)
+            calls = self._official_calls()
+            backends.check_official_calls(calls, [call.request_id for call in calls])
+        ctx = self._official_context(spec, calls, lock_sha256)
+        backends.check_calls(calls, ctx)
+        return lock_sha256, calls, ctx
+
+    def _order_inputs(
+        self, spec: official_runs.RunSpec, ids: Sequence[str]
+    ) -> tuple[
+        tuple[tuple[str, int], ...], dict[tuple[str, int], tuple[str, ...]], dict[str, Path]
+    ]:
+        order = official_runs.REHEARSAL_ORDER if spec.rehearsal else official_runs.CLAUDE_ORDER
+        ids_of = {
+            (run_id, part): official_runs.part_ids(official_runs.SPECS[run_id], part, ids)
+            for run_id, part in order
+        }
+        folder_of = {
+            run_id: self._official_folder(official_runs.SPECS[run_id]) for run_id, _ in order
+        }
+        return order, ids_of, folder_of
+
+    def official_submit(self, run_id: str, part: int | None) -> int:
+        """One official (or rehearsal) Batch: the gate, the scoring lock, the order, then the spend checks."""
+        spend.refuse_key_in_environment(self.environ)
+        spec = official_runs.spec_for(run_id, "batch")
+        part = official_runs.check_part(spec, part)
+        _, calls, ctx = self._official_open(spec)
+        ids = [call.request_id for call in calls]
+        order, ids_of, folder_of = self._order_inputs(spec, ids)
+        rows = ledger.read_rows(self.ledger_path)
+        official_runs.refuse_out_of_order(
+            run_id, part, order=order, ids_of=ids_of, folder_of=folder_of, rows=rows
+        )
+        prices = pricing.load_prices(self.prices_path, today=self.today())
+        wanted = set(ids_of[(run_id, part)])
+        part_calls = [call for call in calls if call.request_id in wanted]
+        backends.precheck_resume(ctx, "anthropic-batch", part_calls)
+        spend.refuse_rows_after_today(rows, self.today())
+        directory = ctx.directory
+        # The second review's F9, F10 and F3, all before the key.
+        official_runs.refuse_without_todays_models_check(
+            self.root / self.evidence, self.today(), CLAUDE_MODEL_IDS
+        )
+        official_runs.refuse_after_a_rejection(directory)
+        official_runs.refuse_uncharged(directory, rows)
+        done = store.saved_replies(directory) if directory.is_dir() else set()
+        pending = [call for call in part_calls if call.request_id not in done]
+        if not pending:
+            self.say(
+                f"nothing to send: every call of {run_id} part {part} has a record. Nothing spent"
+            )
+            return EXIT_OK
+        if directory.is_dir() and (open_ones := backends.open_batches(directory)):
+            raise backends.OpenBatch(
+                backends.open_batch_message(open_ones[0], f"official-collect --run {run_id}")
+            )
+        settings = ctx.settings.anthropic
+        line, projected = spend.LINE, None
+        if not spec.rehearsal:
+            per_call = official_runs.pilot_cost_per_call(
+                self.root / self.pilot_summary_out, spec.arm, settings.effort
+            )
+            line, projected = spend.OFFICIAL_LINE, spend.projection(per_call, len(pending))
+        client = self._client()
+        counted = self._count_official(client, pending, settings)
+        spend.authorize(
+            counted=counted,
+            model=settings.model,
+            mode="batch",
+            prices=prices,
+            ledger_path=self.ledger_path,
+            today=self.today(),
+            ask=self.ask,
+            say=self.say,
+            label=f"official-submit run {run_id} part {part}",
+            line=line,
+            projected=projected,
+        )
+        directory.mkdir(parents=True, exist_ok=True)
+        record = backends.batch_submit(
+            client,
+            part_calls,
+            ctx,
+            collect_command=f"official-collect --run {run_id}",
+            prices=BatchPrices(
+                model=settings.model,
+                date_read=prices.date_read.isoformat(),
+                source_url=prices.source_url,
+                prices=prices.for_model(settings.model),
+            ),
+        )
+        if record is not None:
+            self.say(
+                f"official-submit {run_id} part {part}: {record.batch_id}, {len(record.request_ids)} "
+                f"requests, at commit {ctx.git.commit[:12]}. Collect it with "
+                f"`official-collect --run {run_id}`; make no commit until it is collected"
+            )
+        return EXIT_OK
+
+    def _count_official(
+        self,
+        client: backends.Client,
+        pending: Sequence[rb.MatchingCall],
+        settings: AnthropicSettings,
+    ) -> list[spend.Counted]:
+        """Every pending request's input, counted live by the free endpoint (smaller choice 4), one at a time,
+        ``counting.PAUSE_SECONDS`` apart; a failed count (free) is tried again up to 3 times, after the
+        backends' waits, then refused. The saved Phase 2 count for the same requests is printed beside."""
+        self.say(
+            f"counting {len(pending)} requests' input tokens (free; about {len(pending) // 2} s)"
+        )
+        counted: list[spend.Counted] = []
+        for index, call in enumerate(pending):
+            body = anthropic_body(
+                call, model=settings.model, effort=settings.effort, max_tokens=settings.max_tokens
+            )
+            for attempt in range(backends.MAX_ATTEMPTS):
+                try:
+                    tokens = backends.count_input_tokens(client, body)
+                    break
+                except backends.CountFailed:
+                    if attempt == backends.MAX_ATTEMPTS - 1:
+                        raise
+                    self.sleep(backends.BACKOFF_SECONDS[attempt])
+            counted.append(spend.Counted(call.request_id, tokens, settings.max_tokens))
+            if index + 1 < len(pending):
+                self.sleep(counting.PAUSE_SECONDS)
+        live = sum(c.input_tokens for c in counted)
+        saved = self._saved_count(settings.model, [c.request_id for c in counted])
+        note = "no saved count" if saved is None else f"the saved Phase 2 count is {saved:,}"
+        self.say(f"counted {live:,} input tokens over {len(counted)} requests; {note}")
+        return counted
+
+    def _saved_count(self, model: str, ids: Sequence[str]) -> int | None:
+        """The Phase 2 count of the same requests (``token-counts.json``), or None if it lacks any of them."""
+        try:
+            document = json.loads((self.root / self.token_counts_out).read_text(encoding="utf-8"))
+            saved = document["models"][model]["counts"]
+            return sum(int(saved[request_id]) for request_id in ids)
+        except (OSError, ValueError, KeyError, TypeError):
+            return None
+
+    def official_collect(self, run_id: str) -> int:
+        """Collect a run's open Batch: the gate again, HEAD unmoved since submit, then the charge."""
+        spend.refuse_key_in_environment(self.environ)
+        spec = official_runs.spec_for(run_id, "batch")
+        _, calls, ctx = self._official_open(spec)
+        directory = ctx.directory
+        if not directory.is_dir():
+            self.say(f"no run folder for {run_id}: nothing to collect")
+            return EXIT_OK
+        official_runs.refuse_moved_head(directory, ctx.git.commit)
+        prices = pricing.load_prices(self.prices_path, today=self.today())
+        spend.refuse_rows_after_today(ledger.read_rows(self.ledger_path), self.today())
+        client = self._client()
+        line = spend.LINE if spec.rehearsal else spend.OFFICIAL_LINE
+        try:
+            backends.batch_collect(client, calls, ctx)
+        finally:
+            self._charge_collected_batches(directory, run_id, prices, line)
+        return EXIT_OK
+
+    def official_local(self, run_id: str) -> int:
+        """The base arm (or its rehearsal) on the laptop: the gate (Ollama's version and digest read live)."""
+        spec = official_runs.spec_for(run_id, "local")
+        _, calls, ctx = self._official_open(spec)
+        ctx.directory.mkdir(parents=True, exist_ok=True)
+        summary = backends.run_ollama(self.http, calls, ctx)
+        self.say(
+            f"official-local {run_id}: sent {summary.sent}, skipped {summary.skipped} (already saved), "
+            f"no reply {summary.no_reply}"
+        )
+        return EXIT_OK
+
+    def _notes(self, calls: Sequence[rb.MatchingCall]) -> dict[str, tuple[str, ...]]:
+        users: dict[str, list[str]] = {}
+        for call in calls:
+            users.setdefault(call.patient_id, []).append(call.user)
+        prompts = self.root / assemble.PROMPT_DIR
+        return assemble.notes_from_prompts(
+            users,
+            (prompts / "user.txt").read_text(encoding="utf-8"),
+            (prompts / "consent.txt").read_text(encoding="utf-8"),
+        )
+
+    def _probe_patients(
+        self, spec: official_runs.RunSpec, notes: Mapping[str, tuple[str, ...]]
+    ) -> tuple[str, ...]:
+        """The official probe samples 10 of the 53 by the frozen rule; the rehearsal takes all its 5."""
+        if spec.rehearsal:
+            return tuple(sorted(notes))
+        return memorization.probe_patients(sorted(notes))
+
+    def official_probe(self, run_id: str) -> int:
+        """The memorization probe (§8), after the base arm's run is complete."""
+        spec = official_runs.spec_for(run_id, "probe")
+        lock_sha256, calls, ctx = self._official_open(spec)
+        base = official_runs.SPECS["rehearsal-base" if spec.rehearsal else "eval-v1-base"]
+        base_folder = self._official_folder(base)
+        have = store.saved_replies(base_folder) if base_folder.is_dir() else set()
+        lacking = [call.request_id for call in calls if call.request_id not in have]
+        if lacking:
+            raise official_runs.OfficialError(
+                f"{run_id} runs after {base.run_id} is complete, and {len(lacking)} of its calls have no "
+                "record. Nothing was sent"
+            )
+        notes = self._notes(calls)
+        patients = self._probe_patients(spec, notes)
+        context = probe.ProbeContext(
+            directory=ctx.directory,
+            settings=ctx.settings.ollama,
+            git=ctx.git,
+            lock_sha256=lock_sha256,
+            utc=self.utc,
+            clock=self.clock,
+            say=self.say,
+        )
+        summary = probe.run_probe(self.http, context, notes, patients)
+        self.say(
+            f"official-probe {run_id}: sent {summary.sent}, skipped {summary.skipped}, no reply "
+            f"{summary.no_reply}; not probeable (by the frozen rule): {list(summary.unprobeable)}"
+        )
+        return EXIT_OK
+
+    def official_status(self, run_id: str) -> int:
+        """Counts only, never a label or a score. Free: no key, nothing sent, no gate."""
+        spec = official_runs.SPECS.get(run_id)
+        if spec is None:
+            raise official_runs.OfficialError(f"{run_id!r} is not one of the fixed runs")
+        folder = self._official_folder(spec)
+        if spec.kind == "probe":
+            replies = sorted(folder.glob("*.probe-reply.json")) if folder.is_dir() else []
+            attempts = list(folder.glob("*.probe-attempt-*.json")) if folder.is_dir() else []
+            self.say(f"{run_id}: {len(replies)} probe records; {len(attempts)} failed attempts")
+            return EXIT_OK
+        calls = self._rehearsal_calls() if spec.rehearsal else self._official_calls()
+        for line in official_runs.status_lines(official_runs.status(folder, calls)):
+            self.say(line)
+        return EXIT_OK
+
+    def lock_scoring(self, write: bool) -> int:
+        """Print the scoring lock (D2); with ``write``, write the next one once."""
+        if write:
+            path, scoring = lock_scoring.write(self.root)
+            self.say(f"lock-scoring: wrote {path}")
+        else:
+            scoring = lock_scoring.compute(self.root)
+            path = None
+        for name, digest in sorted(scoring.files.items()):
+            self.say(f"  {digest}  {name}")
+        self.say(f"  lock.json {scoring.lock_sha256}; from commit {scoring.written_from_commit}")
+        if path is None:
+            self.say("lock-scoring: nothing written")
+        return EXIT_OK
+
+    def _probeable(self, calls: Sequence[rb.MatchingCall]) -> list[str]:
+        notes = self._notes(calls)
+        prompts, _ = probe.first_halves(notes, memorization.probe_patients(sorted(notes)))
+        return list(prompts)
+
+    def record_checks(self, write: bool) -> int:
+        """The record checks (§11): counts, IDs, hashes and dates; never a label or a score."""
+        calls = self._official_calls()
+        settings = self._eval_settings()
+        inputs = record_checks.default_inputs(
+            self.root,
+            lambda arm: gate.request_settings(arm, settings),
+            [call.request_id for call in calls],
+            self._probeable(calls),
+            pricing.load_prices(self.prices_path, today=self.today()),
+        )
+        checks = record_checks.run_checks(inputs)
+        text = "\n".join(record_checks.lines(checks)) + "\n"
+        for line in text.splitlines():
+            self.say(line)
+        failed = [check.name for check in checks if not check.passed]
+        if write:
+            out = self.root / self.evidence / "record-checks.md"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            store.write_once(out, ("# Phase 3: the record checks\n\n" + text).encode("utf-8"))
+            self.say(f"record-checks: wrote {out}")
+        if failed:
+            self.say(f"record-checks FAILED: {', '.join(failed)}")
+            return EXIT_FAILED
+        self.say("record-checks: every check passed")
+        return EXIT_OK
+
+    def reveal(self) -> int:
+        """The scoring, once (§10.5): ``check_scoring``; **the record checks, every one passing** (the second
+        review's F6); then the assembly writes both results files."""
+        gate.check_scoring(root=self.root)
+        if self.record_checks(write=False) != EXIT_OK:
+            raise official_runs.OfficialError(
+                "the reveal is refused: a record check failed (above). Nothing was scored"
+            )
+        paths = assemble.Paths(
+            **{
+                name: self.root / value
+                for name, value in vars(assemble.Paths()).items()
+                if name != "instrument_dir"
+            }
+        )
+        assemble.run_write(paths)
+        lines = summary_lines(json.loads(paths.results.read_text(encoding="utf-8")))
+        out = self.root / self.evidence / "summary.md"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        store.write_once(
+            out, ("# Phase 3: the official results\n\n" + "\n".join(lines) + "\n").encode()
+        )
+        for line in lines:
+            self.say(line)
+        self.say(f"reveal: wrote {paths.results}, {paths.extras} and {out}")
+        return EXIT_OK
+
+
+# --- the reveal's summary (§10.5): what he reads first ----------------------------
+
+SUMMARY_ORDER = ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5", "open-base", "gpt-4")
+
+
+def _pct(value: object) -> str:
+    return "none" if not isinstance(value, int | float) else f"{100 * value:.1f}"
+
+
+def summary_lines(results: Mapping[str, Any]) -> list[str]:
+    """The summary table, read from the written results JSON: per arm, accuracy over N with its interval and
+    count, the cut-off rate, cost per 1,000 judgments at the Batch price, and time; the floor; P1 and P3 with
+    their wording. Markdown, for ``docs/phases/evidence/phase-3/summary.md``."""
+    out = [
+        f"N = {results['n']} judgments; the floor (constant per type) "
+        f"{results['floor']['count']} of {results['floor']['of']} = {_pct(results['floor']['value'])}%",
+        "",
+        "| Arm | Accuracy over N (%) | 95% interval | Count | Cut off (%) | $ per 1,000 (Batch) | Time |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for result_id in SUMMARY_ORDER:
+        arm = results["results"].get(result_id)
+        if arm is None:
+            continue
+        accuracy = arm["figures"]["accuracy"]
+        band = accuracy["interval"]
+        interval_text = "none" if band is None else f"{_pct(band['low'])} to {_pct(band['high'])}"
+        cut = arm["figures"]["rates"]["cut off"]["value"]
+        cost = "-" if arm["cost"] is None else arm["cost"]["batch"]["per_1000"]
+        time = arm["time"]
+        when = (
+            "-"
+            if time is None
+            else f"{time['per_call_seconds']:.1f} s a call"
+            if time["kind"] == "local"
+            else ", ".join(f"{seconds:.0f} s" for seconds in time["batch_seconds"])
+        )
+        out.append(
+            f"| {result_id} | {_pct(accuracy['value'])} | {interval_text} | "
+            f"{accuracy['count']} of {accuracy['of']} | {_pct(cut)} | {cost} | {when} |"
+        )
+    out.append("")
+    for primary in results["comparisons"]["primaries"]:
+        result = primary["result"]
+        if result is None:
+            out.append(
+                f"- **{primary['name']}** ({primary['a']} vs {primary['b']}): not run in this phase"
+            )
+            continue
+        difference = result["comparison"]["difference"]
+        band = difference["interval"]
+        interval_text = "none" if band is None else f"{_pct(band['low'])} to {_pct(band['high'])}"
+        out.append(
+            f"- **{primary['name']}** ({primary['a']} minus {primary['b']}): "
+            f"{_pct(difference['value'])} points, 98.3% interval {interval_text}: {result['wording']}"
+        )
+    return out
 
 
 # --- the command that existed before step 7 ------------------------------------
@@ -1088,6 +1578,10 @@ def exit_code_for(error: BaseException, err: Callable[[str], None]) -> int | Non
         | official_settings.EvalSettingsError
         | locking.LockError
         | counting.CountTokensError
+        | official_runs.OfficialError
+        | lock_scoring.LockScoringError
+        | probe.ProbeError
+        | assemble.AssembleError
         | SetupError,
     ):
         err(f"REFUSED: {error}\nNothing was sent.{_also(error)}")
@@ -1167,8 +1661,14 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
         metavar=("LIBRARY_ID", "EXPORTED_ID"),
         help="the export's check (§8.1 step 5): two of the runs, compared",
     )
-    commands.add_parser(
+    models = commands.add_parser(
         "models-check", help="models.retrieve for the three Claude IDs (needs the key)"
+    )
+    models.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="where the record goes (default: the settings' [inputs])",
     )
     commands.add_parser(
         "count-tokens",
@@ -1215,8 +1715,29 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
     commands.add_parser(
         "lock-check", help="The frozen files against the lock (free; in make check)"
     )
+    for name, text in (
+        ("official-submit", "One official Batch, in the fixed order (PAID; his terminal)"),
+        ("official-collect", "Collect an official Batch and record its charge (needs the key)"),
+    ):
+        command = commands.add_parser(name, help=text)
+        command.add_argument("--run", required=True, help="a run ID of the fixed set (§4)")
+        if name == "official-submit":
+            command.add_argument(
+                "--part", type=int, default=None, help="1 or 2, for a run in parts"
+            )
+    for name, text in (
+        ("official-local", "The base arm on the laptop (free; the gate reads Ollama live)"),
+        ("official-probe", "The memorization probe, after the base arm (free)"),
+        ("official-status", "What a run folder holds, as counts; never a score (free)"),
+    ):
+        commands.add_parser(name, help=text).add_argument("--run", required=True)
+    scoring = commands.add_parser("lock-scoring", help="The scoring lock (free)")
+    scoring.add_argument("--write", action="store_true", help="write the next scoring lock, once")
+    checks = commands.add_parser("record-checks", help="The record checks (free; never a score)")
+    checks.add_argument("--write", action="store_true", help="write the evidence file, once")
+    commands.add_parser("reveal", help="Score the official runs, once (free)")
     official = commands.add_parser(
-        "official", help="The official arms: only --dry-run in this phase"
+        "official", help="The official arms' dry run: the gate and the 210 calls; sends nothing"
     )
     official.add_argument("--arm", required=True, choices=list(gate.ARMS))
     official.add_argument(
@@ -1274,7 +1795,25 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
         if args.command == "bakeoff-summary":
             return runner.bakeoff_summary(args.runs, args.compare)
         if args.command == "models-check":
+            if args.out is not None:
+                runner.models_check_out = args.out
             return runner.models_check()
+        if args.command == "official-submit":
+            return runner.official_submit(args.run, args.part)
+        if args.command == "official-collect":
+            return runner.official_collect(args.run)
+        if args.command == "official-local":
+            return runner.official_local(args.run)
+        if args.command == "official-probe":
+            return runner.official_probe(args.run)
+        if args.command == "official-status":
+            return runner.official_status(args.run)
+        if args.command == "lock-scoring":
+            return runner.lock_scoring(args.write)
+        if args.command == "record-checks":
+            return runner.record_checks(args.write)
+        if args.command == "reveal":
+            return runner.reveal()
         if args.command == "count-tokens":
             return runner.count_tokens()
         if args.command == "standard":

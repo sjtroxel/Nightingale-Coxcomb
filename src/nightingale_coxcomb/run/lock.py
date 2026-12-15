@@ -215,6 +215,26 @@ def git(root: Path, *args: str) -> str:
     return done.stdout
 
 
+def bytes_at(root: Path, commit: str, name: str) -> bytes | None:
+    """``name``'s bytes at ``commit``, or None if that commit does not hold it (or git cannot run)."""
+    try:
+        done = subprocess.run(
+            ["git", "show", f"{commit}:{name}"],
+            cwd=root,
+            capture_output=True,
+            timeout=120,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout if done.returncode == 0 else None
+
+
+def head_bytes(root: Path, name: str) -> bytes | None:
+    """``name``'s bytes as ``HEAD`` holds them, or None if ``HEAD`` does not hold it."""
+    return bytes_at(root, "HEAD", name)
+
+
 def head_commit(root: Path) -> str:
     return git(root, "rev-parse", "HEAD").strip()
 

@@ -1,0 +1,61 @@
+# Deviations from `eval-v1`
+
+The deviations log `planning/07` §14 requires: every change, after the tag, to how the official runs are sent, stored or
+scored, with its date, what changed, why, and **its effect on the runs**. Newest last. Published with the methods.
+
+**Why this file exists, and why it is not in `07`:** `07` §14 says the log goes "in a deviations section at the end of
+this file", but `docs/planning/07-EVAL-SPEC.md` is one of the files `benchmark/lock.json` hashes. Appending to it would
+change its hash, fail `make lock-check`, and close the official gate for every arm. So the log is this file, beside the
+lock it qualifies, and `07` is never edited again. This file is not frozen: it is an append-only record.
+
+A run-code fix is made only for an infrastructure fault, never because of what a model answered. A change to any file
+`lock.json` hashes is not a deviation: it is `eval-v2`.
+
+---
+
+## 1. 2026-12-15 — the deviations log lives here, not at the end of `07`
+
+- **What:** this file, `benchmark/deviations-eval-v1.md`.
+- **Why:** above. Found writing the Phase 3 IMPLEMENTATION doc (its finding 2); his approval 2026-12-15 ~9:02 AM.
+- **Effect on the runs:** none. No official run existed when it was made.
+
+## 2. 2026-12-15 — official scoring runs from a commit matching two locks, not from a checkout of the tag
+
+- **What:** `07` §14 says "the official scoring runs only from a checkout of the tag". The tag (`eval-v1`, commit
+  `948d16d`) holds every piece of the analysis (`instrument/`: the parser, the alignment applier, the scorer, the
+  analysis, the comparisons, cost and time, the probe's match rule, the results writer), but **nothing that reads a run
+  folder and joins those pieces**: `results_bytes` is called by nothing at the tag, and `score.py` scores only GPT-4's
+  saved answers. That joining code, `src/nightingale_coxcomb/assemble.py`, is written in Phase 3. It is proved on
+  GPT-4's saved answers end to end (it must reproduce 842 of 959) and **frozen by its own hash in
+  `benchmark/lock-scoring.json` before the first official Batch**; every official command and the scoring refuse
+  unless both `lock.json` and `lock-scoring.json` match. The scoring therefore runs from a commit whose frozen files
+  match both, not from the tag.
+- **Why:** the tag cannot run what it does not contain. Frozen before any official reply exists, the assembly is in
+  the position the instrument was in at the tag. Phase 3 IMPLEMENTATION doc finding 1, D2 (a); his decision
+  2026-12-15 ~9:02 AM.
+- **Effect on the runs:** none. No official run existed when it was decided. `lock-scoring.json`'s commit and date
+  are recorded here when it is written.
+
+## 3. 2026-12-15 — the extra Haiku runs' spread, defined
+
+- **What:** `07` §9 says the five Haiku runs measure Haiku's run-to-run spread, and does not define the figure. It is:
+  each run's accuracy over N with its 95% interval (the frozen `analyse`); the range (largest less smallest accuracy
+  over N); and the share of the N judgments on which all five runs agree (all correct or all wrong), with its count.
+  Descriptive; no comparison uses it; the official Haiku figures everywhere else are run 1's.
+- **Why:** a figure defined after the runs could be chosen by them. Phase 3 IMPLEMENTATION doc finding 6, D4 (a); his
+  decision 2026-12-15 ~9:02 AM. Written by `assemble.py` into `benchmark/results/eval-v1-extras.json` and frozen with it.
+- **Effect on the runs:** none. Defined before any official run.
+
+## 4. 2026-12-15 — a reply from another model is "no reply" at once, without §6.2's retries
+
+- **What:** `07` §5 ("Fallbacks") calls a reply whose answering model is not the one requested "an error, not an
+  answer"; §6.2 retries an error that is not an answer up to 3 times before the call is "no reply". In the official
+  runs, such a reply is **kept, never resent, and scored "no reply" the first time** (`assemble.py` rule 2;
+  `run/backends.py` lets the run go on). It was billed, so its cost is counted in the arm's cost; its tokens are
+  left out of the arm's token figures. A probe reply from another model is not counted (`assemble.py` rule 6).
+- **Why:** it has never happened (every one of the skeleton's and the pilot's 32 Claude replies answered as
+  requested, and no request carries `fallbacks`), and resending it would put new code into the collect-and-charge
+  path, the most sensitive code in the project, for an event not expected. Found by the second Opus's review (its
+  F2, which called option (a), resending, the literal reading of `07`); his decision 2026-12-15 ~10:09 AM: **(b)**,
+  keep the rule and log it here, before any official run.
+- **Effect on the runs:** none. Decided before any official run; the record checks name every such reply.

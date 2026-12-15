@@ -1,0 +1,220 @@
+"""Throwaway mutation harness for the Phase 3 steps 1-2 review. Each mutation: patch one exact string (must
+occur once), run the test files, restore the original bytes, verify they are restored. Prints CAUGHT or
+SURVIVED per mutation. Never leaves a file changed: the original bytes are restored in a finally block."""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "src/nightingale_coxcomb"
+TESTS = [
+    "tests/test_official.py",
+    "tests/test_assemble.py",
+    "tests/test_probe.py",
+    "tests/test_record_checks.py",
+    "tests/test_spend.py",
+    "tests/test_gate.py",
+    "tests/test_backends_batch.py",
+    "tests/test_backends_ollama.py",
+    "tests/test_lock.py",
+    "tests/test_cli.py",
+    "tests/test_records.py",
+    "tests/test_run_resume.py",
+    "tests/test_architecture.py",
+]
+
+M = [
+    # (id, file, old, new)
+    ("official: uncharged earlier Batch allowed", "run/official.py",
+     "    if uncharged:\n        return f\"its collected Batch",
+     "    if False:\n        return f\"its collected Batch"),
+    ("official: open Batch in earlier part allowed", "run/official.py",
+     "    if len(submitted) > len(collected):\n        return f\"{len(submitted) - len(collected)} submitted",
+     "    if False:\n        return f\"{len(submitted) - len(collected)} submitted"),
+    ("official: no-commit Batch record passes collect", "run/official.py",
+     "        if record.git_commit is None:\n            raise OfficialError(",
+     "        if record.git_commit is None:\n            continue\n            raise OfficialError("),
+    ("official: opus halves swapped", "run/official.py",
+     "return ids[:split] if part == 1 else ids[split:]",
+     "return ids[split:] if part == 1 else ids[:split]"),
+    ("official: earlier parts only checked if different run", "run/official.py",
+     "    for earlier in order[: order.index(target)]:\n",
+     "    for earlier in [e for e in order[: order.index(target)] if e[0] != run_id]:\n"),
+    ("cli: official collect charges line 1", "run/cli.py",
+     "        line = spend.LINE if spec.rehearsal else spend.OFFICIAL_LINE\n        try:\n            backends.batch_collect(client, calls, ctx)",
+     "        line = spend.LINE\n        try:\n            backends.batch_collect(client, calls, ctx)"),
+    ("cli: official submit projection from part size not pending", "run/cli.py",
+     "spend.projection(per_call, len(pending))",
+     "spend.projection(per_call, 1)"),
+    ("cli: official submit skips open-batch check", "run/cli.py",
+     "        if directory.is_dir() and (open_ones := backends.open_batches(directory)):\n            raise backends.OpenBatch(\n                backends.open_batch_message(open_ones[0], f\"official-collect --run {run_id}\")",
+     "        if False and (open_ones := backends.open_batches(directory)):\n            raise backends.OpenBatch(\n                backends.open_batch_message(open_ones[0], f\"official-collect --run {run_id}\")"),
+    ("cli: official submit sends all 210 for an opus part", "run/cli.py",
+     "        record = backends.batch_submit(\n            client, part_calls, ctx, collect_command=f\"official-collect --run {run_id}\"",
+     "        record = backends.batch_submit(\n            client, calls, ctx, collect_command=f\"official-collect --run {run_id}\""),
+    ("cli: official submit skips refuse_rows_after_today", "run/cli.py",
+     "        backends.precheck_resume(ctx, \"anthropic-batch\", part_calls)\n        spend.refuse_rows_after_today(rows, self.today())",
+     "        backends.precheck_resume(ctx, \"anthropic-batch\", part_calls)"),
+    ("cli: official submit skips precheck_resume", "run/cli.py",
+     "        backends.precheck_resume(ctx, \"anthropic-batch\", part_calls)\n",
+     ""),
+    ("cli: official submit skips key-env refusal", "run/cli.py",
+     "        spend.refuse_key_in_environment(self.environ)\n        spec = official_runs.spec_for(run_id, \"batch\")\n        part = ",
+     "        spec = official_runs.spec_for(run_id, \"batch\")\n        part = "),
+    ("cli: official collect skips key-env refusal", "run/cli.py",
+     "        spend.refuse_key_in_environment(self.environ)\n        spec = official_runs.spec_for(run_id, \"batch\")\n        _, calls",
+     "        spec = official_runs.spec_for(run_id, \"batch\")\n        _, calls"),
+    ("cli: official context drops official_ids (TREC guard only)", "run/cli.py",
+     "            official_ids=frozenset(call.request_id for call in calls),\n",
+     ""),
+    ("cli: probe skips base-complete check", "run/cli.py",
+     "        if lacking:\n            raise official_runs.OfficialError(",
+     "        if False:\n            raise official_runs.OfficialError("),
+    ("backends: batch record has no lock hash", "run/backends.py",
+     "        lock_sha256=ctx.lock_sha256,\n    )\n    try:",
+     "        lock_sha256=None,\n    )\n    try:"),
+    ("backends: provenance lock hash None", "run/backends.py",
+     "        lock_sha256=ctx.lock_sha256,\n        started_utc=started_utc,",
+     "        lock_sha256=None,\n        started_utc=started_utc,"),
+    ("backends: official check_calls drops sigir prefix", "run/backends.py",
+     "            if not call.patient_id.startswith(\"sigir-\") or call.request_id not in ctx.official_ids:",
+     "            if call.request_id not in ctx.official_ids:"),
+    ("gate: ledger deletion allowed", "run/gate.py",
+     "if path == LEDGER and \"D\" not in entry[:2] and ledger_only_appended(root):",
+     "if path == LEDGER and ledger_only_appended(root):"),
+    ("gate: ledger prefix check becomes contains", "run/gate.py",
+     "return before is not None and now.startswith(before)",
+     "return before is not None and before[:-40] in now"),
+    ("spend: line 2 checked by worst case", "run/spend.py",
+     "(worst, \"worst case\") if projected is None else (projected, \"projection\")",
+     "(worst, \"worst case\")"),
+    ("spend: projection headroom 1.0", "run/spend.py",
+     "PROJECTION_HEADROOM = Decimal(\"1.5\")",
+     "PROJECTION_HEADROOM = Decimal(\"1.0\")"),
+    ("spend: line 2 room uses line 1", "run/spend.py",
+     "    room_line = line_room(rows, line)",
+     "    room_line = line_room(rows)"),
+    ("assemble: load not subtracted", "assemble.py",
+     "            own = float(seconds) - load_ns / 1e9",
+     "            own = float(seconds)"),
+    ("assemble: load is the first not the largest", "assemble.py",
+     "            load = max(read.loads) if read.loads else 0.0",
+     "            load = read.loads[0] if read.loads else 0.0"),
+    ("assemble: cache fields dropped from cost", "assemble.py",
+     "                cache_read_tokens=_count(usage.get(\"cache_read_input_tokens\") or 0, where),",
+     "                cache_read_tokens=0,"),
+    ("assemble: all-agree counts all-correct only", "assemble.py",
+     "        if len(set(verdicts)) == 1\n",
+     "        if all(verdicts)\n"),
+    ("assemble: probe first-half check dropped", "assemble.py",
+     "        if request.get(\"body\", {}).get(\"prompt\") != \" \".join(given):",
+     "        if False:"),
+    ("assemble: probe lock hash check dropped", "assemble.py",
+     "        if record.get(\"provenance\", {}).get(\"lock_sha256\") != lock_sha256:\n            raise AssembleError(f\"{patient}: the probe",
+     "        if False:\n            raise AssembleError(f\"{patient}: the probe"),
+    ("assemble: reply request_id check dropped", "assemble.py",
+     "    if record.get(\"request_id\") != request_id:",
+     "    if False:"),
+    ("assemble: no-reply records counted in usage (crash or not)", "assemble.py",
+     "        if record.get(\"outcome\") == \"no reply\":\n            read.no_reply += 1\n            continue",
+     "        if record.get(\"outcome\") == \"no reply\":\n            read.no_reply += 1"),
+    ("assemble: batch turnarounds dropped", "assemble.py",
+     "        read.batches.append(\n",
+     "        (lambda *a: None)(\n"),
+    ("assemble: other-model reply parsed as answer", "assemble.py",
+     "    if record.get(\"outcome\") == \"no reply\" or is_other_model(record):",
+     "    if record.get(\"outcome\") == \"no reply\":"),
+    ("assemble: range is max only", "assemble.py",
+     "\"range\": max(cast(list[float], estimates)) - min(cast(list[float], estimates)),",
+     "\"range\": max(cast(list[float], estimates)),"),
+    ("assemble: thinking counted as visible", "assemble.py",
+     "        read.visible.append(output - thinking)",
+     "        read.visible.append(output)"),
+    ("assemble: tokens median is mean", "assemble.py",
+     "        \"median\": float(statistics.median(values)),",
+     "        \"median\": statistics.fmean(values),"),
+    ("record_checks: money amount not compared", "run/record_checks.py",
+     "if len(rows) != 1 or rows[0].line != spend.OFFICIAL_LINE or rows[0].amount != due:",
+     "if len(rows) != 1 or rows[0].line != spend.OFFICIAL_LINE:"),
+    ("record_checks: money line not compared", "run/record_checks.py",
+     "if len(rows) != 1 or rows[0].line != spend.OFFICIAL_LINE or rows[0].amount != due:",
+     "if len(rows) != 1 or rows[0].amount != due:"),
+    ("record_checks: after-the-tag never fails", "run/record_checks.py",
+     "            if not isinstance(started, str) or started <= TAG_VISIBLE_UTC:",
+     "            if not isinstance(started, str):"),
+    ("record_checks: local identity never fails", "run/record_checks.py",
+     "                    checks[\"Local identity\"].problems.append(f\"{spec.run_id}/{path.name}\")",
+     "                    pass"),
+    ("record_checks: requested model not checked", "run/record_checks.py",
+     "            if provenance.get(\"requested_model\") != getattr(sent, \"model\", None):",
+     "            if False:"),
+    ("record_checks: open batch not checked", "run/record_checks.py",
+     "        if len(submitted) != len(collected):",
+     "        if False:"),
+    ("record_checks: settings pin not compared", "run/record_checks.py",
+     "            if pin.settings != sent:",
+     "            if False:"),
+    ("record_checks: probe settings not compared", "run/record_checks.py",
+     "            if pinned != sent.model_dump(mode=\"json\"):",
+     "            if False:"),
+    ("record_checks: trec in official not checked", "run/record_checks.py",
+     "        if path.is_file() and path.name.startswith(\"trec-\"):",
+     "        if False:"),
+    ("record_checks: sigir in dev not checked", "run/record_checks.py",
+     "        if path.is_file() and path.name.startswith(\"sigir-\"):",
+     "        if False:"),
+    ("record_checks: commit frozen files not checked", "run/record_checks.py",
+     "        differs = inputs.frozen_at(commit)",
+     "        differs = []"),
+    ("probe: not raw", "run/probe.py", "\"raw\": True,", "\"raw\": False,"),
+    ("probe: 51 tokens", "run/probe.py", "PROBE_TOKENS = 50", "PROBE_TOKENS = 51"),
+    ("probe: temperature 0.1", "run/probe.py", "\"temperature\": 0,", "\"temperature\": 0.1,"),
+    ("probe: presence_penalty dropped", "run/probe.py",
+     "            \"presence_penalty\": settings.presence_penalty,\n", ""),
+    ("probe: identity not re-read", "run/probe.py",
+     "        if now != identity:", "        if False:"),
+    ("probe: other model not stopped", "run/probe.py",
+     "    if answering != ctx.settings.model:", "    if False:"),
+    ("probe: no lock hash in provenance", "run/probe.py",
+     "        \"lock_sha256\": ctx.lock_sha256,", "        \"lock_sha256\": None,"),
+    ("lock_scoring: written_from_commit not checked vs lock (lock hash ignored)", "run/lock_scoring.py",
+     "        if _lock_sha256(root) != scoring.lock_sha256:",
+     "        if False:"),
+    ("lock_scoring: not required to be committed", "run/lock_scoring.py",
+     "    if not lock.committed_in_head(root, path.as_posix()):\n        return [",
+     "    if False:\n        return ["),
+    ("lock_scoring: write allows modified assembly", "run/lock_scoring.py",
+     "    if entries:\n        raise LockScoringError(",
+     "    if False:\n        raise LockScoringError("),
+]
+
+
+def run(selected: list[str]) -> None:
+    for ident, rel, old, new in M:
+        if selected and not any(s in ident for s in selected):
+            continue
+        path = SRC / rel
+        original = path.read_bytes()
+        text = original.decode()
+        if text.count(old) != 1:
+            print(f"SKIP (old text occurs {text.count(old)}x): {ident}", flush=True)
+            continue
+        try:
+            path.write_bytes(text.replace(old, new).encode())
+            done = subprocess.run(
+                ["uv", "run", "--no-sync", "pytest", "-x", "-q", "-p", "no:cacheprovider", *TESTS],
+                cwd=ROOT, capture_output=True, text=True, timeout=900,
+            )
+        finally:
+            path.write_bytes(original)
+        assert path.read_bytes() == original, f"NOT RESTORED: {path}"
+        verdict = "CAUGHT" if done.returncode != 0 else "SURVIVED"
+        tail = done.stdout.strip().splitlines()[-1] if done.stdout.strip() else ""
+        print(f"{verdict}: {ident}   [{tail[:110]}]", flush=True)
+
+
+if __name__ == "__main__":
+    run(sys.argv[1:])

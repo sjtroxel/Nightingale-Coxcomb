@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check web-check deploy-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check web-check deploy-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -42,6 +42,11 @@ score: ## Re-score NIH's saved GPT-4 answers and write the two committed result 
 
 score-check: ## The committed result files equal what the scorer produces, byte for byte (inside check; CI runs it)
 	@$(PY).score check
+
+# Phase 3 (IMPLEMENTATION doc §10): passes and says so until the reveal writes the official results; after it,
+# both files must equal a fresh build from the committed replies, byte for byte (Phase 6 builds on this).
+results-check: ## The official results equal a fresh build from the committed replies (inside check; CI runs it)
+	@$(PY).assemble check
 
 # Write-once: refuses to overwrite either file (a change is testset-v2). Sends nothing to any model.
 testset: ## Build the test set once: benchmark/testset/testset-v1.jsonl and .toml (refuses to overwrite)
@@ -118,7 +123,7 @@ doctor: ## Check the hooks are installed; report Ollama's version (never a failu
 
 # CI never has the hooks, so `doctor` is skipped there BY NAME, and says so (scope doc, decision 2).
 # Everything else is identical, so a green local `make check` predicts a green check on GitHub.
-check: lint typecheck test score-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check lock-check web-check ## Everything CI runs, plus doctor when not in CI
+check: lint typecheck test score-check results-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check lock-check web-check ## Everything CI runs, plus doctor when not in CI
 ifdef CI
 	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
 else

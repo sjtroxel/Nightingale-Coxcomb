@@ -30,6 +30,13 @@ network. **No method of a real ``anthropic.Anthropic`` client is called by any t
 
 **A run is pinned to one setup** (``run.json``, ``_pin_run``): the first start writes it, every later start in
 every command must equal it (backend, the backend's settings, the prompt, the inputs), or ``RunSetupChanged``.
+
+**Official runs** (Phase 3 IMPLEMENTATION doc §6-§7): a ``Context`` with ``official_ids`` set is an official
+run. Then ``check_calls`` refuses every call that is not one of those test calls (in place of the TREC-only
+rule), every reply's provenance carries ``lock_sha256``, every Batch record carries the submit's commit and
+lock hash, and **a reply from a model other than the one requested is kept, said, and passed over** instead
+of stopping the run (finding 8): the scoring assembly counts it as "no reply". A window that filled, or could
+not be read, still stops an official run: that is the instrument's fault, never an answer.
 """
 
 from __future__ import annotations
@@ -56,9 +63,11 @@ from nightingale_coxcomb.run.records import (
     AnthropicProvenance,
     AttemptRecord,
     Backend,
+    BatchPrices,
     BatchRecord,
     CollectedRecord,
     GitState,
+    ModelMismatch,
     NotAnAnswer,
     OllamaProvenance,
     Provenance,
@@ -123,6 +132,12 @@ class Context:
     ]  # the TREC 2021 patient IDs: the only patients a development run may name
     git: GitState  # taken once, at the start of the run
     inputs: Mapping[str, str]  # manifest file ID -> SHA-256, from the manifest
+    # Phase 3: the lock's SHA-256, written into every reply's provenance and every Batch record; None for a
+    # development run.
+    lock_sha256: str | None = None
+    # Phase 3: the request IDs an official run may send (exactly its share of the frozen 210). None for a
+    # development run, which takes TREC 2021 patients only. Set together with ``lock_sha256``.
+    official_ids: frozenset[str] | None = None
     sleep: Callable[[float], None] = time.sleep
     utc: Callable[[], str] = utc_now
     clock: Callable[[], float] = time.monotonic
@@ -137,10 +152,20 @@ class Summary:
 
 
 def check_calls(calls: Sequence[MatchingCall], ctx: Context) -> None:
-    """The runner's guard: every call is a TREC 2021 patient's, and no request ID appears twice."""
+    """The runner's guard: every call is a TREC 2021 patient's, and no request ID appears twice.
+
+    In an official run (``ctx.official_ids`` set) the rule is the official one instead: every call is a test
+    patient's and one of the run's own request IDs. A TREC call can never enter an official folder, and a
+    test call can never enter a development one.
+    """
     seen: set[str] = set()
     for call in calls:
-        if call.patient_id not in ctx.trec_ids:
+        if ctx.official_ids is not None:
+            if not call.patient_id.startswith("sigir-") or call.request_id not in ctx.official_ids:
+                raise Refused(
+                    f"{call.request_id!r} is not one of this official run's test calls; nothing was sent"
+                )
+        elif call.patient_id not in ctx.trec_ids:
             raise Refused(
                 f"patient {call.patient_id!r} is not a TREC 2021 patient: development runs accept TREC "
                 "2021 patients only (planning/05 §3.1); nothing was sent"
@@ -257,7 +282,25 @@ def _recheck_saved(ctx: Context) -> None:
     it. Without this a resumed run skips every saved reply, and a window-filled one is read as "cut off".
     """
     for request_id in sorted(store.saved_replies(ctx.directory)):
-        check_reply(store.read_reply(ctx.directory, request_id))
+        _check_answer(store.read_reply(ctx.directory, request_id), ctx, quiet=True)
+
+
+def _check_answer(record: ReplyRecord, ctx: Context, *, quiet: bool = False) -> None:
+    """``check_reply``, except that an official run passes over a reply from another model (finding 8).
+
+    In an official run a ``ModelMismatch`` is kept and said (unless ``quiet``, on a re-check of saved replies)
+    and the run goes on; the scoring assembly counts that call as "no reply" (``planning/07`` §5: "an error,
+    not an answer"). Every other ``NotAnAnswer`` (a filled or unreadable window) stops every run.
+    """
+    try:
+        check_reply(record)
+    except ModelMismatch as error:
+        if ctx.official_ids is None:
+            raise
+        if not quiet:
+            ctx.say(
+                f"NOTE, official run: {error}. Kept; it is scored as 'no reply'; the run goes on"
+            )
 
 
 def _provenance(
@@ -282,7 +325,7 @@ def _provenance(
         inputs=dict(ctx.inputs),
         git_commit=ctx.git.commit,
         git_clean=ctx.git.clean,
-        lock_sha256=None,
+        lock_sha256=ctx.lock_sha256,
         started_utc=started_utc,
         seconds=seconds,
         attempts=attempts,
@@ -555,6 +598,7 @@ def batch_submit(
     ctx: Context,
     *,
     collect_command: str = "batch-collect",
+    prices: BatchPrices | None = None,
 ) -> BatchRecord | None:
     """Submit one Batch of the calls that have no reply file. None if there is nothing to send.
 
@@ -586,6 +630,9 @@ def batch_submit(
         batch_id=batch.id,
         request_ids=tuple(call.request_id for call in pending),
         created_utc=ctx.utc(),
+        git_commit=ctx.git.commit if ctx.lock_sha256 is not None else None,
+        lock_sha256=ctx.lock_sha256,
+        prices=prices,
     )
     try:
         store.write_once(ctx.directory / record.filename, dump(record))
@@ -598,9 +645,9 @@ def batch_submit(
     return record
 
 
-def _is_answer(record: ReplyRecord) -> bool:
+def _is_answer(record: ReplyRecord, ctx: Context, *, quiet: bool = True) -> bool:
     try:
-        check_reply(record)
+        _check_answer(record, ctx, quiet=quiet)
     except NotAnAnswer:
         return False
     return True
@@ -710,7 +757,7 @@ def batch_collect(
                 no_reply.append(request_id)
             else:
                 succeeded.append(request_id)
-                if problem is None and not _is_answer(earlier):
+                if problem is None and not _is_answer(earlier, ctx):
                     problem = earlier
             continue
         saved = store.attempts(ctx.directory, request_id)
@@ -735,7 +782,7 @@ def batch_collect(
             )
             store.save_reply(ctx.directory, record)
             succeeded.append(request_id)
-            if problem is None and not _is_answer(record):
+            if not _is_answer(record, ctx, quiet=False) and problem is None:
                 problem = record
         elif result.type in ("expired", "errored"):
             if result.type == "errored":
@@ -1094,7 +1141,7 @@ def _ollama_call(
         ),
     )
     store.save_reply(ctx.directory, record)  # raw first, always
-    check_reply(record)  # the model, then the window, from the record's own num_ctx
+    _check_answer(record, ctx)  # the model, then the window, from the record's own num_ctx
     return "reply"
 
 

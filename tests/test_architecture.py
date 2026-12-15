@@ -124,6 +124,7 @@ STDLIB_ONLY = (
     "testset/extract.py",
     "instrument/alignment.py",
     "review.py",
+    "assemble.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py", "testset/notes.py", "testset/criteria.py"}
@@ -320,6 +321,19 @@ def test_score_imports_the_instrument_and_fetch_and_never_run_code() -> None:
     assert not package_imports_outside(source, SCORE_MAY_IMPORT), package_imports_outside(
         source, SCORE_MAY_IMPORT
     )
+
+
+# *Added 2026-12-15 (Phase 3 IMPLEMENTATION doc §5, D2):* the scoring assembly is frozen by its own hash
+# (``benchmark/lock-scoring.json``), so what it may import is pinned too: the instrument, fetch, and
+# score.py's two helpers. Never run code: everything a published figure depends on is in ``lock.json`` or
+# its own hash.
+ASSEMBLE_MAY_IMPORT = {"fetch", "instrument", "score"}
+
+
+def test_assemble_imports_the_instrument_fetch_and_score_and_never_run_code() -> None:
+    source = (PACKAGE / "assemble.py").read_text(encoding="utf-8")
+    found = package_imports_outside(source, ASSEMBLE_MAY_IMPORT)
+    assert not found, found
 
 
 def test_the_score_import_rule_has_teeth() -> None:
@@ -544,8 +558,10 @@ def test_count_tokens_names_one_file_once_and_imports_nothing_from_the_testset_p
 
 
 # *Added 2026-12-13 (Phase 2.5 step 4):* who may call the one reader of the test set's file.
+# *Changed 2026-12-15 (Phase 3 IMPLEMENTATION doc §6.1):* every official command, the dry run included, reads
+# the test calls through ``Runner._official_calls``, which also checks the bytes read against the lock's hash.
 READ_TEST_CALLS = "read_test_calls"
-TEST_CALL_READERS = {("run/cli.py", "count_tokens"), ("run/cli.py", "official")}
+TEST_CALL_READERS = {("run/cli.py", "count_tokens"), ("run/cli.py", "_official_calls")}
 
 
 def uses_of_the_test_reader(source: str) -> list[str]:

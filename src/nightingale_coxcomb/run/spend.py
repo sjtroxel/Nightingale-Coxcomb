@@ -11,12 +11,14 @@ without a terminal.
 1. refuse if ``ANTHROPIC_API_KEY`` or ``ANTHROPIC_AUTH_TOKEN`` is set at all (even empty);
 2. refuse a request whose padded input could pass the price file's prompt-length tier (it would be priced
    at a rate the file does not hold);
-3. **line 1's check is the true worst case** (Phase 2.5 IMPLEMENTATION doc finding 7, ``planning/03`` §4.1:
-   "the pilot has nothing to project from, so it is checked by its true worst case"): the worst case below,
-   against **line 1's room**, the $1.25 cap less line 1's charges. ``authorize`` takes the line as a parameter
-   and **refuses any line but "1"**: line 2's projection check against its cap is Phase 3's. (Until Phase 2.5
-   this item checked an *expected* cost, counted input plus an assumed 4,000 output tokens a reply; that
-   assumption, and the function that made it, are gone: nothing else used them);
+3. **the line's own check.** **Line 1's is the true worst case** (Phase 2.5 IMPLEMENTATION doc finding 7,
+   ``planning/03`` §4.1: "the pilot has nothing to project from, so it is checked by its true worst case"):
+   the worst case below, against **line 1's room**, the $1.25 cap less line 1's charges. **Line 2's is the
+   projection** (Phase 3 IMPLEMENTATION doc §6.3, ``planning/03`` §4.1): the pilot's measured cost per call
+   for the arm x the Batch's requests x 1.5, handed in by the caller, against line 2's room, the $13.00 cap
+   less line 2's charges. ``authorize`` takes the line as a parameter and **refuses any other line**. (Until
+   Phase 2.5 this item checked an *expected* cost, counted input plus an assumed 4,000 output tokens a reply;
+   that assumption, and the function that made it, are gone: nothing else used them);
 4. the **worst case**, counted input x 1.05 + 100 plus the full ``max_tokens``, for every request, against
    **three rooms**: the computed balance (the last ``balance`` reading less this project's Anthropic charges
    after it, by the ledger's order); the **workspace's** (``WORKSPACE_LIMIT`` less this project's Anthropic
@@ -30,7 +32,9 @@ without a terminal.
 6. print everything, then ``Type yes to spend:``. Anything but exactly ``yes`` stops it, nothing sent.
 
 **After the run** (``record_charge``): the charge is computed from the billed ``usage`` in the saved reply
-records at the price file's price, rounded **up** to the cent, and appended to line 1, one row per command.
+records at the price file's price, rounded **up** to the cent, and appended to the line the caller names
+(line 1 for the skeleton, the pilot and the rehearsal; line 2 for the official arms), one row per command or
+Batch.
 """
 
 from __future__ import annotations
@@ -61,7 +65,10 @@ WORKSPACE_LIMIT = Decimal("19")
 ORGANIZATION_LIMIT = Decimal("20")
 
 PROVIDER = "anthropic"
-LINE = "1"  # the skeleton and pilot (planning/03 §4)
+LINE = "1"  # the skeleton, the pilot and the Phase 3 rehearsal (planning/03 §4)
+OFFICIAL_LINE = "2"  # the official Claude arms and the extra Haiku runs (planning/03 §4)
+LINES = (LINE, OFFICIAL_LINE)  # the lines this module checks and charges
+PROJECTION_HEADROOM = Decimal("1.5")  # planning/03 §4.1: the pilot's cost per call x calls x 1.5
 INPUT_MARGIN = Decimal("1.05")  # the count is an estimate: the worst case pads it by 5 %...
 INPUT_PAD = 100  # ...and by 100 tokens (§9 item 5)
 READING_MAX_AGE_DAYS = 7
@@ -116,6 +123,7 @@ class Figures:
     model: str
     line: str
     worst: Decimal
+    projected: Decimal | None  # line 2's projection; None for line 1
     line_room: Decimal
     balance: Decimal | None
     workspace_room: Decimal
@@ -163,9 +171,21 @@ def _is_project_anthropic_charge(row: ledger.Row) -> bool:
     return row.kind == "charge" and row.provider == PROVIDER
 
 
-def line_room(rows: Sequence[ledger.Row]) -> Decimal:
-    """Line 1's room: its cap ($1.25) less line 1's charges, whoever the provider."""
-    return ledger.CAPS[LINE] - ledger.summarize(rows).by_line[LINE]
+def line_room(rows: Sequence[ledger.Row], line: str = LINE) -> Decimal:
+    """A line's room: its cap less that line's charges, whoever the provider."""
+    return ledger.CAPS[line] - ledger.summarize(rows).by_line[line]
+
+
+def projection(cost_per_call: Decimal, requests: int) -> Decimal:
+    """Line 2's projection (``planning/03`` §4.1): the pilot's measured cost per call x requests x 1.5."""
+    if requests < 1:
+        raise ValueError("a projection needs at least one request")
+    if cost_per_call <= 0:
+        raise SpendRefused(
+            f"the pilot's cost per call {cost_per_call} is not positive: the projection cannot be made. "
+            "Nothing was sent"
+        )
+    return cost_per_call * requests * PROJECTION_HEADROOM
 
 
 def _last_index(rows: Sequence[ledger.Row], kind: str) -> int | None:
@@ -351,22 +371,29 @@ def authorize(
     say: Callable[[str], None],
     label: str,
     line: str,
+    projected: Decimal | None = None,
 ) -> Figures:
     """Items 3-6: refuse, or print everything and wait for the typed ``yes``. Returns what it checked.
 
-    ``line`` is the ledger line the spend belongs to. **Only line 1 is built** (the worst case against its
-    room); any other line is ``SpendRefused`` before anything is read, because line 2's projection check
-    against its cap is Phase 3's and a guess here would be a check nobody reviewed.
+    ``line`` is the ledger line the spend belongs to: **line 1** is checked by the worst case against its room
+    (``projected`` must be None); **line 2** by ``projected`` (``projection(...)``) against its room, and
+    ``projected`` is required. Any other line, or a mismatched ``projected``, is ``SpendRefused`` before
+    anything is read. The three money checks (balance, workspace, organization) are the worst case on
+    every line.
 
     Raises ``SpendRefused`` (a check failed: it says which, by how much, and the fix), ``Declined``
     (anything but exactly ``yes``), ``ledger.LedgerError`` (the ledger cannot be read or appended to) or
     ``pricing.PriceError`` (no price for the model). **Nothing is sent by this function in any case**: it
     only reads the ledger, and appends the two reading rows if a fresh reading was due and typed.
     """
-    if line != LINE:
+    if line not in LINES:
         raise SpendRefused(
-            f"line {line!r} is refused: only line {LINE}'s check is built here (the true worst case against "
-            f"its room). Line 2's projection check against its cap is Phase 3's. Nothing was sent"
+            f"line {line!r} is refused: only lines {' and '.join(LINES)} are checked here. Nothing was sent"
+        )
+    if (line == OFFICIAL_LINE) != (projected is not None):
+        raise SpendRefused(
+            f"line {line}'s check needs {'a' if line == OFFICIAL_LINE else 'no'} projection: "
+            "this is a bug in the caller. Nothing was sent"
         )
     if not counted:
         raise ValueError("no requests: the caller says 'nothing to send' and spends nothing")
@@ -395,7 +422,7 @@ def authorize(
             ledger_path
         )  # recomputed from the ledger, never from what was typed
 
-    room_line = line_room(rows)
+    room_line = line_room(rows, line)
     balance_row, balance, balance_since = balance_reading(rows)
     month_row, organization_room, organization_since = organization_reading(rows, today)
     room_workspace, workspace_charges = workspace_room(rows, today)
@@ -405,6 +432,7 @@ def authorize(
         model=model,
         line=line,
         worst=worst,
+        projected=projected,
         line_room=room_line,
         balance=balance,
         workspace_room=room_workspace,
@@ -419,10 +447,17 @@ def authorize(
         f"Prices: ${rates.input} in, ${rates.output} out, per million tokens; the file was read "
         f"{prices.date_read} from {prices.source_url}"
     )
-    say(
-        f"Line {line}'s check is the true worst case: it assumes nothing about a reply's length, every "
-        "reply runs to its full max_tokens (planning/03 §4.1)."
-    )
+    if projected is None:
+        say(
+            f"Line {line}'s check is the true worst case: it assumes nothing about a reply's length, every "
+            "reply runs to its full max_tokens (planning/03 §4.1)."
+        )
+    else:
+        say(
+            f"Line {line}'s check is the projection (planning/03 §4.1): the pilot's cost per call x "
+            f"{len(counted)} requests x {PROJECTION_HEADROOM}. The worst case governs the three money checks."
+        )
+        say(f"Projection     {_usd(projected)}")
     say(
         f"Worst case     {_usd(worst)}   (counted input x 1.05 + 100, plus max_tokens, per request)"
     )
@@ -448,10 +483,14 @@ def authorize(
         say("  organization's room       NONE: no usable month_spend reading")
 
     failures: list[str] = []
-    if worst > room_line:
+    line_figure, line_name = (
+        (worst, "worst case") if projected is None else (projected, "projection")
+    )
+    if line_figure > room_line:
         failures.append(
-            f"the worst case {_usd(worst)} is over line {line}'s room {_usd(room_line)} by "
-            f"{_usd(worst - room_line)} (the cap is {_usd(ledger.CAPS[line])}, less line {line}'s charges)"
+            f"the {line_name} {_usd(line_figure)} is over line {line}'s room {_usd(room_line)} by "
+            f"{_usd(line_figure - room_line)} (the cap is {_usd(ledger.CAPS[line])}, less line {line}'s "
+            "charges)"
         )
     if balance is None:
         failures.append("the balance cannot be computed: the ledger has no balance reading")
@@ -590,8 +629,10 @@ def record_charge(
     prices: pricing.PriceFile,
     run_id: str,
     batch_id: str | None = None,
+    line: str = LINE,
 ) -> ledger.Row | None:
-    """Item 7: append this command's charge to line 1, one row. Returns the row, or None if none was added.
+    """Item 7: append this command's charge to ``line`` (line 1 unless named), one row. Returns the row, or
+    None if none was added.
 
     No row is added when no readable reply was billed (nothing to charge), or, for a Batch, when the ledger
     already holds a charge whose note names ``batch_id``. **The readable replies are charged first; then, if
@@ -600,6 +641,8 @@ def record_charge(
     appended to while billed replies are waiting to be charged, ``ChargeNotRecorded`` carries the amount
     and the row to add by hand.
     """
+    if line not in LINES:
+        raise ValueError(f"line {line!r}: only lines {' and '.join(LINES)} are charged here")
     charge = charge_for(records, prices)
     row: ledger.Row | None = None
     note = (
@@ -617,7 +660,7 @@ def record_charge(
                 ledger_path,
                 day=today,
                 provider=PROVIDER,
-                line=LINE,
+                line=line,
                 amount=charge.amount,
                 source=CHARGE_SOURCE,
                 note=note,
@@ -630,7 +673,7 @@ def record_charge(
                 today.isoformat(),
                 "charge",
                 PROVIDER,
-                LINE,
+                line,
                 f"{charge.amount:.2f}",
                 CHARGE_SOURCE,
                 note,

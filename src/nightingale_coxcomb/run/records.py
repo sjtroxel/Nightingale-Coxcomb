@@ -62,6 +62,7 @@ from nightingale_coxcomb.instrument.request_builder import (
     Kind,
 )
 from nightingale_coxcomb.instrument.sentences import PUNKT_ID
+from nightingale_coxcomb.run.prices import ModelPrices, PriceFile
 
 SETTINGS = Path("benchmark/settings/skeleton.toml")
 
@@ -428,6 +429,28 @@ class AttemptRecord(_Frozen):
         return f"{self.request_id}.attempt-{self.n}.json"
 
 
+class BatchPrices(_Frozen):
+    """The prices a Batch was submitted at (Phase 3, the second review's F1): the model's entry of the price
+    file as it stood at submit, with the file's date and page. The ledger's charge, the record checks and the
+    scoring read these, never the price file of a later day (``planning/07`` §8: "the Batch price on the run
+    date (read live and recorded)")."""
+
+    model: str
+    date_read: str
+    source_url: str
+    prices: ModelPrices
+
+    def as_price_file(self) -> PriceFile:
+        """A one-model price file of these prices, for the code that charges from a ``PriceFile``."""
+        return PriceFile.model_validate(
+            {
+                "source_url": self.source_url,
+                "date_read": self.date_read,
+                "models": {self.model: self.prices.model_dump(mode="json")},
+            }
+        )
+
+
 class BatchRecord(_Frozen):
     """``batch-<n>.json``: one submitted Batch, written once when it is created."""
 
@@ -435,6 +458,22 @@ class BatchRecord(_Frozen):
     batch_id: str
     request_ids: tuple[str, ...]
     created_utc: str
+    # Phase 3 (IMPLEMENTATION doc §6.6, finding 5): an official Batch records the commit and the lock's
+    # hash **at submit**, so its collect can refuse a moved HEAD and every reply can carry the commit that
+    # built its request. **Optional, so every earlier committed file (the skeleton's, the pilot's) still
+    # loads**; a development Batch leaves both None.
+    git_commit: str | None = None
+    lock_sha256: str | None = None
+    # Phase 3 (the second review's F1): the prices it was submitted at; None for every earlier Batch.
+    prices: BatchPrices | None = None
+
+    @model_validator(mode="after")
+    def _hashes_look_like_hashes(self) -> Self:
+        if self.git_commit is not None and not _HEX40.fullmatch(self.git_commit):
+            raise ValueError("git_commit must be 40 lowercase hex characters")
+        if self.lock_sha256 is not None and not _HEX64.fullmatch(self.lock_sha256):
+            raise ValueError("lock_sha256 must be 64 lowercase hex characters")
+        return self
 
     @property
     def filename(self) -> str:

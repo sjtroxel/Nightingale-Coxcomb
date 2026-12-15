@@ -16,6 +16,17 @@
 > (Phase 6 decision 4). Each official request's body is committed beside its reply (the Phase 1 doc's amendment
 > block, item 10).
 >
+> **Amended 2026-12-15 (his, approving the Phase 3 IMPLEMENTATION doc, D1-D7 as recommended):** (A1, D2) Delivers 6
+> and DoD 5: the scoring runs from a commit whose frozen files match `lock.json` **and** whose scoring assembly
+> (`src/nightingale_coxcomb/assemble.py`, written in this phase because the tag holds no code that reads a run folder)
+> matches `benchmark/lock-scoring.json`, written before the first official Batch; not from a checkout of the tag.
+> (A2) The deviations log is `benchmark/deviations-eval-v1.md`, because `07` is frozen and cannot take a section.
+> (A3, D1) Delivers 2: the Opus arm is sent as **two Batches of 105** in the test set file's order, the second after
+> the first is collected and charged, so its worst case fits the balance with no top-up. (A4, D4) The extra Haiku runs'
+> spread is defined (the deviations log, entry 3). Also recorded there: a rehearsal of the official send path on 5 TREC
+> calls before any test patient (D3), the probe as a raw completion over the 53 test patients (D5), the ledger allowed to
+> differ from `HEAD` by appended rows only (D6), and no cut forced by the rest-of-v1 projection (D7).
+>
 > **The fifth scope doc of the series** (after 1, 1.5, 2 and 2.5). Phases 4-7 follow, one at a time, then the calendar
 > check. This phase's IMPLEMENTATION doc is written and approved immediately before it is built.
 

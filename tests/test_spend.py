@@ -77,6 +77,7 @@ def authorize(
     mode: pricing.Mode = "standard",
     ask: Any = None,
     line: str = "1",
+    projected: Decimal | None = None,
 ) -> Run:
     run = Run(write_ledger(tmp_path, *rows))
     answers = iter(typed)
@@ -96,6 +97,7 @@ def authorize(
         say=run.said.append,
         label="test run",
         line=line,
+        projected=projected,
     )
     return run
 
@@ -121,6 +123,7 @@ def refused(tmp_path: Path, rows: Sequence[str], **kwargs: Any) -> tuple[Run, st
             say=run.said.append,
             label="test run",
             line=kwargs.pop("line", "1"),
+            projected=kwargs.pop("projected", None),
         )
     return run, str(caught.value)
 
@@ -421,10 +424,12 @@ def test_the_worst_case_exactly_at_line_1s_room_passes(tmp_path: Path) -> None:
     assert run.figures is not None and run.figures.line_room == run.figures.worst == ONE_WORST
 
 
-@pytest.mark.parametrize("line", ["2", "0", "7", "", "one"])
-def test_any_line_but_1_is_refused_before_the_ledger_is_read(tmp_path: Path, line: str) -> None:
+@pytest.mark.parametrize("line", ["0", "3", "7", "", "one"])
+def test_any_line_but_1_and_2_is_refused_before_the_ledger_is_read(
+    tmp_path: Path, line: str
+) -> None:
     path = tmp_path / "does-not-exist.csv"  # never read: the refusal comes first
-    with pytest.raises(spend.SpendRefused, match=r"Line 2's projection check .* is Phase 3's"):
+    with pytest.raises(spend.SpendRefused, match=r"only lines 1 and 2 are checked here"):
         spend.authorize(
             counted=ONE,
             model=MODEL,
@@ -1009,3 +1014,79 @@ def test_an_unreadable_usage_is_raised_again_on_a_re_collect_though_not_charged_
     assert (
         len([r for r in ledger.read_rows(path) if r.kind == "charge"]) == 2
     )  # the review + one charge
+
+
+# --- line 2: the projection (Phase 3 IMPLEMENTATION doc §6.3) ---------------------------------------
+
+
+@pytest.mark.parametrize(("line", "projected"), [("2", None), ("1", Decimal("0.01"))])
+def test_line_2_needs_a_projection_and_line_1_takes_none(
+    tmp_path: Path, line: str, projected: Decimal | None
+) -> None:
+    path = tmp_path / "does-not-exist.csv"  # never read: the refusal comes first
+    with pytest.raises(spend.SpendRefused, match="projection: this is a bug in the caller"):
+        spend.authorize(
+            counted=ONE,
+            model=MODEL,
+            mode="standard",
+            prices=PRICES,
+            ledger_path=path,
+            today=TODAY,
+            ask=lambda _p: "yes",
+            say=lambda _l: None,
+            label="x",
+            line=line,
+            projected=projected,
+        )
+    assert not path.exists()
+
+
+def test_the_projection_is_the_pilots_cost_per_call_times_requests_times_one_and_a_half() -> None:
+    assert spend.projection(Decimal("0.0108868"), 105) == Decimal("1.71467100")
+    assert spend.projection(Decimal("0.00047242"), 210) == Decimal("0.14881230")
+    with pytest.raises(ValueError, match="at least one request"):
+        spend.projection(Decimal("0.01"), 0)
+    with pytest.raises(spend.SpendRefused, match="not positive"):
+        spend.projection(Decimal("0"), 210)
+
+
+def test_line_2_is_checked_by_its_projection_against_its_own_room(tmp_path: Path) -> None:
+    """Line 2's room ($13.00 less its charges, here $12.99) holds a projection of $12.99, not $12.9901."""
+    rows = (*ROOMY, "2026-12-08,charge,anthropic,2,0.01,runner,an earlier arm")
+    run = authorize(tmp_path, rows, line="2", projected=Decimal("12.99"))
+    assert run.asked == [YES_PROMPT]
+    assert run.figures is not None
+    assert run.figures.line == "2" and run.figures.projected == Decimal("12.99")
+    assert run.figures.line_room == Decimal("12.99")
+    assert "Line 2's check is the projection" in run.screen
+    (tmp_path / "over").mkdir()
+    _, message = refused(tmp_path / "over", rows, line="2", projected=Decimal("12.9901"))
+    assert "the projection $12.9901 is over line 2's room $12.9900 by $0.0001" in message
+
+
+def test_line_2s_room_ignores_line_1s_charges_and_line_1s_ignores_line_2s(tmp_path: Path) -> None:
+    rows = (*ROOMY, "2026-12-08,charge,anthropic,1,1.20,runner,line 1 nearly full")
+    run = authorize(tmp_path, rows, line="2", projected=Decimal("1.00"))
+    assert run.figures is not None and run.figures.line_room == Decimal("13.00")
+    # The line 2 charge sits before the balance reading, so the computed balance is the reading itself.
+    rows = (
+        OPENROUTER,
+        "2026-12-04,charge,anthropic,2,12.99,runner,line 2 nearly full",
+        BALANCE,
+        MONTH,
+    )
+    (tmp_path / "b").mkdir()
+    run = authorize(tmp_path / "b", rows)
+    assert run.figures is not None and run.figures.line_room == Decimal("1.25")
+
+
+def test_on_line_2_the_worst_case_still_governs_the_balance(tmp_path: Path) -> None:
+    """A projection well inside line 2 is refused when the worst case is over the computed balance."""
+    rows = (OPENROUTER, "2026-12-07,balance,anthropic,,0.004,Console,nearly empty", MONTH)
+    # The worst case is over half the balance, so a fresh reading is asked for first: he types $0.00.
+    run, message = refused(
+        tmp_path, rows, line="2", projected=Decimal("0.001"), typed=("0.00", "5.00")
+    )
+    assert run.asked == [BALANCE_PROMPT, MONTH_PROMPT]
+    assert "the worst case $0.0041 is over the computed balance $0.0000" in message
+    assert "line 2's room" not in message  # the projection fits its line; only the balance refuses
