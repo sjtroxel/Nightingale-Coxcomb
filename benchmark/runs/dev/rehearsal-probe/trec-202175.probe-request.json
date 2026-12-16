@@ -1,0 +1,19 @@
+{
+  "body": {
+    "model": "nc-qwen3.5-4b-base",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 50,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "prompt": "The patient is a 55-year-old man who was recently diagnosed with Parkinson's disease. He is complaining of slowness of movement and tremors. His disease is ranked as mild, Hoehn-Yahr Stage I. His past medical history is significant for hypertension and hypercholesterolemia. He lives with his wife. They have three children. He used to be active with gardening before his diagnosis.",
+    "raw": true,
+    "stream": false
+  },
+  "body_sha256": "621fe35f4e4e3134c9b8fb551223027e1201960d1aa23503ca30a5d8b1420e3f",
+  "patient_id": "trec-202175"
+}

@@ -1,0 +1,19 @@
+{
+  "body": {
+    "model": "nc-qwen3.5-4b-base",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 50,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "prompt": "The patient is a 37-year-old woman who came to the clinic for a routine Pap smear. The test revealed stage 1B of cervical cancer. The patient tested positive for HPV 16. She has three sexual partners and   four children.",
+    "raw": true,
+    "stream": false
+  },
+  "body_sha256": "c17b25b4dcb289e5f49205eb7743b25dc39e3a6eaefdbcc8a2950dd9ec033ddd",
+  "patient_id": "trec-202131"
+}

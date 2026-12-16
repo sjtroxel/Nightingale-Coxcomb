@@ -12,6 +12,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from nightingale_coxcomb import ledger
 from nightingale_coxcomb.instrument.request_builder import MatchingCall
 from nightingale_coxcomb.run import (
@@ -47,7 +49,14 @@ IDS = [call.request_id for call in CALLS]
 STARTED = "2026-12-16T10:00:00Z"
 
 
-def tree(tmp_path: Path) -> tuple[Path, record_checks.Inputs]:
+def tree(
+    tmp_path: Path,
+    specs: tuple[official.RunSpec, ...] = official.OFFICIAL,
+    patient: str = "sigir-1",
+    line: str = "2",
+) -> tuple[Path, record_checks.Inputs]:
+    calls = [a_call(patient=patient), a_call(patient=patient, kind="exclusion")]
+    ids = [call.request_id for call in calls]
     root = lock_tree.locked(tmp_path / "tree")
     locked, lock_sha = lock.load(root / lock.LOCK)
     settings = load_eval_settings(root / lock.SETTINGS)
@@ -56,12 +65,16 @@ def tree(tmp_path: Path) -> tuple[Path, record_checks.Inputs]:
         return gate.request_settings(arm, settings)
 
     rows: list[str] = ["date,kind,provider,line,amount_usd,source,note"]
-    for number, spec in enumerate(official.OFFICIAL, start=1):
-        folder = root / official.OFFICIAL_RUNS / spec.run_id
+    for number, spec in enumerate(specs, start=1):
+        folder = root / spec.base / spec.run_id
         folder.mkdir(parents=True)
         sent = settings_for(spec.arm)
         if spec.kind == "probe":
-            pin = {"backend": "ollama-generate", "settings": sent.model_dump(mode="json")}
+            pin = {
+                "backend": "ollama-generate",
+                "settings": sent.model_dump(mode="json"),
+                "probe": probe.probe_options(),
+            }
             (folder / probe.RUN_FILE).write_text(json.dumps(pin, sort_keys=True, indent=2) + "\n")
             reply = {
                 "outcome": "reply",
@@ -78,7 +91,7 @@ def tree(tmp_path: Path) -> tuple[Path, record_checks.Inputs]:
                     },
                 },
             }
-            (folder / "sigir-1.probe-reply.json").write_text(json.dumps(reply))
+            (folder / f"{patient}.probe-reply.json").write_text(json.dumps(reply))
             continue
         backend: Backend = "ollama" if spec.kind == "local" else "anthropic-batch"
         store.pin_run(
@@ -93,7 +106,7 @@ def tree(tmp_path: Path) -> tuple[Path, record_checks.Inputs]:
             ),
         )
         records: list[ReplyRecord] = []
-        for call in CALLS:
+        for call in calls:
             changes: dict[str, object] = {
                 "requested_model": sent.model,
                 "answering_model": sent.model,
@@ -129,7 +142,7 @@ def tree(tmp_path: Path) -> tuple[Path, record_checks.Inputs]:
                     BatchRecord(
                         n=1,
                         batch_id=batch_id,
-                        request_ids=tuple(IDS),
+                        request_ids=tuple(ids),
                         created_utc=STARTED,
                         prices=BatchPrices(
                             model=sent.model,
@@ -147,7 +160,7 @@ def tree(tmp_path: Path) -> tuple[Path, record_checks.Inputs]:
                         n=1,
                         batch_id=batch_id,
                         collected_utc=STARTED,
-                        succeeded=tuple(IDS),
+                        succeeded=tuple(ids),
                         resubmit=(),
                         no_reply=(),
                         rejected=(),
@@ -157,7 +170,8 @@ def tree(tmp_path: Path) -> tuple[Path, record_checks.Inputs]:
             )
             amount = spend.charge_for(records, PRICES).amount
             rows.append(
-                f"2026-12-16,charge,anthropic,2,{amount:.2f},runner,run {spec.run_id}; batch {batch_id}"
+                f"2026-12-16,charge,anthropic,{line},{amount:.2f},runner,"
+                f"run {spec.run_id}; batch {batch_id}"
             )
     path = root / "ledger.csv"
     path.write_text("\n".join(rows) + "\n")
@@ -166,8 +180,8 @@ def tree(tmp_path: Path) -> tuple[Path, record_checks.Inputs]:
         lock_sha256=lock_sha,
         locked=locked,
         settings_for=settings_for,
-        test_ids=IDS,
-        probe_patients=["sigir-1"],
+        test_ids=ids,
+        probe_patients=[patient],
         rows=ledger.read_rows(path),
         prices=PRICES,
         frozen_at=lambda _commit: [],
@@ -187,6 +201,42 @@ def test_a_complete_official_tree_passes_every_check(tmp_path: Path) -> None:
     assert len(checks) == 10
     text = "\n".join(record_checks.lines(checks))
     assert "| Money | yes |" in text and "**NO**" not in text
+
+
+@pytest.mark.parametrize("rehearsal", [False, True], ids=["official", "rehearsal"])
+def test_every_passing_check_says_what_it_read(tmp_path: Path, rehearsal: bool) -> None:
+    """The rehearsal's finding 1 (2026-12-16): a check that passed on no records read the same as one that
+    passed on all of them. Each passing check now names what it read, per run where it reads runs."""
+    _, inputs = rehearsal_tree(tmp_path) if rehearsal else tree(tmp_path)
+    checks = record_checks.run_checks(inputs)
+    assert "nothing to report" not in "\n".join(record_checks.lines(checks))
+    found = {c.name: c.found for c in checks}
+    specs = list(inputs.specs)
+    for spec in specs:
+        expected = 1 if spec.kind == "probe" else 2
+        assert f"{spec.run_id}: {expected} records read" in found["After the tag"]
+        assert any(line.startswith(f"{spec.run_id}: pin matches") for line in found["Settings"])
+    base = [spec for spec in specs if spec.arm == "base"]
+    assert base and len(found["Local identity"]) == len(base)
+    for spec, line in zip(base, found["Local identity"], strict=True):
+        expected = 1 if spec.kind == "probe" else 2
+        assert line.startswith(f"{spec.run_id}: {expected} replies, Ollama ")
+    assert found["Frozen files"] == [
+        f"{len(inputs.locked.files) + len(inputs.locked.sets.prompt.files) + len(inputs.locked.sets.instrument.files)} frozen files match the lock"
+    ]
+    assert found["Test patients only where they belong"][0].endswith("in official/")
+
+
+def test_a_run_with_no_reply_records_shows_zero_read(tmp_path: Path) -> None:
+    """A folder emptied of its replies fails Complete, and After the tag says it read none."""
+    root, inputs = tree(tmp_path)
+    spec = inputs.specs[0]
+    for path in (root / spec.base / spec.run_id).glob("*.reply.json"):
+        path.chmod(0o644)
+        path.unlink()
+    checks = {c.name: c for c in record_checks.run_checks(inputs)}
+    assert not checks["Complete"].passed
+    assert f"{spec.run_id}: 0 records read" in checks["After the tag"].found
 
 
 def _edit_reply(folder: Path, request_id: str, change: Callable[[dict[str, Any]], None]) -> None:
@@ -375,3 +425,131 @@ def test_a_commit_without_a_matching_scoring_lock_fails_the_lock_check(tmp_path:
     ]
     found = failed(_with(inputs, scoring_at=check))
     assert list(found) == ["Lock"]
+
+
+# --- Settings: the probe's own options ----------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("change", "said"),
+    [
+        (lambda pin: pin.pop("probe"), 'eval-v1-probe: its pin has no "probe" key'),
+        (
+            lambda pin: pin["probe"].update(num_predict=8192),
+            'eval-v1-probe: its pin\'s "probe" key is not the options the probe sends',
+        ),
+    ],
+)
+def test_a_probe_pin_without_the_probes_options_fails_settings(
+    tmp_path: Path, change: Callable[[dict[str, Any]], Any], said: str
+) -> None:
+    root, inputs = tree(tmp_path)
+    path = root / official.OFFICIAL_RUNS / "eval-v1-probe" / probe.RUN_FILE
+    pin = json.loads(path.read_text())
+    change(pin)
+    path.write_text(json.dumps(pin))
+    found = failed(inputs)
+    assert list(found) == ["Settings"] and found["Settings"][0].startswith(said)
+
+
+# --- the official mode stays itself -------------------------------------------------------------------
+
+
+def test_the_official_mode_refuses_a_charge_on_line_1(tmp_path: Path) -> None:
+    _, inputs = tree(tmp_path, line="1")
+    found = failed(inputs)
+    assert list(found) == ["Money"] and "on line 2" in found["Money"][0]
+
+
+def test_the_official_mode_requires_the_scoring_lock(tmp_path: Path) -> None:
+    root, inputs = tree(tmp_path)
+    check = record_checks.scoring_at_commit(root, inputs.lock_sha256)
+    found = failed(_with(inputs, scoring_at=check))
+    assert list(found) == ["Lock"] and "no scoring lock in this commit" in found["Lock"][0]
+
+
+# --- rehearsal mode ------------------------------------------------------------------------------------
+
+
+def with_a_ledger(root: Path) -> None:
+    """``default_inputs`` reads the ledger from its real place."""
+    (root / ledger.LEDGER).parent.mkdir(parents=True, exist_ok=True)
+    (root / ledger.LEDGER).write_text("date,kind,provider,line,amount_usd,source,note\n")
+
+
+def rehearsal_tree(tmp_path: Path, line: str = "1") -> tuple[Path, record_checks.Inputs]:
+    root, inputs = tree(tmp_path, specs=official.REHEARSAL_CHECKED, patient="trec-1", line=line)
+    return root, _with(
+        inputs,
+        specs=official.REHEARSAL_CHECKED,
+        money_line=spend.LINE,
+        require_scoring_lock=False,
+        scoring_at=lambda _commit: ["no scoring lock in this commit"],
+    )
+
+
+def test_a_complete_rehearsal_tree_passes_every_check_without_a_scoring_lock(
+    tmp_path: Path,
+) -> None:
+    _, inputs = rehearsal_tree(tmp_path)
+    checks = record_checks.run_checks(inputs)
+    assert [c.name for c in checks if not c.passed] == []
+    found = {c.name: c.found for c in checks}
+    assert found["Lock"][0] == "the scoring lock is not required for the rehearsal"
+    assert all("both locks" not in line for line in found["Lock"])
+    assert any(line.endswith("frozen files match") for line in found["Lock"])
+    assert len(found["Complete"]) == 3 and "line 1" in found["Money"][0]
+
+
+def test_a_rehearsal_charge_on_line_2_fails_money(tmp_path: Path) -> None:
+    _, inputs = rehearsal_tree(tmp_path, line="2")
+    found = failed(inputs)
+    assert list(found) == ["Money"] and "rehearsal-haiku" in found["Money"][0]
+    assert "on line 1" in found["Money"][0]
+
+
+def test_the_superseded_rehearsal_probe_folder_is_not_checked(tmp_path: Path) -> None:
+    root, inputs = rehearsal_tree(tmp_path)
+    old = root / official.DEV_RUNS / "rehearsal-probe"
+    old.mkdir()
+    (old / probe.RUN_FILE).write_text('{"backend": "ollama-generate", "settings": {}}')
+    (old / "trec-1.probe-reply.json").write_text('{"outcome": "reply", "provenance": {}}')
+    assert failed(inputs) == {}
+
+
+def test_each_mode_looks_for_untracked_files_in_its_own_folders(tmp_path: Path) -> None:
+    """On the tree's real git: nothing in it has been committed."""
+    root, made = rehearsal_tree(tmp_path)
+    with_a_ledger(root)
+    for name in ("rehearsal-probe", "another-dev-run", "../official/eval-v1-haiku"):
+        folder = root / official.DEV_RUNS / name
+        folder.mkdir(parents=True)
+        (folder / "x.json").write_text("{}")
+
+    def untracked(rehearsal: bool) -> list[str]:
+        inputs = record_checks.default_inputs(
+            root, made.settings_for, [], [], PRICES, rehearsal=rehearsal
+        )
+        return inputs.untracked_official()
+
+    rehearsed = untracked(True)
+    assert {path.split("/")[3] for path in rehearsed} == {
+        "rehearsal-base",
+        "rehearsal-probe-2",
+        "rehearsal-haiku",
+    }
+    assert all(path.startswith("benchmark/runs/dev/") for path in rehearsed)
+    assert untracked(False) == ["benchmark/runs/official/eval-v1-haiku/x.json"]
+
+
+def test_an_untracked_rehearsal_folder_fails_records_never_edited(tmp_path: Path) -> None:
+    root, inputs = rehearsal_tree(tmp_path)
+    with_a_ledger(root)
+    real = record_checks.default_inputs(
+        root, inputs.settings_for, inputs.test_ids, inputs.probe_patients, PRICES, rehearsal=True
+    )
+    assert real.specs == official.REHEARSAL_CHECKED and real.money_line == spend.LINE
+    assert not real.require_scoring_lock
+    found = failed(_with(inputs, untracked_official=real.untracked_official))
+    assert list(found) == ["Records never edited"]
+    assert "rehearsal files are not committed" in found["Records never edited"][0]

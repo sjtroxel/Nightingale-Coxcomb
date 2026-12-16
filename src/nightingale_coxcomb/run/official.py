@@ -76,10 +76,17 @@ OFFICIAL: tuple[RunSpec, ...] = (
 )
 REHEARSAL: tuple[RunSpec, ...] = (
     RunSpec("rehearsal-base", "base", "local", rehearsal=True),
+    # "rehearsal-probe" is superseded by "-2" (its pin lacks the probe's options); its folder stays.
     RunSpec("rehearsal-probe", "base", "probe", rehearsal=True),
+    RunSpec("rehearsal-probe-2", "base", "probe", rehearsal=True),
     RunSpec("rehearsal-haiku", "haiku", "batch", parts=2, rehearsal=True),
 )
 SPECS: Mapping[str, RunSpec] = {spec.run_id: spec for spec in (*OFFICIAL, *REHEARSAL)}
+
+# The rehearsal runs that ``record-checks --rehearsal`` reads (§9's "the checks pass on good records").
+REHEARSAL_CHECKED: tuple[RunSpec, ...] = tuple(
+    SPECS[run_id] for run_id in ("rehearsal-base", "rehearsal-probe-2", "rehearsal-haiku")
+)
 
 # The Claude runs' send order, as (run ID, part): cheapest first, Opus's halves in turn, the extra runs last.
 CLAUDE_ORDER: tuple[tuple[str, int], ...] = (

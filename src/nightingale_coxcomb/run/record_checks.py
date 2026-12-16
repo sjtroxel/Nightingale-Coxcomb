@@ -21,6 +21,11 @@ usage and file names only, never a reply's text, a label or a judgment**, so run
   so an uncommitted record would pass it unread).
 - **Frozen files:** the tree's frozen files equal the lock.
 
+**Rehearsal mode** (``record-checks --rehearsal``) runs the same checks by the same code over
+``official.REHEARSAL_CHECKED`` in ``benchmark/runs/dev/``: its 5 calls and probeable patients, money on
+line 1, untracked files looked for in those folders only, and **no scoring lock required** (§16b item 2),
+which the Lock row says. It is never the reveal's mode.
+
 Run code, not frozen.
 """
 
@@ -67,7 +72,7 @@ class Inputs:
     lock_sha256: str
     locked: lock.LockFile
     settings_for: Callable[[str], AnthropicSettings | OllamaSettings]  # arm -> what the gate sends
-    test_ids: Sequence[str]  # the 210 request IDs, in the test set file's order
+    test_ids: Sequence[str]  # each run's calls: the 210 test request IDs (the rehearsal: its 5)
     probe_patients: Sequence[str]  # the sampled patients whose notes can be probed
     rows: Sequence[ledger.Row]
     prices: pricing.PriceFile
@@ -76,7 +81,13 @@ class Inputs:
     scoring_at: Callable[[str], list[str]] = field(
         default=lambda _commit: []
     )  # commit -> its problems
-    untracked_official: Callable[[], list[str]] = field(default=lambda: [])
+    untracked_official: Callable[[], list[str]] = field(
+        default=lambda: []
+    )  # untracked files in the checked runs' folders (the rehearsal's, in rehearsal mode)
+    # The mode. The defaults are the official one; ``default_inputs(rehearsal=True)`` sets all three.
+    specs: Sequence[official.RunSpec] = official.OFFICIAL
+    money_line: str = spend.OFFICIAL_LINE
+    require_scoring_lock: bool = True
 
 
 def _json(path: Path) -> dict[str, Any]:
@@ -166,8 +177,8 @@ def run_checks(inputs: Inputs) -> list[Check]:
         )
     }
     commits: set[str] = set()
-    for spec in official.OFFICIAL:
-        folder = root / official.OFFICIAL_RUNS / spec.run_id
+    for spec in inputs.specs:
+        folder = root / spec.base / spec.run_id
         expected = list(inputs.probe_patients) if spec.kind == "probe" else list(inputs.test_ids)
         if not folder.is_dir():
             checks["Complete"].problems.append(f"{spec.run_id}: no run folder")
@@ -192,13 +203,22 @@ def run_checks(inputs: Inputs) -> list[Check]:
 
         sent = inputs.settings_for(spec.arm)
         pin_path = folder / (probe.RUN_FILE if spec.kind == "probe" else "run.json")
+        settings_problems = len(checks["Settings"].problems)
         if not pin_path.is_file():
             checks["Settings"].problems.append(f"{spec.run_id}: no pin")
         elif spec.kind == "probe":
-            pinned = _json(pin_path).get("settings")
-            if pinned != sent.model_dump(mode="json"):
+            pinned = _json(pin_path)
+            if pinned.get("settings") != sent.model_dump(mode="json"):
                 checks["Settings"].problems.append(
                     f"{spec.run_id}: its pin is not the base arm's settings"
+                )
+            if "probe" not in pinned:
+                checks["Settings"].problems.append(
+                    f'{spec.run_id}: its pin has no "probe" key (the options the probe sends)'
+                )
+            elif pinned["probe"] != probe.probe_options():
+                checks["Settings"].problems.append(
+                    f'{spec.run_id}: its pin\'s "probe" key is not the options the probe sends'
                 )
         else:
             pin = load(RunRecord, pin_path.read_bytes())
@@ -206,9 +226,18 @@ def run_checks(inputs: Inputs) -> list[Check]:
                 checks["Settings"].problems.append(
                     f"{spec.run_id}: its pin is not the gate's settings"
                 )
+        if len(checks["Settings"].problems) == settings_problems:
+            checks["Settings"].found.append(
+                f"{spec.run_id}: pin matches the base arm's settings and the probe's options"
+                if spec.kind == "probe"
+                else f"{spec.run_id}: pin matches the gate's settings"
+            )
 
         answering: dict[str, int] = {}
+        read = 0  # reply records read for After the tag
+        local = 0  # answered replies whose Ollama identity was checked
         for path in _reply_files(folder):
+            read += 1
             reply = _json(path)
             provenance = reply.get("provenance", {})
             if provenance.get("lock_sha256") != inputs.lock_sha256:
@@ -245,7 +274,14 @@ def run_checks(inputs: Inputs) -> list[Check]:
                     or part.get("model_digest") != inputs.locked.local.base_digest
                 ):
                     checks["Local identity"].problems.append(f"{spec.run_id}/{path.name}")
+                local += 1
         checks["Model"].found.append(f"{spec.run_id}: {answering}")
+        checks["After the tag"].found.append(f"{spec.run_id}: {read} records read")
+        if spec.arm == "base":
+            checks["Local identity"].found.append(
+                f"{spec.run_id}: {local} replies, Ollama {inputs.locked.local.ollama_version}, "
+                f"digest {inputs.locked.local.base_digest[:12]}"
+            )
 
         if spec.kind == "batch":
             for path in sorted(collected):
@@ -272,16 +308,23 @@ def run_checks(inputs: Inputs) -> list[Check]:
                     for row in inputs.rows
                     if row.kind == "charge" and spend.batch_already_charged([row], batch.batch_id)
                 ]
-                if len(rows) != 1 or rows[0].line != spend.OFFICIAL_LINE or rows[0].amount != due:
+                line = inputs.money_line
+                if len(rows) != 1 or rows[0].line != line or rows[0].amount != due:
                     checks["Money"].problems.append(
-                        f"{spec.run_id} {batch.batch_id}: {len(rows)} charge row(s); due ${due} on line 2"
+                        f"{spec.run_id} {batch.batch_id}: {len(rows)} charge row(s); "
+                        f"due ${due} on line {line}"
                     )
                 else:
-                    checks["Money"].found.append(f"{spec.run_id} {batch.batch_id}: ${due}, line 2")
+                    checks["Money"].found.append(
+                        f"{spec.run_id} {batch.batch_id}: ${due}, line {line}"
+                    )
 
+    if not inputs.require_scoring_lock:
+        checks["Lock"].found.append("the scoring lock is not required for the rehearsal")
+    matched = "both locks match" if inputs.require_scoring_lock else "frozen files match"
     for commit in sorted(commits):
         differs = inputs.frozen_at(commit)
-        scoring = inputs.scoring_at(commit)
+        scoring = inputs.scoring_at(commit) if inputs.require_scoring_lock else []
         if differs:
             checks["Lock"].problems.append(
                 f"commit {commit[:12]}: frozen files differ: {differs[:3]}"
@@ -289,14 +332,24 @@ def run_checks(inputs: Inputs) -> list[Check]:
         if scoring:
             checks["Lock"].problems.append(f"commit {commit[:12]}: {'; '.join(scoring[:3])}")
         if not differs and not scoring:
-            checks["Lock"].found.append(f"commit {commit[:12]}: both locks match")
+            checks["Lock"].found.append(f"commit {commit[:12]}: {matched}")
 
+    scanned = {"dev": 0, "official": 0}
     for path in (root / official.DEV_RUNS).rglob("*"):
-        if path.is_file() and (path.name.startswith("sigir-") or b"sigir-" in path.read_bytes()):
-            checks["Test patients only where they belong"].problems.append(f"dev: {path.name}")
+        if path.is_file():
+            scanned["dev"] += 1
+            if path.name.startswith("sigir-") or b"sigir-" in path.read_bytes():
+                checks["Test patients only where they belong"].problems.append(f"dev: {path.name}")
     for path in (root / official.OFFICIAL_RUNS).rglob("*"):
-        if path.is_file() and path.name.startswith("trec-"):
-            checks["Test patients only where they belong"].problems.append(f"official: {path.name}")
+        if path.is_file():
+            scanned["official"] += 1
+            if path.name.startswith("trec-"):
+                checks["Test patients only where they belong"].problems.append(
+                    f"official: {path.name}"
+                )
+    checks["Test patients only where they belong"].found.append(
+        f"{scanned['dev']} files read in dev/, {scanned['official']} in official/"
+    )
 
     code, lines = inputs.runs_ok()
     (
@@ -304,12 +357,16 @@ def run_checks(inputs: Inputs) -> list[Check]:
     ).extend(lines)
     untracked = inputs.untracked_official()
     if untracked:
+        kind = "rehearsal" if any(spec.rehearsal for spec in inputs.specs) else "official"
         checks["Records never edited"].problems.append(
-            f"{len(untracked)} official files are not committed (first: {untracked[0]}): runs-check cannot "
+            f"{len(untracked)} {kind} files are not committed (first: {untracked[0]}): runs-check cannot "
             "vouch for a record git has never held. Commit the run folders first"
         )
     differences = lock.differences(root, inputs.locked)
     checks["Frozen files"].problems.extend(differences)
+    locked = inputs.locked
+    count = len(locked.files) + len(locked.sets.prompt.files) + len(locked.sets.instrument.files)
+    checks["Frozen files"].found.append(f"{count} frozen files match the lock")
     return list(checks.values())
 
 
@@ -327,9 +384,18 @@ def default_inputs(
     test_ids: Sequence[str],
     probe_patients: Sequence[str],
     prices: pricing.PriceFile,
+    *,
+    rehearsal: bool = False,
 ) -> Inputs:
-    """The real inputs for the tree at ``root``."""
+    """The real inputs for the tree at ``root``. ``rehearsal`` picks the rehearsal's runs, line, lock rule and
+    folders; ``test_ids`` and ``probe_patients`` are then the rehearsal's."""
     locked, lock_sha256 = lock.load(root / lock.LOCK)
+    specs = official.REHEARSAL_CHECKED if rehearsal else official.OFFICIAL
+    run_folders = (
+        [(spec.base / spec.run_id).as_posix() for spec in specs]
+        if rehearsal
+        else [official.OFFICIAL_RUNS.as_posix()]
+    )
     return Inputs(
         root=root,
         lock_sha256=lock_sha256,
@@ -344,9 +410,10 @@ def default_inputs(
         scoring_at=scoring_at_commit(root, lock_sha256),
         untracked_official=lambda: [
             entry[3:]
-            for entry in lock.status_entries(
-                root, "--untracked-files=all", "--", official.OFFICIAL_RUNS.as_posix()
-            )
+            for entry in lock.status_entries(root, "--untracked-files=all", "--", *run_folders)
             if entry.startswith("??")
         ],
+        specs=specs,
+        money_line=spend.LINE if rehearsal else spend.OFFICIAL_LINE,
+        require_scoring_lock=not rehearsal,
     )

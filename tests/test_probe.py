@@ -16,7 +16,7 @@ from typing import Any
 import pytest
 
 from nightingale_coxcomb.instrument.memorization import split_note
-from nightingale_coxcomb.run import backends, probe, store
+from nightingale_coxcomb.run import backends, official, probe, store
 from nightingale_coxcomb.run.backends import HttpFailure, HttpReply
 from nightingale_coxcomb.run.records import GitState, OllamaSettings
 
@@ -137,3 +137,39 @@ def test_a_changed_ollama_or_another_model_stops_the_probe(tmp_path: Path) -> No
     with pytest.raises(backends.OllamaChanged, match="answered"):
         probe.run_probe(other, ctx(tmp_path / "b"), NOTES, ["p1"])
     assert (tmp_path / "b" / "p1.probe-reply.json").exists()  # kept, raw first
+
+
+def test_the_run_record_states_the_options_the_probe_sends(tmp_path: Path) -> None:
+    probe.run_probe(FakeGenerate(), ctx(tmp_path), NOTES, ["p1"])
+    pin = json.loads((tmp_path / probe.RUN_FILE).read_text())
+    assert pin["settings"] == SETTINGS.model_dump(mode="json")  # the base arm's, unchanged
+    assert pin["probe"] == {"num_predict": 50, "raw": True, "temperature": 0}
+
+
+def test_the_run_record_and_the_request_come_from_the_same_constants(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(probe, "PROBE_TOKENS", 7)
+    http = FakeGenerate()
+    probe.run_probe(http, ctx(tmp_path), NOTES, ["p1"])
+    assert http.bodies[0]["options"]["num_predict"] == 7
+    assert json.loads((tmp_path / probe.RUN_FILE).read_text())["probe"]["num_predict"] == 7
+
+
+def test_a_folder_pinned_in_the_old_shape_is_refused_and_nothing_is_sent(tmp_path: Path) -> None:
+    old = {"backend": "ollama-generate", "settings": SETTINGS.model_dump(mode="json")}
+    (tmp_path / probe.RUN_FILE).write_text(json.dumps(old, sort_keys=True, indent=2) + "\n")
+    http = FakeGenerate()
+    with pytest.raises(store.RunSetupChanged):
+        probe.run_probe(http, ctx(tmp_path), NOTES, ["p1"])
+    assert http.bodies == []
+
+
+def test_the_second_rehearsal_probe_is_checked_and_runs_after_the_rehearsal_base() -> None:
+    spec = official.spec_for("rehearsal-probe-2", "probe")
+    assert spec.rehearsal and spec.arm == "base"
+    assert [s.run_id for s in official.REHEARSAL_CHECKED] == [
+        "rehearsal-base",
+        "rehearsal-probe-2",
+        "rehearsal-haiku",
+    ]

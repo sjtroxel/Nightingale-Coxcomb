@@ -1,0 +1,36 @@
+{
+  "outcome": "reply",
+  "patient_id": "trec-202175",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "attempts": 1,
+    "backend": "ollama-generate",
+    "git_clean": false,
+    "git_commit": "cbad00ddfd43d52261c83a03c1a3c667fdcb0b43",
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "quantization": "Q4_K_M",
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 1.0777571969956625,
+    "started_utc": "2026-12-16T15:23:30Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T15:23:32.0901202Z",
+    "done": true,
+    "done_reason": "length",
+    "eval_count": 50,
+    "eval_duration": 952630000,
+    "load_duration": 12042000,
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 84,
+    "prompt_eval_duration": 78686000,
+    "response": " He is currently taking 100 mg of levo-dopa every 6 hours. He is taking 100 mg of carbidopa every 6 hours. He is taking 100 mg of benztropine every",
+    "total_duration": 1075083900
+  }
+}

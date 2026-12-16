@@ -14,8 +14,9 @@ is no thinking block to turn on or off.
 **Records**, write-once, in the run folder, one set per patient: ``<patient>.probe-request.json`` (the body
 and its hash; a resumed run must send the identical body), ``<patient>.probe-reply.json`` (the raw reply, or
 "no reply" after 4 failed attempts, with provenance), ``<patient>.probe-attempt-<n>.json`` (each failure).
-``probe-run.json`` pins the run to one setup. **The identity** (Ollama's version, the model's digest and
-quantization) is read before the first call and after every call; a change stops the run.
+``probe-run.json`` pins the run to one setup: ``settings`` is the base arm's and ``probe`` is what the probe
+sends in its place (``raw``, ``num_predict``, ``temperature``). **The identity** (Ollama's version, the
+model's digest and quantization) is read before the first call and after every call; a change stops the run.
 
 **Nothing here prints a note or a continuation:** counts and patient IDs only. Run code, not frozen.
 """
@@ -47,7 +48,14 @@ from nightingale_coxcomb.run.backends import (
 from nightingale_coxcomb.run.records import GitState, OllamaSettings
 
 PROBE_TOKENS = 50  # planning/07 §11
+PROBE_RAW = True
+PROBE_TEMPERATURE = 0
 RUN_FILE = "probe-run.json"
+
+
+def probe_options() -> dict[str, int | bool]:
+    """What the probe sends in place of the base arm's settings: the run record's ``probe`` key."""
+    return {"num_predict": PROBE_TOKENS, "raw": PROBE_RAW, "temperature": PROBE_TEMPERATURE}
 
 
 class ProbeError(Exception):
@@ -70,12 +78,12 @@ def body_for(prompt: str, settings: OllamaSettings) -> dict[str, Any]:
     return {
         "model": settings.model,
         "prompt": prompt,
-        "raw": True,
+        "raw": PROBE_RAW,
         "stream": False,
         "options": {
             "num_ctx": settings.num_ctx,
             "num_predict": PROBE_TOKENS,
-            "temperature": 0,
+            "temperature": PROBE_TEMPERATURE,
             "seed": settings.seed,
             "top_k": settings.top_k,
             "top_p": settings.top_p,
@@ -109,7 +117,13 @@ def first_halves(
 
 
 def _pin(ctx: ProbeContext) -> None:
-    record = _dump({"backend": "ollama-generate", "settings": ctx.settings.model_dump(mode="json")})
+    record = _dump(
+        {
+            "backend": "ollama-generate",
+            "settings": ctx.settings.model_dump(mode="json"),
+            "probe": probe_options(),
+        }
+    )
     path = ctx.directory / RUN_FILE
     if not path.exists():
         store.write_once(path, record)

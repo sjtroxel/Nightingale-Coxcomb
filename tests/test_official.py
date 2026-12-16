@@ -18,7 +18,17 @@ from typing import Any
 import pytest
 
 from nightingale_coxcomb import assemble, ledger
-from nightingale_coxcomb.run import backends, cli, gate, lock, lock_scoring, official, spend, store
+from nightingale_coxcomb.run import (
+    backends,
+    cli,
+    gate,
+    lock,
+    lock_scoring,
+    official,
+    record_checks,
+    spend,
+    store,
+)
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run.records import BatchRecord, git_state, load
 from tests import lock_tree
@@ -710,3 +720,61 @@ def test_the_ledger_rule_is_a_prefix_not_a_substring(tmp_path: Path) -> None:
     # HEAD's whole ledger still inside the file, but with bytes before it: contained, not a prefix.
     (root / LEDGER).write_text("a line put before the header\n" + LEDGER_TEXT)
     assert not gate.ledger_only_appended(root)
+
+
+# --- record-checks --rehearsal -----------------------------------------------------------------------
+
+
+def test_record_checks_rehearsal_with_write_is_refused_before_anything_is_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    rig = a_rig(tree(tmp_path))
+
+    def never(*_args: object) -> object:
+        raise AssertionError("read something before refusing")
+
+    for name in ("_official_calls", "_rehearsal_calls", "_eval_settings"):
+        monkeypatch.setattr(cli.Runner, name, never)
+    with pytest.raises(official.OfficialError, match="--write is not taken with --rehearsal"):
+        rig.runner.record_checks(write=True, rehearsal=True)
+    assert rig.run("record-checks", "--rehearsal", "--write") == cli.EXIT_FAILED
+
+
+@pytest.mark.parametrize(
+    ("argv", "rehearsal"),
+    [(("record-checks",), False), (("record-checks", "--rehearsal"), True), ((), False)],
+    ids=["record-checks", "rehearsal", "reveal"],
+)
+def test_only_the_flag_reaches_the_rehearsal_mode_and_the_reveal_cannot(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    argv: tuple[str, ...],
+    rehearsal: bool,
+) -> None:
+    rig = a_rig(tree(tmp_path))
+    seen: list[tuple[str, object]] = []
+
+    def calls_of(kind: str) -> object:
+        def build(_self: object) -> list[object]:
+            seen.append(("calls", kind))
+            return []
+
+        return build
+
+    def inputs(*_args: object, **kwargs: object) -> None:
+        seen.append(("rehearsal", kwargs["rehearsal"]))
+
+    monkeypatch.setattr(cli.Runner, "_official_calls", calls_of("official"))
+    monkeypatch.setattr(cli.Runner, "_rehearsal_calls", calls_of("rehearsal"))
+    monkeypatch.setattr(cli.Runner, "_probeable", lambda _self, _spec, _calls: [])
+    monkeypatch.setattr(record_checks, "default_inputs", inputs)
+    failing = record_checks.Check("Lock", problems=["no"])
+    monkeypatch.setattr(record_checks, "run_checks", lambda _inputs: [failing])
+    if argv:
+        assert rig.run(*argv) == cli.EXIT_FAILED
+    else:
+        monkeypatch.setattr(gate, "check_scoring", lambda **_kwargs: "x")
+        with pytest.raises(official.OfficialError, match="a record check failed"):
+            rig.runner.reveal()
+    mode = "rehearsal" if rehearsal else "official"
+    assert seen == [("calls", mode), ("rehearsal", rehearsal)]

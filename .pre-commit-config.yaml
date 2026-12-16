@@ -65,8 +65,8 @@ repos:
       # Added 2026-12-14 (tag day; the fixer crashed on it before commit P): benchmark/lock.json, written read-only, once.
       # tests/test_precommit_config.py keeps this exclusion in place.
       - id: end-of-file-fixer
-        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check|pilot-summary)\.json$|docs/phases/evidence/.*(\.raw\.json|\.meta\.json|/review\.md)$|benchmark/settings/eval-v[0-9]+\.toml$|benchmark/lock\.json$)
+        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check[^/]*|pilot-summary)\.json$|docs/phases/evidence/.*(\.raw\.json|\.meta\.json|/review\.md)$|benchmark/settings/eval-v[0-9]+\.toml$|benchmark/lock\.json$)
       - id: trailing-whitespace
-        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check|pilot-summary)\.json$|docs/phases/evidence/.*(\.raw\.json|\.meta\.json|/review\.md)$|benchmark/settings/eval-v[0-9]+\.toml$|benchmark/lock\.json$)
+        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check[^/]*|pilot-summary)\.json$|docs/phases/evidence/.*(\.raw\.json|\.meta\.json|/review\.md)$|benchmark/settings/eval-v[0-9]+\.toml$|benchmark/lock\.json$)
 
 # Deliberately NOT included: no-commit-to-branch. He commits directly to main.

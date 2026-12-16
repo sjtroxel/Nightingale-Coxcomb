@@ -1,0 +1,73 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01Au19KEUkThnKniQYeyE5WG",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "cbad00ddfd43d52261c83a03c1a3c667fdcb0b43",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "82b28504eb24b791dab363dd6e9e86386ebeb23c376e34cb31c9dd8d3832c747",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T15:27:21Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a 55-year-old man recently diagnosed with Parkinson's disease (sentence 0). Sentences 1, 2, and 7 describe classic motor symptoms (slowness, tremor, shaking) and a Hoehn-Yahr staging, consistent with a clinical diagnosis. The note does not name the MDS diagnostic criteria explicitly, but a diagnosis of Parkinson's disease in the note is sufficient evidence that the patient meets this criterion.\",\n    [0, 1, 2],\n    \"included\"\n  ],\n  \"1\": [\n    \"Sentence 13 states that the patient will provide informed consent, which indicates he is willing to sign informed consent. The patient is alert and cooperative (sentence 11), so this criterion is met.\",\n    [13],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci5e6gNbMBGCLHLFrRpt5",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1230,
+      "output_tokens": 633,
+      "output_tokens_details": {
+        "thinking_tokens": 346
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-202175__NCT04023201__inc"
+}

@@ -1344,21 +1344,31 @@ class Runner:
             self.say("lock-scoring: nothing written")
         return EXIT_OK
 
-    def _probeable(self, calls: Sequence[rb.MatchingCall]) -> list[str]:
+    def _probeable(
+        self, spec: official_runs.RunSpec, calls: Sequence[rb.MatchingCall]
+    ) -> list[str]:
         notes = self._notes(calls)
-        prompts, _ = probe.first_halves(notes, memorization.probe_patients(sorted(notes)))
+        prompts, _ = probe.first_halves(notes, self._probe_patients(spec, notes))
         return list(prompts)
 
-    def record_checks(self, write: bool) -> int:
-        """The record checks (§11): counts, IDs, hashes and dates; never a label or a score."""
-        calls = self._official_calls()
+    def record_checks(self, write: bool, rehearsal: bool = False) -> int:
+        """The record checks (§11): counts, IDs, hashes and dates; never a label or a score. ``rehearsal``
+        reads the rehearsal's folders and only prints."""
+        if rehearsal and write:
+            raise official_runs.OfficialError(
+                "--write is not taken with --rehearsal: record-checks.md is the official runs' evidence. "
+                "Run without --write and paste the table into rehearsal.md"
+            )
+        calls = self._rehearsal_calls() if rehearsal else self._official_calls()
+        probe_spec = official_runs.SPECS["rehearsal-probe-2" if rehearsal else "eval-v1-probe"]
         settings = self._eval_settings()
         inputs = record_checks.default_inputs(
             self.root,
             lambda arm: gate.request_settings(arm, settings),
             [call.request_id for call in calls],
-            self._probeable(calls),
+            self._probeable(probe_spec, calls),
             pricing.load_prices(self.prices_path, today=self.today()),
+            rehearsal=rehearsal,
         )
         checks = record_checks.run_checks(inputs)
         text = "\n".join(record_checks.lines(checks)) + "\n"
@@ -1735,6 +1745,9 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
     scoring.add_argument("--write", action="store_true", help="write the next scoring lock, once")
     checks = commands.add_parser("record-checks", help="The record checks (free; never a score)")
     checks.add_argument("--write", action="store_true", help="write the evidence file, once")
+    checks.add_argument(
+        "--rehearsal", action="store_true", help="check the rehearsal's runs; print only"
+    )
     commands.add_parser("reveal", help="Score the official runs, once (free)")
     official = commands.add_parser(
         "official", help="The official arms' dry run: the gate and the 210 calls; sends nothing"
@@ -1811,7 +1824,7 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
         if args.command == "lock-scoring":
             return runner.lock_scoring(args.write)
         if args.command == "record-checks":
-            return runner.record_checks(args.write)
+            return runner.record_checks(args.write, args.rehearsal)
         if args.command == "reveal":
             return runner.reveal()
         if args.command == "count-tokens":

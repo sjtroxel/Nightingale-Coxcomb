@@ -2,7 +2,36 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-15 ~10:40 AM (PHASE 3 CODE REVIEWED AND FIXED; HIS C2 NEXT)
+## START HERE — where things stand, 2026-12-16 ~10:15 AM (REHEARSAL RUN; FIXES BUILT; HIS COMMIT NEXT)
+
+> **The rehearsal ran 9:09-9:36 AM** (his terminal, at `cbad00d`, the pilot's 5 TREC calls): every send path worked,
+> $0.02 on line 1. Write-up: `docs/phases/evidence/phase-3/rehearsal.md`. **Its two code findings are fixed**
+> (IMPLEMENTATION doc §16d): the probe's run record now states the options it sends, so the probe runs again as
+> `rehearsal-probe-2`; `record-checks --rehearsal` reads the rehearsal's real records, and every passing check names
+> what it read. Built by Sonnet, reviewed by Opus (no defect), the third change by Opus at review (his yes).
+> `make check` green, 2,846. **Nothing official has been sent; no test patient has been sent.** **Next, in order:**
+> his commit of the fixes, these docs, the ledger, the models-check file and all three rehearsal folders (the gate
+> refuses a modified tracked file, so this comes before the probe); `official-probe --run rehearsal-probe-2` (Ollama
+> on; sent 4); `official-status --run rehearsal-probe-2`; his commit of that folder; `record-checks --rehearsal`,
+> every check passed, its table into `rehearsal.md`. **Then step 4:** `lock-scoring --write`, §13's checklist, the
+> runbook, C3, CI green, then the official runs. **Open, his:** rehearsal finding 3 (local replies record
+> `git_clean: false`; proposed: stated in the methods, no code change). **Spent:** $1.75 of $30. **Calendar:** about
+> two weeks ahead (Phase 3's batches were planned for 12/21-12/27).
+
+## 2026-12-15 ~12:00 PM — C2 in, CI green; the rehearsal next (the START HERE block as it stood)
+
+> **C2 `cbad00d` is pushed and CI is green (run `49592989401`):** Phase 3's paid-path code, built by Opus (his
+> call), reviewed by a second Opus, every finding fixed; IMPLEMENTATION doc §16b-§16c. **Nothing official has been
+> sent; no test patient has been sent.** **Next, in a new chat** (this one ran out of room): **step 3, the
+> rehearsal** (IMPLEMENTATION doc §9): his terminal, `models-check --out
+> docs/phases/evidence/phase-3/models-check-<today>.json` that morning, then `official-local --run rehearsal-base`
+> (free), `official-probe --run rehearsal-probe` (free), `official-submit --run rehearsal-haiku --part 1` / collect /
+> `--part 2` / collect (about 1-2 cents on line 1), `official-status` and the rehearsal write-up. **Then step 4:**
+> `lock-scoring --write` (only after any rehearsal fix to `assemble.py`), §13's checklist (the projection, arm 5's
+> rule, prices, Ollama), the runbook in `scratch/phase-3-runbook.md` with F4's recovery, C3, CI green. **Then the
+> official runs.** **Spent:** $1.73 of $30.
+
+## 2026-12-15 ~10:40 AM — Phase 3 code reviewed and fixed (the START HERE block as it stood)
 
 > **Phase 3's paid-path code is built (Opus, his call), reviewed by a second, separate Opus, and every finding
 > fixed** (his decisions ~10:09 AM: every fix, F2 (b), logged as the deviations log's entry 4). The review found no

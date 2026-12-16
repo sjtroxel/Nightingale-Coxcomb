@@ -1,0 +1,73 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01566QsXAxZctnZ7zVoeCZqN",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "cbad00ddfd43d52261c83a03c1a3c667fdcb0b43",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d07c1b4d199e7f5b6b9a21d09ae1e0e719199028aa20d1e63ca4343a3fce000c",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T15:31:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"Not applicable premise is not relevant here. The note describes a newly presented patient with no mention of prior bedaquiline use or any previous antimycobacterial therapy. Prior exposure is not mentioned, and a good note would likely mention it, so it is assumed not to be true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has symptoms of active TB (10 days of cough, nocturnal sweating, anorexia, fever). The sputum culture is positive for Mycobacterium tuberculosis, and the chest X-ray shows a cavitating infiltrate. This is direct evidence of active TB disease.\",\n    [0, 5, 6],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"The patient is described as previously healthy. There is no mention of cystic fibrosis, COPD, bronchiectasis, asthma, or other medically unstable respiratory disease. The cough is attributed to active TB, not to an underlying chronic respiratory condition.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The note reports a chest X-ray, not a chest CT, showing an infiltrate of 1.8 cm with cavitation. The cavity diameter is not specified, and the infiltrate size is not the same as a cavity size. A chest CT within 6 months or at screening is not described, so whether a cavity is 2 cm or larger cannot be determined from the note.\",\n    [5],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The note states the M. tuberculosis isolate is sensitive to streptomycin, an injectable aminoglycoside, but does not state the treatment regimen the patient has started or whether an aminoglycoside is planned. Current or planned injectable/inhaled aminoglycoside use cannot be confirmed or excluded from the note.\",\n    [6],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci5eRMrPtKQ9bvY48pSmA",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1814,
+      "output_tokens": 1557,
+      "output_tokens_details": {
+        "thinking_tokens": 915
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "trec-202146__NCT04630145__exc"
+}

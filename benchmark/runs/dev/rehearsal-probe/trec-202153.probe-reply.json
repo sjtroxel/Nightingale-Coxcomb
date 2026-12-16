@@ -1,0 +1,36 @@
+{
+  "outcome": "reply",
+  "patient_id": "trec-202153",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "attempts": 1,
+    "backend": "ollama-generate",
+    "git_clean": false,
+    "git_commit": "cbad00ddfd43d52261c83a03c1a3c667fdcb0b43",
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "quantization": "Q4_K_M",
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 1.0731164939934388,
+    "started_utc": "2026-12-16T15:23:29Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T15:23:30.8983373Z",
+    "done": true,
+    "done_reason": "length",
+    "eval_count": 50,
+    "eval_duration": 931657000,
+    "load_duration": 10113100,
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 46,
+    "prompt_eval_duration": 79180000,
+    "response": " She is a non-smoker and drinks alcohol occasionally. She has no history of trauma. She has no history of fever, chills, or night sweats. She has no history of weight loss. She has no history of trauma. She has",
+    "total_duration": 1071856200
+  }
+}

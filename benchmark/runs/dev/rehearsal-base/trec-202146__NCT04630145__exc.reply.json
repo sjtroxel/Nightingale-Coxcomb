@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "cbad00ddfd43d52261c83a03c1a3c667fdcb0b43",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10187600,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "40212c0090817c96b6b3194c2fc2f6fd111672b4c8b9e278e850a59d300fdca2",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 12.503343518008478,
+    "started_utc": "2026-12-16T15:18:54Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T15:19:07.1908765Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 639,
+    "eval_duration": 11968821000,
+    "load_duration": 10187600,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion requires previous exposure to bedaquiline. The patient note states he has a positive sputum culture for Mycobacterium tuberculosis and has not received TB vaccination. There is no mention of prior bedaquiline use. If the criterion were true, it would be a significant medical history detail unlikely to be omitted from a comprehensive admission note. Therefore, it is reasonable to assume the patient has not been exposed.\",\n        [],\n        \"not excluded\"\n    ],\n    \"1\": [\n        \"The criterion requires active Tuberculosis (TB) disease. The patient note explicitly states in sentence 6 that the sputum smear revealed a positive culture for Mycobacterium tuberculosis. This confirms the presence of active TB. Since the trial targets Mycobacterium Avium Complex (MAC-LD) and excludes active TB, this criterion is met.\",\n        [6],\n        \"excluded\"\n    ],\n    \"2\": [\n        \"The criterion requires cystic fibrosis or medically unstable respiratory disease (e.g., COPD, bronchiectasis, asthma). The patient note describes him as a 'previously healthy man' (sentence 2) with no mention of chronic respiratory conditions. While the note mentions cough and night sweats, these are attributed to the acute TB presentation rather than chronic disease. If the criterion were true, such a history would typically be recorded in the social history or past medical history sections. Thus, it is assumed the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ],\n    \"3\": [\n        \"The criterion requires one or more cavities >=2 cm in diameter on a chest CT scan taken within 6 months. The patient note (sentence 5) reports a chest X-ray showing a cavity with a diameter of 1.8 cm. The size (1.8 cm) is less than the threshold (2 cm). There is no mention of a CT scan, but X-ray findings are often used as a proxy for gross cavity size in such notes. Given the explicit measurement provided, we can infer the cavity size is insufficient to meet the exclusion criterion based on the available data.\",\n        [5],\n        \"not excluded\"\n    ],\n    \"4\": [\n        \"The criterion requires treatment with an injectable/inhaled aminoglycoside within 3 months. The patient note (sentence 6) indicates the TB drugs are sensitive to first-line drugs including isoniazid, streptomycin, rifampicin, and ethambutol. Streptomycin is an aminoglycoside, but the note does not state the patient is currently receiving it or has received it within the last 3 months. It only lists the drugs to which the bacteria are sensitive. Without explicit mention of current or recent streptomycin therapy, we cannot confirm the criterion is met. However, the absence of mention suggests it is likely not met.\",\n        [],\n        \"not excluded\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1217,
+    "prompt_eval_duration": 519304999,
+    "total_duration": 12547817400
+  },
+  "request_id": "trec-202146__NCT04630145__exc"
+}

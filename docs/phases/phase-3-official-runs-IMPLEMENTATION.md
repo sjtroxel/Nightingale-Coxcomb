@@ -345,6 +345,13 @@ unchanged.
 **A rehearsal finding is fixed before any official send**, as run code, and the rehearsal run again under a new run ID
 if the fix touched its path. Written up in `docs/phases/evidence/phase-3/rehearsal.md`.
 
+*Patched 2026-12-16 (as built; §16b item 1, §16d):* there is no `--rehearsal` flag on the `official-*` commands; the
+rehearsal is its own run IDs (`rehearsal-base`, `rehearsal-probe-2`, `rehearsal-haiku`), and the table's commands
+read `--run <that ID>`. The record checks do **not** run unchanged: they have a rehearsal mode,
+`record-checks --rehearsal` (its three runs in `benchmark/runs/dev/`, money on line 1, no scoring lock required,
+print only). `rehearsal-probe` is superseded by `rehearsal-probe-2` (its run record lacked the probe's options); its
+folder stays.
+
 ## 10. The scoring (D2, D4)
 
 ### 10.1 The assembly (`assemble.py`)
@@ -445,6 +452,13 @@ it.
 | **The records were never edited** | `runs-check` passes |
 | **Frozen files** | `lock-check` passes on the tree that ran the check |
 
+*Patched 2026-12-16 (as built, §16d):* **Settings** also covers the probe's `probe-run.json`: its `settings` equals
+the base arm's and its `probe` key equals what the probe sends (`num_predict` 50, `raw` true, temperature 0).
+**The records were never edited** also fails if any file under the checked runs' folders is untracked (`runs-check`
+cannot vouch for a record git has never held). **Every passing check names what it read** (records per run, files
+scanned, frozen files counted), so a pass on no records cannot look like a pass on all of them (the rehearsal's
+finding 1). The rehearsal mode is `record-checks --rehearsal` (§9's patch).
+
 ## 12. The deviations log (`benchmark/deviations-eval-v1.md`)
 
 Created at step 0, newest last, one entry per deviation: the date, what changed (file and commit), why, and **its
@@ -522,7 +536,7 @@ the frozen code, never from the results.
 | 0 **[done 2026-12-15 ~9:10 AM]** | He takes D1-D7; the amendments (§3) applied; the deviations log created | him; Opus | C1 (folded into C2 if he prefers) |
 | 1 **[built 2026-12-15 ~9:05 AM-10 AM by Opus, his call ~9:28 AM; §16b]** | `run/official.py`, the line 2 checks, the order check, the commit rule, D6's ledger rule, the model-mismatch rule, `official-status`, `models-check --out`, `run/probe.py`, `record-checks`, the rehearsal's runs; tests on fakes | ~~Sonnet (from a `scratch/` prompt)~~ **Opus**; **a second, separate Opus reviews** | C2 |
 | 2 **[built, same; §16b]** | `assemble.py`, its known-answer tests (§10.2), `lock-scoring`, `gate.check_scoring`, `make results-check`; tests | as step 1 | C2 |
-| 3 | **The rehearsal** (§9), his terminal for the Batch; findings fixed | him; Opus reads back | C3 (with step 4) |
+| 3 **[run 2026-12-16 9:09-9:36 AM; findings 1-2 fixed, §16d; `rehearsal-probe-2` and `record-checks --rehearsal` left]** | **The rehearsal** (§9), his terminal for the Batch; findings fixed | him; Opus reads back | C3 (with step 4); *his commit of the fixes and the records comes first, because the gate refuses a modified tracked file* |
 | 4 | `lock-scoring --write`; §13's checklist; the runbook written | him; Opus | **C3, pushed, CI green: the last commit before a test patient is sent** |
 | 5 | The runs (§14 steps 1-5) | him; Opus reads back | backup commits, his choice |
 | 6 | Record checks, the reveal, the cost patch, the explanation, the DoD audit, START HERE, ROADMAP, version 0.3.0 | Opus; him | C-close |
@@ -612,6 +626,41 @@ three are the before-the-key checks that `batch_submit` and `authorize` repeat a
 are equivalent (T3), and one (the ledger rule read as "contains" instead of "starts with") is now pinned by a test.
 The 4 were broken by hand at their new lines: each caught. Every source and test file was hashed before the run
 and found identical after it. **`make check` green: 2,824 passed** (2,798 before the fixes), web 145.
+
+### 16d. The rehearsal's findings, and the fixes (2026-12-16)
+
+The rehearsal ran 2026-12-16 9:09-9:36 AM CST (his terminal, at `cbad00d`; `docs/phases/evidence/phase-3/rehearsal.md`).
+Every send path worked; $0.02 booked on line 1. Two findings needed code, built by Sonnet from
+`scratch/p3-s3-rehearsal-fixes-prompt.md` and reviewed by Opus (~10:00 AM, no defect found); Opus then added the
+third change below at review, his yes (~10:05 AM). Run code only: no frozen file and not `assemble.py`;
+`lock-check` 29 match.
+
+1. **The probe's run record states what it sends** (finding 2). `probe-run.json` gains a `probe` key,
+   `{"num_predict": 50, "raw": true, "temperature": 0}`, built by `probe.probe_options()` from the same constants
+   `body_for` sends; `settings` stays the base arm's. A folder with the old pin refuses to resume
+   (`RunSetupChanged`), so **`rehearsal-probe-2`** is a new run ID (kind probe, arm base, base run
+   `rehearsal-base`); `rehearsal-probe` stays in `SPECS` for `official-status`, and is not checked.
+2. **`record-checks --rehearsal`** (finding 1). One `run_checks`, the mode carried in `Inputs` (`specs`,
+   `money_line`, `require_scoring_lock`, defaulting to the official mode; `default_inputs(rehearsal=True)` sets all
+   three and scopes the untracked-file search to the checked folders). The runs are `official.REHEARSAL_CHECKED`.
+   `--write` is refused with `--rehearsal`; `reveal` calls the official mode only.
+3. **Every passing check names what it read** (Opus, at review): the rehearsal's table read "nothing to report" for
+   Settings, After the tag, the local identity and Test patients, which a pass on no records would also print. Now
+   each states its counts per run.
+4. **Two tests read the disk, not git** (found by Sonnet: `make check` was red, 2 failed, with the rehearsal's
+   folders untracked on disk). `test_records.py`'s real-file test expected `run.json` in every `dev/` folder; it now
+   skips probe folders (probe records are checked by `record-checks` and `runs-check`, not by that test).
+   `test_pilot.py` treated every non-pilot collected Batch as older than the Batch times; now only `skeleton-batch`
+   is, which the official folders would also have broken.
+
+**Before any record exists for the new probe,** the print-only `record-checks --rehearsal` on the real records
+(~10:10 AM) passed Lock, Model, Settings, After the tag, Test patients, the local identity, Money and Frozen
+files, and failed exactly Complete (`rehearsal-probe-2` has no folder) and Records never edited (26 rehearsal
+files uncommitted). **`make check` green, 2,846 passed** (2,825 and 2 failed before), web 145.
+
+**Left, in order:** his commit of all of the above with the rehearsal's records; `official-probe --run
+rehearsal-probe-2`, `official-status --run rehearsal-probe-2`; his commit of that folder; `record-checks
+--rehearsal`, every check passed, its table pasted into `rehearsal.md`; then step 4.
 
 ## 17. Decisions for him
 

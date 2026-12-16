@@ -701,7 +701,12 @@ def test_the_new_provenance_fields_are_none_when_a_record_does_not_carry_them() 
 
 # --- Phase 1's committed records still load and validate -------------------------------------------------
 
-COMMITTED_RUNS = sorted((ROOT / "benchmark/runs/dev").glob("*/"))
+# A probe's folder holds probe-run.json and its own records, not a run's (Phase 3 §8).
+COMMITTED_RUNS = sorted(
+    folder
+    for folder in (ROOT / "benchmark/runs/dev").glob("*/")
+    if not (folder / "probe-run.json").is_file()
+)
 # The run folders committed before D3 (2026-12-09), in the old shape. Every later folder carries D3's four.
 PHASE_ONE_NAMES = frozenset(
     {"resume-test", "resume-test-2", "skeleton-batch", "skeleton-local", "skeleton-standard"}
