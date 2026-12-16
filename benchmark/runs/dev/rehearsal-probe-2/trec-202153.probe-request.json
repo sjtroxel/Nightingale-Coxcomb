@@ -1,0 +1,19 @@
+{
+  "body": {
+    "model": "nc-qwen3.5-4b-base",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 50,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "prompt": "Patient is a 34-year-old woman from Jordan who comes to clinic with some general and non-specific bones and joints pain. She is married and has 3 children. Her past medical and drug history are unremarkable.",
+    "raw": true,
+    "stream": false
+  },
+  "body_sha256": "041f6e318791db92d186a73586bb573acda38dfe63afd0eecd046ae910fceb2f",
+  "patient_id": "trec-202153"
+}
