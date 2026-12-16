@@ -32,6 +32,8 @@ RECORDS = (
     "docs/phases/evidence/phase-2.5/review/review.meta.json",
     "docs/phases/evidence/phase-2.5/review/review.md",
     "benchmark/lock.json",  # the lock, written read-only, once (tag day, 2026-12-14)
+    "benchmark/lock-scoring.json",  # the scoring lock, written read-only, once (2026-12-16)
+    "benchmark/lock-scoring-2.json",  # a later scoring lock, the same
 )
 NOT_A_RECORD = "docs/KNOWN-GAPS.md"
 

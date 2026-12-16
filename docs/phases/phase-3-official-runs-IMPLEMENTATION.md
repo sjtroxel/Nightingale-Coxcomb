@@ -536,8 +536,8 @@ the frozen code, never from the results.
 | 0 **[done 2026-12-15 ~9:10 AM]** | He takes D1-D7; the amendments (§3) applied; the deviations log created | him; Opus | C1 (folded into C2 if he prefers) |
 | 1 **[built 2026-12-15 ~9:05 AM-10 AM by Opus, his call ~9:28 AM; §16b]** | `run/official.py`, the line 2 checks, the order check, the commit rule, D6's ledger rule, the model-mismatch rule, `official-status`, `models-check --out`, `run/probe.py`, `record-checks`, the rehearsal's runs; tests on fakes | ~~Sonnet (from a `scratch/` prompt)~~ **Opus**; **a second, separate Opus reviews** | C2 |
 | 2 **[built, same; §16b]** | `assemble.py`, its known-answer tests (§10.2), `lock-scoring`, `gate.check_scoring`, `make results-check`; tests | as step 1 | C2 |
-| 3 **[run 2026-12-16 9:09-9:36 AM; findings 1-2 fixed, §16d; `rehearsal-probe-2` and `record-checks --rehearsal` left]** | **The rehearsal** (§9), his terminal for the Batch; findings fixed | him; Opus reads back | C3 (with step 4); *his commit of the fixes and the records comes first, because the gate refuses a modified tracked file* |
-| 4 | `lock-scoring --write`; §13's checklist; the runbook written | him; Opus | **C3, pushed, CI green: the last commit before a test patient is sent** |
+| 3 **[done 2026-12-16: run 9:09-9:36 AM; findings 1-2 fixed, §16d; `rehearsal-probe-2` and `record-checks --rehearsal`, every check passed, ~12:44 PM]** | **The rehearsal** (§9), his terminal for the Batch; findings fixed | him; Opus reads back | C3 (with step 4); *his commit of the fixes and the records comes first, because the gate refuses a modified tracked file* |
+| 4 **[written 2026-12-16 ~1:00-1:20 PM: the scoring lock from `a56f8ae`, `projection.md`, `scratch/phase-3-runbook.md`; C3 and CI left]** | `lock-scoring --write`; §13's checklist; the runbook written | him; Opus | **C3, pushed, CI green: the last commit before a test patient is sent** |
 | 5 | The runs (§14 steps 1-5) | him; Opus reads back | backup commits, his choice |
 | 6 | Record checks, the reveal, the cost patch, the explanation, the DoD audit, START HERE, ROADMAP, version 0.3.0 | Opus; him | C-close |
 
@@ -658,9 +658,16 @@ third change below at review, his yes (~10:05 AM). Run code only: no frozen file
 files, and failed exactly Complete (`rehearsal-probe-2` has no folder) and Records never edited (26 rehearsal
 files uncommitted). **`make check` green, 2,846 passed** (2,825 and 2 failed before), web 145.
 
-**Left, in order:** his commit of all of the above with the rehearsal's records; `official-probe --run
+~~**Left, in order:** his commit of all of the above with the rehearsal's records; `official-probe --run
 rehearsal-probe-2`, `official-status --run rehearsal-probe-2`; his commit of that folder; `record-checks
---rehearsal`, every check passed, its table pasted into `rehearsal.md`; then step 4.
+--rehearsal`, every check passed, its table pasted into `rehearsal.md`; then step 4.~~ **[done 2026-12-16]** His
+commit `e1561e3` (the fixes and the rehearsal's records); `rehearsal-probe-2` sent 4, its record carrying the
+probe's options; `official-status` 4 probe records, 0 failed; his commit `a56f8ae`; `record-checks --rehearsal` at
+`a56f8ae`, **every check passed**, each naming its records (table in `rehearsal.md`). **Step 3 is done; step 4 is
+next.** Finding 3 decided (his, ~12:57 PM): no code change, stated in the methods. His call: the docs commit is
+folded into C3 (safe: `lock-scoring --write` checks only `assemble.py` and `lock.json`, and no gated command runs
+before C3). Added for C3: both pre-commit fixers exclude `benchmark/lock-scoring*.json`, written read-only by
+`store.write_once` (`end-of-file-fixer` opens every file for writing, so it would crash at C3 as on tag day).
 
 ## 17. Decisions for him
 

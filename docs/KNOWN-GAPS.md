@@ -2,7 +2,31 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-16 ~10:15 AM (REHEARSAL RUN; FIXES BUILT; HIS COMMIT NEXT)
+## START HERE — where things stand, 2026-12-16 ~1:20 PM (STEP 4 WRITTEN; HIS C3 NEXT)
+
+> **Step 3, the rehearsal, is done** (`a56f8ae`; `record-checks --rehearsal` passed every check, table in
+> `docs/phases/evidence/phase-3/rehearsal.md`). **Step 4 is written, uncommitted:** `lock-scoring --write` ran
+> ~1:00 PM from `a56f8ae` (`assemble.py` `03c84cc4...`, hashes checked independently, `make lock-check` matches);
+> §13's checklist in `docs/phases/evidence/phase-3/projection.md` (spent $1.75; line 2 projected $5.40 against
+> $13.00; central total about $17.51; no cut forced; **the tightest point is Opus part 2, margin about $0.93** if his
+> other projects spend nothing on the shared balance meanwhile; arm 5's rule confirmed to read no score); the runbook
+> in `scratch/phase-3-runbook.md` (every command, the line to look for, F4's moved-HEAD recovery). **Nothing official
+> has been sent; no test patient has been sent.** **Next:** his read of `projection.md` and the runbook; then **C3**
+> (his call ~12:57 PM: the rehearsal-close docs fold into it), pushed, CI green: the last commit before a test patient
+> is sent; then the runbook's step 1, the base arm (free). **Finding 3 DECIDED** (his, ~12:57 PM): local replies'
+> `git_clean: false` is stated in the methods, no code change. **Hook fix, in C3:** both pre-commit fixers exclude
+> `benchmark/lock-scoring*.json` (written read-only, like `lock.json`, whose crash on 12/14 this prevents at C3).
+> **§13 items 3-5 (prices, `models-check`, Ollama) go in an untracked `run-log.md` on the morning of the first
+> submit**, never into a tracked file (the gate). `make check` green, 2,846. **Calendar:** about two weeks ahead
+> (Phase 3's batches were planned for 12/21-12/27).
+
+## 2026-12-16 ~12:45 PM — rehearsal done; step 4 next (the START HERE block as it stood)
+
+> **Step 3, the rehearsal, is done.** His commit `e1561e3`; `rehearsal-probe-2` sent 4; his commit `a56f8ae`;
+> `record-checks --rehearsal` passed every check. Finding 3 decided; his docs commit folded into C3; the hook fix
+> for the scoring lock made. Next was step 4.
+
+## 2026-12-16 ~10:15 AM — rehearsal run; fixes built (the START HERE block as it stood)
 
 > **The rehearsal ran 9:09-9:36 AM** (his terminal, at `cbad00d`, the pilot's 5 TREC calls): every send path worked,
 > $0.02 on line 1. Write-up: `docs/phases/evidence/phase-3/rehearsal.md`. **Its two code findings are fixed**

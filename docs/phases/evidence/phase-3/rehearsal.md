@@ -36,7 +36,9 @@ and 8,478 output at $0.05 / $0.25 per million, come to about $0.0026).
 3. **Local replies record `git_clean: false`** because that morning's `models-check-<date>.json` is untracked when
    the run starts (and, on a resume, the run folder itself is). The gate's check 4 ignores untracked files, and the
    record checks do not read `git_clean`, so nothing depends on it; the Batch replies are false by construction
-   (§3 item 5). Proposed: stated here and in the methods, no code change. Open: his decision.
+   (§3 item 5). Proposed: stated here and in the methods, no code change. **DECIDED 2026-12-16 ~12:57 PM (his), as
+   proposed:** no code change; the methods say that `git_clean` is not read by any check and is false on every Batch
+   reply by construction and on local replies whenever an untracked file sits in the tree.
 4. **`make check` went red with the rehearsal's folders untracked on disk** (2 failed; found by Sonnet, 2026-12-16).
    Two real-file tests read every folder on disk, not what git holds: one expected `run.json` in a probe folder,
    one took the rehearsal's Batch records for Phase 1's. **Fixed (§16d item 4);** the second would also have broken
@@ -62,8 +64,32 @@ are the expected ones: `rehearsal-probe-2` has not run, and the rehearsal's fold
 
 ## The probe's rerun and the final record checks
 
-Left: `official-probe --run rehearsal-probe-2`, `official-status`, and `record-checks --rehearsal` with every check
-passed, its table here.
+2026-12-16 ~12:39-12:44 PM, his terminal, after his commit of the fixes and the rehearsal's records (`e1561e3`).
+
+| Step | Command | Result |
+|---|---|---|
+| probe | `official-probe --run rehearsal-probe-2` | sent 4, skipped 0, no reply 0; `trec-202111` not probeable (the frozen rule), as before. `probe-run.json` now carries `probe: {num_predict: 50, raw: true, temperature: 0}` (finding 2's fix); all 4 replies `done_reason: length` at 50 tokens |
+| status | `official-status --run rehearsal-probe-2` | 4 probe records; 0 failed attempts |
+| commit | his, `a56f8ae` | 9 files: the run record, 4 requests, 4 replies |
+
+`record-checks --rehearsal`, print only, ~12:44 PM, at `a56f8ae`. **Every check passed**, each naming what it read
+(finding 1's fix):
+
+| Check | Passed | Found |
+|---|---|---|
+| Lock | yes | the scoring lock is not required for the rehearsal; commit cbad00ddfd43: frozen files match; commit e1561e3a83a2: frozen files match |
+| Complete | yes | rehearsal-base: 5 records; rehearsal-probe-2: 4 records; rehearsal-haiku: 5 records |
+| Model | yes | rehearsal-base: {'nc-qwen3.5-4b-base': 5}; rehearsal-probe-2: {'nc-qwen3.5-4b-base': 4}; rehearsal-haiku: {'claude-haiku-5-5': 5} |
+| Settings | yes | rehearsal-base: pin matches the gate's settings; rehearsal-probe-2: pin matches the base arm's settings and the probe's options; rehearsal-haiku: pin matches the gate's settings |
+| After the tag | yes | rehearsal-base: 5 records read; rehearsal-probe-2: 4 records read; rehearsal-haiku: 5 records read |
+| Test patients only where they belong | yes | 401 files read in dev/, 0 in official/ |
+| Local identity | yes | rehearsal-base: 5 replies, Ollama 0.40.22, digest 2270a565fa0d; rehearsal-probe-2: 4 replies, Ollama 0.40.22, digest 2270a565fa0d |
+| Money | yes | rehearsal-haiku msgbatch_01Au19KEUkThnKniQYeyE5WG: $0.01, line 1; rehearsal-haiku msgbatch_01566QsXAxZctnZ7zVoeCZqN: $0.01, line 1 |
+| Records never edited | yes | runs-check: 401 tracked records, none modified or deleted, ever |
+| Frozen files | yes | 29 frozen files match the lock |
+
+`record-checks: every check passed`. The rehearsal is done; findings 1, 2 and 4 are fixed, finding 3 decided (no
+code change, stated in the methods). Nothing official and no test patient was sent; the rehearsal's total stays $0.02, line 1.
 
 ## Observations, no action
 
