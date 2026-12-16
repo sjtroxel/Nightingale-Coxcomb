@@ -30,6 +30,9 @@
 - **Patched 2026-12-11 (Phase 2.5 step 3, his confirmation ~12:22 PM):** §3.1 and §4 line 2 re-projected from the
   pilot's measured thinking and visible output at the chosen level (`high`), replacing the scenarios as the estimate;
   the ceiling re-stated at `max_tokens` 6,000; §4 line 1's spend recorded; the $15 re-plan point checked.
+- **Patched 2026-12-16 (Phase 3's close, IMPLEMENTATION doc §14 step 8):** §3.1 and §4 line 2's estimate replaced by
+  the measured cost of the official runs ($3.00, `docs/spend-ledger.csv`); §4 line 1's spend updated (the rehearsal's
+  $0.02); the $15 re-plan point checked against the ledger.
 
 ---
 
@@ -131,6 +134,21 @@ behavior on JSON answers; the Phase 2.5 IMPLEMENTATION doc's §14a, step 2). **A
 read 5 TREC calls per arm; the test calls may draw more thinking. The ceiling is the true bound and is above line 2's
 cap, as it was at 8,000: the two-check rule (§4.1, `09` F1) governs it, not the cap.
 
+*Measured 2026-12-16 (Phase 3, the official runs; `docs/spend-ledger.csv`, `benchmark/results/eval-v1-extras.json`):*
+**line 2 spent $3.00**, against the $4.11 projection above and the runner's $5.40 (§4.1's per-batch rule). Every
+Batch was charged as billed, rounded up to the cent; none was resubmitted.
+
+| arm | thinking per call, mean (pilot) | visible output per call, mean | charged | projected above |
+|---|---|---|---|---|
+| Haiku 5.5 | 975 (968) | 441 | $0.09 | $0.13 |
+| Sonnet 5.5 | 4 (0) | 321 | $0.65 | $0.86 |
+| Opus 5.5 (two Batches) | 264 (233) | 349 | $1.90 | $2.61 |
+| the four extra Haiku runs | | | $0.36 | $0.51 |
+| **line 2** | | | **$3.00** | **$4.11** |
+
+The caution above did not bite: the test calls drew about the pilot's thinking, and one reply of the three arms
+reached `max_tokens` (one Haiku call, its 6 judgments cut off). Input was 305,851 tokens per arm, as counted.
+
 *The scenarios below are the 2026-12-09 projection, kept for the record.*
 
 *Re-projected 2026-12-09 (Phase 2 step 6): input is now the measured 305,851 tokens per arm (was about 266,000);
@@ -210,14 +228,14 @@ Listed in the order the money is spent. "Cap" is the most this line may spend be
 | # | line | central | cap |
 |---|---|---|---|
 | 0 | **Outside review of `00`-`07`** (`08`, Gemini 4 Carbon via OpenRouter, 2026-12-02): **spent** | $0.97 | $0.97 |
-| 1 | Skeleton and pilot: the walking skeleton's Haiku 5.5 calls (under a cent at worst), then the pilot's 10 calls per Claude arm, **non-test patients** (TREC 2021): **spent $0.19** (skeleton $0.02, 2026-12-07; pilot $0.17, 2026-12-11) | $0.19 | $1.25 |
-| 2 | Criterion test, three Claude arms, and the four extra Haiku runs (*re-projected from the pilot 2026-12-11, §3.1; was $9.17, and $9.05 before that*) | $4.11 | $13.00 |
+| 1 | Skeleton and pilot: the walking skeleton's Haiku 5.5 calls (under a cent at worst), then the pilot's 10 calls per Claude arm, **non-test patients** (TREC 2021): **spent $0.21** (skeleton $0.02, 2026-12-07; pilot $0.17, 2026-12-11; Phase 3's rehearsal $0.02, 2026-12-16) | $0.21 | $1.25 |
+| 2 | Criterion test, three Claude arms, and the four extra Haiku runs: **spent $3.00, measured 2026-12-16** (§3.1; *was $4.11 projected from the pilot 2026-12-11, $9.17 and $9.05 before that*) | $3.00 | $13.00 |
 | 3 | Teacher answers, 3,000 calls (*now an open-weights teacher, `04` §2.1; re-priced in `05`*) | $1.33 | $3.00 |
 | 4 | Fine-tune GPU | $3.00 | $5.00 |
 | 5 | Demo prompt development on Haiku 5.5 | $0.50 | $0.50 |
 | 6 | Demo, two Sonnet 5.5 builds | $5.10 | $5.00 |
 | 7 | **Outside reviews, pre-tag and pre-launch**: a review of the filled `07` before `eval-v1` (at most $0.25, Phase 2.5), then the pre-launch review (`05` Phase 7), via OpenRouter | $1.00 | $1.25 |
-| | **Total** | **about $16.20** (*2026-12-11; was about $21.47*) | **$29.97** |
+| | **Total** | **about $15.11** (*2026-12-16, line 2 measured; was about $16.20, and $21.47 before that*) | **$29.97** |
 
 **What changed on 2026-12-03 (his decision, `08` §5 item 3):** every outside review counts inside the $30, today's
 $0.97 included, so there is one total to watch rather than two. To make room: the pilot's cap drops from $1.50 to
@@ -225,6 +243,12 @@ $1.25, which §5 shows it cannot exceed even if every call hits its cap (at `max
 $7.00 to $5.50 together. **Read line 6 plainly: its cap now sits just under its central estimate.** Two Sonnet builds
 fit only if the first comes in at or under $2.50. If it costs more, the demo gets one Sonnet build, which is already
 item 3 of the cut list (`05` §5.3), and the page says so.
+
+**Checked 2026-12-16 against the $15 re-plan point (Phase 3's close):** **spent $4.75** by the ledger (lines 0, 1, 2
+and 7's pre-tag review). At the central figures for the rest (lines 3-4 $4.33, line 5 $0.50, line 6 $5.10, line 7's
+pre-launch review $0.43) the plan spends about **$15.11**, crossing $15 only at the last line, the pre-launch review;
+if any later line comes in a little under its central figure, it does not cross at all. The caps are unchanged; at
+every cap the plan is still $29.97.
 
 **Checked 2026-12-11 against the $15 re-plan point:** spent so far $1.16 (lines 0 and 1, `docs/spend-ledger.csv`);
 after line 2 at its projection, about $5.27. At the new central figure the plan spends about $16.20, so it still

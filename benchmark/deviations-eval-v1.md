@@ -59,3 +59,21 @@ A run-code fix is made only for an infrastructure fault, never because of what a
   F2, which called option (a), resending, the literal reading of `07`); his decision 2026-12-15 ~10:09 AM: **(b)**,
   keep the rule and log it here, before any official run.
 - **Effect on the runs:** none. Decided before any official run; the record checks name every such reply.
+
+## 5. 2026-12-16 — the record entry 2 promised, and the runs against entries 2-4
+
+Not a new deviation: the facts entries 2 and 4 said would be recorded, written at Phase 3's close.
+
+- **Entry 2's scoring lock:** `benchmark/lock-scoring.json` written 2026-12-16 ~1:00 PM CST by `lock-scoring --write`
+  from commit `a56f8ae`: `assemble.py` `03c84cc45b3d3c6a0e2eba2ab8781c3e9ae99d91d2d36aa0b9ba6f3c26d23e31`, `lock.json`
+  `c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff`. Committed in `ea76a84` (C3), CI green, before the
+  first official request (the base arm, 1:20 PM; the first Batch, 20:42:42Z). Every official reply carries the lock's
+  hash. The reveal ran once, ~4:03 PM, at commit `d6c33be` (both locks matching, the tracked tree clean,
+  every record check passing, as `gate.check_scoring` and the second review's F6 require).
+- **Entry 3:** the spread was computed as defined: five Haiku runs, range 4.2 points, all five agreeing on 784 of 959
+  judgments (`benchmark/results/eval-v1-extras.json`).
+- **Entry 4:** never applied. Every official reply was answered by the model requested (all 1,470 Claude replies, seven runs of 210; record
+  check "Model").
+- **Run-code fixes during the runs: none.** No official run was stopped, resumed, resubmitted or retried; no attempt
+  record exists.
+- **Effect on the runs:** none.

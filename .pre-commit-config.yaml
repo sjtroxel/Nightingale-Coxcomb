@@ -65,10 +65,13 @@ repos:
       # Added 2026-12-14 (tag day; the fixer crashed on it before commit P): benchmark/lock.json, written read-only, once.
       # Added 2026-12-16 (before step 4 writes it): the scoring lock, lock-scoring.json and any lock-scoring-<n>.json,
       # written read-only, once, like lock.json.
+      # Added 2026-12-16 (Phase 3's close, before the commit could crash): the reveal's outputs. record-checks.md and
+      # summary.md are written read-only, once; eval-v1.json and eval-v1-extras.json are compared byte for byte by
+      # `make results-check`, so a fixer's added newline would fail CI.
       # tests/test_precommit_config.py keeps this exclusion in place.
       - id: end-of-file-fixer
-        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check[^/]*|pilot-summary)\.json$|docs/phases/evidence/.*(\.raw\.json|\.meta\.json|/review\.md)$|benchmark/settings/eval-v[0-9]+\.toml$|benchmark/lock(-scoring(-[0-9]+)?)?\.json$)
+        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check[^/]*|pilot-summary)\.json$|docs/phases/evidence/.*(\.raw\.json|\.meta\.json|/review\.md)$|benchmark/settings/eval-v[0-9]+\.toml$|benchmark/lock(-scoring(-[0-9]+)?)?\.json$|benchmark/results/eval-v[0-9]+(-extras)?\.json$|docs/phases/evidence/[^/]+/(record-checks|summary)\.md$)
       - id: trailing-whitespace
-        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check[^/]*|pilot-summary)\.json$|docs/phases/evidence/.*(\.raw\.json|\.meta\.json|/review\.md)$|benchmark/settings/eval-v[0-9]+\.toml$|benchmark/lock(-scoring(-[0-9]+)?)?\.json$)
+        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check[^/]*|pilot-summary)\.json$|docs/phases/evidence/.*(\.raw\.json|\.meta\.json|/review\.md)$|benchmark/settings/eval-v[0-9]+\.toml$|benchmark/lock(-scoring(-[0-9]+)?)?\.json$|benchmark/results/eval-v[0-9]+(-extras)?\.json$|docs/phases/evidence/[^/]+/(record-checks|summary)\.md$)
 
 # Deliberately NOT included: no-commit-to-branch. He commits directly to main.

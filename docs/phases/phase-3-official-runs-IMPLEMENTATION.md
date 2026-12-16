@@ -540,7 +540,7 @@ the frozen code, never from the results.
 | 3 **[done 2026-12-16: run 9:09-9:36 AM; findings 1-2 fixed, §16d; `rehearsal-probe-2` and `record-checks --rehearsal`, every check passed, ~12:44 PM]** | **The rehearsal** (§9), his terminal for the Batch; findings fixed | him; Opus reads back | C3 (with step 4); *his commit of the fixes and the records comes first, because the gate refuses a modified tracked file* |
 | 4 **[done 2026-12-16: the scoring lock from `a56f8ae`, `projection.md`, the runbook; C3 `ea76a84` pushed, CI green ~1:17 PM]** | `lock-scoring --write`; §13's checklist; the runbook written | him; Opus | **C3, pushed, CI green: the last commit before a test patient is sent** |
 | 5 **[done 2026-12-16 1:20-4:00 PM: the base arm, the probe and all eight Batches; line 2 $3.00; `run-log.md`]** | The runs (§14 steps 1-5) | him; Opus reads back | backup commits, his choice |
-| 6 | Record checks, the reveal, the cost patch, the explanation, the DoD audit, START HERE, ROADMAP, version 0.3.0 | Opus; him | C-close |
+| 6 **[done 2026-12-16 ~4:01-5:00 PM: record checks, the reveal (his), the close; §16e]** | Record checks, the reveal, the cost patch, the explanation, the DoD audit, START HERE, ROADMAP, version 0.3.0 | Opus; him | C-close |
 
 **The commits are his**, each after `make check`, `phase 3: ...`. **Model choice:** Sonnet for steps 1-2's code, Opus for
 the reviews, the rehearsal read-backs and anything that goes wrong mid-run.
@@ -669,6 +669,63 @@ next.** Finding 3 decided (his, ~12:57 PM): no code change, stated in the method
 folded into C3 (safe: `lock-scoring --write` checks only `assemble.py` and `lock.json`, and no gated command runs
 before C3). Added for C3: both pre-commit fixers exclude `benchmark/lock-scoring*.json`, written read-only by
 `store.write_once` (`end-of-file-fixer` opens every file for writing, so it would crash at C3 as on tag day).
+
+### 16e. The close (2026-12-16 ~4:05-5:00 PM): the DoD audit, and what the phase found
+
+**Every official run ran in one afternoon, his terminal** (`docs/phases/evidence/phase-3/run-log.md`): C3 `ea76a84`
+(CI green) at ~1:15 PM; the base arm 1:20-2:18 PM; the probe ~2:31 PM; eight Batches 2:42-3:59 PM, each 1.5 to 3
+minutes; his commit `d6c33be`; `record-checks` and `--write` ~4:01 PM; **the reveal ~4:03 PM, once.** No official
+run was stopped, resumed, resubmitted or retried; no attempt record exists; no run-code fix was made during the runs
+(deviations log entry 5). Line 2 spent **$3.00** (projected $5.40 by the runner's rule, $4.11 by `03`'s); v1 **$4.75
+of $30**. His three fresh Console readings during the runs (Sonnet, each Opus part) matched the ledger to the cent, or
+within two cents of the Console's own lag.
+
+#### The DoD audit (§16), before his close commit
+
+| # | Met? | The proof |
+|---|---|---|
+| 1 | **yes** | `evidence/phase-3/projection.md`, committed in C3 `ea76a84` at ~1:15 PM, before the first official Batch (`created_utc` 20:42:42Z, 2:42 PM CST); `models-check-2026-12-16.json` (all three `active`); the price page re-read live ~2:40 PM, unchanged (`run-log.md`); `make doctor` 0.40.22; the gate read Ollama's version and digest at the start and after every call |
+| 2 | **yes** | `benchmark/runs/official/eval-v1-{haiku,sonnet,opus}/`, 210 replies each, every one a reply (no "no reply"); submitted in order by `official-submit`'s order check (`tests/test_official.py`), each after its printout and his `yes`; Opus in two Batches (D1); ledger rows naming all four Batches; record checks Complete, Lock and Money |
+| 3 | **yes** | `eval-v1-base/`, 210 replies on `nc-qwen3.5-4b-base`, Ollama 0.40.22, digest `2270a565fa0d` (record check Local identity); every reply through the truncation check, none refused, no window filled, one loop cut off at 8,192 tokens (`07` §6.1) |
+| 4 | **yes** | `eval-v1-haiku-run2` to `-run5`, 210 replies each; `eval-v1-probe`, 10 of 10 probed, none unprobeable |
+| 5 | **yes** | `benchmark/results/eval-v1.json` and `eval-v1-extras.json`, written once by `reveal` at `d6c33be` (both locks matching, `gate.check_scoring`); `make results-check` matches both byte for byte; `lock-scoring.json` written from `a56f8ae` and committed in C3 before the first official request. **Results and summary committed in his close commit** |
+| 6 | **yes** | `evidence/phase-3/record-checks.md`: every check passed (3,806 tracked records); passed again inside the reveal |
+| 7 | **yes** | `planning/03`, patched 2026-12-16: §3.1 measured table, §4 line 2 $3.00, total about $15.11, the $15 point checked (crossed, at central figures, only at the pre-launch review); `make ledger-check`: $4.75 of $30 |
+| 8 | **yes, pending CI on the close commit** | `make check` exit 0 before the close commit; `docs/paired-tests-explained.md`, with a four-question check (his answers pending). **Written after the reveal, not before it as §15 planned**; its first five sections are from the frozen code only, its last is marked as reading the results. CI on the close commit is read after his push |
+
+#### What the phase found (descriptive; the results files are the record)
+
+1. **Both pre-registered comparisons are distinguishable on this benchmark.** P1, the free model minus Haiku, -15.3
+   points (98.3% interval -22.8 to -7.6), read beside the cut-off rates as `07` §7.2 requires: 0.4% (base) and 0.6%
+   (Haiku), so the gap is not the base model's loops; on the 867 judgments both parsed, 64.1% against 76.1%. P3, Opus
+   minus Haiku, +5.1 points (1.2 to 9.2); its measured smallest detectable difference is 5.4 points. P2 waits on
+   Phase 4.
+2. **The free model scored below the floor**: 58.7% (52.5-65.1) against 65.1% for a constant answer per type. Its
+   failures over N: 313 wrong labels, 47 judgments in unparseable replies, 25 invalid labels, 7 missing, 4 cut off.
+   Published as it is (`00` §4 principle 6); it is the baseline Phase 4's fine-tune is measured against.
+3. **Haiku's run-to-run spread is about as large as P3's gap.** The five Haiku runs scored 72.3% to 76.4% (range 4.2
+   points; all five agree on 81.8% of judgments). Against each run's count, Opus's 759 would give gaps of 2.7 to 6.9
+   points (simple subtraction, not a frozen figure). P3 uses run 1, as fixed in advance; the spread is a source of
+   uncertainty the paired interval does not include, and **the methods page should state it beside P3** (Phase 6).
+4. **Cost against accuracy:** per 1,000 judgments at the Batch price, Haiku $0.09 (74.0%), Sonnet $0.67 (77.4%), Opus
+   $1.98 (79.1%); at the standard price, twice that. Sonnet thought on almost no call (mean 4 thinking tokens), as in
+   the pilot.
+5. **GPT-4's saved answers scored 87.8%** (83.9-91.2), above every arm; every such comparison is secondary and carries
+   the anchoring caveat (`07` §2.1: the key was built from GPT-4's answers, an advantage whose size cannot be measured).
+6. **The probe found no memorization**: 10 notes probed, 0 matched (`07` §11's rule: 10 or more consecutive words).
+7. **The Batches were fast**: 1 m 27 s to 2 m 50 s each, against a 24-hour limit; the whole paid half took about 80
+   minutes of his time.
+
+#### Carried forward
+
+- **Phase 6's methods page:** the GPT-4 anchoring (§2.1) and contamination (§2.2) first; rehearsal finding 3 (local
+  replies record `git_clean: false` when an untracked file is in the tree; no check reads it; decided 2026-12-16);
+  Haiku's spread beside P3 (finding 3 above); the 98.3% coverage caveat with 53 patients (`07` §7.1); why Opus ran in
+  two Batches (money, decided before any reply); the deviations log.
+- **Phase 4:** P2 and arm 5; the cut rule on Monday 2027-01-04 (`projection.md` §2), which reads no score.
+- **The README's status line is his prose** and stops at Phase 2; Phases 2.5 and 3 closed on 2026-12-14 and
+  2026-12-16.
+- `docs/paired-tests-explained.md`'s check: his answers.
 
 ## 17. Decisions for him
 

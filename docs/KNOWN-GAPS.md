@@ -2,16 +2,25 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-16 ~4:05 PM (EVERY OFFICIAL RUN DONE; RECORD CHECKS NEXT)
+## START HERE — where things stand, 2026-12-16 ~5:00 PM (PHASE 3 CLOSED; HIS CLOSE COMMIT NEXT)
 
-> **Every official run is complete** (§14 steps 1-5, one afternoon): the base arm and the probe (free), then eight
-> Claude Batches (Haiku, Sonnet, Opus in two parts, Haiku runs 2-5), every one collected and charged, **no
-> resubmission, no "no reply", every reply carrying the lock hash `c1446de36bb0`**. Each arm's counts, Batch IDs and
-> times: `docs/phases/evidence/phase-3/run-log.md`. **Line 2 spent $3.00** (projected $5.40, cap $13.00); **v1 spent
-> $4.75 of $30**. **No score has been computed or seen.** **Next:** his commit of runs 2-5; then `record-checks`
-> (print, every check passed), `record-checks --write`; then **the reveal** (`reveal`, once: the first time anyone
-> sees a score); then the cost patch to `planning/03` §4 line 2 and the close (§16a step 6, v0.3.0).
-> **Calendar:** the runs are about five days ahead (planned 12/21-12/27).
+> **Phase 3 is closed** (v0.3.0; DoD 1-8 in `docs/phases/phase-3-official-runs-IMPLEMENTATION.md` §16e), pending his
+> close commit and its CI read. Every official run ran 2026-12-16 in one afternoon, none stopped, resubmitted or
+> retried; the record checks passed; **the reveal ran once at `d6c33be`** (`docs/phases/evidence/phase-3/summary.md`):
+> Haiku 74.0%, Sonnet 77.4%, Opus 79.1%, the open base model 58.7% (below the 65.1% floor), GPT-4's saved answers 87.8%
+> (a reference, with the anchoring caveat, `07` §2.1); **P1 and P3 both distinguishable on this benchmark**; P2 waits on
+> Phase 4; the probe matched 0 of 10. **Line 2 spent $3.00; v1 $4.75 of $30** (`planning/03` patched; the $15 point is
+> crossed, at central figures, only at the pre-launch review). New: `docs/paired-tests-explained.md` (his check
+> answers pending). **Next:** his close commit, push, CI green; then **Phase 4** (the fine-tuned arm): its
+> IMPLEMENTATION doc, approved before any code; arm 5's cut rule runs Monday 2027-01-04 and reads no score. **For
+> Phase 6's methods page:** §16e's carried-forward list (Haiku's 4.2-point run spread beside P3's 5.1; rehearsal
+> finding 3). **His:** the README's status line (stops at Phase 2). **Calendar:** Phase 3 planned 12/21-12/27, closed
+> 12/16: about five days ahead.
+
+## 2026-12-16 ~4:05 PM — every official run done; record checks next (the START HERE block as it stood)
+
+> Every official run complete in one afternoon (the base arm, the probe, eight Batches), line 2 $3.00, v1 $4.75; no
+> score seen. Next were his commit of runs 2-5, the record checks and the reveal.
 
 ## 2026-12-16 ~2:35 PM — base arm and probe done; the Claude Batches next (the START HERE block as it stood)
 

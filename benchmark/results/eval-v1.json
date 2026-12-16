@@ -1,0 +1,2533 @@
+{
+  "comparisons": {
+    "before_run": {
+      "alpha": 0.016667,
+      "d": 0.1,
+      "k": 3,
+      "line_only": 0.042342,
+      "n": 959,
+      "power": 0.8,
+      "with_power": 0.057228
+    },
+    "n": 959,
+    "primaries": [
+      {
+        "a": "open-base",
+        "b": "claude-haiku-5-5",
+        "missing": [],
+        "name": "P1",
+        "result": {
+          "comparison": {
+            "a": "open-base",
+            "b": "claude-haiku-5-5",
+            "difference": {
+              "denominator_a": 959,
+              "denominator_b": 959,
+              "interval": {
+                "high": -0.075945,
+                "level": 0.983333,
+                "low": -0.227961
+              },
+              "left_out": 0,
+              "numerator_a": 563,
+              "numerator_b": 710,
+              "value": -0.153285
+            },
+            "gpt4_anchoring": false
+          },
+          "detectable": {
+            "d": 0.368092,
+            "k": 2.837035,
+            "line_only": 0.078999,
+            "with_power": 0.106772
+          },
+          "jointly_parsed": {
+            "a": {
+              "count": 556,
+              "interval": {
+                "high": 0.70171,
+                "level": 0.95,
+                "low": 0.58174
+              },
+              "left_out": 0,
+              "of": 867,
+              "value": 0.641292
+            },
+            "b": {
+              "count": 660,
+              "interval": {
+                "high": 0.804585,
+                "level": 0.95,
+                "low": 0.712736
+              },
+              "left_out": 0,
+              "of": 867,
+              "value": 0.761246
+            },
+            "n": 867
+          },
+          "wording": "distinguishable on this benchmark"
+        }
+      },
+      {
+        "a": "open-fine-tuned",
+        "b": "open-base",
+        "missing": [
+          "open-fine-tuned"
+        ],
+        "name": "P2",
+        "result": null
+      },
+      {
+        "a": "claude-opus-5-5",
+        "b": "claude-haiku-5-5",
+        "missing": [],
+        "name": "P3",
+        "result": {
+          "comparison": {
+            "a": "claude-opus-5-5",
+            "b": "claude-haiku-5-5",
+            "difference": {
+              "denominator_a": 959,
+              "denominator_b": 959,
+              "interval": {
+                "high": 0.091749,
+                "level": 0.983333,
+                "low": 0.012458
+              },
+              "left_out": 0,
+              "numerator_a": 759,
+              "numerator_b": 710,
+              "value": 0.051095
+            },
+            "gpt4_anchoring": false
+          },
+          "detectable": {
+            "d": 0.147028,
+            "k": 1.792902,
+            "line_only": 0.039691,
+            "with_power": 0.053644
+          },
+          "jointly_parsed": {
+            "a": {
+              "count": 748,
+              "interval": {
+                "high": 0.826044,
+                "level": 0.95,
+                "low": 0.75
+              },
+              "left_out": 0,
+              "of": 946,
+              "value": 0.790698
+            },
+            "b": {
+              "count": 710,
+              "interval": {
+                "high": 0.794081,
+                "level": 0.95,
+                "low": 0.703786
+              },
+              "left_out": 0,
+              "of": 946,
+              "value": 0.750529
+            },
+            "n": 946
+          },
+          "wording": "distinguishable on this benchmark"
+        }
+      }
+    ],
+    "secondaries": [
+      {
+        "a": "claude-opus-5-5",
+        "b": "claude-sonnet-5-5",
+        "difference": {
+          "denominator_a": 959,
+          "denominator_b": 959,
+          "interval": {
+            "high": 0.040915,
+            "level": 0.95,
+            "low": -0.004753
+          },
+          "left_out": 0,
+          "numerator_a": 759,
+          "numerator_b": 742,
+          "value": 0.017727
+        },
+        "gpt4_anchoring": false
+      },
+      {
+        "a": "claude-opus-5-5",
+        "b": "open-base",
+        "difference": {
+          "denominator_a": 959,
+          "denominator_b": 959,
+          "interval": {
+            "high": 0.266731,
+            "level": 0.95,
+            "low": 0.140915
+          },
+          "left_out": 0,
+          "numerator_a": 759,
+          "numerator_b": 563,
+          "value": 0.20438
+        },
+        "gpt4_anchoring": false
+      },
+      {
+        "a": "claude-sonnet-5-5",
+        "b": "claude-haiku-5-5",
+        "difference": {
+          "denominator_a": 959,
+          "denominator_b": 959,
+          "interval": {
+            "high": 0.065958,
+            "level": 0.95,
+            "low": 0.001112
+          },
+          "left_out": 0,
+          "numerator_a": 742,
+          "numerator_b": 710,
+          "value": 0.033368
+        },
+        "gpt4_anchoring": false
+      },
+      {
+        "a": "claude-sonnet-5-5",
+        "b": "open-base",
+        "difference": {
+          "denominator_a": 959,
+          "denominator_b": 959,
+          "interval": {
+            "high": 0.250261,
+            "level": 0.95,
+            "low": 0.121434
+          },
+          "left_out": 0,
+          "numerator_a": 742,
+          "numerator_b": 563,
+          "value": 0.186653
+        },
+        "gpt4_anchoring": false
+      },
+      {
+        "a": "claude-opus-5-5",
+        "b": "gpt-4",
+        "difference": {
+          "denominator_a": 959,
+          "denominator_b": 959,
+          "interval": {
+            "high": -0.048523,
+            "level": 0.95,
+            "low": -0.12256
+          },
+          "left_out": 0,
+          "numerator_a": 759,
+          "numerator_b": 842,
+          "value": -0.086548
+        },
+        "gpt4_anchoring": true
+      },
+      {
+        "a": "claude-sonnet-5-5",
+        "b": "gpt-4",
+        "difference": {
+          "denominator_a": 959,
+          "denominator_b": 959,
+          "interval": {
+            "high": -0.064514,
+            "level": 0.95,
+            "low": -0.142157
+          },
+          "left_out": 0,
+          "numerator_a": 742,
+          "numerator_b": 842,
+          "value": -0.104275
+        },
+        "gpt4_anchoring": true
+      },
+      {
+        "a": "claude-haiku-5-5",
+        "b": "gpt-4",
+        "difference": {
+          "denominator_a": 959,
+          "denominator_b": 959,
+          "interval": {
+            "high": -0.091503,
+            "level": 0.95,
+            "low": -0.182492
+          },
+          "left_out": 0,
+          "numerator_a": 710,
+          "numerator_b": 842,
+          "value": -0.137643
+        },
+        "gpt4_anchoring": true
+      },
+      {
+        "a": "open-base",
+        "b": "gpt-4",
+        "difference": {
+          "denominator_a": 959,
+          "denominator_b": 959,
+          "interval": {
+            "high": -0.215834,
+            "level": 0.95,
+            "low": -0.3625
+          },
+          "left_out": 0,
+          "numerator_a": 563,
+          "numerator_b": 842,
+          "value": -0.290928
+        },
+        "gpt4_anchoring": true
+      }
+    ],
+    "teacher_rule": null
+  },
+  "excluded": [
+    {
+      "annotation_id": 99,
+      "patient_id": "sigir-20145",
+      "reason": "criterion 0 would carry four judgments (99 with F's 100, 101, 102), as rule E; one answer cannot stand for them",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 100,
+      "patient_id": "sigir-20145",
+      "reason": "rule F: not found in this kind's criteria",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 101,
+      "patient_id": "sigir-20145",
+      "reason": "rule F: not found in this kind's criteria",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 102,
+      "patient_id": "sigir-20145",
+      "reason": "rule F: not found in this kind's criteria",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 127,
+      "patient_id": "sigir-20147",
+      "reason": "rule E: numbered criterion 2 of sigir-20147__NCT00845988__inc would carry 2 judgments (127, 128); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00845988"
+    },
+    {
+      "annotation_id": 128,
+      "patient_id": "sigir-20147",
+      "reason": "rule E: numbered criterion 2 of sigir-20147__NCT00845988__inc would carry 2 judgments (127, 128); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00845988"
+    },
+    {
+      "annotation_id": 155,
+      "patient_id": "sigir-20149",
+      "reason": "rule F: not found in this kind's criteria",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT02615912"
+    },
+    {
+      "annotation_id": 217,
+      "patient_id": "sigir-201413",
+      "reason": "rule E: numbered criterion 0 of sigir-201413__NCT00163709__exc would carry 4 judgments (217, 218, 219, 220); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 218,
+      "patient_id": "sigir-201413",
+      "reason": "rule E: numbered criterion 0 of sigir-201413__NCT00163709__exc would carry 4 judgments (217, 218, 219, 220); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 219,
+      "patient_id": "sigir-201413",
+      "reason": "rule E: numbered criterion 0 of sigir-201413__NCT00163709__exc would carry 4 judgments (217, 218, 219, 220); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 220,
+      "patient_id": "sigir-201413",
+      "reason": "rule E: numbered criterion 0 of sigir-201413__NCT00163709__exc would carry 4 judgments (217, 218, 219, 220); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00163709"
+    },
+    {
+      "annotation_id": 243,
+      "patient_id": "sigir-201415",
+      "reason": "spans criterion 0 and the criteria under it (1 and 2), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT00180739"
+    },
+    {
+      "annotation_id": 295,
+      "patient_id": "sigir-201416",
+      "reason": "rule E: numbered criterion 0 of sigir-201416__NCT02374814__inc would carry 4 judgments (295, 296, 297, 298); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02374814"
+    },
+    {
+      "annotation_id": 296,
+      "patient_id": "sigir-201416",
+      "reason": "rule E: numbered criterion 0 of sigir-201416__NCT02374814__inc would carry 4 judgments (295, 296, 297, 298); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02374814"
+    },
+    {
+      "annotation_id": 297,
+      "patient_id": "sigir-201416",
+      "reason": "rule E: numbered criterion 0 of sigir-201416__NCT02374814__inc would carry 4 judgments (295, 296, 297, 298); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02374814"
+    },
+    {
+      "annotation_id": 298,
+      "patient_id": "sigir-201416",
+      "reason": "rule E: numbered criterion 0 of sigir-201416__NCT02374814__inc would carry 4 judgments (295, 296, 297, 298); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02374814"
+    },
+    {
+      "annotation_id": 305,
+      "patient_id": "sigir-201417",
+      "reason": "rule F: contains one or more whole numbered criteria: 2, 3, 4, 5, 6",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT01745731"
+    },
+    {
+      "annotation_id": 307,
+      "patient_id": "sigir-201417",
+      "reason": "spans criterion 8 and the criteria under it (9 to 13), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT01745731"
+    },
+    {
+      "annotation_id": 334,
+      "patient_id": "sigir-201418",
+      "reason": "rule F: contains one or more whole numbered criteria: 1, 2",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT00557219"
+    },
+    {
+      "annotation_id": 383,
+      "patient_id": "sigir-201421",
+      "reason": "spans criterion 2 and the criteria under it (3), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT00997100"
+    },
+    {
+      "annotation_id": 384,
+      "patient_id": "sigir-201421",
+      "reason": "rule F: contains one or more whole numbered criteria: 4, 5, 6, 7, 8",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT00997100"
+    },
+    {
+      "annotation_id": 415,
+      "patient_id": "sigir-201422",
+      "reason": "rule E: numbered criterion 0 of sigir-201422__NCT00723788__inc would carry 3 judgments (415, 416, 417); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00723788"
+    },
+    {
+      "annotation_id": 416,
+      "patient_id": "sigir-201422",
+      "reason": "rule E: numbered criterion 0 of sigir-201422__NCT00723788__inc would carry 3 judgments (415, 416, 417); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00723788"
+    },
+    {
+      "annotation_id": 417,
+      "patient_id": "sigir-201422",
+      "reason": "rule E: numbered criterion 0 of sigir-201422__NCT00723788__inc would carry 3 judgments (415, 416, 417); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00723788"
+    },
+    {
+      "annotation_id": 418,
+      "patient_id": "sigir-201422",
+      "reason": "rule E: numbered criterion 0 of sigir-201422__NCT00723788__exc would carry 2 judgments (418, 419); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00723788"
+    },
+    {
+      "annotation_id": 419,
+      "patient_id": "sigir-201422",
+      "reason": "rule E: numbered criterion 0 of sigir-201422__NCT00723788__exc would carry 2 judgments (418, 419); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00723788"
+    },
+    {
+      "annotation_id": 454,
+      "patient_id": "sigir-201424",
+      "reason": "rule E: numbered criterion 0 of sigir-201424__NCT02229695__inc would carry 2 judgments (454, 455); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02229695"
+    },
+    {
+      "annotation_id": 455,
+      "patient_id": "sigir-201424",
+      "reason": "rule E: numbered criterion 0 of sigir-201424__NCT02229695__inc would carry 2 judgments (454, 455); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02229695"
+    },
+    {
+      "annotation_id": 509,
+      "patient_id": "sigir-201427",
+      "reason": "spans criterion 2 and the criteria under it (3 to 7), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT01187901"
+    },
+    {
+      "annotation_id": 510,
+      "patient_id": "sigir-201427",
+      "reason": "spans criterion 8 and the criteria under it (9 to 15), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT01187901"
+    },
+    {
+      "annotation_id": 628,
+      "patient_id": "sigir-20153",
+      "reason": "spans criterion 3 and the criteria under it (4 to 6), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT01139632"
+    },
+    {
+      "annotation_id": 629,
+      "patient_id": "sigir-20153",
+      "reason": "rule F: contains one or more whole numbered criteria: 0, 1, 2",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT01139632"
+    },
+    {
+      "annotation_id": 642,
+      "patient_id": "sigir-20154",
+      "reason": "rule E: numbered criterion 2 of sigir-20154__NCT00844987__inc would carry 2 judgments (642, 643); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00844987"
+    },
+    {
+      "annotation_id": 643,
+      "patient_id": "sigir-20154",
+      "reason": "rule E: numbered criterion 2 of sigir-20154__NCT00844987__inc would carry 2 judgments (642, 643); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00844987"
+    },
+    {
+      "annotation_id": 678,
+      "patient_id": "sigir-20158",
+      "reason": "spans criterion 0 and the criteria under it (1), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT02562040"
+    },
+    {
+      "annotation_id": 687,
+      "patient_id": "sigir-20158",
+      "reason": "spans criterion 4 and the criteria under it (5 to 15), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT02562040"
+    },
+    {
+      "annotation_id": 722,
+      "patient_id": "sigir-201511",
+      "reason": "rule E: numbered criterion 0 of sigir-201511__NCT01862510__exc would carry 5 judgments (722, 723, 724, 725, 726); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01862510"
+    },
+    {
+      "annotation_id": 723,
+      "patient_id": "sigir-201511",
+      "reason": "rule E: numbered criterion 0 of sigir-201511__NCT01862510__exc would carry 5 judgments (722, 723, 724, 725, 726); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01862510"
+    },
+    {
+      "annotation_id": 724,
+      "patient_id": "sigir-201511",
+      "reason": "rule E: numbered criterion 0 of sigir-201511__NCT01862510__exc would carry 5 judgments (722, 723, 724, 725, 726); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01862510"
+    },
+    {
+      "annotation_id": 725,
+      "patient_id": "sigir-201511",
+      "reason": "rule E: numbered criterion 0 of sigir-201511__NCT01862510__exc would carry 5 judgments (722, 723, 724, 725, 726); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01862510"
+    },
+    {
+      "annotation_id": 726,
+      "patient_id": "sigir-201511",
+      "reason": "rule E: numbered criterion 0 of sigir-201511__NCT01862510__exc would carry 5 judgments (722, 723, 724, 725, 726); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01862510"
+    },
+    {
+      "annotation_id": 732,
+      "patient_id": "sigir-201512",
+      "reason": "spans criterion 0 and the criteria under it (1), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT02467309"
+    },
+    {
+      "annotation_id": 777,
+      "patient_id": "sigir-201513",
+      "reason": "rule E: numbered criterion 11 of sigir-201513__NCT00315042__exc would carry 2 judgments (777, 778); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00315042"
+    },
+    {
+      "annotation_id": 778,
+      "patient_id": "sigir-201513",
+      "reason": "rule E: numbered criterion 11 of sigir-201513__NCT00315042__exc would carry 2 judgments (777, 778); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT00315042"
+    },
+    {
+      "annotation_id": 830,
+      "patient_id": "sigir-201516",
+      "reason": "spans criterion 0 and the criteria under it (1), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT00839124"
+    },
+    {
+      "annotation_id": 858,
+      "patient_id": "sigir-201517",
+      "reason": "rule E: numbered criterion 3 of sigir-201517__NCT01231945__inc would carry 2 judgments (858, 859); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01231945"
+    },
+    {
+      "annotation_id": 859,
+      "patient_id": "sigir-201517",
+      "reason": "rule E: numbered criterion 3 of sigir-201517__NCT01231945__inc would carry 2 judgments (858, 859); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01231945"
+    },
+    {
+      "annotation_id": 860,
+      "patient_id": "sigir-201517",
+      "reason": "rule E: numbered criterion 0 of sigir-201517__NCT01231945__exc would carry 2 judgments (860, 861); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01231945"
+    },
+    {
+      "annotation_id": 861,
+      "patient_id": "sigir-201517",
+      "reason": "rule E: numbered criterion 0 of sigir-201517__NCT01231945__exc would carry 2 judgments (860, 861); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT01231945"
+    },
+    {
+      "annotation_id": 881,
+      "patient_id": "sigir-201519",
+      "reason": "rule E: numbered criterion 1 of sigir-201519__NCT02213809__inc would carry 2 judgments (881, 882); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02213809"
+    },
+    {
+      "annotation_id": 882,
+      "patient_id": "sigir-201519",
+      "reason": "rule E: numbered criterion 1 of sigir-201519__NCT02213809__inc would carry 2 judgments (881, 882); one answer cannot be scored as several",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule E (D1); the review sheet, 2026-12-09",
+      "trial_id": "NCT02213809"
+    },
+    {
+      "annotation_id": 883,
+      "patient_id": "sigir-201519",
+      "reason": "the criterion text is missing (null in the label file): not a rule a model can judge",
+      "source": "planning/07 §4; decided 2026-12-02 (his), §15 item 2",
+      "trial_id": "NCT02213809"
+    },
+    {
+      "annotation_id": 886,
+      "patient_id": "sigir-201519",
+      "reason": "the criterion text is the single word 'none': not a rule a model can judge",
+      "source": "planning/07 §4; decided 2026-12-02 (his), §15 item 2",
+      "trial_id": "NCT00806091"
+    },
+    {
+      "annotation_id": 912,
+      "patient_id": "sigir-201521",
+      "reason": "rule F: in the trial's raw text but in no numbered criterion",
+      "source": "Phase 2 IMPLEMENTATION doc §7.1, rule F; the review sheet, 2026-12-09",
+      "trial_id": "NCT02105714"
+    },
+    {
+      "annotation_id": 992,
+      "patient_id": "sigir-201524",
+      "reason": "spans criterion 3 and the criteria under it (4 to 8), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT00540072"
+    },
+    {
+      "annotation_id": 999,
+      "patient_id": "sigir-201524",
+      "reason": "spans criterion 2 and the criteria under it (3 to 6), which the model answers one by one; no one answer stands for this judgment",
+      "source": "the review sheet, 2026-12-09: filled by Claude (Opus 5.5) label-blind, decided by him (Phase 2 IMPLEMENTATION doc §14a, step 3b)",
+      "trial_id": "NCT00540072"
+    }
+  ],
+  "floor": {
+    "count": 624,
+    "interval": {
+      "high": 0.695558,
+      "level": 0.95,
+      "low": 0.599189
+    },
+    "left_out": 0,
+    "of": 959,
+    "value": 0.650678
+  },
+  "inputs": {
+    "exclusions": {
+      "sha256": "d33799a538f42e29f861143810de54bfc81424436e2afc6b4aa836f082b60248",
+      "version": 2
+    },
+    "labels": {
+      "id": "hf-criterion-labels",
+      "revision": "1cfcafde94a1560a33b4addc1638664fe28fc059",
+      "sha256": "14c547184fac9b013cd17441fd028845b40150c76b022e58334f5494077e5234"
+    }
+  },
+  "instrument": {
+    "instrument/__init__.py": "3cf15dd03482f8e55f319aae14678e87288ddd3e8c47cbe4d8ac2d0112cdfe71",
+    "instrument/alignment.py": "e09616fc40c88b008a58bb26ace742bf54fa90ef2b089532eab1281519799561",
+    "instrument/analysis.py": "17bce581d70c6e74c3323e3f9232385f87ddf484bde5cf37990545fe3fbb14a1",
+    "instrument/comparisons.py": "d3a783d0bc4f191077e5e65011c46453293e001dba09ead78e439ad41d7fc710",
+    "instrument/costs.py": "cd1dbeab24d9ebe23246bb14acd98149453d2fdc9a0d3e6b7be5c5383246e51b",
+    "instrument/exclusions.py": "40b218286eb57735cacb974cffd4773d73aa71c9e137ff4b226cb91ef104429a",
+    "instrument/intervals.py": "7de8093eb03198104f62d9c8be6adcfa7255cc96f797793949e52b737ee5b7b3",
+    "instrument/labels.py": "e45e8920146aa8b46aed57dd947ec70157855d01719eb91a859c422c760b15a3",
+    "instrument/memorization.py": "53179f4180a8abb3018676ec7232bfcd2a7002cfba43cd41654c3c97e14f095c",
+    "instrument/parser.py": "241429378cf697b6cd1dd0c02563652f09e77f70d724797f57c3d35783e06e3c",
+    "instrument/predictions.py": "fd43a1ab5c212af4c1af74458bfd4018746a12c4da9a5f3c67eb284174481f21",
+    "instrument/request_body.py": "8d623878ce214773ab6d6823e132ced5aee427154c425a0981e0d6daf866ce68",
+    "instrument/request_builder.py": "a192cbe1f19f25385d72b58acf6600ccf6ccaef4ee78de1e58095c452bf2f9d4",
+    "instrument/results.py": "f09336ba6843b31c328ae3a978280604cecf20263a51dbf00a43b7debba429b9",
+    "instrument/scorer.py": "17260eea539ab7538e19660aeb6ce743205386064fb0a0394b0201d6f7ff4db1",
+    "instrument/sentences.py": "8a0e2cde39c256671c5253fac794882c2966d3dd3591a5b48616020386275506"
+  },
+  "memorization": {
+    "entries": [
+      {
+        "longest_run": 2,
+        "matches": false,
+        "patient_id": "sigir-201419",
+        "probed": true
+      },
+      {
+        "longest_run": 2,
+        "matches": false,
+        "patient_id": "sigir-201519",
+        "probed": true
+      },
+      {
+        "longest_run": 2,
+        "matches": false,
+        "patient_id": "sigir-201427",
+        "probed": true
+      },
+      {
+        "longest_run": 2,
+        "matches": false,
+        "patient_id": "sigir-20141",
+        "probed": true
+      },
+      {
+        "longest_run": 1,
+        "matches": false,
+        "patient_id": "sigir-20153",
+        "probed": true
+      },
+      {
+        "longest_run": 3,
+        "matches": false,
+        "patient_id": "sigir-201417",
+        "probed": true
+      },
+      {
+        "longest_run": 1,
+        "matches": false,
+        "patient_id": "sigir-201512",
+        "probed": true
+      },
+      {
+        "longest_run": 2,
+        "matches": false,
+        "patient_id": "sigir-201423",
+        "probed": true
+      },
+      {
+        "longest_run": 1,
+        "matches": false,
+        "patient_id": "sigir-201514",
+        "probed": true
+      },
+      {
+        "longest_run": 1,
+        "matches": false,
+        "patient_id": "sigir-201524",
+        "probed": true
+      }
+    ],
+    "matched": 0,
+    "not_probed": [],
+    "probed": 10
+  },
+  "n": 959,
+  "redraws": {
+    "count": 10000,
+    "patients": 53,
+    "seed": 20261202
+  },
+  "results": {
+    "claude-haiku-5-5": {
+      "cost": {
+        "batch": {
+          "calls": 210,
+          "n": 959,
+          "per_1000": "0.0934505214",
+          "per_judgment": "0.0000934505",
+          "total": "0.08961905"
+        },
+        "standard": {
+          "calls": 210,
+          "n": 959,
+          "per_1000": "0.1869010428",
+          "per_judgment": "0.0001869010",
+          "total": "0.1792381"
+        }
+      },
+      "figures": {
+        "accuracy": {
+          "count": 710,
+          "interval": {
+            "high": 0.785514,
+            "level": 0.95,
+            "low": 0.691209
+          },
+          "left_out": 0,
+          "of": 959,
+          "value": 0.740355
+        },
+        "confusion": {
+          "exclusion": {
+            "cells": [
+              [
+                9,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                9,
+                429,
+                11,
+                11,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                7,
+                79,
+                24,
+                2,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                16,
+                3,
+                27,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable"
+            ]
+          },
+          "inclusion": {
+            "cells": [
+              [
+                118,
+                4,
+                7,
+                0,
+                3,
+                0,
+                0,
+                3,
+                0,
+                0
+              ],
+              [
+                1,
+                19,
+                1,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                19,
+                57,
+                78,
+                4,
+                0,
+                0,
+                0,
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                6,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable"
+            ]
+          }
+        },
+        "evidence": {
+          "precision": {
+            "count": 435,
+            "interval": {
+              "high": 0.844898,
+              "level": 0.95,
+              "low": 0.755165
+            },
+            "left_out": 0,
+            "of": 545,
+            "value": 0.798165
+          },
+          "recall": {
+            "count": 435,
+            "interval": {
+              "high": 0.840174,
+              "level": 0.95,
+              "low": 0.692302
+            },
+            "left_out": 0,
+            "of": 568,
+            "value": 0.765845
+          },
+          "rows": 377
+        },
+        "exclusion": {
+          "count": 489,
+          "interval": {
+            "high": 0.824917,
+            "level": 0.95,
+            "low": 0.713328
+          },
+          "left_out": 0,
+          "of": 632,
+          "value": 0.773734
+        },
+        "inclusion": {
+          "count": 221,
+          "interval": {
+            "high": 0.746082,
+            "level": 0.95,
+            "low": 0.607842
+          },
+          "left_out": 0,
+          "of": 327,
+          "value": 0.675841
+        },
+        "n": 959,
+        "nei_recall": {
+          "count": 102,
+          "interval": {
+            "high": 0.474511,
+            "level": 0.95,
+            "low": 0.283945
+          },
+          "left_out": 0,
+          "of": 274,
+          "value": 0.372263
+        },
+        "parsed_only": {
+          "count": 710,
+          "interval": {
+            "high": 0.794081,
+            "level": 0.95,
+            "low": 0.703786
+          },
+          "left_out": 0,
+          "of": 946,
+          "value": 0.750529
+        },
+        "rates": {
+          "cut off": {
+            "count": 6,
+            "interval": {
+              "high": 0.020385,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.006257
+          },
+          "invalid label": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "missing": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "no reply": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "refused": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "unparseable": {
+            "count": 7,
+            "interval": {
+              "high": 0.024447,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.007299
+          },
+          "wrong label": {
+            "count": 236,
+            "interval": {
+              "high": 0.292266,
+              "level": 0.95,
+              "low": 0.203125
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.24609
+          }
+        },
+        "ruling_out_precision": {
+          "count": 28,
+          "interval": {
+            "high": 0.369565,
+            "level": 0.95,
+            "low": 0.166667
+          },
+          "left_out": 0,
+          "of": 107,
+          "value": 0.261682
+        },
+        "ruling_out_recall": {
+          "count": 28,
+          "interval": {
+            "high": 0.971429,
+            "level": 0.95,
+            "low": 0.75
+          },
+          "left_out": 0,
+          "of": 32,
+          "value": 0.875
+        }
+      },
+      "gpt4_anchoring": false,
+      "one_time_costs": null,
+      "role": "arm",
+      "time": {
+        "batch_seconds": [
+          170.0
+        ],
+        "kind": "batch"
+      }
+    },
+    "claude-opus-5-5": {
+      "cost": {
+        "batch": {
+          "calls": 210,
+          "n": 959,
+          "per_1000": "1.9810239833",
+          "per_judgment": "0.0019810240",
+          "total": "1.899802"
+        },
+        "standard": {
+          "calls": 210,
+          "n": 959,
+          "per_1000": "3.9620479666",
+          "per_judgment": "0.0039620480",
+          "total": "3.799604"
+        }
+      },
+      "figures": {
+        "accuracy": {
+          "count": 759,
+          "interval": {
+            "high": 0.826579,
+            "level": 0.95,
+            "low": 0.751419
+          },
+          "left_out": 0,
+          "of": 959,
+          "value": 0.791449
+        },
+        "confusion": {
+          "exclusion": {
+            "cells": [
+              [
+                9,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                10,
+                432,
+                13,
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                66,
+                40,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                21,
+                1,
+                23,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable"
+            ]
+          },
+          "inclusion": {
+            "cells": [
+              [
+                132,
+                2,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                16,
+                5,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                30,
+                28,
+                101,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                1,
+                6,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable"
+            ]
+          }
+        },
+        "evidence": {
+          "precision": {
+            "count": 494,
+            "interval": {
+              "high": 0.787447,
+              "level": 0.95,
+              "low": 0.695652
+            },
+            "left_out": 0,
+            "of": 667,
+            "value": 0.74063
+          },
+          "recall": {
+            "count": 494,
+            "interval": {
+              "high": 0.921876,
+              "level": 0.95,
+              "low": 0.813433
+            },
+            "left_out": 0,
+            "of": 568,
+            "value": 0.869718
+          },
+          "rows": 377
+        },
+        "exclusion": {
+          "count": 504,
+          "interval": {
+            "high": 0.843376,
+            "level": 0.95,
+            "low": 0.742268
+          },
+          "left_out": 0,
+          "of": 632,
+          "value": 0.797468
+        },
+        "inclusion": {
+          "count": 255,
+          "interval": {
+            "high": 0.830619,
+            "level": 0.95,
+            "low": 0.726725
+          },
+          "left_out": 0,
+          "of": 327,
+          "value": 0.779817
+        },
+        "n": 959,
+        "nei_recall": {
+          "count": 141,
+          "interval": {
+            "high": 0.597071,
+            "level": 0.95,
+            "low": 0.425196
+          },
+          "left_out": 0,
+          "of": 274,
+          "value": 0.514599
+        },
+        "parsed_only": {
+          "count": 759,
+          "interval": {
+            "high": 0.826579,
+            "level": 0.95,
+            "low": 0.751419
+          },
+          "left_out": 0,
+          "of": 959,
+          "value": 0.791449
+        },
+        "rates": {
+          "cut off": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "invalid label": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "missing": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "no reply": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "refused": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "unparseable": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "wrong label": {
+            "count": 200,
+            "interval": {
+              "high": 0.248581,
+              "level": 0.95,
+              "low": 0.173421
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.208551
+          }
+        },
+        "ruling_out_precision": {
+          "count": 25,
+          "interval": {
+            "high": 0.45313,
+            "level": 0.95,
+            "low": 0.224138
+          },
+          "left_out": 0,
+          "of": 74,
+          "value": 0.337838
+        },
+        "ruling_out_recall": {
+          "count": 25,
+          "interval": {
+            "high": 0.928571,
+            "level": 0.95,
+            "low": 0.6
+          },
+          "left_out": 0,
+          "of": 32,
+          "value": 0.78125
+        }
+      },
+      "gpt4_anchoring": false,
+      "one_time_costs": null,
+      "role": "arm",
+      "time": {
+        "batch_seconds": [
+          111.0,
+          97.0
+        ],
+        "kind": "batch"
+      }
+    },
+    "claude-sonnet-5-5": {
+      "cost": {
+        "batch": {
+          "calls": 210,
+          "n": 959,
+          "per_1000": "0.6746465068",
+          "per_judgment": "0.0006746465",
+          "total": "0.646986"
+        },
+        "standard": {
+          "calls": 210,
+          "n": 959,
+          "per_1000": "1.3492930136",
+          "per_judgment": "0.0013492930",
+          "total": "1.293972"
+        }
+      },
+      "figures": {
+        "accuracy": {
+          "count": 742,
+          "interval": {
+            "high": 0.814697,
+            "level": 0.95,
+            "low": 0.728421
+          },
+          "left_out": 0,
+          "of": 959,
+          "value": 0.773723
+        },
+        "confusion": {
+          "exclusion": {
+            "cells": [
+              [
+                9,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                7,
+                435,
+                13,
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                4,
+                77,
+                31,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                18,
+                1,
+                27,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable"
+            ]
+          },
+          "inclusion": {
+            "cells": [
+              [
+                126,
+                2,
+                5,
+                0,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                18,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                28,
+                41,
+                89,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable"
+            ]
+          }
+        },
+        "evidence": {
+          "precision": {
+            "count": 459,
+            "interval": {
+              "high": 0.834321,
+              "level": 0.95,
+              "low": 0.749084
+            },
+            "left_out": 0,
+            "of": 580,
+            "value": 0.791379
+          },
+          "recall": {
+            "count": 459,
+            "interval": {
+              "high": 0.871154,
+              "level": 0.95,
+              "low": 0.747927
+            },
+            "left_out": 0,
+            "of": 568,
+            "value": 0.808099
+          },
+          "rows": 377
+        },
+        "exclusion": {
+          "count": 502,
+          "interval": {
+            "high": 0.84629,
+            "level": 0.95,
+            "low": 0.731907
+          },
+          "left_out": 0,
+          "of": 632,
+          "value": 0.794304
+        },
+        "inclusion": {
+          "count": 240,
+          "interval": {
+            "high": 0.795254,
+            "level": 0.95,
+            "low": 0.668618
+          },
+          "left_out": 0,
+          "of": 327,
+          "value": 0.733945
+        },
+        "n": 959,
+        "nei_recall": {
+          "count": 120,
+          "interval": {
+            "high": 0.520913,
+            "level": 0.95,
+            "low": 0.352941
+          },
+          "left_out": 0,
+          "of": 274,
+          "value": 0.437956
+        },
+        "parsed_only": {
+          "count": 742,
+          "interval": {
+            "high": 0.816265,
+            "level": 0.95,
+            "low": 0.730612
+          },
+          "left_out": 0,
+          "of": 957,
+          "value": 0.77534
+        },
+        "rates": {
+          "cut off": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "invalid label": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "missing": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "no reply": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "refused": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "unparseable": {
+            "count": 2,
+            "interval": {
+              "high": 0.006961,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.002086
+          },
+          "wrong label": {
+            "count": 215,
+            "interval": {
+              "high": 0.268805,
+              "level": 0.95,
+              "low": 0.183366
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.224192
+          }
+        },
+        "ruling_out_precision": {
+          "count": 27,
+          "interval": {
+            "high": 0.469136,
+            "level": 0.95,
+            "low": 0.204812
+          },
+          "left_out": 0,
+          "of": 82,
+          "value": 0.329268
+        },
+        "ruling_out_recall": {
+          "count": 27,
+          "interval": {
+            "high": 0.971429,
+            "level": 0.95,
+            "low": 0.65625
+          },
+          "left_out": 0,
+          "of": 32,
+          "value": 0.84375
+        }
+      },
+      "gpt4_anchoring": false,
+      "one_time_costs": null,
+      "role": "arm",
+      "time": {
+        "batch_seconds": [
+          87.0
+        ],
+        "kind": "batch"
+      }
+    },
+    "gpt-4": {
+      "cost": null,
+      "figures": {
+        "accuracy": {
+          "count": 842,
+          "interval": {
+            "high": 0.911969,
+            "level": 0.95,
+            "low": 0.83853
+          },
+          "left_out": 0,
+          "of": 959,
+          "value": 0.877998
+        },
+        "confusion": {
+          "exclusion": {
+            "cells": [
+              [
+                10,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                5,
+                400,
+                16,
+                42,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                10,
+                94,
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                45,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable"
+            ]
+          },
+          "inclusion": {
+            "cells": [
+              [
+                122,
+                0,
+                13,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                17,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                7,
+                145,
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                9,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable"
+            ]
+          }
+        },
+        "evidence": {
+          "precision": {
+            "count": 481,
+            "interval": {
+              "high": 1.0,
+              "level": 0.95,
+              "low": 1.0
+            },
+            "left_out": 0,
+            "of": 481,
+            "value": 1.0
+          },
+          "recall": {
+            "count": 481,
+            "interval": {
+              "high": 0.898609,
+              "level": 0.95,
+              "low": 0.794743
+            },
+            "left_out": 0,
+            "of": 568,
+            "value": 0.846831
+          },
+          "rows": 377
+        },
+        "exclusion": {
+          "count": 549,
+          "interval": {
+            "high": 0.91018,
+            "level": 0.95,
+            "low": 0.819521
+          },
+          "left_out": 0,
+          "of": 632,
+          "value": 0.868671
+        },
+        "inclusion": {
+          "count": 293,
+          "interval": {
+            "high": 0.935387,
+            "level": 0.95,
+            "low": 0.853024
+          },
+          "left_out": 0,
+          "of": 327,
+          "value": 0.896024
+        },
+        "n": 959,
+        "nei_recall": {
+          "count": 239,
+          "interval": {
+            "high": 0.917199,
+            "level": 0.95,
+            "low": 0.81746
+          },
+          "left_out": 0,
+          "of": 274,
+          "value": 0.872263
+        },
+        "parsed_only": {
+          "count": 842,
+          "interval": {
+            "high": 0.911969,
+            "level": 0.95,
+            "low": 0.83853
+          },
+          "left_out": 0,
+          "of": 959,
+          "value": 0.877998
+        },
+        "rates": {
+          "cut off": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "invalid label": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "missing": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "no reply": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "refused": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "unparseable": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "wrong label": {
+            "count": 117,
+            "interval": {
+              "high": 0.16147,
+              "level": 0.95,
+              "low": 0.088031
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.122002
+          }
+        },
+        "ruling_out_precision": {
+          "count": 27,
+          "interval": {
+            "high": 0.826087,
+            "level": 0.95,
+            "low": 0.516129
+          },
+          "left_out": 0,
+          "of": 40,
+          "value": 0.675
+        },
+        "ruling_out_recall": {
+          "count": 27,
+          "interval": {
+            "high": 0.954545,
+            "level": 0.95,
+            "low": 0.727273
+          },
+          "left_out": 0,
+          "of": 32,
+          "value": 0.84375
+        }
+      },
+      "gpt4_anchoring": true,
+      "one_time_costs": null,
+      "role": "reference",
+      "time": null
+    },
+    "open-base": {
+      "cost": null,
+      "figures": {
+        "accuracy": {
+          "count": 563,
+          "interval": {
+            "high": 0.651339,
+            "level": 0.95,
+            "low": 0.524949
+          },
+          "left_out": 0,
+          "of": 959,
+          "value": 0.58707
+        },
+        "confusion": {
+          "exclusion": {
+            "cells": [
+              [
+                7,
+                1,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                6,
+                262,
+                147,
+                17,
+                15,
+                1,
+                15,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                51,
+                46,
+                3,
+                9,
+                0,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                14,
+                7,
+                16,
+                3,
+                0,
+                6,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "excluded",
+              "not excluded",
+              "not enough information",
+              "not applicable"
+            ]
+          },
+          "inclusion": {
+            "cells": [
+              [
+                96,
+                0,
+                24,
+                0,
+                12,
+                1,
+                0,
+                2,
+                0,
+                0
+              ],
+              [
+                1,
+                8,
+                7,
+                3,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                12,
+                7,
+                125,
+                4,
+                5,
+                5,
+                1,
+                2,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                5,
+                3,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "columns": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable",
+              "unparseable",
+              "missing",
+              "invalid label",
+              "cut off",
+              "refused",
+              "no reply"
+            ],
+            "rows": [
+              "included",
+              "not included",
+              "not enough information",
+              "not applicable"
+            ]
+          }
+        },
+        "evidence": {
+          "precision": {
+            "count": 302,
+            "interval": {
+              "high": 0.88,
+              "level": 0.95,
+              "low": 0.716415
+            },
+            "left_out": 0,
+            "of": 377,
+            "value": 0.801061
+          },
+          "recall": {
+            "count": 302,
+            "interval": {
+              "high": 0.593103,
+              "level": 0.95,
+              "low": 0.471173
+            },
+            "left_out": 0,
+            "of": 568,
+            "value": 0.53169
+          },
+          "rows": 377
+        },
+        "exclusion": {
+          "count": 331,
+          "interval": {
+            "high": 0.614602,
+            "level": 0.95,
+            "low": 0.438791
+          },
+          "left_out": 0,
+          "of": 632,
+          "value": 0.523734
+        },
+        "inclusion": {
+          "count": 232,
+          "interval": {
+            "high": 0.774099,
+            "level": 0.95,
+            "low": 0.637626
+          },
+          "left_out": 0,
+          "of": 327,
+          "value": 0.70948
+        },
+        "n": 959,
+        "nei_recall": {
+          "count": 171,
+          "interval": {
+            "high": 0.709681,
+            "level": 0.95,
+            "low": 0.531745
+          },
+          "left_out": 0,
+          "of": 274,
+          "value": 0.624088
+        },
+        "parsed_only": {
+          "count": 563,
+          "interval": {
+            "high": 0.702704,
+            "level": 0.95,
+            "low": 0.583621
+          },
+          "left_out": 0,
+          "of": 876,
+          "value": 0.642694
+        },
+        "rates": {
+          "cut off": {
+            "count": 4,
+            "interval": {
+              "high": 0.013809,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.004171
+          },
+          "invalid label": {
+            "count": 25,
+            "interval": {
+              "high": 0.05701,
+              "level": 0.95,
+              "low": 0.001083
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.026069
+          },
+          "missing": {
+            "count": 7,
+            "interval": {
+              "high": 0.017769,
+              "level": 0.95,
+              "low": 0.000996
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.007299
+          },
+          "no reply": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "refused": {
+            "count": 0,
+            "interval": {
+              "high": 0.0,
+              "level": 0.95,
+              "low": 0.0
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.0
+          },
+          "unparseable": {
+            "count": 47,
+            "interval": {
+              "high": 0.089213,
+              "level": 0.95,
+              "low": 0.015494
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.049009
+          },
+          "wrong label": {
+            "count": 313,
+            "interval": {
+              "high": 0.380342,
+              "level": 0.95,
+              "low": 0.27203
+            },
+            "left_out": 0,
+            "of": 959,
+            "value": 0.326382
+          }
+        },
+        "ruling_out_precision": {
+          "count": 15,
+          "interval": {
+            "high": 0.6875,
+            "level": 0.95,
+            "low": 0.291667
+          },
+          "left_out": 0,
+          "of": 30,
+          "value": 0.5
+        },
+        "ruling_out_recall": {
+          "count": 15,
+          "interval": {
+            "high": 0.678607,
+            "level": 0.95,
+            "low": 0.241379
+          },
+          "left_out": 0,
+          "of": 32,
+          "value": 0.46875
+        }
+      },
+      "gpt4_anchoring": false,
+      "one_time_costs": null,
+      "role": "arm",
+      "time": {
+        "calls": 210,
+        "device": "NVIDIA GeForce RTX 4050 Laptop GPU (6,141 MiB), Ollama 0.40.22, Windows, driven from WSL2",
+        "kind": "local",
+        "load_seconds": 6.7205,
+        "n": 959,
+        "per_call_seconds": 16.411018,
+        "per_judgment_seconds": 3.593654,
+        "total_seconds": 3446.313743
+      }
+    }
+  },
+  "schema": "nightingale-coxcomb/results/v1"
+}

@@ -1,0 +1,340 @@
+{
+  "haiku_runs": {
+    "all_agree": {
+      "count": 784,
+      "of": 959,
+      "value": 0.817518
+    },
+    "range": 0.04171,
+    "runs": [
+      {
+        "accuracy": {
+          "count": 710,
+          "interval": {
+            "high": 0.785514,
+            "level": 0.95,
+            "low": 0.691209
+          },
+          "left_out": 0,
+          "of": 959,
+          "value": 0.740355
+        },
+        "run_id": "eval-v1-haiku"
+      },
+      {
+        "accuracy": {
+          "count": 733,
+          "interval": {
+            "high": 0.802339,
+            "level": 0.95,
+            "low": 0.722866
+          },
+          "left_out": 0,
+          "of": 959,
+          "value": 0.764338
+        },
+        "run_id": "eval-v1-haiku-run2"
+      },
+      {
+        "accuracy": {
+          "count": 706,
+          "interval": {
+            "high": 0.786638,
+            "level": 0.95,
+            "low": 0.678278
+          },
+          "left_out": 0,
+          "of": 959,
+          "value": 0.736184
+        },
+        "run_id": "eval-v1-haiku-run3"
+      },
+      {
+        "accuracy": {
+          "count": 693,
+          "interval": {
+            "high": 0.775898,
+            "level": 0.95,
+            "low": 0.664036
+          },
+          "left_out": 0,
+          "of": 959,
+          "value": 0.722628
+        },
+        "run_id": "eval-v1-haiku-run4"
+      },
+      {
+        "accuracy": {
+          "count": 717,
+          "interval": {
+            "high": 0.785284,
+            "level": 0.95,
+            "low": 0.706806
+          },
+          "left_out": 0,
+          "of": 959,
+          "value": 0.747654
+        },
+        "run_id": "eval-v1-haiku-run5"
+      }
+    ]
+  },
+  "n": 959,
+  "probe_not_counted": {},
+  "runs": {
+    "eval-v1-base": {
+      "batches": [],
+      "failed_attempts": 0,
+      "no_reply": 0,
+      "prices": null,
+      "reply_from_another_model": 0
+    },
+    "eval-v1-haiku": {
+      "batches": [
+        {
+          "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+          "seconds": 170.0
+        }
+      ],
+      "failed_attempts": 0,
+      "no_reply": 0,
+      "prices": {
+        "date_read": "2026-12-10",
+        "model": "claude-haiku-5-5",
+        "prices": {
+          "batch": {
+            "input": "0.05",
+            "output": "0.25"
+          },
+          "max_prompt_tokens": 100000,
+          "standard": {
+            "input": "0.10",
+            "output": "0.50"
+          }
+        },
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "reply_from_another_model": 0
+    },
+    "eval-v1-haiku-run2": {
+      "batches": [
+        {
+          "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+          "seconds": 169.0
+        }
+      ],
+      "failed_attempts": 0,
+      "no_reply": 0,
+      "prices": {
+        "date_read": "2026-12-10",
+        "model": "claude-haiku-5-5",
+        "prices": {
+          "batch": {
+            "input": "0.05",
+            "output": "0.25"
+          },
+          "max_prompt_tokens": 100000,
+          "standard": {
+            "input": "0.10",
+            "output": "0.50"
+          }
+        },
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "reply_from_another_model": 0
+    },
+    "eval-v1-haiku-run3": {
+      "batches": [
+        {
+          "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+          "seconds": 118.0
+        }
+      ],
+      "failed_attempts": 0,
+      "no_reply": 0,
+      "prices": {
+        "date_read": "2026-12-10",
+        "model": "claude-haiku-5-5",
+        "prices": {
+          "batch": {
+            "input": "0.05",
+            "output": "0.25"
+          },
+          "max_prompt_tokens": 100000,
+          "standard": {
+            "input": "0.10",
+            "output": "0.50"
+          }
+        },
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "reply_from_another_model": 0
+    },
+    "eval-v1-haiku-run4": {
+      "batches": [
+        {
+          "batch_id": "msgbatch_017rinKBb9S9p3fKa7LJVeup",
+          "seconds": 121.0
+        }
+      ],
+      "failed_attempts": 0,
+      "no_reply": 0,
+      "prices": {
+        "date_read": "2026-12-10",
+        "model": "claude-haiku-5-5",
+        "prices": {
+          "batch": {
+            "input": "0.05",
+            "output": "0.25"
+          },
+          "max_prompt_tokens": 100000,
+          "standard": {
+            "input": "0.10",
+            "output": "0.50"
+          }
+        },
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "reply_from_another_model": 0
+    },
+    "eval-v1-haiku-run5": {
+      "batches": [
+        {
+          "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+          "seconds": 96.0
+        }
+      ],
+      "failed_attempts": 0,
+      "no_reply": 0,
+      "prices": {
+        "date_read": "2026-12-10",
+        "model": "claude-haiku-5-5",
+        "prices": {
+          "batch": {
+            "input": "0.05",
+            "output": "0.25"
+          },
+          "max_prompt_tokens": 100000,
+          "standard": {
+            "input": "0.10",
+            "output": "0.50"
+          }
+        },
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "reply_from_another_model": 0
+    },
+    "eval-v1-opus": {
+      "batches": [
+        {
+          "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+          "seconds": 111.0
+        },
+        {
+          "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+          "seconds": 97.0
+        }
+      ],
+      "failed_attempts": 0,
+      "no_reply": 0,
+      "prices": {
+        "date_read": "2026-12-10",
+        "model": "claude-opus-5-5",
+        "prices": {
+          "batch": {
+            "input": "2",
+            "output": "10"
+          },
+          "max_prompt_tokens": 1000000,
+          "standard": {
+            "input": "4",
+            "output": "20"
+          }
+        },
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "reply_from_another_model": 0
+    },
+    "eval-v1-sonnet": {
+      "batches": [
+        {
+          "batch_id": "msgbatch_01CUQB6hAUdUeWpHnG3r1SXT",
+          "seconds": 87.0
+        }
+      ],
+      "failed_attempts": 0,
+      "no_reply": 0,
+      "prices": {
+        "date_read": "2026-12-10",
+        "model": "claude-sonnet-5-5",
+        "prices": {
+          "batch": {
+            "input": "1",
+            "output": "5"
+          },
+          "max_prompt_tokens": 1000000,
+          "standard": {
+            "input": "2",
+            "output": "10"
+          }
+        },
+        "source_url": "https://platform.claude.com/docs/en/about-claude/pricing"
+      },
+      "reply_from_another_model": 0
+    }
+  },
+  "schema": "nightingale-coxcomb/eval-v1-extras/1",
+  "tokens": {
+    "claude-haiku-5-5": {
+      "thinking": {
+        "largest": 4619,
+        "mean": 975.147619,
+        "median": 862.5,
+        "replies": 210
+      },
+      "visible": {
+        "largest": 1548,
+        "mean": 440.595238,
+        "median": 355.0,
+        "replies": 210
+      }
+    },
+    "claude-opus-5-5": {
+      "thinking": {
+        "largest": 1271,
+        "mean": 264.390476,
+        "median": 207.5,
+        "replies": 210
+      },
+      "visible": {
+        "largest": 1274,
+        "mean": 348.990476,
+        "median": 266.5,
+        "replies": 210
+      }
+    },
+    "claude-sonnet-5-5": {
+      "thinking": {
+        "largest": 816,
+        "mean": 3.885714,
+        "median": 0.0,
+        "replies": 210
+      },
+      "visible": {
+        "largest": 1139,
+        "mean": 321.004762,
+        "median": 256.5,
+        "replies": 210
+      }
+    },
+    "open-base": {
+      "eval_count": {
+        "largest": 8192,
+        "mean": 579.557143,
+        "median": 376.0,
+        "replies": 210
+      },
+      "largest_prompt_eval_count": 1930
+    }
+  }
+}

@@ -74,3 +74,24 @@ Before `eval-v1-haiku` (§13 items 3-5):
 - **Every official run is complete: 8 Batches, every one collected and charged, no resubmission, no "no reply".**
   **Line 2 spent: $3.00** (projected $5.40, cap $13.00). **v1 spent: $4.75 of $30.** Computed Anthropic balance
   about $7.68.
+
+## 2026-12-16, the record checks and the reveal
+
+- **His commit `d6c33be`** (runs 2-5, the run log, the docs; 1,696 files), pushed ~4:00 PM: every official folder
+  tracked.
+- **`record-checks`** (print), ~4:01 PM: **every check passed** (Lock: five commits, both locks matching each;
+  Complete: every run; Model; Settings; After the tag; Test patients: 401 files in `dev/`, 3,405 in `official/`; Local
+  identity; Money: all eight Batches; Records never edited: 3,806 tracked records; Frozen files: 29). Then
+  **`record-checks --write`**: `docs/phases/evidence/phase-3/record-checks.md`, read-only.
+- **`reveal`**, his terminal, ~4:03 PM at `d6c33be`, once: the record checks passed again inside it; wrote
+  `benchmark/results/eval-v1.json` (69,600 bytes), `eval-v1-extras.json` (7,942 bytes) and
+  `docs/phases/evidence/phase-3/summary.md`. **The first time anyone saw a score.** Claude's statement, made before it
+  and true after: no score, label or judgment was computed or read before the reveal; what was read were counts of
+  stop reasons, parser outcome kinds, tokens and costs.
+- **What it showed** (`summary.md`): accuracy over N = 959 (95% interval): Haiku 74.0% (69.1-78.6), Sonnet 77.4%
+  (72.8-81.5), Opus 79.1% (75.1-82.7), the open base model 58.7% (52.5-65.1); the floor 65.1%; GPT-4's saved answers
+  87.8% (83.9-91.2), a reference with the anchoring caveat (`07` §2.1). **P1** (base minus Haiku) -15.3 points, 98.3%
+  interval -22.8 to -7.6, **distinguishable on this benchmark**; **P2** not run in this phase; **P3** (Opus minus
+  Haiku) +5.1 points, 1.2 to 9.2, **distinguishable on this benchmark**. Per 1,000 judgments at the Batch price: Haiku
+  $0.09, Sonnet $0.67, Opus $1.98. The five Haiku runs: 72.3% to 76.4%, a range of 4.2 points. The probe: 10 notes
+  probed, 0 matched.
