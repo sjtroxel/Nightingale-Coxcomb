@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d2d20cd64304bcd6c89411717c9bfa8d4e006a4732fd5bc5a8e8d81476c33274",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSyAcKEAgkGAI4AUIIdGhpbmtpbmcSDFyNI+LDb97Ea9oGOxoMoWpzKN0PbEuDZDXeIjCL/+7sIWwp0AyAnn+A1Hp2H5MbWbm42WWh9YebT8Rrxolx9Ii3RKQbYzgcFl84FZIq5QbwmsMsPEVw+iTGECOF8DXvK/v6u9uI3o8b0HaK+x7l0qFeXOg8q8CLy9eLR/LshYR+DOOmedFrM8wZj0VZjddqR486tfOzYErGnLbQVHRKI1kGty+FB9ywYWf/lgHcXY3NvEUIjVCrVjT2uih+VVMSV+jPlKFqelTSap840DSYdxj4txfAI3qDm5l/QxrdAI5AbO+9BXFlRSzpz11+c6Z4Xzx1yfMS8EtnIXbiRD7zchKJmykYP0sPAms2qUdpyGCLcXy7uJWxyHqw39SqWhA0TH7EHm++Ffb+XDLl9XlNJqTxyAvJGGQvSX4TqGUAhtEGbXNES4bflANpWNe4sdBYAhx9kxaQiWxqL7XO3rObkWwptXqPICFRxtZaZJszCfQZG9bcQb6Xr1KRCT+iMNF/uoDPYjG69XQBfVvFkXPEQMcSONr0VP2oxnta2yCKGiVUnzy28AbpAHNSbfMAJ6pGK/6oVq9tE6FkvT54YL9FbEyYxhFcYVKs5SW0Zs4G5DU7vzT11H0q1HI0LGh2XpKlN8wq7MKo7L4CYv7JJfda6koWvYgcPVo3X0wK5NnghUCPm3xjx6zVRWBZD9IAwghqiGfw6Mmw+2vmUvNiVNCCRVDdmvpBIUxnxYTpoIszEC0IObIIyDBQwI6BT5wY5eTWPkjKwLSKbvTHvmWsGpVOP7vYdRtKLg1T1bRAjqLKkagl6nwP0gF85/IG2w9DvzJF0YOWemv254N4pWS/AGJMN9yO4LXNX0hZYinUzPx0JjQshr78LFIgXPSZSIS7eUUwytU3vxcAsRlxnHq3t5UHcMJfIwly4Qvn38zFOmL2mWe6FH8T+MnrWuwKRZl9upmjdMaCrE1u7jSoRNuZCinkXQvwxUzfQ9uoBm7HCIhB0cGR08p4/MS1tInYPbxyXEZHwcid9yMe9LsdDxTp9bwmzSVA5VLfZkpp3CFTlCWHUV+HuQJydl1cyeKVApYYj62ne3o/NKV3Qlg+gTBR+napF16EMes9eKfUri837m4eCIDv62j78joxQAyEOKkR3EyRiP3FyRaWyfbobLdYK1mtksZpeZ6gKIm7sVFc8ZQVsqa7D1Oo+SCtNNx/RclHGNmYsS45eUrScVmj+l1Z2E7Q37T534KpFHhHXHTKKwUPkqrqOjWuTxgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient has a left lung mass found on chest x-ray, but no chest CT is mentioned. The lesion is called a 'mass' rather than a nodule, and its size is not given, so it is unclear whether it qualifies as a pulmonary nodule on a recent CT.\", [0], \"not enough information\"], \"1\": [\"No bronchoscopy has been reported, so it is unknown whether the lesion is visible on standard-size bronchoscopy.\", [], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65smvPKR65mACta94Q3",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1146,
+      "output_tokens": 309,
+      "output_tokens_details": {
+        "thinking_tokens": 145
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20143__NCT02490059__inc"
+}

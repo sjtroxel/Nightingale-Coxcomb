@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a45a232392e9a596df815293942cc28ae81dd50c2af0e8c07a5a8e54eeaf656d",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS+wYKEAgkGAI4AUIIdGhpbmtpbmcSDNzHdW26dkLV6VfBMRoMqZfpv9B4y+FaOgnqIjDOuH87rkB/VmJgoj+3U23MuxIL/LKbit87F//YRlk6kHmkOPoVd7KxWkvJF0Scn/0qmAYnKRIRgVxe+fY4fw2VcQavq+Y+QRSPrBYt0di+hYt7AUH/cEZ7IgXlTTLaRQteHNNRCUZOjrTrS4CEq9ODt0StIcsBi53T21jkj04GF1Q/mMGXQB4wteZsUTmHzi1/viNoYp4x19XAWCeFn0cBmFWvhGimh/mhBHKy2BHOc6eNMGTwS1VLkQzo8zEsYY0Xf5T1MfEvWt1e1+HJQBkYWo3rJ+iYO/nxulMzxpIEnmqD/nKqvxqtDr9wWddmLWNBFtU+Ew4YD+FaiEhJ2bT5zFtg1JIkCX2jXk4jnKsmCZaVIzDgLTbul2DidvkwxyZRV8oEwoMmjf0rtk95ZPyOqR1FEDGEzhpvuxpMdVVclx4MvyVyX28q2ztovBsTQCE7e6kO2HC317ALhDlM/nHF6SfuJAernqlQIU0JudhEtk+hY8ToxEKs3sO+RRyvn6BJiaMIgCi/57klFhLLysgfAGLxAR57QNZeinQAXpzYhN83LUfbyPUG+qr/BqcixY1zTqwOGTBQ7Hkxhm8Awc/ZCdwm3C70Z+/So+KtXQ9hO4pMJTHVnBnsro9kNSSyR0R1x4JK92QTpnZdDiqS0LONOwg5Fx+caXhUfOR8XlTkUPDVR2pakyDr5lkbkLAbro4mxFl8T4rzJjpWjdaoTfGJMmk0gogb+Tnauia5SvsapZr/urHnL7V2Mr4J+te1pTR86NaMJR8M0nczS10pgyGqEZ9HdNLNkW5lV8bQPwuB0ym+WmXUhTq0jSTxvIM+GBSiEgP/5PI2VOdwuVULwqb7a233aw5ycky6AzhWz7N2qDRBXVlXzkvUraHYTNnIlqGr7g4rzS+x2NECejJPsUtAP+UBLyiedfTQoicFlrTfb/+ycv99nBSANADzoFI4Ps5Kd/hFkxskitZMYod0XygpIUDROHSzC4aLgD0fzX9UqlwhvK2RQyfA5sZ+wqP8WMu8CUVtD1+gxzyihPSJcdwv46ztuwyLm2CDsjrPXYaLtOIqxzgtQz4/GiGVqjpGkpMh/p84r9PZRxFb9k+7lR0PDaGFp/jtv2icRZ8YAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is 85 years old, so the age requirement is met. He has symptoms consistent with a chronic subdural hematoma: gradual decline in consciousness and functional decline 3 weeks after a car accident. However, the note never establishes a diagnosis of chronic subdural hematoma; it is only suspected.\", [0, 1, 3], \"not enough information\"], \"1\": [\"The only imaging mentioned is a normal head CT taken 3 weeks before admission, at the time of the accident. No CT or MRI from the current presentation confirming a chronic subdural hematoma is reported.\", [3], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65snYawijT7rt7b36Cv",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1216,
+      "output_tokens": 316,
+      "output_tokens_details": {
+        "thinking_tokens": 106
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201414__NCT01869855__inc"
+}

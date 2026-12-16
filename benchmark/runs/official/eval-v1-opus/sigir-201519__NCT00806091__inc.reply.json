@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f4ca8f739d6c4a2aa88b2c6f556c888178e2ec0bdc65aab093fd3a1edaf2d51f",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSwAcKEAgkGAI4AUIIdGhpbmtpbmcSDINJT4oLo70bRyBWfBoMzB7zts7N6+LTGRdLIjB7LMjTRYorr21h67QozBOIfqavo8dWAYEemXGZiZA5gzgR7AqxnYg+Jjn2i52gSH4q3QbkgK0AnHHUkCG17PFvyz8axXysupRZOGm83AqW4Ogush73tw9hdwNl7yz57WbNktFnHydoQ9fz9MFtN7nZKpouV56u3GpxePBsh7wDbF6E2KBOHVvEo+Yp8fQiqj90Asj6N4lhe/J+tTBadWT3lnSzkPfJnsUq0E4XqObk3T9o3n0D4zGho8xmQ5oAh4/im1lpkUYAc7/QWdJ2nxj3/crzYTqEWncI09gBK2ICx29y9ImiMgr+4jaxgUzleomnSXbX72QkAta0jh1pFwTejH08OeNv1hPgPn25WneTs9wBJ4AKFSCTw09xc963OaTsul/zuxYah4vq4c9LpBiWxPrVq8XeLlrmbcsLdYAfE5n5jJvJvT7u/n02pjYfG/tpdVRKy391wp5HwhMrSsah7cdhaZAe/9wyrLfF7D0MCuyxdZxCb4HAGL/EvnHtKPltuop1nNEr77k3N7WzsiWfXej4S77FCGAY2ibigx4+6t89A0UjJ7S8fn573QeWdeZdZ6BiVpqX2hnsGpjBbfyXjJbMk4p5ACuooSt06n4daXPrlZZgJWnHTmIwNM8cFBcWjTFqERqWy7+cXg9wtw0UX6OxjZtyaGoyIDIbkcYfo/a7Qbo0UDX084ebG3wCUNRbVx4hOblcbf21vKFtCiHaD11sgI3g/EK7R9BBxO3FLVleY33e9RQKwY2wjXcQB41rljfdXgmMCkjpf/p+SHPcEUvED4z3HJVLGe4ZD0+E01zgd/seQ6cSC5ufBkR1dpeN7LgSkjDQFpgZE1LbRbB+htlTuLWcRQUKyvK6ed7mVF7kYuYXfZ31j1tGfNL9S83ZQOLcfeKvrRjlc7WBhunUIVy+db2BV4VCydQLNcHschrGOdYB7Nw+THRDo87yreAOyQJJw1qRSeRERJsGmoY5ZHN+oaTFD2OQk7upAFqzLqFjfKU1J6WXoDLsAeJX38/8buyOYwibPi9Fd/K8k7Os5Cq30n+tukSNOtbVCdJd5Aqo+RpYvZqMpSg5Gmk35eLFCrFssn4f5vfJlYVGqovxVfe8vYcCP1smDTt5dbbAuEYAOYiZjZMCyQInFFGtAYh3j4EvTlfIsYPkFl5hOy2CQzNv0QlYGjXImBXqJpD3zFb4DxuuueTl0VC8Tymn6MgYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is a heavy current smoker (1-2 packs per day for 47 years). A chronic cough for two years, progressive shortness of breath, a barrel-shaped chest, and wheezes strongly indicate COPD, though no formal diagnosis is stated. She meets the criterion of COPD in a smoker.\", [0, 1, 2, 3], \"included\"], \"1\": [\"This criterion requires a COPD patient who does not smoke. The patient has likely COPD but is a heavy current smoker, so she does not meet the non-smoker requirement.\", [0, 3], \"not included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DKSqqJGiaXHxNDDWh",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1075,
+      "output_tokens": 337,
+      "output_tokens_details": {
+        "thinking_tokens": 136
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201519__NCT00806091__inc"
+}

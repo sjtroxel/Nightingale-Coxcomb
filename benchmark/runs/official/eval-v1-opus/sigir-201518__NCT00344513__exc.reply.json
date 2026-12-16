@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "bb472d517c8ffb59a392701ba4f7e2f61c6e4beaa5284efe0c8b2cce5223f3b5",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSjggKEAgkGAI4AUIIdGhpbmtpbmcSDI4ijGV5NDbPB7tKIxoMgIJprm7UyiZwJPsdIjAnYxpdhFW2Qvu7U9AkoHWQ6bCyBwnmA7Mam0SYOZI4Y2VWATzE4fbGJyYDXzfRJSsqqwfTJZz1rSBkOdV+ncLHwpJZGNkCZVph2YfuQ1bPR3ozwgTrh85hXiuy7T9Y263t2t646eGnTlltehUqfhrvh+3KN+JiRRVbe7BI1CyRag9L8SKhCv4L03knIChX0+wA7L1Oty/jNnutz8bKUhlj5o6zPlBi48K/KRU4NmYOkQs3moKSHWwMQR5KCh1i8JNApPGJQ/18ZmEwjZLbTC3kcQW5g3f9oa1jQhYGvLhqid5nQSs1Li3NrAL774yy4CSbUttL37XG1FUY7RW2bqrdbQr3PtcVFYsEM5MO6BQ9RHTxUZJu0JELvvuIZIfm7GzniC9yg1HSLZdsarF6tZD/HpbW+jj7d3ejDt4nTeuQpVl92ylp9WsvvSSlTIvYHrcGqrHC2XYKIjgsDLzEbtK1WeT+wXVfVi7lGDAONP7lCJ+ZhGY31iG9n6wc6bttYHr3jBNVbJ6mE/SYcjAFHJ8qj0EJT5/CMIDslSwRauPcieEQM9wgRE7MBlwCUo0EBfoFKiUjcFpgA92stHmO8x/J6nk+bV/3tonLZvhFf6RkglyEXe0+Ts4730a0A7C/eUxSTLLx2Cj9c9YwdpIIBBN5O1av5ZkJldhPngE/sOyFYgbtuAp2GtT635juK1PoG0DvKTop0MHV6T0eEmv//dJ+nsuFrtbBjgeLTtFt9xg1J0E3PQ7gvF0TbxyYL8/utX/2S4svsPYuRug9aXsTj1M/+xHoQQ5Qw0uli9E5qk1DxOVOQbkgy5KM8jPHCC4qDT0mLDljWONlOmtBbWnJ6O6OAKNnpFEYxON4ycTw5EBpsrBTjySBTxVx8rcQiT68/KOAIv40d+3wJzoSpVvNPTjNhE7puBozn7Nqmz8vCpHva5GLRzr57DdGj4HZSwSgvhZZRw1CaH2yXPAP69AdYp1MzPK/c5p2tOABZakXlpFmd3171uKESpsiBTZKNCSyelH5IMqXz2eD5qXuF3q3FjJNehnRxQ1daAx0I0GW7vScAJWcJxQgXguGh94t1HG1Lke9afgLfAqf9ZeoSYUyX6Rv5ggIQkntadkhIkcj8TkybdhsYSJaqnP1V3IbDFsGcvjNZ6PdNO1xjjtdfNJwf/HJROfYthWTHVEHS2eWwrwUcrrPvIcbmw+bO0UAUETckuHV4AOvHkHxc7j7xMttRST5H1+bRiKsqzVnIUzRT4TRuKlkmEuKxEMaL3dHM01jre9AQNy9LTezzpbYv1nwZGeoxL1jQqRIQWYJltZB/NIYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The exclusion criterion is incomplete and appears to state that the study has no exclusion criteria. There is no disqualifying condition to compare against the patient note, so the criterion does not apply.\", [], \"not applicable\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DHps6c6BLNAGzegbV",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1155,
+      "output_tokens": 232,
+      "output_tokens_details": {
+        "thinking_tokens": 153
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201518__NCT00344513__exc"
+}

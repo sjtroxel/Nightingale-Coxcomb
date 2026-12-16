@@ -45,3 +45,15 @@ Before `eval-v1-haiku` (§13 items 3-5):
   replies, 0 to resubmit, 0 no reply. **Charged $0.65, line 2** (305,851 input and 68,227 output tokens).
   `official-status`: lock hash `c1446de36bb0` and commit `9bb917668e63` on all 210; answering model
   `claude-sonnet-5-5` 210; stop reason `end_turn` 210; parser outcome `ok` 207, `unparseable` 3.
+- **`eval-v1-opus`, part 1** (the test set file's first 105 calls, D1), submitted 3:05 PM at commit `5635a24`
+  (Sonnet's backup commit): live count 152,392, equal to Phase 2's. Fresh reading asked (worst case $6.6411 over half
+  of $9.94): balance **$9.94**, month spend **$0.95**, both equal to the ledger. Projection $1.7147. Batch
+  `msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ`: created 21:05:17Z, ended 21:07:08Z (1 m 51 s), collected 21:21:12Z.
+  105 replies, 0 to resubmit, 0 no reply. **Charged $0.95, line 2** (152,392 input and 64,504 output tokens).
+- **`eval-v1-opus`, part 2** (the other 105), submitted 3:23 PM at the same commit `5635a24`, no commit between the
+  parts (D6): live count 153,459, equal to Phase 2's. Fresh reading asked (worst case $6.6434 over half of $8.99):
+  balance **$8.99**, month spend **$1.90**, both equal to the ledger. Projection $1.7147. Batch
+  `msgbatch_017ZVmRi5VCv5DdBVBfy5ggS`: created 21:22:44Z, ended 21:24:21Z (1 m 37 s), collected 21:32:20Z. 105
+  replies, 0 to resubmit, 0 no reply. **Charged $0.95, line 2** (153,459 input and 64,306 output tokens).
+  `official-status` over both parts: 210 replies, 0 no reply; lock hash `c1446de36bb0` and commit `5635a240a475` on
+  all 210; answering model `claude-opus-5-5` 210; stop reason `end_turn` 210; parser outcome `ok` 210.

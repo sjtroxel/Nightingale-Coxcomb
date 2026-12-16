@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d7ab401f089c8fe573ad82725d51d889e2772d7229839bfb9e4ed28aa8e3e671",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS0AcKEAgkGAI4AUIIdGhpbmtpbmcSDJ5juGiA/4zpRnUlyhoMkVU/JXkuSMuuSMkfIjCY0iJB5pHdWLUPxAHRq/bZqLX2EGDXnQmek5Pgx3JIHJ1RQ26jMA23Mr41y4FFq4oq7QbdJlbCAQ/WzK89SVhCFNk5HnBSHblqe9N+V+YvqtHpKp9WVWnKvfYCjp92Brs8BHX9Gx5QP3NGFIVRocgWBc4Nzz07vbbmCi2G6TvoTL3XhxHeisvJif899kK2Tqm0NdybmGwx4VlpKF4ZWaZScbVTFw2T+W7IjE5YAS11RFhG+3BGvcWpXfu7anzev4z2ZX0VEKbbKPoHQxnXqVP8Q900CoX4x5dg8V9XU9qWDQO6Xh3apTDY3AxCD7Ch+Bv8zZABaZWxlXMfw/PRqaCd4tS8L64CUN4P6x07eZYfLcz+lPA0YNGJDfrCj7X2dMEUqqxjpC/4zahcULSbkjgYesHCBbXmVdFvqK6vCpL/46jwRNipx93yGLgtLYRtBag9SEp9gOxd/xeiVDLRw6uDHgeh8m+Wjg4YgJwQlJdhgtnAtt4vmi6ap+6Q6Lxg1tFImtuuqV+VR2o8w5CAP/q6chT/vCcjAAHSU8Cbvg8Fez05o1Aez3UyJ+ermvSnxd7OX64UMuN8yTsKs50d1b1x3sVV0e/O3OTaCmexyd5xsOse+UIx+PLZ4w4tDeNkvGVWxsu2EF0S1T1CJmupjcqI71EMD1moWN8aavWI333zIzLfPbd9fAuzew/S88NOrNLof+1Bw+VTsfWasQokct5TOp/IoMN+4TY5fONMOrKC4Qm0GHw/BWuI3dAXWs3jq+IqzITRIKYjVfKUVfxQvf7EHmLD5H3neiE5gb73y1Iu+t92DVXoJ5k6PDSmGJPsIAY1EH3jlm4CHjkhz8tjnsZEFo1PxH3+SQCNNN57gQlu8UdTC/rUO/QS12CMV2mReaAKacxgt0ghlkHPA2YwLGgFTCyEN14fHui0CYa63JWsJmnvPG8x3+Uk0atyJzuW0CeYW6OYd0X/onUF2zODRSAvnSA6bILKdgdtWe0uWTAWxTG2RSep+9TQ2GkY5y5foAgQ6/TT+Ehr/KL8aCZfidsbR0pzNkShTRDfNQt6xSI5BoyMzV7wqJ14ATm0X3cRpwak6JO6AJpK7xVTPdWumSCtt47rUCijB6BVvEFIm5AGaJyf4LIYgFdqWgSBLNkCZTfqtil8hgK24oFYcLGoAT6HqE3A7lh14wfiF2fui6MuF6sglPcJrFNFjhPAAEoxauqwqzFrCVqv9uLXw8F/6A95GAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note gives no formal diagnosis, but her symptoms over the past few months match major depressive disorder criteria: loss of interest in friends (anhedonia), fatigue, increased sleep, increased appetite, poor concentration, and excessive guilt. Normal hemoglobin, hematocrit, TSH and physical exam make anemia or thyroid disease unlikely causes. She has no significant past medical history, and a history of mania or hypomania would be important enough that a good note would mention it, so the depression can be considered unipolar.\", [0, 1, 2, 3], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DJFfXLF87ZTmvYTvy",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1123,
+      "output_tokens": 335,
+      "output_tokens_details": {
+        "thinking_tokens": 137
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20157__NCT02633449__inc"
+}

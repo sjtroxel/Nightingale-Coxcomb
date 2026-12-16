@@ -1,0 +1,23 @@
+{
+  "backend": "anthropic-batch",
+  "body": {
+    "max_tokens": 6000,
+    "messages": [
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 2-year-old boy is brought to the emergency department by his parents for 5 days of high fever and irritability.\n1. The physical exam reveals conjunctivitis, strawberry tongue, inflammation of the hands and feet, desquamation of the skin of the fingers and toes, and cervical lymphadenopathy with the smallest node at 1.5 cm.\n2. The abdominal exam demonstrates tenderness and enlarged liver.\n3. Laboratory tests report elevated alanine aminotransferase, white blood cell count of 17,580/mm, albumin 2.1 g/dL, C-reactive protein 4.5 mg, erythrocyte sedimentation rate 60 mm/h, mild normochromic, normocytic anemia, and leukocytes in urine of 20/mL with no bacteria identified.\n4. The echocardiogram shows moderate dilation of the coronary arteries with possible coronary artery aneurysm.\n5. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Etanercept in Kawasaki Disease\nTarget diseases: Mucocutaneous Lymph Node Syndrome, Kawasaki Disease\nInterventions: Etanercept, Placebo\nSummary: The purpose of this study is to determine whether Etanercept (Enbrel) when used in conjunction with IVIG and aspirin, improves treatment response to IVIG in patients with Kawasaki Disease. Funding Source- FDA/OOPD\nInclusion criteria:\n 0. Male Age 2 months to 20 years of age Female Age 2 months to 11 years of age\n1. Provision of Parental Consent\n2. Kawasaki Disease Presentation\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "claude-opus-5-5",
+    "output_config": {
+      "effort": "high"
+    },
+    "system": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}."
+  },
+  "body_sha256": "dca61e25b57754864d8b2af6aae3caf0ce46eac7319c385d7a6cc4e8e74615cb",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT00841789",
+  "patient_id": "sigir-20144",
+  "request_id": "sigir-20144__NCT00841789__inc"
+}

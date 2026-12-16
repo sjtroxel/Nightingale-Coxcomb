@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e3ccd06dc958632bd5d5293dda5b03524e7b704e43e820e3c09350516ee3c950",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSvwgKEAgkGAI4AUIIdGhpbmtpbmcSDCUevGT2lBGcjCZ+wxoMtkxf4nYeBQtcpRh9IjDvBkL2LVj9noz5DL+sbCotX8ajD8TO4DlFjNlUQ8Txr1nJTkUIgWN4abYiku0US5sq3AdBpScJgVs2APbXMDqVRofyFtFv6lHoeaWyz0tOr+I7D28shHkBhSUvWKEo7qAEI8xYixwr398C/f0H91KpFsgIBupIXuQCVH/ZEeMbvXiwRX8eOU+wpu3YuD3ZEX/pqC9+ODkf4C2f55vHkLifSlgNqkxSW/RmGfe6mbnpoC5DB5IqzXLbhfSDjIf+nMx6dz6bBs090XtF/9VCfUIaiYjLySDd9ycJOkKbhi2ySfZYtWB7BtB22uhwkRtjMY9l91Uai+QiQodqSHsl+PS4l/YsHjp+AotuLVy5XKLcRDIXy6LnnkfAfBsoUEOLbUfdgXKBCFlaKKwHWIrW2AyeSrAoK7ffvz5JTs1qs95tZnBScGPiAVX9bAo/F7/IpaEv4Sq3WyQtLM+c3+Zlml+j8zIVFS2HvDsIRRyMkcxLkwOvfZ0P6maYlq4c8WTnt14LM5HNDpfzzCeFaaqpRQtq4UBoEXA0K+3uwgI1kOhKVW7BjFOstufvuQc0bO+uIjVi32fWKhe/OPcSzb0JIz4CaN2WOxduAgdsK4u3+qJn68S/Yeo20PQbF0m/hoICzV/qXASTwQUloezH53U3HFKSNcT9ehsMBhR1FC4AGCD8lSo0pAi8JkoNqwd1NxrcRPKEc8n8v/MsmTxdWmERw4cvAesFepvb9vYxQruw6j//z2xOs2sr4jkQoyjonqmTYa1UIvS4zP954eES2N+LeQXQq1H/WYvGi5O4D3K9Sev7vMagfBmjn1pmHA8uPTOHSOGcZiTJ8iRRbEXYwxiJt2ahn5CdRIZ8d9y4SlYRY0PlYE73I37ZQSYyT7IcoxmLjCmg2ryGxZnibmqhmxtTPUHAT6WrZbup9jZmLi3fDrxsZA1JNfdQg/qIbqzIGvAr9aS0oawbn71A3y+a2CsKWNhRjzDHGi8tgy4FxuEEbj8ASA9ebuv/gsZiMP0JckWlhLMf/YAUJWgrdVzH3uDgOyj/oSIV5pg8Eu5V09+gpvlvBvWKi+OtQ4rZMwdcVcGFaHv9jxHpX/3fqnDcrAtpsAZed6mYLXKCYT/qU/PuXzcR0b4GvEPKas2wE+B+w7gKJYNaCIAEggagrgkV6pPQJRmVpOeCIAS3ieV/ErqTx2qch0TkcSPA8FX78CAmNwOV5zUdbS9sVK3ABPxKEiiv8jubJCEV6g4/mbZzGJH5TtJcek0TCQ91EvCDIqlMPREkzhH3n0omKZ7pJR91ReQRbakk7ofH85NkSR3gSWPg9H3TL1ybpwogsPBwp87o8N/DtLfy2N0IKoctsaxq8Te11FAzRgHe/Uf8ax7c9ljpy+xVGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient has a GCS of 6/15, which meets the GCS ≤ 8 threshold, and the clinical picture strongly suggests a severe traumatic brain injury. However, the criterion requires CT findings (abnormal CT for GCS ≤ 8, or normal CT with a motor score ≤ 3). The CT scan was deferred, and the GCS motor component is not reported, so the CT-based definition cannot be confirmed.\", [0, 2, 5, 6], \"not enough information\"], \"1\": [\"The patient is 8 years old, which falls within the 1 to 16 year range.\", [0], \"included\"], \"2\": [\"The note does not mention intubation or mechanical ventilation. With a GCS of 6, intubation would be expected, but it is not documented.\", [5], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65skix9Z4cPhwZ7kzxi",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1372,
+      "output_tokens": 439,
+      "output_tokens_details": {
+        "thinking_tokens": 169
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201425__NCT00282269__inc"
+}

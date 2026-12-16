@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5761507e1cefc5b748428fc983bda5b7fa31dea35e24f36d2de23c9ae883572f",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS6wYKEAgkGAI4AUIIdGhpbmtpbmcSDGdssUngTL6KDG32qRoMlju85/+VVM5t6s6jIjCVQWvvDXnIszyC+y6uwYXjzM9dBL7qH+GwJnco+Mvn4qBku3be7lHCXKgsCYqPD7kqiAYrhIwgLl6oAQWVGU5d3GeZbcGqyZ9HwQYhbQ0WYzh1yJDdnpwYBAzYEsRI1gNuahs0Ba1AdDwYWAf3cCuetxF0JNMLLa6VzLQuaTyRyv2GF91Mpi5HM3mTnr31yDzLg4vwChU4nhRA1uC5RpTSJ4cV0Mv50AnDL4PqNdWONM33pMvnV947F/lBAIWW1zSIQGgRiVeP140cQxGP4mLhmDVwE2cuzGwcGXtlWOg3UWXNV+GS75PtfLZuIF3RH8+qXBtSsg5uQ1P7DjWvhixmM22Zr9RXM3VCT6UL7hhocx18XVM2fXfvhOR+27Bwa1djIiq3w/fanx/kL+Le59xc5otWHKNbJdxVxA6FeLaJQ+zIeCNCn3+lYU/lwuScv6yj/xVaSaBbzl8XuE1Dz3x6M3CUmH5GhQV/YpY3F2qY+Hc+DNd1QvOULDifyQTSv4YJx+eKEz51ncpWwUcsohvbJInEOPh8ZhTBe4Wf1ZU5Q9M7HGxbJcBLaLY/vdU/QO4iP4gAGz4lVf4pltMoKVtTiUOp98G/HBJiIWH/d1sUuUEyqoOJV1xMcqFeqLvR785MjADh4rsOBCU463/dIhKsjfkhzEJCCjy8++ROttJaZRtfGZDCw51rdR3MHdO/zoE7xlZdnkZtiGiynI524Dr35PGLq/zgYOtJH0+CYk7hWx3J8z9mAK5KppgaeSRxCQKRnQSRc1sEt72ioeQ59aHQZhaYs6afr+lUKcQ5kqiXU74pfh/3IulkZ4q7sR7rdJA4SVcchY2XzTSlgTIXvC4k8lcOt8VadEneFecAJid+5rQ3W3qAmwawacH58PRjXNKoRbi4FaqxdMWd5KSkXNRAPSl5QZUBCRgRRGiHDyj//0HlQRPzey+DbDTKWw3AOxrKXLNm7eCLvZE1ReKx8UAERojHBd8d71pvgMg7rQK/THvVnWWFrTWSsI47zHlEOp/cxGzrZhF6B1jsDCoSjNBXF2oSzVdoqkChsQVNudTsf/rqEB7zsgQ2Z/7hmz+nMw+4MbPuf760fx28aBgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient has a history of hypercholesterolemia, but the note does not mention any medications, including lipid-lowering drugs. Patients with hypercholesterolemia are often treated, and medication lists are commonly left out of brief notes, so treatment status cannot be determined.\", [1], \"not enough information\"], \"1\": [\"The note gives no information on whether the patient takes lipid-lowering treatment or for how long, so a duration of at least 3 months cannot be confirmed or ruled out.\", [1], \"not enough information\"], \"2\": [\"The note has no information on lipid-lowering drugs or recent dose changes, so stability for 6 weeks before enrolment cannot be assessed.\", [1], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DKeWEWG8rEkywGN9u",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1544,
+      "output_tokens": 341,
+      "output_tokens_details": {
+        "thinking_tokens": 101
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20154__NCT01243255__inc"
+}

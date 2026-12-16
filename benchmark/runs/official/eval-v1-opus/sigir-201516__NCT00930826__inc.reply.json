@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ef76789f9980340e0e600f7e2743b9c4ffea5abc0ffd66b43ee8c61a8d914f66",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSiwcKEAgkGAI4AUIIdGhpbmtpbmcSDNyM3F4tldqI70rbChoMOGTt3mjm4Lnq7G0FIjAxWKeNDr9abCxlPbmhYAdLlFylvFinGK1Ns4Os1sP5UgYuWwN+Re/iTpTQiewnU28qqAawmQ4ufwkFCjjU8ceMEv569K5UlRymBFAdq2ouhW1QBtNriH9yjhvYmN3K2y7Pxyx0iUlp1wC2DMRM1wcR8oas+YXwh1QGahrAuz+AZbjYSk6bmL1bKnvPrtpFLtCwsSEl9hCrIyaum0BQqOLKrIbfcvvliN/fR6bJq0tUDldxnYiKMdEhy8HD0a1P0TizLiDvRse4/YP4nLjLF0xQvI/bW/aXEoIs9Z44HRkAQBYKEKW1irb1DVkb53ANay6WnkKdhkB1g2Inqrti+AmSSLDZuv7dIIDwuZwOwcqB9YfvsQks9WA/won/xy7nL3fjOPRW1/zjoCPZz/yEskW+MEFTTAdxvcGZJLw92hqSCgyBpjIEn8RTcdNK3N2esIUOo5X4L9vklKsIGUXleJsNDs8UD6NfSv/F3pCBwePU7iVvCSJ5+gWh7rnhL22THv0Bwa4ZIjoX/iLQZu6VZ2YUAKIWYpGmOP9bVHLiIg2LPGPcwtX47vzMnNaPrFr5rXBvHJkt8Izw5m5+F8ViPYJthAOSVfOhCc2WH69HaKsSG1rhxOhmGIXRdJx/FpDkCBXvQdgjZjX2VDJtGgg3DBd4fytpsuS1z3A4ZYXcCKpS7gzTGzPuqMaCPg4NitkzSBc7WscMmbgQKk0lLeKHcKqZWbEWSsTsE9vgUWM+0TpE4zJ+7PdH5LpbAYQqiT9oRfbwniOTEtkf0rZgj3jd9gcdm3lTCHh64UA+tYzeTlhKxt1Ai8szSE+ctra8zW9JqtyEI888bzREiBNpk9CgPMh8cnu0XLDLNaZQAWnT1nEy1x6srEE6GzCM3Ys7b9tGNFm0XX6pm9huqkoRZpjk5jL/tkHLckYVkQhxQhx8zwz02svW7eBNmamzPrvxtqcTM7JPZJkX8rUGxGcpwmP5Zf7Qrb8hLlIpDfZlkOM4VjxVqyZYiS4evrO53+tFQTLRhjRFH7wJCMGtTnrpeU0A6e9MOO1Mt6PUcbDSWR2BRoz88q5+IbIZwLtK08iq9SCuNU25kJCBvw9KIPyONhYfIfZvdtj4vNR3jxlsyMBnaXDSQz+zpegmSipRfCYcGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient has no history of wheezing and no diagnosis of bronchial asthma. His sudden coughing and focal right-sided wheezing after playing in a sandbox point to foreign body aspiration, not asthma. A good note would record an asthma diagnosis if one existed.\", [0, 1, 2, 3, 6], \"not included\"], \"1\": [\"The note says nothing about the patient's ability to swallow tablets. He is 4 years old, an age at which tablet swallowing varies, so this cannot be inferred.\", [0], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DJ9i7hF29nkxUCwvw",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1096,
+      "output_tokens": 299,
+      "output_tokens_details": {
+        "thinking_tokens": 111
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201516__NCT00930826__inc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2ec5eba32ec039a242ecc5021716ccf3d203407586298909feb18a84e531d426",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQShQgKEAgkGAI4AUIIdGhpbmtpbmcSDJUUUBDrnxG4ZoviuRoM53fs2p59s0eG9SWeIjDmeHpasKUkWBYoqgZUTGk+A6QLhjITOsruwCxhQvYtjB3tliOYkOrZx4WubK+jXrQqogeaoBMzL09oouCPT/f+8Nsc7iHGFv6YePICsJCByQb4K92jfNms2p0i81Nle+Oe29lAdxu+9Yw+TgZI49/+9m5CZoVZGZS6QZjl39qfBfgKqN9ZZcgf8Q0DZfo4mbMg/K6pNsyGDHsxNmfpOs/Gt/+9tdj7IIsR3Su4StVXBUOqqVWQ6gYcbi4VO6h6xhmfY7Xloa6UJf2YUdlfR+uzmDI4IVRYUttksoa1hHMmFWJJxT0oypvrYCvmMyMyAohWjH4tHlX3xSR9637Qa5vB58y65mQwebDH/tmbf5iD6rBDCDd6ZwAxvTemQJVm+fdvMkRwiJ9FMz0OftcNlp0DNzLDeWe1+Bzx19nEUJrslcukoK4tQrrWK7mvorK0vnJgxJHkwD+XQfCOxBt4kmQgCLCl/bVDBbDThHVoCF1q+hB64xqSGHJDpDsdLC3FSI0nxzUVO0m0L0MO5gbjcy87kQ4k2h/3ke9XKF2ipAj6dFsFDp93fCk8+37i7kgFaGEO7uvzO2aRrSOR8uGotpvKhh9ccLsUu5ua7LhaQWYclqw1GDqBDHL5eKq6eOJEw3fLDaeBaJ0eQSStbC64Xsyt1GksNXW8wfGcFOxNy1b3UP03XJIVJWsE+8ZZChLce+s5IOciOlmwSTw5tmCYudZhoL8Nl+MlO+2DpQ884s6Hpj1szxycyDOratb8S//lAihS7T+16IvIOkbZlBrm4JR73v5zWhp2NWmmNbcZwBGGV7pdEyeSiLntANQ0KIypOrM70YJbqibsIRVH5M9fMmWqtzy4c/Em0vd2EjxUgoZ5VeITX2mmyBDPzBTW5l+JvN9NlLeJvwXvHsY9GcTwvu0lk8/N1J9/7PeEVQ4BTAnihZec1VDHbI2ndqDEK5IztPLsb9OVwNapTHgznrgfrF60ZHHGWju+yvuJRXKP1DaajIvORz6YadDfwlbeld510J5lE9AykiVQ0uUcrSBZsmOc8Nn89KyJhbeb2SfQlisjcos23Bx4lL+nYDxFOI5xecwreQCUxofvZ6/nJ+Eb4UKeZws03zimY/Py4EzX2mVXsUNo9ZOH58/uNWv7dDmw5B7iv16XAC6iwzXk0r+zWYf99OVi5xE3NNsY41mRDjjrhjauasWzz8uSErExLe4XozyMSZElyCzqUdcwMKJnrBJtEHcTC8x+AlIrNx7ZYMkOPYQtHwmjZjYENH6DKFrpxllE6/glcmVV3IIGTc0Hq6bJlOdgLdUYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The criterion is applicable. The note does not explicitly say she was referred for CT pulmonary angiography. However, she has a high clinical suspicion of pulmonary embolism: she is post-operative, has been immobile in bed for two weeks, has right calf tenderness suggesting DVT, shortness of breath, and an elevated D-dimer. CT pulmonary angiography is the standard next test to exclude PE in this setting, so referral for CTPA can reasonably be inferred.\", [0, 1, 2, 4, 5], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65smAVUQj8UuSnFkC1b",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1317,
+      "output_tokens": 344,
+      "output_tokens_details": {
+        "thinking_tokens": 158
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20145__NCT01935141__inc"
+}

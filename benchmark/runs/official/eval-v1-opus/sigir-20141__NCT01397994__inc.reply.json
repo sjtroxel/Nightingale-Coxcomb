@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "32f3bbd0d5d9fc83dcc6c3d4d5551e13481515e229a84333ee314340e50acc38",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS7gcKEAgkGAI4AUIIdGhpbmtpbmcSDAeB0wGFVHgr6ZubThoMkcoR1Fwkv4F4CqJiIjBR3D8bU7ttOli2Yr8Ej+/gWT37sO3gr6J67gq99U8BhNFpuUJdEZBxPfWJQHrAYX0qiwdZH1H4PQc6DZUapAGw87AEmYCfiFQQvx/5XdLYkcVZkNmK1nYx4msZSIrPr7Cb87WgaFQwmuqSCQzTnaKF0YWQNIx2EPi791wQlpBdGLdvY8YJrDQij/FkU7WcnpyQcZZ4xWaXwgPW8ZxTlJwKH/+3/DPkK3DOevbMu+8ZKFuNfV00KhdXv4CN3MdiH373t0wKk8IGigsvENbnHF7D7Io6hwY4jytkUO0o+5bWufoYV7ey79uzGqBqQhC6iKe+VuGks3HvJr51fvUtyNtdLeOlcIVI6RVlZny0YmM+m9QzBgkIw6qX6EZ6glVCArcsfjCORS/VwoMg2OtnT0R21388+1nR1PSuYl7eO0CB8T23oUNJZsIUoNcV7ozI3Vs2LReb9Kzpmt4WvSW9ZxK+idBWVEtOnUxMMfn8pubx1bLyde2zUh5pElO8b/KzxSj9ou6t7+tC45pkXCnQM0EJxzGtPasJOLEdqvrujh9wJ//ZHpT0sStcOD1S4fSFzo3r9SUY9lGhf7PnF2IeH8pkafpk6AQzJkeL8FQysa0LtBXZCUy4jIX2hT6pNqYsFsOqN/zwDLanqp8vuqKCnQFepkBq8c8bAhtvISDVzI4gWLaTu/iLHeqwIs7iFGOeRpyomTeWjuB3/QdLOIsXmkBHMCdouk6rjLcqHq9xVhCK1n7BwQvYahuSubzY7z0zzIYw5YBxkdgHLtB1s2HapawxX5aPHhnZ7+K6KBobeLmtYZpMDyDDlG/8b49slJsTnjb1YK+GUdfJSm4sBI5WezVnDH817NftPWi9O1M2FcFAV+FHRPWIKhYcoElORhTEFbxPHj9iU2ubTlmXGX2ELgitDkjwQranxCH51npOX2rhbEOiNUMBdPKkor2quyERR11+WuajvD5SFbbqRR0Zn1KY4Kaxm2YNkj2J+mA/Y1k5qgwUIe/qiF0R1QZXv8YVtCMvrgE8VS4Wyn+PHq/nb0cjX/WLOR2pibfegWWGcyfUispqKVg1Tnnol+FHT1dsTSIbeRyXuhLp9ls2y0/OiI6TbBH6mj+649KOxipJZrUn366p15VS74edScqi4Qn0IK2z5Nwqu4iDl41Mh61ZNlgAZyO7rjYHP0SzQ0pQZK/cTSkhRSGTf+o4nsvWGoo3iBEs2Jya2G6f8j4Tyk5H5W/6iWDHo3FzPMNEeopZCO8MyiuorOQxFBKA6sk7OIDKGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient's chest pain began two days ago for the first time in her life and is episodic. New-onset angina like this is classified as unstable, not chronic stable, angina. No exercise myocardial perfusion SPECT scan is reported, and the EKG shows only nonspecific changes. She does not meet the chronic stable angina criterion.\", [0, 1, 2, 7], \"not included\"], \"1\": [\"The patient is a woman, and the trial accepts both males and females.\", [0], \"included\"], \"2\": [\"The patient is 58 years old, which is within the 25 to 65 year range.\", [0], \"included\"], \"3\": [\"The note states the patient will comply with the trial protocol without any practical issues.\", [8], \"included\"], \"4\": [\"The note states the patient will provide informed consent.\", [8], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65stwJkeVJbmgDx8KAh",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1279,
+      "output_tokens": 414,
+      "output_tokens_details": {
+        "thinking_tokens": 147
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20141__NCT01397994__inc"
+}

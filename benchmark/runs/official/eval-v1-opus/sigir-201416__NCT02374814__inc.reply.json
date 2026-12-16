@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5292c9d8cfd12057b985d64c86ca9a77420921eef27df647414721afa80f1c7c",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS3QYKEAgkGAI4AUIIdGhpbmtpbmcSDExsITQba6r4qQwovRoMPplCGqlQd+UOOGwSIjCSXUDPTgxK1C9CIrgM0ruebBzaqNPo4CN7LeifkQ+PiRfi3EK8+FErdz9lSjqF3c0q+gUq0g2tYn3rlzCNog3oNpOaIoO4Hv1oEI0TIT95MzmJYi2JN2dhY7o31tckMwGyu3BIsgwQHAJZa/k6QfHwBOhnGHWRjlhHWP3uyBRG4DeFQ34TvmqaRi2z2uQLoBqd36cH134Jaoky5OPfnVaCew4O+Lb4zlc7Y7qM3IwkNNOPFgUu6kaikBqbhgESZgX1T6Io5CxDbxGLEkRSq5sbt1SwYPgEfyxbJOf3ALkfmBTZ27qHmCpzNQRD6emLOWwOsWCcOW72hUwlmj9BeGWl+8oeZmPaJgNLESxVsuRKdw06r7m24VbQ8AoYSh/6TZf5C2Z4t9m8tJzoCh9XhzFvY8gJ27TjR2ceiSVIU2DiKL/RoctpZswG8Y0d4o/IMfVUcKwmA3ZOM5ID5qDsiqgTVjT+C7V/ABoeLPt5nhicUBRc8R6/bViDujpxJt+s8i5lebabj9DZXDcldnxeQioDgecNois16GlWGbcR9CwEYOZFaR+MHwZtT1raa2B5T12dWL5yRrYPvE5ZXMftUF7Co3ceRSgS7j00E/5oB05RuB/8DvrrBiUSaVEGsCWcQLGwmS73FwdlJ4m4fWa+QVyk1SV6qauevQfkU1QotQmmWhXnIw7sYDBz6eUzGqtGcWygnoN3HZBVETSL0js+MFtof4W7BwxRsvwgLWlV4lYqnVJSEeEmahzOEnoDLSbLC25K5sSHC7RMqy1q5qBOwZY8UUOO4DT5wBApiYyyWdHSSR3trJ/lIQASCZJTtRD45PKN18aXxeb2368q8Ub2Fq5NL0fW8Ykr96+b95GnjRpgvd7HwsNUSp9o0DVEYdsyqnVt1cmwAAUXrVOX9ph9gNn6cpdMfjB0mMKMhoLPPHA4z1HAb4bVvOxuF4lv6jnEQPQHYylG3rkD0jPba2WGgvsFVtdFMl0FIwKS9KXoAwFk00ldty1y0MQXHvzdwK9/C9NqDD0hzZaw4iLtIBGojTokuNtlhpz0ahSc1DMrV17jN6KIr28K+lRJ7BgXuEYYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is a 28-year-old female, within the 18-60 age range, and pregnancy is not mentioned, so she can be assumed non-pregnant. Sentence 4 states she will give informed consent and comply with the protocol. However, she is not in good health: after possible animal exposure she developed spastic arm movements, agitation, difficulty swallowing and marked hydrophobia, consistent with clinical rabies, and was hospitalized. She therefore fails the good-health requirement.\", [0, 1, 3, 4], \"not included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65stR4JDkpLwvXLtBJv",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1190,
+      "output_tokens": 275,
+      "output_tokens_details": {
+        "thinking_tokens": 91
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201416__NCT02374814__inc"
+}

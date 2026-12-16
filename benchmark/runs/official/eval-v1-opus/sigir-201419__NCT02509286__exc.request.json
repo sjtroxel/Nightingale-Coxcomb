@@ -1,0 +1,23 @@
+{
+  "backend": "anthropic-batch",
+  "body": {
+    "max_tokens": 6000,
+    "messages": [
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 52-year-old African American man with a history of heavy smoking and drinking, describes progressive dysphagia that began several months ago.\n1. He first noticed difficulty swallowing meat.\n2. His trouble swallowing then progressed to include other solid foods, soft foods, and then liquids.\n3. He is able to locate the point where food is obstructed at the lower end of his sternum.\n4. He has lost a total of 25 pounds.\n5. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Perioperative Chemotherapy Compared To Neoadjuvant Chemoradiation in Patients With Adenocarcinoma of the Esophagus\nTarget diseases: Esophageal Adenocarcinoma (UICC TNM7), Adenocarcinoma of the Esophagogastric Junction\nInterventions: 5-Fluorouracil, Leucovorin, Oxaliplatin, Docetaxel, Carboplatin, Paclitaxel, Neoadjuvant radiation\nSummary: The trial is designed to investigate differences in outcome of patients with esophageal adenocarcinoma and junctional adenocarcinoma treated with perioperative (neoadjuvant + adjuvant) chemotherapy (FLOT) plus surgical resection versus neoadjuvant chemoradiation (CROSS) plus surgical resection.\nExclusion criteria:\n 0. Tumors of squamous or other non-adenocarcinoma histology\n1. Patients with advanced inoperable or metastatic esophageal adenocarcinoma\n2. Stage cT1N0 and cT4b\n3. Gastric carcinoma\n4. Prior chemotherapy for cancer,\n5. Clinically significant (i.e. active) cardiac disease (e.g. symptomatic coronary artery disease or myocardial infarction within last 12 months)\n6. Clinical significant lung disease (FEV1 <65% of predicted)\n7. Peripheral neuropathy Grade >1\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "claude-opus-5-5",
+    "output_config": {
+      "effort": "high"
+    },
+    "system": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}."
+  },
+  "body_sha256": "41fba0ac7b774b71129ddd2f258286d1e3fdc6688341dd03803a1b2187854c87",
+  "criterion_count": 8,
+  "kind": "exclusion",
+  "nct_id": "NCT02509286",
+  "patient_id": "sigir-201419",
+  "request_id": "sigir-201419__NCT02509286__exc"
+}

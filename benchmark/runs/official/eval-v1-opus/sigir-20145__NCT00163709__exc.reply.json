@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c12a27db5ea3c12ee43c7cd965da715a95e5b3088fd20ddc5a9ccbd1a0a76a37",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS0wcKEAgkGAI4AUIIdGhpbmtpbmcSDJ2fjCDZruAmcBskMxoMZJRTmBJnF+vrjCdVIjCGGBbgNutqWr2KsWwZc2dD+H4hllAMs3rRAEJ635bnKNGfIYkOKE8lykidlc9ketMq8AbUQHpNxup1Nbz01f1/Ir+LQqBvKm0bGAJjHYXWh+VPTytd5wIVYlBPsDTxMmv80r3tYk5PePxkkrITENXBn574B7NIV1bAi0HL/DZoy+9T2FMRmbr8zaOzcqCJR4OBfrDkZK99UIOp5s1fLORLoWoxK+RUR72xZ1VmgplS/9sNrbCAv/Z0o85pwYzCeP2pTUciMt1PWuA66Asdy+mP4qhw6+fzfVk09RRYZaKhU9YzksqPBi/VJJnb8O2gBUhoBCbwsX2mHNqEFlDbzzBh6nt+QU7uMj4Az/R64LOQICKJNGb+AqHBWfm9Nn2sfB67hgXsq1u9NHFKYizaAj/+1c3O80lcCgway98/gIcZAg+Mh3APurXzoDf67pSfeLo2M95Uaul4l1MB9+LRJH7oH9bhQmsqbQYPqRkVWF7Y4KgVNCw/+2V9tzwjyL+q5I/ZwPIAuX6NKfSEoiMSm0bcJXlX4b11C9S/OdzpWOb48tIu3eW2w6txAAaYvMhHRmjhxzjrfGh/0ktYqn7wv0ZjjXA2jJ3y/S2yVlGQLGiVJzkz9NU0VTnPw4Ti3Alz8dVhe4eOWw36TJUkk69Ru5NqfASsO7mKx0gf19MYXbIFOd921z3izkBXFjxMFnRNijNG6G5iA5i/mDGoXrTs0ZK+rODB47keteWK1XjWsdcIlWtYaEok/x8syitipylx4Z/4zc2djBiOi0Hx3WEshL8ycjPant93FAcBF1fM130dsPWCmH9DoThcIR5dwUVxt69sXIok2itF6C/QWYi4F+5AnL53vSqnAqxnW2teA5fMX1U1RLGtsH3HcOxfmLs978R1uJpVqsZLLQDovXTTAMit91gL9EyKmMgntFcEqsxbGiBBiVrkU4OIGak9SPqeD7gVGdhrOm0YKiuUZb4KhXVAhmxpVoaGV46JP4d93C8q6u4h+aikLpvIUdoxOgzJxm70qEZ+lSctyDJIE1WCRfMYBjevlRkh0b+6HRr757doQvdNnS8iCWYYphO+yLdNFxddUYMcKZirFK+g5UL+mbFOjAC+hBi7kxTgQ6mb4b9+Pf93PeQmL7QvDntYlVO7pas9YgaEomcm34qDRZjbMec37NMe6dYXjwDBiWxCl/+G7Pg88rJoWI1Dvvht21pXY8svIGq3y/Z5NwTaxxdzaRQYbXlPGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"This is a compound criterion. The dyspnea is not traumatic; the post-mastectomy, bedridden presentation with calf tenderness and elevated D-dimer suggests pulmonary embolism. No severe renal disease or creatinine elevation is mentioned, and a good note would likely document it. There are no signs of cardiogenic shock described. No early transfer to another hospital is mentioned. The patient does not appear to meet any component.\", [0, 1, 2, 4, 5], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65snWMkphAXfA7WyTvY",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1250,
+      "output_tokens": 314,
+      "output_tokens_details": {
+        "thinking_tokens": 140
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20145__NCT00163709__exc"
+}

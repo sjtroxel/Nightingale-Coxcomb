@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8e6a0efeeff419e99978d6269f841aa87a81fbefc3eae3a7b7d1da40459b517f",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSjAcKEAgkGAI4AUIIdGhpbmtpbmcSDGvUf6bjQmz7/wZkahoMHroHrz8q74jY/Zo/IjBWvsQLTONvGu3acYy8O2kV8gfQxe5G1unhiFofeokCsO5WJOlbqBGvRvRMEYl3b58qqQbgotyv4Hrjp1PutuGCFjeaEGdPWzPHtDZjdwwPRp4nFMKLn76A+0lEpGhuQD6kXQOOCY0vuBUxM7zUMO4O3aJN4eBsnqeyXF4ArBe+SdEe6/Os4s5Atc1crgx4Il2He6S9x9rmSj1/fkLZ/m2ucz05I9Fr233VBRjdMftU2yGu4NohinRzxX+3cY68dGjdL1kaA0rHfMxenPrL5ppLvUOkNvh8NyNCsXPAvmvJEndd51eU4xamTyDrkoMNnnfZ8IzjqWEet8P0sBFdk/ib2dxamzkiXuN/I8swcdjNg0eBbOAKb0OObBAvaOZQoRuTZKyHn8fdH/npwK8tSpdGd5rpdNdkhmgTKv2VBYT3AWjMDtA7PrbLNklBLXlF8Z+1F99E0YOHWclnNWbPki06qTvaoUHNK8a2KLdvA8wynz2XmWnDx7k9sKnGQTeNnzw1k9nYKm/SJpxzH+stlb3TMG7y2qKAKLgcJ8XDCtRBeZeNBsFc5ZfYStYQYLW0Co+RWjPjhq8pDF9bbEeCGiaGrzg5SF/QlWkVH5PhuyIjkKCSngtUkZGOzx6lXrZs3yi4DCfbsAroUEWNcDsjAXpcW/GdJehABCXqSyeqdNMFfisky/KxRJ21is/Uv7L5vnmYdGu6yrkUa9SyBEoFbm1AhT7aF311ehnmr0j8pKelxFf2hN/NE4ieg5L3RQVaeGZaCscd5DuVJAIoK7Ulk/omLJKA511aTHdvVUKmanhC7a19zhnP46pMfS50ZMb8UC4RBfB/LQRAJ9htSkVe6lYqasmOgdQi70H9CCYuUvafKwUXe02lcfD5vRR/PrzdrLSq8sjuRRpuV+Aw6MmSLvxsbt32HIcdOLnZFj9VK8bkZZprvMYHCxQ/U7/dOo8Nvl2NsPXX7Nu+9nUmPlVrCXLP39itHkjOua3hhaucQvLq6X8aOxSsgW5CQgxcFJiNfRTz44FvrNaZioyA9t1ExSBpYdgUWVjiYKNimcNt7fU/u4GmIW/ZXFHA1cdHWqJjJhrt5zqL2r08MR2pCRrxAB8HvhIndtLzWku3d+PtEY0hZ1YKguFPd+ywaOka8hgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient has 12 weeks of amenorrhea, not menorrhagia. She has an enlarged 18-week sized uterus with lower abdominal tenderness, which could be bulk symptoms. However, uterine fibroids are not confirmed: the differential diagnosis is still vesicular mole versus fibroid degeneration. It is therefore unclear whether her symptoms are associated with uterine fibroids.\", [0, 1, 4, 5], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65sm2JeuyBNaYmR21LY",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1394,
+      "output_tokens": 293,
+      "output_tokens_details": {
+        "thinking_tokens": 129
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201415__NCT00277680__inc"
+}

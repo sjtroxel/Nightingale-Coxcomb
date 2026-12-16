@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f6a989ea1f3a6c898b71763c80cd1599f02bce3c786ebd74a88821db7aa6e166",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS4QcKEAgkGAI4AUIIdGhpbmtpbmcSDDb+XKy8iJDD8SqmGxoMjKqs5KwMK34yoTw5IjD6iN/0SnDYKBedABRJIDmd2StJTWxl3rdM72KWHcCDsVOugZaSZaJSJ6oklJvOIhIq/gal8UwqREZGyhEaEe4KXuMO/M6lHTaJIsyNVj7nEDVXADOY3ymuCZAdR2RzYHUbTngP2w9oiz+de6veEWFUJ10Kf25fItyv8qYh3SZB+3gj/wLC4CknZ8lVz8NGuH3LVVNxeBcdjgqYfgwAD7PWAoXPgXqLiNskOcwevCP6BnuENUQSbPjg9RznycSspCLdgpqlA5JWDQF29XQE6wdnJWhUkQjRqeQN5tYs7g11kCR4JZI6nf892zEwATz/mCFmzY1LYrafsOWoT2olbdVSsCUrPUd9zlm/AqZmcz4+72+AGyRQSzWIhUI+JKBM+kmPphvFlYiMCRSiDKiwrgkIf9Y7nrrJHhBu1mS5gdPU+TllxuSdYWIt7Kupo6uDDDS34uclNgwVFt8+5Q/xktUipWWFYlNQNkIEL19lYFqT2gmMzfxyyyrRKm2dr5JR5rQyf9BjSk2T1melKATtQ8MK853xTGlnTKjYDKJyLcCMo1WXU1RbnB0wezrpX6mxdP+IvFpapXimwdJOBxqP/n6hWTqlGR32lAQT3MMLgqYuraK5IE3Tnm0kCYySlukAR7LfT0SRdYyhVlRM8w/otB4HbYQCrRWDucQt+A/Aa1QwgYU/hHQdJ8RM9CZsG4vjb7/C+QyeaMHRFCMeWDhbRotunRsp99PawhgxbFqXPtTBpUWIf6DqxgXMnUTcMlTfJ8OXts1CQutYdQQNjaYrhfVwHq50EWtXLeDhjgHgMSS5hL+2aaSUbX71VaVEh8XJF3AExYHR+4wOvX3tJc8YmAxIIe+YWUag4FLLsDV6Oxy+/NnXxZtf+pAHiHsSm+WBMfrqpNea+wsIMD76og7bvyLwFaj0bMK7HEfgYrAimmlrI7K/RT+fBg0QhHGHzVHtjM5oVjGAS5QnTvv/XU8/Kx7+YBf7RRUTMdzglG8EIccmrToWZ4j0Y1+QYtGUxhztbd2qiC9P8bTCK3M5k4BeEVuY7T98l4LS5KUfTbE2SBW0iqOkkNVviGkWAERONDUYGKGGtEQj40SD5XfLdVCJRXzrFWKaA1P0RKkQ92K5QSnaK+tYQD37+S6Z4b80au+iA0QYQcGBDos54MWERr5do/zzud2VoJz27aKUWwQUrXi8GLc9a5UjjepfWpHkWQ9Q1ak+lFM3bTDUZEYLi7l4hnLhOLjc5UM3HQcIcJ4m6w3Vn6wYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient had a low-grade fever when seen by the pediatrician two weeks ago and is now febrile (T 39.5 C). Continuous fever is not stated explicitly, but the history suggests an ongoing febrile illness lasting about 2 weeks, which is at least 1 week.\", [1, 3], \"included\"], \"1\": [\"The patient is 10 years old, which meets the ≥5 years requirement. The 18+ restriction applies only to Cambodia, and nothing indicates the patient is enrolled there.\", [0], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DHkPwvAHi2B6MhhJb",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2028,
+      "output_tokens": 346,
+      "output_tokens_details": {
+        "thinking_tokens": 161
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20159__NCT01766830__inc"
+}

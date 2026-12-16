@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4c7f28c9cc98ffee1aed3c2777f92b838a3270ff9cf0c1a2dc8d97d64ccb7efa",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS2gYKEAgkGAI4AUIIdGhpbmtpbmcSDLvBvjrkzsfNrC1bBxoMo56+2Y2CePQnBq12IjDTu834J0aNPZKRh4dOPvKFawMmafheNGbIZnyY0t5kceOVPOCCrmMzh1o3a1hPfK4q9wWQt3QhePptW2t9bSbIqKD+KHcMJ0M9NlmV1Qe7cCy6gcC6VTP1bbiFD11c71Ofi0zgUSFONDpGIEvoBEmfhRozLR3qvnN25T1U4mKs0bW3Oo/ZPJ+hE4hC1lrCylDpr4fQyAkNqrL5zebAvq6KR4AjpMSww44GHSTm/CV6G/VxM8mULCYg32QtzN+Mu4bBciqUa4lbHVvC9WAwejLKLthny7OgoQ/Xt1STaFNSsKOyEogDoxRA7/CCDHbNKmGDBD8Z80SqSNWiUjD3Ukgb4YYFMXgTiqx9Mf3WOemRmevNbREQ0MZRfjSduafMGvP73Gt1vpgsDAIVPgSAHa6NLLO3VSy//XXoNKHAM2uv9y1vR2b/5F/T3mbbWNPn3DRoIKXGUxY/reunR+FvgCXv8Lbr7q9Nbbfp2HTspCZFtYcEKs3PetaKDvl5QnCp6KEfl7J4FuvCf4kf4z3ZZuSc7JJ2EAVcZFWODFSRf/g+eun7u+YBYqxiJJF1a5mhMD0sjVntPJQBRhKXZ7YbJuKPLwcQLzIHV5bihbGio8fIUHeVdkzIbYhhWH4+dek+znVNO56FauDWaeT4wupJriwMR65hJrZPGXaN5IGAKI4dD1Yg1EK7v1M7//0NnZEyuDAXbcn2lVPBxpahPQigrg40OHRT6TVW8pcwb06BiOv00Y/tA+OhLf9pPIRhjYPKyobV+db6SwTia1KQKsBwd3mBpVTavnCL2HrlwCf1xlihs3jytk7EFoFbQ6/9COxlxrWxarlcZHPUbzIkHHy1272zWyMMaKpQB0gtQgUdgBqpMYm8PQu/gjkmI74ZYz/NuuM4dfpypUGw+nRMW/Z1EN4CgSSCXFPCRw4aZJzYtsB42XTuB0KpCkthruovdaskYB62HblZtm/vAzWQocAA3pX2oLmXhWmoleN+iVcASGggwgU7bZ+dkaZJvFPZIXgzbXgjebJxkmpjgpMCuYuxRLsX7607CwfT+c7ikuqLjPMq9WmIUJTndTttZlMYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The criterion requires a healthy subject with Fitzpatrick skin type I, II or III. The patient has multiple small, soft, pedunculated neck lesions consistent with benign skin tags (acrochordons), with no other medical conditions mentioned, so she may be considered generally healthy. However, the note does not state her Fitzpatrick skin type, and a good patient note could easily omit this. There is not enough information to decide.\", [0, 1, 2, 3, 4], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DKfVmC5bQeKAH5pCL",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1251,
+      "output_tokens": 261,
+      "output_tokens_details": {
+        "thinking_tokens": 92
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20149__NCT02615912__inc"
+}

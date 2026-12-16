@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "46f8b82f5a6e0421b1e4a894f25f3afc12efeda4604a3745638a6b625d48d7a8",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSsgcKEAgkGAI4AUIIdGhpbmtpbmcSDNMk89hH0tghU6yAEhoMibMSKJWibuTuVwmtIjAB2xOpVbuhL/8CnTtvtcDQCaBEwlvFenP+d//AQtyBWcD+irR5A0lNEbcmJxaa2YkqzwacBHJ3eK4xTFg746PAMXkOhGUKV888gUbSeYPFzfWOJ7vxXWIJHdmYgyhFz01lOpUBtjijUGbvc9XqXeQIzoLtVrHLOjzqjLAMZZj3npRqCuJV+zRMyTP7xuKgWaAJdfCbq2WviJpmGkVTaVHhSaYr2zd6a08BJDWUnYUFqolyTCshrFx+trUybWIXgc3BRwgDREo4/di/fLd7hBaHc0/j31gXqG+SfBAVpe8KtlC8yio912PG1ANBc8sOt4j8IzZttGzjDCEWMNLeJSrm4aCcUkgITdo0MQ5JPGyewIIn2fjL3xNKh3fUGqgUHK63xD6HgI6LN+EAFEVxuJ8Tfj5OItYONQVrtlHZf3+hGI7Pp3ArQn1td0CTxXTom7K+upbg8nNBGKqL0mFa8OtYQ2bSNAPI6ywnvIANnZEsp4g/CfmzpYNDVRdN+b25CvNRCTRqCegm+MRgMOK5nz0ywLiRS7uPinSiVospNCDwqA5MHLUWdJNTdk6AytcZvLx7dVSue/CU9FymDlvxyqpF1LyVZ1xy/47ZssNC6SgcAbV53rqmWiMcTC8BhSo6hI3BpGOwbl4+kZnTGQf1qdv9amDGsqgz7p/o0bRETs/zhxXVCa+F503zE71BYg2oqqNaSyUiiC8vYESoKoZ1ZojrgvK1hhCdUChCjB8JT4/jNK3QPnjdHPfcoD+/hA+FdNlhfCrmU2h3hpGE2QB1rqkgmBFFdv4smY06XtFOyLEiXANdtNXEeYFGlwPhF8jQXWznXMjNylzhltJSh8+IYl48WdAtyc9so7vA3gD7nRDQbDWpPWv5FzUFwYQc00+GdRuKy7VhZwmdF3oALbGOZW86XVDxUTOwX3gbQJ8IFg3DseT+O2kr1rpU1UGDJNcOd5lWx4QYlEkvWgv3qYmdXnI8c87Y5I3wJt5D7jjthK6TXHXx8zu41/z3J4uhbsJ808g0idOefUzHllUU1MeROSM/XA9BPjSVUnV4tVf8dhjqLL5lODYGXmB7dk+1fp/KAHgrtUF+H6NmOWxszV9BuX98kDgjquqDYrll+vzcBHNus+nM3tuTND6WnxNYJBAZHy0T9VSG8eSfrZOL/gV9fXGSomg0hKiTkjTBjr5U4CFZzH0mGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient note does not mention any metal implants or devices, claustrophobia, or a need for sedation. The patient is a 15-year-old, so she is likely able to hold still. The note also states she will comply with the trial protocol without any practical issues. A good note would likely mention significant metal implants or claustrophobia, so these can be assumed absent.\", [0, 6], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65skiwx5q9RHqzTgdhH",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1124,
+      "output_tokens": 247,
+      "output_tokens_details": {
+        "thinking_tokens": 115
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201422__NCT00723788__exc"
+}

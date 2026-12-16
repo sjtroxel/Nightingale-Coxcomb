@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0f7542fbb3e9fa2fcbb0fecca9629c31e1b270c237eb359649d66826181f2567",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS8wcKEAgkGAI4AUIIdGhpbmtpbmcSDO+4Ze+xPqbzhEkg5BoMOkEwSeiK7tiwf2K4IjDdrGh9rXUpXvPhkKprsxaZlA7IvFh3SFrSqumg6lM7TttsLLC9Yeh2F5fayClgwjcqkAd+0Cn0UAQFbRhNCv+ulhGOegTVxazIl8icLwPInVpqICUdEYLyHfDAfyurGO1mAUMVhUT3PWS/CrqPzkK2f5AVc6H8lsfi/ENtqQ3rA6UQgSSCIi9DhpHi50Dt6JcDTb/sxqoeY+DoYpVWohIrJaVIUCtgErukq8fiBn+oj6FFIw9LJwHd9A/+w9V8RDtyYQncBODd4eMT8Got9flJvVSbdA1La0AcuVLwOCU3mieI/CjRQpA62Ahol0CRfFBaBSKUSVnr+5Ug2zCyQTth1eOr4BOgaNWCIIz1cZtBdQVFUA89gOb9pB5dXeNM1EZA3nsMlF0eNa7PWRoHSlVAhcjsfit0r1OpFqasQgk9D2nNc8MoyDJ8+yZBPeSnre7yX7drVm7W2n1l9J3P5IGrjZwpg+9Q3bVBjbOmQARajlJcYjb5LU8onPxcMzJo2nfQ5i3Rqsxzkpt6a71chfnd3HCZxH3FGhOjNfpEwrWM3WP1/oEDsZEniiWmrUqh2pekXgLh4axy2+GyoO9xIM/OLzWDB7dYI4tt9CFdl5IO45EfdWVluOCfKvxNTGEUnTXwI1cZdPbG04ELPwa5IAyhut+woF9p1QaZMjCY1U+7VeJzPznnTWJt2+QawuLCCopG9Cl2uuKJIdyYPsGMFTNVLZqdvM1+U0XdXbiKbjYa/pGy0IWxs1+Fq+mBS82pFPkj4nTt0n3ukQCF8oGFtbuIJRAmhCg0xtK2opttStKlgt9bkHTgbvxnerPY1tQ+np4A+wUm7K/QMScs5rdavJKFU8uFu5zkLS4M6sdSlpnitQ4Q5FFliKLdWh6qsx1nJdrAXAUD1h7woXR6pADqa9sJjTLGAQwZkzgUl0498fQijpSYnraaiOY6JnWniLQyRGUws/rg8LqIVVihTm3TPNJ3u3lwZehtaMGg4m9a7CfrbnvA9Uo4wiZQgv0hwTHZEcIxrxqBdaf8D2Rg5GVkZCpiXsk7sk6Vm59VaCcRwBTRlP3iTdGLKzMIsVMBO/SKeOq5MN7BxTRr+YVARwXuDTCR3KoQOH/KmCtxNRH1jvzkByaz6IxYapqtY3xMoLi9z5RMjn37Ef+M/tCU/4z/ZwTDOX9WGgSZly1W4PbQ7VdxhprGbFst2aMIddWJruJMkH+2Z4n8toz5p20YCThOmlo/o9NBz/e5AE/5m0NrPFIQVQU7gLCVeQUDQrwimsD0As77ZZ8YAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is a 6-month-old male infant, within the 2-18 month range, who just had major surgery, which implies a postoperative hospital admission. Prematurity is not mentioned; a good note would likely record premature birth in an infant this young, so non-premature birth is assumed.\", [0], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65snkyvH86Mh6W3RwEL",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1318,
+      "output_tokens": 245,
+      "output_tokens_details": {
+        "thinking_tokens": 139
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201418__NCT01260883__inc"
+}

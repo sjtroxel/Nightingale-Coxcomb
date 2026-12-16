@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2a464bb8253e5b1336da8842f0e90acf28b0de8a570700857f8d0608044113d7",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS7wgKEAgkGAI4AUIIdGhpbmtpbmcSDOgO6tt2tyAIGWjMtBoMUwWFXHAQuFqy8+7dIjDVMedA1Ppt8gEAigqioYfgZB90EQwvk+odzIKnTMmHIYmKsvjmlkdZay0u5j+83kYqjAjZGHWKNtulGrM1aAvK10bvX4A1MchJwvC76GlJy8iado98w1J462FWKDmNGk+aVia1GEI17ZTrDhRzqIF+zAKjYRvTd2cdL68imsNwS3KRtV8gw+imMF9bhdBbojJOk/y04VkqdF6sy1GyMTm5MQlsS5f+WLKORMa/XFFBdyeodYBWwoKlPwJD2SO1Ynf35hNk65xwFCR3nLE+Qm+r6wi2IuZiwzlaS3/O83/B67mdBa+qLbhWkfl49oy3FjnGxEsF9Na8e34DYIpPjpcXwqZyf2BSfSWjr4BeNryZsIDE9ns9zz6zMz8oFnBjKOHUHbivI+8vuMS9xcs0InwY3eToMKM0fZc1sZxxccQLeXT2kfG9i2kaBKwkt5xPfYM8XrLjQW/GFHD9Paays1npsI4Dxo0wQlfNIoc0V2+uV6395BG7aKAPzP7JO1ajivg43584hcoVLB2NUEqV63LqdrqGQ6ytprhJqoGjct1Fh3PHKA/7afRjPHYLEThGM4+M7AKZd/T/ooC7kV/JxRjRazuM3R8WG+M7zL5nm8icElFWXCr1FoqiT62iiWqJkxYCjVbTxvEYfusnFYx33LneXMdajUN5PYjAQ5cSB6lwsG1HPBeKJDOrToEuAohZpPwS+gKeOeKBQXQUfq6ITngp4uIMV9zZ/mHmjS7CofTCxoTMaitvil6rl5GQ2tF5OWFDKfIrJOnAOYwAyyneg0Rs51jjirZeNZuHvv08CufdpQB/wdU+TNPzQy324eSkVbL6s4GGUgzHg0TWTwExeqRkPm3IIdFgdRyIwsTaWvb/la569Fa0NBTXWoGRcSfZm/2ZOzY1nHBeyuLvsalIn+avMcbB3DcF3BxR5MFY9ASUxr+zpLTMPXWhFTbBHLoO9VrNwF0N/vWGpD5NSQdOK5rQipt5sg4+uyt51x7F7FT1s+eAhC0V8l1cRYx/Gnr6ZpsCNK//Pk2Z8v0UTuBS5I7b1uVpLPwLqiuHHQYHALmbEzT2KA4KjJ6KHCS9Th0/WDU9/yeAwnM5pPR72HTQAUpIx/RxsCn/f0Ux7wkNJlonxgBO7PjkzB2LIRWGVD5+OUbsYpunIXgns0PV7O1aEFi3XRDMN3Ou2Aw8ac4yQNa/3f6tAX2/p7fTaA50b4OPrVFK2Ot486Cf8HlVLOn5l9lCxNZlVt7l2Qj5C9l2CrOZ8FTvs7I35L1ZQ6uCM/DFmOVUHrcSplk9eAHLZJSQbYGE+rbfJK3rB8VKzpefvboUmX44AZkmmhyxBKqId8I1Fq5no/EE9ECaf5d99LFEY9rRZWaOvqeEu6f5ZhdSaNI7Z0363A6U8SJRMrebkKSg04mletwWZblk7N30NuGrvo6Z5QeqfKSK3IKfKka0u0sHGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"Sentence 4 states the patient will comply with the trial protocol without any practical issues, so she meets this criterion.\", [4], \"included\"], \"1\": [\"The patient has clinically significant findings: tremors and spasticity on exam, then spastic arm movements, sweating, agitation, difficulty swallowing and marked hydrophobia, consistent with clinical rabies. She is not a healthy subject with an unremarkable exam.\", [1, 3], \"not included\"], \"2\": [\"The note does not mention BMI, height or weight, so BMI cannot be determined.\", [], \"not enough information\"], \"3\": [\"The patient is female, so the sperm donation part does not apply, but the contraception requirement does. The note does not mention her contraceptive use or abstinence.\", [0], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65sn25nvDFzn2MTuqc2",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1288,
+      "output_tokens": 455,
+      "output_tokens_details": {
+        "thinking_tokens": 190
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201416__NCT02238756__inc"
+}

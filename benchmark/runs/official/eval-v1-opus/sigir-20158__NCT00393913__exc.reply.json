@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "68f1a28a104eff2f0fa630b850310b0e8f0a7a76b719aacbf2745c9d6650c8cf",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS5AoKEAgkGAI4AUIIdGhpbmtpbmcSDIOM4F7F1kpQwTxaJBoMxMK9Fles50Sw0EpbIjDXKUl+Em9j8fRprGK1xdrL9mm7YztzFCcjrEuEDHwjwVtcWNMY5nNcdvNDAvcqWcgqgQo+yC+3VDX+DlB8SZi9Q2n/iEsaZ7G21qNzON+qwhc14ys2+FIiwzU8xDfNy2dqOLNQs+I/JaVjCho/C9ERxLo27rzsClanaDmQs+W57FT5crz4OL35cemYmuqKDXks90wvY5DtvdOEJD6nnrOr7h4Oa2SLcDzMAtN9HEhEup/C50A93JHSPamwIemCwvjOacJCt8h8IqzwUzQNLBWhnXh0C0FODhFPvlsIByVZksuIrI36lQo0s/LLHELf6OtGLglth97Yrf2fujQONM2MKpPS18PlTKR2NGL+uIFjFkzultMi5tL1O3/04A42KTDckB5G+riAJ7L2N0CuIhPgv6m8flYHXqhp6GrBcftwFnTPnGb0XAIdU/fGtvzmD+UGBXLju8owP3Bb9k86QxNZqm7qAcn+qyuR9XC4X95AFjtdn2RZoNYawvg62dvSEawSOxv4iI07C0NMwqEeY2/g/SilQ5B5Gg9Xyz4MED7zpnTYIIFLBXJcY873JoW1KHg8GL69ZvOkPgIicxMHQg9YymbQHR8wAd/se2wiVz1/9lxte3Hf2r1UnclcHKv6hPFwIkJHkwtF0mNSOWToWE0lMAsvhWKeiBfOOvSo2xCfl2TF3jYlgV/54+wAEw0f5ARb4Rjb1EO4N3Dei1+dfIgt4JAGZUQpqPkeY7oKVsoN3R7mySLl0b3MqEoVmwgvbhQg4vdQXKq0/hotNwhF87eveHaFc+Oph8oBNiXjO093lFulMrCGpY518zLylKm0a0CYgltiIexRSTIrbrynsCIchi/KCfOYurQHvS2RpYWOF1pNdsrauVIQw0axxVdKwnvAcN1QnYRVHrRH9i0tYwHUeh9zm/QG7Urj05nvzxVsd/Dl1iBd+yEnjyeIG2py/4gyIkQANyEBSlAsVhYTIQc7NUDaKcib9fQiGF6GdoOfBxoqMTUabzCMbOUhN43X3wA9+2+mRcnX5bw6/QJAXX05n172YG4QOCVkvnZwgKgMtNahoHk4KvsSKj0DWrRKJLO9u5c4mSISDyOC5sJJCqLi/Dpr8FyBwXgQdnCH32Yj+xsZbhD6uSmzX2DUEHgx5gfEjT2P2+YJotxtptA3MpyD3TOx+u9qHQosn31KRyZKwAmv3wmgHmbmQyXAzDoZkKSAYHNkSomzrotOqMnjlJtblC3t5GXLNKrgOjhaXxHg4uTwcj43RU4KKe/1KPf+KuLpF6iwMDnIyybIowat2Bj1fRmZklJ1lrZeNaq5suSTIzwfI+/FGHjw/bqAbV1DB1f5b8QB98WqKbIF1WKWpPygXM6PTHSsw/+0cDLR2j/jtmkVjxQKkuh0QJq8ovPoZloBi2zSKhnJfRS3i6sAwqMqhs49IWmPBrEXpYiuX8+0loIfzxqEI2BxS1BJNMG5b4yYRAxdnYi1IhbEV7rbuPq+xGkAdtmAjPgMbnFfAfeo3HAOcdDFschACA3hIZf823FxUjaYjEwkd1LvfVvbPV1NUE/nU7bhjvUu+RF8uajcffYLDf+tPFdh58LP/fURj9hQrRi9Fw8mI19zYokNgrjY8+Yf+IGQh4Li+egFnCWX5qQZm3Fh+WWCQbZowOLlb6jwXSZAg6yaWDEpCd6IwEMcAZeRA21lZQriGMtUJJhblNwHjzbv3OMTQjPHZEze6328iNvbGlWyTHC9ntzazMEvSYY8BSY7o1Qc2t5ZHmOkUQ4v/DoYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note describes nighttime snoring, pauses in breathing, restlessness with awakenings, and daytime sleepiness, which together point to OSA. Nothing indicates suspected narcolepsy, insomnia, central apnea, periodic leg movements, or hypoventilation. Restlessness is a common feature of pediatric OSA.\", [0, 1, 2], \"not excluded\"], \"1\": [\"No medically unstable conditions such as heart attack or heart failure are mentioned. A good note would mention such conditions, so assume absent.\", [], \"not excluded\"], \"2\": [\"No medication use is mentioned, including sedating psychotropics. A good note would likely list such medications, so assume none.\", [], \"not excluded\"], \"3\": [\"The patient is a 10-year-old boy and there is no mention of recreational drug use or alcohol abuse. Assume absent.\", [0], \"not excluded\"], \"4\": [\"The patient is a male child, so the pregnancy criterion does not apply.\", [0], \"not applicable\"], \"5\": [\"The patient attends school and receives grades, implying he can communicate, read, and write. Nothing indicates inability to do so.\", [2], \"not excluded\"], \"6\": [\"Declining grades and lack of attention are reported, but these are attributed to excessive daytime sleepiness, which is consistent with OSA. No visual, hearing, or diagnosed cognitive impairment is mentioned.\", [2], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DKnSAP6JFE7K2CCrb",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1423,
+      "output_tokens": 772,
+      "output_tokens_details": {
+        "thinking_tokens": 290
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20158__NCT00393913__exc"
+}

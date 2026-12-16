@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b88cc16d4a19472ae007d84a63501644863e81ae29c5ab570d78e127942ebec1",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is hypotensive (BP 80/60), tachycardic, tachypneic and pale. This clinical picture is consistent with shock, satisfying the shock-or-ARDS requirement, though a formal diagnosis is not stated.\", [2, 3], \"included\"], \"1\": [\"This is the header for the 4-criteria shock definition. Heart rate and respiratory criteria appear met, but vasopressor use and signs of hypoperfusion are not documented, so the full definition cannot be confirmed.\", [2, 3], \"not enough information\"], \"2\": [\"The patient is described as tachycardic, which implies a heart rate of at least 90/min.\", [2], \"included\"], \"3\": [\"The patient is described as tachypneic, which implies a respiratory rate of at least 20/min.\", [2], \"included\"], \"4\": [\"The patient is hypotensive (80/60), but the note does not mention fluid resuscitation or vasopressor use. She has just presented to the ER, so treatment is not yet documented.\", [3], \"not enough information\"], \"5\": [\"Urine output, neurologic status (GCS, confusion) and plasma lactate are not reported. Pallor alone is not one of the listed hypoperfusion signs.\", [2], \"not enough information\"], \"6\": [\"This is the header for the ARDS definition. Apart from tachypnea, no respiratory evaluation (blood gas, imaging, ventilation) is reported.\", [2], \"not enough information\"], \"7\": [\"No PaO2/FiO2 or blood gas data are provided.\", [], \"not enough information\"], \"8\": [\"No chest radiograph or imaging findings are reported.\", [], \"not enough information\"], \"9\": [\"The patient has no past medical history, suggesting no left atrial hypertension. However, there is no mention of positive pressure ventilation, which would be documented if required.\", [0], \"not included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65snS8xt7k3KpDDLG7T",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1598,
+      "output_tokens": 1581,
+      "output_tokens_details": {
+        "thinking_tokens": 966
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201411__NCT01526382__inc"
+}

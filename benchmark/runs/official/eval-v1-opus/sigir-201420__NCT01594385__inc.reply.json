@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3abb3dab2666dc6eeea5ca696e23a29acdb5a13975f2140e058e241466d2df91",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS4QcKEAgkGAI4AUIIdGhpbmtpbmcSDHdUy+5GJO0gUh9RqxoM1PZY10hqLTTrqdjEIjASlnFcONDTRJ7IhDPaZ3i4D5X1XNeJIy1/msEeQ+8CgKZLquUkafYwP5FBKkcb5Gsq/gYK35znLOLYucG+OWLE/7I+y+FL7wS9wuhcPbLJDHMBvmrR6ib8vBox6uMrQFg6VRJ3rpMEokvLnbmVdU6I8kkhpQt+TVGIZzZmz8YQC3Vz2SmEk52nRWwAA3MdJQs2+cUrLSHWbJjPEQJfAKyqK/E2Ix61VzoxjSu9sS7quN0XcggbfYsfJ5onknPdvT6y/NgRWOhXPiLIAw7mfv5ZulsZ3p9pb/0fZ2wym0INAkwKlqQidFRXwKo9TiyExrMSdlfHdKkYjVbnyIRJ48T84Lhx91x55jWsuODUAn/DDJVCMwCwagVZvRQFOL7N8cNH5gYvbtzUJzOFaQ5Jl3IvgSH7VvsZXaruJkjuS72SbL1kAhXpTZUgeUrVeHX+Ljce8MqGo+qP3sMMC5ci7Qt7ncBANuTcn9WSc/A+am0XISQe++1/t48/G3sdZ9Kvv+CSvsaMC0cWbds6ULHCyubKvYT2maB/m+dvYHzstW+LuYp6CfbFNKiY5d5iqkP8dr8wirJia8EvQmG7aJ/NECaASgZ0fQylcfqMw3ijZ0K9L+DyxkVxm/aZENL08y7t9xmZbkD8b1SPrMsSon5snf7/oI8k0lLYhVNEb6r3g9BsQ1c1eg6VA3l/+0Clni9kys1yK0vvfOoS4StL4WvlfYmhj63q+eBAuMsON3m3/ezCnQaJOkvQnupOzWVjOmhUB3mICCgslRhz8WdFtFkL0AzkzdPm4OezZbCIzOY7ku5sP4bwWxR7Sb23oaJPvQ1EHuBtDq5hlfdiBXmVobM+SkxYa5dK7zYsLi6UYgz4ny61ANGrLASJ2RZYSp7cMwTXmY1eHdzCXBWnfijeolNTKEH76A/fKfP20mGIQ3DsyVwfQijFfJpYujFy/bp+tYSvE3cBqqbvJL+Vy8ZVGlZwTULm/GJJOjQvdQO82z09QJatldiKtKv5MZGoG+Y26yivTBwA2aZcLEm24Fs9Cm+uTvJ/qZB1ChTMFdNdTgLlFn+IdT/iKe5+JYJ43KsdtubC3iUuMd3NQfBNpam6eoUnXdPXNe2BOxdrZYfQo+68wfFNpj4UaMMy7AaNh87SLf5AAlXCyE+1eJPg7l5C9oB2LuaV9TigUTKmQXiYT1ROXTog90yWjPaOXIv9cmkQM7ZMjzIaUzoQ7SeE0JZCBWIz6m5fT07Liwu6CZ3YzPgz/BfXC3cYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is a trauma patient (car accident, multiple fractures) with signs of peritonitis (tender abdomen with guarding and rebound, no bowel sounds), which suggests possible intra-abdominal injury needing surgery. However, the note does not say she is undergoing damage control/open abdomen management, and she is hemodynamically stable, so this cannot be confirmed.\", [0, 1, 3, 4, 5], \"not enough information\"], \"1\": [\"The patient is 32 years old, which meets the age 18+ requirement.\", [0], \"included\"], \"2\": [\"No explicit life expectancy is given, but she is fully awake and alert with stable vital signs (BP 134/74, pulse 87). Nothing suggests imminent death, so life expectancy is reasonably longer than 48 hours.\", [2, 3], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65smSrbkUJkwTQkEen2",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1324,
+      "output_tokens": 426,
+      "output_tokens_details": {
+        "thinking_tokens": 144
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201420__NCT01594385__inc"
+}

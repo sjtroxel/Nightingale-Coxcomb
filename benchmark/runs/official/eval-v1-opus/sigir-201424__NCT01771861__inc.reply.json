@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b570b6c52dc22cd8da329b8a69371550df5079ce581c470f1933460f2ea81599",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSogsKEAgkGAI4AUIIdGhpbmtpbmcSDKygz2OM0/Lp+ow5yRoMut9wztoIgeUcmp30IjAOKUuCThj99Y7LayhYp2IzJIxiT8avlc5+eEBk1SZpjM+0pTWFAifgC4A754IjtiwqvwpN2zMWLQptHZ902+TkGjkFPwtKUxlGd/kDfbEDFpQiBHm/x5LE2f4MtR3mhWt1p2AOYzTRIxk4pOQ3ZDx3yWOf/D3VONXn1CK9HVPUwIYmNMi/zG8DWDYVHjXGOKuRd5zxXVGyS4ZtJFooRLyVT8j5QU6VGjUY8QeyaFrYgHxAy2tL458h6FHwXmxtUQNxPISgdqm5DF0ADC82ZneCvvlZrMZhhyk3Je1V6W7eOKPeMOgtE9H2h1UgqNcJVfKHB5K+76RL2gr+4oUtNu2RGxZzuWLdoL++qTssDVVwSyf0yCgFNao26wsrrAGg9TeH7wGgts52CyzacOP2CDnP04PwQOe0UPg1F0RB96j7TX6Rl3ueL4pRPMPNp9h9lwlQodK5s4zoAt172I/xlA6gkI+n4iN6hMfPbb83L8RL8Uu4TsAhizhXHyY7QPH910sraltFYYPYlHtIZpYOQUuPJRoCL8UxVq/rCeTc8nktrknn/+oDM8JAUKdCq74O4z9ZmFemV78sodB3z54AXokOvJbv9Fag5f38QdgJQ369y/YDVNs+qUbc+8REzcQ0DRcCIMuRixCzfMvbWCwC5qK7KxmrJGbFlx8mC1eXEKyeOUgzGMXQK8VAExiqLKLI92VwR3FMbAYCIx7wgLQxX49NqiKc1sJ5rqTaszGKzwdty8D+ZapvRliTZtR3BgjoNtiud9aoTwMUCtaHs2oeddzW1WkU5zeCx1wzNp01cIMcAc8dbvmph04pFJSdbprWh8xJ35VVoyouERMiDgJhM1F8k8u7kL51tl5eisifMDM2JlAENV8JPkxp+HViAsBw2rMLHCbjJWFpWuLZjr8fLvIyGKTyMJRcuCUd7oy8T4LziE6KD/k/wSvw190lYADCkxPa46HVyrrHockqwdN5cA67U2DmJ7mM9gmcqN4eEShTxbouR2pyvy0HFUjxAl/qv0erX/JlZolG3vC+npnbIgBiIfv3dEJ08C0UY0o/VBCYfyli2xo5spyp0A0R4qscUlSZBFJEMvhk7kFyFWJZ1j9H1Rva+QZRmtcktMPkdIF89VuvzPhrvOxiaN/CmbOTbSItKhGY0ZaJbAQyCsK0ikt3P0/DotML1Ly7IVAXWJ/JXxVvS4s66Uj/hP9gG/pC8ocY4tfizYq2ysKdvDtyA+YS4EERLLGHjpswRS1JLzOftnuaiEYirybnIWdE2i7+g6cSOmgEsNgOEL8chdual2uzLhfR/NbM+PZh2h5o0EF4tfRZuYCW15+FXvJhYW9LsUXWLJP1+iWGqmOpPPJ7ufD4HXkoM0lMFE5js6yDxu1bp6GClslPL42qa9RYGPuhhFw7knDS6+YTikdxMrmDS/wDNZo8P58EgOPpWNLWX5qrzA5asPP0Cs3LondLwS8SAaa6xPmL/0tAqmNNYciQ8VBF8usWThaZwybEuFBMJ0Z0XftEoEUIzl+/0AtpqD5hHeoIRdcjbLLgLo3hxevQf5Cl22DhzniP2olhiLza/uE3gbaoQVXj1RNxjLZ493930Q2AB7sIjRGj6+84xO6m06X778BbTkjiMCpRVtVyAb3MZ08olWUFZTyRvsPj0k8idheZ69sd3/9XYhC1KG99dE7popg0g2eSc7SnbhUTELOui9iGVJjkU22ebS4CVrRLrXfRsPQ8fX67k+ppIL7tLYLZsTVvBWyylQ8NO5fFZsyu2BJiXzWxFV1ZO66Vs4vJBd/b2h9fOiHvBsS2Cnbrati5fGjMbW4daq320EsKM0NIZyG/+CLdm9YGBqXBN+OgMehBAhgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient came to the ER in hemorrhagic shock from a traumatic spleen rupture, a presentation that could trigger trauma team activation. However, the note does not say whether the trauma team was activated or admitted him. He presented with acute abdominal pain a week after the injury, so activation cannot be assumed.\", [0, 1, 3, 5], \"not enough information\"], \"1\": [\"The ISS is not stated directly. A traumatic spleen rupture with extensive intraperitoneal hemorrhage and hemorrhagic shock (BP 60/30, HR 140) corresponds to a high-grade splenic injury, roughly AIS 4-5. That gives an ISS of at least 16, which exceeds 15.\", [1, 3, 4, 5], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65smDTyYPmDhsfeLitF",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1219,
+      "output_tokens": 608,
+      "output_tokens_details": {
+        "thinking_tokens": 347
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201424__NCT01771861__inc"
+}

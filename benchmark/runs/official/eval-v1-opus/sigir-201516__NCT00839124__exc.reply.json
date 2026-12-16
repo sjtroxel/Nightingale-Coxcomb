@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "cba177a7196de933bc235caea7e30363a9b03da85969dc26995356c4b6baeb30",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS0Q4KEAgkGAI4AUIIdGhpbmtpbmcSDPadWWKNW8gUzc3pYhoMjtUUCvXk2UVcogiDIjAi8ERR5iSA6vm9tg5KDPq0LoITrnBTB2FLDzthGO0PPbkAs9TeRYBMalhmkUeJvwUq7g2HOAwZ+s6PDWd95ZYkBS253tJtcIyjU1zFTl1ejaPrZ3XCLwS/AyUF9l8ec5GFTtGWsnctokI3SzUUBFFnvvkYDW3weU05GLMRp4JnhT4Hdlh/OSHAA4mNbhGkYGc81/tOJv9pgH3qh35CoWHy4bqmUjzv4FmeDB8ej9cMYe7/mSphYN5yCI5ShCDebz6zv3wWys61qocro4GyFVBPAZZqnWvvJonBoITvuxFOgOTt6sY4qjNa8STolKlqCXK9dOE7d6GOnjAW+bxbsrJ/PYsjTHFcadDcVJOuAbTHK3ehn1zObQ2c7w9n1HDaKYJk6hWa91Izsnni3J/YSNLyhBvssjV9HGAJU69ZD+KCrcIXQNb57oNVLbPUjOSMS8k6wjmySZBpRhwprtq97M+43DraMhV0FuKmbbY6XO022XRF9+QhzrYTHMWCTj5P2Ed+mae2pccwbPlP/Af1hrpZipRCjyFT57Y8SsmML9IRtmr5PJgSGK63X9QwLPNQUli1o8DoVuuY03JA33PZHKvbvOExVIJCLTnQslOw/n27YuKt0UOY8WmVzviXWQ7kW3iARG9Jo/qPhc0+YOo+DCjWk/tYYJ1u7VB827GGFX/WROyeUI9vbAV/ARVdewyz//sIvjAQsvEW8Wprax0Ijgdmx9KitrOR+UsRQW9nLflfOS/XbZRK4IIvyCeeAoo0Nf2mUicQ3Hz2Qa6Os0wo7l6UuwWjpbZ861Dv0u7dhHnQ/nZ70XXlv0dHIHXDPmEPv5rqT9ZKANfojI6pRywHk8d1AfXR7C7hoodzyM9ZCQG9uxz8EIJWwbv1Tbov7wS/KEJ1PqHWXHshr/F7yS7FMPe40NjEjvnap3eoGqy/3Mz01XblUHsGKove6ioJmgQpeVm8wHkso2acS1qwB87jfsNeC6vtVveLpSh/GvPKFPRuNJCnHBC/afcH04jFd0j4glVNVqsPbFV0Q7lnwZEvomHfvvTiPEdrwV3Fpi51MtaWAsCp7fN/Wb0aIy8DqjnMUNlK0G2XL5cWCYKpUm5zJfu0PL6qZ9KnKw3o2mFClkvFTKp7fNk79qwH2zh0slfBtW9s/7YCzVGkykhSoAA2eT9jGwASwn4bp9zZEE6RNStRcJeCTXqX9xDJ5qnL6rkcRv8HE30M89jgvHjB/pRfyVktJqYn4SqW255itcl35f72d9MioY/iUkVE/7e9kjHft+FewWVjf0u2gefkYhVTNew2Rh8RfgiT9+TWnxCLocL1oVG6KuoUvCoPXfFZBodznRQ8Jf2SKAdc1jcsj9kg6DMUQc+Wv8K2o3+oQCHVP4P/l7sOM/QZL1nn1ENRCGrcyp+sDKnRRFLAhLCogHB4Ad1sbv2/AcdeMzCASPiu37YWkB3Go8IRgXUVzjsUb075VrzNA5VMf2TeG6KMZJxP8TZT4vPFdTuuqtTu+rk6vMxyy8mLghb04sLAMnFwC3FJQH0lZVGWeIchI4VX+uEgrww4LR1QD1qj5AFQ8QXZMSbIQ73YCrs3Pcb2omxHOwE8Ul5d4pJod3saeeqrVmbkekOdrISL4emdBmmdJ7CrweM6QdTNrXN3evN7+SWZdlEvry+GTmz5FInYcezdGcPyNycakyEdE42WRX1B/q8bpv/oA5u6TKeiFcC7AgpWr15ikiNAtXzTyvs2asHpEaEAvMBz5evO3AFoGmgQnPCEC1L7zGktymbee94wfQfQYF3Uf2aR1BC7ERnDDoKtxAyFA+N30W80miUG9UzJiY3378+w0iqWBhuHwGA1wrKwB75dgER/T3J0sJ8D6OB5QHDGTrYRteaAYCPmzdGoYhWww6Sf3ESQN+20sjT8ech/tTZ3+/94x9ne5KqUkWMvkBglNKKA8Heeog5KNncPkptFmPeCmhNiUgeCidjaQc/xz1dSR+I31GTqE9Gz5qOIoY58LL+SzUyRjtLWnQCETGOael10wDj/WjVaw24HCjj71JXpmOwHstRmfYYwj4KiSAaeovtQkkhSD4ifn48BeQMSiqnFTBkeoTDt+Bnx93weYO39kA4quTkLOsXfFUeX5nkpn01a8Nsc/pmHZ8690qO7LbpkYvY1EmoQ1jig8NAks+dYtq8jeIREk5cnwsLrfbnP4FDftvUIT+serjgAnFNDf3gzoaDKoXXC3qlyysR0NdA1PXUn2+ZWUoxPN1HW8I+148sBzZ3/j0xplq49MAoqmUHPJ3h3aFk/py5m3b04sfItNWg13DvyxI0nGia4zuL7X0eo/JbBVHTSsNV/Xpdk0A69H1OqsQG8kpZ17BN7Yl0W17Bc6bIAGSSe1tVFMAQtduhqNFZu8QOm/TeIjfbvtUEZELXd4c+4WVoV0Fl6Qyti/RpcGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The only chronic condition noted is allergic rhinitis. There is no significant cardiovascular disease, diabetes, chronic renal disease or thyroid disease, and nothing suggests a contraindication of the kind listed.\", [1], \"not excluded\"], \"1\": [\"The patient is in the ED for wheezing, but he has no history of wheezing or asthma. The sudden cough while playing in a sandbox suggests foreign body aspiration, not an asthma exacerbation. No prior emergency treatment for asthma is reported.\", [0, 1, 2, 3], \"not excluded\"], \"2\": [\"No systemic steroid use is mentioned, and he has no history of asthma exacerbations. Such use would likely be documented if present.\", [1], \"not excluded\"], \"3\": [\"No use of inhaled steroids, cromolyn or leukotriene inhibitors is mentioned. He has no asthma history that would warrant them.\", [1], \"not excluded\"], \"4\": [\"No theophylline use is mentioned, and he has no asthma history.\", [1], \"not excluded\"], \"5\": [\"No use of tricyclics or MAO inhibitors is mentioned. These would be very unusual in a 4-year-old.\", [], \"not excluded\"], \"6\": [\"The patient is a 4-year-old boy, so pregnancy and nursing do not apply.\", [0], \"not applicable\"], \"7\": [\"The patient is a 4-year-old child, so cigarette smoking is implausible.\", [0], \"not excluded\"], \"8\": [\"He has no history of wheezing, so frequent nighttime cough or wheeze at baseline is not present.\", [1], \"not excluded\"], \"9\": [\"He has no history of wheezing or asthma, so there are no frequent asthma exacerbations.\", [1], \"not excluded\"], \"10\": [\"He has no asthma history, and no albuterol use is mentioned.\", [1], \"not excluded\"], \"11\": [\"No recent viral upper respiratory infection is reported. Symptoms began acutely after an episode in the sandbox.\", [2, 3], \"not excluded\"], \"12\": [\"No acute infection requiring antibiotics is mentioned. The child is well-appearing.\", [5], \"not excluded\"], \"13\": [\"No recent LAIV vaccination is mentioned in the note.\", [], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DKovQbJSAtsCgeQgT",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2097,
+      "output_tokens": 1294,
+      "output_tokens_details": {
+        "thinking_tokens": 528
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201516__NCT00839124__exc"
+}

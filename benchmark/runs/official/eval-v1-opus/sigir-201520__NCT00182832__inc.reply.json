@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "750329df55e8133bbb38a0d107fc2cba88e89b354bee9b6af69db745161164a4",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSngkKEAgkGAI4AUIIdGhpbmtpbmcSDGJqCvOkAYdJBCU6NBoMFP5zSHIkGJ9IohlzIjBJwbExE6417sVbRzJDZy4xSJ/KXvlvQ+echE0uyrier4/I71EY1wdFcUBLdyRdg2gquwidoq59z6UmGKMbbqUukuS+LXahPd6sBuatR0DO9u+MXNbiU5ld3nZxhN9DzgTV/vrJ553jC2dILF2v8xshNVuXvPhv+QVisineW7CEw83AW1yr37zFXa58zAPevFb8Tfxl1/UWePIG18hZ0WMAZ35vu11oplcrH6IvBCA4f9J4LnWyiDGn78cbkstQ4MFCi5GS1SQLx8MJCwGPMpm73986+JiAGSTBv8Xfkw3P5nySQghtYvvvjNQLfTrqgNDUyqdt/UPUSfTOSrKwk3RmM9QOQXeV6a7Mv7nhtKEzAgAqAg7Kcqglmv9YsFZMM2d8hQHiUiEELXAoVYP4j5PpxJh9bJisdkDdeY4IHKY5qBbGrkOfiiDEeGusmz+E9V+dNzUQuVDLJAa3EH7WQN2VPLuoTgNEm1bNHV969kXiBNrKgnMAwSgTBBpm/uNTwl5fi1fq0QzQFgPIQmA2W7DCL2asUl6kJIGmL6JU6WlwGsU4lN79XZp5sfFDmRNuln6wAjP28HjP2DCsA4dKpBtAaUEXJKkZh3VQmXRiCBBEsBcgoHo3MXTz+BMOPBi+JzuoA/bFxoh89jnjNWZqOkNGeJSW01MDHS/sq70X8DGY11aLPcQP5uwSuwEr5izIw1BXEjhJTuxHAIhs6KToQSy3EFp6eQUnHS8k/K3z7xInx+k9Uq49J7KBYJCzVFdd2zcaqLiVG/iqsW4rT97YnEEO3nZocmevLBUIwozHXMgBc34hZ+YhGmNtnG1u2s91P2p6m5GY8zUPobqcJwTLVI/D4iSipdeUDYxNANWGJyEnsVc9zfCAgwBK2PNFRxe8ieRDl3cddLFxBE+HoYCg2I5yR5SdO4kpFo1xnVXkifNfqh7OJdIXmLK/iozs1luxDDONHrNLlqH9hawl3NAcKUSPIqvZBlDEHqB6u5ts1fe8e2QmTaSfdCnXS5Lxzip3nCRmyy2n/mN+zzWcd77gEQQwmv4DfW6rUvYHDqzaG+5vnE/JcKAF8/EIW0nuU4jG7qnNGOvA6e9I6v5EaWOPJfRXKiWR9ALfoQF/ekqRIS9Kn7C5Ru44kXjsbCkQ3RSWbsgQBOw3zeDd21c2Qwth7pvqxA85twR3zUPrb5PK+TimtYpxM8vgi+n4iCCc7SDQSgZ0Edr93sdMqetvl7pZ0D+kcCEoswNCqjQklDRueiY2Rvs9xa4yV+3ElAU285dGmg6iaRxLSpRACUETFs6Fz7HtVtF+gq9e7od+4qcUKusYOrrYQ3Mamcz64rU2w7gU1Xb9Y5u30EO7UpnooEL0byOJLx/7PX+Ls9U0SsPotFfb3rgEnSiUZi/Ql0BqDXVC3an2TnPpxDLVxG0fwgBZMxipfe0pXTaNvZT43YNlzBxdrdiJsy0uJq6fXDiH5t6W3a6uKgpgStfw4+HRtDliPGVO8ExcxsjDfI/lV+k5U3MYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is 89 years old, which meets the 65-or-older requirement.\", [0], \"included\"], \"1\": [\"The patient was brought to the emergency department, but the note does not say he was admitted to a medical ward. Admission is plausible given his presentation, but it is not documented.\", [0], \"not enough information\"], \"2\": [\"His speech is described as fluent, and he was tested on spelling the English word 'world' backward. This implies he speaks English.\", [7, 8], \"included\"], \"3\": [\"Cognitive testing at presentation showed impairment: he was disoriented to year, could not spell 'world' backward, could not do simple calculations or follow multi-step commands, and recalled 0 of 3 words after 5 minutes.\", [4, 7, 9], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DJCSQkQCoXyAXHUoM",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1465,
+      "output_tokens": 448,
+      "output_tokens_details": {
+        "thinking_tokens": 192
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201520__NCT00182832__inc"
+}

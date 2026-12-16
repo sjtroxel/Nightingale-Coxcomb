@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0f1d5f150f82d5d52d88edbd6f75725340f2ebb7ad57987f1558c2cdcb212a30",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS6QUKEAgkGAI4AUIIdGhpbmtpbmcSDB8jWtMdAkuBSH0m/hoMc9jOWXJcF5Xgm/NFIjAMy6pi3po5hdhChK5zel4UZot5QIK4Sq9oI7ZLYGGGdyPpP8a+bM/S3YQywPnLj24qhgUv1Lk7H6DihD+kq7+NlPow+EtDrKefJ8KWyGL7Mpa0+Y4tuxJGFispnBvc5hEGDZh5oEB7M8/9sOaZMn1/0QQSMUOJ5pEbCGnX9JGIQ4VdCdL4oDmsOEpYzQfPkuDKlt9SSHrVj59bf8Z/LsToqs9ZC1P/fGNIqC9Jwa95jMRtn6wkt0ne1IVyLbjHMAyE05/ZY1yY0aCkZn3nNaanWYzNajb+LN2RLxR9/RYfmBLd0U1PO33D5aSdmdZYrbNxbxtst7HNt1Gz/HBY/NPjLHTC+YYaMIYt0kNJ4J6QwIEsB7ITahB2r3gI3zZUFXqOtSi7ethy05Q+OoVWFi0Aiu8SjypttTic/c+TvozOLv9Iu7Xu+SBLe0Ude0XGZovGo3dkGvfwyr8o9AuVxCiXQk6wDYud0Qe8JCtBErGoWOifk789G1A2QmCbYERFh+jsWj7wg8fcCScXml0GgoFNpA7DxNXIqvJqI813l5DtI3qDPapMzAGvleRDO2uBYvnHYlh/hlCJ20JTp7v6WYeT4WPvOySPUw4oAHcn55tHDxSpVAadptJYrB1rbGSMgexs8Q8Ul8pj5wna4++2kI0TeO4BetpD2h05mfQxhVTh+zNBqL+09EzYuXnMHlYj2yvkCrQfnzJqz5N8sf36QInSg9RfjizNdr1gP2Obxnqt1m1TJW9zOosUIEREK6gPwtEi4BlVvjXhYRs6M+E8xMTXNyLG0q88+MiASuOPeXSTr4bKTtJJFT8DN6TOp1BVQdgun/ZnHrFB0uKOy5lyEfOorxf68c49RK+c+YmTc1FGbxolvRrK2kWo/qNVx5iEflDyLdDuodwDSAa0Q/fq3BTLtdDchRXC8fm2GAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The criterion requires the patient to belong to one of the requested ethnic groups. The note does not mention her ethnicity, and clinical notes often leave it out, so eligibility cannot be judged from the available information.\", [], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DKWKFQwgFuVB6mQXk",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 991,
+      "output_tokens": 134,
+      "output_tokens_details": {
+        "thinking_tokens": 49
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20149__NCT01950026__inc"
+}

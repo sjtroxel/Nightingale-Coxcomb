@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "78b9c0eaf35dca6001c29c7554de32065c6c8cea1cd75b48e47b08b803cde160",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSwQcKEAgkGAI4AUIIdGhpbmtpbmcSDKuI5YXomlzrwyr8ehoMV0NYAGNRDvB3er8rIjB2Lzeej+OvTP2pCVu/TN+fSTkz5rk0BivLWl+BY1Lv2zP9lIIXiAf3XenD2gbbRvEq3gYM2fIQhdUr8DqqaEfQj1M1xuU4qHBl/DQmzjGnj02UY10CovkY00/+ngFJsqC2PMr2pOPkg7yNV1ohZoZbm1YvyfuyZ0rXvKqatBlDLmwZMHUfBR/34jowg9oz8Lra1gCc0IBnjI+Y+5qD7q3P9IOMzG4kuzZivK3/YC3Wsw6tueuaE3P+3/9smO9LQa2e+9o6/vsyZF6P2V3FDsZDY/YfunIEmeLAXJNb31ygL1Bze2LrwRpTjzV62A9roa1hw4VBY3WfZHLdeBasPDzL3jHnU2g8hKP9LTDocojfdxVq2LLtO48N3czIZM7MNPuEHwBuvZEVteYXjciKW1AH5+A2XQTcRZBr+ljYDfU6LUadu3PfuGFd2o3OmUpSGko1ymW7+eG6PeBeamWpob+sgrEffHOo7xcNN5iOQOnYam0mlEaYO7r7sYZImpak9lw5qCNushgKqG5m5TfEDO8bFXiMeKKT5RsfIDqxmup12nPGTJqhbT4VD4k+tnyWKr6IXSdNl7uUw0reNRiiKGu3B4h06L13eSgxnUZdH0tXMZVZDVGs/9Iwv++JbQ/ByuDEMSoiajthUjafzhKrZv1JBe3VhHMbJJBXnqhEaJN8lHe6Za8C4HT8KzjsIx0ch+OoIVDAYKW3wHLTa3OyUVPTeJUZdyVMKsT028hxYfJgm5+Mtt/x3lzG8RZ97J6NK+Vp5Zd5NY0p/Ik6hPhKyCrsab+5seLunk3SSnPyAy8tyJior3pmZdBJA99tmvVsEUgAKrZcx7bvYKxKG69p+zHjavmakl+VKV3l7DcQuiYGiNva+TFIGte1ncYY3KjqYs/SrAmBtzM79gOCLDM5tbP+MJH+Lz+QN5+q2V9h/bKEtPLuq2fZ66zC/SyezY134Qj/Mk6YzljgzfxrI0C6hMf8MRVSAqo0jZXK6NGV15amQzTx9jkARcoEIMi3a8noKR+ST015dgYb1sGLacu+RgZW7vihsYBcqsK04G91gbNBNST1IKgJJuOm+jCHuZJpFAvVJhZw6AtHOPhRn3DDfgNnNiZnlNNtDAO+PTuUTKeS25bjftqKJyDe+y+Pr0pGN04gm+XxELvXb9igPfidl0Z0zXWgasStjSMg/AH9BbbzwM9IH4dIDcBkETDBmKWIDjwlGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is a 32-year-old adult (≥1 year), so only the persistent diarrhoea part applies; the abdominal pain part is limited to children. He has greasy, foul-smelling diarrhoea with Giardia-like cysts after a recent trip, but the note gives neither the duration (≥2 weeks) nor the stool frequency (≥3 loose stools per day). 'Recently returned' does not establish a 2-week duration.\", [0, 1, 3, 4], \"not enough information\"], \"1\": [\"The note states the patient will provide informed consent.\", [5], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DJ1H7RyWVsMZHyxiA",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2131,
+      "output_tokens": 331,
+      "output_tokens_details": {
+        "thinking_tokens": 131
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201521__NCT02105714__inc"
+}

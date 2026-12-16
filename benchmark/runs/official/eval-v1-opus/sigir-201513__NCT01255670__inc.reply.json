@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "23776fa4c856f25b8cd857848550ead7f52dc5af0f1330882798caa3c722912a",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"No referring doctor or suspected diagnosis is documented. The child's drooling, muffled 'hot potato' voice, fever, dysphagia and tripod-like leaning could fit a peritonsillar abscess. However, the toxic appearance and delayed vaccinations point more toward epiglottitis. Whether a doctor suspects peritonsillar abscess cannot be confirmed.\", [0, 1, 2, 3], \"not enough information\"], \"1\": [\"The note states the patient will provide informed consent, which indicates voluntary participation.\", [4], \"included\"], \"2\": [\"Daily e-mail access is not mentioned, and the patient is a 5-year-old child. The general statement about complying with the protocol without practical issues does not specifically establish e-mail access.\", [4], \"not enough information\"], \"3\": [\"The patient's language (Finnish or Swedish) is not mentioned.\", [], \"not enough information\"], \"4\": [\"The patient is a boy, so the criterion for female patients does not apply.\", [0], \"not applicable\"], \"5\": [\"No diagnosis of peritonsillar abscess is established. The symptoms overlap with peritonsillar abscess, but no exam findings such as uvular deviation or tonsillar swelling, and no imaging or drainage, are reported. The clinical picture with delayed vaccines suggests epiglottitis as an alternative.\", [0, 1, 2, 3], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DHjuVLSzKsT5NMHEu",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1235,
+      "output_tokens": 1039,
+      "output_tokens_details": {
+        "thinking_tokens": 564
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201513__NCT01255670__inc"
+}

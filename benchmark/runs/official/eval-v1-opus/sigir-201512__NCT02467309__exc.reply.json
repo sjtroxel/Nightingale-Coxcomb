@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9577abc0601d7fac4666ace04e3e7de0a5909719a36f39f0b762740a072892fb",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSvwcKEAgkGAI4AUIIdGhpbmtpbmcSDPDhGm76B1UlT+kjPhoMf1lHNyMgrv3htRhYIjBfyiXnraYwM6ACzDIV9UfA6e79zw0VJoxef8xxL/mjmZyYqXBZGdZPjcq/IgQmcAcq3AbuDGsRctHUlilErL87mYLu0Pl/VttX8fjQR3Zn2YQ/qPiQ3SiSHa/Xun3ILrFij3Mwi4HbLqxUH8fvALnI65vc6uzi8dTsWZhwR36QVGv5RloEaorOTg4sjd5GXYMmTq8BkAsKfDG2Z29IJr3ErQHXSfp+xsnZPM1GvWn8YxJ2OW0EZjO6pG8esgtSEg46A+XRLtM2YPY1v2fcbipFToBwB4SPUR5uXaVx92Nd8naCyNKo3qzjsb+qRSFt1rnLDNZOkBhjkWwz5X4ri7zrnlKiITMaGA7pcwZMF+EfZyCbRW0Ac8TumE9GsvC9QDHtvssxKaFKpyB7EZM4KertiK4sLijB+TQnWRKi33TGaE5L4XMGUZrEUz8iZKwk/vtRQ+5LA5veP7WOAS8Rf1z7qYv4zGPH0oI8wvHVyasm64Sd1Qigvqus459KdpRv+O9oOpPBMsnHgkUhT/A0JnJT6mt8EWrtlvPOW0B/hhCcBd+dlsAooAW5oMadeRjD331lI+BJQqrmbOF/RWkFeliF5v3abLFcG9raBQCr1qYvBxO2xBjlH7psq6qYxNOHoZFow9j6voWjeJlS6bCEEvIeHk8heD6VjqDKBu4FqZ3EuHNee/VleHd1Fd1EYVrbSIpf4k/DT0+9oobgQpwUwEh1bYzBOEyDtd6FnvEZbTEIvH5WfW4ewsBQcmZXtRhhRS/CjPKJyBWZt1macNN6kCDQjdkxTLdwT9VEens4u8QRYsaGTfSNRhOwLPfE0BR/OwQ94YtdPyZmeRu4BoNeNmmA+gpz7vrwPCgdtR1YNev3xzdTzfZKItC5r431E0324s75iC/iPiJCE4YfUdlx7ydDCdDdWth+3GuisUytwCcoHpo9GLCx6fdnQDutMAWfu9z7bhsYk2JybM4jR/e2JKmb4S+Q8yTPWJiVuZcLrI8prVYJQy+Qgix/7Drm1Tj0imNo+xTHDgYUjjPbS03gPaG6gdvj6wLLbXW8rPRrMTZAsvl9yE8BkN+DRJIa+H2KIYpOlUHQS8BeWIZFGm8qv2/8SIsCKa/gGNdSbjM9EeJDlRCzsW7PbC5uxXAvdfHgR0e922hcAE7Czz8K4j4i2MjGsq0XllalvnRqSbnynHDxJss70wJpNUUJ9nNfCgWvXhgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note does not mention a congenital immunodeficiency. This is an important medical history item that a good note would likely record, and his presentation (post-traumatic meningitis after a skull fracture with CSF leak) does not suggest one.\", [], \"not excluded\"], \"1\": [\"The note does not mention HIV infection. This is a significant diagnosis that would likely be documented if present.\", [], \"not excluded\"], \"2\": [\"The note does not mention long-term corticosteroid treatment. A good note would likely record chronic steroid use, so it is assumed absent.\", [], \"not excluded\"], \"3\": [\"The patient had a skull fracture with CSF rhinorrhea, but no adrenal, pituitary or hypothalamic disorder is documented. Such a disorder would likely be noted if present.\", [0, 1], \"not excluded\"], \"4\": [\"The note does not mention tuberculosis. His meningitis is plausibly bacterial after trauma with CSF leak, and TB would likely be documented if present.\", [], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DHpciaBjfxXJaDKcd",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1070,
+      "output_tokens": 472,
+      "output_tokens_details": {
+        "thinking_tokens": 130
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201512__NCT02467309__exc"
+}

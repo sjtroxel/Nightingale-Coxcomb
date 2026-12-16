@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "97e4a925b53aeb8beccaa4f5828f05a78108080fd9f6c44108c6b6c1dac52baf",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS6gcKEAgkGAI4AUIIdGhpbmtpbmcSDJ+o8SkytKvxaEv/UxoMHCVxpEwNLotSaLCIIjChmCQz1eWpj2obs6qAKO5nXROD8iCZ2wOzVJBEKDOwo1RAGefbsfhjW91ReXcWa98qhweQQrYOaN7J3qRwL1shzkT/yhnourDNfDetLNq7Z6oDkqMlk0dwqkErFE3QaaPIxOjBd9U8SRGsp1gbHoVbqwWhfa7mmD7J+LoXO1fQGUpE+4ZTuIDhJkM1coHzNHWoZL9UyWH8k+VcU2AdBXiuPylzC2INrvU+BJk3CoOeGS89EQz6ttf+uTfgpQsU/YyY3qg/4sd0vaxwZi9jjLIRqq5RJ+GK40aUxpuxaRG9ttk9TVYug8m0T5HLrKFukJnrERi4hMSxhVcYxVjOPtOFFZ5wqDxbMsVFbSsW1jkdu3KKNFS2FwtRvRseyiJsFBfWdVK5gEjSr6wDZfitJrSgFAZeKWi+7z/CkLUBj87fSv/2ERCZkjihRnZr8/H4jqqfzI2VSKsjPadGV9FB7R9uNS2NG1CY+JBDDqgRoFmeWpZfhFh2kx65kOmVzbAoAUwAHUOxs88uuZAmFKgzbhLTvhKTnCZZXyD13+OsJ3RWJJsGbcKWX4eaWMBBy3Wt4PrXG7SJWmI0W+44ZtqyW+ZdeohIcnfPG/1p9sYp4TWhlv/HD9m86+rz6Lzr/yK39wh5NLrw3/ODphx6mACCD0JkCUbY836osf3kZfGICKsYl0/3KaZJQR2QWNjfgMC4ZyfAbe/IFiYZ0c1IMcRnBmjefNxyPY8uhjjtfd9+pxiQkYI2JS5SfXR4RLRwMSKwT9H0UOTy3bQNg3J9g37XQSdN0d5WVJfe6b4N2Lv58QKTBjOTGGfCksGZq6Z0L8fejwSMAYBp2mndzfA3kxP+wevyyoMGbS7BQCc00npQcRl/JVS7d7SUN6vrFAEzw3kiXvpYutkE2lttm3kLX41Na5wgAHdkLl0+AlfbTMjyxH7hI9r960OcSsz+sfABWTxV1F5FjvDsX9ip4rUaQJYzRyR3lPgQc+jOVvMfyrtONlw2dtz5f3sOUstdvb7zHAO0ozXGx3xGNMQNopgvFKnSKDGPmp7Q3DjbfuSvgNG4x/J/zmCJFGuyrSC233NMee1K2PY+QLGe2q/hjRFe1QRvT5rDr/S+Eid1XQoOkgDAhRHK0LXAgtFpF7XmmoEOIhRwi2GEfkw8Tt7c7umnihPRhHMMGVqayGRnmmmn8ZecZNGzxpEhCMaypp7XtI8rZ0KnesihWJCuQ2bUiY373/9I9rJa12J6fa2zimsLLZjDs8ZgFFri8phED2/yDr4YAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The criterion is met by either a severe TBI (GCS 8 or less) or a craniofacial fracture. No GCS is reported, and the patient appears conscious (he noticed fluid and complained of headache), so severe TBI is not supported. However, he sustained a skull fracture with clear fluid dripping from his nose (CSF rhinorrhea). This points to an anterior skull base fracture, which falls within the craniofacial fracture category. The patient therefore meets the 'and/or' criterion through the fracture arm.\", [0, 1], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DHr77fdndFCMUsYkv",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1052,
+      "output_tokens": 343,
+      "output_tokens_details": {
+        "thinking_tokens": 153
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201512__NCT02418169__inc"
+}

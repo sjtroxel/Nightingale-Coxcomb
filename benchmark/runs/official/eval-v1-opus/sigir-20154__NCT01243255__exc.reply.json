@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3eddeae06e6f8157a42eaad962cbbb8afcd550ef5313431eb87833b1a23da502",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSqQcKEAgkGAI4AUIIdGhpbmtpbmcSDMc0WYiVW6u9/UDEiRoM8a9PErPn4sUzsY6LIjDrsB5Et64lFzOjBwUB/+cqzV7yyEz5wFbSsnJOfGFENCdgELdF/lzYyrDbKadQRG4qxgYWu9Ts8XxM+tivohXvI33KdhFjOb7h/ZmHevEAjSJa85/F9CRMSNebkIQlm5BLNamrv/0vivqxL1WRUrrEhCkIzC56VNPjsuDgBg/wKN0bdEaw2RxwcoQ0qR6Hac6IpQPkAjOcb4nZ2QhYxs1x/iDCadIsRcS+4tw3AyuAY3oBXafzfsrk3jyvUk5gRPhwnObKPNvwfwHKM7H2SVgGq8nUs6eb5H4eSJruAp+Uq6P3gI7uT1qln6UIh0xXAS5Xt3esFUgsuOI4ioxBd14xxu1JYq2dGWIATFYDKNuiXh3k16d47Lqmh2akL/lr2GTxkKo0oiLHxksz1cSRh4N5xlr4euNw6i5bzRCxtniSxBlV4VFYFGdj1ZpSiss+GngUUPqo6Ykn+53SVL3DU0Vi6aJeGpDIxdFbm2O4KMU2BlpbDkoe2YK29msxPTH51skEpZ+0jxgeQjSUN+0uppPYInNfdJP3NagPRPq71IsLMBigeUywpP3YjcYty8S2+rKU+Z6Akt01xoM1F8x053Y3WvGgKjsoBPZ7XRvgAONpctpcidNMG/tFbK4LzWKuOOi7sUYn7f8dfyvkn2RwW4JySo/pP90Ar4s0IpWSOxKYN0J2NszgZ+kFl8+YXbpsvrX2pde/E4+Y8HWc7lindUkIgCF+bFYcrwyC2g6KWBPkf/ShuKaVFB34SLaU8+CTDQ1DnTWhCf3wjem//oUoFTvPgbtLFuWUjJMoOQrMKXPOpc6YsScI/3wk7q3DP0CSSYMc8H8Er2cTZ+QhT0SZRdP921NkGRrv1Knwm/f3MFMYKzvf/yMzlrv8kurSvtXlHKzf/+wbDvGYug9fQphih4klBq5AoEB96lpcDWLsVq+mWce4Ydcd8EeHvbC5etLwDS6CIT9P+g3xnfz2MYvaQCMJryq0c34PZWCQLqvATxXXMj6f5LjBVBCJn6Co6NRrdNhhD8hWY3Fxhnkij9888n9bDaICAmpSfIlGr6DjQzzGYGTJfyqRp94Du+KXAtuWDDZWn+coQ4TvbNn064KFDMix7hx0EniHbkHzVLJprt6enN7tREkKn3ghsf9v0pjGmV9koDagYvcODS+0Lcl9PTqjf2eAklpGgaIXGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient note states the patient will provide informed consent, so there will be no lack of a signed consent form.\", [11], \"not excluded\"], \"1\": [\"The note reports blood tests for cardiac markers (CK, CK-MB, troponin) but does not mention a lipid profile or glucose measurement. Hypercholesterolemia is listed as a history item only. It is unclear whether a lipid and glucose sample was or will be taken within 10 days of assessment.\", [1, 4], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DKfzJoEdrtC5MpdLc",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1535,
+      "output_tokens": 288,
+      "output_tokens_details": {
+        "thinking_tokens": 118
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20154__NCT01243255__exc"
+}

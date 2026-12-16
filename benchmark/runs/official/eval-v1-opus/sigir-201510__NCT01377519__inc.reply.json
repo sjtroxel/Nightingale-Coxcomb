@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "acd6d4a542875586f880f42a80039178edb04d018726352dffb3fa5aa9899d99",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSswYKEAgkGAI4AUIIdGhpbmtpbmcSDFYR3QoToC6/Pv65UBoMrGbIPac/Hpd1+gFoIjCzFIZqnCmH3f8EIbIkqo5Sw66VZBDgO3rjSt2azsZPBFNmhfsO8a4LYW8ynNHVVEgq0AURYhywB8ltzB3umgcxhZckFHeKnkCpws5ZDX0gSr/l1NKbIAS9xGKn85plZ0b2Ca4mbCba2o7rYghM25/4T0H0PNCiWkMI/Fn+TewF554CsnCtKy/LVwScvleERufER1Pki4qLeAXm3QHf+Et7kyPZ8RlW8SL9OvvD1fzCxcMmcsAaEMzTUksoHitkKtY0ySD3GEgHeBl4lSVFCSKhCIQqZl8wsxJvA4wx0W0AnSkO5HKVe6dpxEaED0ajS/8o6y32Isjxy1+rVWuasFoygmQ7t5URzbBN+46zqLctYDJl7Vy9mL204nFS7k84d8g3ZmFONEJnmpfUOVKb6mM4wqJOEglT3Ik1CPxnCM6JqHzlpMnr9acug4doAuNf7K3D/zrwh3mXyL1E75QBZ+cWTHdzXYM6O/R5cKCqKCGu7dsUcn9kMxzqldd0a6OCKRlsTSDZJKMJhOutrlrg0ucOni5GAaEvZqCrw3TjJid5OP5HCpu+xwdnZ3t168E4eJrkH5w1McHy4VYLqhXnSOq35m/sUXrc7zRIoB9+R6SGHu66C6+fg1iJAfzshGtujCL5Xf7LxNFcK0r2K5NBmXxRE8hQy/zbIwB836/C7VKH0xqxtvBD1/tOzpLgj8EaAjGD0mU6hEZEM5qDAU9gYQpY0vL3UDT69cwBR0RmUxpOfvcjOcWXFw5eHNKHT7dOwa7lhob3ycytFOSzMOVsvwOqKoEdtqtjaxAbR9yOke76mLAN/ctx1rC1lgc16NKj4Hs1aj8S0OHgCxi8Ui7cG/Q19YcDXSfoSNP+Z63Y18c/wfFtGo7K1VUM9F1NxbpTDu8tBgbl3EmhEYs00IeHmRxIqHYUxv/ABN7SFJmShaaUXFffVWaAzcEg0xBccacYSFtAK8hXZpcz0H6zePGY57iV8msbHoXL3uH/aYxhDH7eT2gguf/Q92Htz0fobvj1N01qyPsYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is a 38-year-old woman, so she is older than 18.\", [0], \"included\"], \"1\": [\"The patient is 38 and still has periods (premenstrual and menstrual pain, irregular periods), so she is premenopausal.\", [0], \"included\"], \"2\": [\"She has heavy, irregular periods, intermenstrual spotting and pelvic pain, which can be fibroid symptoms. However, the note does not document a fibroid diagnosis or imaging, and the symptoms could have other causes such as endometriosis or adenomyosis.\", [0], \"not enough information\"], \"3\": [\"Fibroids are not documented, and there is no imaging describing their location or accessibility for focused ultrasound.\", [], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DKrewcze5DY6VsCqt",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1395,
+      "output_tokens": 327,
+      "output_tokens_details": {
+        "thinking_tokens": 79
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201510__NCT01377519__inc"
+}

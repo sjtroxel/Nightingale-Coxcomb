@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "39169a9210e817ab3bfc546b114a48812b175f70603b259f91dff7a251146fb2",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note directly states that the patient will provide informed consent.\", [6], \"included\"], \"1\": [\"The patient is a 31-year-old male, so he meets the adult age requirement. His weight is not mentioned, but nothing suggests it exceeds 150 kg. The pregnancy and contraception requirements apply only to females, so they do not apply here.\", [0], \"included\"], \"2\": [\"No chest radiograph is mentioned, so there is no evidence of a new pulmonary infiltrate.\", [], \"not enough information\"], \"3\": [\"The patient has at least two qualifying symptoms: cough, egophony on lung exam, and a documented fever of 103.4 F.\", [0, 1, 4, 5], \"included\"], \"4\": [\"The patient has a productive cough that is worsening.\", [0, 1], \"included\"], \"5\": [\"A productive cough is noted, but the note does not describe the sputum as purulent or say its character has changed.\", [0], \"not enough information\"], \"6\": [\"The lung exam reveals egophony and decreased breath sounds, which are evidence of consolidation.\", [5], \"included\"], \"7\": [\"The respiratory rate is 15, which is normal, and dyspnea is not reported.\", [4], \"not included\"], \"8\": [\"The temperature is 103.4 F, which exceeds the threshold for every measurement route.\", [4], \"included\"], \"9\": [\"No white blood cell count is reported.\", [], \"not enough information\"], \"10\": [\"No PO2 or oxygen saturation is reported.\", [], \"not enough information\"], \"11\": [\"The note does not say whether hospitalization or IV therapy is required. The patient is febrile and tachycardic but otherwise hemodynamically stable.\", [4], \"not enough information\"], \"12\": [\"The note states that the patient will comply with the trial protocol.\", [6], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DJSpXE2YvWY8AmM2Y",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1817,
+      "output_tokens": 1187,
+      "output_tokens_details": {
+        "thinking_tokens": 588
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201524__NCT00540072__inc"
+}

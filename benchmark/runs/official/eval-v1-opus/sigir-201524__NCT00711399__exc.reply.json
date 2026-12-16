@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "923ff56146b5b18022fa5bb1b76f4c6ac2b5b8c5240513ebc4255151d82cd76d",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSoQcKEAgkGAI4AUIIdGhpbmtpbmcSDJb0hmeZtfCqbHAutRoM5ENUdH/qgjC4LGmVIjDZx7q33RPc1V6X1Dv9LToNRpUmAd0L4bxUmci5INMgv0hwj1Umpefz5bywF2mqibgqvgaRiJm7qN39dnrws3Yy7/1Ln7ZHyk8Zw4LWNaLWsOfVZMECbA4k7fRmApgWwiM+y+96JUpd0kqz9nC0b+/Hc3ycggt30x3XWbaA9Z2dKjQJTu45uNlU7ksJdItF3CjFYPVAhsvOOw4S9XuOvOTMfw2Er6siAr4fKBTfJX0G7nR6ydUnI+6YExS2PumosjpGaj2i0Avtc3X7h824ryPeJYXoYO56zg6ZdLbdzHG/wXmUmSGE/FdvMuh1Fmj818zQdgOc21gp508Yn6c8Vf7MM2FSw17F1X+DNJSqPiXjeLO16Do8fV0LSD/0RZRlTGXK/wzwdvSmjpyf8MJzfHd0F8R3BlLNvo67bSDGaewHLJ5eq4BUZtAB7I4/DeqXdEfnXloGWtoEqb6ZuPfDkYopVl6Xds8oBN6076gTjmvGWkQv5NR2cCarOAD8DF4HwvVPQTy7yqEtiwFYCxvn4gGCJOps5/4o2qUvTOiQ33WdwWOcsMdVI8786+Ck7wgc5pg+GOJhW/cpqXLo9Cprff5T3LGj9/mYoJXLTTIiB8fsfOMI6E+xgbvucMmkPpI0TX+I93ABm9TWtuN2UQ7/xCdMPZL8M49LOIJvGKbSgMK03q/eatZHhBRQrL4ki11g84HlH+9xWPxKR1KKWpI4//2EHF3K1EwjAWHY3ho/uO7RK/bQcgr54Q0Ky4GdU3bIY7w7OC9/Xrg1WG2VUc/Z5cFNdJ8g/NC6/Fju4g+KGTnpxI8wiN7zpRlaJimlmE2YsqEQHCayMscGlZCnpBEOcIWQ6asvvMXv5CMiaegkegyaPObixkR39SnIqHneGJpDKC2W3caFS+ifKDs4hKlV0iryW+FJyBdR1oNcUUOjvmahc5rxsl6G1Pmwn+kv/B63VlLdFWPTcx3uLdE1Rm8mRc4eU/CjJ9xXTjrKJpFQhVOXo3NCv+zSZKMcCikgyv4GyzZT2F6FINsUgT3lMDTB9uK1XG2YYfGOYpM3gha1b/M/1gofXfNr1QViuyNESJX+K/Ze6iykSNIitkBiHW1N0a3qYgRP9L2HJFeCkp/g2X92mphPSsDWNpMxTt00/zl64i+Ou/Kh9sduaA3FxvVXuxWZZxgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note does not mention chest tubes. A good patient note would document a chest tube if one were present, so we can assume he has none.\", [], \"not excluded\"], \"1\": [\"The note does not mention any skin lesions. Lesions large enough to prevent sensor attachment would likely be noted, and he has no significant past medical history.\", [0], \"not excluded\"], \"2\": [\"His respiratory rate is 15, which is normal, and the note describes no signs of respiratory distress (no accessory muscle use or hypoxia). He has fever and tachycardia but is not in respiratory distress.\", [4, 5], \"not excluded\"], \"3\": [\"The patient is male, so the pregnancy criterion does not apply.\", [0], \"not applicable\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DHnt4LkpjgAFkuNCy",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1220,
+      "output_tokens": 366,
+      "output_tokens_details": {
+        "thinking_tokens": 121
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201524__NCT00711399__exc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2c4e75dbbadddc640b273048ebc14372098b106b466baddffe34dccf74e8187b",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS/gUKEAgkGAI4AUIIdGhpbmtpbmcSDNcb3Uw0URcUmQUEsRoMtyudUtnYoS0huhPMIjD8PTkSo4QEwpSaWxVP7ZToWZ12DcYTRjAtjwXxsIgiEGYmgeYImZUy4aMyyCkdo9IqmwWVzwAr0LFkIv8XxkiiCfgNHG9zltN352h7H8PeV+Yk+BEVUzz87M2+l4URUoselJm9yNVQ/D+muxSMIpdbeVQnFfcP6P2JjhsxdKG4kAhpBWg5Hfxbm/dVFV9Eg3F1YGVI6CkVyJEMvaZFSniIEWbmkYsbRmF8QA28dRPOoO8/j+RzyR6+xQnkalaT9xozPvzQUEzOLDvtArDz+FqyoXIwO27OP04Y+46tTRPP3kf0k34Lh9xLG9ehJbq7yCgN1SUl+nJhrnC+HGCeIzlEAYPyTuN75orfxQczi6/jI08pdklQ7TQFIqnUS4RsvdQ8Yc2d3kNRENFkOhGhoI9weaZfLCLDfJGc1O/jy7CgnsrnIL28p9e0ESyxbsgtOkjwHzwee611QuESxegk3ai8PvQf96TWRoXPfTEx5GI/TlSNp9pwsx0fVatjnTuS30rF6G8HKClfnJ9u4k6ZLYciWlz1vdpKSdaZV17Sfmhmcv9zzDjx3lChpa/jKcBLET0+BI/y5MnkoUCUis/CAj/D3WogOCbz8wfRaGOE8wqtcXoEDbIcYDM8LcZQf+vYe+ruNZT3NUS1LaGwyHq2jm0Bzu2LfbsV58uCKo1PfEZqEt5Oro9BVTbO67EzQwr86YSmLXTcsxjr52xJZmQOHcBXfxYWFVdWLP3i8M70jLMWfbFnCoYg1Pd+bKaz1+6QWnttoT/vB49DP1QKxzq2pkonkYmFkCPiXZok/TVIg/vhzCEdoOqnZxn1hJkxQ6QbKRfo4lAkG46Wx6NI4nTijzKDw8wZj/rspfXKnq5qM3d9z0N8iPv3vQXmLjmkzToHGZTrvfDgYfss97iDIBJY0PPcL9+MojhjOx1zmQEbSxyf51izGFQI6pz34OmeOvFMGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The criterion applies to this patient. The note does not mention any medications, including LT4, or any known pathology affecting gastrointestinal absorption. Medication use or GI absorption disorders would normally be documented in a good patient note, so we can assume they are absent.\", [], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65sn7JA6AjZSyEhMFCj",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1469,
+      "output_tokens": 155,
+      "output_tokens_details": {
+        "thinking_tokens": 54
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201412__NCT00271427__exc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "744dce21aaadd566056201a36b1ca507fc7959f6809d556e125873864fb5150d",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSygcKEAgkGAI4AUIIdGhpbmtpbmcSDOQgJKsjgdEvtJFF6xoMzDdrQMfVLcXr1Vi6IjB4fGo8wInxneE3jYJo7PiprGy5xmIAG0jbNELlgi/ddcMdRoJSDas43SMbDwztSKUq5wbJbLakBdwMdSX6wKgrzNSZt5K+B9wKD1+r4vdbiO7QWYhg6/C/3CP6xISU1jRnKIwZDHjDG1ZFipBxRrXkdGaioAvHlyssguLLpKYBFPAp+/0zA4NS2nLav26OjxaPlIjdIdoSYTzYzk9nxXXAP5Gqb2ibVsw01pTDZjS6vgkBN4fqUk/LdZztby1THg5dR9PMU5ljndwZ2WL0EfPJh+tJ+8myK1gdablHRYVn5KmGdIOCIa+CNLQneuns3nk0cMgva98E7CiXwlwYrvgAJmQ12j2CNeg54ZpOgx0CMGKQdzhj5uOk6j3wwfywmAr9Kz7q6L05jQFbRnONJx1TnHaUEQQC5RlLHr45TLaZAZRfHVHZ1JkeeYBSj/jY2W3Mj+0lm4GvX7kzOz45NnjjMa5qdU/u5ZWaM+gboznZVnqfADyrj9cuwW+EoDYYRfajycV4iqRZYTHFo6BmSp7sP3WPezlRX2WwDoOA1Y/FCoooZHOIuT5tjXBoOjVGBfxQNEtod5nW01IvL4Nefpk5os2RhQtnOizbPY+bxSY0S+I4qZFUBsCaaAZXEjIshT+5eanQyQRwQYVKVrfSX3WTTkJ188wS8Ya0udcFN8PHr2g4HWrwRHz5AqMPQ+Ai2PMDRwtw27EV3xBGRNmlUXQmnpir/p60p9P3DRnXNDhl50oLlJYZm8n7UaQzKu6wpytC1zA8Xk9SJtlcFGSbIBfmlhG0NTe25dWHDqikYBYiOOfjA4QtyPaHr1n997YNHHmvhXuIiGDvv9xQ/W76yEa0GohZYl0BdekHEyz1gMO3FeRG+EOTqL85CenRyEp9LT2Sj0AH0MBMLoPwc8jhe9vebiuVV9sFUEb5zRJQpdRPEHLWmEghRR0ewPoTZWClhCb/dJC4qGYIvTJlQHvPWmTEZbz+bH5gp6N8W+E76NL+RqGjMTj4fJ7ZkTzCizDI3GVfh2aFDttpBumTe8EZvc2d7icy7KZC8cPQSFb1BWEZm9V5B+oITy7aKwlwPn4xJXuAm4PybR3mTMwmJaMAyBxoX+XpXCcJTPuzE6C6z0VY2iLjBkbDY06voTZL0jc4IHRZb1VlPDmgipUi3E33yx5p4aWhZetQLeX+Et/KcEGZhf1kl0WolKZlYM3aFgIQR7dAM5AofSdlR5afGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note does not state the patient's language directly. However, sentence 3 says she will give informed consent and comply with the protocol without any practical issues, and she reports her own history. A language barrier would be such a practical issue, so she is presumed able to participate in English.\", [1, 3], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DJCgpZmg2KzBpxdzD",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1169,
+      "output_tokens": 217,
+      "output_tokens_details": {
+        "thinking_tokens": 115
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20156__NCT02375451__exc"
+}

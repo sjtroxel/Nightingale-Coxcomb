@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0e4f1ffec9730ce7ca7e6c8996e7232b6626e37b2538dcf9efec26f9f4c2f8ff",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS3gUKEAgkGAI4AUIIdGhpbmtpbmcSDMu8POEWkhB+X2R4/hoMHg3vIUkgzLSuHsQrIjAmDvj8GvpGdbNSTaPUfCh7joL9g8P/KSPzHLqeF4KRV0EkOsBxb2FNLjlzNHluJZoq+wTkGGbIUPmOusLMzuHtX7LmdpHC8lrqok4pYNOTKY/HTuR2umaiGj9AEtzEEwEsgTqkzPYJMckrp1uwW/ywMjihDgGUWUEnXqxWVop+T/Ljtwm8KkYWzrzJE1/u4efI7lBttbFal02KcF/TIq0x5kX2w8q64/V5vxYk9Qrh5qStYCmFN+HVTPCxU+mH/Ftj3L/me2xmd76ufl8vmgjDKTC+sAP9+Y6S2f6/jUC0Q4o0Z6W132R2cwF2dzHB5QFmfDWqV6iSIEj+0/DlmUKlSuremjqND2S4iay43l6tqw/h2D66hl9WCwoRyKd4GnsLMYJQBuTNi0dDhV1q9/p+HGhlhpPeb1i7FD37TLAkXxLCuaRT6VwQtq1Wnl3neAJnfY/0qNmWQzLsC7v9FwjhS0A24qyNCL/9Ef4kUK7L2YBACag0+5sKVo+gmndqW2vaY05m+H4oFUG6Im+nUIA1yifXV9REn2Vf4mVtrS8hn5Hs33ci27kPSKs8FoaEbESdQfhxvcxvn4VApa2o7eBIcALK6BC6sceX7u/Xgo71kCOgz4JyMwfnN28S9ScJrFNn1LzFPcVGsrfwynS6kW7pZgOwAjSOvg7UfN3Md+oyPbQ+dWP1RXZXVRqCWxbgaaLlKB1XGTDiwdMnZpvVjRXSUgXLceD+pNaUMUDxErX8BJipcnjwePg8wHQ+QcbCEVIwYvR45r04H8FdIrMMqSgWVLYGOLH0B5eg5YJ4p8BFyCPAJtZXR7064CchJL+m41MiVyo9KN6iQL2YfugNyBDLoW7SGtvrO6R0axF2svlfZgqnolfbmxwf/hsNkw0gNg/h976rz+WR3RIvLfUK2xgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DKJuwLBPmpBAQgJz7",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1069,
+      "output_tokens": 49,
+      "output_tokens_details": {
+        "thinking_tokens": 45
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201519__NCT00806091__exc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8545a4cdeb5a8dad8baaa7efa2a4207ca05032f1d744057d67c2888e9c9c7a58",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"No allergies are mentioned in the note. A known CHG allergy is a medically relevant fact that a good note would likely record, so it is assumed absent.\", [], \"not excluded\"], \"1\": [\"An AIS score of 6 indicates a maximal, likely unsurvivable injury. The patient is fully awake and alert with stable vitals (BP 134/74, pulse 87), and her injuries are extremity fractures plus an acute abdomen. This is inconsistent with an AIS of 6.\", [1, 2, 3, 4], \"not excluded\"], \"2\": [\"ASA 5 describes a moribund patient not expected to survive without surgery. The patient is alert and hemodynamically stable, which does not suggest ASA 5.\", [2, 3], \"not excluded\"], \"3\": [\"The note does not mention pregnancy or breastfeeding in this 32-year-old woman. Pregnancy is a medically important fact in a trauma patient that a good note would likely record, so it is assumed absent.\", [0], \"not excluded\"], \"4\": [\"The note does not describe the surgical plan. The patient is hemodynamically stable, which makes damage control laparotomy less likely, but the type of laparotomy is not determined.\", [3, 4], \"not enough information\"], \"5\": [\"No abdominal incision made before the operating room is mentioned. The patient is stable, with no indication of aortic cross-clamping in the trauma bay.\", [3], \"not excluded\"], \"6\": [\"No current enrollment in another interventional trial is mentioned, so it is assumed absent.\", [], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65snGy4bN3zNAk6kU4M",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1370,
+      "output_tokens": 1044,
+      "output_tokens_details": {
+        "thinking_tokens": 519
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201420__NCT02255487__exc"
+}

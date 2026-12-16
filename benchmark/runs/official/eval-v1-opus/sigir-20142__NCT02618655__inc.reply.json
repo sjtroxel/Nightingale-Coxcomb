@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8449a8e6f289ee1ad805ff7d067e08ae13c6fb0b7d2a6c348ad8af6fa6890a5a",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSnwcKEAgkGAI4AUIIdGhpbmtpbmcSDFTp3pgwkWG7zZURgRoMlSMAK7wLdRNtJZuoIjAKe6maNpfAlP0MIjEsvt9XzeQ/c5q7DuALDPN57yOrVIJ0qQB0R+vokwMhvKL7YmcqvAY0vaC5jrNIeQ2wGQmXYbUdcuOG4m0uGzsoFIm92z7AxflFsdvJ21EbOrxWsX94DKQWrP1ti+ZSb8Un8E+u6iOmDQjtqKHEzwHeLc4j4x69DYRhdhp9AGs6ep42V6g43c0FGrP1/4r/2f3NbWCsh310TBd4kS1gCfn+f8l81RTwrGSP8uT2xS9R1aWtKLGqRd8jJwxxlOpjYFbD0MXdc8qNNiUwZ4MB6sVDQ6zdMjIxAGbK/fmU2Q54Yz9UiN4yfFL14pxpS6TA9wPTYen3y6I2CCuL38vd05ZCTZYMSjapmjluGAQZE/QsRSwmuZj/ApMBsYMpOhOvGuZjzDX/J2DcRVz04FDb8IhK8OjzgDeeutrhUK7o+kOd/PYTbf86ZOFh3plrexLGt6puK7elwMt3ia55ET3PrwmOtzF5YSKpZbHNkFDHEdMHdBd6SioNXBqlBuI4bH0D3NYCryvtP+oqKMaokLbMIpSH0btlx7XogDFqElQUBJbhOMDTvEdyfGa8kVp0kjB4oQGD18/duISotyw8DXNpQLbOK93lEgkXjSFix/QyvFTMScUCC32W7Sf5qd8u/qfOkGvclfFbWDGFdLfxnTqGpTHqLlJ3MH1F217xS1BCOF0UfL454J4+5UBtHr7pJAEytjKkr72VjTR5Khrs3KddvIp4Zwf79KuCfT9nj9iTlC4lT/xQ7UcSejHAfUyyfymRFmbcBwuWZpOmetJIUOO7rVH399zuOxilzEovOck8gSybE9gYYjTPDi4uO7HtRwdptLJ7SSKmzk06yxGMj3L5momk9p7Hkuq9s/8iVwVIfJPRKZQ3D3EnLbauQ2GlzAUG8cH8QYjJSGHuX/PMUahLh5c1tZlADQ0FpcJJkAYtmTl+DfjfVQObZhmY0QM4NT+/I8eMfWMwkkjbZSJUYM5T3hlZtOOSeJgSCiT7PIYoDVmygO7lRf0TuNPVZ71pyz58skHX041qu/t2ti2IRturwXNPVyIuoUyeX8jRZKmSVkR4piWCrQf7Rlk2wUDlMgdEOZ3RBOC/dxGFdGFY7B1S2hE+W/rcaI79Iwy5s1d/uHx9IfJlWzP2sCxBc8rwaN0f16hTV+oYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient has had fever for only 2 days, not more than one week.\", [0], \"not included\"], \"1\": [\"The patient's fever reached 39 C, which is higher than 38 C.\", [0], \"included\"], \"2\": [\"The patient presented to the ER after only 2 days of symptoms, so a full physical and laboratory workup over one week without a definite diagnosis has not occurred.\", [0, 4, 5], \"not included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65skihqnJZojLthq1tV",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1168,
+      "output_tokens": 256,
+      "output_tokens_details": {
+        "thinking_tokens": 111
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20142__NCT02618655__inc"
+}

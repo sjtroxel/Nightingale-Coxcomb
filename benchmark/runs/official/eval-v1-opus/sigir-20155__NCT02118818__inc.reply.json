@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "06d11b471d2f4495d2cc8642ee0b6169960d4bd51c50e45f35d2abad7cf90785",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS2gcKEAgkGAI4AUIIdGhpbmtpbmcSDImlBgDeql6xG4yddRoMFVYS+fCJdCVuQigvIjDtSNuLmzcKzrPS6MUoCxmVqc3SF0WlhrsXW0PobLus7f0EAM4VpCmW3jpgMbkNVH4q9wbJCb4dpNEY/H1uvn+czSFsJIdiOa3kVHYrVJO1LV/Wld/UZrS0MI8qMEXLWSUmxJgw4MvhUaY7fJuABshoECSjA/5Ke10cfAkN9PakKTJ3bL/tGZuTwc7od+Nxc6VKTHUieIBWfrW1AMfzoMIdaDpBj/IXz6JYCmzrT6NCOdj63sMNduwLD7yj88jwlD9WAwTqBapaJWuBKGz5a76tuEQkFdi2Gg/rj3EHEM7NbYyvR86OVUPsGhXk5zkdh2LKxc1uXtxr/z8Ga9R0GVE/dOTGGYO7PJL/yH6w+ClBlnKAP3hQtY3Oif/FeZPo+SZNFCbWLnGLMwDbW4gT4hTt3mUWKV6iH+1Dk/AQYGKKmpyahfbRSk9nbZTXvrQy0oAoJ3QlMPk7/+ZubATqLA350qXHlGCxZgAR9Aif9FRauPK52zxRoHXQ23a5ClXhfEkLAsbZoUCXul0wNwHpd7gu5vW6BZIhhHBjndsfZCjwsjyeKHrtgOIBaQ2TRkxy6l/zndgWvAIl7hB774PM+1kT38epL0xUFoIFErVyjN4ebjN6NsxSQxxM4n7VDFOqagxUqQzEJ4ts9O28G8vZnPRbFUbYFkLa3LRTqnLnVUDedie9Zv/PIp3rGqFc4Rn1ljLfBYu5/qv+fuchmNx1N/5HSApbRT6uAFBrGAc2tilX+Q3/nKRFk6lmnS8LxQcd1TCeq13wTL4rDWjS+19bR+fFAhS8KAVhAcY6jdtj2uMmqh0kOwYeMibxGWvhbVCtpkRmab7xYIt+mVLtSAa5vZLQD1IXUGlqnJhIykY6uMGrf3g+OxrtfAF1NsFjiszOcYkG1T1zpVGHpOAL9SmO07XXBor7KEHrshes1VjSdGZkvCMj6PL0L77x2NEi2rBj6mCe+mRwk56rcPbSBDEGoMfHVT0V+f/uFVME7pfIq2TD09I2SpDMNZqN0ng4jVGa03lAp7GR5Rtp4W7LaYAFdJnOic0lFW/L5dUxEYAynFkznownqpEw+s/v5Cno3GNi3uVBaH17mDh4ZJxAitOVBJn2tSuCSb83ZHJvQLYpj+kIIxLfRiUiIhdx87sVQdNDOZoWeN0HaGoet2JHaV9PQD3henwtU4IMbTqwSGDRZaKI/nJtokwkMbhCnFZs65T9rcbxqwj05twGIiEjvHW6l1mG9P8X9ttm10+OaRgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient has migratory polyarthritis, fever, and chest pain, which suggest possible acute rheumatic fever with possible carditis. However, the note reports no echocardiogram or clinical cardiac findings such as murmurs or valvular lesions, so RHD by WHF criteria can be neither confirmed nor excluded. Since the patient was just evaluated in the emergency room, an echocardiogram may simply not have been done yet.\", [0, 1, 2, 3], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DHjfEKHyPzzjFMXYn",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1348,
+      "output_tokens": 298,
+      "output_tokens_details": {
+        "thinking_tokens": 127
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20155__NCT02118818__inc"
+}

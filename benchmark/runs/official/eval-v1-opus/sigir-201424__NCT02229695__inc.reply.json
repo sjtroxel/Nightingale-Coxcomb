@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "858d6ef417ddb2ca0846c0a66011db1ec2524155e59e077b6f64f9662446e5f3",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS7QcKEAgkGAI4AUIIdGhpbmtpbmcSDFqCr6jsG52CZAmzsBoMt+0fxRcuzIx0HSDdIjBwuQxcC8T6iwohYTUC86RmZcaNMn2OR51pBaa6X7Q6j/xYwgF/uMdqaNAmZjb/L7EqigcO9/ShMDxFvkHnTC013Wr7hmWIK4EgZ0K671X1yFLevcMP5VxDFhn5yPaaFVhhq7uoculWdAtaUn8Rdw58UxZvr6xrNrnZqb8eq/hDSEcxJeXawD/O3HRSQ4HZjucX92WaN5yN7o4I28RcirbAPULMQDJH6MdeQdUT49I40DnWa1FVz7bfi+2y+9G6s13Bfj4rJd9NPbQHm1XHKl7V82YB8wLvNEi6n7t4VvCJzpU/0aaa2IYTj3l9UKMGJbVDsULWZyLsYb1yXO1LKbBDsZq9KIlsqv7TGLNlxahTCm+w0tPbyPDSK4k8UcwzJ9ooMxAbAtOPALBPpm/2zIq1e6FTXFYgidaZKkIjSMiuIQvhSSNk9sd2ab59ZN3Zz8emP2Kb2zEVbguCje9LjEey5sQSQPv1eRf29gLQYOu3fWsoKyqV29fARc31TEWw2+ARSu2KnfXXYkQ+qEi+AUDLNGgN5Kn/d08DfnVUkeH2I5u29mIxIxypVY2Ur8i0gBDBgpneAbN0iEAHy+x14NdPhEL2rxj8Vy8eWeE36RaJPjFrUJT41xGQMeZFmEm+6/AcF9xkuq8hpS7+bMkWGvwgwtikn8CEnBzZv0oeFxq26jTUQvVplintyzV7klot/akjE2KlHH3JmOXdkxVFh0SZe7u+imFP8vVxiIkp2il5ZsUGtR9BqWaLQstdJT17RQkVCXYbmZ8xfVnJ1CsP+2RCm+j9eNwSRlHC2pfiGWT4zfwPaiX87/BXYdB4agibCoMLDjfKrp+bm5QHtL8vnNeoawhCR/6RjpUopkjXR89ouAA/5Io01b7aGj+kvSGhCpWtBhrY/FTVkXqEDA2YGDaUDH6O+5pxRv7Kfsw30BPhubIXhUorr3R2po0fgH/GlFYXCsJ7NoKG4tFY4NGeotV8XRv6EYREHZqn/ATTGXeVcCmrUvUl4Xp+Iy79j8CmJa1KAS+Sm7BaDCK65c8bUTi/nO7uDSFgFZBmRIglfYLet4xGw5pzZQL/GzpoihBsDKcbuqeQvnU9Cz+de8K3vaMdIi1hzD9RHTUEgbXOkewTshXjR7qDaMtD8lw/kTqbpaGTcgARsN+cqMCp2zsnDV8bIpAy/12Swvg9N8Zc2ottmQY5KFKSj8V/mUL5v4qtrTykbUGIUC2qBhqfvGNL9fh+eN7WSgYc17n7NGMkMRuov9iYkDxI70KT4GyRX7oYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is a 33-year-old adult male with hemorrhagic shock (BP 60/30, HR 140) from splenic rupture, so emergency laparotomy is very likely, though the note does not state that it was performed. The note also does not say whether the abdominal wall was closed with a temporary closure technique (e.g., VAC or Bogota bag). That is a surgical decision a pre-operative note would not yet document, so its absence does not mean it did not happen. Age is met, but the surgical criteria cannot be confirmed.\", [0, 3, 4, 5], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65su22FQu5W3y8HcZRr",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1482,
+      "output_tokens": 353,
+      "output_tokens_details": {
+        "thinking_tokens": 153
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201424__NCT02229695__inc"
+}

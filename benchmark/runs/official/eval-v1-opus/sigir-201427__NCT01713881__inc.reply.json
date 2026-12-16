@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "62fce06e80e2638cf74074300409f9aaebab26b0ca48fb3a7d5ea581a618e0f8",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSqgcKEAgkGAI4AUIIdGhpbmtpbmcSDD4eMppRNfeDGTBNJRoM5m3QRjgdw1YSrYbnIjBI0WNPIcV/CMbRXqQQbqY6BgPmwn3nFpos29LoPPqOtkInIGMpmclR7sUt30dZIUEqxwaEKSbJrzaPaxuKsZ1fFLN29QRe7QYHuKivUnRN7koV9Y2egoQktlRBRAvveqiEvlIc6zBrQwSta6uxIznZj0lU90jBDgzvmYPG1rCW701rREGTuqEhzwcP0sllSZvJZNkAMr4pTjCGXOFt0Au6/B2i/bwuLuPDpjXdLQFe0ROhjcdxrFvyiqqzcvYeLu/4DEjXxx/DdKp9py9y89jTOW6zSYYb0yBHZwpCSd6tFISXdFRLAsfTP6yC6Q5mkiGQ3EH8UOe/HhfXSa23yguShTiqeuNi3Of25r6MaY2PNRnsVMyB3511b3JtuJfyh5gq3S9pDrMsRSyXgzvqdqGJSGKMa4l83E6f+fo49FBmbYTv5Q4NgEv3yuLiwkwrortl4fUQq2z0RZRI3tulgaRgsef1LgBhD1sMVuGo27L5K1qX/oT6YmRl8xctotqg65bibsrcONJLunaCp8MFLQaC7MR5/jhQTOnqk3+7pOP/8Z9PchDeBPvWjTU1fBoqsMLoOkTeYAnZJWjR8Qu2M3IrN7wZ5hYUL6ALsEKQgSqgV1rB5BslpcJqTB8dZkMrPpj16sZZKdZzarWgW0QELb4Vd1fHOD3POy62lo2n9mgVQVAB7euBNNFhu9NjKnzrJooGLLXdbJcWHysdd9fgA/tfxu2gcj2oMvevheXeR4OG7z0W2otDyUqXeazIIarPrPvd+v50frfQG9GTM/HG6vZAcj5K1zlEYARWu2dLUI9c/mM7HfMH7qJ25Mcecwo6oLHCxYy7K9m704UNMc4hrmtRjpECrLZTY+wEu6C8zY+hbP1cb8Q1Ulc1T8qAIL091xoUoL6FG9Ocj9KWp2MwZ66edl+Q5kEblT4Oqay6Ea/Oitylh81lKEvBKlhPmy2lYEN0ZmM1sPTDY8vE0WRFminyD5FqpTloHrx9h03e/CCV/DUO9Di8O8uLOVDKlh+8FjXe9jO7s9QNzobejKErAlxAXuAePXdcp1jjKX6/VHQsdB3ryTXXPxg/8/IkQvKS9pI31m4FkuziJ4aVFvhjTjqKV4wQn2eaF7ALROtD8l4oscDtJGeLde+AnrrDrX/xAL1iJ/iXZdFrWieu265RLCNEXOYj2NHnNBs4NxgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient underwent screening colonoscopy/sigmoidoscopy because of a family history of polyposis. Dozens of rectosigmoid polyps were found, and biopsies confirmed benign adenomas, so an adenoma was found on screening.\", [0, 3, 4], \"included\"], \"1\": [\"The patient is 21 years old, which is greater than 18.\", [0], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65smvNwNXV8hR6j3RJN",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1280,
+      "output_tokens": 263,
+      "output_tokens_details": {
+        "thinking_tokens": 128
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201427__NCT01713881__inc"
+}

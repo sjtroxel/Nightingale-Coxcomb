@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "331f77ecc2d4db3eef8e7444df85bfe3c3680a92a6ddc7bc99fcb9fdc01a866d",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSzAYKEAgkGAI4AUIIdGhpbmtpbmcSDPOPVhsOUsCyxWpEoxoME0iMw1VBtjOlg8jyIjBRaFGNmmgDY8KvdfTNZ/VeRoSoJcfhs1THhwkkzLHK3Bvbfkeo6K9rUWI8I+yPm08q6QW9jKYzXKKkZ8z+IhsGZk3apUph0XuYpWWaNLOpohRpfSUn+r2ndSRptpHds1wdr1l+9awgUN8rS8vwp3Pc8zRTsUzliuLAIIn0UenGc5IUmMbfAE5s0kFsCK8jmI4/3YXwrDsHImJitsP2+9IqaI3wftvKaxWXObcJ07s/yOpWXKUZ15m03CAdICHzaWtaa8W5vWtkMNaHPoycgCwdKJ/Wyn8ZvK6VESBZDYEDhmavUmvSG+JP2ud7vXnEP4uwv0Hjk44pm3eavGqc6BP73Br9wWmFTNknCTrFtQokbb8t6sl6iXV73Q0N0uN7KqG+VDb3SLiHiHth1Ussm0YzjTMX1Ao2e8sDErufj18ZKrj8Qn8kJdDvQpE/zHR0hZmdk35jKdoR5amBVjY2M9Noiahja2FYuC/1MPN8Tuf4+r7CQyg5RJoceslFePOHeJjOzTTzfyAtS0HzTXvqBEOCWVpL/SBU1aQQSlxpeWZW4rhfM//ivUWx61lrbTYh0Uw69ZObKGwOvv6RkzoKR+vyNcfbXfElkAEWqhVPT8kAFG1vIiPEovzY7SkVaQ9iTpBVvTxtt6eFsicIFlPM41g2k31N61P29syr8jTOHIXAVyH+rWHUC1HqMcguS0cXxk3LnZZAutO4gV8NT+Hu39h/uIBfqbByOIM0J3ZtpnWIgattV2B0QZEeGIbj7AU1p1b+3AHZgjrlM+9Q8Go1zeJXY0+J09XAgns6w++FTEgKhMYIxz1MD4ySSvlPlk3NsFbRXyzfJgddUKxdVHNSN2iwrtnX8W7onYKq6rRuXKhL3ItEip5p9yNuhT3SHZO+VDFkhCXm56mewXq2YFt3By9e5KVJ9KgwewuzloSbxb+bLikMn5vagOjjzqF9hYUyAeLY5kw7FU5dR4R/8xKH2eCRlfQqM8LjcbafD7mchb7l9D9u8kuUuu+ql9VSF5yd+CDvaMmAWuYE4SQyoftxWaQtVs47S0FidHPdwb4yGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is 46 years old, which is within the 21 to 65 range.\", [0], \"included\"], \"1\": [\"The note gives no BMI, height or current weight. She has lost 20 lb and has hyperthyroid features, but this does not establish her current BMI.\", [0], \"not enough information\"], \"2\": [\"The patient reports insomnia, which suggests she likely sleeps 7 hours or less most nights. Exact sleep duration is not stated, but the evidence supports meeting the criterion.\", [0], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DKX4MveWd7rUjMEGY",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1105,
+      "output_tokens": 264,
+      "output_tokens_details": {
+        "thinking_tokens": 88
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20156__NCT01717352__inc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "778a7465da5280f3cb39aa1fc8d1e42d61cd9377b630917eaffc511fe0ab88a7",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSrwcKEAgkGAI4AUIIdGhpbmtpbmcSDHvsFpfYLlP6y9JCmhoMg4uLg657Wqf4lcAYIjBfqOVvfS4YFmtmHV0CJvF4nRob1Nl07L4+uOl+n2M0dLRAqVPl3zsFrADhmjnqOGoqzAaE58P/tQbmOdeJJcwctF7ewaUPEu5lf7zVZV09kX3JjhpFCR+XzsBmtSNM50GxiY/uzc9kqjET+y8nJjQ9WqJvDJGf9KzN5mDaCNNoSiGe5LkVuvYy20dyB8dUUNmkzysA0g/viGkj10S6tKxR10WVMfNZF+SN4YNjdsPE/DOGFLTpmzJwZQfaGl037E8cF0ACVbYr5f5VN4uHPr9W5DEjNpnJjNKcqRr5WnBbic6leQo/5eGyH+xvx1yjWehoYsXENR6avNjwvqqGdZAhULG73jiT7RiO6z8FP11YsE6UJudnSKaJJIa/ki3lGqAVMIaRJS8RHQUt5wzRGgJw65sI2c9kXIllMwm9oQzVxn2Z2AHnoFqgpCORtwM0XzQysMlRw4N8ohf42os+ylf7TVsD0dNlZa47qnQVe/2jz9SIdpboUMKXqI1VbL4DVw+emBWHQJHVWncF1SUnRYMwgecL6r/Yo8J+Z4el0R+rFgOjXD7mbTycNcI2dG7FMhLSuQ4EBIPRi9XsDMZ1AXLuqrgjOLVsQ40z3rNsqION+9SNC7CUrPGleEqQdHa6YbLoCc1ftiK845LXSpTTse0QQnx/OwY0tCWbtZsX16p50RCaUIcJyBU0Yzq2lfzfgJ9XVn+zXFM2BSr5jn6nFsTvg1Khe1t+vp+eQSYToHWCnhGfF+MiatI8PxJk+Hn53zNJtcw65jtur/XExWvcwhGtuKjvEgrd/8Mro9gJ6MdD0fJ0veyWl0zW0S+8bLk+chGNEsDqGW8i1NyLCbIlCKJeVAbo0q9rj0J1OdwHQdwWNNU84/kgBRCOg5d+ZivTU+0gEZs7r49n+U77UR6hf/asmb7PZzxiHSX0roLA8IMJDZf4ajpihOeK1OapftukgUHxO58+SiNtiGE8ZJjlea7ofIpksSFQTPabw/iVavrqNThn9koZk+98mjMyzMeEdbr47Nr4kxwtfLVY3lzATCtX8pOQmVMAeJhtRUiFLnidu8OwvvJ5BTTb+lv+Kv2Za/dkHvRxOieeTGAeXNwp3ymdJNcQ3i+lbdXoJlb0wBPxpQbISBj0xSgqDeTbgwr7YXgaOtLj9lnLdRkdELXxE1R6Gp1LPqP1lqBzSuuFSHifGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"This criterion applies to primary health care centers (number of listed patients and proportion of permanently employed GPs), not to individual patients, so it does not apply to this patient.\", [], \"not applicable\"], \"1\": [\"The patient's history and exam strongly suggest COPD: a 47-year history of 1-2 packs per day, two years of chronic cough, progressive dyspnea, barrel chest, wheezes and distended neck veins. However, the note does not document a registered COPD diagnosis, spirometry results, or a GOLD grade 2-3 from spirometry done since 2008. A good note could plausibly omit this, so eligibility cannot be confirmed.\", [0, 1, 2, 3], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DHodGLkQYf1Av5Knt",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1808,
+      "output_tokens": 374,
+      "output_tokens_details": {
+        "thinking_tokens": 132
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201519__NCT02213809__inc"
+}

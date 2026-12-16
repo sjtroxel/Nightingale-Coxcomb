@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "441a91f2acfaaf10f0510b5d6aca31765e828928f3ca7919b817c4dbcd8f16b8",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS2AcKEAgkGAI4AUIIdGhpbmtpbmcSDA1xYF+1eSBBgDx/3xoMhmxxkp/0BsXR23yXIjCtvEoEdCoESOYS1eFSd/DWDSfNejoAaFk86FXybVjWbfxkt+pAzgEb/0iQjXu/pQkq9QZ1H+QWyxllNcAwYJzu3H60Xrr5uifauQV9OT8ASKSwclwL9mC5zESYoLzs0We1Zpl+5wFVBfYAwl6xtH5ayePCMh+37xsBYP9dgqcPVdE4wt3U2psV9/ZasjjllorI5NEcXHpaRBxNNBD/+ye43k6I6R1QihyPXGxfUuBJCZ3BC0IRuYSn1sh9IaGpP8SKlFXd6OtwNC/i5T30oyN853Z6H+a7cmI13MroyPnbHvyuHw8nWQ7fV9klRgwhT9qDtYKe//5fv0s0Ithd10AgZUD+mJGf2XHQiTCdKNtSPmxDwS1/93GidvdNjExTjTgmAd7Y0ZZaR8SGlBv0hqM6JxIjVWHz1S+Xdag6pCrOVXMOuUW+G1GFhi7TDPUkQfuJ9mecHBO9xdBm+mBJv/mk0LT38cAoUmU1P1JF57y4E6znEg05BQ9jF9SrGZA9O30qQ5c935jIMDLQvwwcrt0Qcmp/y73YhAWpHA8xcL8Y8LmcBwB13sWnAxNAEvWP894/wGTkU7raI7IY6KpTpCX300NgSm69QiutKLsEXnUnGWOchAaDwElxLQAfpNOmhaO4hnaSjE+sA/BPIImGrUjrgNCSW+bGQgBp0ITgXQCsCFg6W2khAtxrTRBbF89ajZkK/55KQMgvZeuO+Wlcmm+u9bZJD7d96hMUkxxeQaNCnMc9VV8pV388o1Lm6bCnb0SeTmlaC3UGzxoQJ1U1/deOygEmIQ0INFul5zQr0awvfgf0DmGg3lOQLYQiNG2onXf30Q+D0Hb05mUN2/Tp2+75nuJhAR1kcIePzn50cfVlZiz+tzpyKWZFGoZyh7e1i+vPa2NzetdnMuE7h1ch/I5rfCbNlXbOLXIx7qjX3lQwmvQSXAySjaBa3CWt8KiwpHk2qW4vBegKYLFVPwV5CBgflVXXRyWRwdYbna9x7C8BGEoLoXo2vhRwhqEZR3S0LGTKa16XZIWMChS/McBCL8pyqd1tZvHj8Bd/PB9x80WGbzry94TEcDc/LEFLqL7uFVy1QCSMp+wNNfNzMrE2U11fFJHxIEpVSzHpKfr13EVQ3xyqiFU+N4qGk3uFShKIMadaiBtZydGzZcRlvdKHTw5sS1gfuSTSvZZ13BxbQtsO2YGV8UPOKK92M7iCPiOUdSxvs4yr+9gCgQ1/6p0Mt0HJ143iJnucZFwYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient has symptoms suggestive of hypothyroidism (cold intolerance, fatigue, constipation, delayed reflex relaxation, dry skin), but the note does not mention thyroid surgery, neck irradiation, radioactive iodine, treatment with lithium, methimazole, propylthiouracil, ethionamide, amiodarone or sunitinib, or prior celiac serology. Thyroid surgery, irradiation or these drugs are medically important and would likely be documented in a good note, so they can be assumed absent. The patient does not meet this exclusion criterion.\", [], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DHmtUbejwppuLwAAj",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1207,
+      "output_tokens": 350,
+      "output_tokens_details": {
+        "thinking_tokens": 140
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201511__NCT01862510__exc"
+}

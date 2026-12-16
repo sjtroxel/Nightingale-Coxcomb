@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01FKvwSd4kzU5ke5i5VqAGEJ",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7aa6e4cc47816e6140be711cb8a59d7aa88001a61f2b8d301c7340ab7d2e4817",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:05:17Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSuQcKEAgkGAI4AUIIdGhpbmtpbmcSDAFEgSZ4bR9ivvOJthoMQFOb5qsaNFC+sv8IIjBwOQvSgVdDt1jOR07cmly8MNwrm1/5arF3Rj6PVIu3tPGh7wCZNP7U0FFH9fL5k1oq1gYXM78daYY+uA3Cf0yVP2RLgpaxmGly8zr9IPYQr+8xKPeV99oKagcivs+i6pjN+pe/8HRjdf7zwAuRgrK4/CfDbdU/L+g3sy6J2DqXDgeA7YW9uRxO/MoFiUEhrc3sbZSvh2gHhPvyH5u3ScF5SylBF9oUhSWUHEfCKoVawr16dfgvoXWwKG/KGdNDfURa0HBqBqJ5b0ArGukwZQvpJploM19gtMFw73WPw6hl/ryylG2cJHz3XO9r4utvSk3tovTvABtDWkq5LFWdkodupY/pW45HAZ3Gisw85lG6u10+m0J7/pKH2Isiyv1i9PJMpNuKOjo2Ps4/HSEdOlrLCnJ611yFlXY74geqEcG7KCZdLrNF+O0oM7N28Uil7lz7CvKXMXKDt0qNC+7m5OoxwCSJRiyID70ISq7jOexMNnbs7GAYDN893UHsZ4449DAwoyXhmW8iAf+mA13PNt/cTpk2kfOFT/9BK2db7QH8SEbaH3wBpHJ/n3xUKhL2DvJLd8modGYw+vpzUfEIr+ue5pcOpsRvvE0Bw9ZnW4js0RfzYsUDNhcaPuHezsq96yMfByVhXDSqGZvifXquwWU4yp5TC0K6/aGlQeLW5hWndJ/9VldHtbK99gMrNm4TIXHweyCd9zzdyek7AIZIpYopfjHutdOIA2R6jt79tKxlpSDWeKYwE59EMCRhWD0LTzvs2wrHR7adV6Hd7XBLn+5nfz/m0TiYQUUz+CSkzL7SUREmM0x+cXxT9YENIETdtZAcmUsitR97ibLT815OSJmxYmQt8ev1CIpBcxF1i2AYTgqdFivrsh4nOsdMwqDxwQ3EZTGiTg7sa+cNF1d6/qSb0rhWYeVdkFr61Oy6klQHCXSXlKCMRy4h+b+zGh3z1+2O4YQ5ix/ROedUrCINWPqhcKnvenDPuiDfex6eE92XZAEOfv56NVe6YXVFsOK35pIMB1/wLkVxXGZkj03MDSgMyfN+X4KhpJfLG56MRMFmWKdi3xKEJ1YI9g+4WH6+b7sa+HtsSVsqgC2Jqoy+khpU1UFqRWgIajHB/GMbELPKQGlsxCFEn4b36BkjuUmnZC9QAmZkFHsn76vRtP1Davq8/uUqPsMQpqiSL2I0IRyCrnBsMcCfCCWvHBgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note directly states the patient is known to have hypertension, which meets the criterion.\", [3], \"included\"], \"1\": [\"The patient is known to have obesity. Obesity clinically implies a BMI of at least 30, which exceeds the BMI>25 threshold, so at least one risk factor is present. She denies smoking, diabetes and hypercholesterolemia, and her EKG shows only nonspecific changes rather than LVH. One risk factor is enough to meet the criterion.\", [3, 4, 7], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65su226Q98RmUbwbfQd",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1321,
+      "output_tokens": 318,
+      "output_tokens_details": {
+        "thinking_tokens": 140
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20141__NCT00149227__inc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "58ae1dc2cb723b20869cf67cb95da62b98b827fe1dbe5ffb5c11ed990de042fd",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS4AcKEAgkGAI4AUIIdGhpbmtpbmcSDDX8LcKMy0S/DyCjuxoMatqTqvTQbo4CqbwVIjC7Nmpzl4/KVzEYzcH1c3EOf+Rr1BsssRNSVUtVaM7XOUjCv80evpTTNG7AK3GnriUq/QaQvfd4dSpnfgr8zc8p2UeNljuStp7YxJegNZT4Alm37QKMT/XZ64q/hGZAX6JYyQ75DpNmVWurzhA9bmd6vPSPUUJ1PeZNRq1gU97FhsSB7jgMtlFgAckfOSWdyD0/aTDdm6BXxglfFUJ02dh9Sj/TBCqkpVN6DSjiLz2FRj1RC3KGrgKLZv+KYHigqHRFxHyjK6gRMqE4EPmOaeSHY96ynLgEC9sRF9KdRsJkeZOS2qfO/fFzrGIvp2hdrhIz4XczrPLZdTd9jKWARNNsEpz3FCnYwa/tvRO4Pbb7Ebcgmnp8IzbChLU3Q0avKvpPO0DsHF+5MvAc/P5lynQk/sFT5n6wikBKWlq9DQLbX8tOLY3//vf7HdvX+uH3U3idfHd9YiLKf1wa/lO4w6agidd3NkA1o1E6XDT6idKGK5BKTW8mahYREk3CbtZF62mNGzv2crHW12RVQUU6qZdiLjsNWsGLPUBksyCR42bG4MtS3dys55ykTCERDt0riaOFMxTs/NGdUBNb5NLckWAC7wAmAjYZyW0ghTXgJkes5CtxE2zFEeuI0ocUnvBlACC3VIQl+plvxX/dbjhN01v3ctfH2VDmBnKwiCUFqjZlEloYmgx1n29s6W5JqS/L9H2Ko1V2gpMLG1Ey+shgvTzVlwrxW3HzOO0e//LOJvW/aLJ3IXfXnp/j73+tr+MdzcoeG/SweiXTzWLcjYi6Yhif/hVu2AXX8kkhJ7q0cIMbIJ5KqVyqDTN0MZYsjWbvY7ss8kU6Ckw8rbvjt8egWjNeD7yBH7QQC+GAcugye5AtZgByG3TdVp+aU3ud7fssQZhPfTxfbRN0ggLqHOTJETqzxxl2JoKj8pN/JvWWd+EvlDrthX/VammxLgnr0yrtRUPglKyLfiLb8ax4V+LoB8X4VS+inCQieByVIaXc9Ftj37/VTvjgG/X/rJoFVFr/V+mqvXdo2zy6l7v2vvV5OGr+5cn5VCcgjV7yvLKi2pn3vh3hOr2BCOXk2eypzUNotTgVAyq27nKuoqv4wGC0NvtXQ1X/+rpm17fegFzbsxwHCZ9xfFP7x/qAzqgpqDLpEHUL8CGQDweYOUslfdRoKQ1dKaR3L1rBYnrCYikYNO0ao4FXm+MxkaqBfpm1zjK5+d+EM74MzP1X86iTkfBkuRHMIikbpvox54HGIdbqF655QhgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is a 4-year-old boy with a history of allergic rhinitis and no prior wheezing. The note mentions no steroid inhalation or ingestion. Allergic rhinitis is sometimes treated with nasal steroids, but nothing suggests this here. Steroid use would be a medically relevant fact that a good note would likely record, so it can be assumed absent.\", [1], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DKdkpWm35pN286xAw",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1092,
+      "output_tokens": 273,
+      "output_tokens_details": {
+        "thinking_tokens": 132
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201516__NCT00930826__exc"
+}

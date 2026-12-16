@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c6e9529c20d5fe5e1818877fe276691b441aa436da6fd55f300ba3657fa07777",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQShgcKEAgkGAI4AUIIdGhpbmtpbmcSDGM8+j+rkEAC4A14lRoMHS+4W+s/dmX929uTIjBY2nUVRz+czZkaOxDBqK9pcyU3fe3T+EtfBJ5d6VFB5pB4GKul9MsO7YtLRPDZVlAqowa0YB/NF7ioq7oQlP1fb7asnLyZs3AkBu/nr3xMc+U1RpZPZHj0YSrZ8NxKdZXV0vFWxEvjRUF/5kwvOlgk1G4YjalLU/hN+E1S58YlnOd4pCqG/R97ZOWckaRvTOeq9thYjAUHW9EQriFvdoGyaf9YAMQwGb89EL3GRZmEtl3tO0ze1f8vX6V1C9lQnOSPM6b0wNyQRn7n2KmabAiKPiBXx5pIh/Pjp9D3OOqAYW0WB+BdYf9VpIjNgVD/oaZqpt/osikTGxTEalGT7PmBs1sAGVnS8/36NeMNZtPzlp3tGlFAx8eoaSyBe2D3NXXSH7TKGP/wzsqtVJJWamRXbCiArZ4ocE9UWdU4bsiT8/zHC6QmOvQ6z5loujyHC15YNTQqP7WRxIj2K28g9kllQWFcw5dFPhTiFiWyhPnIGYywxcloX6WPhKG1VQo5Ep9JM73MZQKk/wR9MZQgaBvsePSCQGRCzzaV7ziLq9GbKFXCNl/e9m65XlfvfEdnYSd2hSoZ/7Owq5vFn4mNzgQFNvEwsMqZNPzgmguavn/daB+zfEj7S/mlWVohB2N8yKh7G/A+iLpP1nP4B96xfuKezvgUsaMnevtadVDbtIrFGyqG6i+YrqsUHjV4D6Ri11GnYb4+UMw6wMiV9lb+P8ifH9jXL82TYcXM4zV+pk3K/nufQa36PqYFteSDCQ18dfoG4gKR9eu0cu+blZA47fo9KsCKiEfG5xp1lVzZpVo7zC2eQB4KRQsJYmp3/WYimoFunyY0/MAo11VSdzWKYZ4VgtUA5y4cmuJri970G3pDPPg4ZyoQCgt9xaHCqXO6uBLYSqI6rJyIktV7rahQfrZzf7b6UqxUvhAK+iN5D1ymOhx9FHxTT2XSgKoKFVTyXxBi5I8pZdZVbWZxpjwZ/pRuBYDxsLFcs6gsGXB2syHiRWmyuAwuEAMjBNDiFp94WUrpXJA9N0jHzCTg6BePPSn8CXCNhTjqz1fRd19I4LTjgU8iSz8N+Z78J5a8Y5qq4VqjdhNxCpjX/afLH4lL5v2AYJjBB2bUc44904EqBkJZV8DXjIfVvBgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient is 62 years old, which falls within the required 18-65 age range.\", [0], \"included\"], \"1\": [\"Seropositivity is not directly reported. However, owl's eye inclusion bodies in BAL cells are pathognomonic for active CMV infection, which strongly implies prior CMV exposure and seropositivity.\", [3], \"included\"], \"2\": [\"The note states the patient will provide informed consent.\", [4], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DJ8iQ2NX5Hv7hisqs",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1282,
+      "output_tokens": 252,
+      "output_tokens_details": {
+        "thinking_tokens": 102
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20152__NCT00034437__inc"
+}

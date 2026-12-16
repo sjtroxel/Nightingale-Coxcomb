@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4c738a2e3c59c4800dca83a97e1c488f2a11426a0fa29ef12818deed6cb4c381",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSmAgKEAgkGAI4AUIIdGhpbmtpbmcSDBwxw7O6LwvePqpdvxoMDm5Omg3aTZ0GpHUQIjDuw7K1VDlhkCV8pssul4ETvIiXzwWbWb1T0+k7mnFnd/VJwFbBgqi1uq4FEgq2QvIqtQeHfyiXG5HiS72rmWWYzzCYDdcvx4ih6oCqHiRvCJ/cJ2kmIoJ+1csglA48WHuJ3WPPtt9RZN9aATIY2PM0arF2zFBLw1A3ygWAg0/ubUIrGf+gZId1041lVxSmD1K6PveiZrt50Ob7nQOYJAEXGHGdWA/VH80TLvO7tpsBo2mPF/WjPPXletjh2epDpSu9aAyOmYHiKS0/mEigfTm5bcKMaPSzfcDLGQpr8DZ9DfvKMFaSHJFHJmPdd/Gf01m0lNvAzP5AEgHeJVmkXXLR+oJ2lNk0hZQx7TQfrWAQfhKHKQK5oDpyRXOlEe/RFQ6YOMMrn7dYeodbcjFfojx7QS7RwezU4hXyqpz9cCqsheH2ofltzD0rWuUTieDnhVn/nuKVEAFRugKpPyQgbnrreXIk47LboRiZQvW1rlhMJIQ5PqOZimEHbNSED2PyFNLd3+e7rXVRxwnWLQO4N0t9C+cRf6Bb1o4S1knSSCTOlBYnzTkvhtuJi3AYj6mobNEkotz/lp/J1LcSqsOiwwOjZrtW1wxnrpU4SH3l4HX3H1T1o/t/fAyl74iCoPWuT13e3Gq5DlgKM3QelBmN1BU01cDESKivAFoFHYVREF/nbKqZdsf21xfW2NxvqFAw/cUmNZiCGpiTssncwUrP3NFk7AK6CbXYoJDCZy51iP6FsDUdrbfsLf+ETDwLIaFUIO11O50tSiKnhU9HYVEejfmOsVqLWqi4pskuE3hP7gkZQ6gvkOpqZ6edzCtvJ3Sp7WZ8P/Yh4uMthiBlnbFTTagSHTWDZxAROlcFVszP8Jl97JFjtzpS/Gdy0Qs++Cc/6kdd2gTC4frJPjmNd0CdjwSLgQSuan6Kh3p+R5W8ICsRv9p9MNWZGxd21Uw51MuHS9qDkYtUJEIausSj63RxHmW0bbVbhGlJCl+rn4ir+RHy/V4DCd7ajlNBl9Kstczhwslvr1q1llHkq55fpv6gCKidQmDdTXKyiQbBgX4jRiF7l8iFqiyozVeJXLoGeS2Aku96WI2hsycqfsFibtAjIXDAMm0nmdZpET/qN96btGB0IYsfRK9Bshn55fTnmBuU3Q8IjEzWTIBdIBYOMxKgeOgfbzC+14irFxswBhamHN9neSIAuU5CKXn3/ndLBKRdmw38bBsHJvLJkcocchkOgz1JlK8QLYqEuukXzoNt88ojfKmRsEOrx0GQLKNSX+tmy+g2DabuH6RfqMoqVdCIwyLhHnU4rPjxbJ8TuAitSX41tiMeLeOCbmAHGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient presented with stabbing substernal chest pain radiating to the left shoulder and jaw, which is typical anginal chest pain.\", [0], \"included\"], \"1\": [\"The EKG showed ST-segment elevations up to 3 mm in V1, V2, and V3.\", [5], \"included\"], \"2\": [\"She presented with chest pain, ST elevations and elevated cardiac markers, which indicate coronary angiography, and she underwent it. The note states she will provide informed consent.\", [0, 4, 5, 7, 11], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DKYoRhnK1qx9aZJs4",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1846,
+      "output_tokens": 356,
+      "output_tokens_details": {
+        "thinking_tokens": 170
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20154__NCT00844987__inc"
+}

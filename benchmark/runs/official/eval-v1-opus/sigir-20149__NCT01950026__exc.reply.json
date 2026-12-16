@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "72f1139c0bb753734acc8a91e61ae6e8bf88d7cac0a3e8d05d42336fca09d117",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSlgcKEAgkGAI4AUIIdGhpbmtpbmcSDHX5n6YeSCW3fA6TCRoMtfbvoihoIboQxBTjIjC1B/MmG7e202oGM8DBDiLpkefGmqBJLpdaqzlV5/X8EjFweXlhztHSJke9cKaHUksqswaWY7fj684IHPmVHsnVTz24LJ8Kr1b8JS9vh63H3hiPNPfSRMqxHK5Hpqs2BWxjXzy49JOvbLwueRf8sldQsVxgGhNwNum6XJuv1+zJO7i8cp4oBCKXB22pKAClyzPLvOcbCjhWlm6YSXKeQM7WioZ0BxUEoL8isdNbSEqNqK+TGVEGaH1AjhGORxz958V6BeZEaW7iI6DJqMbPeFUHHE6WA+amUIcEsx3M2pALFg+WzACc/oghQfccXAcygU8QuFdsVqr5b1b99CRlO1Fand75PxMKowfrzbUOaANHUjPccjtT1S74iSI21462Jze1XqIX0JtC9XRjJXyflwbbUaalEvBkLECPJussE7a05AGeF2k4hpvRS2ZK8rmtZ6gt4HFAHCav9OsbWqybZ6qWzpR/3GsesQemMQXLos1W37oG2DbtTw/LnnaJe4J5DQQNxn44KuxB375JYxPnLG0ZuzFgl2MLTSElFYX2u1Uf07J15uz0UfUYGsh0shS3NK5UGf9y5iKzEAHzHb+Up+LxrxUPDj+8gCq3X5dK+wOGhZnu2tGZiqBtXiGUkfLzi9BxWbzM2DOn/Yi2VYWh1tIVmZv7qw7Rqcp0f0NU0PK2ULZePACPbzWe3ohZdE7PT+s66kVKKQ+Vwvl1i4S0zeSpeyPf4gjEDxrx9Pg498N0Om0JJp0plr7TVxqUrkoqt/+7W+LunVAwt68RQEMGdmf5lpklGv6pD5AnfL/KoJExBdTp+5LcHM2VFoLcah5bAEFn064DtdC8TCePKdzg25Ku1HmFkf+I+us6IR8D0OICXsjjTZacimXAmAsbbVjH21oOp6K74oj7Sj8Jax5/4ndQ+m+c7rPhf4ndoZSc2k1eMpV3/dmgcpamcd4NyIk9ndTz95WHvYG6REKusADFBakmZbqiDof0eMN792oK/g92N9IA0mRznGKdLAA0/l50Apfv+yP/zNrEYxA9wZwqw+icZlqVOY6e3GAKQsJ4sTTpAHnLg7MPI8xe7naur4TCN+XASYaenIK/R9VpKcvFEAr17j7RVmAiqKMYvUF4dCqgpwjkS8ANchtUz9IfbMDE6me6kgYXvIUYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The criterion is applicable. The patient has multiple small, soft, pedunculated neck lesions that look like benign skin tags (acrochordons). These are not infectious and do not alter skin sensitivity. They are not a disease that responds negatively to cold; in fact, cryotherapy is a common treatment for them. The note mentions no sensory change, infection, or cold-sensitive condition such as Raynaud's or cold urticaria. Such conditions would likely be documented if present, so the patient does not meet this criterion.\", [0, 1, 2, 3, 4], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DHsM4extNGXEk9Dnn",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1040,
+      "output_tokens": 313,
+      "output_tokens_details": {
+        "thinking_tokens": 113
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20149__NCT01950026__exc"
+}

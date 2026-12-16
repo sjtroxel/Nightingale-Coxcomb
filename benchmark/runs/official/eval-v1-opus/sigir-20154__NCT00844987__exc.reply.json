@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "83735fe010eaad7e3a6e0a5548583ac2cb2594cb4f697f2e6b3e88eea4c6ee1a",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSqwcKEAgkGAI4AUIIdGhpbmtpbmcSDLOtg35VS+IqSTK0FxoMO7P7zNzq9JIsW592IjAMRgaTohzuZvz7AsmWyo2BWNz83hueJZYmCEwp6iaxnjlphZSFLsIbDXnpRUdvCJwqyAYpqQxpOGliQdpouJC1N9j7oZu1hUvLK9rDoXNd7zAYAplm6oyIs9CitLlK82p4etUNUfoW9EMAPGv2PI78MRHXB19XFb3C7AnH+lkoczdgivF2b0weykmGgv8TBSVrkfdtKkoqZmuYMTvgJXQH+o0E38grCncE0TViU/vQCzOmbtb7JdrNjK4IEefr98I4L+K2P59K8lhKtcBMphFl4l/fBnWGveHPFksmk3F0uoTCIhRIBJJgzIe0jWSGFxymPdGdMgxgEZr8Mv5Nqi7YJ3+QptiSGEC7Qz4XdYr1UIHfEimIxpNgWgGqfKC70s5xXAkZv836ByGNzlX+pfJPmxwIo7xfHt31BDUwPD3Np5QMEgnIdfNrmjPw2WF3FDeT0VQRbPVbeM4kgcc5sH3h+5M9JVYXJt0pNXoHI/mGR3Lq+YtKpf28+VqRV5Fa8KRlRrbsdvBGSw1gN9EKB9aTRCQyrD6NzFmsYcSEil8VlHgvQxxDgUQi1zgSnU01Uathq65z/3HM8+0iF+2oiARcnIM/nxCktXR8BOeI1Mj6w4rSAux2gBt5J0UH/Vh8Yea6G5dhya5qnerly3Hua5tmtfi4Ymhirn0wmJeKlhfScDAF2VDgQDUeuwJ3IOW7gT+5tgmosR/RZc727dryK4QrORThiOVhmfW+xTncu9ifrT6eupO0rs70wsK+vF/A9P6J91RTvWicjW2nRwLTt8GQEdz5G8zMeO8k97q8+97FP5+cTBwszXQaUbWBimBeLZzXW1Tpk4DZ+hpaH/Cgc6YOa2VGorJoUSMQSpyx+8C+27vn9zr8i/fr9AOdVHkRNaFikEV2zTvWVQLnn+cvMBRPTY7zHNCWDyoz5f7xOEiYG98CBrGeK3tslhTZ7ZWBdOHTt5h5rZhKZzl3Sya1qAZEWpcH7XCW7Iu9Ssv8OW8R9gP+JNOq2eHI0LG980JnHglYebNhDZbM8467HAkQJYlheZ/CUxHdZiL1kGkqTm93tOEVpcNsIM1nAVSEb78+vQgapS62MsQrRq/J9MjVmPkS6Gmco5s/s9MB24R3ySYLbmb6ZMsIA8AZy2IxWaEdvltxRuwIHTvSX0i783aZ4/p1GNhKU0OyCYuymrAYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"Sentence 1 lists the patient's past medical history (hypertension, renal-artery stenosis with chronic renal insufficiency, hypercholesterolemia, osteoporosis, dementia) with no prior myocardial infarction. A prior MI is a major fact that a good note would record, and coronary angiography showed no significant disease (sentence 7). So the patient has no known past MI.\", [1, 7], \"not excluded\"], \"1\": [\"Sentence 11 states the patient will provide informed consent, so she does not meet the criterion of not having signed consent.\", [11], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DJ7yE84tfAjLYhafC",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1827,
+      "output_tokens": 324,
+      "output_tokens_details": {
+        "thinking_tokens": 122
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20154__NCT00844987__exc"
+}

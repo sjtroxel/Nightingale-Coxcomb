@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-opus-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017ZVmRi5VCv5DdBVBfy5ggS",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "5635a240a475d99f5b180ff30a9701872ed2ed26",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0f5431a8857bdc06f24d118e5ceb62bf0a4f887e66ef6e14cf35075b81f59c32",
+    "requested_model": "claude-opus-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:22:44Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS+AYKEAgkGAI4AUIIdGhpbmtpbmcSDIBKtWfLebVTtWshyBoMerqxDo95XWV9ld3wIjBICDAj7wl0wPx6ALQTm5+TsU2+K/mlGst3A1w5ixuofZ0NsOqsdo2kaplfsj9k16kqlQbgwymp3ecGrQkf4oQaGaAKfNdTYllaKP1hMHvdJh2+KA9Wn1VecJkO8UoXXC8n8p3YCa03Yi2HbwVUlG7qJwseQttqC7pTqBM7qM+mB2Um8vSP+C+gZa+06XHDkMD401jx0crGKuv4tCFrGhxdN+kJ7rasRyUuTBKAlW0pO573SC6Xl0evClGcB+rfz0EtJGoQdNun2eaxf9Rs7Xy7xKcsudW9TevTLBQ9B/ASPKpqoy8TUAl2j67+Xxx3k0KyaSJUhWGzbhLijefgK+xd055GW9cd/CQUO0zqPl94K4PveABfBrPQwz7XwajBOOLEvzxWfvYr02pyNpa22PcSarXnZiWAVSy83KdZ57m0pYpZS6dA/XkWpfATk9YSySjvDfhfl9hhWxgjMJ1kYMpxT9ogXY9qhCbvNBPDUfRwrwhSz+3CMM3OorFmQqRL6CfNAmCv06dasp/V76Noh3nhnGY7s4lkbn58OcpeH1EqDmUyW69SBfq0EpmI9yEI4tb8UGP3JH58GTTD5BTFaaws0Y/dyJCFeBnQ2e4easQGf8IAVTZABTzIKcpSi1Dkn1XpCBHNG29AjesipqagbdLotjNzkJd8M14/FIZoII2L9Tk0CTr5QgAYWYQlhJ5EvwNcoMHgSyPBftPRwZkEayO+5/8DLLD8hKmayPvaFwz8m+BeXQ2TOelkgLr47mj8HK/wJkQHKq3arKh1rF8Ttrbr+RnGxQSCSel+0mwrSjLPYzjhi7YGGjKzuraHBE1tX3qGmbgdztY7mh8/Mj0qP3gnklXquikLvxyIQr74pCCj0wYU6lNpl2pwfPYUY9x6EcsyC871N4JzvXDjaexIMs609eqo9Nqp0ow7cQF9riuWbcOyWzqVFcBdqbQZiOhKtlP8kVjVaux2IoXNi+HT7ujvdbolR1L4yULULvTOFD31isuUxhp2U+9XBKqD7gwdSMcKDe71ft6SFQFwufgTzomYnTRxU0ST1bLjjr+P865JRzq3w8GVcxflb6B1qWzcok+aXnlmsVR+3iG2UTQS6kxbNMZ4WLTDDpEYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The criterion concerns whether the patient's sample integrity was compromised, for example by unacceptable storage. The note does not mention any problem with the specimen. Her pap smear produced valid results (cytology negative, HPV positive), which suggests the sample was processed normally. A good note would likely mention a compromised sample, so we can assume integrity was not compromised.\", [2], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci67DHrrFfkZyVQq9D7UP",
+    "model": "claude-opus-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1009,
+      "output_tokens": 229,
+      "output_tokens_details": {
+        "thinking_tokens": 94
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201517__NCT01446198__exc"
+}
