@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c43dd1f0f5e10427e406d8a79289ae0d9e2591b17df1eb1f4d16430080b906b5",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is 52 years old, which falls within the 18-90 range. He presents with progressive dysphagia, which meets the presenting-symptom requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"No contraindication to EGD or biopsies is documented. The patient states he will provide informed consent and comply with the trial protocol without practical issues, which supports his ability to undergo the procedures.\",\n    [5],\n    \"included\"\n  ],\n  \"2\": [\n    \"No cardiopulmonary disease or other contraindication to EGD is documented. The note records a history of heavy smoking and drinking, which is a risk factor rather than a diagnosed cardiopulmonary disease. A good note would likely document a significant cardiopulmonary diagnosis if present, so the criterion is assumed to be met.\",\n    [0],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRzb8ksbKQyBe4r56",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1187,
+      "output_tokens": 946,
+      "output_tokens_details": {
+        "thinking_tokens": 645
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201419__NCT00256529__inc"
+}

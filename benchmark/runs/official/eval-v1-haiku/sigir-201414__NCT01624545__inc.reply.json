@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6fca9bb9f1a4c2fc18adecd43e74c318e18e4c07b36cc59296f41f72efc79013",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion requires a newly diagnosed chronic subdural hematoma (CSH) operated within the last 48 hours. The note describes an 85-year-old presenting to the ER with decreased consciousness and a prior car accident with a normal head CT 3 weeks earlier. It does not mention a CSH diagnosis by CT or MRI, or any neurosurgical evacuation. A recent operation would be a major medical fact in an ER presentation, so it is unlikely a good note would omit it. The criterion is therefore assumed not to be met.\",\n    [0, 1, 3],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires age 18 or older. The patient is 85 years old.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires written informed consent to participate. The note states that the patient will provide informed consent and comply with the trial protocol, so the patient is expected to meet this criterion.\",\n    [4],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS4Z882zYcsWxxYeP",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1615,
+      "output_tokens": 1175,
+      "output_tokens_details": {
+        "thinking_tokens": 831
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201414__NCT01624545__inc"
+}

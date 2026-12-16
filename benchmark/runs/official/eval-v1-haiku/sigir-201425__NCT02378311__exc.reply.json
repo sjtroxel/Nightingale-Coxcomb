@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3a9f2ce3f2dc5ffd2dcbbe30ef269c89ce4dcfb48307aae5d1b883cea68debcb",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The criterion applies to motor vehicle collisions. The note describes a fall from a bike and mentions no motor vehicle, so there is no evidence of this exclusion. A motor vehicle collision would likely be documented, so the criterion is assumed not to be true.\", [0], \"not excluded\"],\n  \"1\": [\"The criterion applies if the child was injured by another rider. The note describes a solo fall from the bike onto the pavement and mentions no other rider, so the criterion is assumed not to be true.\", [0], \"not excluded\"],\n  \"2\": [\"The criterion applies if the bicycle had bull bars. The note mentions no bull bars on the bike. A bike with bull bars would likely be documented in a note describing the incident, so the criterion is assumed not to be true.\", [0], \"not excluded\"],\n  \"3\": [\"The criterion concerns whether a parent or guardian is fluent in English. The note contains no information about the parents' or guardians' language or fluency. This is not a medically documented fact, so the note cannot resolve it.\", [], \"not enough information\"],\n  \"4\": [\"The criterion applies if the patient is dead on arrival. The note states that on arrival at the emergency department the heart rate was 52/min, blood pressure was 155/98, and GCS was 6/15, with pupil and limb findings documented. The patient was alive on arrival, so the criterion is not true.\", [4, 5], \"not excluded\"],\n  \"5\": [\"The criterion applies if the patient dies during admission. The note describes the patient's condition on arrival (GCS 6/15, asymmetric pupils, right-sided weakness) and the decision to defer CT in favour of immediate treatment. It does not record the outcome of the admission, so a death during admission cannot be confirmed or ruled out from this note.\", [5, 6], \"not enough information\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRybi5TytPG9Pbb2s",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2019,
+      "output_tokens": 1549,
+      "output_tokens_details": {
+        "thinking_tokens": 938
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201425__NCT02378311__exc"
+}

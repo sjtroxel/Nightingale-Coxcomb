@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "02ca5c4d9efcc2ab61056b920815e967bb53ffb5f7aac71849c9efbe7e29f2ae",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSzwgKEAgkGAI4AUIIdGhpbmtpbmcSDE3wRVGWmkFqcHxU+BoMHxlg72RebIZZi7FyIjBcx5jp7QhYgKCQmCZbBOk9gJ9gDipriKPC9MK/v8wust536Jsepf3zGUnJ7woq2xsq7Acrw4jkra5141buplFrm5e0bVSwmwDVT0x7dIzhQmRPqyVNMii1o+pIoNK5dbJ2Ya2FfZLW+uwncZtQYtD1+8VXCDODLNf0kCfy8o52qpIPWQNL/l3Tfpgn3AOe5s3Gc9rlKx61gqPLIoUZ+Oq7IpK/jYkLO8KPt94Z1NXhBmxWrDBuAlgYHzbjmBdyglG1V8b9TIApmWWsEkipFGiG+8aD+mHYTc3A5FVPzcbtQSLRlxA8ynHOLOcc1eeSbOLfPyGTZM8iPk6til6J/Ox5M4Iap8iTR1dESGirxS/pV1tUV4koHFUq71hHWAHQdQw+IB7/r5G7lt7oS3hYvRKMdOSzZOIhqbaz184WNTYWBRkxcoxReEKuepMTLKbeF4ZSLE260DC3gdTEhWC0U2Ai0fclXFEL2LT//sG0LtWgTtLzvp2wLUcJOPVv8qymYroLqysdqfn5B+S8yJh8aEctGJPOu6M4OSICjF+NiIK0R/B4j4y0UM1hjOTKVLe/pxYN6QPowqYl7L8EzYsPlBSW/CjElvjOemC8EmL1Swh+nubv9mGUBb1zZotYoBAEjOCiKCNe7xkifxrd9Mdg3AEHs00AEwXIsqya3RgR+6QZuNfdIMls1ShbcHAFCFNtI2qD6Ovg6K0oXqhHpwyqR+Z3pv9rIGmA/S/nkLqn9PYaNoetwTwqtU7p/qZDQNm+b1BXqjRdJWCHEqjcuTtcz39emgjffkK6Dapid74PPP1omAvYvKkmXBmL8cDR4J9xapBxSlpd+Mf87mTvNR6PIVxH3TmsjeQfdV2lDRm66i7Pz7YSQSet6yNG71ax7rJP7Apec8hWc/sPMcRYs8UXuL1ijqC1XHjo4Bk7yXp9iThpOc2G7xO9LpQfEFbIZI4Yyx3ETbVrkPQzepRCh838mzj3AotmMrsOIuhRcCtVTqWJH7sGpOJyT23gSJPwGaCp9GfRqmsKqsxOvwdRWzUFMEYlO2buJTwQY9TMxNuI+3Nzz9d6QGf3nKhLpYnRsVs9eQB0mkFOFEfHAYa7GAiEQCXsXRYNsALqb07q9Doo0Htd7JRMtXACg1PbvbgWwkDFkNbF2820o1ejUkUZRD4QFo37oi8dwtRTT06ZKV5SYRhEWlPUcCcKHQCaoNlCby/gdlcrlF2da0TalpD9q3i/TYFIcgfXuFOg5NBZ/DxByOgqyCtKLGXvMc4cDsbg6XrQlXvUD2MdiQVDtGZzxO8WCxrvSedJ/LJilF1JWiVR7i82dUebCFAPlH9+e9TiTMxjU4nauWQ681yvva/fWpDOGatpQdUzciLO3QZoaX9y6H8sZVHgjH9hsjmb00ucNTvMTRgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a female who complains of severe menstrual pelvic pain (consistent with dysmenorrhea and chronic pelvic pain), heavy periods (menorrhagia), and spotting between periods (metrorrhagia). These match the listed pelvic congestion symptoms, so the criterion is met.\",\n    [0],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BSAm51brbsHnQofft",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1039,
+      "output_tokens": 339,
+      "output_tokens_details": {
+        "thinking_tokens": 205
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201510__NCT02340533__inc"
+}

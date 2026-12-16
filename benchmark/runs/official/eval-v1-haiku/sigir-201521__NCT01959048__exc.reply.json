@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "31d177ed66f8b71d8addea6b22b999c6ecb42b5d96870d6a87c1e39c4202ac7b",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"1\": [\n    \"The patient is a male, so the criterion on pregnant or lactating women does not apply.\",\n    [],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The note does not mention any need for prolonged antibiotics for another cause. If this were true, it would likely be documented, so it is assumed not to be true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has diarrhea, greasy foul-smelling stools, and cramping after drinking untreated natural water on a hiking trip. The iodine-stained stool smear shows ellipsoidal cysts with smooth, well-defined walls, which is consistent with a known enteric protozoan infection (e.g., Giardia). This establishes another known etiology for diarrhea and a clinical infection with a known enteric pathogen.\",\n    [0, 1, 3, 4],\n    \"excluded\"\n  ],\n  \"4\": [\n    \"The note does not mention inflammatory bowel disease, Crohn's disease, short bowel syndrome, ulcerative colitis, or ischemic colitis. These are not documented, so they are assumed to be absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The note does not mention any laxative or motility-altering drug use. This is assumed not to be true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The note does not mention hypotension, hemodynamic instability, or fluid-unresponsive low blood pressure. The patient presents as an outpatient, and these findings are assumed absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"No investigator-identified safety concern is documented. The patient agrees to informed consent and protocol compliance, with no practical issues noted, so nothing in the note precludes safe participation.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The note does not mention immune suppression, HIV, hematological malignancy, solid malignancy, or recent chemotherapy. These are assumed absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The note does not mention any prior colon surgery. This is assumed not to be true.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRybktfd5ef9QxK2a",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1981,
+      "output_tokens": 1658,
+      "output_tokens_details": {
+        "thinking_tokens": 900
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201521__NCT01959048__exc"
+}

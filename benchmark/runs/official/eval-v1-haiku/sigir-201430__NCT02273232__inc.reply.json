@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "aafc65f0d5fa691d9bbbea69dede5597b49fd5c5176a7f8565b9c2ad5a1d813a",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSwRgKEAgkGAI4AUIIdGhpbmtpbmcSDI/E2BMucFbxQDCoBhoM0opvIfNzuweXblZDIjDkbXp4glxbsCNfqNj+qps+DCr7mLgy8xIRXHqqVXfXJ+GfWRjUpNUKZnJZFF9oXgoq3hfC4vlQKzpL8RlYt8QhDFCAtDXW+ZOJ9XFiDcHyp8WWDi2OCXU9qSqyV8e2g6YSisBHbWA7ZvQYQC/yubOwsO8g5SS4ac3Xw42BuHlXSmoC0O66A6C/oFvq51j6jV3WQYaUkpPqAf2LgCSgoRUm5t9josXab5I+S69QSUgbChetpZ0AggpBl5cTRtK4VEAk7LIlpu2OUudyeQuedoWQxOXMEVplbok4wq3Y3jU+wTcX9+4NZpQj7q6bHZlJzLXkwqLeQ9Sns1wSS0t0+hKQ3mO/jh/1gpSDYTvqr0xH8mRurIkuk1Q0uTmzeQCvw0DQNWlzFLYq9MN12zLZ7/De1DoReLCCYIxCrA/9tYpAcItLtTmNBk5iR14kAmLubrQ+T59pXCAZbOm5lY3hFKvb9gfs3sprMtmOlTQryJZMJULLFIqibQOCEfdgVlAaTaL3hJ8BV4UX/Gy+NYgB3lQYO0qCjFYw0REPUmL+dAxRCJKjKaP0s9Y8kxpYnRSUaMOugcXh56JuHM2bf7GO4iVuHNiiF5cWWuajV3KBnH4Tsm6KxsKGip/LoUQ+M5hiBPfwvdLhDD7CPS9jnuz2L/rbPJ+0Y8y35Cg5CJX+qkEoMbrUWFz621HZ8wo6wrBPtWkKKoF5wtGgZm8msvIt1BNT2VQa//O6qcS1nSOrQcLFXfwJjcJjqlN6GNDJFH3wD2mUXNokfZgnObPi9E1ZXCHcfH+AYzu4a6PfFSmG2d4g0Eq7lQyeuHicIF5LX5QNKXJlv0wNjcAH7cBqinXATjzNHMRkuIevBzVrVYGBOBxSAVzgRIpAimLHuCbmrY3QEDcG//zI9oK4tR/+o71j4lHUS43yeGmqbTay6IBMR4fQWa3YBlQqbGR1UrPt6aKnpu1f7+Oe/tBxN1Tz3YDhg7A+vmYytpyeXbS9sJYaeZRYHnOSla3uqBjsWDPS1SLZZZ6fZVaILQlWK9Yw2hfcuITzVRNG5KThQdP/aIM3bW4kU2iXDMikuzXbjeiJ+GGM6rTfKo3fTu3Fqx7PudWvkf4NBs8gDh+E9QxPMJJwwoK79YkAxWESde8V4lHV/uOtugew6u7HoN7z8cKVhkYvAfK0OMbZTBp8HhA0qfqEoHc6azZMxiAatGGRBItN+iZ8gBSrQtkTGOkpSNbMrhO4225loBZYm6SvFjlo3IuT3bZpqMOQ2dIIbnSSQa1pU5FLZSJhYVstaHvLJ0g2vCYN9UTQhF6oQ+Il6s4MofGCYA9c/dGgUmi0gv2Al6Mi7iczShTrul9RBr4kTIQ4iu6Sa6ZB77f7MCx92ESfN5INWcV4zNV4AeTr4zp3ZYCGieU+rIy27An1l14IKRPHpzpRKytmMIsfTtOGozm2ICeobSm7oVbFYi5X+ADsQhnM2lGmpP6PPI723qxt4KbEmmO13BZw9uHnCPj7GJBv1WPi2mdNBLItyklKKX2gbYNzWO3WzSRKWL6Cle5xn+bldmA0EPJXgMtUgkdQnHbQ9dGOvfGxu06cqQ2eiscrUmJKNFKYCJh6wYA7T7LipdjegR7unDE5zBx/sEwmWjzfadDay2RZer9cflxV2aOi3kWovHsKNLAhrmOnSLQndcCLWheHmD3T+ogyCHQ+FD+FhPzvVXz4toFBimXdzRxLcrLsUZ1QmfXQ6HpACGeXkCWDdSC7Ka4hFsKJ84022gPtHWUKpZWy4DkRVVd1fR6bxfR+QRxhN2x3QURIm9TGl7hIvsPvATQl6lvMFr4KgFu8lE0OmHmX73yWpmpz6Rh7ykyyMQdcnZalVCiAuYGNjYsav176FBIymW2vJ+yqJsT2UqH2yoHDXkafpVUTJ0GhN336bRUyW6TLWk7IZBtCll2kKqL7WBkx1kTpki0tep3rEckd61VNL76Vip5IjoZraVWupayXLRezpvbbPXOIuim6gXhR6gXZOeubbJKoi1lCkOubHcU4YC5W8HVw/KJuRe17C0u6wFL/SlpOewRA1tU3b8I+mgEi5QDLRJYZ+5BIoYZLlsIdrgiecvqvjZk4nZDjWERTCt4AQ9sxv66Ty6jNehD5l6+/gIzLPahgf4B20z7pKsb+IkspoIToIiDWTsMw17hQH18E2GW+eCom9y6rpPg8zQGezfAfoF1CNjyRiSc6BISdnPoLYekDqE2YPhG8HuicfP/FN02AwWPOU2QJmV/z41/XzV+BicdhEUIrde4/z86KVrskJoTEaZR7v5N56EUU5mk/9hAm282u6IwhbKrMzNwlYVsz3r9AMGNANFNy04w0M8XLLWwj8Pl522Nt3JONRAE8OG7jV1yUTgI94go03t1dAvcFK/5igy++0wV8VdC9+Ebu19vd/HABk0hO8RB6PypPWQyHCMAPqfvJQ0kmsiPzDkCMagzJ6GEAQktfJSJUhtavL4CIb3rk6TtO8ySEfgZixUE0g9tkMP5Ce7Ir/olUzLrnQI5TLxw9fIuIbZzealffTivSUqcw7eSjACbk+HujU7pMcPO8KfT+hONMuQvO31U44XD4wbuxWW47R2S8yTLDYP5JEptupUK94exZWIKRIJ844JUSFAgyZsPOVXozfk/P30dqnAv6kF+gt3whuOqA3lUjIDxeC3IElLXyg+62haY7TLjWFUWMVy/5h2Zi7pw7iZ60mur22TuxMcBQ7NhWMswRxXDEAkOX88PHQFIIcu1weLdIUwOFLwrSjMvdoNssXamU5twuRuMVCgI5XuoePAyx1vbvs9L1yDcRYSbfQZeSlwEvOmed+zN9GjdA4wRmYSYOQR7RfCe44q8Ro94CEjiLsu7gMPVKy6/8+JCmsaKjIMNEEXBI4X7boW6xn5cI1wppDS0k1QHcHnI34TpD1uLM6orvh4hEVhlGSRkAfBxtAJ48UrOx53mqqnr7IrHx0B3FY2T7sSeZqtx34EPebMVdrnRY+KdtV+1oHF2JnJkxWyMl2vwapKuBybxqnommBnAhmXlgkoBuDdz0BbJ1r0kGEbtgheZaiEJRyzuMvEEENaJYDfAhhL7rXOE6NselIq+nkYMh3oMpB7XxHlkfU+LQM9bBwuPd07WnSQ0PJtQI1rmWYhB0764HtrKFgQXxhHgly3LVQYgyNocTHrf1OGqz82eZx+8Cw3yKiI9csaD+vXjUOB8dec6kem72znqPJ90Qr4npE51mC0tpNWhMdTo6L5LOMukPStchy5INVOByW12iVsMeGHZl6QJt/Ph7crOlJLQzkyK6BAmXshpRWDx/Ve9RgOLHQuGGW3hlyN2YrHIEfS+I3gglhEhR9XMGYrtTBs8awK0jv13AZPAcDq3OSo5dE7PxoX2sj2dMZRPTXdDYZsPbOnH37vBIGGm1m+qYsONyvBbj7G4zxUdQx+soErLPklXN8vr7/b+6vUVVkPS0IZZPiOhWWAF2pJewQ/XrNmW2xaN610xtxTkK4EeBGu8s3ChQphmALkn8lN34s6RKoRDyXzXmoPyoK/x9NX34j8M0bQ9hbhsZ0jd2+yTn6yNu7hGz9WBMmK7541D4TMxa9OlzUL+o2v4Bs6WtjgfOjB0rTLSm3F7RIP0mx0ATthRCWkr0DJzad/rFzVcR3Akq6yY52Y/i+ye37NdexAkoF5eRDwOqJR/rGXyylyZtG/QFZ1DzyvR9RTGT7MsA4BcPcGsSTSwRuup0RmCsM37WhBT6xAr/jkQvEHI4jkdx2ptdvoo73TQXaaWS5gFmkPZqsFY9dujDpxQpLFg+0qwh/s8Qx2fJTtbiMWuvwemTgYpNRaFumMGB/L/vMWQJOB90AsBpImDh4mC+iHl/St2y51bshwmQUNuzlno0p8MUgjq2/mlnm5FmH56YstY4kbbV+cXCPGc2Ig7xlefHNWntIda2VWNdDcDgPgfKNP+IzPOwUOToJoe4Xdw0sXj4pjHJFvPMnEayENao/ER2A+/AH0YjhHwtSiyEwxDpdLKM6j4K/EquUKvvKMrAOKtrHYPdUMquW1VyB4hlWxUobtzNjZbym+xUPLm6w9/GlZGgSBZpPBparWbBpdO+Nvc3/6BD2OxfuL+79os5LRgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion requires a known diagnosis of moderate PVD. The note describes new exertional calf pain, cool extremities, and diminished dorsalis pedis pulses, which are suggestive of peripheral vascular disease. However, no PVD diagnosis, severity grading, or prior vascular workup (e.g., ABI) is documented. The note frames these as new symptoms under evaluation. A good note for a patient with known moderate PVD would document that diagnosis, so the condition is most likely not met.\",\n    [0, 6, 7],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient has calf pain on walking uphill that has gradually increased over 3 months, which fits new claudication. Rutherford stage 2 (moderate claudication) and Fontaine stage 2a (claudication with walking distance over 200 m) require objective and functional data, such as treadmill testing, ABI, or a documented walking distance. None of these are reported, so the staging cannot be confirmed from the note.\",\n    [0, 1, 7],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BSAm3ZSauPEaU6z75",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1596,
+      "output_tokens": 1262,
+      "output_tokens_details": {
+        "thinking_tokens": 893
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201430__NCT02273232__inc"
+}

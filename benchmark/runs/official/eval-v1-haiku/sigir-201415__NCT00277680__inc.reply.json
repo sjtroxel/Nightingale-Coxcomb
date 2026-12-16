@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "32f10620b59f21428d77c59a47f364d550b7b0a9a2ddc9f73abaa704255a0d4c",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS2BQKEAgkGAI4AUIIdGhpbmtpbmcSDMiQSTRxk0lDQVa37xoM7gaVcvvqlDNNBbQQIjCjiXG0uEwjWvT2cXDvzyN1vN3sEBi0cEpeYnyexQOOKwqQZMz33Ry4n33pD2TBxLUq9RN1imMq+7pYvFmqCUY0DfzB03tG8ItrUkzh71z+eeseaMCsSdCv/2brMpmgjUNvJFLZvItoD9SgjLhQo5oItcdPA6KD50cjzIpJxoeFGBZzm/pYcOknxlfUzco8lzBq4B4Hth/wPtTujeSWoIoAwnKHyCadExti1UluA1Z1eULVEO1I2x3mcopWtR8zO0e0Rjqu4mdeXYOBBIszNi47WXLD1NrN3LI9zmZdNry+889DpGk67SoPMH/NN+cmVVUmewSif60Sfme1TAdB1W+Du2V3JDZo2MjAggtWzYfI7DPKQVtjHcHiNkqHCmBn7gGfJSNrPYNDKg1ZY1XP5h3haC5XvsASLnFxAGyUz+cInLGLD3XyzDgZpVtVVOoaKjFyzmMtVgYnDH7wCTjHxCVgxcZK8YEh2racQVYRZ9GBaYRIReHvHHmNyIZKVkahGZuNdNa9K5YOFTeaig6hmTwlwRKX7ZeKjz9kJpJaOOsaKh+nqLxsIdZkSslyGWaKM5EN+p81uz7jJHhricsYCml5gP9tUNtPnKg4BdKreQw2XbQ7SMHG4SfxyfncUaVEYB+5dNbyvRlpafPjaF7SJHHK8h+X1FTjvfrwc+Cdr7TzBdjL+9EHeOZYv+sXdI8PseEWWTvk8+bP4I/BU/TA2kugcmqdeLf9INap/ndJlHmkZNAEOk+TPVr35/8QKv/MqwW7mjwarBFJv6jwWZTTxgSYRk3KctTsq7akZUNeh6WVx8PJVP1Nz5RAmcu7RmgB/AmDLPoXoDzUxFCBmkLNJgl6ysWWRCCky0RBU+b9agBxckhhxdZt4KwRgf2dSxljDHW7KphBaD1gQpYc00KJ1/ZELBfd7JgbmcCgMLfzCkwiHY/m32591xdmOER8KoxiwhoE1gtjF+kSC92gwsnNcnm/77Dd1jV5HnTUFuP4W4raW19gwR2zsFGf9L4ru688wxUtyst/4m58kdivCmAMjXlhSz13VvPO3nR9HJJhYmOALa6puUT6nFDmLEaBswgxIY1N9qkR1K6zhDGsJBOkke0gGmfKS+31tIvlXKGmgyzkFZORoDsq4Aw9qECs1Deq/SrFsh6+14NX+lliPMb3yxqEs+cFeip+X1eGSBCkqQuMeyF51iTxcwWMC/BSo3/p/x17XahbD9sAIIWLNcM8HV9acD2SNaJK+MZRePvoLMvOeLq0Wxx592bUeCq7CwdzMXSetD4aC1UVRFiwNq7RNWDfGjoiX2IfeeSMmy99g9koJ8z9WVm7FDTKmCSHpUHiSrgbSfZI5YbzI3DrEGwNUmdobRp+srny92yDL9byhwA9pOO2ugjyrn/rcM1rwRJoyTwyO34OAKs/Aj56U59vBN2NfK9H/4yJ+f/GpaXlBd64GtcKiE8U8UaMCrTE5EuccrJ/NtVhgEwtncm6/Cd5sq1CCL29SJ35gC1AtPTgNcLirfgcF00oVzxFahICMc/d12UggpucErukoDL9KB0gUWAa8nGTiKgfgw4TULRYBiQySg1vF1u+llFafs8D3gZGhGQt93cHGI9DVaY4sjvCU4qBde4ydxCYgwJkebzll92dy9naL1K+SW83r4Hc6iZFkXywR2MKe8Smr8irQx/pYyp5j+I7xlJWTbJBFhWMn/HnXyP1OgDxrD7g7tcXevgqYp2b/e9nyczttmAHZXjvJpSgN/iANTG72pt1WOmpy3WyFqAO+vBqNOqXwKzKfPyBIofVSvobvA09a2L8FJAR5+SvnqJBxtHnGn1Idk7RoNwSVtAOjiHG1LX8IoHjaUh9XC1OqGbMx8xRq26TOv04jNWzahtPwOvCmtUObp4U0AJzIoapsJ5zxwQd8RvL5WiQuBe5cfgibc5foQYakrm/au6nsCrzEtL5NSUVmpaeKwMeEEwJaNSYF3u90dOk8ZdIMYOPpsqdetFSTojmLpXvTnQY94XxESOHV8aAiAJUyie/kID7GL/hVqcbBUgox+EuiIwjPfyjqOmcxG/3Io1s2tP6YyFbBqwLXaOITNZalektWrwruLtVcKbYz3eDPshdicCZ/cAcY2xYDlMKYieLN4xUgbyilQSb3P50jDeSwIcNu8qWrVR7mcbOFRgty85WC9vV1Sos5sGEivs3UodUWXOTrc1+8s66+NjLfYnDVVlynZ8JSlB7b/n5kF0dQR7EQV+D+UGxcThnVScrl8Wr/NUzP3f4Z2LXIm+3QIEa+bH3EZCrL0rsVxaYO4CmGPAsufk2rgKJXuAG+qeoDbluNCyvduI+XvQ+RJLXzEZKe1+UCIpg8XSMFKaaLCQBN8xaUb7groSuGYSxv5YKZC2n0GQLWiCvPKS1lROpgCUJmAUf5kwkmqI51jKW85/o7AM68cqplRgEP95+mckwwugxdNDS7wOkFYrwCziGDECX4KaNgJK0MuJr8avmHrR3X+qAaSq/mzcncL/i63g6VeSsT3b6xWkRNGKUunH6V6q5lXzwwTSOy0Ss9yTM+KeUHNnr3X2Wr7I+IW/JGls0OY7WMrZTq+BoJuKzF67Buxde0FnTw3g2DDVZktoAZkrwIBjul+kCIVAPb848CQkYOaltqv9QrNC2Bj8MRXMzsgTykp78HXyFLiB3MItz6B0B0DpnOkV/5ydNBGK/hZJCe4HDEUlv9jfdySPubn/MblJJZiNzZS2cRAOOD6HcZQ1g6sZPBnoLvGZYq414isjX0IpR8dgmP5m815KfIaeYEJRiuJkXnUycynpoWXu9jMGREZDJMs0thQFa7kIon7WMBbmlUQxbyp7Jf/UARVV6v0h8rQInmHdqbSos211ha2yuNxAaafZj7XYeNNg3msDz7cEsbE86pfjQkYgpi4Z5DZv79JICzI5+BZkc756pp7FBBEJW195dBC6HrGOnWB5LmwGF3mTqx4yZlIo0atvkFFd3zx3CIsmoeHy7+WD1V6gs7HVmBb+W56ufbKd3bdOIhrVithyaOBZUGmxRTo3xKZzsmKJDqUvV1BNjrH7icNuWN8DFjuaVdIlznFuNqr0zAWjVwBWUAZnuc65eJIdtEv4r2AH3/l0CqwzKQkJPaxgMYgi20ZzaOgGREZa67jw0UAv+x716esmkyRrAwE2WVga7fyjURC6VbiuRYFFM4ZPU1/iQbpoY4zMuoA/Y/AB7IRgBSVI31RqfuWODcGmaB4RMwhx7UhMDpA6LehE7DQnm8XaXzWW4cbP5yj2fTRq+WkcrvGgXgTt/K6LR3QYks+eGkYoty6EtBxEvQqXY4R3C4wZE8RAvYq83HS8XDi72pvr0/6kmCdQi2OH9sEhWlzA0VfKGq1/WljQEFPvWPl2eSOA/jgpti8HFBmCtQ8n9Ak0cnxJiySNdEWYfgO9etO02GkxxOqZ3KrI+jpnTlpdEqLH2fS6RRYlRXfhCYBgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The patient has amenorrhea and spotting, not menorrhagia. Bulk symptoms such as pelvic pressure or urinary frequency are not documented. The enlarged uterus and abdominal tenderness are present, but fibroids are only in the differential (vesicular mole vs fibroid degeneration), so the note does not establish fibroids as the cause. A good note would likely document pressure or bleeding symptoms if present, so the criterion is judged not met.\", [0, 1, 4, 5], \"not included\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS2aMGb4RLyA1XtQg",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1394,
+      "output_tokens": 985,
+      "output_tokens_details": {
+        "thinking_tokens": 803
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201415__NCT00277680__inc"
+}

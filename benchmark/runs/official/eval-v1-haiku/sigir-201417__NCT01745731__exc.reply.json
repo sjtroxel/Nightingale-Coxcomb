@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6ccf2c97d7e62ceec3ee2f8e88b2988f320f1e11d7ccca633e106823dd9e3547",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient has common variable immunodeficiency (CVID), which is a primary immunodeficiency rather than a hematologic malignancy or tumor. No tumor or hematologic disease is documented.\", [0], \"not excluded\"],\n  \"1\": [\"The note reports hypotension (BP 80/40) during acute illness. No history of hypertension is documented, and a good note would likely mention it if present.\", [0], \"not excluded\"],\n  \"2\": [\"No heart failure is mentioned in the note. Tachycardia and hypotension are attributed to the acute abdominal condition, not to heart failure.\", [], \"not excluded\"],\n  \"3\": [\"No ventricular arrhythmia or unstable angina is documented. The heart rate of 132 bpm is not described as an arrhythmia.\", [], \"not excluded\"],\n  \"4\": [\"No deep vein thrombosis is mentioned in the note.\", [], \"not excluded\"],\n  \"5\": [\"No hyperbaric oxygen, vasoactive agents, angiogenesis inhibitors, or COX-2 inhibitors are documented. Post-operative vasopressor use is not stated in the note.\", [], \"not excluded\"],\n  \"6\": [\"BMI is not documented. Nothing in the note suggests a BMI above 40 kg/m2.\", [], \"not excluded\"],\n  \"7\": [\"No alcohol use or alcoholism is mentioned in the note.\", [], \"not excluded\"],\n  \"8\": [\"No retinal disease or proliferative retinopathy is mentioned in the note.\", [], \"not excluded\"],\n  \"9\": [\"The patient has CVID and an acute ruptured liver abscess with shock requiring ICU care. The note does not document a prognosis of less than one year, and CVID is generally manageable with treatment. This is an acute, serious condition, but there is no evidence of a life expectancy under one year.\", [0], \"not excluded\"],\n  \"10\": [\"Sentence 5 states that the patient will comply with the trial protocol without any practical issues, which indicates no difficulty with monitoring.\", [5], \"not excluded\"],\n  \"11\": [\"No heart failure or reduced ejection fraction is mentioned in the note.\", [], \"not excluded\"],\n  \"12\": [\"No stroke or myocardial infarction is mentioned in the note.\", [], \"not excluded\"],\n  \"13\": [\"The patient is a 48-year-old male, so the criterion for pregnant women or women of childbearing potential does not apply.\", [0], \"not applicable\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS2pfKYTXn8p2Qc7S",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1686,
+      "output_tokens": 2205,
+      "output_tokens_details": {
+        "thinking_tokens": 1370
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201417__NCT01745731__exc"
+}

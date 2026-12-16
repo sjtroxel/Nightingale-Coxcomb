@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "22d16c1b78a9a2093780c8ba0f79439fbaf5a8abfd795769cd83be81e7ff2a6b",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS8gYKEAgkGAI4AUIIdGhpbmtpbmcSDI961TDPyarn2HvaHxoMyFB1d1k+lgFR8O+qIjCxUO3YP7G1BfqhOZdvGtXRZkYu+7nyjzOU2D6kFC7l0lgr0caPA5lFhZuUjXwagdUqjwaiW40dcMvVCczCoe4jfq4fvyi5HBI2o01+zihhfrU+HJDVK1sQj5/j2XszL0mwix5Rda03Nw+h6pkDMqJD64TJ/WzboWJ2mhBR/CQtvmZaBNnp08giHjImh/5+bVwJF4IvG8L6HcCiCRIQjFDulkIXedjXAGW66W/8fckr4Q40gzVSufZUSfWe2sf1P+3Un4bjx2cBBbzZIc42RgDJd5rCOGST0moQrqlN5gVbBkq9GuBapLn9J96hKJCh+Otmwya8qR79/P3vA/fIWWtc/w3iXhGH9KcBMw9RMfEQXPyoEvDzZtOuFQ7V181t74Son/imC+29vHMuzhb9oQM7WOzpLDyDOaxYR7hTSYdp0Z4DAaOlvVFbJYGAf/aFEeBhAW4Rg30SeditDEw3QiKGWUh6KT1jQ/sqwKtQcNfVU9ip5Ko/ftkbZ8zrhtf+jUq+k2lhT6tVe+Pe0P8g2qUXkyhNGeF+b8+pRYj1ZAXxy8l2dOC4k9hl/NQuIlsDhA6qe1Vu5zMHzqbNYehpwu1Hf2EsJAJFqVmSImHNbZFD3Z9Zq9fNjeEHKMz0Rjm0Jbopa6jq0XEo7wmypa51534LmL3/UwzFvH3qMHEauBTpEBGNqQckOo4Bt8zNUAGQhfuobzlz/wCPZiAb1RQe3npLphp9/YWubke0Za5PEc4wMmMY0PMrnqefPpfYltzHYlo2lndQpA9bW+t9JnY7NJ/cQkqPOLi2/g1Gox8P1UpTna2qRiQrmON5y070QoVfFAyvdbsYR1h1ho7Y1jzDPFNEXx9PkBjcwHehD+aoQLmFrOrt7DRLBygCmkKGpf8HyslxkpNXzzaim5ZgAsV8ZfOxOHK4OZgsQO8wBsonpFzSHhiMpGn1Hk+eP/47KJCD13mdOCd8q/zfL7p73yBhoplSzTyW5qYSDzpcGUsQssAVGztKX35HZR1KgK6oiXek8uZKpSb/q0QaYdUf7LDU0p205Mgs51tEnbNMQd+/wtddjlLVM7TJLJQSSh12SJ8YDTycPCTi2izvD5J9Yqab9SKp0U0YAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is described as a 51-year-old woman, which directly satisfies the female sex requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is 51 years old, which falls within the 50 to 89 year age range.\",\n    [0],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BSGTrP93xPgHsuPUR",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1621,
+      "output_tokens": 232,
+      "output_tokens_details": {
+        "thinking_tokens": 117
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201429__NCT01978834__inc"
+}

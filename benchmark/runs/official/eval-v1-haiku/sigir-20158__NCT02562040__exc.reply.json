@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8b037a1ba54d80ae9ef510f8158005a877d95cbc55aa10dddbb8cc8f252965bd",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"No mention of prior tonsillectomy or partial tonsillectomy in the note. A surgical history this relevant would likely be documented, so it is assumed absent.\", [], \"not excluded\"],\n  \"1\": [\"No mention of recurrent tonsillitis or episode history. The note describes snoring, breathing pauses, and restlessness, not infection history.\", [], \"not excluded\"],\n  \"2\": [\"No weight, height, or BMI information is provided. Severe obesity is a medically important fact that would likely be documented if present, so it is assumed absent.\", [], \"not excluded\"],\n  \"3\": [\"No height or weight percentile information is provided. Failure to thrive is not mentioned and is assumed absent.\", [], \"not excluded\"],\n  \"4\": [\"The note does not mention any severe chronic health condition that would hamper participation or confound study variables. The general category is assumed absent.\", [], \"not excluded\"],\n  \"5\": [\"The note describes sleep-disordered breathing symptoms (snoring, breathing pauses) but no cystic fibrosis, congenital heart disease, or other severe cardiopulmonary disorder.\", [], \"not excluded\"],\n  \"6\": [\"No mention of a bleeding disorder or related history in the note.\", [], \"not excluded\"],\n  \"7\": [\"No mention of sickle cell disease in the note.\", [], \"not excluded\"],\n  \"8\": [\"No mention of epilepsy or anticonvulsant use. Sentence 1 notes no history of headache or night terrors, which does not indicate epilepsy.\", [], \"not excluded\"],\n  \"9\": [\"No polysomnography (PSG) results or cardiac arrhythmia are mentioned. A significant arrhythmia on PSG would likely be documented if present, so it is assumed absent.\", [], \"not excluded\"],\n  \"10\": [\"No diagnosis of diabetes, narcolepsy, or poorly controlled asthma is documented. Excessive daytime sleepiness in sentence 2 is a symptom, not a diagnosis of narcolepsy, and is more consistent with the sleep-disordered breathing under study.\", [2], \"not excluded\"],\n  \"11\": [\"No known genetic, craniofacial, neurological, or psychiatric diagnosis is documented. Declining grades and lack of attention in sentence 2 are symptoms, not established diagnoses.\", [2], \"not excluded\"],\n  \"12\": [\"No mention of current psychotropic medication. Medication use is a relevant fact and is assumed absent if not documented.\", [], \"not excluded\"],\n  \"13\": [\"No mention of autism spectrum disorder or related diagnosis in the note.\", [], \"not excluded\"],\n  \"14\": [\"No intellectual deficit or self-contained classroom placement is mentioned. Sentence 2 describes declining grades and attention, which is not equivalent to an intellectual deficit or self-contained placement.\", [2], \"not excluded\"],\n  \"15\": [\"No history of severe developmental disability or ABAS-3 score is mentioned in the note.\", [], \"not excluded\"],\n  \"16\": [\"No mention of plans to move out of the area. This would likely be documented if present, so it is assumed absent.\", [], \"not excluded\"],\n  \"17\": [\"The note indicates the child's parents are involved in his care (sentence 2 describes the teacher contacting the parents), with no mention of foster care placement.\", [2], \"not excluded\"],\n  \"18\": [\"The note does not mention language ability. Language limitations would likely be documented if present and are assumed absent. Sentence 3 only addresses consent and protocol compliance.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS63e98VgAUgtkEUz",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1849,
+      "output_tokens": 2758,
+      "output_tokens_details": {
+        "thinking_tokens": 1553
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20158__NCT02562040__exc"
+}

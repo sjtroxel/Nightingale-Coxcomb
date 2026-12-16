@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3f21c496c1d3cc9015df8f693fadd359643c591d07c8142de9968dfd8ef9450a",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a 65-year-old adult, so the minor criterion does not apply. Pregnancy does not apply to a male patient. The note does not mention incarceration. Sentence 3 states the patient will provide informed consent, so he is not unable to consent.\",\n    [0, 3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The note describes heart failure symptoms (exertional dyspnea, orthopnea, crackles, edema, JVD) and does not mention chest pain, acute myocardial infarction, unstable angina, or cardiac biomarkers suggesting infarction. If these were present, a good note would likely mention them, so the criterion is assumed not to be true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The note does not mention chronic kidney disease, renal failure, or dialysis. Dialysis dependence is a medically important fact that a good note would likely document, so the criterion is assumed not to be true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The note does not mention nesiritide or any ED heart failure therapy. Nesiritide use is a medically important treatment fact that a good note would likely document, so the criterion is assumed not to be true.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRxc4fs2WhBCJfMYg",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1318,
+      "output_tokens": 812,
+      "output_tokens_details": {
+        "thinking_tokens": 373
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201518__NCT00534066__exc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "032a2dcd8c2c64021b2e2b4ea3233f9f3afdc1fc963b3ef9c574591208ca9cc6",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"No mention of solid organ or bone marrow transplant, inherited or acquired immunodeficiency, or chronic immunosuppressive drug use. Leukopenia and thrombocytopenia are noted, but these do not establish an immunocompromised state. A clinically important immunocompromise would likely be documented in an ER note, so it is assumed absent.\", [], \"not excluded\"], \"1\": [\"The patient is an 18-year-old male, so the premise of pregnancy does not apply.\", [0], \"not applicable\"], \"2\": [\"No mention of prior oseltamivir or any antiviral treatment in the past 6 months. Relevant prior antiviral use would likely be documented, so it is assumed absent.\", [], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BSSdD7EKsdF7cEccK",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1115,
+      "output_tokens": 769,
+      "output_tokens_details": {
+        "thinking_tokens": 521
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201523__NCT02334514__exc"
+}

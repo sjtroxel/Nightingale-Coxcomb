@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b67d398c0d8967a61ae51ac5ee711e9141ac4e01b1a1b23e726ba04ce0e8612a",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is an 18-year-old male, so the age and sex requirements are met. He has fever at presentation (sentence 0), which suggests fever within 24 hours. However, no blood smear or parasitemia result is reported, so uncomplicated P. falciparum malaria with parasitemia between 1000 and 100,000/mL is not confirmed. The travel history and fever make malaria plausible, but the note does not document a diagnosis.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"Serum glucose is not mentioned in the note. A complete blood count is reported (sentence 1), but no glucose measurement. The note does not provide enough information to judge this criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"No rapid diagnostic test result (Binax NOW ICT for P. falciparum) is reported. The note does not provide enough information to judge this criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"This criterion applies only to women of childbearing potential. The patient is male, so the criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS53xoKo7VTA22SHu",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1415,
+      "output_tokens": 1431,
+      "output_tokens_details": {
+        "thinking_tokens": 1033
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201523__NCT00084240__inc"
+}

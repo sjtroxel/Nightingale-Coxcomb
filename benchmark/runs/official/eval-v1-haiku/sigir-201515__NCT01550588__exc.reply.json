@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "07d1d2daef18d0a8c79cb35c059e0418d0c0b8c63b4a2013f428ef98a5152a35",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"Patient has cryptogenic stroke with hypertension and diabetes, which are risk factors rather than identified thromboembolic causes. TEE and MRA showed no abnormalities, so no other identifiable cause is documented.\", [0, 2], \"not excluded\"],\n  \"1\": [\"TEE found no intracardiac thrombus, tumor, valvular disease, or endocarditis. ECG shows normal sinus rhythm, so no cardiomyopathy or valve issue is documented.\", [2, 3], \"not excluded\"],\n  \"2\": [\"MRA of brain and great vessels showed no abnormalities, making significant aortic atherosclerosis or dissection unlikely. No collagen vascular disease, arteritis, vasculitis, or coagulopathy is documented.\", [2], \"not excluded\"],\n  \"3\": [\"No myocardial infarction or unstable angina diagnosis is documented. Occasional brief chest pain that resolves on its own is reported, but no acute coronary syndrome diagnosis or workup is mentioned.\", [4], \"not excluded\"],\n  \"4\": [\"Patient presented with cryptogenic stroke that was CT-negative for hemorrhage and responded to thrombolysis, consistent with a vascular neurological origin. No non-vascular cause is documented.\", [0, 1], \"not excluded\"],\n  \"5\": [\"CT was negative for brain hemorrhage and MRA showed no abnormalities, so no AVM or aneurysm is documented. No prior intracranial bleeding or uncontrolled coagulopathy is mentioned.\", [1, 2], \"not excluded\"],\n  \"6\": [\"The only neurological event is the index cryptogenic stroke, which is the qualifying event rather than a pre-existing disorder. No other neurological or intracranial disease is documented.\", [0, 1, 2], \"not excluded\"],\n  \"7\": [\"TEE showed no abnormalities, and no left ventricular aneurysm or akinesis is mentioned anywhere in the note.\", [2], \"not excluded\"],\n  \"8\": [\"Current ECG shows normal sinus rhythm and no atrial fibrillation or flutter is documented. Palpitations are reported, but no arrhythmia diagnosis is recorded.\", [3, 4], \"not excluded\"],\n  \"9\": [\"TEE and MRA showed no additional right-to-left shunt source, atrial septal defect, or fenestrated septum.\", [2], \"not excluded\"],\n  \"10\": [\"Patient underwent TEE with no abnormalities reported, so she was able to complete the examination.\", [2], \"not excluded\"],\n  \"11\": [\"No allergy, intolerance, or bleeding contraindication to aspirin or clopidogrel is documented, and there is no history of intracranial hemorrhage.\", [], \"not excluded\"],\n  \"12\": [\"Patient is a 72-year-old woman, so pregnancy or desire to become pregnant within the next year does not apply.\", [0], \"not applicable\"],\n  \"13\": [\"No underlying malignancy is mentioned in the patient note.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRyMSNS4QXkZz9Ycp",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1904,
+      "output_tokens": 3307,
+      "output_tokens_details": {
+        "thinking_tokens": 2269
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201515__NCT01550588__exc"
+}

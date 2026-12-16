@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9730c67f0d50dc1e1572975f8feafabd38db7e73ac9edc44b3847bb22a051ad0",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The note describes progressive dysphagia and weight loss but gives no tumor histology or pathology report. Histology is central to this criterion and a good note would usually document it, but it is absent, so the histology cannot be determined.\", [], \"not enough information\"],\n  \"1\": [\"The note does not mention a cancer diagnosis, staging, resectability, or metastatic workup. Weight loss alone does not establish metastatic or inoperable disease.\", [], \"not enough information\"],\n  \"2\": [\"The note contains no TNM staging, so cT1N0 or cT4b status cannot be determined from the text.\", [], \"not enough information\"],\n  \"3\": [\"The note localizes the food obstruction to the lower end of the sternum, which is consistent with an esophageal rather than gastric site. No gastric carcinoma diagnosis is mentioned, so gastric carcinoma is inferred not to be present.\", [3], \"not excluded\"],\n  \"4\": [\"The note describes a new presentation of dysphagia with a history of heavy smoking and drinking only. No prior cancer diagnosis or chemotherapy is mentioned, so prior chemotherapy is inferred to be absent.\", [], \"not excluded\"],\n  \"5\": [\"The note does not mention any cardiac history, symptoms, myocardial infarction, or coronary artery disease. Such a significant condition would likely be documented, so it is inferred to be absent.\", [], \"not excluded\"],\n  \"6\": [\"Heavy smoking is documented, but the note does not mention lung disease, respiratory symptoms, or pulmonary function tests (FEV1). Lung disease is not documented, so FEV1 <65% is inferred not to be present.\", [0], \"not excluded\"],\n  \"7\": [\"The note does not mention neuropathy, numbness, tingling, or gait problems. Peripheral neuropathy of grade >1 would likely be documented, so it is inferred to be absent.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BSA1kZG5MKHQqDCKU",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1422,
+      "output_tokens": 2452,
+      "output_tokens_details": {
+        "thinking_tokens": 1800
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201419__NCT02509286__exc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4ee8f6f2cd68abdd07a5f8209c6fc1a82d78d10568cb2809b102456622559fa7",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The note describes symptoms and exam findings consistent with hypothyroidism (cold intolerance, fatigue, constipation, hyporeflexia with delayed reflex relaxation, dry skin, slowed movement). However, it does not document an established diagnosis of hypothyroidism or any current thyroid replacement therapy. The findings suggest possible undiagnosed disease, and a patient note for a patient already diagnosed and on levothyroxine would normally mention this, so the criterion is assumed not met.\", [0, 1, 2, 3], \"not included\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS54CuDcMuy1FEyRK",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1133,
+      "output_tokens": 775,
+      "output_tokens_details": {
+        "thinking_tokens": 578
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201511__NCT01862510__inc"
+}

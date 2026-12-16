@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "bac8b2e567fa412ba2159b6c3d698ae4369f2934d09bf5dfbbc52a3da5f11495",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSlwgKEAgkGAI4AUIIdGhpbmtpbmcSDMfBroXERABcSeEFbRoM2wer+wvz80UDmQGLIjA19Cq0xM+johlFmScIBnjNCV1bfLq4UvXYKlzpIR1FNfyMep0hOhSUF8/NDHNAgzwqtAexcqgY9lySo4TWqntbMFSgeHKxZsSWqqPxzmb2ufE42i6jfRv4qO90w9zb3msg0LULUPQEqzUeamC9dpnF0ifCRl4/2lNsvYJXFQOdXxGcB0vJfQ/qa0XWoX2xfdXQ4qwejc3sOrJNOXZsy/Qp30NNjyeh/QtqfmeRB1fd7aeR+eQ2EhPCdPPwKPv72C1RVGGtK9voEcenxYHt6fCKNXphgAsFzU5dzYysX8sW9jNcj9X/iySbQ6Z21J/88spCi+SlFNnq1QE0HIBMrzQkIKzsbLllBpIMiY0nBCZsvpny0NjBf2etG8Jbosik4IA8WwCi6URpcitAC3WVM9cvFaQ8MMqRaRjFgEfIEog3FKDhNSEFlqag04QPCT0zSm9jTR4oLZzs0PVUeRCBumnt0eWbGWq121+0ssd02OepQK6NZttzR6dPfKFohvzV9AtgWjgfYIjm1BQn+Z+1L3RApES14Sznpj8cQ9mxHLlocUKMSMg3KH79A2+sV+1AOizIUdwKAqzaAaIWp0P4bs4eAKo2NOjvcPkINLO9OvddvrVMnd0dIYcAg9fjrpid9tA3WyZXzAVNRFe1T/vV4uDN3MbCydCzTiABYBPLy7xPuiG5u0h7YGJi8SsZ3caQSsw87zoat7ZckWKRX2fHrF6OHrS7NH3c1x2wMq06qeiJJZny0jGqaTJSdXIAFdDrXZ2TMcMcNeTgc6enQQ24jiJIyamOw4ILyQsmC+2xNp+6BnW4lOACP21ux4vrYhs7hKp323sds8kRvxybLHX5lFFgsnhVLyKemGFrfz4Ljonjw+JgihwVYXikdJJ/M2A5KRNpBDYQwI2uRuteEeqMa8rJ1kS0duO6R0uyhak7ck+XFxUq3nyUD2B82wz6G3tBNFIoBsZIGYAsfcRIJBXf4OXLQTsCUVTn1YAp+ZGH+Vp91KQxuNtOHW+884Tpncfo9xnYc41XgoQJqaTgRjRGwUQ91f0m1SvOwrO80bH4sKsbkaKRzpqv3k2Saadq1v0lq45ecbMdj3gbtXX383HiFmrRr4xf0QXvOUxHzz1+5E/hLTHC+WvXjyJdYveMA+TL48AxfODumqBNkQbCeQeCIYRBqXlVYd0MQMWUPUdH19yNf6LkmOcKWN6QTkRChi0ctS8LkcU3lt+CG9pxJp9qT3YT3X7wg0TQU3qpbY3+9L8EGE+DmQnxk5Al7qZA/iqOv848tipNkyR/HFymwPlVJnCnHeUMN6W3avBRMq3p2sRRhIDE02wMF6AYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The criterion applies to all patients. The note describes multiple visible neck lesions that are small, soft, and pedunculated (consistent with skin tags), with color ranging from flesh-colored to slightly hyperpigmented. These are a visible skin condition and show abnormal skin color, so the patient meets the criterion.\", [0, 1, 2, 3, 4], \"excluded\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRws67UNufoEWCwip",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1268,
+      "output_tokens": 316,
+      "output_tokens_details": {
+        "thinking_tokens": 178
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20149__NCT02615912__exc"
+}

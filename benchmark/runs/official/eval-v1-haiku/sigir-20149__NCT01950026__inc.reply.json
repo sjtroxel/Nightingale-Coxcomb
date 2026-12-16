@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a2e6793cc8abdc1e69b230a017a15e030a9723abaf409a0b015adfa13d056089",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS3wgKEAgkGAI4AUIIdGhpbmtpbmcSDAZLXl2EZwm0nzT33RoMLvx5HSDcNYB6h7RMIjAlF4b4QAHElV79jmJimwhPUMjCXTPv5tmLIzK4JVfi3ehvux7CZL3hczMFo6JvioEq/AdT41Nf5b6zUF8qjk+/2zEgjhS4xAkR9VXb8DbuU7I7WjB8a8VMpNGA30dD+wGOd9bQDpX8Jx8gapHDxwioJ5Z27cjroifmrgT1hyhF0fFft4g1OQjXPWddfmAtmluMPIqWmtjBtLCYF14BozDFMYAgPwwvi6OJakXovhr6k97yWd8sjp4C8ZhfgGLRA89pSGRc5l3JZWHrcdV2x4RM8g7ASeTtdD0ch15j/yONNlpKXzvuoTAtglmWEiDmSv8wpABwba1UUrb336RHQPUpWupU+g/0DQ+acPYl3hIMlTDpIaCLzGEFNuOOMgIo/bIJGgESl0qxXbk3cP06VFITDtcHAi6d/8yxnzIMbcn88hKChUhSxGTjlPn7CJEFh1aQ+QOJHbtiv1oHpWWH3QD47JnkQn8Idf/vuPYlR81DdYCwGMdgyA3Vql6qKuynFqEcPX1BJHf3E6o/5zfAniMubPMVV258PbNMoJV6vifjlOSXnppD0f0CLyIlE6D1jtYjbyJkOCpYAuTpSsDiySOoafR+c6c0s3cR6xTM4fnHgXqRmMlBh1UZ9Eq0IvxlAKhM6Sk7rnZl1aqb7KH917JaI/z4eu5lljCm/dTzuFSIbZ8avniBMeixZxvtFOFxBI1DVOlvNe6emM8vqxsegMwPrcPAprfEdHb2t6Vb7WgGzPGkDoQ/SmKwBhl53Tg9RlyXgxAcCR/fgW6a6aHkW/4TiB2E1+ULN+Wr+u/J79hzhJsLZKAkzTboi4ZHdrg6raqzTONG/jFSD9E3YLRYMxmBmWrhTdxCF9PRAHiE3EUDgxUNqRuf59/lx49BBWOtbYme+yijCVUwN8SWBYmCwfCMUNV6+F2jG1C3BnMfKTg6XF2LlrS/ZZ1WtIY8VOlDl7H0Mz5IVVNZ9I0572v1gwgViOg+bHhUA5VgOrDD7ofF3entnLwKtmOSUTUP5ivjI4fJd6onErqKfVVIXBiy6a+ikaMRtN5iKUwRemOxNW9DlfoBC94AV2TWuRWwV+471MIi0q72GbHfrEHw/bx6Dy2r+Unx2CgoaRvIM0p1tBggOBQ8p7B2r9kGDYE/xPAhj2aM79HCHW+sFc2IS3Tfb16Km64Wg+0redvy1nDZCJ6Js0/VTuLWx8dlLZ2nLHY1AsuIC71Tg22cAHpAK1qEqeAuqwrK/tOiN6fbFr90tpDNGBVqighpI5NBAlsaycDqfszh7WjKzqkIGjR3hSRlrwfP8zUkwgKV8d2KOZIfGi1zCnusHvtQTFvmAtw+nzXT2koxODbYnto01u+o647qaZSYqMQfDkFQ8UoobYATIg+a77SViNk4AzQjUo3NUJr7jvdSNs6UjxVJ12Yap8njfQoYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion requires belonging to the ethnic groups requested by the trial, but the patient note does not mention the patient's ethnicity or the requested groups. Ethnicity is a characteristic a good note could omit, so the criterion cannot be confirmed or excluded from the available information.\",\n    [],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS4oj36JLrHvgiBrB",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 991,
+      "output_tokens": 305,
+      "output_tokens_details": {
+        "thinking_tokens": 179
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20149__NCT01950026__inc"
+}

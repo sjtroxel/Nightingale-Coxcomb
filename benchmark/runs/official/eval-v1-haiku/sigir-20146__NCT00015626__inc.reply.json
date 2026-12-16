@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "985a7c53d1a83d6fcfb7894477a67b7b01ebc39cb3da38b05b2217dc02c4ba3a",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a 64-year-old obese female, which exceeds the age threshold of 5 years and meets the obesity criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion lists complications of insulin resistance, with 'such as' indicating non-exhaustive examples. The trial title explicitly includes type-2 diabetes among complications of insulin resistance. The patient has diabetes mellitus with persistently elevated HbA1c. The leg lesion is not described as acanthosis nigricans, and dyslipidemia, hypertension, and hyperandrogenism are not mentioned.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion applies to siblings and parents of an insulin-resistant index subject, documented by OGTT and/or IVGTT. The note does not describe the patient as a sibling or parent of any index subject, and no OGTT or IVGTT documentation of insulin resistance in a relative is mentioned.\",\n    [],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The note does not mention any family history of type II diabetes. Family history is a medically important fact that a note would typically document if present, so it is assumed not to be true.\",\n    [],\n    \"not included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS2Ky6PActNkBPv7b",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1348,
+      "output_tokens": 2526,
+      "output_tokens_details": {
+        "thinking_tokens": 2095
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20146__NCT00015626__inc"
+}

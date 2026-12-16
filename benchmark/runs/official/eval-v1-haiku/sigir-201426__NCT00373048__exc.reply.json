@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ebdc1d234363e27e90420b377305c0a515110596e82062f6c8307b439c7cdbf4",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The criterion concerns HIV stage III or IV. The patient note does not mention HIV infection, so the trial's premise (HIV-infected participant) is not met and staging does not apply.\", [], \"not applicable\"],\n  \"1\": [\"The note describes healthy travelers with up-to-date vaccines. It mentions no cardiac, renal, hepatic, malnutrition, or TB conditions. Such conditions would likely be documented if present, so the criterion is assumed not to be true.\", [], \"not excluded\"],\n  \"2\": [\"The note describes a temporary group trip to the Amazon region in Brazil. It does not mention intent to relocate out of the Luanshya, Zambia study catchment area.\", [0], \"not excluded\"],\n  \"3\": [\"The note does not mention any allergy to mefloquine or related drugs, or to sulfa drugs, so the criterion is assumed not to be true.\", [], \"not excluded\"],\n  \"4\": [\"Sentence 2 states that three of the women are in different stages of pregnancy. This is an obvious pregnancy, which meets the exclusion criterion.\", [2], \"excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS7nDmxayp2hHEKxs",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1222,
+      "output_tokens": 1377,
+      "output_tokens_details": {
+        "thinking_tokens": 993
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201426__NCT00373048__exc"
+}

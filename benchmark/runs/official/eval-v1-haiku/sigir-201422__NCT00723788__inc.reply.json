@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ac8f20ceae9adab0c4b7e31b4ad3c0cf1bc76aa2383a5218e2b91eee187fcf13",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS9AcKEAgkGAI4AUIIdGhpbmtpbmcSDJvGRY9S6N10rQKpXBoMp+QMthQXl+oirkCJIjD4t/yH7uS62JNvUopBKm65dfxFt5MHJu5AfArx749hL8Nomy3q1C3sb/daqFF7MGgqkQfjVbpV3x7jFTnL8rJGBbL79KxwAfLowNVu1Vrh4RDmEnCJfuQbriJWZ4wBoyxIqCe4PE9qI3M/e7FZ7yL8gjGsIExI10o1CkBbLWBqcUFcOpBtXaCJNKBUwSVhnLwYtH5RMcQESIsPSw8Jo7p/LhXd4G2mvanaJxWXqrNo7CY0UJoDTnS8DeUzuiZ4xNQM5+53LNXVktmMJ4/nydRzbH25u+PYmYDQDn1sGmsZs917ZeRq+5HoIg4h1GdNz4euSp0JTQHGmirHlEWDw4o4m76ZsVOgpuBOppeYu1f2yWnhj/zE14ffGv4l/Lh/41XMUzLkYYnvyIQT6/zcRpsgov1m24HbXmoiG3lAD9mmUJp3eL++ZY07y97JUO/nL67gLiTs945taoQVVVsXBwLbfRwPVshrkuCVTrmWjY1N9lzel4wiUP2moj62HpIVpcxJbT6tdJwq81f5iIDC0jN4sQHafrdvJJCXGMTF5wSx2bAVeQ0eGi8V0QCCgDq3gv/U7pOkbiAW6ElqOYp7Z6Jw2zl0KlKPe+DnVMva0MQrMjDrUXylnFVAPxq6nX9JV6V/73RjdRI8YsqXpdlH2w7DV0t7XxiBth4IUGtzLybRo8zgQfU6AujXk29J7fBIuF2mZZtBXYVNFPMRjJM+WUqwpzR2wb6zK0BevSgobUd9D8+P70v8XFbmHvfvQFAq8UMjzZ8MhpktLAp8ZZVpXl5XEOMuHL6QbTk7LID3hxXnh7AYXeSitjjg7I0dN7USf9JUAZ6TItl4TC2fpmJ3Ah2qFeDe5EFRet59/kGN/kkk+W3QSr2bGTg32gMbd12j6cb63YkbMa9JwD8R3TJV+WYYQIEkQf4gcifhCKmzygNGFyUIFBGgNDRAnisoPlGn0WK44i71etkClzE8+d61Q7rp5s8ZWw7/6uqqdtsQf+oxNMWiNaGPNxmK3o4KCMvzKs9H886huAfmQ/HmqJdtNyLB8GCjbivgdygv8QT9FcsyiLaTw5kOXb+rGtK5U3ADUtWxWjpChCkjynWWqw63BrtCI/EDxvkB/Zqx/RX5+HaY2IWr7s4tWHbmf6TQsC+94u9hSpG0G+3JAcN+Om4xh5Q0zeIEZpNr9nr/aKH6nUHTPd0AxuespLyw4eqMIEOe4IoxwLiWyhN5Ks/Bc4yQCF91F2wTo2CyK+40Grf1Zy+oT2uZIUrUGtehuzfJjzg8oKRf14hIGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The patient is 15 years old, within the 8-18 range. She presented to the ER with abdominal pain, and an abdominal ultrasound was performed. Her localized RLQ rebound tenderness and the ultrasound finding of an edematous appendix support suspected appendicitis. All components of the criterion are met.\", [0, 4, 5], \"included\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS1LQaxGLwaWFt9Mn",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1126,
+      "output_tokens": 284,
+      "output_tokens_details": {
+        "thinking_tokens": 155
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201422__NCT00723788__inc"
+}

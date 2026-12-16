@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a575e59f52404d209cef73a2203d9cbe249af28a6d5b3bcd9f1ab89f0f4a64bf",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient is not documented as having a diagnosis of shock or ARDS. Hypotension (80/60), tachycardia, and tachypnea suggest possible shock, but the note does not state a diagnosis and gives no respiratory data for ARDS. Eligibility cannot be determined from the note.\", [2, 3], \"not enough information\"],\n  \"1\": [\"This is a header stating that shock requires four criteria (items 2 to 5). Whether the patient meets the overall shock definition depends on those sub-criteria, and the note does not establish all of them.\", [2, 3], \"not enough information\"],\n  \"2\": [\"The patient is tachycardic on examination, which satisfies a heart rate of at least 90/min.\", [2], \"included\"],\n  \"3\": [\"The patient is described as tachypneic, consistent with a respiratory rate of at least 20/min. The note does not give an exact respiratory rate, but tachypnea on examination supports this criterion.\", [2], \"included\"],\n  \"4\": [\"The criterion requires vasopressor use to maintain SBP of at least 90 mmHg. The patient's BP is 80/60, which is below 90 mmHg, and the note does not mention any vasopressor, dopamine, or dobutamine use.\", [3], \"not included\"],\n  \"5\": [\"The criterion requires at least one of urine output below 0.5 mL/kg/h, neurologic dysfunction (confusion, psychosis, or GCS ≤ 6), or elevated lactate. The note mentions pallor and discomfort, which are not among these signs. Urine output, mental status, and lactate are not documented, so the criterion is not met based on available information.\", [2, 3], \"not included\"],\n  \"6\": [\"This is a header for ARDS criteria. The note contains no respiratory failure data, imaging, or ventilation details that would establish ARDS.\", [], \"not included\"],\n  \"7\": [\"The PaO2/FiO2 ratio is not reported in the note. A ratio of 200 mmHg or lower would be a medically important finding for ARDS, so its absence suggests the criterion is not met.\", [], \"not included\"],\n  \"8\": [\"The note does not mention chest imaging, bilateral infiltrates, or edema on chest radiograph.\", [], \"not included\"],\n  \"9\": [\"The note does not mention positive pressure ventilation, and the patient is not documented as requiring it. The requirement for positive pressure ventilation is therefore not met.\", [], \"not included\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRyM9tNAw5ekbnTbP",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1598,
+      "output_tokens": 2760,
+      "output_tokens_details": {
+        "thinking_tokens": 1940
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201411__NCT01526382__inc"
+}

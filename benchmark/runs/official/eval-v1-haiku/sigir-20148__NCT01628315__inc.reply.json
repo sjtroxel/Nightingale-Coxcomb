@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1568f84d38d5a4772ffeb288c17c6cd4f6b92be193e6e8afacdddaeaaf1223f3",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a 62-year-old man with progressive memory loss, myoclonic-type jerking, periodic sharp waves on EEG, and cortical biopsy showing diffuse vacuolar change with astrocytosis and no inflammation. This picture suggests a neurodegenerative or prion-type disease, not relapsing-remitting multiple sclerosis. Nothing in the note indicates enrollment in the MS ASA study, and a patient with this presentation would not plausibly be in that trial, so the criterion is judged not met.\",\n    [0, 2, 4],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The note states that neuroimaging studies showed moderately advanced cerebral atrophy, but it does not specify the modality or the magnet strength. A good note could omit the field strength even if MRI were performed at 1.5 T, so the criterion cannot be confirmed or excluded from the available information.\",\n    [3],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS8mpMpnYrgzxUjoq",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1312,
+      "output_tokens": 1358,
+      "output_tokens_details": {
+        "thinking_tokens": 1022
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20148__NCT01628315__inc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ccbf2bc461de03de4f1e7014d4871aad617ab638c972aaa802fc0c21077d5e2f",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSiAkKEAgkGAI4AUIIdGhpbmtpbmcSDCW45qK/WHGkaBp8+hoMqK+6rtNtLd5ap9TjIjCk/DSrVv2GIojOQ18pwOwoPfDgjngQOTk+LCRy8Nzk9TVNWX4z9aQbWw2HBeMEzqwqpQhJv30xY5sqStPBwAnVq9SYOvpjZijAXE0ouU2Pdq3oSoZto9fsCr3ASozS8Q0uKLkw+M8bqn1m59MlTGfRZyIUuUlZd7fhLoeuFP09iQ87l4hhuYqaOyaP+LVqzrQ0DZKSHuTOCQlTjZoG+A703PLfIDQ1X/SsKOgU4uwlEYkE29ULMgKZ69M6YU+AsqBIaAzuTt637T9rgK28RYAhZtcXTGmCiUiT1qcacLX42UcJL4MXnR5eCO3OB9ATqA2areEp2RIF8CVsj1alH/YNTAvV30lI9l0ggoLMm+iWlzNTD+FBr8a6aWK5sQfnSGxwha7oTJvvyTa6Zvp+yUAkQSS5BFQ3D2Njv/ZV4RAqbi50L9tGsrl4O73vKvwbz2BsfHq5FKLFSKFFa/Bj4egcyvnsnM1LRti0jCcKpwcr1wM0cgD4oNbMbKwCsXtnNSihlTcmxggStVhOFXCKKLlSKrCWh9KPB2SaE+q/IDLRWqupzeZpzJm/zMGY16n0bdySzA91KKbbyPvVdAJPd1MmQsGjD++BcZynm090wMsxPmUtE6cGwFgIOqC/3wj7kpoYVwXvprv4RVKWQYEbcnVB2E8b+4bPc5ZAUtrPapCpJhKjPFfpQ7NpM8eUbZbveXUsQO3E2D3YiWs7LFxLhYlqs6fDFJU0J9kHosTfxLkFqAAjkqrXkZic1H04IK+OHaWZ4y9JuJpjp9is4bKeaSl2v43cpbaGENDXkkfoIq/TrBcRgY96FAIDrgOdctMi/pdYQJkiGZVweYODl0qnucCsiFoHsf2RU/uZ1wqWkxq39gXHYcr6IDXePsD9vLEZI+TMJPIXoO5S4KVnTUPZOnPt52dWxuDHQmxWthm7hHJAGDLrMvSqttvfrzx7K45NyIBMPICtR5teQ2lVWDYox/BEKnaGuF/iLIKwRM3HKezakww4RWfNuI+UssShMA2ofRb2An4KcuKkvTLhO/rVvY6d75NR0a3b6b2bVMtZcFrfdjmyRQlZpTaZUvR8YxgnjuvmtBkHCobOCVDBBNKndJrZFzZmpZIo3SqHAlqv4gILglnx/QId5ncmbKR5GZnCOmkjOISWDyQnHRCUVM6p0vtcFx0NI1/P/NwDNW9mF3TkRhPuRtJd3jcQArxf7rvKIVfJNkxJ9WUf5dUiwYmhMYQ3UcqXidfNrMzIG8C37ygqnLXJ7jJtRCLBUiFn2s0dHEqeWRbafaUBruL7cJK8I8DMXF3oHbh0orL4Atm9BQOSrHawPGxDMLkGdehydHAIy6GKycDT/JMIqs991r8QT3SThGFDH4zGRX9lVMvFGCDWIVA2qQRAb6+SxrSwqJOVi5JhqwRyOmnhlM8mt8q6eoMYuPVv4RQRyx+8mbM5R69VBSkDSZn21AgY9PQolMKfo1h4TlwjR1kMYxgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion applies to any patient in the trial population. The note states that the patient was seen in the emergency room (sentence 1) and then developed symptoms the following day (sentence 2) and had a physical examination (sentence 3). This shows the patient was alive and present at the hospital, so he did not die before admission.\",\n    [0, 1, 2, 3],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BSFxkYZoiaA4Stgpi",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1044,
+      "output_tokens": 334,
+      "output_tokens_details": {
+        "thinking_tokens": 191
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201512__NCT02418169__exc"
+}

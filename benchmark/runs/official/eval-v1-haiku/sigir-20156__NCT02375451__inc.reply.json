@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "32aa4dfff0b5a04e5560255136788531e3b042c650e8ed6d6a72b028de568e2d",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The note describes a 46-year-old woman presenting with a 9-month history of hyperthyroid-like symptoms (weight loss, sweating, tachycardia, exophthalmia) and no mention of any prior radioiodine therapy. A good note would document prior radioiodine treatment, so the criterion is assumed not to be met.\",\n    [0, 2],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The note describes a new presentation of hyperthyroid signs and symptoms with no mention of any prior radioiodine therapy. A good note would document previous radioiodine treatment, so the patient is assumed to have never received it and to meet this negative control criterion.\",\n    [0, 2],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BSDjVtfMbkELvaTD3",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1145,
+      "output_tokens": 892,
+      "output_tokens_details": {
+        "thinking_tokens": 638
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20156__NCT02375451__inc"
+}

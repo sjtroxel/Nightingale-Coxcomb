@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b10504a7a9a02c4fa631636d97d3935e5e9a86645767f0b1ecc0d8a3b85d66de",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS/hMKEAgkGAI4AUIIdGhpbmtpbmcSDDd/lkuD4IA4L4jV2hoM4RTcAfsA2hZsHsw0IjDcxDnb/+JEzFadMtkcIpWk32BVmktyqCfa16Qsb8uHnlP/Jx/PF7+XYXYwYUarjOkqmxOu0esbwge2zvJFuR27r3YDdnLl+kfci6iwkOmsQ8kv25+9U3zLc1ysgKQR3bYgDqGdwlpV2amdN6nrKJCSJsZ5zJxL1mpHYf0L3MjVIKop+eY5NevdmJJhP5n0eA1c9w490PXFkqshqN/8z2qT7LXOYdqnQhJUOxivi9TprQdk1FMk+xv8nG5nClUnwes4rlUKRyufEfsMEwz3u/31w5BGx2g5cmFa0YGV/HAtX4GhTYs6bUD7W8TiX0fkrtdDV6guJ7urvSLr6Mo1gj8Pu8di0dBVbaCugCxvBwvSemKB/vt3PzZ0YvYlIG/sUHJhfRampaJoujVGrKYkw6MFzTK3bDtUPXUbiInmFeVG5g6+oY+e6S7LAK+pxggm1QDW05EDASazdczgMAJEhBPzSiAIybRtD9Zp6lFYB6G2nfvzD1oY5CzEXSBSNXUda5vCUl09aOMwEuD0ZCwdUZ9GmrLBj1v/81a+uaTCNZN8TOMKvEgmUrOwNAB33fqY/ZSMWX4q6NzyMUAfkXRO0ar09XSVRTi3bgDgqIMaLwRFc55ri3pOlNMb2oCnIExZtOHzXHjrL3GI8Eegs4ZuiRmHNaxdkGn+oizkTfil08mrJNeY6V2pjO8R5IJK3o99BQVAT6UJLwRba+65BfDIMtxJYsSejy8LvAaXQOaG5QGkaK7qOJ+dGBTCWlQ3NJwUpCPGUEgGHPscB1/T3+GS08/wKkLxF+I4dm5yFF+Bn9wNYF9l6bI3wHBoyHUG3L1UB6fZxc2Tl/dnPUmiLiNTTOP4m0IEvt7WVgwvx0n0C3SG5gLsQlH6yAm23le1MORXzOgc/o1qE6mQDYPMwG/AVTsBFaUmv3CoZyTFr1lV38l5WEvGLEGk+5EntnErQW9J+/5qVTLZr+7k6xcHTVTJs9pEREwVcoxdOTLMVMbD5hpv4Ot4cLrQwOdGCL/ap4/PO+QpqhkdRTKs7RyuDfqJe0Y6U0bkBBmjXKW8sb/cMksXj6BwBRYiXTl4DH64CrJ3K8uPW6tKGOjHhPIAJNgzLITsntl1CfzwcY1NrC+lwMmWcPaiYFZ0W63lkVr7Kb4IvXoQQuNYTAJh6boiF7RrMLgraOOi3QTXkwGglMxxCgBgZ8BZSC/BWrGfmQ2IBUl0mz4H0ECEy7V+vSsFium6hKehgaT6xfNMKJRYeDedqxN2SFqi/bh9dNbz0mDEAMnFuNDQE6GX8X0C/hRLiJP7ou+PkGNaBl5Z6/OFRAlGwn30SawkLp6wb1nUSBiC4hwt/w9zI0CPpG80bp7Uc4rg/gc/1JYunXFpW2dnQqt1NZD5J5YGOjfr272dA/ej5z8CyuaRO4LsCfUpC+m5a8+BGFFNN+Alt3QMNhhOfka7ppZ6s2OhY4xfHf1UQCxujSkdLwlbXqERV49Z1uRihcgNrqgv7ks9nQdBe6B0cFGAT+2jI7eSlTyV6icKyv00fMrCA4YaJzyBqg5O6XXH5+ApCWmrZJTRbCqlW2MHu4M3CoizMozxmU6wGaN6hdESZtvwBqugVUWOtMHXj8s7dQVX3K8hl0eK+1s6l9RUEuyImvj8ngXC8cIOYRDNS4P4bIxN/R7pcS1js7iTJZawzVg+aCmxxAar5QkyJF6I1mdEiwU1Lxp8teihQrvPILUQUIinSqX9e+781NU4b9fke/5EWPyXK9Is4pB98fJzmEP2yf9F5IuHw/RX5EJyPaEGlwa8JmmIps5rR95smw8TDd3iuFMo+q4d51/f9PwB7w6h5QlEOUpshx7Xem1HKOR6QgzxVkXxB1syd0VFve1sO9YhZcuc37ZGFX1+PkB5sjNztOlB0u/zHuwb1ogcPUCHBuZ0lp4AQbuxoLgg0gzhTi9AmyooIUrGdhx4aM9PnyTnWbeYhNRneNd853w48ICPltw+aSixUHNdFK4zUIb5/Gy3SmUvXPowjjw8R/W9UrOCy5PvO2J6uo0uUPb7bdADHPL23PW5ZVp7pjpAUazD2KpqTdF+TEu7QVsquBckNmB/HglAZzZL10jTBjgAqkQf/8aLs3m7J3Xx3h2hJ1uRCfFlFs51BiJZ7gcV6MbG6a1kHmlAIlfaiBVXO23jGGBU9NRZvd6WwLagpQa/friZlcJEAmcR/dg2TAOZ/oliwrUeVWUq/29ZW3jQwBPxLfbVww2osGwtaa6HX7kvcUf13IIisamdqsvHtsB/TW9atgJ8AtwkCc7ZgTbLr93+6SZABZiG/HCUMcLZb15sM31lwLoQG/Elq/drQ7yNXE0ayth6uOOsAAMsoh0X/Z0tWAbLuUOCiNRbu51+rq2Wj1qBOgSTC7D8W+DyYTyNXMcKyrNZi9O/RMLPPV0S3ZLX0SlCcQeo2h1EYF9tDXN6UlS4xtVd/K5y2OM5huNl58A9bbLXUYNeimiawmKu0Kj9HBFKZZKjQnexDMnZ31QC3ZhCbMTMk8HTXI8y5EhmyNAzfXzeNm3YQz3o690Exca6VjoB/I3iM4MJK+8D4OOq47u7bmA97R4I7wcS+FeQJU5pN993agr/zJrBSgfp2+iS40wMzlnEtMT3Isuj7nV9bGzYdSDDmQsd0gTfWDpw8ABieXz9QzHBMQ1Yc0S9KEQU6Sb9Xk7AAqyfG3sh5LDBIX1W30cFd/aHGJC15o6jqBzpbAF7Nav0XhmKAgb2CrZW4jiSbHgGnwSImL2Yac2ijlU6nKXs840+GLFCuoH0eacHFghQaM+be/sGnntZ3VWSSfynqT4eR4/xkcKzGBN0HSIhlAB4xkqtpnXfUnJO8vM9KxpTqugWrPGFURq/NEKEd0LnjfSaiDLsVLRJMllYi2XdfBo/1zG0D4cGU3sPpJuX4jgQscztH0oNeQlzGjHh/vOFghfrtK49Z1QnLB3R7MKEFo9mDZJXLPODx61St7VEcZfLyNceRHcacap6sZ7KMx1H0ArdRjc0k+WHuQxyvGei0Bk6NrsaLXF9b7kpYAdlLSP32I7XvuGljcBvrrK76SEOc4yEPiO64x4xinUkpnMMDAWqNWujLVjxIlL5ts4829bxMZaQkYZEx7AbUXQbtFEg3s4Dc10cMnIBduV3KJ8gRXNV7rgV/eAteBzJtPOwSOLZdDxQ6RiViZ3INkHZH5FGla40zNInbwFdikI2IJdfMU8qV7RZRy2uY7Ii0D2gzt+5y3TT4pcz3YzkMYH+vLHi3KxKQmnRU52R2MD7fMHIME1VZUz2sa1rQ/BnoaF6kY/3yUAxZHHrPhSQKmrBkMfY34hwFikLicSqDSpChOY6BShX5hgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"No mention of any drug allergy in the note. A good clinical note would typically document allergies, so the absence is treated as the criterion not being true.\", [], \"not excluded\"], \"1\": [\"Patient is a 15-year-old with localized appendicitis and no signs of imminent death. Life expectancy under 72 hours is not plausible.\", [], \"not excluded\"], \"2\": [\"No vital signs, labs, or physiologic scoring data are provided. The described presentation (localized appendicitis, no documented instability) is not consistent with an APACHE II score above 25.\", [4, 5], \"not excluded\"], \"3\": [\"No white blood cell count or neutropenia is mentioned. A note would typically report a neutropenia diagnosis, so the criterion is assumed not true.\", [], \"not excluded\"], \"4\": [\"HIV status is not mentioned anywhere in the note. Assumed not true.\", [], \"not excluded\"], \"5\": [\"No platelet count or bleeding disorder is mentioned. Assumed not true.\", [], \"not excluded\"], \"6\": [\"No albumin level or malnutrition diagnosis is documented. Reduced appetite since yesterday is a short-term symptom and does not establish malnutrition.\", [2], \"not excluded\"], \"7\": [\"No psychiatric or sedative-requiring condition and no major tranquilizer use is mentioned. Assumed not true.\", [], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS82XAVWrzrM7eSKe",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1351,
+      "output_tokens": 1202,
+      "output_tokens_details": {
+        "thinking_tokens": 733
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201422__NCT00236912__exc"
+}

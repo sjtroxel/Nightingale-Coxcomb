@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "30781a98fc1055629a8af0e1226ec2c3262babfbc3967c06343e92bb9f738d9a",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion requires immune deficiency with early bone marrow failure (BMF) in childhood. The patient has CVID, an immune deficiency, but is a 48-year-old adult. The note does not mention bone marrow failure or any childhood onset, so the childhood-onset BMF requirement is not met.\",\n    [0],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires Common Variable Immunodeficiency (CVID). The note directly states a history of CVID.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires a genetic patient, meaning a documented genetic defect or diagnosis, such as a DNA repair gene defect. The note mentions CVID but no genetic testing, genetic mutation, or genetic diagnosis. A medically important fact like a known genetic diagnosis would normally be documented, so it is assumed not to be true.\",\n    [],\n    \"not included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS1aVr4zwpB9YLPaS",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1585,
+      "output_tokens": 1015,
+      "output_tokens_details": {
+        "thinking_tokens": 686
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201417__NCT02556359__inc"
+}

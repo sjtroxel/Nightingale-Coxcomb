@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8b9686535199cb2e1fbf9d724cf78bcd7c6127573dc069355ff21fa1f1adc6c3",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS3A4KEAgkGAI4AUIIdGhpbmtpbmcSDLzGsol8QDMKSFXvcRoM+X3SSTCmITvCPaWLIjC/mQM7pZKcsx5WeWD32P4rAjkNsPLLTiLmLEob+1pfWQWL2B4N1tKP1Y2YZnOhYsAq+Q0zGbaQNmAaIOzvPCe28m0InHKOj+YO5S0fvuZ6tfz6WR8mgO5z0OjETdtI+K0OgGfkYGLGTKOXygIbmR5iIE2e8rEk8CBwj1ccjwIQg6qdQcQgdwYtxeyvhx6/312gFMY0BbYf0G+UjwIChStXMdBNbGOEY6MY/E72AihocMfxZjUol/g+tNuBa3W4dyPIeAgjDNXkJRtOukZ2vhUibC3kcEhRUwI1j/H+Qu8xWTWBlisMdfAPmISDzHr/lsz7jvPhikMwJxFRp2J2hKSyu5SfQsoMAGFgOrSvvsmDnnUqkSHOldkqdfYFHXbbueKaW8VEsr+XN+Wlq2lCddVc6e+uNwQ+FGudu557BYloOhYzFTOzXF+gL3rqdHB7KPLHS8le/fnw2mEY3z5vVefGr8kuK7qBNQsRSx5Nz9EhK0j2WkGikzLD0qsF93gU4wAxya1XIifY+E6tD7w4R3wgSePg8puIaPMG0C17CJOIDKc3RWz5gL7yGw4alSzq62b+TQEInBu0NKtunAWSlphnFb3L2OpF6SYc04oX10QMYmLB9fev4tftZCjxmIoujlndX0VX1qItnOgP/6sOVh1LBLJR5h/mQ0Zk5Hxoe260Bavne4fikIGuqyNWQDK/2sAMPAxob43OX/U9C5nbXG1nAKPWEt0P/cXezvqOJt9rso+i6a0j0dqArDSWEQKz6jIBZQfTVJgjEdZKwIgLA8YzzFRSSIhjkoC3uW2INY9EYTthrsT6VATtRMELg5/vrYKjDhAOrUTzzA8/NQvamY/kRTG4sGO6lvbmd+IXGWRtZZtXXhpIl+2iW1L5GnmxObLLpNJD9hak3Ae9nhcI/jyZghzeTJQC/vpRJfabzJrElU+8GzclA01DiyQEZ7TPhGhR05FQI9hpyZGZw/O0N9CRZ4quHrdVNtDie5GBiL02tIY+xDJwJp0oU/RE5Ku4T8neNXEuITiruB/zW/3krLu/xVtnKgyfko+0/MXdNOfaoaU7pN+bUZvzmt6jqe5BU5nWHw24jVU6Ld5weTgc63VLouNm+1tHh6doN2wscwNp90newYIZFRRjniz+1LTKv64fUL+7CgiHxdqQSkEl8b9KoyVU9NYjW/jgrnWTA96oCL11LqqU1h6o6tNpWMoW4F1yCCwIkDx4cW9ki1IkgH+os8TGdIEdcA03uxiV4eVPu7uu+d5roMEGMhe5O85wrLWpQn6Rb0g21KtMI3li3xIPZMOPM9uiYO9l4IY5DqxwSIBrNFYuyrzz3dPJ5B+B+l7Bt1Hw8tFEQA2ne/mN1bBd8gaMum7raupsbqFGEQauVZoFt9t8qqzsR05mxKVZl2u3pM46wBB5Kw4tyox44GFOEOL48ijnfZ4KAq8p+cfU9h9ZeW894sQ+BweVfJaFChJHzM+CejgFBaRKHSie/yqIByORC0EjJBY67M1ElDE5qVg8dbKtor8gRCYTy9bWQYdzMQ+CD3kYlwzsWaz2xBEZM/W1uMCYF5RlhNuVjgpixe9Tt6Bc7+fyg2WSR34riaFOhWCuE0QYX0XrFQVd/hsp9Zf1R2XOU+Bw1Qj+jYC9xOcxs3LZz3RIrxQluse3/8c+xE3CBzOP4SgeLsG2E4MUmk4A847n18evAt4x7jGlaAWasGLJVjz8q1npV4fWntWTovN6LIxu0bkORVvvF5TijlX3WY0DnDooenVi5M2M3kN1DtxKTFlKinLVgLuF0gkh5jHMf8ts/TVm5n/MhO+L7u+397jK23K8hzKSpIsQWvLd57AVoopXbJVTuOrJkjbtzzmghn5Fk1NYrf5XQLKpMpi17K5O7nKVWo4JkgxI7EYog0tyPbCFwxsQDSEIrF3mwOOKISHpPbp03J+7/6vB16n4iz9LtCxCnB5zfs6KYMetGnswX3Z1gtNYdyjLl1OtEtU9zcSakRKuDbpdX7kxvS7MJE0XFUqOXxRbMLEJNyc1DoI3SmA4lCTLkw8/uI5Mbr22bsjht0AqsNsnXp0nh5V0cDex22hGAI7rSdnVih34teFpjqb1CZ8B3WOM+t90dso0TCkLQM8t0BZ9Ks+uFgBQ7a11LUVJPMx81vu/qWrfHALC/Q4Ie5+QNz5dzTbrHMXIUEqXiYgnvEoEl75R6aAnmD9G7FhMcUEYTPAWPR8VGSJ0Ro9NnT+RyT0dFzDRw6zbTIypchOjOcvPQOZol9Dt26nRH0HL6PjrPIkRGuyBUPBmIlp1j0EB5bIEYI6ssbmtlWifgJsXNsKzEUpK62+PBYv03HxntktGPAJ/LxFakEGiwsCniwL2GgPbJYfrTI4kpTOTLjK34LJ/PoD1IMQxYTKFVQ0Ei/zBthTO0FcThkk7JOcmByDDXpxqWzdIb/Ubs4RmsABFCLUYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"Moribund means the patient is dying imminently. The note reports hypotension (80/60), tachycardia, tachypnea, pallor, and moderate discomfort, which are concerning but do not describe imminent death. A good note would document moribund status if present, so the criterion is assumed not to apply.\",\n    [2, 3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion concerns a signed do-not-resuscitate order. The note does not mention any DNR order or advance directive, and a good note would document one given the acute presentation with hypotension. The criterion is assumed not to be true.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BSBkAGG13LC7UN7SZ",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1207,
+      "output_tokens": 688,
+      "output_tokens_details": {
+        "thinking_tokens": 457
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201411__NCT01526382__exc"
+}

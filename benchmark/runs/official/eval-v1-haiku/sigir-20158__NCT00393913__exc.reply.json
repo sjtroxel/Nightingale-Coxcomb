@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "787ad27524f0aaf36756ec648ee07dc26002be78a0785f1e790ba0cccf3f1e05",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"Symptoms (snoring, breathing pauses, nighttime restlessness and awakenings) are consistent with OSA. The note does not mention a suspected alternative sleep disorder such as periodic leg movements, narcolepsy, insomnia, central apnea, or hypoventilation. The absence of night terrors is noted, which argues against a parasomnia.\", [0, 1], \"not excluded\"],\n  \"1\": [\"No medically unstable conditions such as heart attack or congestive heart failure are mentioned. If present, they would likely be documented, so this criterion is assumed not to be true.\", [], \"not excluded\"],\n  \"2\": [\"No psychotropic or sedating medications are mentioned in the note, so this criterion is assumed not to be true.\", [], \"not excluded\"],\n  \"3\": [\"The patient is a 10-year-old child. No recreational drug use or alcohol abuse is mentioned, so this criterion is assumed not to be true.\", [], \"not excluded\"],\n  \"4\": [\"The patient is a 10-year-old boy, so the pregnancy criterion does not apply.\", [], \"not applicable\"],\n  \"5\": [\"The patient is expected to provide informed consent and comply with the protocol, which implies verbal communication and comprehension. No inability to communicate, write, or read is mentioned.\", [3], \"not excluded\"],\n  \"6\": [\"No visual, hearing, or cognitive impairment is documented. The teacher's concerns about declining grades and lack of attention are attributed to excessive daytime sleepiness rather than a diagnosed cognitive impairment. A diagnosed impairment would likely be mentioned, so this criterion is assumed not to be true.\", [2], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRxrPEPCbAfZxYTZq",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1423,
+      "output_tokens": 1560,
+      "output_tokens_details": {
+        "thinking_tokens": 984
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20158__NCT00393913__exc"
+}

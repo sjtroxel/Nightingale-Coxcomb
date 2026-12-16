@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "86d267e5aaa35ab3bf8a58d839e12f25fb3eeb29646d5517cc2ebfb3da7008f2",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The note does not mention any allergy to chlorhexidine gluconate or any other drug. A known CHG allergy is a medically important fact that a good note would record, so it is assumed absent.\", [], \"not excluded\"],\n  \"1\": [\"The patient has multiple injuries, including extremity fractures and abdominal trauma, so the criterion applies. However, an AIS score of 6 denotes a maximal, typically non-survivable injury. The patient is awake, alert, and hemodynamically stable, which argues strongly against this. No AIS score is documented, but such an injury would be unlikely to go unmentioned, so it is assumed absent.\", [1, 2, 3], \"not excluded\"],\n  \"2\": [\"The criterion applies to any patient. An ASA score of 5 denotes a moribund patient not expected to survive without surgery. The patient is fully awake and alert with a normal blood pressure and pulse, which is inconsistent with ASA 5. No ASA score is documented, but the clinical picture does not suggest this class.\", [2, 3], \"not excluded\"],\n  \"3\": [\"The criterion applies to a 32-year-old woman. The note does not mention pregnancy or breastfeeding. Both are medically important facts that a good trauma note would document, so they are assumed absent.\", [], \"not excluded\"],\n  \"4\": [\"The criterion applies to patients undergoing laparotomy. Damage control laparotomy is reserved for physiologically unstable patients. The patient's blood pressure (134/74) and pulse (87/min) are stable and she is fully alert, which argues against a damage control approach. The operative plan is not documented, but the stable vitals make this unlikely.\", [3], \"not excluded\"],\n  \"5\": [\"The criterion applies to patients with a pre-OR incision. The note describes the ER exam and mentions no incision, trauma-bay procedure, or thoracotomy. Such a procedure would be important to document, so it is assumed absent.\", [], \"not excluded\"],\n  \"6\": [\"The criterion applies to any patient. The note states that the patient will consent to and comply with the trial protocol but does not mention enrollment in any other interventional randomized trial. Current enrollment in such a trial would be documented, so it is assumed absent.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS2L2WxFxFL25M8jJ",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1370,
+      "output_tokens": 2214,
+      "output_tokens_details": {
+        "thinking_tokens": 1453
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201420__NCT02255487__exc"
+}

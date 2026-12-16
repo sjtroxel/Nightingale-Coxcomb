@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "fdaea7bc21c2233d965137b10c3a08354e52da4a4560d3186c87838ede86d8f2",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion concerns whether the specimen's integrity was compromised by storage or handling conditions. The note does not mention specimen storage or handling. Sentence 2 reports Pap results, which suggests the sample was processed, but that does not establish that its storage conditions were acceptable. A good clinical note would plausibly omit specimen storage details, so the criterion cannot be ruled out from the available information.\",\n    [2],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRy6ewLRF7kCyHwe9",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1009,
+      "output_tokens": 745,
+      "output_tokens_details": {
+        "thinking_tokens": 580
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201517__NCT01446198__exc"
+}

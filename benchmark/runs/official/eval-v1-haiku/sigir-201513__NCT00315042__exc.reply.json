@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a00e37e3df5af1d62b52e221fedfdc1f4114445b9e40a16950d2b20765f29849",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSwiIKEAgkGAI4AUIIdGhpbmtpbmcSDAEXioFAFcFLzoS0bRoMQ85fnl2GYoJ1QxDJIjCEShUBpMCg1VQeeuXC92ryIVuxDodIg2W2DfnKley1aFqcnYFfMgINhDNupmVEQLIq3yGXU7ig3RBVJBwFHK1+lXt5uCGRUldVq+zUn1j3TGIhZrE1rMQ5qSTv2F/JqA7BgHLL71M+r4nrrUvAV26IYglTMqyaLt0rteaN237wj8u8Q33KRAsfy540/KCDqp5uodNePPU1PVa+cTp2Nanit71WNzpQw6oUNY+WsqEdE1OHBzmEWi/LFNPBhXSpVZLTu0OmYgyf+9GzoeTxE8tLyrIR7pnqwM1IM7v6Fil97SMhFEYGPbuJbYyUF2KZyVPlfxjxazNYjwRE3m/1D769z/WhFROUaYW2KHocNqBV9Tgcr34ODgYmPlSzCZ40JIeqk6/cAWOIBZEVOH4gV9+ei/PXpuoDz3xRlVpuD9BZUTradYT+gtc9gH3/GDsKC4NTQc90+SfZ6+ojrsc8uctRvHVW4PVr9FtLit6s9I+vfgN5q32FT+cMdUbIlrYhB+UIELkvM75WzVd7dwzCcNZtMiielLWSUy9vmndO6b4hxZVPHmDWnYE8t4rDDp6e6dZjAvbH9NHoBTqMj73pr8Z4JpuA//xTT1pMvpnnFI/Npg/+r9zBFOau/lhW7qoK/F2kM2e+Dmt1UYqqd5JfvG3ILagtucvgEILN2H8pCOVl/kNJwaeksj2Bdd7AGtfGVysfZzSA7LjWadyjULcuPLbcBEQOG174m/wRxzBrRwZr3NcMyEKjp1twk/ivzZ6wEekp4+fiWJaIyfR9QzsvNQb7qClwze9p0TW1zy7kFymE0ojfzP1Vus7T7iaWlVYdla12MuICoEqEGvyN9+najuJxe8/+NMtpVGrk3XhM0lwvOeLuHJeZfzjdcy4gYxsmGN7n3+yvvLQHsMr1E5PsKZw3pLV0rJA1INp1Ux3wW3WX1Ig5Lp2WuH5MDB9yv65c6pwTnTOTJIAIhRYfIRvlxwIG++2RuNSM2NFFMaex7f5uWr4V5DuEB5WgTVAauNkhoGKYp9HAz8AKwn7MZucgO0bragH2Z7/Lqmim/E6Wiqwr1LnY2iYe0AmZLkfOPJbKy3w8QCdaGpYM5qk9m8vBlvoyjvEcqHbL5BVevs9WW6O1ApxP8K1mE91mf5dkg+hKEkpkU+Npyk6rTsLHq3zgmJHiOo/tvuVy0Ml8egFu7Fi6OXaBdh0iB2zDmi6gFK8kAxtDoK+6HtKmbPDGiSSKRUm8bMMGBu3+7XIyhNhtjl1lQ4B6rFJMrjZzDVMDQ5u3vSi68i3otblAd6OJRoMYna+r1PwkSQSeLYgaKfUDcsjWNCSbIqUKfATXkARZajbOKjuSyyPZp4HMbnFNJvGLZW9Mf9g/doAgodA4TsMb7+tj/EzIJrdWPu8LIv6GH6ieW9ckM6NGAeQOjfm46YyEDpEFlAwk1wp3CA7FhpSESTiOKXdCNf2bVnqAIqjQS5xW7pdPn4f7WhBBVC29U+PAGLhao5UinohhkpQ5eIYf6awDaXcdwZf/z3mzryKAVeHijOiT8p5C+w9DEyCj29okmINhpAGdS05oNrn2uLsyinAjk1qwNjE916qrnpQ4v6zHs8KzDve7D3meXh5qYZSsRxIzpdarydv1HkCWcoGL+2rUYjuohC8CUbF2U5iHHZf5635y5CxTAm4n4zoxsOOVzNuBatD/9MgO53OpJ+hPjfX3jMPM3IYNxiw8wi2KesJvUmzgz/w5JWkXmwM71SxcB9x48p/1O+CrnHFvIKGg4zyjCX2T55/Tp842dsMjfNwEaGWBxPZ+ZTqw/X7fN5IKdLgp0hEobpsx7hv1/B5q8fLmoxizYMh6Yfq/YAG/IWNqEcttPrIXFi43rc3czw0zhwFFP/r0bPnz4h/W4ye5Xi0xOBPf3UhX/NwDvDn2xzb+G36nuZP9x4K2UAa3Z0KRhuh1ou/oNfxaviqVxNBnfKh4ua35mrNz6sWZRDamE7URHNhZWJe8KsaQAu27SHFuwhqL5Qr2X0xlI69tJNlRz6rURrP2KKObYTCGqf3oDhhGdVr9aaYReH+8cQcdR2GeTsi6DJ+pEyV11JKR+huO/YQhmhANYKjdiURvHV6icofCK6/EgD1NCgUFMHfEOFcsFP+oIti7mJubqAbtMy85sqdKkxWqXlC9B2Fzw3/gvd5hFOemXcI4kHzsyVqjmml5UyVhkAjahL9HRR03284p8lLW71+rtQhms7xFAMs1W6pRp3UkwlONvgoYfsaZjU5UX7eJ5aKSKvP9sAE1GQV9d3aMnIv3sZ+PT0U4jJlQkxgcoKuk+GsXfYljpSlwL7M6Tt0Bftdds/n+jqpn3SY9LSUhpgV1hH88HQE++vL14JNNA6qxeAONwqTti5XTKXPmWO9DCsiZcONp0PNOPK9vY0QQyj4AkwlKOEaKkkRAItvmN2OSVm5V1xebXcwwG+2IZqZn7spbKU7EYoPloQPoQzcgkUZRj72hIpKN5wT3ukFr9qtbJmWf3n0y3GPxRxPuHVokltw+kSvZrNqdUrnEyn0nln24k/YssVW1SRxAyS9Y7Hw9+TF5PeiNc8dYgN3lj5wBTjEfel6Ai1kKJ7E4UM5GX1t9B720uuVXJpLlgvP34PjS/yg3mWSFHqifK0jJXee5qqmZA4r2MPG0y1c2qdJd4t/ys1QvZzZ4wbIPmkl3EFeb1FsmYjqaO0k048TcDtbYBDES6zMhlxtOleM8Cgr6N8bDbmJaiRKHFHI97kx73OaifLKtEXNVKXRUdCD8JMi5FnpcTCiqOz6xSdYQttzlBkRvCyRDJLkOxWg/ixge8QjP8KuunoZ2aZNt5Qz08/fsFlgy+06wMPlrZXtXGJmbymjOKujnh7bgtMe7lTAkWhB2U0r2a+3fcI3Nd6pz29NiSf61lPJOL+BO5ez29xYu1ekQy3PwHk4N1CYCWiJaYs6ldw8z43aSxgQ8k1Xz4ijAEFuSMO9uP2Al/D3m2DKv6C2pD/er0IRH9kwPwsU/KTSBTp+mgztqTRMis/nzTMsbfWRlsopmY7/ZwI0uPh7e5V+2GxQvn1H2YFwzL0XdMfgiqOtcB9/ihKIlYSlsJ35dkGFrFt3wG+ehusABWTKvc2A2t+PwA8KUYn8kOenX092NtL2IaoS8KLnqKyDJLNHODP0cWSMUQy9CGw/Z0RGvIjYx8av03/4GvVkgXhpJRRVodS5ob9hIOSxkHRyV4HMjcY8PkGucCpEERWaycrG79JgwAVIkwAa9G+Kmbx1fAzLXfoqOM9q50+8alI95UDUeVbgx2/m7WogOcC8hkg4h35lm/r4jkc0RAUW4t69FLA2LmZjBLHPDkR7Gr+USVXM2gJsS/8NM/msB2QpqFEna8bpeVWP0Bnlo7dsDFatPq8j4+KBrHT3XdFLeDkMTtJvrFYaNW6At39XK2iIk7gM1RK5f87jsW8c/uN5fgHV0gEEjgkmVdRDxCoxngHYXZdyc7ssahQlzOgCUfFzY8h9vDMLADQH+laynqc/3qvvRYNE9ilNnuOo6lNaCqVDDyD3Dm7LgN8SH8tCNRuuyRgP1zq+71FkJU10tNr7F3y2jYvKhinlUccLGMwLf79qinqmPPSCWUorHbCjC5ygfKGsvN8R8mjmTz0+E5P5WVoodtcbY8d6vo+MnDcpRNBfCervZDc0D5PYRDxcLVOBYdELDul03f3eal/1XHn2XaHndatmd3HLL6h76h29T4heOfIe9pJwSlJvt02Iz8Z5jQDmmAZDFFBIQqZH/q1pGFqx4f/fxDelwSF5bY53teJadjUysmVjbe0L/gP8or4icBg2J6K9UprSerG5Y/XhhegAi2P1mHzYiLa+aXvxJeE6EKw90I8dSmurvB4jGXAXmJHiJndo5KkE9g2MM8Wadr0PTJ4IAgiBOpiTWN3nHSFOHVpxLnV38cEadfGq7rfKVIH3IUBXGd5C+eiGJHFVe9+TEtf7IzpRzAgl52fDZxpddXpHI85ZqmYVJ7XL6zvI7W72eVW+LE1lV7Di1sR9ICc/Vp/60FHT+cL0b3kEs8govWjeNZFc8sr1TtmB2AOLXv7qoK26ytXwdmUSd/okdfEoOzDrcTec94g9XUhdrMwCTs5AjIFXHVgbJpbxAr5p0feuhlfCgGNYJHAmPWnVR9++5DsfQ++ljEH2/cwqpU/epYrHuT80FaK0BgjJpkn7eZZ+MYmwz7IpFbNDtkj86eThjD8Dw1a0tBAjn46spr5lUUnK9oX0SaUC36BC3Q/+aAz2Ima+ttzfcbSC98npHKfIdw/yZeXX1unGUyREwGf1i+5FSVn13CkXEbzuhawXYcJSNTfK+0QWlVQlTXfGgHrDpuLcv5NQ7J739A1o2hISx/N/+m4x4lwoz+0KvJI7k/HTLqC7qbo9L+EJNe3ZgLDcsx2BLM1nrkbCTi0JdbQGBYhq87a+TDpZPuIPp/8TIgG98WcKiYPnYvLbXQkhu93elhv9yfieC2mYgjSRlz8Dt3YwhMHRr6dnU4KqnLFMmXdIqNPcAva1MKug68mVUjfG1MS3XgwBIthOMZ8V5/CYivSuo/3cLcyR+WRyar3ZF76XlrYbfQA2XPe7g9dsOYkxo5N+0K8jKQkd5OR5nq7KVpUKsRSN1jAHXZlqjlf/u5l0aUiilJTytrt018wE7Fyf/1FrH7feunanWyWqDCZdErTnWb01khKO7chZqP4Vr6Lasc6DHRxxIB22wdpxsD92oEIeS8xlXaxiSYSQBptMk8RWOqrgMWUNTrg5Sv6k80zV31tlHGvJM5vDxmThUnkaWwrFnFdF6srh7cD2u/MzD+1vc+5XjGThVPFQuS1yCopfrbrlzW6+wEwX+eYYN7Ilmjfv4Vl7BiTX5C3ynGFugaSeoG+OSHLTwxTkcSFxF5upj0zbrKwCK25rNUrLTmqkNk0whckbf8mjTJ6ZN7Q4NPo0yy9Ld8KyP/6bLGbxNjLwgNiBBNp2DSseRlcZ4OCdWK91VvT9Yw3CcjuJiLRmV1mrO5ENHNycbgv083sauoiwSBzdphQBpQ8ngSPYd8a24wx/CfyIwIcUzn09dT1b0nxuPt8pNGFAKltUUHsS00xB3FFLdG7C9Do7DiNyfR0smKkxJ77hrZSPLOk3TB4TOe6G2nhACYHcfIGZ0jqa8z2N2IP4aUarPGVAseD9Hzq/yvE8M2HwXpry7u8PKGQJfhYpKpwykh/Ipzse0hdiJIEdBRScw06JSZMRu7fkp3H/wdCeW8PUVqbbVDeTv1Nsva3EkgYCHWv/fSZeMdykmacCupGOSHqv9vpJuO+CaDxzoVQTkcStUSaW2fVH45EbI5C058Eb2l+704PO5+MvRhDGYrXVAKR/NCk0gB3SfRZrJ22f3grfgri4Woa6knzs5LqYu4Nfz5JgG9aOV/g1xpiSkQMYz1rgX6W/7nPaaAWm0wlVkuow8/7nDRiyb3rxp5U6nptnDO2BKZFAsxAML0BEW6Nf/GMo+xBE9x2t4ctQQg1TwNTYHt2WbUaFKNocq7h0wig19biCGYb6UDfveu/DuJMgsbYkIL4rgYPf6O4Ok1E0cvtvg0e8j6h2DEuD1e8ZZn904/gI3pADrUEVXc5fJ0k2LKqNY6fXcvJpmD6/PiQUCeBpGtYTIGmB+IToSn7kW2yJCgaVzL56Cb+7j2wWQwl9zK+Lev36zbbUc+dNJ06pdbtyge+0VlOWBdY+xTc7k7u6fJ6x8RqRbiWC/fFxrQhTe+J2zTMIhM37yPmVaIj82ARUtmWzo/dg43RgFJM135hTl0lziEtaG8vgrqPgs0rEaUKPkCHH9hry/SHHrefnbmhgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient's symptoms (dysphagia, drooling, fever, muffled voice) do not include the listed nonstreptococcal features such as coryza, conjunctivitis, diarrhea, or cough. They point toward a deep upper-airway process rather than a nonstreptococcal pharyngitis picture.\", [0, 2], \"not excluded\"],\n  \"1\": [\"No history of a prior positive throat culture for S. pyogenes is mentioned in the note. A good note would likely report such a history, so it is assumed absent.\", [], \"not excluded\"],\n  \"2\": [\"The presentation (toxic appearance, drooling, leaning forward, 'hot potato' voice, fever) is highly characteristic of a deep upper-airway infection such as peritonsillar abscess or epiglottitis. This is inferred from the clinical signs rather than a stated diagnosis.\", [1, 2], \"excluded\"],\n  \"3\": [\"No history of rheumatic heart disease is mentioned in the note, so it is assumed absent.\", [], \"not excluded\"],\n  \"4\": [\"The patient is a 5-year-old male, so the criterion about females of childbearing potential does not apply.\", [0], \"not applicable\"],\n  \"5\": [\"No known congenital prolonged QT syndrome is mentioned in the note, so it is assumed absent.\", [], \"not excluded\"],\n  \"6\": [\"No known hypokalemia, hypomagnesemia, or bradycardia is mentioned. Electrolyte or heart-rate abnormalities would be expected to be documented if known, so they are assumed absent.\", [], \"not excluded\"],\n  \"7\": [\"No history of myasthenia gravis is mentioned in the note, so it is assumed absent.\", [], \"not excluded\"],\n  \"8\": [\"No known impaired renal function or creatinine clearance abnormality is mentioned, so it is assumed absent.\", [], \"not excluded\"],\n  \"9\": [\"This criterion is only a section header ('The subject:') with no standalone condition to evaluate.\", [], \"not applicable\"],\n  \"10\": [\"No current medications, including the excluded drugs (cisapride, pimozide, class IA/III antiarrhythmics, statins, ergot derivatives, etc.), are mentioned in the note.\", [], \"not excluded\"],\n  \"11\": [\"The note does not mention any current or recent systemic antibacterial or investigational medication use, so it is assumed absent.\", [], \"not excluded\"],\n  \"12\": [\"The note does not mention rifampicin, phenytoin, carbamazepine, or St. John's wort use, so it is assumed absent.\", [], \"not excluded\"],\n  \"13\": [\"No history of hypersensitivity or intolerance to macrolides, penicillins, or cephalosporins is mentioned, so it is assumed absent.\", [], \"not excluded\"],\n  \"14\": [\"The note does not mention prior enrollment in this study or prior telithromycin treatment, so it is assumed absent.\", [], \"not excluded\"],\n  \"15\": [\"The note does not mention any relationship to study staff or investigators, so it is assumed absent.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BSBVvD67Tv27FZUt3",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2068,
+      "output_tokens": 2531,
+      "output_tokens_details": {
+        "thinking_tokens": 1487
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201513__NCT00315042__exc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8dc663f4c08ccdb42508305dddcd1761f0a54fc214c5b47bc3bfd5ec54ef8fa4",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The note describes a patient with three weeks of worsening exertional dyspnea, orthopnea, and congestion signs, but it does not mention any hospitalization or admission. The trial requires patients hospitalized for worsening heart failure, and a good note for a hospitalized patient would likely document the admission. The criterion is therefore assumed not to be met.\",\n    [0],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient has heart failure symptoms (orthopnea, exertional dyspnea) and signs (bibasilar crackles, JVD, pitting edema). LVEF is not reported. The criterion is satisfied by either reduced LVEF (<40%) or heart failure symptoms with preserved systolic function, so the patient meets it under either scenario.\",\n    [0, 1, 2],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BSGTb82dC8Cqn6fpw",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1253,
+      "output_tokens": 1700,
+      "output_tokens_details": {
+        "thinking_tokens": 1409
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201518__NCT00344513__inc"
+}

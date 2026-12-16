@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "386dde7d1b49feed1724994d726bd40e1e75b869f550f95c2b3f6b2f7eba542c",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The patient is 85 years old, so the age requirement is met (sentence 0). He presents with gradually decreasing consciousness and has stopped walking and eating over 3 days (sentences 0-1), which are consistent with symptoms. However, the note never states a diagnosis of chronic subdural hematoma, and no current imaging or diagnostic workup is described. A good patient note for this presentation would likely document a head CT or a diagnosis, so the criterion cannot be confirmed or excluded.\", [0, 1], \"not enough information\"], \"1\": [\"No current cranial CT or MRI is described. The only imaging mentioned is a normal head CT from about 3 weeks before admission, which predates the presentation and does not verify a chronic subdural hematoma now (sentence 3). A good note for this ER presentation would likely report current neuroimaging, so the criterion cannot be confirmed or excluded.\", [3], \"not enough information\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRxrXnNU6hjvbrLN1",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1216,
+      "output_tokens": 1168,
+      "output_tokens_details": {
+        "thinking_tokens": 851
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201414__NCT01869855__inc"
+}

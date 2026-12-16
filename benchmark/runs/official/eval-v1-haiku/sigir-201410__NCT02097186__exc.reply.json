@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ac383568576bef74941beaf1d5ebefed20108e1cf651077fa05f403b196dc468",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient is a 67-year-old woman, so pregnancy is not applicable.\", [], \"not applicable\"],\n  \"1\": [\"The note describes only the right lower limb (cool right foot, right groin mass, right femoral access). No upper limb peripheral arterial disease is mentioned, so the patient does not meet this criterion.\", [], \"not excluded\"],\n  \"2\": [\"No history of upper limb deep vein thrombosis is mentioned in the note.\", [], \"not excluded\"],\n  \"3\": [\"The note does not mention glibenclamide or nicorandil use.\", [], \"not excluded\"],\n  \"4\": [\"The note does not mention a history of myocarditis, pericarditis, or amyloidosis. The cardiac catheterization is not described as related to any of these conditions.\", [], \"not excluded\"],\n  \"5\": [\"The note does not provide any renal function or estimated glomerular filtration rate (eGFR) values, and no kidney disease is mentioned. A significant renal impairment would typically be documented, so the patient is assumed not to meet this criterion.\", [], \"not excluded\"],\n  \"6\": [\"The note does not mention liver disease, INR values, or anticoagulation.\", [], \"not excluded\"],\n  \"7\": [\"The note does not mention respiratory disease or home oxygen therapy.\", [], \"not excluded\"],\n  \"8\": [\"The note does not mention any previous enrollment in this or another trial. Sentence 3 indicates the patient is providing informed consent now, which suggests new enrollment.\", [3], \"not excluded\"],\n  \"9\": [\"The note does not mention any previous axillary surgery.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRy6fDegz8wjZRB9F",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1772,
+      "output_tokens": 1367,
+      "output_tokens_details": {
+        "thinking_tokens": 812
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201410__NCT02097186__exc"
+}

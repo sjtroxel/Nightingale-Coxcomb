@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "bfa720a67b3fc1a2310ed34a1a3cd2fb0179ab7eecad9d187a8023215090ed67",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The note describes an obese 64-year-old woman with diabetes and a painful, oozing skin lesion. It does not mention critical illness, congestive heart failure, renal insufficiency, or liver insufficiency. A good note would likely document these conditions if present, so they are assumed absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion concerns inability to give consent. Sentence 4 states that the patient will provide informed consent, which directly indicates she can consent.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion concerns a history of poor compliance with physician's recommendations. Sentence 1 states she is reluctant to see a nutritionist and is not compliant with her diabetes medication or exercise, which directly meets the criterion.\",\n    [1],\n    \"excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS8msMDJ2svmGDc1S",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1237,
+      "output_tokens": 664,
+      "output_tokens_details": {
+        "thinking_tokens": 363
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20146__NCT00015626__exc"
+}

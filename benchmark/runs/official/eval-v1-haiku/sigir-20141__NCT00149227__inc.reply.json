@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "101c7258794557027968b4222fadb6fa355967f635ba3ada0f5a27311009470c",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion requires a clinical diagnosis of hypertension. The patient note states directly that she is known to have hypertension (sentence 3), so she meets the criterion.\",\n    [3],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires at least one listed risk factor. The note states she is known to have obesity (sentence 3), which corresponds to the obesity risk factor (BMI>25). Sentence 4 explicitly denies diabetes, smoking, and hypercholesterolemia, and no history of ischemic heart disease, cerebrovascular disease, or heart failure is mentioned. Sentence 7 reports nonspecific EKG changes, which do not specifically establish LVH. The obesity risk factor is directly documented, so the patient meets the criterion.\",\n    [3, 4, 7],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS2a6DrhStejyARs7",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1321,
+      "output_tokens": 787,
+      "output_tokens_details": {
+        "thinking_tokens": 490
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20141__NCT00149227__inc"
+}

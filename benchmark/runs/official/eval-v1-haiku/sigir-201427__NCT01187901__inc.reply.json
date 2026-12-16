@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d4bcf7c359a63371d84bb8a672e03a4ac9fb3fbce3c5874a9d7413a7d34b48c8",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSoDwKEAgkGAI4AUIIdGhpbmtpbmcSDDIYz8xnDt5hMxZ10BoMP2qhwNfdAoYtT8RoIjAt7kd3i3agKOiA3UPiSsZURmRKPEfdoJ8JSLr8w4DIQfoJJRoECUNM8iPI8QDsrBAqvTuFzYUY8jD/9Wqe1tqYFjbqWGDoIizrYfnqn9zJM6k99ZzppLGS4T4JKgUj8f6nd3TVUdjv2WbW29L+cBdbM1yWmI97gbsoVRekcn9sY34ml1jVkdc6Sr8ApU/MoK+k2HTspicayKtcBXaqxryB8OYT0F6mtI5o2pD3u9ZqnLHfysIhv/AmsOurfeJgRQnVHch72LL9j5D/hbvTV9PMmwYSPaIq4Qo2X6KD4JCW1lzqbu84l0dzrH12RBZ8rpuydXSrU3gmO6qJeSKybto8nrdQ8hlCq0X8GWAHvMSrOxkJas0fQ8x3+X2z0dJAOeS+JLirdLrtPXi4nJR6ofnsUEJo67wdY+LiWwzbqFOGUMPWwI+uP3zP7zUQxNnyXnyZe8Kam0IoRG0wA9Hw3XAIS5A3N4FM43ggawn3m7MpgnwgUTDA+7bnLJRlhfetaEUtKVD1wwztfeFJ1aZ5GjU1s8rEuvYhLCCXe4M2PZSlmNXIe2OHW/ZVUsZ/JO7bDRebghplL1UzmAjzEZiiPUZQo5g5/FMmf6pMjN9JeAOy6FW3NKS30MGzS9TnO6D36VVlMaJg91W99VsukS9/MHAJBwXH/yvjTvSFjbClc/59GiJR+KhbG3V7FFDOfL7u+ODj1kYQj2BYzmzREVvdnT07yVEutphPC/oV6Z/gmXwkTujVvF4kYrcYs9QPXCXScuO9r3+kTDNgwYBpgFi3OoKdjyUW54zR8lDOR/PyWL61VSP9SwWY0VUZxAmijjNxrGu4ZNa3F3fEby/bb3sZ8rfZhI5E6HhZrzpHEgwHVxrVR1v+AKDFdiy0ONOszgIBSTeomwgIZPuKdwlqkoMAblukZ765GPfHkUg1nZVUORrLO//uJiXW7wfsrCpWClk/nDnV4AvK5UOwf31vcDVvKyqd2t4yXwP/JwmnUO6LwM4rDfPp6rcv2vPleliK8JZGekYs0uYRNcIRouT16/2nazIvGBeskBl4bbxAI3jQKWOU0VlnBNbFw9XigQGiWd0M3sncMNStCu2kWrKYLBXnpVIMKZwwfzcjw76khT8CFp6ax+rPtWUGiCzAfiUVoEtLW5T7nc+bOhIUgPlwUesTORv2TkG/Wj5mTpKAxC7nxjuFnqEvO00OHyOh2/+/oikogcB7JoMzmL5Ue36nl8YDr1cp0u1rlXb8aTQiWnBDVZenD6K3JLWU6mPv7odMPTsmcqivIp2EQMFP9gxXCT84aBRoxQxFEQqLiFIxCqIU1SvbG5WCjjLUbargEY8E+iJ6J2MPrrjx8edioJCLL/K0vXCs0QBFQVgas1bYEKow8U1MS+eapC8a/4YOVBQouszdpnHQ7oQvezl4Y7a1D7/MRL1tJBI/zJ7dNSNbCh5iqTFkjo3hlFvnmHxW1cB7SwZvG/IGzoSq1iH1cSboEUPPPY5qLFHb/MBKwbFbQZqKjY8uk4vZfFWs7qngqymc28uFsnm/mZA11PQpJA+j8aWeJH/4Frdy2keHIYnJeSawK9xA3L6xRXJJqNOqTyeMrlMrMNpvbEdf0rOsZLjo2kgP9UFyDxSiq0Cf8JpX+v/9Q+qQ4zPAwKQswRO0HHo0HFuFLVpYntQfE0adSv0XXhP5itrIKm59S2/0CADoenqlCq5taviGEOExKpANFimsPRMCXmgVdNoH00/v9T0aQXi/pnt+pHGLbZE2u0ub4gEaxe0EkHL605ARX1e3K57ymbKLoBOQsybQddyfHcduBaNqLjF2mcbgkLHmsczdbb9FL/NyywWZPob0lohFw4Bkom/JjENcSx1uocTT6Eht3YtvjbbPvlCVgQKO3DHZN1RL9SS8/Vuhw29oW97LZlw7RNFzPIbWbWcYAZP655GENS531PjMNUs3FNseedJ6cBWC7/vrPLArkWQVUotEIF7Q1dzLGnnMupLDPpehx6wItzWMVplNwEi13saWoinU+9OOdsI3Fq+Kt5UZsB5WheK00fnUL+e9cb8VxEVVjJG+5yif/SQWSuUF7p2W1lSXc2/PvdEsu8SdCC/09XFc3/pXffL3Mx9WEkIg61X6BrLhcGPlkKAkMdyz0Aw7kOSGGDN1CP+pNPaqzskjt/A9d9Bt1Phf+ErYGV8eT2VsBQIEjKbY3v2/q7DgMavjMtgqtbnqXY7kxhxGcPf5WYj568QvcLL+AR1QmTuger6o1Zxd0+C+XTyqwakJaC2dKlQiA1QdDzyNoELcbSz0JKFiwyd1iYnR+bJ/fUMbJGhU0xzCl8dEoFL8TPO4mYTVOAsPIMyuGFCVDKzP4HXOv9BeUNpzCQEr2hsmGT76ZymQOOjJ/shGCznTczhSrmTa9itGsdOIazJLS1h0IpN0QNBvzJ4dpy0T83nAAGrTkBtuwfQgTzxW68PRvv7scffVRgnUDjul9K7g4fmMQRoDiNR0wwJ/agaRtEL0niOMSARRVp3lbTsYASxrPAOxYzK0o62IQaY1wiX6QQkT9RwiYv6mBnvogj5fPtV61azzWgzazoPqdxRln0xvje4i/v7AWeI2Cfi/uhYoeYvmw1oS5CU54UZjJsyxg/xU4iMZNzlMdWmPxNyZfkPn4criubAklP/yxlxshi/rskI/38ViyjV118/9H16iuCApJTu1g4Wx9ORWjBsmtOZgFpwZuGrjr3gYFQ56deIZtIrbTvTcWRt65D8CNhQdyTWRCJYRoirctYx6hlbdjY0b2DI/GWIu2EUG3doB0zACxIgmKGR4g3Mj9opWQC9Nlp1rAryPBp9RLkEmGjcZrbosxAF/z11AZq9O9xkjQlQ6KULXsOxwvbnEAKYM0zToyUR9iTb+y83BAgVJue/3oeIu8ELDeyQ+IMOjUD/oIaJxUBDlWaa8U64jpgZpP0a782jdMPXO1eVkkQusX9pBVfQ9hfcdfTJUZ+dlwC6Lf9qzXG2XmQxS5cO75nZXgGa8vVfAKB8YQr3XFzcr9SxWZ7wXwTJE999DS3Ygf01NioxYCdioAn6kKM33rpcRjnqNXg9IxQq6092oJzmCndoBLj487pzJ+tmyEY+cw9Ja3AdMZRHdZT6eYP8fvTCVmiYMiDeuFKXgtMmj8Hg2PaGEbb23YWUeiXqbJCohJA7TPgbsggE4RvwvkxIzEZAhq3vfonom2h9EH3WNSi+R+UqYbjaEQShMstkQn+jGdAmHjxUEv/b4nDgl4Deqcob26P2DNfNSDa0vobZSLi1NJysFGUzkfHmksuwL+k7FV1rB1ENqGOjP+DWHpzzPDhgIm4eJWm4z65eHToKjfgvT1avMpQMMw22oFG4BB9KTJ82m6cL5EVlz5SXJ/DrhbbyNqPqx7n240/kU+82HwLEtsVD8eCpurOpSy4XESLE0NNoSILWygq0/agXODq9Uibuoywg5RttyUqVl3k3VffGuGwpEpl/LauftYvgtCzWiYqC2zvF2DPUDb1mfRJo44EeWw43mVwGaluYwzg++hzXtXYEj/GZG3xvE1Af+4Y1UP1WAMYRTF7QcAS3/aE8zzEucNWnMWps30eLtVN3uzAiYOPwDeOUvI3Hybzd6hO8HAyFEDViVQXM6fLwQQLYsblYmr/ijxKYm+ITe3CaCWYY05W6i2bJvfe9uuIFkl22vCRcuK63cLKLFUtlQ0xtNKV2rnbpBBSdwSfmqjpWjbktElzT0OmybVYeJiStkRub30YPavlsF6yzHmx9yDnlgSPDzQLOaG8vLDym9Z1I1V1QCvgi0yxZU+xzVom0SVO0cRmzu7h8Wi0JYTYuZsCJTqYC+MBqKcs/uNQoZhZsSBCVoD825gonJp7BKHsLmwE1/9DVtbCzBGZmvKtuSMNNP2+7DpXADO2XbbXVbpNXQsyQtOuRUsH/VnY8lJHypu/8l4teHtaE+SwUdgBqUbxq70nU+0b8DWLwC6Q4nMTcHtbDjnRfF4qrGQhycZF8z7f4EetsgePeGe2YCU5sDabOo2IABLYkfSg5lrVPkTeIcx0XHoupPD06gM+8KsoMX/FlhO6P9e6stHGmkqJOpytiOH9n1YEUVPbAQA2z1Uq4T3icUJEwzKZFY06T5L8krfQb8i29ON8W1G/+V/mUIR5IJJX8OrYi3HjTDPWoqIDKYoLBLC4EkylXleS9DE21UtyzhIfHw8QoCgTv0K+S3+SmZC9jQZBYbz3b2lFcXRhjNDAg4KyGBOi0iXAby5sn59rlCGahlaeN+ULYz1ccLFDWobODO5Jgmk5wruAnVMRdNVNHl6uedlZ0iwJniH0cAFYAAqsc4n0Y7HMpKrL90PDPyhhKXepFxla2l5qTnYi4x8OF4dRBjXP2xajnO62N7GDnWvbABV/+NEKmAHSJPzKRc5TJ2WDU9grdypR8OjYFdLl/V//fj/pzwheHiEvPB57fWUPsh1uT7HrGX6iJE/+3Wom+d6r8+Ey/AQHjr8T7aKEFtNJepb4yQXtEeIfp/n0Z1ZFtxiA5jFuops01jpRoSzLZQwEsMrg1kI9Xjf4IB5Y4aYXydc3Ih9HhObJkZ2LT/8oNTpx2HJPNy1updz9QXIubam6PecoaAVxztFIXbJG7ItOVLwEEsja8+qfSyrQQVc8rmDw2cLbuHRHFxA0OR2HZzZqvRSX9T40lDY0Xxl/vXNqNq6t4rIobQ77D3YYm+fxrLpc0TwC9ZeBoeaEA57N2h8FyD7kWR2sbFYKAh1boFWvOYaqxFQxS84RkdrKEMCvUAHgPAM7JQisO9fagKddhyrdJ58t+8+gukSg2Zv6uAXA3iusc5Bhs+4Ws5zVMRZamr9doV9i/Z8wSMEy6rijHyLbn7iEizHAmf/OJd/eYQuimjGCKv6dWY0gCN7PpVdzH5Sakc6zWcFEF7h4AnzUDl2RbdvU2qNL7ve3xJXcCh1KwmEtyv21A5k8ctGfT62cuxf7MsRPY5PkpEPJJvFKkJOaus8x9TLBOVIrSQbue2/qsDcaZUXUWVK/KSFEfohwbL9StlJQKFBpHY12Qj0T4Kxmibc6ATLcBqMaQFDlTrmT/5AEUJeqARYbIzlc69BTTZRtbhWTuNJwCGf/lMwqvEvteRjpYZco4yBspM4GfBnEbQPnMG7mSC1JBImmISJLG/5SGOBMHq6YaPH6fVUrt+qhjZ2GwwFAEpv/z6nhu9O5BcSbTei95mrETXeQy9Pa+QDVx/Q/MnPFoSiPHW/JTuha6bfFib1N6Pi/mZQ0R4y7yovSWoZ3HsrwpWPu25q9gBG9zjN0Vb3OvFmH7V91zNharL73kakdCGpT7VjUF6zMCJrnb2UqjqV2fNrhI+Js/ob1/4PTgjNVwNSn8B9pysxidxD49wvLEZcNDRJtdSfQhZ8KgayZJ/PViYNREuz1Anbjo2e8X8CrimSoM/z7hePPrqONVPt1d0JYmi2GWHQmf7X5XiZBNfuyEwEeWYZLtzMyexgraly65gF6SUzwxH9HT2EFqMKaYKboEm9CI6FEQVYyiVE83eRujOfPg8L1oZPK1OLUm7HnOwCMdnZI67TIVjgBIn/YF+4dKOngD0JxVwmvVfyyC50eYbMY0hdu5oRlQ3TF465C+OzpzzKMM+bXYIQNLtphoOHvFZzO8s8VpjOQujTRZUYgI7XtLB45vVEAT1HUjfSly4YjQmCarH5SxzRc+seYY0I6gxTWyfECqa28qOIqVFSKPglsS+yvc8tUueqXCKbThaXVh0DAAi97UNzdbIANsKsSc2dMUjkEeVTNgBJZqplX9AxTa1wkZDyW6M0gv6ZzLDD61FIWOrpdirfQxZaSjbfOorDZEV1KUKslEoaazKTiDW8g5KoDGQVWDwmeWxr/LU83+Ae/q+htgPD9MeuPeUhIqUmNxBKhw9grs2c6zbXHdc9RGQAE5BXIiVZ39nvXZvS3ADqwANsBQ+dAV9iq1mJSoVeL9szZRpjlHw2E6Sg2hA4JHJyqFX4pNWgXxoayBz26gX/zcKUhRUqQNkIaqwJTqR1IeRlpgH0y3OHMSXeZHr9jvTVaJyTZL1vSxkPr3Sw8+RXLGJJBg0EW7JVsHeQykLI+JTPTQaI0AzFLbzBPmTZ6nEU8VNWX4EfDERsiAoN2ZlL5wP+IXQczHvFc2EcJnvZJtBECqkgccgFAXWxyREfrCZ0b9kMcXf/Iyf2UyGaEnyqRGGPs8wGbbHbmB2p4rueZwzCWrgw5BrTKr5MvOK/v5cwCVfI9lFklZyGePPPEQJYHpIOjRLFOBj798IxPdYhwKWNQjg0JS5VETRSg5eAC/Jpoicwuur+9bSDEuZE9gaCO75Ot5zvtFvNk3hBWGP4PZb3SkaUxxC0ddzfS2k7Lyc0OFXdRNFqzlAyc0NTtKhB1PDckoojQbF39iF613gGoco0pLRByaXRqlQVwDySRVWKEhR0VuFCQaMhL7vC9rgbgj9uP38K31qg4IdOWK8Ny1KyiuaZJrz2ayIYNhY44b8kd2yi+rXBzHpiEwaOS/VYXKGFvUoQ+2YtRmRh94v1wCJki2BkfpR+C7+fPg2vnPy3/Bi0rrOivBtY0BlKAl5pwBrTn7EGaQGcVDWa6DiOx3+USwELLYamcqoVve37zk7L86h0FZw4ZUYac4PePxtCfv0oKxsowLiLX0JQWEQWw10LfH6qqbFhbLi9MC/4BmEI4zhCnlk620ACqgPn4Mw+65hyRPI2tUkT8s7jU1Q791umpl4Mk19eT5xFkjKXyLRODymUn21VLWomb3z9fEuOIzFgLNBNbVEmTkOQVaECIPeFDFp7/eSfaOPlxVudW61kyD+ygVhjq8TQ5MwnPAseEpirsAfjpehlb/Dgvl08Ay8CkEMiMG4rn07ufo8GlBTYdCiLwzRHdV5punSzlzk3Hfvfqbvp8kGme5W+KNd3BPIX2p3n7bs5I0AAW7BXWmVzGsqBY6QRAfJQsA7M31pRRzBeQbTM+1zvZ5dzmIp/Ub0pVKMztbiOIT0Z1pci+l0iM6U9FxnQVz3b3+ZOLzH42+LHzKxBX9WhWsdHwPyBMYlkTwCjsG+vI3mjbnzQaPIapcm/pVN7FsaqZlRrN+efMVkewRPLpofIKzxR8lzBTvSLseYYUth9X9Dy458mzI7c2M54okbvJH+Une+4VFAbG6TebFqlat9x6c1WUWjshmCz/sU45CZcY8BLSl68vUktRaA0p53FyH2ZOyxqaaf5PZXa2wCHhvJUYx0D/loEJshwqcWzh/VTYmd26B9yLjyq/VzvMNQDHhZ8y5GDNNi27zfrbpER0AOHmZR/zT4VFGtvr/GCQxwMCNrTIDGCa7+zNnj+tTG2h5WFXaHONiEBvjaebgoDsCwEObsBPM6oNXZf8uooVqwCbDomNhiopxKYlrysfHRrboEuqQdF5UnWWVuuD668zEq/RZ/iQn30cGvwJ20ARnP9DIG8huG7xZ6rL3vTaax/+g9qFEXW1VqVz1BzUNRuJaN4rsQOjhC3XZMfogllP8TjuMs3aUV6We9RIht2WW7DeB8/GVRmgjlI8BRGtOuTVC5zz0vFjz+y334wHjfVOF5OBLilNNsfFOIM7uLFb8Xi2y7jK5MVRFCP9NTvaYD10In96IJ7xNYjYU6PDhjGd75c4NgSYVPt0o/l4O/B6/Iz3Si+73pMHo5mMq3Jo7lu66xJ5uvv/nHlsSEGTGVlAj6vIHf8MDc1VpKbdfMHi+aISjqDNCIpKv8gehBZrVVF4vkluQJM3EHbk+978bRsqeS3D3/qF6vRfMrZutcGPIf8CGbEcxkopUCa8rbNcy9eZAJrfJB8qZRUvc18/KHgVFgBh/GwZjRcf1CGJutiPUEL+DZeDMJzbLC0B8TYrtWEpnq5rhMp8HEFPSXuJvx9gEoOylMdNasUdjZhrAzEXw4X/A4SmeZcqgMqHo5hQBKdWV3MqKdH0yG9CP4bQHAQYQPefgXimIcprSAtsc7POxfxyqpPDhGqa0UpyDYY0/Uk5mqoqoVWm8D12LjZ9villWCQofMCavxwVQBiVz18YHmSCwFZpX6Q8X6l8zro6Q9wQyFRKaIDG7qlybiry/D3wCkqRWr9SevHgZ5yXJgYn9CCd+1W5NHBIgsotyeTg66gWpOOtQhjzOMQRL5Tpas7gsbUfERiCfeAySiXz5L0byVHcl96bsbyW0DmAndAWis9ATEJZr7Nv8phv//IzQWjCv/WWG14lBB4TJJD45qyZXvEPDJVBA7MEw3kt2u+ok+Wk/EjcHZB1hTkmCGYuBQaff3kM6xDupV3WkKe1cK162WZWhCoU5n9hMU1habElXDvjIZ2Y857IfqnHsKiY4PsMecJnoDw2uH4WIelmpCOBbO4yx8VTdmoo9UcndIWiwOIUYD5esHv+TVyqnGFCtaEBZ0ISnYKPzjFawHHHDilwEk7x+Z8PbKQVDiegp5C5xJaagZJ1wvOY/npKZ+lnW0MOvuab0Vw3i+ynwbbLVFaihi2fOkHvXnCb8WDpOgCAFc2r2LhmgTg9YMdwvhPUQpNJT0XyVtMIkgs5tXUTw6ydPrKyTg96YVfU5F1iXV0KgycLe2iW7SCnLlkNsyp6n7eNzXAgee1OF8gCica+IUTCesigphopjrLM8Yq3ygQKZE4l5c004LzyxDpnZnu2Ll8kozObt7GjlIy8Vaz9okEJb0jCtelr8BAJamd8h/LVkweNnea+slZsYKaFYdlnk1DXbsvb2ZPpPsLEUBIBCnt3GoAyh2CFHDpHo6QXhN2Ub5bJYrvSJrt5TQAq/tNqgNydR7f1A8oD5RuxRMghL+mikfG5usTSiSC1/67FnVBxvvA4TSWrruVeQV4cBXQx0p2liRCMd2MfPyFMZca0pRo+6mDzkZSDllpREsqAEQTRkyY2P86qwfDhbSpEvOFsztyEK6IFDc0UpcuaidG1lc5Ub40ti+d60A9KMt0C1hqHlj913tQYhNWPY8dWvv2fjWdWITnDsQKVFVkSB1tHDjYX7mTh25ZWRC0kMnLBGfU9xlhE3B4YBoIiIT5YhmPhPZY0h83bVFAYJ41PAr7k3bT2kgWjulEm2UfNyF791QUxnI/qP9CrnebOgWtxH4qDKDFuisZMFDQXvMnxYmpzZHJ8Hz8fJaOQ9wU1SrRl11u2TkpR2x8uoTLa1Des+S8ztXARhqoPYPgt2nViI+jbELulPEG2D17yfHpQETpRPZ+0moYPfGEBCNyY92FW6rLt6B1sxQ2I9TLOTuw1c2lKL6XqHjk8Wnr/yNvNL54vxjOhpLmmw/iLjGG+ohlkgacqh3TV9655Fr9y/nkTsgfJgvO6COdR1QZQNpmRSvogZ1natGdGVAYriFXpArCJSTz5t9D/Z0gGW7BWrs1PxCfpI7WKd9qCW1bUzxeIgcJI2Ss8HJg+03XVgy39QKi6+YvtiPpjSavPxV/U9NHacwpxP/ZeFufSBEv0AzusaE/ZZvnBDyNuvHmUiheBcNl9z2vwk6QGjG+JTv4AYLAOIezYA24enpxYdM4Aq/Va7vNGW1VG707Bov0bTYGndlpmOItGKeGWN0XVApT9cV3gmXI5gE7P3ad47CErR5P7FkqSanyxIfbjsSdbP2DpqM5l97k2Ule2XcG/N3v1AnjTCNfv6uQqFoc0NHERHvP4TGiVNMHO504vuxqIkF3KyB4Tih2mb8YEzUwhEhFs2Ek4xHbtEtxt3761RSTGgsHW5PYRl9PFUlilwoyDGiVxsNy5YNycv5bJ5rOn/u7xoAk70OKtBETHc28i7bqaBt4s+zI39ezt+vCNflm0PeuhJdSxYzmarYa4joKHV9TADoM6SVDeL7ILuW2VKB5fu6WK7fjDSBIW+X+v8JrfUoykZGtSUpnIh4hPoSREMsMuoF/txGi4zduRts14QM6l806Ttya6Oa3T6hnn88CiKHLBmkugV0t2zopgjWXH3YjTYyVws0aKfHnz2evAdbe/zKMhbjGcPm63qTd6L9lRaBk/PW940NRIi51dzgmfCLDRSRNF7TU0RdDIIZGLn4rZC0ZEpfVtZxuEyn41rfDfyfxVrQXdBGJQ8xStMLBuwFhuYoEzX6UyrbmbKP4pHPzyBwaIoT4EJmgErAcMQrGbFrQdwC1/e6ozNwC83zBFSmZuZguw+SyMq8F5E/w6ThBADlNMyqKqEahA0mH1fke9BPfslv2EfRUZ3KAphgE7tbUFIYh7gqK7mxRdDeNxgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"A clinical or genetic diagnosis of FAP or AFAP is not documented. The patient is 21 and has dozens of benign colorectal adenomas plus affected siblings, which is suggestive, but the note describes an ongoing workup, with no genetic testing or formal diagnosis reported.\", [0, 1, 3, 4], \"not included\"],\n  \"1\": [\"Duodenal polyps are a required finding, but only a sigmoidoscopy of the rectosigmoid is described. Duodenal evaluation (e.g., EGD) is not mentioned, so the duodenal polyp size cannot be determined from the note.\", [], \"not enough information\"],\n  \"2\": [\"No major surgery is mentioned in the patient's history. The only procedures described are colonoscopy/sigmoidoscopy with biopsy, which are not major surgery, so the two-week requirement is satisfied.\", [], \"included\"],\n  \"3\": [\"WHO performance status is not explicitly stated. The patient is an ambulatory college student undergoing routine endoscopic screening with no documented functional impairment, which is consistent with performance status 0 to 1.\", [0], \"included\"],\n  \"4\": [\"No complete blood count or platelet, hemoglobin, or leukocyte values are reported. Bone marrow function cannot be verified from the note.\", [], \"not enough information\"],\n  \"5\": [\"No serum bilirubin or transaminase values are reported, so liver function cannot be verified from the note.\", [], \"not enough information\"],\n  \"6\": [\"No NSAID use is mentioned in the note, and the patient's medication history shows no NSAIDs. Since the criterion only requires discontinuation of NSAIDs if taken, and none are documented, the patient is compatible with this criterion.\", [], \"included\"],\n  \"7\": [\"The note states that the patient will provide informed consent, which satisfies the requirement for written informed consent.\", [5], \"included\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS4or8zFpxaYDTJHK",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1458,
+      "output_tokens": 3120,
+      "output_tokens_details": {
+        "thinking_tokens": 2477
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201427__NCT01187901__inc"
+}

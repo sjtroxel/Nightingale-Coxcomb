@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "38e4b8472e5390fa1c2b980b4dc1c8bd5d3bf85e2f0b25ad146c1cfab566f677",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The note does not mention any bleeding history in the infant or family. No bleeding-related findings are reported. Under the note's silence on this medically important fact, the criterion is assumed not to be true.\", [], \"not excluded\"],\n  \"1\": [\"The note does not mention coagulopathy, coagulation test results, or bleeding diathesis. No coagulation abnormality is described. Assumed not true given the absence of any mention.\", [], \"not excluded\"],\n  \"2\": [\"The note does not mention gastrointestinal bleeding or any GI bleeding history. No GI symptoms or findings suggestive of bleeding are described. Assumed not true.\", [], \"not excluded\"],\n  \"3\": [\"The infant has reduced urine output (<0.2 mL/kg/hr) after major surgery, generalized edema, elevated BUN (33 mg/dL) and serum creatinine (1.3 mg/dL; elevated for a 6-month-old), low urine specific gravity (1.017), granular casts on microscopy, and FENa of 3.3%. These pre-drug findings indicate acute kidney injury, which meets the renal disease criterion.\", [0, 1, 3, 4, 5, 6], \"excluded\"],\n  \"4\": [\"The note does not state the infant's gestational age or mention premature birth. Assumed not true given the absence of any mention of prematurity.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRxrgVRBBwnto7unx",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1362,
+      "output_tokens": 1301,
+      "output_tokens_details": {
+        "thinking_tokens": 830
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201418__NCT01260883__exc"
+}

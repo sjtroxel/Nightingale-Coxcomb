@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "52f6bb2de1165a1b24dbb83b6e5e1c4c9aca2bdcc8b846c165fd8a0fbb76ba10",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSlAoKEAgkGAI4AUIIdGhpbmtpbmcSDFL8+u4i3iEjj1/H7hoM/raGikPiwmbFTkSuIjBTpMCq0Mm9hZohjO4TNqu3xaHa816De7lXfGUOKug01ZFdDAp5TFPbvoanfic6WQ0qsQlbESOdWbEMvp6leBpZUfNp/k6qiF4uKtZ7lY+YXNS5XujsBUrQvDxczoneTO2+pGbVOhrSBgbDrq2J8ptrjv/iO9QwgcOFn85SW4cemcHzN5vqjyzav0jcXD6UxysrFb8/Cwy4spHumsZd5I1LV+wnYogDW/9LOWKILZEYdaCXvZvcbvkBX7foXNCCDMARV6A7L9UJFPUAKsNyiAWNY36ytJUZxGk65iy/P7JwWXJgfSKWsAc7ATGefERf/NtGULVl/WDnAWkf8WlC1vlOPH1LVVDsoOEuYuFe0P6RZhUSgG3GZDT71RZGprPChRT+uVZ+eaaywdsDAotn609y9LbaNzyYq0I2cA8nSgP/Xv0TeZKAXPB1tm/VLq68ymT+xsqW+PFD1G6En4z6PKbgdRnqt4WA+31Bj+DAwpj3eLSeEH28WNW2q8VQtnPA+Wa0crfm49OuIrO0eIzVQfTk6dqzBOCd2iswD2adRNcPlIbURNQzJqfUys+fHqEPvZDh3FTR1gl8VKt6epy0mqC4mzQmZw7Ewi0Z0r4ga7YfCLW+u+Qt+P4DVtI+sNX3m/etQXpye7mjywSQ6QbpoCa3zZsuXyIFTAiRBE4pPRcC3tbCwa1uVDRwN6uWlYLB/PDurEFCLS5MMzN+R4HC5nMxcN5291iDx3AdU+HC+CS1pC+7cxq2ZUOr/o4iYS2E+Rdnzf9lp/OErcd9UBaCgf8STnp9Y0FKZGOcFmhSoqebyT1Wgry6GjZBHHr1bBa246uonngVY5CSqi6atsxB4Laexhrt3VJtUjwdwch9sql5RmSd+3hLohvW7lqAoPDg0Tf5uUTt6LGfSU2Xk5UXyO45o50Gg592UJ5W+iuYVMGEUliI7YuAiLSFKgW33xETKkmb2VFOB1mZ3uZrmyC3YuvRcYin9I+diwC4Or00AIvqt6qEGJ/Z4WIVk0Kc2RCy5y6EIvnGFNmfWnKhmEr+dwtEgTiEFeI7vsKvR9Ozq8jpAANXMEnQx24ONerrysm+E7yeUzi3Tx3mtMK/hKpyOcVtzcaNb4a8lwvrpDd4bpl8Bz2TNo9zGg0nMou59NPq7DR9Ztk87OCIlTMwgY1ltb/bXwNuaeAfwf6Jn78DbRaQqlfCPqsxDSLmDMLsjiu5XJFvxG8wymMxsJFaZk5ZUY9zV1CorgxjNvbVQ1HIEQWcN56iQzkCOGhzYZUJdtOwG6gLSBff6KK3aOwd+l0FeRS6cEguXIWc+A+Opeu28vkNvWpRIrrcdORxluVEHxvv6qAs9V9e9fhzKox3aPzmAuBhlRP3RlpTLOGVL8VR04ztShUPHVKqo87SE3Lk64lm2XzCRqemTQWmtw5SaaS4tDQh0BGwhO5In0GV41Ep2IlqcUzoXuHua+wqeiOrIhdk5Q06OdmYH42u7F7JhjHT8kwVNldrsEiJd/l5BP/zaC0aiUZPrbC+t7ZGlsG5GeWh62efCkATksHHmH5Cb2Xjt+Esmgef5BxAUPXE5126opuh35PQHmi+ym/3B8kwCRCVn9/uIUScEfGWYcI3nxVRS1X4pdsjaCFrRP5UR/5RFnaO5BEMIv7iZCDGw51xw2mBFqAepWojGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The criterion requires signed informed consent from the patient and/or parents/guardian. Sentence 6 states the patient will provide informed consent and comply with the protocol, which supports meeting this criterion, though it describes a future intention rather than a completed signature.\", [6], \"included\"], \"1\": [\"The criterion requires cough or shortness of breath. Sentence 0 reports dyspnea and cough for 2 days, and sentence 4 notes respiratory distress, so the patient meets this criterion.\", [0], \"included\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS8mppMsMcLTQcnrr",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1151,
+      "output_tokens": 433,
+      "output_tokens_details": {
+        "thinking_tokens": 251
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20142__NCT00711399__inc"
+}

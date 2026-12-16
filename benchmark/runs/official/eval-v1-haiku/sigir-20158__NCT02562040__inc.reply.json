@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b076bcc2cf57ca5c55929cba79c9c7ca5a5f5cee36ab3b87293c9d398f1f1366",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The criterion requires MSDB confirmed by all sub-criteria, including a PSG showing OAI <1/hour and AHI ≤3/hour. The note reports snoring and breathing pauses, which are more suggestive of obstructive sleep apnea. No PSG results are mentioned, and the breathing pauses argue against meeting the MSDB definition.\", [0], \"not included\"],\n  \"1\": [\"The note reports nighttime snoring but does not state how often it occurs or for how long. The required frequency (≥3 nights/week) and duration (≥3 months) cannot be determined.\", [0], \"not enough information\"],\n  \"2\": [\"The criterion requires a centrally scored PSG confirming OAI <1/hour, AHI ≤3/hour, and no desaturation below 90% linked to obstructive events. No PSG is mentioned. The reported pauses in breathing suggest obstructive events, so the PSG criteria are not supported by the note.\", [0], \"not included\"],\n  \"3\": [\"The note does not mention tonsillar size or any examination of the tonsils. A good note would likely record tonsillar hypertrophy if present, so it is assumed not to be met.\", [], \"not included\"],\n  \"4\": [\"The note does not mention an otolaryngologist evaluation or surgical candidacy. The criterion is assumed not to be met.\", [], \"not included\"],\n  \"5\": [\"The note describes nocturnal obstructive symptoms (snoring, breathing pauses, restlessness with nighttime awakenings) and does not mention recurrent infections or other surgical indications. The primary indication appears to be nocturnal obstructive symptoms.\", [0], \"included\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRx7CzzvwYBgbv3Ja",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1464,
+      "output_tokens": 2416,
+      "output_tokens_details": {
+        "thinking_tokens": 1854
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20158__NCT02562040__inc"
+}

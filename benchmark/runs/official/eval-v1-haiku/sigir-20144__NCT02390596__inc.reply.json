@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "744cc46c281e2151182646763786a690aebb996c091b99659c80992454247d54",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a 2-year-old with 5 days of fever (sentence 0). Clinical signs present: bilateral-type conjunctivitis (sentence 1), strawberry tongue (oral cavity erythema, sentence 1), and hand/foot inflammation with desquamation (extremity changes, sentence 1). Cervical node is 1.5 cm, which does not exceed the >1.5 cm threshold, and polymorphic exanthema is not mentioned. That gives about 3 of 5 main criteria, fewer than 4, so the diagnosis relies on the alternative pathway. Echocardiogram shows moderate coronary artery dilation with possible aneurysm (sentence 4), which supports KD with coronary abnormality. Supportive biological criteria are also present: leukocytosis, elevated CRP and ESR, anemia, and elevated ALT (sentence 3).\",\n    [0, 1, 2, 3, 4],\n    \"included\"\n  ],\n  \"1\": [\n    \"The note describes the initial emergency presentation after 5 days of fever. It does not mention any prior IVIG infusion or persistent fever 48 hours after IVIG. The patient has not been documented as receiving standard therapy, so the failure-to-respond condition is not met.\",\n    [0],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The note does not report the patient's weight. A 2-year-old is usually above 5 kg, but a good note could plausibly omit weight, so this cannot be confirmed or excluded from the available information.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The note states that the patient will provide informed consent (sentence 5). Although the patient is a 2-year-old, the criterion allows parent or legal guardian written consent, and the note indicates consent will be obtained.\",\n    [5],\n    \"included\"\n  ],\n  \"4\": [\n    \"The note does not mention health insurance status. A good note could plausibly omit this, so it cannot be determined from the available information.\",\n    [],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The patient is a male 2-year-old. Contraception requirements do not apply to a pre-pubertal male child, so the criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BRzb6cquCMs6iMKAY",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1758,
+      "output_tokens": 2355,
+      "output_tokens_details": {
+        "thinking_tokens": 1589
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20144__NCT02390596__inc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f2e60810e8e49c1689fbd45813a45f259f4f56bb6cbf47ad178546fa603c18c0",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a 4-year-old with a history of allergic rhinitis and no history of wheezing (sentence 1). The current presentation of sudden coughing while playing in a sandbox, followed by persistent unilateral wheezing, is more suggestive of an acute event such as foreign body aspiration. No asthma diagnosis is documented. A good note would document a clinical diagnosis of bronchial asthma, so its absence indicates the criterion is not met.\",\n    [1, 2, 3],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The note does not explicitly document the patient's ability to swallow tablets. A 4-year-old's tablet-swallowing ability is not routinely recorded in an ED note, so the information could be missing even if the criterion holds. Sentence 8 indirectly suggests the patient will comply with protocol without practical issues, but it does not specifically confirm tablet swallowing.\",\n    [8],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS8HDimnVkosiQ946",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1096,
+      "output_tokens": 1213,
+      "output_tokens_details": {
+        "thinking_tokens": 878
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201516__NCT00930826__inc"
+}

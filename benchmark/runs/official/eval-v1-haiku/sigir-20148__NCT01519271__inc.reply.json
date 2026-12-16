@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "33469b3baaf70deddf4795221829ad932298d7b47ca697bb23e2acf9c7af9225",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion requires symptoms of mild cognitive impairment. The note describes severe cognitive deficits and memory dysfunction, which is more than mild, so the patient does not match this criterion.\",\n    [0, 1],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires a stable medication regimen for 2 months before study entry. The note does not mention any current medications or changes to them, so this cannot be verified from the note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires capacity to give informed consent and not meeting Parkinson's disease dementia criteria. Sentence 5 states the patient will provide informed consent, which supports capacity. However, the note describes severe cognitive deficits and memory dysfunction with progressive decline, which suggests the patient meets dementia-level criteria, so the requirement of not meeting dementia criteria is unlikely to be satisfied.\",\n    [1, 3, 5],\n    \"not included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS9Ghm665CEj328Ao",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1502,
+      "output_tokens": 1512,
+      "output_tokens_details": {
+        "thinking_tokens": 1166
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20148__NCT01519271__inc"
+}

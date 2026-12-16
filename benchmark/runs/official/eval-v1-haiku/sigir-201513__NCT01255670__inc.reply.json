@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "206050fbc50eb9d0c23b1ab58bc4bf330f6ddc75e1c7d98c275a4f57d40a51b2",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The note describes dysphagia, drooling, fever, and a muffled 'hot potato' voice in an ED presentation, which is suggestive of peritonsillar abscess. It does not explicitly state that the referring doctor suspects PTA, but the presentation makes that suspicion plausible.\", [0, 2], \"included\"],\n  \"1\": [\"The patient will provide informed consent and comply with the protocol, which indicates voluntary participation.\", [4], \"included\"],\n  \"2\": [\"Daily access to e-mail is not mentioned. This is a non-medical fact, and the note does not address it.\", [], \"not enough information\"],\n  \"3\": [\"Language ability in Finnish or Swedish is not mentioned. The note is in English and gives no information on the patient's languages.\", [], \"not enough information\"],\n  \"4\": [\"The patient is a male child, so the female-specific birth-control criterion does not apply.\", [], \"not applicable\"],\n  \"5\": [\"The note describes symptoms suggestive of PTA (hot potato voice, drooling, fever, leaning forward), but no diagnosis, throat examination, or imaging confirming a peritonsillar abscess is documented. The presentation also overlaps with other deep neck infections such as epiglottitis or retropharyngeal abscess, so the diagnosis cannot be confirmed from the note.\", [0, 1, 2], \"not enough information\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BSA1czetJagznYAtd",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1235,
+      "output_tokens": 2095,
+      "output_tokens_details": {
+        "thinking_tokens": 1627
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201513__NCT01255670__inc"
+}

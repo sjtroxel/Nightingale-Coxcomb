@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "dfb4b7657561f4ef291cb0130b1f329cfc710f14304d1e6458fda904b531cad5",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion excludes patients whom the surgeon estimates will not survive 24 hours. The note describes a patient in hemorrhagic shock (BP 60/30 mmHg, HR 140/min, pale) with extended intraperitoneal hemorrhage from splenic rupture, so the condition is clinically serious. However, the note contains no surgeon's prognostic estimate or any statement about expected survival within 24 hours. Such a judgment could plausibly be left out of the note, so the criterion cannot be confirmed or ruled out.\",\n    [3, 4, 5],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS35AC1Sqwd2tCXAS",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1464,
+      "output_tokens": 763,
+      "output_tokens_details": {
+        "thinking_tokens": 544
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201424__NCT02229695__exc"
+}

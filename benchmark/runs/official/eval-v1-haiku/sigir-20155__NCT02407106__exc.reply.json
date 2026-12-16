@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01M4RN3u1DoHPqUfqiw6iaiW",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9669f86c5d23474f4b022749804bd3f1ac6e1a4e",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ea0f5f566bc6e5e47adc3182b1a02ba61876751d270077854e8a0a67a7d84c1b",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:42:42Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSrA4KEAgkGAI4AUIIdGhpbmtpbmcSDJwcVrcQnqe6DsOi8BoMXPzO5erChCi51GGTIjAnzMqZi/VVfkClzAPfdmHeIru/7SL/vJzseuSuSgLo+NyGubHepmWy0m88YrCJ2T4qyQ0zIrOsi6MXDCbJeMjnXz9PQSx2XhzjnR0mFioWJGpF2MgbKzmiC3N74De8nYAhj4ehMqOxiY04YHez8HnHny8BsWjezLnayM31ZD56J3Qn43jFQcLs0ZfQg5FnN0Jb4LaQF357DkseZ0t/x7TF+EDUM3L9s31/OmKDVgUdauw6UOugNydFsRnga6MWVepZEQHYBuQ/npk6Cz0UfaB/taAQNxsQBu0qmO0BGPJUWwx85c6+jcStDWjyydft6WoRE/rQCBhLoCfMn3ufqOV1aeNpXVSQoxPsqEWJnaTq0esdjrhMvK6X/eJFiLymbjwpe4ygInUH35tL3U2tc3KFy4G1PjUcl8A3HH72tPqbFV7A4rEACfATASpxdVzzoR0AHD6rgvagCL5ferpUvIX0ce/TUU6KmIPDcKf+vH4SuWGQOTrD0WK4ECUbDdYrF1zwlmpjgL27Afo1pYsBLnEEod1X7onCJeXE6FsJsiwfgKK9GKWQsWlVOeGUsUjrjrtf3WQFsJAngp3JBHLRR76pk8r8z4y2tiJopX80VhHaAGJLJGYWXz2vmikTjocBbiYARoMR7TOTlY3wFuqcyOV1eKlDc1h9Mc6uTttYx1q4oNC2KUjcZ+/1SD/7FrccRDCKLUenx9bfPrWoJmYfgLvoJmBfkqe3It9oYQFPu3mudFSKz4qTkoEIMtUECOhiJ/bJhAq5nsT0HOSQMHw66miqheS9PPaHSwbr4V7w7cN6zhKtfsDA8PLJxDUcjBHfnp8LA3CHHSPRw0tl/r8ICEj4ur9QGaUezgTlB9NtRXeg84NzH0Sq+LpFx07lKkCIBsKVzDPjpmqTywvX65yfxyM9+BPUHd0ZvHXos0IpqJ33L8wNU5Ipe3v5bbx+yKZpeA7OKfhiu0RSwBSfmnfvbdngFZtHHA3RoUE1qCEppGYRRQkhtvdR6UdtWpBiI92BxouZL4MOjDK1hNVQ4Z6PoctiGh4cBRKUlm+3PPtb40wgSFeEX/XpoSNscqINAJbn/q/qP9rltESNONSGIsLY+VZqxbHCT8vwdwe2gi0VENCDtlMXmhO98WLSWIzRa9GXodei3wFzerx7wZkHu9Zkw+fJHg/zdCbOlxYKyZ5lMutn38Fs2BwP3Ma8W5x746rgjoewASJKZmJXpCGhlU0+Oftd1LGqwOVHjTOU8WT8BrHraqGTaYSrK4hihu2OwhtQX1L/SJQo/VxhClrDbMfsf7nhiph4jKOzz01fZw2UNSlg+fnc5HmfvK9tEi6nFQHLOnLIlcmf2RRn9UkwjgB4kVB85clF3bbpaZ+ZmxtIRzytVHrnQdrboNmo0UqDZdGc5pAY2cBk66blFr7IQhuSHZ2ECul3o2Q2TrInJOoIXfaRd7Y6soT0d8AZuzZGwv6ZieQD65A1sZh6p8CUvZfL2VeZzvieBNbR21cL4b6htEsG8z8oSw99c7gHIs3Ar3ZZNLYh+urxspKvEq+wQUUV0Q3XrTLub1uoNlZ3qyuRX+Jkhscjr4QuvJq4dK2/ZdxhxHY+aEiEHkkqITrQeQ4sRo6ZsufJO6Jf4C1vc8fgdgBn42oMAJsm8J7gxDj0SN5YykqtVohA+V2snr3dYHkoit8mBctNqEUR+Po4vuxpOkOu3W7qMqmnnzERvvlyWzV6Rf8o/cL4rHWkjHINwglXCenk2L7NRLqFIKnY4DOW02DbWr0zbP4mtiu+gt1DC0k8bZl/2ISuIEx18nYgDjKctE2lUMhugV/wABvk84gJi8q7g5wgFgHLBnDZ2EMt7LdeZdMluBDmwkmajkAi9YZzUnEnj4ivE/MrB8zte9wZb4g2W0ZaYC8f17n3euR3LvB5Djx19L9GibyS+Db9sAThj/Sg0iFoCRuNnvKdjFOxRUmge9moOa4oR+z8zj1dJO8CLOtYy8hxtWqqKgybFMp50SCBBD9QnAgSawbVz6X1z82wagHr99zx+x9zVMVL91meNj8+GH/r/HodrqMFHiUhSUU6f9FzWPCE3fbNEAuBmdHV/OU4jXwlxjiyYyk//4ZwfKS83u5GubyA8yrG7fprMGmJWssSXXBBj8Lj7z4yVdqy4Pxy4Wh//3INBSNIlrUmsxKOkwrrvASPQ576P/dTEDb7v5tweNqcJmZ8/T0rslJsyrdhAoFHEPzN/MP/Tx39M8DNcGOjKz6Weqaqls8IoRjdJEEradb1bITueaSvVMzmshpxoO6uhfGJtb52NbnyekKMSO2evjOYjykdky/a2vYD+3TbArxB8SBaox6IMU3U3bLwlMeGR7YYeclvaLhccLWgRRqGSCVhg5w1FPQYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient has no previous medical problems and no documented prior diagnosis of rheumatic fever, so the premise of a time window since a first diagnosis does not apply.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient states she will provide informed consent and comply with the trial protocol without practical issues, which indicates no refusal to take the tablets.\",\n    [4],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci64BS6YJpq4Z4WNnJZB2",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1120,
+      "output_tokens": 615,
+      "output_tokens_details": {
+        "thinking_tokens": 456
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20155__NCT02407106__exc"
+}
