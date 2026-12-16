@@ -1,0 +1,66 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CUQB6hAUdUeWpHnG3r1SXT",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9bb917668e63dda1ddcb7f27e41b0b7269dd0971",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "cde6d03a8fc038fe6a648df7fc0667a538dfc2d2f5e892a32604d539dbb62db1",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:56:26Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note says the patient will provide informed consent.\", [6], \"included\"], \"1\": [\"The patient is a 31-year-old male, so he is an adult. The pregnancy and birth-control requirements do not apply to males. Weight is not given, but nothing suggests he exceeds 150 kg.\", [0], \"included\"], \"2\": [\"No chest radiograph is reported, so a new pulmonary infiltrate cannot be confirmed.\", [], \"not enough information\"], \"3\": [\"This is a header for the symptom list. The patient has cough, egophony and fever, so at least two symptoms are met.\", [0, 4, 5], \"included\"], \"4\": [\"The patient has a productive cough.\", [0, 1], \"included\"], \"5\": [\"The patient has a productive cough, but the sputum is not described as purulent or changed in character.\", [0], \"not enough information\"], \"6\": [\"Egophony in the left lower lung field is evidence of consolidation.\", [5], \"included\"], \"7\": [\"The respiratory rate is 15, which is not tachypnea, and dyspnea is not reported.\", [4], \"not included\"], \"8\": [\"The temperature is 103.4, which exceeds the fever thresholds. The measurement route is not stated, but 103.4 F is above all of them.\", [4], \"included\"], \"9\": [\"No WBC count is reported.\", [], \"not enough information\"], \"10\": [\"No oxygen saturation or PO2 is reported.\", [], \"not enough information\"], \"11\": [\"The patient has fever and a focal lung exam, which might require hospitalization, but the note does not say whether hospitalization or IV therapy is needed.\", [4, 5], \"not enough information\"], \"12\": [\"The note says the patient will comply with the trial protocol.\", [6], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65CThfyzh6UGZrm7bEA",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1817,
+      "output_tokens": 574,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201524__NCT00540072__inc"
+}

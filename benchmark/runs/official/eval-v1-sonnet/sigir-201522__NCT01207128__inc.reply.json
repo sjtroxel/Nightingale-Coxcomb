@@ -1,0 +1,66 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CUQB6hAUdUeWpHnG3r1SXT",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9bb917668e63dda1ddcb7f27e41b0b7269dd0971",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b2b7eb0db390948483e9166dbb6b4849bb4950257e136a2becf8d2d4d168bd36",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:56:26Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"Sentence 4 states the patient will provide informed consent, so this criterion is met.\", [4], \"included\"], \"1\": [\"Assent is only needed for patients who cannot consent themselves. This patient is a 65-year-old adult who consents on his own, so the criterion does not apply.\", [4], \"not applicable\"], \"2\": [\"The patient has a pulmonary cavity with a mobile fungus ball and a sputum culture showing septate, acute-angle branching hyphae, which suggests Aspergillus. This is likely chronic pulmonary aspergillosis (aspergilloma), not invasive aspergillosis. No galactomannan index is reported, and the patient is not described as having proven or probable invasive disease or hematological cancer. Because the criterion requires invasive aspergillosis with a positive GM, he does not appear to meet it.\", [1, 2, 3], \"not included\"], \"3\": [\"The patient is 65 years old, which is over 18.\", [0], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65CTxoTcUzZaaQFuXmC",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1261,
+      "output_tokens": 326,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201522__NCT01207128__inc"
+}

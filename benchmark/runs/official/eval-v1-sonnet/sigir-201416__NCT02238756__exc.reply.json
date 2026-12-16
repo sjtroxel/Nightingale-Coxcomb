@@ -1,0 +1,66 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CUQB6hAUdUeWpHnG3r1SXT",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9bb917668e63dda1ddcb7f27e41b0b7269dd0971",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "acf0fa38a878d3ee48772edd87ecbca3f31edd0ba03ee11000a8ee4e61cd2c72",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:56:26Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"No mention of investigational product use or planned use.\", [], \"not excluded\"], \"1\": [\"No vaccine history documented. She attended a stray animal campaign, but there is no mention of vaccination within 4 weeks.\", [0], \"not enough information\"], \"2\": [\"Only NSAIDs and a topical muscle relaxant were prescribed. No immunosuppressants are mentioned.\", [2], \"not excluded\"], \"3\": [\"No immune deficiency is mentioned.\", [], \"not excluded\"], \"4\": [\"No autoimmune disease is mentioned.\", [], \"not excluded\"], \"5\": [\"No immunoglobulin or blood product administration is mentioned.\", [], \"not excluded\"], \"6\": [\"The patient has an acute illness (clinical rabies) with hospitalization, which would interfere with safety assessment.\", [3], \"excluded\"], \"7\": [\"The patient has a significant acute disease (symptomatic rabies encephalitis) that is severe and life-threatening.\", [3], \"excluded\"], \"8\": [\"No congenital defects are mentioned.\", [], \"not excluded\"], \"9\": [\"No known allergy is mentioned.\", [], \"not excluded\"], \"10\": [\"No beta-lactam allergy is mentioned.\", [], \"not excluded\"], \"11\": [\"No alcohol or drug abuse is mentioned.\", [], \"not excluded\"], \"12\": [\"No prior neurological history or seizures are mentioned. Current neurological symptoms are from the acute infection.\", [3], \"not excluded\"], \"13\": [\"No HIV, HBV or HCV seropositivity is mentioned.\", [], \"not excluded\"], \"14\": [\"The patient is stated to comply with the protocol without issues.\", [4], \"not excluded\"], \"15\": [\"No anaphylaxis history is mentioned.\", [], \"not excluded\"], \"16\": [\"No coagulation impairment is mentioned.\", [], \"not excluded\"], \"17\": [\"The 'Additional' criterion is non-specific and has no content to evaluate.\", [], \"not applicable\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65CTnPGT5AddhZrCyvL",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2044,
+      "output_tokens": 676,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201416__NCT02238756__exc"
+}

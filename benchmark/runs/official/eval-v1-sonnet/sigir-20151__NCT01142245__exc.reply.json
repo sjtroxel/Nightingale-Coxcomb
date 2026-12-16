@@ -1,0 +1,66 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CUQB6hAUdUeWpHnG3r1SXT",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9bb917668e63dda1ddcb7f27e41b0b7269dd0971",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "16291c22e636cd4790c2990610ae47fb641adf20b0552322238749fd825d78e4",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:56:26Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note states the patient will provide informed consent, so this criterion is not met.\", [4], \"not excluded\"], \"1\": [\"No endoscopy has been done yet, so the Forrest classification is unknown. The patient is hemodynamically unstable with coffee-ground emesis, but the ulcer appearance is not described.\", [0, 1], \"not enough information\"], \"2\": [\"Endoscopic treatment has not been described. The patient is in shock, but the note does not say that immediate surgery is indicated or that endoscopic therapy failed.\", [1, 3], \"not enough information\"], \"3\": [\"The patient is critically ill, but he is being resuscitated and admitted to the ICU for active care. He is not described as moribund with treatment withheld.\", [1, 2, 3], \"not excluded\"], \"4\": [\"He has decreased mental status, but he is not described as unconscious. There is no trauma or burns, and no mention of continuous artificial ventilation.\", [2, 3], \"not excluded\"], \"5\": [\"The note mentions no malignancy.\", [], \"not excluded\"], \"6\": [\"The note gives no information about varices. The cause of the upper GI bleed has not yet been established.\", [0], \"not enough information\"], \"7\": [\"The note does not mention a Mallory-Weiss lesion. Vomiting is present, but no endoscopy has been done to identify the cause.\", [0], \"not enough information\"], \"8\": [\"The note does not mention phenytoin or theophylline use.\", [], \"not excluded\"], \"9\": [\"The note does not mention PPI or H2RA use.\", [], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65CTsqnC7JCe8RWS33j",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1693,
+      "output_tokens": 525,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20151__NCT01142245__exc"
+}

@@ -1,0 +1,66 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CUQB6hAUdUeWpHnG3r1SXT",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9bb917668e63dda1ddcb7f27e41b0b7269dd0971",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a66428b73c08fc438eed13fe10c94ab2e40224e2887784c6b160a95d2c3b9419",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:56:26Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"This is a header line, not a real criterion, so it is not applicable.\", [], \"not applicable\"], \"1\": [\"The patient is a 32-year-old male, so pregnancy and lactation do not apply.\", [0], \"not applicable\"], \"2\": [\"The note does not mention any need for prolonged antibiotics for another cause. Such a need would likely be noted if present, so it can be assumed absent.\", [], \"not excluded\"], \"3\": [\"The patient has an alternative etiology for his diarrhea. The stool smear shows ellipsoidal cysts with 2+ nuclei after a hiking trip with untreated water, consistent with Giardia infection. This is another known enteric pathogen, so he is excluded.\", [0, 1, 3, 4], \"excluded\"], \"4\": [\"The note does not mention IBD, Crohn's disease, short bowel syndrome, or ulcerative or ischemic colitis. These chronic conditions would likely be documented, and the acute presentation points to infection.\", [0, 3, 4], \"not excluded\"], \"5\": [\"The note does not mention laxatives or motility-altering drugs.\", [], \"not excluded\"], \"6\": [\"The note does not describe hypotension or hemodynamic instability. The patient presents to an office with mild symptoms, so he appears stable.\", [0, 1, 2], \"not excluded\"], \"7\": [\"Nothing in the note suggests a condition that would preclude safe participation. The patient will consent and comply with the protocol.\", [5], \"not excluded\"], \"8\": [\"The note does not mention immune suppression, HIV, malignancy, or recent chemotherapy.\", [], \"not excluded\"], \"9\": [\"The note does not mention prior colon surgery, which would likely be documented if present.\", [], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65CTwoib8SVqk179rRM",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1981,
+      "output_tokens": 586,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201521__NCT01959048__exc"
+}

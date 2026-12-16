@@ -1,0 +1,66 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CUQB6hAUdUeWpHnG3r1SXT",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9bb917668e63dda1ddcb7f27e41b0b7269dd0971",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f602d9a4cbd30b4f791df7693584ff3ef0cc98a6d5e80d0bd620d2651d862c1f",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:56:26Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The patient has hypertension, but no blood pressure values are given, so severity cannot be judged. A good note would likely record BP, so the omission leaves this open.\", [3], \"not enough information\"], \"1\": [\"No valvular disease or cardiomyopathy is mentioned. The physical exam is normal, so this is assumed absent.\", [6], \"not excluded\"], \"2\": [\"There is no history of myocardial infarction. This is her first-ever chest pain, and the EKG shows only nonspecific changes.\", [0, 7], \"not excluded\"], \"3\": [\"The pain began 2 days ago for the first time, with episodic pain at rest or on exertion and a recent onset pattern. This suggests new-onset angina, which is effectively unstable angina, and not chronic stable angina.\", [0, 1, 2], \"excluded\"], \"4\": [\"There is no mention of heart failure. The exam is normal and there is no evidence of it.\", [6], \"not excluded\"], \"5\": [\"Anemia is not mentioned and there are no related findings. Labs are not provided, but it is not suggested.\", [], \"not excluded\"], \"6\": [\"The EKG shows only nonspecific changes, with no arrhythmia or AV block reported.\", [7], \"not excluded\"], \"7\": [\"No liver or renal disease is mentioned. She takes no medications and has no relevant history.\", [], \"not excluded\"], \"8\": [\"She denies diabetes.\", [4], \"not excluded\"], \"9\": [\"She is hypertensive and no low BP is reported. Hypotension is unlikely, though no value is given.\", [3], \"not excluded\"], \"10\": [\"She is 58 years old and so is presumably postmenopausal. Pregnancy and nursing are not mentioned and are unlikely.\", [0], \"not excluded\"], \"11\": [\"She takes no medications and no nicorandil hypersensitivity is reported.\", [5], \"not excluded\"], \"12\": [\"She currently takes no medications, so she is not on calcium channel blockers.\", [5], \"not excluded\"], \"13\": [\"Nothing suggests she is ineligible for SPECT. She is obese, but this is not a clear contraindication.\", [3], \"not excluded\"], \"14\": [\"No asthma, bradycardia, or other beta-blocker contraindication is mentioned.\", [], \"not excluded\"], \"15\": [\"She will comply with the protocol without practical issues, so there is no geographic barrier.\", [8], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65CThgCec1e5hYHDNJ1",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1445,
+      "output_tokens": 807,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20141__NCT01397994__exc"
+}

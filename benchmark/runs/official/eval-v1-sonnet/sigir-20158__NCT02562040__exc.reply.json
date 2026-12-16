@@ -1,0 +1,66 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CUQB6hAUdUeWpHnG3r1SXT",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9bb917668e63dda1ddcb7f27e41b0b7269dd0971",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8af80d8638ddaa8b7ddaa9d65fd69ae2e2a29b6688500541e8d21a62fd2bf504",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:56:26Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note does not mention any previous tonsillectomy. A prior surgery would likely be noted, so it is assumed absent.\", [], \"not excluded\"], \"1\": [\"Recurrent tonsillitis is not mentioned. It would likely be noted if present, so it is assumed absent.\", [], \"not excluded\"], \"2\": [\"No BMI or weight data are given, so severe obesity cannot be confirmed or ruled out.\", [], \"not enough information\"], \"3\": [\"No height or weight data are given, so failure to thrive cannot be assessed.\", [], \"not enough information\"], \"4\": [\"This is a general header for severe chronic conditions. None are mentioned in the note.\", [], \"not excluded\"], \"5\": [\"No cardiopulmonary disorder is mentioned, and it would likely be noted if present.\", [], \"not excluded\"], \"6\": [\"No bleeding disorder is mentioned.\", [], \"not excluded\"], \"7\": [\"Sickle cell disease is not mentioned.\", [], \"not excluded\"], \"8\": [\"Epilepsy is not mentioned. The note only says there is no history of headache or night terrors.\", [1], \"not excluded\"], \"9\": [\"No PSG results are provided, so arrhythmia cannot be assessed. It is not a documented baseline condition.\", [], \"not enough information\"], \"10\": [\"Diabetes, narcolepsy and poorly controlled asthma are not mentioned. Daytime sleepiness is explained by the sleep-disordered breathing symptoms, and narcolepsy is not diagnosed.\", [0, 2], \"not excluded\"], \"11\": [\"No genetic, craniofacial, neurological or psychiatric conditions are mentioned.\", [1], \"not excluded\"], \"12\": [\"No medication use is mentioned.\", [], \"not excluded\"], \"13\": [\"Autism is not mentioned.\", [], \"not excluded\"], \"14\": [\"The boy has declining grades, but no intellectual deficit or self-contained classroom placement is mentioned.\", [2], \"not excluded\"], \"15\": [\"No developmental disability or ABAS-3 score is mentioned.\", [], \"not excluded\"], \"16\": [\"The note says the patient will comply with the protocol without practical issues. No planned move is mentioned.\", [3], \"not excluded\"], \"17\": [\"Foster care is not mentioned. The parents are involved.\", [2], \"not excluded\"], \"18\": [\"The parents were contacted by the teacher and there is no mention of a language barrier. The patient is expected to comply with the protocol.\", [2, 3], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65CTpceJ2rhQTMfUNx2",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1849,
+      "output_tokens": 847,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20158__NCT02562040__exc"
+}

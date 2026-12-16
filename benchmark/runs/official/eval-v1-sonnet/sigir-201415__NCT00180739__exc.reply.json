@@ -1,0 +1,66 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CUQB6hAUdUeWpHnG3r1SXT",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9bb917668e63dda1ddcb7f27e41b0b7269dd0971",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "45f24456f867a65bcbcb36556afabdf4a41875a2b548baa23efc3014324246c0",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:56:26Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The point-of-care pregnancy test is negative, so the patient is not pregnant by test. The pregnancy exclusion is not met.\", [3], \"not excluded\"], \"1\": [\"The exam shows an 18-week sized uterus, which is under 20 weeks. The ultrasound gives dimensions of 12x9x7 cm and does not suggest more than 20 weeks.\", [1, 4], \"not excluded\"], \"2\": [\"The note gives no information on uterine abnormalities, scars or cerclage, and no history of them. A good note would probably mention them, so they can be assumed absent.\", [], \"not excluded\"], \"3\": [\"The note does not describe fibroid location or submucosal extent. The multiple cystic areas are possibly a mole, but nothing indicates a submucosal fibroid.\", [4, 5], \"not enough information\"], \"4\": [\"Adenomyosis is not mentioned and is not in the differential diagnosis.\", [5], \"not excluded\"], \"5\": [\"There is no mention of dialysis, and the biochemical profile is normal.\", [2], \"not excluded\"], \"6\": [\"The complete blood count is normal, so hematocrit is unlikely to be below 25.\", [2], \"not excluded\"], \"7\": [\"The CBC is normal and there is no mention of hemolytic anemia.\", [2], \"not excluded\"], \"8\": [\"No cardiac disease is mentioned.\", [], \"not excluded\"], \"9\": [\"The ASA score is not given. Nothing suggests significant systemic disease, but the nausea and vomiting are acute and the picture is unclear.\", [0, 2], \"not excluded\"], \"10\": [\"No cerebrovascular disease is mentioned.\", [], \"not excluded\"], \"11\": [\"No anticoagulation or bleeding disorder is mentioned. The vaginal spotting has an acute likely cause.\", [0], \"not excluded\"], \"12\": [\"The ultrasound shows multiple cystic areas in an enlarged uterus, and the differential includes a vesicular (molar) pregnancy. That would be uterine pathology other than leiomyoma. The diagnosis is uncertain, but the patient may well have such pathology.\", [4, 5], \"excluded\"], \"13\": [\"No pelvic infection or PID history is mentioned. The abdominal tenderness is non-specific.\", [1], \"not excluded\"], \"14\": [\"There is no extrauterine pelvic mass. The ultrasound reports only the enlarged uterus.\", [4], \"not excluded\"], \"15\": [\"Weight is not mentioned. It is likely not above 110 kg, but this is not certain.\", [], \"not excluded\"], \"16\": [\"Abdominal scarring is not mentioned.\", [], \"not excluded\"], \"17\": [\"No implanted devices or MRI contraindications are mentioned.\", [], \"not excluded\"], \"18\": [\"No contrast intolerance is mentioned.\", [], \"not excluded\"], \"19\": [\"The patient will comply with the protocol without practical issues.\", [6], \"not excluded\"], \"20\": [\"No intrauterine device is mentioned.\", [], \"not excluded\"], \"21\": [\"There is no mention of breastfeeding, and the patient presents with 12 weeks of amenorrhea.\", [0], \"not excluded\"], \"22\": [\"The number of fibroids is not specified. The ultrasound shows cystic areas rather than multiple fibroids.\", [4], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65CTgBfKMidX36asmqo",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2042,
+      "output_tokens": 1128,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201415__NCT00180739__exc"
+}

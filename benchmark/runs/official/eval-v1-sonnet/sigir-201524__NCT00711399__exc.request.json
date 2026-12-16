@@ -1,0 +1,23 @@
+{
+  "backend": "anthropic-batch",
+  "body": {
+    "max_tokens": 6000,
+    "messages": [
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 31 yo male with no significant past medical history presents with productive cough and chest pain.\n1. He reports developing cold symptoms one week ago that were improving until two days ago, when he developed a new fever, chills, and worsening cough.\n2. He has right-sided chest pain that is aggravated by coughing.\n3. His wife also had cold symptoms a week ago but is now feeling well.\n4. Vitals signs include temperature 103.4, pulse 105, blood pressure 120/80, and respiratory rate 15.\n5. Lung exam reveals expiratory wheezing, decreased breath sounds, and egophany in the left lower lung field.\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Assessment of Cough and Wheeze With Breath Sound Documenting Device\nTarget diseases: Respiratory Sounds\nInterventions: PulmoTrack® 2010 with WIM-PC™ and WIM-CC™ Technologies\nSummary: The study goal is to create a database of respiratory sounds recordings, to evaluate and validate the WIM technology and to evaluate the efficacy of a specific treatment by comparing the severity of the respiratory symptoms before and after the administration of the treatment.\nExclusion criteria:\n 0. Chest tubes\n1. Skin lesions precluding attachment of sensors\n2. Respiratory distress\n3. Pregnant women\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "output_config": {
+      "effort": "high"
+    },
+    "system": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}."
+  },
+  "body_sha256": "942f435332ff25f9cb42a03152a323e1de6dd3dde95aa958f873d6cc5bac4577",
+  "criterion_count": 4,
+  "kind": "exclusion",
+  "nct_id": "NCT00711399",
+  "patient_id": "sigir-201524",
+  "request_id": "sigir-201524__NCT00711399__exc"
+}

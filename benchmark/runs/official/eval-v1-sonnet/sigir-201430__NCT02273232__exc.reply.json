@@ -1,0 +1,66 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CUQB6hAUdUeWpHnG3r1SXT",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9bb917668e63dda1ddcb7f27e41b0b7269dd0971",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2e987c896b9a862735b042984a0900111361c2d07103f60a5ea3d691449db769",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:56:26Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"No mention of upper limb PVD; the presentation is lower limb claudication. A good note would likely mention it if present.\", [0, 7], \"not excluded\"], \"1\": [\"Past uncomplicated MI 2 years ago, but no current heart failure, unstable angina or other severe cardiac condition documented. Takes isosorbide dinitrate, which suggests some angina or coronary disease, but severity is not stated as severe.\", [2, 4], \"not excluded\"], \"2\": [\"Exercise risk class C or above is not stated. Prior MI and TIA may raise the class, but an uncomplicated MI with no current symptoms or instability does not clearly place him in class C. There is not enough information to determine the class.\", [2, 4], \"not enough information\"], \"3\": [\"No respiratory condition is mentioned.\", [], \"not excluded\"], \"4\": [\"No history of upper limb DVT is mentioned.\", [], \"not excluded\"], \"5\": [\"The medications are isosorbide dinitrate, hydrochlorothiazide and aspirin. He takes no glibenclamide or nicorandil.\", [4], \"not excluded\"], \"6\": [\"No Raynaud's disease is mentioned.\", [], \"not excluded\"], \"7\": [\"No MRA contraindications such as implants, claustrophobia or renal failure are mentioned.\", [], \"not excluded\"], \"8\": [\"The patient is a man, so pregnancy does not apply.\", [0], \"not applicable\"], \"9\": [\"No amputation is mentioned, and he walks uphill.\", [0], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65CTntKpWuJ5aVgjVWZ",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1719,
+      "output_tokens": 519,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201430__NCT02273232__exc"
+}

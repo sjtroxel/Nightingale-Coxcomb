@@ -1,0 +1,66 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CUQB6hAUdUeWpHnG3r1SXT",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9bb917668e63dda1ddcb7f27e41b0b7269dd0971",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9c7855a086ec0aefc76aaabe7a48bc2ba8cf7ff7dfe0cf68efaf167bcc2b1999",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:56:26Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The trial requires permanent residents of the Luanshya district in Zambia. The patient is a humanitarian worker preparing to travel to Brazil, so there is no evidence of Luanshya residency.\", [0], \"not included\"], \"1\": [\"The trial requires males or non-pregnant adults aged 18-50. The note says three women in the group are pregnant. Because the 'patient' is a group of 14, the criterion is ambiguous. Ages and the sex of the other members are not given, so eligibility cannot be determined.\", [0, 2], \"not enough information\"], \"2\": [\"There is no information on CD4 count or HIV status for the patient.\", [], \"not enough information\"], \"3\": [\"There is no mention of HIV testing or sero-status at a VCT center. A good note would likely mention it if it were relevant, and the patient is not described as HIV-infected.\", [], \"not included\"], \"4\": [\"The note does not mention any underlying disease. The workers are described as experienced travelers with up-to-date vaccinations, which suggests no obvious disease.\", [1], \"included\"], \"5\": [\"The note states that the patient will provide informed consent.\", [3], \"included\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65CTtawcydDesWiZ9Sm",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1173,
+      "output_tokens": 381,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201426__NCT00373048__inc"
+}

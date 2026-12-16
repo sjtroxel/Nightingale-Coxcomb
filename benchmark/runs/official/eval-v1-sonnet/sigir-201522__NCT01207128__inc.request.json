@@ -1,0 +1,23 @@
+{
+  "backend": "anthropic-batch",
+  "body": {
+    "max_tokens": 6000,
+    "messages": [
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 65-year-old male with a history of tuberculosis has started to complain of productive cough with tinges of blood.\n1. Chest X-ray reveals a round opaque mass within a cavity in his left upper lobe.\n2. The spherical mass moved in the cavity during supine and prone CT imaging.\n3. Culture of the sputum revealed an organism with septated, low-angle branching hyphae that had straight, parallel walls.\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Trial of Combination Antifungal Therapy (Vori+Mica vs. Vori+Placebo) in Invasive Aspergillosis\nTarget diseases: Aspergillosis\nInterventions: Voriconazole, micafungin\nSummary: The purpose of this study is to evaluate the therapeutic effectiveness of combination antifungal therapy (CAT) of voriconazole plus micafungin versus voriconazole plus placebo equivalent as primary therapy for invasive aspergillosis (IA) in patients with hematological cancer.\nInclusion criteria:\n 0. The patient or legally authorized representative has signed an informed consent/assent.\n1. Assent will be obtained as required by the UAMS IRB.\n2. The patient has a diagnosis of proven or probable invasive aspergillosis and with positive Aspergillus GM index (≥0.5 ng/ml) provide the patient is not receiving antibiotics, such as piperacillin-tazobactam, that are known to cause false positive GMI\n3. The patient is 18 years of age or older.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "output_config": {
+      "effort": "high"
+    },
+    "system": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}."
+  },
+  "body_sha256": "b2b7eb0db390948483e9166dbb6b4849bb4950257e136a2becf8d2d4d168bd36",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT01207128",
+  "patient_id": "sigir-201522",
+  "request_id": "sigir-201522__NCT01207128__inc"
+}

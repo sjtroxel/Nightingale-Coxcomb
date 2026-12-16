@@ -1,0 +1,66 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-sonnet-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CUQB6hAUdUeWpHnG3r1SXT",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "9bb917668e63dda1ddcb7f27e41b0b7269dd0971",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "febde86be7b0f5fc2f1a833efe1df3b79336e38e388ab6caa1d953aa4b333661",
+    "requested_model": "claude-sonnet-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T20:56:26Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note mentions CVID, which is an immune disorder and not clearly a hematologic disease. No tumor or hematologic disease is described.\", [0], \"not excluded\"], \"1\": [\"The patient is hypotensive (BP 80/40). Hypertension is not mentioned.\", [0], \"not excluded\"], \"2\": [\"Heart failure is not mentioned. A good note would likely mention severe heart failure, so it can be assumed absent.\", [], \"not excluded\"], \"3\": [\"No malignant ventricular arrhythmia or unstable angina is mentioned. Tachycardia at 132 bpm is explained by sepsis and dehydration.\", [0], \"not excluded\"], \"4\": [\"No deep vein thrombosis is mentioned.\", [], \"not excluded\"], \"5\": [\"No adjunctive therapy such as hyperbaric oxygen, vasoactive substances, or Cox-II inhibitors is mentioned. The patient is in the ICU after surgery and might receive vasopressors, but this is not documented.\", [4], \"not excluded\"], \"6\": [\"BMI is not reported, and no obesity is mentioned.\", [], \"not excluded\"], \"7\": [\"Alcohol use is not mentioned. A ruptured liver abscess does not imply alcoholism.\", [], \"not excluded\"], \"8\": [\"Proliferative retinopathy is not mentioned.\", [], \"not excluded\"], \"9\": [\"The patient has CVID and a ruptured liver abscess. CVID is chronic but does not necessarily limit life expectancy to under a year. The acute condition is treated surgically. There is no evidence of life expectancy under a year.\", [0, 3], \"not excluded\"], \"10\": [\"The note states that the patient will comply with the protocol without practical issues, so monitoring should not be difficult.\", [5], \"not excluded\"], \"11\": [\"Heart failure and reduced ejection fraction are not mentioned.\", [], \"not excluded\"], \"12\": [\"No stroke or myocardial infarction is mentioned.\", [], \"not excluded\"], \"13\": [\"The patient is male, so this criterion is not applicable.\", [0], \"not applicable\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci65CTnPBxTpGYcPsDmFC",
+    "model": "claude-sonnet-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1686,
+      "output_tokens": 712,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201417__NCT01745731__exc"
+}

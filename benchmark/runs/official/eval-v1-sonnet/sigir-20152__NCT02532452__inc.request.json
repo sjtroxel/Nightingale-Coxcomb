@@ -1,0 +1,23 @@
+{
+  "backend": "anthropic-batch",
+  "body": {
+    "max_tokens": 6000,
+    "messages": [
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 62 yo male presents with four days of non-productive cough and one day of fever.\n1. He is on immunosuppressive medications, including prednisone.\n2. He is admitted to the hospital, and his work-up includes bronchoscopy with bronchoalveolar lavage (BAL).\n3. BAL fluid examination reveals owl's eye inclusion bodies in the nuclei of infection cells.\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Third Party Viral Specific T-cells (VSTs)\nTarget diseases: Viral Infection, Viral Reactivation, Infection in an Immunocompromised Host\nInterventions: Viral Specific VST Infusion\nSummary: The purpose of this study is to demonstrate that viral specific T-cells (a type of white blood cell) can be generated from an unrelated donor and given safely to patients with viral infections.\nInclusion criteria:\n 0. Immunocompromised patient with evidence of viral infection or reactivation\n1. Age >1 day\n2. Recipients who have had a stem cell transplant must be at least 21 days after stem cell infusion\n3. Clinical status must allow tapering of steroids to < 0.5mg/kg prednisone or other steroid equivalent\n4. Must be able to receive CTL infusion in Cincinnati\n5. Informed consent obtained by PI or sub-investigator either in person or by phone\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "claude-sonnet-5-5",
+    "output_config": {
+      "effort": "high"
+    },
+    "system": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}."
+  },
+  "body_sha256": "54e031dc315da4bd0191cf8b56ac3bec85338788ea9a1101558b27bec8e66379",
+  "criterion_count": 6,
+  "kind": "inclusion",
+  "nct_id": "NCT02532452",
+  "patient_id": "sigir-20152",
+  "request_id": "sigir-20152__NCT02532452__inc"
+}

@@ -37,3 +37,11 @@ Before `eval-v1-haiku` (§13 items 3-5):
   `official-status`: lock hash `c1446de36bb0` and commit `9669f86c5d23` on all 210; answering model
   `claude-haiku-5-5` 210; stop reason `end_turn` 209, `max_tokens` 1; parser outcome `ok` 207, `cut off` 1,
   `unparseable` 2.
+- **`eval-v1-sonnet`**, submitted 2:56 PM at commit `9bb9176` (Haiku's backup commit): live count 305,851, equal to
+  its Phase 2 count. **Fresh Console reading asked** (worst case $6.6422 over half the computed $10.57): balance
+  **$10.59**, organization month spend **$0.31** (the ledger computed $10.57 and about $0.32: within the Console's
+  own lag or rounding; no other project's spend visible). Projection $1.2302. Batch
+  `msgbatch_01CUQB6hAUdUeWpHnG3r1SXT`: created 20:56:26Z, ended 20:57:53Z (1 m 27 s), collected 21:02:14Z. 210
+  replies, 0 to resubmit, 0 no reply. **Charged $0.65, line 2** (305,851 input and 68,227 output tokens).
+  `official-status`: lock hash `c1446de36bb0` and commit `9bb917668e63` on all 210; answering model
+  `claude-sonnet-5-5` 210; stop reason `end_turn` 210; parser outcome `ok` 207, `unparseable` 3.
