@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e6c5b4a4894b0e78722c73d5d4a4b6bfcfecdcee0f99bda788f5d806ae75ce05",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSzSYKEAgkGAI4AUIIdGhpbmtpbmcSDCdI7+X0kdFPBfzvSxoMYlYsAfJeLTa8ygSUIjCLSoBL3NikzG+88z434UKX/HMoJwWJETEByoDIPTCXSQT2Lf3LrJQjy+Dw65eQnr8q6iXlnzF7h4qu8aWxNUhj12T+xlh6g76EYACqu44UWrFDB+QOtp535Mi9M+8d456bTmPYUG9XrhSiVy0xeuzynvaC5iHDUafAE23Mc2MxY4C6CXz04aCTyKvXsbgBSzz35cJoO4n+whiskxWESI81tBPFzg6CBTE4mLtlByL0OYZBg4os11vTha3i2p8w334SOLzKKRp1WMrbgoMQi3+UfjWzdxOYK6+1zjJRJoUGU1SfvqHZMb9ksUgrKi/2VMM2okElXpBLbvWZdn4czbTRQcWK4ArEaV4VHW9TnsFCYcLGnlbIoEUZk9xkgaZTfyxRVpEXl9053woQIntXFQlkaDVAP8eGMybLyGYtRiBeXjPrrBKXV4+UJd+b64AFOGsN0xR8b54kmNiP4+XH9i5Mqa4ikQUyuq4PaUfjqjtllNJBT1hC4j903Rzov8QZL1Zff+Qs+msOKvnecn6JzVZ4MJus2S8ntSLzs8GJZZxH3T9rWHWzp5wLgT0PmI4LgjFAlXy+PMEeU1MJ86vsx+szJag3ew2Ur/of2/VDG4XK4VAjGqQCxRx5M10YpdJdP0X0hlB4UkumIFj6hgjApZTNjnX5QZWu+Zn3hmiYE0NEwGUyz4tjut9IgXEzvrI8vBrdQNFlJ9hRLZSBWl8ry8fmTpBZAzbFG2UMhWMmvTSjQmyxe8KkSvY1xHVD5Yy5XNtrxWGnSb2cfySOoT5hwAOu9Hg/SAkGcUuLSJcaRtfODAnBcudn+eG6oAlZA56aLNFlIkPSZpOESRa9JYMgRdqOX0IcP17iH9Ko3mttQLWzUORH0hgwXZsAcZ7DVzLxO9fZoNRBqIiSMKciBC4WAAFfo9QGVEnJRt2wDiXZSLWfBaUwMX6Hpp19UyiHyZH7r1jZ4RplHaD55qiE8YQABazcCFAUv5pOub75CparUxo3861r6vxaSg740vZWr35gTU17soSQ3AlDntlvz8+AizARa32WVJybz+hld1z/xsxTDHcJyoWJp0/JnxeYYjh77mZ5UzleR5hD7P7LfzBNB8xyNpPvsbES7ULZ2+4ZLRHELPg+EujHrars8dAqFKEyznhfitqWZsxd1nYKiGPdUzdhNydTFRg/NCZSs+mbLukdfvDEs+OTMpWid6uqD27a7K3F4xSWiHK6U1MrytB0WFNV2dcrrb2YkDNn3dvJkGlbteAkBTIUzl6K85vcttDqqn1BZScF0Mit6hBevzPPVy3HOfnL9+XNlJkP3KVNTsxlOKP0zGB8Vswe6+PfTnBSF6fiu+4R8GiHdMgTlEIffTH5ub0AQFkNUuFWvfywGL260BCWDxcrkn7T6Dc6dw5jKwVkHSE2gS5biXnFy06lxdjNCJJb04PcTpRCopWOuViYkAmt+aMyGAzpJ2criZH57esu0T6xk9cdrWoGNxq3BF3Pr9s5U5S9aOeOOla9Xbl6NxBKd4VhdOIrswLOku2LqEHQxzPL4rFAtZXmi8q84TwNbZNjVbnlYWz21IDBCo42nV8V72709Cplj9Eb6mD6PtnG4ROBR9YIzjJCFsI3G8d00wCdsm0yKkxARbtEmdBcgsMa/JRa57oH22oOi45Tvlhd3bZa0lGOaFdYEB5MjQgsksXZvroVRiRv1bjuJCrCdkN1qsTzY7dPXnaMTEUxPvYs3kAbBGRu9ck5aFI7PTdGzJLpqdjgSaSxVtrcp2grfct6he6xjCKe4DwssBxGadeXObffiT0dqNAbJ0fL724bfC+BBq8W9hymhJZyhFzwj5/ZBJlSsECAqtBqWverTGBTFZRBy6jvLpWm3VrNbFWv4s9/tcIhY1ulxAtxMfXEkIf5qI/rbXloPUhG7NXA6/axI7+hj2LXGGwVPhTfLpSZYOGqiqlzLnkZisthQ2fHf8ItdVrTcYFxE0FDN6FArGaKswj/1IyKlZB4S/1QcIuZmCXlAB7I/M0wf55yYmF1xnGSz/dlQIkheCo+vDTZAFRXsLw+qsDVsNbtegUM7CGWqBh61u6bPwVOx6rx7zXp6N7dkxI/7qf1rAbpxxlujbnHEacCrBIodS4JUCU6Ztnc3Decg/fo+Rs9fJ0rCTrK8RGmui+hzBRB35OIWY27wN/lBV9CpCL8Rwzyl0kZsxmxx6LR4dZxKyRXQ9bZo1YHFaRP34epfULkO4OB2Qg7aiPx/7uT2242tlK0MaoLCW+kk6bKcuHJZxH/3Of7wgQWmoQ0p9B6pA7AT7oWpFhyAsrT4NtxcbeNK6Dn/OuSSGFS94buWi3b8Zy4/LHQ6v6BI3G7A5TmkNANrh2ilzRvtcvW0m+CQ4gn4/8Y1lMuaNMEs1rcxyAF3iNbFF8m9BFXbgaVhkkBxlR8nPmyXTilquf5qs/ITLIOjRJtPupFzmbCsM9NGNU3MFMvgA2JePoP3V6Vsu14I4RZTxkvItCvY/Rmx1rkFGn3VKCVkcA+Bt17NtG1nDltBOwI+GHkolJl04AQl/YnU2qULoHkDRm7X78mKL0dhSXnqzmfNV5xEYtSBCU8OWgEoMpkHNNqYikblurA7omfMFeXq2EKqdcFPmyvdkypKcPCTs3QnZlc5jeVwu1YiF7Cqi/iphz+OAh9cQYKtDLPZ2CRWp7A/btqnNoNklAfaEKz8Yi1rCASkZH4NZDnTZDxpQabwJgvucfAmBEf2Gbk+n4gmktG0sutthBYpwXFaLKPE/zNxUyscTDnD5z+HX5iTJvZ5Ulhns7mlyDTo6jKBhehs0/hAaATWVOjSuK362Upc1hlaJmRL0pAyq9sNqzpncyn5i1UoD1SoSP5sl7Dyxx1cc/eLUIOch3stKln9GtI0vMe15H9hpXebCGZdxO8f8v8rznT4QhKEhc5W6URSPnZrqLDdnogn2l2tvLldp+vUEhKIyM22QfrXq7wCNXtMc3t5/6zF1PmlSc4+tTsxIhznIZ0UbjTZ09vl3mOUGAq8l2JxJV7pVTcUCm6mWKOrz7AVcR4nuagp6xaADkjjqvHTyvctZXTfWVqr9l++EmfOwkKY2ghnCZxP1A2qf2b2SrTBYX7dcdlm9wY6LnFu3IBt1u9E5Pj+Bb2vMU8OWvb5xFybS4cBjkujLSmGzr8hxWKLDpBTAadFNJAshyoFyP7IFjeCY+c7N/g9G8uQsx2beNW58gqhoTKzXITvF7ioI3xYQuNsiTr7ckwKrTmk+IqTkqtv6aBuKhyYECUOYVUM7IeI4mQNUGFv6GHFElEt0tK/nQKxzy/TcGZyX/oPW0w1gPnEUVGSyklNXon5dG3DzLJMFwdx5Xxq8cSIR4JVrAwt6cpFk1uTD8Bid+ZTouCXtfCeZl4J3VSV/kYRgo1kJc3at6Ow4gfFIz4FxeXfDh/82CP4ioXYKMxtm8dEANDaLWNBLlAfKPPHGVLxCFYLXFzMoMF5/CJobR2ACBr4jzhBfwBWj0cyMUJG+NIqaK42ocEnYjGc5uA9e+YD5fwt0tsRyb1PqoItC70f6fTqByVbctXf/uURSp/VvoY4Uw1yr+oGHXNWGC0we/1rmhSgDfrqRqKIly5VlGKdnMpCo/2/V0F2geyhJGHgwdUqoFovEvfZhrkq3LhK9SZ5VVpuhRCILQerbCgWhb4Rj+/3pXEJ6R2QbX1LE3iFbqfbVuE/dujnbKdZRCwaZTtSWvCizDyrOAe0ah4Jv8ybBrOXBUtKffGmpsZCAaRawYlMVvcYAyYmLlQzZPAxNfRI4mZWQ4L4jCHwi07pwg7jCzOUcuis7OQRm+5IhpuwbeE01jy3uJ9wk6+DP/bykjebVbUcYTz4Trtt/e0oNMLeQ04Y4sCMXsnUDG6/f4Pz9FIoqQuAwTALgaxqCzhC486SFdthPnu+6KeXMjY85YL3IYcGbGqbl9r0gKsLGApPbSIseFS05qj538Gie6g3o3uxxFgdaVWbPKIUYiYooS62Lh9qbDwdV3zxJfoWDghnh/HT2jKy4X++9fVVbcYH1YzVIzL37w279li/MjXP5iru4rVDvwNSwPzS7PhUxVMRNiVMTzRAkHMBBrV3MnicLeu9qFdlrd4f/OA9Lj7IzogWfWAlALAe/XyXlKqfwkEDVpGayjwK9XcV/2j56Wn314M+nOqGZWf7XBmYszgvQW78o7pkAhQSJAYTpzbcQeyCgXJ719e4VkSy7FP2P/pcetF7ekdo33L6G7Y1Xs7GDq482+5axtGu+UvSLJHW40IT+1pIUoUboDGetwSEbPu7G0BNz/i/ENSwhepWkISBTjRg7OlJQZBRPIEkXyEtBEo3GXT04tUFIjw6+tHoUP0NkXsxKq0qELtKgwgnVbLx9BxnfXefDtQ9Yo/4dMtUA0tuQo2mPK9jo7wJ/tIkESmckqrdTC2LGOgegXFfpe7drOvsjbzkRXKWk0vETXwUG9v7KEKjUPZHO4sCXtfIsTGdIYjm13RKcqUGS9hYmdct2E6tamJNpeDK1y0g7uTnvRlCY7buQ/AsriyhgmSEEZsOfqXfLtpqSFjeThCofH5Sk7babAze4Al5CoBY0HxavuBgCZ/3cyAtZFd/OBSyM8kx99G0LN8nyziZOHDUOJKDHa4fzYX5Pk+uUDfdOKWuLH1FgjqHfehhQfTYTMyRiAyJXgDVybx3XwH0B8Wy4zbsX3/3TlnP3T3zakolr0NgJjRvM765SHt9bg9CMqUHtt2jmekMd8XcAd/uPA+pkhdLXksRcSu7ShFWnZ6PJFBiFtX8ycyPAFQbddKdveP+3rz83yM5vbQ+7lmCeH2ARFSN5JJz3HtvTqQO4T0o8+Y7EtYiDrzG3o3qhlxTjehWW/Lzbi2F2phNDiRm/8o5OhHeac68FVH19sTTr+mdaFCbPdipRd/065SLN5YEbXzLj2/beYEGcmK7Q1xk0wuH4xca4u262jVP1JfcwXFJSD4q0YbiJCditHuKJqPUvmiE307VNZfmLKT/gnxltH29T5//6SABY8PQIzspUE9cYPohv/yiKzEhuEPX2KzmjvJXHRACmfE34WmZCyjBxu5qVnOxFtWc0GN389IotL6gFnykQm8V2JzyMPiMWXLrm2hcH8tF9KaaQRg7uVxuAQfJ1kFNwHMnUFl845Om1F/PduGHoYfvFrfw5mCgMXt3FIlfypYZ28VKGLQnAPkNfgJxlTjqRcR2caoSg5/lPqutSgA3zNe17ohpeNKUa3g7ZmRW/L9g5Sn7yzfGI8bZNk0sL3/+0cJZSqc3RtYJeRc2B2xBBpQ1ZY1z9yirfuV79UOrguANmXTHlS43GSuTckofE8ZHolMtPxz8A6NvQ3jwBU8U53inskkWw5RZWjG6wBrUVaFzxxeXIueP1qJ2VSTzwWi4ypzRdzWVxJJ3cuyy90tDN0FzfJiLlcvnbsxOq9GYKzxONSbjPaaDF2weWQq4a5avuLtBuk4LDb6NCB7mmhWg2m6xwc/H1BT5hcbxgwd5dYeDUT8QaP4hDgQ0QYmz4SLM65zb0cA4qHPY2NPbWuqRPsWaQ6OPFXUt0UtIkXhNEKEzOCfGZwPL10OvfTTcnmqfwq/hqOvG79gh2bqvim0MBRfVmlO7Zs7DegGE1RzdMynEd2gw3ybHIhTuUSOqv75ni8ASNVBYD3ho0HY0yP7evKB38UY9/aqL1tprumW9+pVQL3ZKximZMLuDb6GV6PxyQdw3EDhWMjfknJ5pGw8hIiYwxiwZXK8BQ6T6Ce+wqWOpqdktradBM8eWJayHb5SD4ktcZpszYmjEC0HzyLXjWIF+N80fSpEanW3qs9SKYZxi1w9XeHq5UdZZIWAU4PIzE3bncnMC9kwpFRdm5RYZi6rLUFw4y030d0jSB0YCEsTuKNwu7+CTiyEnOnYhCgPJl83WX8pK0BrtP6qCX6TR53h3NwyhtT91f+n3mX4OY8oBSH/zdlo4L9LH6JjnFrPwvTGbFS3BISLk5C1/Vt87A/HoYjAouDWZrr02+Mr+ANbafnYJCtZhIfGLAgYIk3qIOcC//8Rci2+VHN0JbtXIoPZ9is2jKJLevZ3vU96vOhw5FP7Rj544t4nog347bfRU4LRhMGPBMESPtK5u2F+wirNsO6upCYFdoDSJQBxY50tecLXRwLGZbuKs9QTspxMHbN8uOctSWRaV/qS7dbn4WkEUFROdKpwjI70erm2KImF7HE09pD67C7D/9BfUzBcaMom+TY2kfhoYtpZHXceJdaKOBKE3J4uvjRjp5LQ1kZRfHm6X2qdSE9wwYXmvecTi3/oHK7Xb7fk0NxW7Q35GWlV4oJLvLCM+zomlQc7hDTAMy+gvUBrqbD4/kTrRbUHtsM/47YKvii61Kr15hq2W9Ue7fSlzMkvvk0297BGJfFsAphLwynqoT/TtROfpl+BGBee0y7VhP+AiQFhPpUCMixn0Dix65uc2xuoZNc2EvYsOyPrm+ab/QhoGUxLCiMbNn6RqJelfcEuQdJ2oHpsx+pSzOPfUzotmGYTIhMYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"Desire for future fertility is not directly stated. The patient had two years of infertility treatment and a past ectopic pregnancy, which suggests past pregnancy desire but does not establish current or future desire.\", [1], \"not enough information\"],\n  \"1\": [\"No current pregnancy is mentioned. The ectopic pregnancy at age 26 is a past event. A good note would document a current pregnancy, so the criterion is assumed not true.\", [1], \"not excluded\"],\n  \"2\": [\"No hematocrit value or anemia is reported. A medically important finding such as hematocrit below 30% would typically be documented, so the criterion is assumed not true.\", [], \"not excluded\"],\n  \"3\": [\"No emergency room visit in the last 3 months is mentioned. The criterion is assumed not true.\", [], \"not excluded\"],\n  \"4\": [\"No history of venous thromboembolism is mentioned. The criterion is assumed not true.\", [], \"not excluded\"],\n  \"5\": [\"The note does not mention fibroid size or contrast enhancement. A fibroid of over 10 cm or a non-enhancing fibroid would be a notable finding, so the criterion is assumed not true.\", [], \"not excluded\"],\n  \"6\": [\"Adenomyosis is not mentioned. Although the symptoms could overlap with adenomyosis, there is no diagnostic evidence, so the criterion is assumed not true.\", [], \"not excluded\"],\n  \"7\": [\"No contraindication to MRI, such as implanted devices or metallic foreign bodies, is mentioned. The criterion is assumed not true.\", [], \"not excluded\"],\n  \"8\": [\"The patient reports heavy, irregular periods and spotting between periods. The note gives no explanation or diagnosis for these irregularities, so they meet the criterion of unexplained menstrual irregularity.\", [0], \"excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6XCmzsM4QE6yCya2",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1494,
+      "output_tokens": 2215,
+      "output_tokens_details": {
+        "thinking_tokens": 1587
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201510__NCT01377519__exc"
+}

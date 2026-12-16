@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ea528702cc8c8230d203177f59de0ba991286d532ec87154e16cd4850a11c1f9",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSoA0KEAgkGAI4AUIIdGhpbmtpbmcSDLyF0XSS9DMliw03bBoMPdg0MSrCus4T/tc2IjDhePxduRNMcUTUPdtpJ0oEou40ywUveC0gJKb6swu/gs9/1aLjA1R1YdYBF7fPHroqvQxOHvfrUlP+z+G0LJslsYvewDmagMRiTkuXCWYrjY0cuOO1o+qda7/ywvGrFw6qlbi9UehtRFAUI27qsz3OMeLOXGuigyghrlEADYcDTvM2QgQ3dF+pQ8d0rq8DhC7kmM6OoiC7RNf0HU7VE0ZuOzwL4QIFMRZyCYEb8NSQYbtoD8VPvOwMTCKRUgCvI7Joc0Af7r4wXB3jdKUC1INoiPUawImb/70VqPb9Uoj5U/fmYkRR6u2iq4dPna/+VhSWij4xOa2VKPIHsiJjSGKenz7Mpujzj0N3Ut1sIAl+tlzxNDHmmzDFpcvWrI8azq1Z1ItniWCUNS/RzTSa+m1/3bhZ8aaLMhs2t2DtvGpCQjehbQyAA1IfDfHQY2KFNAEaU1soIMIaW/hy6tfwDXX+o5XEUGLkz7qqGlOJoBzz2PSIHWnXWu7xupOVdTsa5VZ5224coJ2cyLx03VqGjv8+4kpeYGs2OI8RnZbD/L9onqP2dZcNt4evTBfatWlASOUHHtpPP7mIuFfn1Fo3M9aKWlWElNIo+6KqVjYU3Oq+4rku2kUg4AxiWjNrTd8hWXuj6giHcpERF0OT3PACh/llOFYMMCLT3U21+GegBrWmP3P/K3iaHOyO3n8I3JBCjXcRKKcf22g0zLyRJaYui/jTU407QN0zEL1wMsdiSZzgnP2rC7E2lGWO/VUu9dSyN7H0gDhziqzzrxjqTiWtvABnZLKoqaD1nhcQibkJol0eczrdg5j+F+6B5umbOPuBkYJhbdWv+kc2yueBhEqPW9Y1pwk2j3WpHPNRYCDlETfCFe2iZtcAHwzr1JExwgpsiyVgPTLT+hG452+M0Qzruo32RC+leVd6MWbsk3RoKxzVQ2S5RwNnT51IiTfjJiCqEgzfZTvy3aGSwEZE6VU7Ng6EIr+pPxkBdoCJxiM9lSrBQKXdPS6xJj838vBYE7VrfuUE6BnaLXzyMHCvycXAsFQbFOGCzGcQIb1jFARYQynJDw8HHKixsM5OJWjdo+Y+FvpTTbnhLQ6UbJ8tN4J4LjEybOXjC+29grmVhmIdqfLW4O4RjXttE8xGxbq6YxoOvUNMpyOUkBF4ITCFVYKXf/gJc3Kit1iY2E/ySXupr35xsHt39MfZ+JJ+ROrvqc0vUGi57pODYuBVppMUfZyZtfEB4Nc4fXmJfQp55QpptYNo71FZnja0xoK/l2MgjvERpi4ROZKCagi0WvrOlstPVEU7AmmqYUuY2loCLRfD3ewi4qxQYhSt9k15tkJyvN+/c+r9sN6N0LYeDwWwRVdMCD7C7MPdxINBU8f0737quViEbUlkt5tWDW5mspE0H86ZRWquxzIgCjWBMGVrwaN3BZ6mcD+jevjAgWnPJqGKWOMgu37uVFzNJVRuPgXIC6cjxrtGSMDAXXxlirwpmUVdO1DLzrwBGyexIyKv4L8Ei5tpizhAlj5sz8VpyaW4qWvo88SALyqZiPgbPPtOUYaaaNJvK4WCyGoboHMADHnXGP5/6JScy6rJmvt4hik/w2k7xoKwaNJHrCFjDNHCGnaWdZxMaTos8diGdeYNJlsT84ErXZFSuEDyqpLht7Z9LYwsLkRRer3xDfPviqCpmKGkP0vX3j6bigey4ySgMbXbrvu9zLNrZ3PyF487IZ9QnKO+t/BRLolwHbJYiAwtBv+wSKIiQfGGYnOfToChmvBNC7rePaDiquf/uXY+o6SJrFa0VAYUhN/jFEk89rlCtphy0ZWaiiSCgRfGQrtyjPo+BBcnpZNwCrCzTYVsScyDh1lS1UCb83Blwa7jrB0cMSmqxokY2Mox+RJhGsAeYFfasnMrDR7xph1o6SFDECtsIAhfrHb2YEBuwQd8qa7/lHlQZ1F82rWEySmy39o8WVSzuNfbmqi3gqrhUAj0s7TTHTqrUmxw3pPnR06T8ZziVgfM6ls/JJpRE/z7nophi9q+MmSIAYClBczvFaBfcFzEYjHrCoGfvSK2Xo4jlf/4KYdKRf/3DRgy9bnlMyyk2XyPsYvCtrcGGt63w4Ba7pXM3/HP1F9B9az3Ya723nHwzi8k0XI3QStZ5vk9dboJyEqSdgIsb2zbS1+o+XOXrY58Vvjw6Ke3OnZzFHwasWK6ohksKNe9GAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion requires fever for more than one week. The patient note states fever, dyspnea, and cough for 2 days (sentence 0). The duration is directly stated and does not meet the requirement.\",\n    [0],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires temperature above 38 C. The patient note states fever up to 39 C (sentence 0), which directly meets the requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires that physical and laboratory examinations were completed after one week without a definite diagnosis. The note describes an acute ER presentation with symptoms for 2 days, a physical exam at presentation, and a chest x-ray (sentences 0, 4, 5). No week-long workup is described. A good note of a patient who had been evaluated for a week would likely mention this, so the criterion is assumed not to be true.\",\n    [0, 5],\n    \"not included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1HMDfCfmkqvtLbiC",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1168,
+      "output_tokens": 743,
+      "output_tokens_details": {
+        "thinking_tokens": 416
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20142__NCT02618655__inc"
+}

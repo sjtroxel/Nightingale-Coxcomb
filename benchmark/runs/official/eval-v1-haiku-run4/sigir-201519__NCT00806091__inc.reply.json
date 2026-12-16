@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017rinKBb9S9p3fKa7LJVeup",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "90313d24f26ecfccc6ff6c7d0531481b0b7cb00d96d7eccd3b55b79d7b9b2efe",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:52:13Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a current heavy smoker (1 to 2 packs per day for 47 years), which satisfies the smoker requirement. COPD is not named explicitly, but the presentation is strongly suggestive: chronic cough for two years, progressive dyspnea, barrel-shaped chest, and wheezes in a long-term smoker. Infer COPD as likely present, since a clinical note describing these findings would typically state a diagnosis if one had been made.\",\n    [0, 2, 3],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires a non-smoker with COPD. The note documents a 47-year, 1 to 2 packs per day smoking history, so the patient does not meet the non-smoker requirement.\",\n    [3],\n    \"not included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69Vu8a3UjmRd6RbkYhN",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1075,
+      "output_tokens": 1053,
+      "output_tokens_details": {
+        "thinking_tokens": 780
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201519__NCT00806091__inc"
+}

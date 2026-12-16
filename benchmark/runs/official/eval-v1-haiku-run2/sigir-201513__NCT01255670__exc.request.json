@@ -1,0 +1,23 @@
+{
+  "backend": "anthropic-batch",
+  "body": {
+    "max_tokens": 6000,
+    "messages": [
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 5-year-old boy presents to the emergency department with complaints of progressively worsening dysphagia, drooling, fever and vocal changes.\n1. He is toxic-appearing, and leans forward while sitting on his mother's lap.\n2. He is drooling and speaks with a muffled \"hot potato\" voice.\n3. The parents deny the possibility of foreign body ingestion or trauma, and they report that they are delaying some of his vaccines.\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Penicillin and Metronidazole in Treatment of Peritonsillar Abscess\nTarget diseases: Peritonsillar Abscess\nInterventions: penicillin and metronidazole in peritonsillar abscess\nSummary: Treatment of peritonsillar abscess varies. To study whether broad spectrum antibiotics are required in addition to abscess drainage, a prospective, double blind, placebo-controlled, randomized study on 200 adult patients with peritonsillar abscess is performed. 100 patients are given penicillin and metronidazole and 100 patients get penicillin and placebo. Recovery and recurrence are analyzed.\nExclusion criteria:\n 0. allergy to penicillin\n1. allergy to metronidazole\n2. use of metronidazole in preceding one month\n3. pregnancy\n4. breast-feeding\n5. renal insufficiency\n6. liver insufficiency\n7. alcoholism (drunk at least once a week)\n8. participant in another clinical trial at the moment\n9. treatment of peritonsillar abscess requires in-patient care\n10. tonsillectomy during the next 30 days\n11. army recruit\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "output_config": {
+      "effort": "high"
+    },
+    "system": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}."
+  },
+  "body_sha256": "c053dd4b892cd0fafd9a3e2253d1fda3325ea7007eb0e679bdc9d57b5c2e6752",
+  "criterion_count": 12,
+  "kind": "exclusion",
+  "nct_id": "NCT01255670",
+  "patient_id": "sigir-201513",
+  "request_id": "sigir-201513__NCT01255670__exc"
+}

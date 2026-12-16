@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "07d1d2daef18d0a8c79cb35c059e0418d0c0b8c63b4a2013f428ef98a5152a35",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient has a cryptogenic stroke, meaning no cause was identified. TEE and MRA of the brain and great vessels showed no abnormalities, and no other thromboembolic source is documented.\", [0, 2], \"not excluded\"],\n  \"1\": [\"TEE showed no abnormalities, and the note mentions no intracardiac thrombus or tumor, cardiomyopathy, prosthetic valve, mitral stenosis, or endocarditis.\", [2], \"not excluded\"],\n  \"2\": [\"MRA of the brain and great vessels showed no abnormalities, which argues against significant aortic atherosclerosis or dissection. No collagen vascular disease, arteritis, vasculitis, or coagulopathy is mentioned.\", [2], \"not excluded\"],\n  \"3\": [\"No myocardial infarction is documented. The patient reports occasional brief chest pain, but no diagnosis of unstable angina or recent MI is made, and the ECG shows normal sinus rhythm.\", [3, 4], \"not excluded\"],\n  \"4\": [\"The index event is a stroke with negative CT for hemorrhage and resolution after thrombolysis, consistent with a vascular origin. No non-vascular cause of the neurological symptoms is documented.\", [0, 1], \"not excluded\"],\n  \"5\": [\"CT was negative for brain hemorrhage, and MRA showed no abnormalities such as aneurysm or AVM. No history of intracranial bleeding or uncontrolled coagulopathy is mentioned.\", [1, 2], \"not excluded\"],\n  \"6\": [\"The stroke two weeks ago is the qualifying index event, not a pre-existing disorder. No other neurological disorder or intracranial disease is mentioned, and MRA was unremarkable.\", [0, 1, 2], \"not excluded\"],\n  \"7\": [\"No left ventricular aneurysm or akinesis is mentioned, and the TEE showed no abnormalities. A good note of a cryptogenic stroke workup would likely mention such a finding if present.\", [2], \"not excluded\"],\n  \"8\": [\"The patient has normal sinus rhythm on a 12-lead ECG. Occasional palpitations are reported, but no diagnosis of atrial fibrillation or flutter is documented.\", [3, 4], \"not excluded\"],\n  \"9\": [\"TEE showed no abnormalities, and no atrial septal defect or fenestrated septum is mentioned.\", [2], \"not excluded\"],\n  \"10\": [\"The patient already underwent a TEE, which showed no abnormalities, so she is able to undergo TEE.\", [2], \"not excluded\"],\n  \"11\": [\"No contraindication to aspirin or clopidogrel, such as allergy or active bleeding, is mentioned in the note.\", [], \"not excluded\"],\n  \"12\": [\"The patient is a 72-year-old woman, so pregnancy or a desire for pregnancy within the next year does not apply.\", [0], \"not applicable\"],\n  \"13\": [\"No malignancy or cancer history is mentioned in the note, and a good note would likely document an underlying malignancy if present.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1WjdE9t3dMxAzBn2",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1904,
+      "output_tokens": 2945,
+      "output_tokens_details": {
+        "thinking_tokens": 1890
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201515__NCT01550588__exc"
+}

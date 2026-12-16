@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "dfb4b7657561f4ef291cb0130b1f329cfc710f14304d1e6458fda904b531cad5",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion applies to any patient in the trial population, so it is applicable. The note does not state the surgeon's estimate of survival within 24 hours. The patient is in hemorrhagic shock (BP 60/30 mmHg, HR 140/min, pallor) from splenic rupture with extended intraperitoneal hemorrhage, which is life-threatening. However, a 33-year-old previously healthy athlete with a surgically treatable injury may well be expected to survive 24 hours, and the note gives no prognostic assessment. Whether the surgeon judged survival unlikely cannot be determined from the note.\",\n    [3, 4, 5],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68Db4KXXUWis7HvvUjT",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1464,
+      "output_tokens": 1003,
+      "output_tokens_details": {
+        "thinking_tokens": 762
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201424__NCT02229695__exc"
+}

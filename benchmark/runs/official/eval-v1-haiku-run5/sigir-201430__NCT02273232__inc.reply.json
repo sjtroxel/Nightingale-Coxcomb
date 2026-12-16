@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "aafc65f0d5fa691d9bbbea69dede5597b49fd5c5176a7f8565b9c2ad5a1d813a",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The note does not state a formal PVD diagnosis, but it describes a classic PVD picture: calf pain on uphill walking (claudication), cool lower extremities, and diminished dorsalis pedis pulses. A good note would likely state a known diagnosis if one existed, so the diagnosis is inferred from these findings.\", [0, 1, 7], \"included\"], \"1\": [\"Claudication is present: calf pain on uphill walking that has gradually worsened over 3 months, so the presentation is consistent with new claudication. However, Rutherford stage 2 and Fontaine 2a require objective measures not reported here, such as walking distance (Fontaine 2a needs a distance above 200 m), treadmill testing, or ankle-brachial index. The stage cannot be confirmed.\", [0, 1], \"not enough information\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6L3SzE67gJnBXRww",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1596,
+      "output_tokens": 1046,
+      "output_tokens_details": {
+        "thinking_tokens": 768
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201430__NCT02273232__inc"
+}

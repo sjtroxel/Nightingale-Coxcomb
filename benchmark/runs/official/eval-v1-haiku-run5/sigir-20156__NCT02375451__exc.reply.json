@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "74c04ac637d8a77bcf2b15b6e265d179ac62c77a6d42bcdc6fd6539f4caea90f",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The note does not state the patient's language. Her ability to communicate is implied by the statement that she will provide informed consent and comply with the trial protocol without any practical issues, which suggests no language barrier. The criterion is therefore assumed not to be met.\", [3], \"not excluded\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6DMSU5Eji2FxRtPm",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1169,
+      "output_tokens": 631,
+      "output_tokens_details": {
+        "thinking_tokens": 528
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20156__NCT02375451__exc"
+}

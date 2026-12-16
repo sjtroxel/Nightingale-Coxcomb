@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "639a79b995e5fbb5fffb3f40f33741469b1191168115a5a095b7fb12b17c776c",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a 72-year-old man, which satisfies the age requirement of being older than 18.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires an ABI < 0.7 on two consecutive examinations at least 1 week apart. The note reports diminished dorsalis pedis pulses and cool extremities but gives no ABI value or serial ABI results. A good patient note would likely document ABI values for a limb ischemia trial, so the information is missing rather than absent.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires resting ischemic pain and/or claudication at 100 meters and/or non-healing ulcers. The patient reports calf pain when walking uphill that has progressively worsened, which is consistent with claudication. No ulcers are mentioned.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires claudication. The patient has calf pain on walking uphill, which is the classic presentation of claudication, and the symptoms have gradually increased over 3 months.\",\n    [0, 1],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion requires that the patient is not considered a candidate for surgical or percutaneous revascularization (due to poor target vessels, inability to cross total occlusions, or morbidity precluding general anesthesia). The note does not state any surgical or endovascular candidacy assessment. It mentions a prior myocardial infarction and a recent transient ischemic attack, which are relevant to surgical risk but do not establish non-candidacy. A good note would document a revascularization candidacy evaluation, so this cannot be assumed.\",\n    [2],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1LpSkSKUhiy4pbkP",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1924,
+      "output_tokens": 1316,
+      "output_tokens_details": {
+        "thinking_tokens": 730
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201430__NCT00721006__inc"
+}

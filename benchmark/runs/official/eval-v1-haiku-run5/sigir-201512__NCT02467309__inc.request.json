@@ -1,0 +1,23 @@
+{
+  "backend": "anthropic-batch",
+  "body": {
+    "max_tokens": 6000,
+    "messages": [
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 44-year-old man was recently in an automobile accident where he sustained a skull fracture.\n1. In the emergency room, he noted clear fluid dripping from his nose.\n2. The following day he started complaining of severe headache and fever.\n3. Nuchal rigidity was found on physical examination.\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Vitamin d Levels in Children With Bacterial Meningitis\nTarget diseases: Bacterial Meningitis\nInterventions: \nSummary: The purpose of this study is to determine whether deficiency of Vitamin D has association with outcomes of children with bacterial meningitis.\nInclusion criteria:\n 0. Probable bacterial meningitis patients: Clinical manifestation (Any person with sudden onset of fever (> 38.5 °C rectal or 38.0 °C axillary) and one of the following signs: neck stiffness, altered consciousness or other meningeal sign) with cerebrospinal fluid examination showing at least one of the following:\n1. A. turbid appearance; B.leukocytosis (> 100 cells/mm3); C.leukocytosis (10-100 cells/ mm3) AND either an elevated protein (> 100 mg/dl) or decreased glucose (< 40 mg/dl)\n2. Confirmed bacterial meningitis patients: A case that is laboratory-confirmed by growing (i.e. culturing) or identifying (i.e. by Gram stain or antigen detection methods) a bacterial pathogen (Hib, pneumococcus or meningococcus) in the cerebrospinal fluid or from the blood in a child with a clinical syndrome consistent with bacterial meningitis\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "output_config": {
+      "effort": "high"
+    },
+    "system": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}."
+  },
+  "body_sha256": "8193eaa09744978ee076d75e1b86bb3496662060970a3e174fd0ea078c435a66",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT02467309",
+  "patient_id": "sigir-201512",
+  "request_id": "sigir-201512__NCT02467309__inc"
+}

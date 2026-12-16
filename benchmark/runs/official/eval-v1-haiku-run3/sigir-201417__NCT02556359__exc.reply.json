@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0c696137f85182650f1fd8d21747e381c27d9d8d1ac3d95c43bb001e8c53c459",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS5QYKEAgkGAI4AUIIdGhpbmtpbmcSDKeNDFdzBdSTBi2X2BoMo+aYa45T9+OsQ4W9IjCEf1/DB0N3d0vk4qiahcn0qquf2rrHFi4n308EOP66wG6keZJPT448RXYRdHD4a08qggYIK8nt7y7k1yso06BdYvHF9xAuyTy4B0bQ2o6BWXvxqMjxK7ev4LnYKh2V6g8kGM4zTs6pO1sgjViK+FKbgeOaX5YcJUt9wYL9CoVGdPOlqQOBY6t3TFYoa3eR4NyUUdjNpW65xgCi+jz9kRgrxpT9F3hIzU/aTZ0VLiVBXEpmiAJQqPx3ApBNJJ1/mcFzPIjRBlfGAa2EhXzJWHL6Efd7neQw3lIIefxNJp3f7UBcOfayRP4YAiIT3pZXzVl5MtAnrrbJE+LrUeeyPQKShMTr6N12SuWhS5yFDtg33DywIvnKePPvFTI+ZDaTf8gihRltvJmgjtSgj/gsHSQinj8iACbo4YeVAaQtkLItxrYKgC+e9FnCDj6ixRnBeTOD1/zcDIf34+uPZgbhWb3OtzQ5YGXhMjHUeveEnxiLER+ss7aoSwVGAfUkdOAXCUtr/JoFoTPnXjii6Ys6eXZZkLWdiLWZbpGu6/ldVrytEOyUtQmHH/HFiYXSqnrY1iAYSMIHBwPC7wx8GcqYnEYzHSBpZg/jdFp5Jdza9ofizWkoTLJs/wHBSF9gXOa5XicX3pWTklt3ZcEeh6e49CYt3OuFXNtzaRK1k2r1tKJ5+5naEYjaN+DqpWoAikwzYAP/KsBlcsf3s/q/J2CbQAHt66Za4PSjXeNt1m4lobgMbXUcaSbja4H0zlvsd0fNmkx9LXVgER7vukH5BWc3+JfnEKXeraAYrqC55nBQW5/2P+m8qJdL3FU85vqDO454ybeAKeG5iDKEkQ3bDmTtjAKZKttflFDe1zlcEwXcRFFqEPFYwQvAVA4lT7vgqv9s2qGfxP1Z65bjlmAG4ruF4yBsAvbiz2n+TTbM2RapTwTMcvNNKgFiAQskIsbXXCA0x0DidWMaBg9D6tgDgITUFdXFhVdUDOfBQq/X3AWMZqT1f8zirVlBUq01RQXjAZx0gc1mD/RpRcbwbFZsSIWm2ZdKyVTHmEHbH3ZUe715L8UnCWSv3k3bRfUi3WxOph9671Litho+PhgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The criterion applies to any patient who refuses consent, so it is applicable. Sentence 5 states that the patient will provide informed consent and comply with the trial protocol, which is direct evidence that the patient does not refuse consent.\", [5], \"not excluded\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1TmNMG1AnsKJFN39",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1560,
+      "output_tokens": 197,
+      "output_tokens_details": {
+        "thinking_tokens": 99
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201417__NCT02556359__exc"
+}

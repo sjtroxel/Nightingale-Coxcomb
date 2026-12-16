@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f73cb3bf571f502a7caada9c26ab965cef2b529ffc67ef7a19e42c8c6a5ed9ce",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The note documents insomnia (a sleep-affecting symptom) but does not list any current medications. Medication use affecting sleep cannot be confirmed or ruled out, so there is not enough information.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The note does not mention sleep apnea, snoring, witnessed apneas, or daytime sleepiness. The documented sleep complaint is insomnia, and the presentation is better explained by a hyperthyroid-like picture. Sleep apnea is not supported by the available evidence, so it is assumed not to be present.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The note does not mention the patient's occupation or work schedule, so shift work status cannot be determined from the available information.\",\n    [],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6NGwuejizqmtAHhz",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1109,
+      "output_tokens": 1293,
+      "output_tokens_details": {
+        "thinking_tokens": 1004
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20156__NCT01717352__exc"
+}

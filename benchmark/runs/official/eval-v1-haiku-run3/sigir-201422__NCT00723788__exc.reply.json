@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5d095367562847177e23c0834cc75e610eb29ae2591190bf48f82973462d1dc3",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSuwsKEAgkGAI4AUIIdGhpbmtpbmcSDAhfnz47yxDI2x+SJBoMadD7bKzvY9pR3eFYIjCHQJe1qyQatErR307j8AdR8Y+BU4YmXZaSTJSNLRVMQo+h5KGstu+lNQv6X/P5K4wq2Ar+TDkWXEcJoCSkSoyx0oiTi1RxVOejxLFbNKD40GKn00+HsmBKBC6bASQL23f7tArIphW6NECkbdXCBUKDUVooZhEhyv+iBygS2HC56KE1a7V4gccTNMIJmUD2dKTccliMvogeTioNzhNzHYEYRw2Y9SMtp799qiCsSD09kbNCEwCC+RXV9P70LUUrw4DS80l3wVBtoS17AL1gkRf6cKtbqZtbVvPEdb+ATslsI7T/pyFF7Nln9JV+drlPfLVj6a0FqJTOHIlAi4rf8ZP8bLzirKLxb4qoejm5jdEHQBn/VrLdrYWWHT/ZQ6/t+dLP8U4YBjpKixwaM9ix/201ndv2YQB7DMi+/MhQNlNxFcqexjkwrCZkil+BuLEWNvGDPw+c9yMmR6uRrJYU4rNPZkSQ9JBBHcot08PMG4H9QF5zd98MgbF56SSm0cw8aO6xFrG8OSBY4AswYvMFdxbk++DeF7LwDoc+hHVAkoVXG9MzLz9zFZXa8LEIbYzE3pFAOb658eceW3RIDqsMdOyK9wFdX2AQoGlrO/f3p40Y93f0kq417KLRXa3t88ktUrnJh35+zX+63cifeJPnf2hjqDnTNm9WYP234c3cyaBTDdIZxmGhpjjqoKvJYbiWLkZMc8x3cqfLdxB7PCOTxdiUOlG/yOW/rPZMUsqz3/AUlWNk9PQl5J17McyTnLYVja3suoO+DyNzsgGipLWmFzTSt+jQ/68WcG5LwIo7ZdnpiUKQpgG4VzKXvxjnvf/eNRa5UlSu51twmDxU9iaTSlgpV3rk5eSz2FJzBzyorOXmesMZryGawRzVodhzAH1LfuuDwloGtfOZHgulvSvevp05xhxyOoCd8oGH/USeOQWgdW33oXLh3cgbT3Mke9Av1IwK9x+ChH6K6AmCKh4/NLga4JSH2uJR27J+DmDDU77E9/ZUzGkPkArMCVtddTSrFQQtVbtAyAtsg55XqGKvPfw4pq5SyAT3OP9lWiL2AJBHZVNaTneXUWu+IUijUEUC7lFyPOTA5WFFlv0Dbs0UKeGUCqgq0SrUPb1g4DFVkjxasDt3HKU7rerEX+9KwJOc0gUmlTHRtM5aQrExy3LWeuqnWEu9WNeKaEVvkI0qe42Es0A8Rui0xDyGrdt8duzmT+B3raIeC0QbG/NA1Ipsmun6jPnmAM1ZsDQP9AjxCLOKT87uvRinLWU9FafvnCv2IgbN/gNgw4eFkKfYKmpZaPo5q5XyZcUt3qFQEMIZjc1aPQbzAp0YIfxESqPyLtqq5Fu+rov0Be6FB5h7KAxAu5o+rxUCtNJkHgtXEY9UXbXZCKnBIb1homopUpxPCkU+sXHtm8hTkA9jZDfwCeTEOOq8OW6PsfK7ng+QwM3sHkf0S1TizceujB5qmM4jsYgHMzVz3OIzKGDgq/+PkgKmtupejynd9DHhUhi7Vpncrcr73j/h3W6Y1OPj2MI40r7VkmHeJ+K5Xet4Ao5p1EbvEMmE0lZWC0jlLYBdxReReR3mZkvGFoEAC40ODfg3ozs3hGweVnV4l2kauzAdi8vWdftu8TN1JDcH182egqCpCkHDAqC4eQyomG92KNYnDNYbcRX4FPpwbSxfCy2aGHSTvFSqiwqVieij6RvByEdNOh1bvhLJdiLeP6jTf7PBHU85potHepk5G1vCRnwb1HBLKUTAgp671dAbVFJJIf89mDajrxtsZ5Y3W3IN3c17+C5wVQhVuk8aDYBQD0eh6bMN+tf/tH4EN+8I7xlQ2uFgQ4yOKNIWNRrJX/vGGIyciI8iAdB+EkAkLw3xZw7a6BS+1HOtOao0Aj6XABvC5dEYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The note does not mention any metal implants, contraindication to MRI, claustrophobia, or need for sedation. Sentence 6 states the patient will comply with the trial protocol without practical issues, which argues against inability to hold still. Such contraindications are medically important for MRI and would typically be documented, so their absence is treated as not present.\",\n    [6],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1Vzq4v5U87PZ8Q2Y",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1124,
+      "output_tokens": 434,
+      "output_tokens_details": {
+        "thinking_tokens": 291
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201422__NCT00723788__exc"
+}

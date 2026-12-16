@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017rinKBb9S9p3fKa7LJVeup",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3e614d49b2ae80ae0edd08e42e929f64721c2a61552775f5148f01872d0d81d2",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:52:13Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion requires a biological parent with bipolar disorder (I or II). The note describes the patient's own bipolar history but says nothing about her parents' psychiatric diagnoses. Family history of parental bipolar disorder is a key fact that a note for a patient with bipolar disorder would typically document, so its absence suggests the criterion is not met.\",\n    [],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient is not an excluded case for this syndrome category. Several symptoms are documented. Depressive symptoms: depressed mood (sentence 0), insomnia (sentence 1), and suicidal thoughts (sentence 2), which together meet the 'two or more' threshold. Hypomania/mania symptoms: decreased sleep, psychomotor agitation (sentence 1, 3), and irritability (sentence 4), which also meet the 'two or more' threshold. ADHD-like hyperactivity is present (fidgeting, unable to sit still; sentence 3). However, the note gives no duration for these symptoms (the criteria require 4 days for hypomania, 1 week for depression, or 2 or more ADHD symptoms with impairment). The word 'recently' is not specific enough to confirm the required duration or the clinically significant functional impairment, so eligibility cannot be confirmed.\",\n    [0, 1, 2, 3, 4],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69VuBo678f4KX7QiWpz",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2826,
+      "output_tokens": 1763,
+      "output_tokens_details": {
+        "thinking_tokens": 1283
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20147__NCT01863628__inc"
+}

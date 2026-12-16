@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0b47531c56910efecb4581f87d00c085b70b59a447694f64e471a222111fa598",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSohQKEAgkGAI4AUIIdGhpbmtpbmcSDNXNorkewVADhDH/fhoMD1YZYkjOIgIbBrNhIjBUcGc/xNu7nxq2EvP/Jl4RqaLoHEHjSyMskhJgZuJqrhMBey2/9pfxXaVaVGgRFQgqvxPqy0XmC3LEeh9ia8vCaPF6GauBkbdLsY82QlBFWFLUkDobtsg3sDZTwuwh6hyKeaeeBNoZXrh1BzizGu5X9NSKD2lfhyPtiy/jrIqoUnKMFF8NIRbJ9/RV1yda0L+3yAyCPfWkAbiU/RjfwO5MQXtWfvWaS6PZwysEwsmcgJzI054feZpyg9UKVmGBqIKbWFQ6sSprvRaVBooZ9GO4hbazp98psVYv4s54Ldf4McegIVs0KbmUUo5JSoPHW8+tq23ma1K5xIJm4uXevbrO5TbdB5iu65OhhY1wTNi38MGN0sI0ocbAAcC9b6MMxlzwoR0rt5cSHz27cbvfkf2IMe9RCFwoWXmIrWee6JYl8H/0xIqDwcg87LejdlsiWOmznsek8D/F3fzBoL2BxghscgUkltiibBwYRnSNqIXuxtntBqrZjizay4xAnJyRv+uf+4qMfxfZZxp5BRJyENKSuLGJzn2qDq4FeI36+QgwT9RCjGzpwFfqyhjs/JPsy/+BgQ/o5ECYj9KuO4ELSKI4ixW6R+mxua3sTIyBCG2THwSsds5EGSw971yLJafQqnhWJNw3uS1fIMPTmJ68gyfHdnF77RbKI8ryWWbfnQ2mnthz+ZCM4z9tTKVZOG0p1V57bKa2QjUAscYcOUGXWn+Taur7uqp1wl3otAtl07ds1Rt0WEAsvWcGT+Evvk7LhWLAL1YMaCREBjJmiYZyx2RWVbAY2qkwPg2Ffdi/VMLHHypLD8YPvWNLFbzmaaPUkgQ+APgE1xmalOgM/7genI6vSo4MYJ+7CgJEH88BRAptGthqQAOn6rOd95tgtUlq/BYVk/6ystUEdWZpYpHIaDdMw9wDp9pm4GbLJzBCCnmVLPFzrHmNObtNu+euOc8JnHKVARb4VwUez4GHjsU6c0DTRbzKjpTHVIQB8Y0MdDi2TRZis7qFfV6hx9WoxtDnxx//QtSXMuEovKNzqJJwm1gwk5szalPG/cmBTfLa0g+2vbOARoAgV8pbWgcVdRz8QSpV6AE/Aan6/23lGbKiroR76THcl74P05ybDNUUghOBXUDHjr/7Ob4D7/rOx1nkWVpaMZfRAkTcahhqRCpMBn9n1BYGREIaoBa889g7U8nzSLBbw3IPl0tg8Zt9zSCd12FCNzcHfBVncmt0YGk81AU88IAQUcnXu5aEPzSPiKIkuiQlLyLDYMl6cN5FRSm7kaNNQCDRUEVVdK78XpfzIDGIVtqBgMLLHxMsUINepGg1vV9NoN59B5bQZDDp8+x9XMzaXb/aSARgBNzlvPqywwVragAcwI1wb9hTCAmhipym9ixRjA04HIxEoPAC19arDE0vZyXdR6KUVS9pGm6e7dyCkrHAJA3NTtE+jM6r0jhXBwVGIjnmpH/F8hJB4psc5KlsgyBBHvHEFDA+kPtoAoeI6G6XSJkpBtQ/BohXnp8E1mrXgpQJH2koHVfXiCCImDhN3RUcOfmnQA1+vKNudHYc0HykLRgaY7YtOZhVtqupCO92gO4Yp6qAYziANI2ZuL85Sc3gE5CgcXrBzWEARlIDhXX6VUKTnbYcrqJm+QcTG/6hv4/c+v/dxIkKA8jghWqS5cT491mQ60lDvhyY4Zsx9FfrRp2CXWAYDMvpnAnY3/ZxJ59uZ+ohSG7xSpDkKO/gkSdjQttCEIwsqS2JsYZn/dtpSLX8Jz9x3J+jHvMwdSXxEniwvZenM5vEGJa8RXwdJSlEzoLccQVDM6qU+T4+yFYTRGaFdXF4M+Qt+ic4U6gat5RILEQX/Uu2kQ0MfWP3oAScyHpGYeU4rBE8FkW1eGBV5QVPKRbT9TpMYHwq7SL0BtXarOVPGUK/wR2+rTD9yHgmdl5uOTs7pewj8FXWQHvZ5tRU5OpHHUDHyQHAeMCGeXZ/4KdXHYjftP/rHwGcLs9tIuT81i9IToBnXbdvGLMnoeAespg/OZ5xXgI+GhL9uNpbjJp0cR73TlkRZVT++vteNQVxA9CF+VzmYv7rwnh2iEmVFAlDxa4ZYQzlBlK9Dz5sdCF7zxNLHsSLuBZ24iN49vXJqXYqTAdZnAvZj1IbLMr36i7pDM6kTSHj3MCIaUPCGGIVvtGaLKn8hcxmk/e5Kmyx25n7FQ984VUrJaANEiTEUIfXsTnjla75wLca2ExlUqqy3dRR7IYBwacNw9jKTDg7c4ORZY7B+zOmJj+CprF9fGIUYCrz2dpJ3iZporlXT8Y+QS/hh7PEdr8KMz12Fvbi+7nszj6XmEu1gfnlANBXziMasCQmKZPrryWswvejaB30rwEnPvGbauoP1A/pq0FqnRKAFrQ5fWdmazSnWhlujUehXRUDdO2rpI8HXtFMJrJd+NNMZHdKeNvdBUBRsSBsdLE2lc90lIoo0xmpCaCxNnDIT8Wavz5lcmrz26Bdi+0n+b1sYQNVQ/rCsQp9O/m/SGnSkSDwPILSY0oHm8GRA/uEbT4j2x0Cp6e+i6zsiP6d/IwAJ9EvzWnMW6yXYU8/im5qnpDQQ6dgSkDUHjGJlm6YMxSLoquBLXfbLhGjTHJvhGBNNpXxftOdgb4loCCA1ar/gZ2XgudRwdlYXBX5+ooZDJZNJnnj7mpUS/t1eUzhqTXqkiYBgN8mjWS1i9WjWOgwt0IzW79cSvDnNFrjM1wfzoa6Tb/7V1BOOloWyVUGMLxUneQD6D/SXdUXXvzlx16FqDMm+w8LkdZ0wJeTqOg4XnMWfQefJyZlHhhUxwyNPl0EncWDBIMMXdTjyLGA82NenzzA3fQm7jpZeWWJgLEddGDdOKGruKx5TzqSAlepsvuKA12zoL47UHjSMU+pW8XoC4dphctia0egxoiLusUzv1J/2ZGKAjuv9JW3ZgnjoWjNteKv9VoqgLw9WBadK33b1rTE08NM2y54BkqDxivn/B8za/KwcarS5kNTINDn8tARGZoD/kNhSab3RsrghF295qs2ZXO2jUL5VkwTbc8N5NfFZJeVcPJqQnbp1+ewN3Kg8X8Z+9fIFGVSOGjfsvdmv7dIgMKepBlERLdTOatmyLnMTNHI9Y9QfEZ92qcFU7hINyfwPGcuVhngxB/7GIq3m1Cehd4TsHRE1rYQKlItdWWvWLigsW2RW43FXwiaRM6ldpB36eX3r7cUJO2/mOIgEZ++i9JKeU0BFumAf/qBeQed1OROpehquMgUMkcXtTpcCDUnFQ6vtqqlwIm2DBx6BH3RM7+Xferg0RG2U2XImWpdbQkdDeaxns80T2h+ldxyxnttI32cxZfPo+ZRcPd+1QZFRQgU0Cc5UNBWTQFzcYhIHwnLGNg9tMwWtvEgkQkBSGTy/7P80RgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"Criterion applies: the patient is a candidate for a CT pulmonary angiogram to exclude pulmonary embolism. No CTPA referral is explicitly documented, but the presentation strongly suggests suspected PE: dyspnea and malaise on postoperative day 20 after mastectomy, two weeks of bed rest, calf tenderness, decreased breath sounds at the right base, and elevated D-dimer. A referral for CTPA to exclude PE is the expected next step, so the criterion is inferred to be met.\", [0, 1, 2, 4, 5], \"included\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1bTHb3id9JW8oavY",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1317,
+      "output_tokens": 911,
+      "output_tokens_details": {
+        "thinking_tokens": 705
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20145__NCT01935141__inc"
+}

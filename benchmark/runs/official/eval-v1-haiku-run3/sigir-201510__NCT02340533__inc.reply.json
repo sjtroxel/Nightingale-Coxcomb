@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "02ca5c4d9efcc2ab61056b920815e967bb53ffb5f7aac71849c9efbe7e29f2ae",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSsQgKEAgkGAI4AUIIdGhpbmtpbmcSDEPJ+Wd0uL21iAsbChoMoVIaTla4WJ/4V+IBIjD/MR9GVanCNyx3hHYdAuUjSmVl5+BIP3UzUwFe5u2bbTlTSnKbTPL1RcnsffLjYewqzge2mgKC/SCUHYz7chx0b+oEjg2cgAlxArsgYcYqzynt7q6EvfWWrr4I16H6uOTs483MoT7iSq8pdjWriSyDyJKohRJgpS9/PTPr7b+vB+Cv+YwTWBlba5f1CkBcMpQu77F4RPpFHr25XEIuCnNdBQZb7o7P02nCO3IhWfjKclfT06d1l/XckQIljYzUBuH84LgRmfFsaefAOxopyW6c78TYXjaMR/Y1zL904mHBCR01thGUO2sameTCuwzqvgRW+UX+fJv0Nvc0wy9co8FtAf27fAiOU1U3ufRIMIV+z/0NfTo6i7iVTvr6cTv2zRvR2VuPfPcmYecA1ulYWAX19hDohMi2Blb1eV0DT+ioiHDulY40G9rgWeUv1U38HlGNU5KNYYbLCLN7nTydpmVopv3RLYtX80ICg6Vw2SBRxtJ0kUwpL9ufjqz0Wh7+p+NoM5X5DvGOPuTGKbcS2YVyphuTitWvnt4ta8tDNkdea/wxiT/fnQw18fqdK7rVZLtmH762f+CW9PsYY13i3tCiZW6B+aCUnal7IZqh30j4o2AoA8TT9a3KwpgREYB9SsAbzDrTPljBEhtePQN76ExxpHTfRF31SxIFEk0pzZ/1DCZXwrGq+kjRXerXwBpfMiKd3FgO5NjyOc00ZgfUNN+nfmgkuvSnLf8P7R7MJUlDMbLjfHYFPm1PA37ujN+EVBtRcmHzul2636LIVc2fhGWSaCPYH8qfaYFPfHT54ApJp8+qoYHcclqvZv0mzf5c2FhyM6xaL6Wk9AuUX+hoAwCY5OlX+XaTcdzDtEDQJmyEmlblH/3m2orle6kxzbeVionAePGx2DwMHkgaROFLyIc7w1dW1+AoF9hI0x0tvCCjQ9VdlTcL9CcWJo1EzMpBdq1q4Hf8Y4zeCdnYNpJpBTF0rf1IraANS0PxaEViclv+H/c0JlJczUlp7RDmRqkl23MYBCdxd2Dvrw0hG7DXuB6H4f+jHHbB6x0R4+/l/OZsFbS9j+pi+7ye0OKVnE48m/gZPdp1q5XEeLAC6EZ2+jHIJkgXh7IwbN4XnkMXz8mKk7YlrSExNipbCmljRWsqOLGKwhZjUFK2abvRy0aDCiszCb4GZ8kNoPpRGFvE2aLiu54vnh9lvqioOkkGQg/sgvvsOZlsytHUT1Hs2/PnmRDieE4hrbNYyihAVO+0+30krZkZG337Xx+CVi8xr1wz2yUeHM903W54URyPlV0cYIQGA5rUMSffTIJJggWull5dm00V6P04ozNoXbuxG0Xwte+aSfuqhiJY13Dxcy8vbwXHFRgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The patient is a female, so the criterion applies. Sentence 0 documents severe menstrual pelvic pain (dysmenorrhea), heavy irregular periods (menorrhagia), and spotting between periods (metrorrhagia). These match several listed symptoms, so the patient meets the criterion.\", [0], \"included\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1aD93V3nPWPzjKVm",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1039,
+      "output_tokens": 316,
+      "output_tokens_details": {
+        "thinking_tokens": 195
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201510__NCT02340533__inc"
+}

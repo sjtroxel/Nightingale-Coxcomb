@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3c4c4051a3732ef85121923d9c68c5af9d9741b20bf3bd6d1ffd24e0792ff1e0",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The note does not mention residence. The group is preparing travel to Brazil, but Luanshya district residence is not stated and cannot be inferred from the note.\", [], \"not enough information\"],\n  \"1\": [\"The note does not give the sex or age of the individual being assessed. It describes a group of 14, and three women are pregnant, which would exclude those women. Age and sex for the relevant individual are unknown.\", [2], \"not enough information\"],\n  \"2\": [\"The note does not mention CD4 count. The trial targets HIV-positive adults, so a note for an eligible patient would likely document a CD4 count. Its absence suggests the criterion is not met.\", [], \"not included\"],\n  \"3\": [\"The note does not mention HIV serostatus or any VCT testing. A note for an eligible patient would likely document HIV status, so the criterion is assumed not to be met.\", [], \"not included\"],\n  \"4\": [\"The note mentions no underlying disease. Malaria chemoprophylaxis being indicated is a travel-health recommendation, not a disease. No obvious underlying disease is documented.\", [], \"included\"],\n  \"5\": [\"The note states that the patient will provide informed consent, which supports the criterion.\", [3], \"included\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68Db6YoT4zdLMgeZYUc",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1173,
+      "output_tokens": 2206,
+      "output_tokens_details": {
+        "thinking_tokens": 1796
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201426__NCT00373048__inc"
+}

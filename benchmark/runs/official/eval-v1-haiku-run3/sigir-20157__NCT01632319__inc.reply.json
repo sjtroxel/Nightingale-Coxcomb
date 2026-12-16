@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "385d1e259ff7c5c7d0a2ff2bb7fb27974c0936ffbb4f35ab900bb6bbfda32410",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a 20-year-old female described as a college student, which suggests current undergraduate enrollment. The note does not specify undergraduate status, but a college student is most likely an undergraduate.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is 20 years old, which falls within the 18-24 age range.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The note contains no mention of alcohol use or binge drinking. Alcohol history is a medically important social history element that a good note would typically document for a patient with depressive symptoms, so it is reasonable to conclude that binge drinking is not present.\",\n    [],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The note describes depressive symptoms (increased sleep and appetite, difficulty concentrating, loss of interest in friends, guilt), but no BDI-II score is reported. BDI-II is a research-style questionnaire that clinical notes often omit, so the severity score cannot be determined from the note.\",\n    [1, 2],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1axSwCHRvKKxiKE9",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1237,
+      "output_tokens": 1222,
+      "output_tokens_details": {
+        "thinking_tokens": 854
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20157__NCT01632319__inc"
+}

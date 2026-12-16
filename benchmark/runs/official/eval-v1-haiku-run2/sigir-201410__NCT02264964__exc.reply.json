@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6dc18b6a453bc611756cbc4b930f376ef5802386ce2208950a09183f8ae4e057",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion asks about prior central venous puncture or catheterization. The only procedure described is a cardiac catheterization via the right femoral artery, which is arterial access, not central venous. The note does not mention any central venous procedure, so there is no evidence the criterion is true.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The note does not mention heparin use or any contraindication to heparin. If the patient could not use heparin, a note about her acute vascular presentation would likely mention it, so the criterion is assumed not true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient states she will provide informed consent, so she does not refuse it.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The note does not mention cancer of any kind, let alone advanced cancer. If the patient had advanced cancer, a physician's note on this presentation would likely reference it, so the criterion is assumed not true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The note does not mention any arteriovenous fistula, planned fistula surgery, or right arm access. The criterion is assumed not true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"This is a broad criterion. The patient has an acute vascular complication: a cool right foot, loss of distal pulses, a pulsatile groin mass, and a bruit at the femoral arterial puncture site, which suggests possible limb ischemia or pseudoaneurysm requiring urgent management. Enrolling her in an elective catheter-duration study during an acute vascular emergency would be inappropriate. The note also does not describe her as a hemodialysis patient with chronic renal failure, which is the trial's core population.\",\n    [1, 2],\n    \"excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68DazrEKhvvtV9Sqghr",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1499,
+      "output_tokens": 1772,
+      "output_tokens_details": {
+        "thinking_tokens": 1154
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201410__NCT02264964__exc"
+}

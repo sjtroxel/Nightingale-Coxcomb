@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "59791fbb662fd0637dd2a1af730c8536ba44745bd0f62adecdd0fc3a5f313a86",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a 65-year-old, which meets the requirement of being 18 or older.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The note does not state a formal diagnosis, but the presentation of exertional dyspnea, orthopnea (extra pillows at night), bibasilar crackles, pitting ankle edema, and jugular venous distension is classic for congestive heart failure. A presenting ED note with these findings would likely record a heart failure diagnosis if one were made, so the criterion is inferred to be met, though not explicitly documented.\",\n    [0, 1, 2],\n    \"included\"\n  ],\n  \"2\": [\n    \"The note describes the ED presentation and examination findings but does not mention hospital admission, transfer to an Observation Unit, or disposition. This information could plausibly be absent from a presentation note, so it cannot be determined.\",\n    [],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6HpFhKUhDCudUtrV",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1279,
+      "output_tokens": 1151,
+      "output_tokens_details": {
+        "thinking_tokens": 832
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201518__NCT00534066__inc"
+}

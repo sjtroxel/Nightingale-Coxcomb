@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b10504a7a9a02c4fa631636d97d3935e5e9a86645767f0b1ecc0d8a3b85d66de",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The note does not mention any drug allergy. A good note would typically document allergies, so the criterion is assumed not to be true.\", [], \"not excluded\"],\n  \"1\": [\"The patient is a 15-year-old with localized appendicitis and no signs of imminent death. The criterion is assumed not to be true.\", [], \"not excluded\"],\n  \"2\": [\"No vital signs, laboratory values, or ICU-level severity indicators are reported. The presentation is consistent with localized appendicitis rather than a critical illness with an APACHE II score above 25, so the criterion is assumed not to be true.\", [], \"not excluded\"],\n  \"3\": [\"No white blood cell count or neutropenia is mentioned. The criterion is assumed not to be true.\", [], \"not excluded\"],\n  \"4\": [\"HIV status is not mentioned. The sexual history notes no sexual partners, and there is no indication of HIV or a low CD4 count. The criterion is assumed not to be true.\", [3], \"not excluded\"],\n  \"5\": [\"No platelet count or bleeding disorder is mentioned. The criterion is assumed not to be true.\", [], \"not excluded\"],\n  \"6\": [\"No albumin level or malnutrition diagnosis is reported. Reduced appetite since yesterday is a symptom but does not establish malnutrition or low albumin. The criterion is assumed not to be true.\", [2], \"not excluded\"],\n  \"7\": [\"No psychiatric or sedative condition requiring major tranquilizers is mentioned. The criterion is assumed not to be true.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68Db8n67Yps4yZtL9Ht",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1351,
+      "output_tokens": 1193,
+      "output_tokens_details": {
+        "thinking_tokens": 659
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201422__NCT00236912__exc"
+}

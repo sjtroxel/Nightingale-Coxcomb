@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "30ae27a51aa734c4b6504bed57fc45362536b471155109cdffe4ff274b229308",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient is 89 years old, which meets the age requirement of 65 or older.\", [0], \"included\"],\n  \"1\": [\"The note describes the patient being brought to the emergency department but does not state that he was admitted to a medical ward. A good note about an ED presentation could plausibly omit a subsequent ward admission, so the hospitalization status cannot be confirmed.\", [0], \"not enough information\"],\n  \"2\": [\"The note does not state the patient's spoken language. However, cognitive testing was done with an English-language task (spelling 'world' backward) and his speech was described as fluent, which suggests he speaks English.\", [7, 8], \"included\"],\n  \"3\": [\"The patient has clear cognitive impairment on examination: memory deficits, disorientation to year, inability to spell 'world' backward or do calculations, and 0/3 recall after 5 minutes. The note does not explicitly describe screening at admission, but the impairment is clearly documented during this hospital presentation.\", [1, 4, 7, 9], \"included\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6TynpZNcVq5j7dSY",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1465,
+      "output_tokens": 1293,
+      "output_tokens_details": {
+        "thinking_tokens": 945
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201520__NCT00182832__inc"
+}

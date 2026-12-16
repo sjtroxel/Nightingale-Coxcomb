@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b37e9822e1a35cabb7d68623fa0d5759dad49108a2821aac4b1b4fcec6121674",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS7xEKEAgkGAI4AUIIdGhpbmtpbmcSDCCGOdNZzhQSkLgnOhoMARHpCT+XcincBG1LIjDTmWPqwEo02EcKVvcrt5tabDew05JSaYJO8EDKZVcIbbqKIwig4eTf0sK/uJ4XqfcqjBG0aYy3kRcqZahQLGUokMUOKwCZaAcADvPDphaGSdm+H1IKk6cCEidgkLJTddUOA277xzNnzDlhRHBDJnQRNnp5XPi129N3wSAOe0f98mMju+hmOqbVdAy36VKIIZ9GxC+6CGBGE10w3E9KW2qCIQ0E+PnadDwluU4mXiUleurISmr7x5tFvawtVSeJPd7IgbrDI2G93vPDuHnTcFTXiEqCaUi/DR7bK5KPcPGX0Ua8qSviTgTLyMbcQpaQqFcEG2Teilu0T+vM6XYqxkva2KwO5SFge90w+Qgr6B9xerCg/AscI2Bn4EvIz5fYF7MeOhDkEng26qvuwm2ggr/+jeqtLlYKUtWoGoHWM1R5zIbfdK5oizSQ37L8VXpLe+XkAgLFDGx20OGx0mJdA8WX7Tr2VDbKmQAsnxGevFytGCEnZR/v05OHhyF9RIrXguTTFM12RwgJTic9foEV2i6xbhlGVvr/oSyLL0tvv3Xu2qFK5bsm0cGxNHBFV40L3KxaYC0ItFzcS6LadUCsEmBKODfzdTXOhdjm2ePUHnPAvkA/RvAWuzSHcPWWR2d+rbhT7u6baKSZQ4r4v9HzuqTwDxmnRXT0FyZwa+MKriQqc0tB8PJgr06Budh+1+twioTiRtfqdp0ucZ5BwKNNd6MPSSf3u9b3Bt8A4gX9aByPd6wK6p4mcqurcbA1h8lkpzrEp1MyEG3cC6wyypiNL1R6M9kiwJWpupbNzRsyAH02LZA+ifXHwcPKGJfcy5glBwkuPNhu03aBClIUtl804xGPW/N7GNdlYfkCYs23Yz6rqJEW2aCOh7CahGLCzTaaB6jEX3wzUMN5nUfEILFMAuPjZUqFSTE3Jd5kVcvJOUK17KE9g4ypNVSD0x+F5P9qkuSY9QyR5u7Er5451dWZlPyiFVNar7Uw9GpSEej9qQ+mHZCQj0+mx06S1+ZLhSCrLiWDb1cTLHN3PE4z//GW7/dxHrSDiIClYqXQjo7Hk/Bj+YGiQl0rnlkkeCPQt6Jvt/S6p8M94++gDK4bM5UnffHYqmcQraAZzRfOytkpKBM3CeNYQwPnp19B9ch/Qo8kRJRUxU8THhb+aq9HBXAKXWYbbX4/Rc9J7ITSuk53IkPq+XrW/db3Lom3owNA/1cWfXbgMboxwcVSMEfOAJxOGAs4BdYMNn+7YGsSHcG+3zPNhfz/l/SYzKlJypFywGuIkiZNlpu/MiaUoZ1WVatiGqYrmqGdLvVGHVfXJC+f6LPufUzDH0ia7FDFLIgA6x9rzEGcS4NYeLmzXVn4ROf5QZn0Q0OEffuucYaxYDckglDy5FyYJVDaJbLgxrw1PoZ5dbOMRhieSJrsATkcgYjWaopbJl/ngBz3OrZetjhxUpPP+L24coqhzcQVBMPzk73+/cPYSjpJKqJ+ebIsGRlweDrNyu/3afzJyeRde9tJBFsslNFJdgEJ8X+Ghd+UX0DMiq0csAgS1cnL63k76LSAEvsN8NEzB6tTgpAtuE70Ttj5oKMX7AmYhClXypIqI9Q1wHBn0s2ShxrJmXZcKE2xSsILjSvm8yPacYEatOhpE9L27Ldv83oEN56VOFuiVfj/QQpKZs74C+KzBxxaYnhg7pwbIzEPql5q1qaDMzJQeZEhQejAXaBDbGU52xY6ArtI7/9sJgmuOEeJdc8F6nJMNlFbm1kJ9LJ1z0xvJAjGei0zcxLwCg37BXDtZJbsCZQSjCHUWa6Ip09SCzeWH3KUzgIRTM2+eSsWm6+SFmds5+oqopAPWmiDYklm21St4ScY/KmsvNIauBvCwUEOW+NFDYhEEx/V0N8nta5BXFtXmvtUanSF8desdo08dwDc4e8zHx85yU6x4q/BqRGwuwpYvea1NvOhq4gJGLy+Y3Mh3GDgAZK0J9c7At+YW37FT7gszmCCxVTqhMror+rYCvcvm2b/4F8jLlLmuNNRRu7d+s+c8ILDghDhWenObSPw723i9kqUKdXMNWJz70udeLNoH4HkhO0PK9SUo1kURO43ddJq/uIWRZVCsMji25jrulHxspuzcCrmrxfsx7sj/7kVi4IG/RJPSkl+xZZDBku+t0tzi3iykMDwdqT+9iEGNol4a6TjZu65UlxWRvYQs+eIOTZOb4caWwnpCy9YgkuYWDjmwGAV3wWrbnzhSwctIP2NlrVL8zm+K5958H6VBV4Ut2awmYirach5yKSHLsrgxL4AjsSLQAIGODka7Mk2Nn2ec2iQNJTKJ6DOFGzXAGMZYGQ6L7MGJfxPe2VIBHblHjdAjTdyoGLGCxvHPCl+P/G1P8hmIeJ+tGlv2VGouKu17aw9HX0RHdUfR3pWo6SjgNcoRcl7JLB35nUUXjKbZlBDS3Sf2bvZ7ud+m5GnCG1NbCZWCMwhRv/C0aKd5bt09p56rZBSD6ZH+KwfSPlxH4wLppGKgJTYajWzjmPoRCPwVZQ1cEb+4Oisl/A3fJqIsxYJOYFVOLhGCM+y/CFAsEdMP9xjmIBvISmw7H7qpYdaL5nKPpub4bCgpMS7kpIrf9X+bWmRcvNMp7xO4TyIugmzfF9eyr7UU6FIPNn1IRM8k6/2DKq8NAUN/9YNxyJpgIEyy01uMY0SiIgaKKub96vEeRy147c15nB14qnNoC/p16EIvV7kgetd/2TgUdjTfDNREpVY1Fmmkfe4BakbujMS6AlooTPnc+gm3SPnfxhYa0LTgmkKYYYE56leHWaRvqNb6wWH10PmWGWN6PwI2yHyZwRZZ/9fQllGFXH2AwTHq4rmNDJEqw/4eegrhR0pezO2dINtuo+YP+lruzZBScCEqCUoCZc59/xB8vb5QaXU/2L1+KQHLQz/t+JhpRaFOjryTXvDjiSqS23ihyFJrDoGuDX3ytSDUdqIqDGqbqFk5sND++K6GEeHCypZ9Ipsb1m/GAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion requires the patient to be followed at the HME (a specific maternity facility) from the beginning of pregnancy. The patient is pregnant (11 weeks) and under obstetric care, with an obstetrician ordering repeat blood counts, so she is applicable. However, the note never names the HME or states where prenatal follow-up takes place, so the facility-specific premise cannot be confirmed or excluded from the available information.\",\n    [0, 3],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1QnXzfAZG4CM4rnf",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1301,
+      "output_tokens": 778,
+      "output_tokens_details": {
+        "thinking_tokens": 601
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201514__NCT00827463__inc"
+}

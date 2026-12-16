@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e007efc58b180824e536722229b8edc935bdabbab51a30369db95b89aedcd44b",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"Randomization timing is not documented in the note. The injury time is only described as a fall, and ED arrival is given without a clock time, so whether randomization occurs within 6 hours cannot be determined.\",\n    [0, 2, 3],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The note describes a fall striking the left temple on pavement, which suggests a closed head injury. No penetrating wound or penetrating mechanism is mentioned, and a good note would likely document one if present, so it is assumed absent.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The GCS is 6/15, not 3. Pupils are described as asymmetrical, not fixed and dilated. Both parts of the exclusion (fixed dilated pupils and GCS = 3) are not met.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"No neck or cervical spine injury, neck examination finding, or spinal cord injury is mentioned. A proven cervical spinal cord injury would likely be documented, so it is assumed absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The child is described as an 8-year-old who was moving all four limbs and had no documented prior neurodevelopmental disability. No pre-injury disability is mentioned, so it is assumed absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The clinical picture (temple impact, lucid interval, drowsiness, asymmetric pupils, hemiparesis, GCS 6, bradycardia and hypertension) is suggestive of an epidural hematoma. However, CT was deferred, so no imaging confirmation of an acute isolated epidural hematoma exists, and expected recovery after surgery cannot be assessed.\",\n    [0, 1, 2, 5, 6],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"No seizure is documented in the note. A post-traumatic seizure is therefore assumed absent, and the CT scan was deferred, so the normal-CT condition is not met either.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The note reports hypertension (BP 155/98) and bradycardia, with no hypotension or shock. Refractory shock with SBP more than 2 SD below the age mean despite 80 ml/kg fluids is not described.\",\n    [4],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68Db8n5R5XXTQ53J9wZ",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1478,
+      "output_tokens": 2220,
+      "output_tokens_details": {
+        "thinking_tokens": 1399
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201425__NCT00282269__exc"
+}

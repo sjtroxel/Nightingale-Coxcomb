@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017rinKBb9S9p3fKa7LJVeup",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5fb966bddeb1de7e6fa598c24955f3245f43d8d8ce86d7895479740cdb3f77f0",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:52:13Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS9QkKEAgkGAI4AUIIdGhpbmtpbmcSDGmrNPNu5ljKBbFu1RoMR3EhPwYQbhu2lUGMIjCKOl/SNy6dHLSxTDGi1uPZjgixRGpwfOT65HWwxhbFTkGjQg3bhs2QQkojrbpDKVoqkgluDN0H1XeKXmSfAvUgWF91BHS3fJtxAjtGBcLaDmfGyOhwhCOi8nEP9zzy6pvCwfRT1n34+9r/BGyOLcG3uuwPdgeicXUUMopiNuEhucNWopOyNH3tMr5WLp/Y3sOTWB8E0cAkUUvcYRXrIj4H+Pkaw48Eb56RUhM5jiqKzTIVmwr8o6WEy0GyZ25eJ1FENarGXIgpj+OiNQMjUDyw3MkPN6GrAJTPib7BWVYyMGSBumXZwjhTOvV9vFIR94kqjv0y5zvXOuGpuu7EvZL0CgvhlhrkFmcmeJFmy4LPHjId5/OB6j8AWH5pqoN5gdYnhicCKJP6ArErpUTsJsGwkBtr+LM89OQKd3gXJ5aG5L0HuSQi9H3qWxW43IM7BJzAYR8fA9IlU07uSamHJy3JbsR1wMhFkOdsOqmvV6Ckz9+yGO7hzboKBjsSxejsAZq4C5QtfEV0/WB3eHd4wkMQhBkpPY8tHepLrth5nYc4DUVfC2MYOB/17ZwZiCMA4eZQSU69SBuK30xuZhMLuEBvXef73ClNotqU7di6yLTZHOjCSl85QUOZK2HrIE7Yv9E3Aq6G5I0b1fyQbP6fhw2M10epmIg/A2MHfUrrU6x3Gl2Bqwr4eSQPi4M5Hqojk8NGTMwTEMqQywwLNvi54yqI1qmyBjOrpfQ6FmAyBYJGpV4lix1HQ+r2Ik4Ux7prmkRIwGQJVPpOtn5BkEbdDhVWG70WB3A5W3afC4pgF1VF+uqlnrv/86ur73JUyVRqpSrvI8nZSpIRSBpz03hvbCtyfqbGb0CNksqg83BHKfZfwUIMPHigOVV28iV7Dr6lpy7n/KTsqmiQF0AAQkiJcsTwnyAkofu1VtWMpk9qr/gOmXIhw+z3pfuOUb6sofIdUlzcomJ2NOzVAXDSpulhTirXSWqgm3YCZCiyaLHfa94lL9KNmaqlOvUY3fdtz7+Ycu6bsBRel2gdOS3nKoc/4nINawerSBhWRKzzUbtSw+G+1v0ZfR/iDJfh3ByKc6/igLrnVe94wT67ysgbd9wgogRLfbsymH3tGhNiFT/LEkniWfNkR18eJKe3ZZUonCRQa2SJPBihfWyj+8E72MqJlmkycstuuev3GLivCLRPeGONZTOFeypYfB+wrMzOYA3xHZOt6e6575IpbFHX6rAFF3SaTlt7MgngQhDzPkRXwAO7HqZHdwac7l5Bu8pl/sPpSJXnbeyhoN3KpJVo0VTRFEtWbP6m2MYYRkkEWa4hsKGFj7dlzWghSl6mWkMVEyPfr0Gu0/v2so1nkTqx9iVAawR9aDPcc0UXYJi2mQOTXLYB3S3+51fI2w1/n44ojV6lvPl+CXg7aJKKvFh6s6SLs5RAC9RrQpQMrtXEMaPKkIHLeTaQ+WfdlV6IFOgMwjpE2DchQopsIJK9i0Zp7NJ1SQaCNDvm5cpvb8l03l0m+wAKGhByQSwVanCm46QScWgIbWP0t8gwJFfI1S7rxz0qKgKhYLDmzeUdZ2vfrDUgGwTBBFM4+mWzXV03VyyG3lVEDpKi2SSc/E1EEToROCHuEBtr7XOOkOcYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"Congenital heart disease is applicable to any patient. The note states the patient has 'no previous medical problems', which would include a known congenital heart condition. She reports chest pain and fevers, but these describe current symptoms, not a congenital diagnosis. A good note would likely mention a known congenital heart defect in the history, so it is reasonable to assume she does not have one.\",\n    [0],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69VuC3TYVajT7UJTTML",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1346,
+      "output_tokens": 382,
+      "output_tokens_details": {
+        "thinking_tokens": 228
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20155__NCT02118818__exc"
+}

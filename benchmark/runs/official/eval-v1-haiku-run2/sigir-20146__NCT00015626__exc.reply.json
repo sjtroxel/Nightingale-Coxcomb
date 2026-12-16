@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "bfa720a67b3fc1a2310ed34a1a3cd2fb0179ab7eecad9d187a8023215090ed67",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The note describes an obese 64-year-old with diabetes and a painful skin lesion. It does not mention critical illness, congestive heart failure, renal insufficiency, or liver insufficiency. A good note would likely document these serious conditions if present, so they are assumed to be absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The note states that the patient will provide informed consent and comply with the protocol, which is direct evidence that she is able to consent.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The note states that the patient is reluctant to see a nutritionist and is not compliant with her diabetes medication or exercise. This is direct evidence of poor compliance with physician recommendations.\",\n    [1],\n    \"excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68Db9mxHfBZ7sF1teJB",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1237,
+      "output_tokens": 690,
+      "output_tokens_details": {
+        "thinking_tokens": 413
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20146__NCT00015626__exc"
+}

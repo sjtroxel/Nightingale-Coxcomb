@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9730c67f0d50dc1e1572975f8feafabd38db7e73ac9edc44b3847bb22a051ad0",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The note describes a patient with suspected esophageal cancer but never states tumor histology. Heavy smoking and drinking are risk factors for both squamous and adenocarcinoma, so they do not establish histology. A biopsy-based histology result would be a key fact a good note would include, but it is absent, so this cannot be resolved.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The note reports progressive dysphagia progressing from solids to liquids and a 25-pound weight loss, which suggests advanced disease. However, there is no staging, imaging, or statement about metastasis or operability, so inoperable or metastatic disease cannot be confirmed or excluded.\",\n    [2, 4],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"No T or N staging is documented, so cT1N0 or cT4b status cannot be determined from the note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The obstruction is localized to the lower end of the sternum, which is consistent with an esophageal rather than gastric primary. No mention of gastric carcinoma appears in the note, so it is assumed not to be present.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The note does not mention any prior chemotherapy. A prior cancer treatment history would be medically important and typically recorded, so it is assumed not to be present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The note contains no cardiac history, symptoms, or diagnoses such as coronary artery disease or myocardial infarction. Although heavy smoking is a cardiac risk factor, it is not evidence of active cardiac disease, and a good note would typically document such a history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"Heavy smoking history is documented, which raises the possibility of lung disease. However, no pulmonary function test, FEV1 value, or lung diagnosis is reported, and FEV1 is a specific test that may be absent from a note even when smoking history is present.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The note does not mention neuropathy symptoms, examination findings, or diagnosis. Heavy drinking is a risk factor for neuropathy, but this is not evidence of a neuropathy grade above 1, and such symptoms would typically be documented if present.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68DbLgeW1BpyLewseHb",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1422,
+      "output_tokens": 2516,
+      "output_tokens_details": {
+        "thinking_tokens": 1691
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201419__NCT02509286__exc"
+}

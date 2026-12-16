@@ -1,0 +1,66 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017rinKBb9S9p3fKa7LJVeup",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "bb2f306faf58de9c77c7a011f6cafae2d94b76209a91961453f465c9e0e8f175",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:52:13Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "citations": null,
+        "text": "{\"0\": [\"Chest tubes are a device/procedure that would be noted in the patient note; no mention of chest tubes or thoracic drains in any sentence. The patient is a 31-year-old male with pneumonia-like symptoms, no evidence of chest tube placement. Direct evidence of absence is not stated, but a chest tube would be a significant finding that a good note would mention, so it can be assumed not true.\", [], \"not excluded\"], \"1\": [\"Skin lesions precluding sensor attachment are not described anywhere in the note. Exam findings only cover vitals and lung auscultation (sentences 4-5); no mention of skin lesions on the chest. A skin lesion precluding sensor attachment would be a notable finding that a good note would likely document, so it can be assumed not true.\", [], \"not excluded\"], \"2\": [\"Respiratory distress is not explicitly documented. Respiratory rate is 15 (sentence 4), which is within normal range, and there is no mention of dyspnea, accessory muscle use, hypoxia, or inability to speak. Findings of expiratory wheezing and decreased breath sounds (sentence 5) and chest pain with coughing (sentence 2) are present, but without documented distress. Given the absence of distress signs in a good note, it can be assumed not true.\", [\"4\", \"5\"], \"not excluded\"], \"3\": [\"The patient is male (sentence 0), so the criterion for pregnant women does not apply to him.\", [\"0\"], \"not applicable\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69Vu2sPPQu5xHzvVG3h",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1220,
+      "output_tokens": 492,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201524__NCT00711399__exc"
+}

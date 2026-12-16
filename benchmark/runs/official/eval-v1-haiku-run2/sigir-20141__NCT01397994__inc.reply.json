@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "671ea3164ec165fbe3e5be998331398502d69397f13cf79cefefeb1649e064be",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS1QsKEAgkGAI4AUIIdGhpbmtpbmcSDDGZLejRL9b6sROXYBoMEFHHMOVgaR3Qnh1bIjAszJP3FoeJNge39mVId85kD57vd5MBK1gg7IYbCjEiJw3IcvObP42s73gvoytPD1Eq8gqI7wYx34njMfR8jntvrgwL6rGsS/nIFPguxKM92QM8mbAYldzvsXlQLcA3NHAn8qqVXkC6jHBSMWABqBBG0jSxFX7d39F4wdQtBwOrD+RC0SoC38V4Y4sFmvqp/S1SoXvo8KfLN8kMK+Pxl/wtr2KmftwKId+Wn+N8+jgJ8+QZk1LRYeW3t42ixscsM5caAjuacobMqXRKCfXHnpZ0K6CUPlzSK3l0y/VHEywbaQKuVsN8IuFm16mI6ZJVsFnoUBrOOuBWVl/qD+xCCtuiuyYfBlHc7ffYHoHU4qc+zuE9OmSlTUaDIfMtrVLaURXiNdoNHPQnzrcj5BbEgDVXp/SAMHXcahgScimf1V94s9L/zMd+AQDsY8zcNZWLXi24fYVw/h4x9x3tZoTk6vO6BarmXT1ekkJc3YAdhxbUWTTzmdIIOsJGF99McWjfCAxcvPCXMmJ+PIUP7RKxX7xCeaRQ8eUjZRUns3eCYqbvxDjvgQV1NBagIU9ykEB6PsmVjVS2FfrnPz4eQspVJEAM98JhEXPfXqqX1ZACCfVflEUIG4T/2LZbPvc7x4grK0MT6nuCU4hNkXpa5KI6EQtGAKo6XZQkH+vKUY1ndAjvgOnS0fQICVlbvtDnAbJ/3AKcfFEI5jzx9K6jjc4NMfa5/GBow4drGh1ZSXvlPmQXETMa+ub1Ih4RykJAkYlClMYg0PXGZasiM02kub6siAC3c1yl7bpkkNG2EXgD0PHDRq2OlR0G1CyUpDY6AbZFXtBeTVWzet+6m9E1iWYTCPn6OBlfUAUtUPH1etzHxEUny49eLBHnkKcubQBoqJAkQX43gzGBTWnTMxxNWRcQGJBHhSQ3XtkE7JZVi6ZS9uP7R1znH0dpc7tBHXDVzTguiBAx+vcEOrSOJMc9m+RWGpRwL73PjOKLZPlfj2RIJXipPvxPDP7jX+3OU9HK2PLytDLtD+2uFj7OjlrFG3Iy83ufAGXi/3b0ZBzVrA2lPo5cn8ldslVGtC+p09SjT0jNZemsqtqMEsZzsaUbSHokPlTLcov7ViQvlfv48lZJxvVdDQsSmxMumD7lskQMNpHBoqvv9ni6AWPT4oafUyrE8h3Kk3vtOOoYCLeSAtuQDVJ7oDvsi19YhF6yaTmieJs9Ae9LRZ7i1qEZoFEpCpivJdPo8iDbRsnMr/NnvgHn9so3RNlkGHjXXuf7B+OCP10pGPEW1IFWfn05ixKKum2W+XNCAJ0Utt9DauoMeVlMzOJRwv1tKcONWMZq6R5+WCFFEHtrfpRpUV8spxstd8iVvYlW+eO3zlyMDuK4MQ9shnjQz/KTp2PomLGihSM0umpvk+NqT8l4OXneuzCOgUq+qVsbTbdiMSKCOgNcgjp4hMGWZ0FtnqZXsfNhLjBwEgA/VjVqu2oI584rEBIMhc26Rw4tcR1XdxXXB4bZ8sLKWMRsOTNS/Wv9I3ep+SwLVs+awXJbaqNGBJCIVcYgZAZuy+HY8LiUOnHOjMZBAYYGQ5sI6eOFsVEVkbB/hZY0C4N49wDPsxJpcin+rmABX6rjkBqpBxO0p6Eo87NgoZ758Kx993OFcvrNmO+xf+6BQjwfbPaIvrZYzuE4xr3/69YfhgBlbs6ldydFWHRv6Mc1aaQOovQgFabIsAeBicYDafAzeOf8l4HrFTaD4d4vyUYAcyJlCW1xnCAQ+19lfoJgDHyK3m0tQyEvMQYbmIIPR/7go0luYOgutzixdzcsxhwilU0kyAATObML8OtqD3j6Jo3/IX3Q4m/PhR1DcbW0vB1tmJCyjiWvNX4rXTOmkLEfyvlv9CLOZjb0TUWWpEUCpFYW1Ql+1ZAOR4U1SdniiLekf9561HumERgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient has two days of new-onset episodic chest pain, the first in her life, which points to acute or unstable angina rather than chronic stable angina. No exercise myocardial perfusion SPECT is mentioned, so there is no evidence of reversible ischemia on that test.\", [0, 1, 2], \"not included\"],\n  \"1\": [\"The patient is a woman, so she meets the requirement for male and female participants.\", [0], \"included\"],\n  \"2\": [\"The patient is 58 years old, which is within the 25 to 65 year range.\", [0], \"included\"],\n  \"3\": [\"The patient states she will comply with the trial protocol without practical issues, which indicates she can understand and comply with study procedures.\", [8], \"included\"],\n  \"4\": [\"The patient will provide informed consent, which satisfies the voluntary written informed consent requirement.\", [8], \"included\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68Db35HEBvreC47vw94",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1279,
+      "output_tokens": 623,
+      "output_tokens_details": {
+        "thinking_tokens": 328
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20141__NCT01397994__inc"
+}

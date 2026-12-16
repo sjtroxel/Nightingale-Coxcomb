@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "20779f65ae1eef55b71e3b1173032248836db873063fa10af4814102de8957de",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The note gives no indication that the patient is incarcerated. Imprisonment is not a medical fact a clinical note would typically document, so the absence of mention is taken as evidence that the criterion does not apply.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient is a 32-year-old woman. The note does not mention pregnancy. Pregnancy status is medically important and would typically be documented in an emergency trauma admission, so its absence supports assuming the patient is not pregnant.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion concerns patients younger than 18. The patient is 32 years old, which directly meets the requirement to be 18 or older.\",\n    [0],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1YEMB3Py5V4YgytB",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1318,
+      "output_tokens": 798,
+      "output_tokens_details": {
+        "thinking_tokens": 528
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201420__NCT01594385__exc"
+}

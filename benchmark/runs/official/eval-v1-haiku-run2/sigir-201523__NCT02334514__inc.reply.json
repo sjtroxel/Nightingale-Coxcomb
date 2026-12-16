@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e63521346931e1f6d35c4e5b68f9132670f5849ddd80ad93a66be8e376ea375a",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is an 18-year-old with sudden onset of high fever, headache, and joint pain, which matches the influenza-like presentation described in the criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The note reports CBC findings but does not mention an influenza PCR result. A positive influenza PCR is a key diagnostic fact that a complete note would likely document, so its absence is treated as evidence that the test is not positive.\",\n    [],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The note does not mention any antiviral treatment decision or indication. Whether antiviral therapy was indicated is a clinical plan that an ER presentation note may not document, so the note does not allow a determination.\",\n    [],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68DbSPHv5oyCMhD1HUT",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1090,
+      "output_tokens": 1036,
+      "output_tokens_details": {
+        "thinking_tokens": 767
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201523__NCT02334514__inc"
+}

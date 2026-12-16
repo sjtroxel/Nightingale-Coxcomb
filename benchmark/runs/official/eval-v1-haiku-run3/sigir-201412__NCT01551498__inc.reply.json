@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "36caf276e5b8c32420e38a251fa6dc8368ba7d8f64e1c25d5fd16e7353f9124e",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is 25 years old, which falls within the 18-70 year age range.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The note describes hypothyroid-like symptoms (fatigue, hair loss, voice change, weight gain, cold intolerance) and a midline anterior cervical mass, but it reports no thyroid antibody results. Positive anti-TPO antibodies is a laboratory finding that a note at this stage could plausibly omit, so eligibility cannot be determined.\",\n    [2, 3, 4],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The note reports a prominent, soft, uniform anterior cervical mass on physical examination, which is a clinical finding and not sonographic evidence. No thyroid ultrasound or imaging result is described, so Hashimoto's sonographic evidence cannot be confirmed.\",\n    [4],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1WEya5PmrKv2peup",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1165,
+      "output_tokens": 1187,
+      "output_tokens_details": {
+        "thinking_tokens": 862
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201412__NCT01551498__inc"
+}

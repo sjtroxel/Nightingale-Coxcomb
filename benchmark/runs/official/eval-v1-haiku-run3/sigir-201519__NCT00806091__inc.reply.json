@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "90313d24f26ecfccc6ff6c7d0531481b0b7cb00d96d7eccd3b55b79d7b9b2efe",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient has a 47-year smoking history (1-2 packs/day), chronic cough for two years, progressive dyspnea, barrel chest, and diffuse wheezes, which are consistent with COPD. The note does not state the diagnosis explicitly, but the presentation is consistent with COPD and nothing contradicts it.\", [0, 2, 3], \"included\"],\n  \"1\": [\"The patient is a current heavy smoker (1-2 packs/day for 47 years), so she does not meet the non-smoker requirement.\", [3], \"not included\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1KpuWAAoGm9hbuqi",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1075,
+      "output_tokens": 846,
+      "output_tokens_details": {
+        "thinking_tokens": 650
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201519__NCT00806091__inc"
+}

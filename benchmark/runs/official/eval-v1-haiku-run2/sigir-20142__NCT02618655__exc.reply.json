@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0f8407b65ce5682ef0158ead10207d96e7e486d03398391ba28935d50351cfa6",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The criterion applies because the patient has fever. The note describes an acute presentation with respiratory symptoms, bilateral lung infiltrates, and prior loose stools after travel, which is consistent with an infectious process. There is no mention of rheumatic or autoimmune disease or of a tumor, and a good note would likely document such a history. Not excluded.\", [0, 5], \"not excluded\"],\n  \"1\": [\"The criterion depends on re-verification of selection criteria during a trial observation period, which is not described in the note. The note does not provide information on this, so it cannot be determined.\", [], \"not enough information\"],\n  \"2\": [\"No automatic discharge is mentioned. Sentence 6 states the patient will comply with the trial protocol without practical issues, which argues against early departure from the study. Not excluded.\", [6], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68DbLSGSPLLYSjYJRR9",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1183,
+      "output_tokens": 1296,
+      "output_tokens_details": {
+        "thinking_tokens": 1008
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20142__NCT02618655__exc"
+}

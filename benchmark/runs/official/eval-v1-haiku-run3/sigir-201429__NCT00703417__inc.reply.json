@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "bdc1e529f3efb8dbb13b74fe5090ed33eedd70885f33526445a21425a6a48fcd",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The criterion requires a postmenopausal woman aged 55-75. Sentence 3 documents menopause within the last year, so the postmenopausal part is met. The patient is 51 years old (sentence 0), which is below the 55-75 range, so the age requirement is not met and the overall criterion fails.\", [0, 3], \"not included\"],\n  \"1\": [\"The criterion requires type II diabetes for more than 5 years, treated with insulin or oral agents such as sulfonylureas or metformin. Sentence 1 states the diabetes is diet-controlled, which means no insulin or oral hypoglycemic therapy. The disease duration is also not documented. The treatment requirement is not met.\", [1], \"not included\"],\n  \"2\": [\"The criterion requires a BMI of 19-35. The note does not report a BMI or weight and height, and BMI is a clinically important measure for an osteoporosis visit, but its absence does not establish whether the value falls in range. There is not enough information to judge this criterion.\", [], \"not enough information\"],\n  \"3\": [\"The criterion requires the patient to be able to move without walkers and to have no history of more than 3 months of inactivity. The note does not mention walking aids, mobility limitations, or periods of inactivity. There is no direct evidence either way, and the mobility status is not documented.\", [], \"not enough information\"],\n  \"4\": [\"The criterion requires a history of low-energy fractures of the proximal humerus, femur, ankle, or foot occurring after diabetes onset. The note does not mention any prior fracture. Sentence 4 describes only a future concern about hip fracture in an osteoporosis prevention visit. A clinic note for osteoporosis advice would be expected to document a prior fracture if one existed, so the criterion is judged not met.\", [4], \"not included\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1JbB191ZMY83Xntv",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1933,
+      "output_tokens": 1662,
+      "output_tokens_details": {
+        "thinking_tokens": 1057
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201429__NCT00703417__inc"
+}

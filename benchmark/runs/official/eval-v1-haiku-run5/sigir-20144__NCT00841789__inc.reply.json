@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f9e23eac6111264d9ee5dd4c150df7d2841baf970104b2c5c4979fec8bc8f166",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a 2-year-old boy, which falls within the male age range of 2 months to 20 years. The note states the patient's sex and age directly.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The note states that the patient will provide informed consent and comply with the protocol. The patient is a 2-year-old, so consent would be given by the parents or legal guardians, and the parents brought him to the ED. The note does not explicitly say 'parental consent,' but this is the only consent pathway for a child of this age.\",\n    [5],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient has 5 days of fever, bilateral conjunctivitis, strawberry tongue, extremity inflammation with later desquamation, and cervical lymphadenopathy. Echocardiogram shows coronary artery dilation. This matches the classic Kawasaki Disease presentation (fever of at least 5 days with at least 4 of the 5 principal features).\",\n    [0, 1, 4],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6ZS7MxTLkz5mZNyJ",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1307,
+      "output_tokens": 912,
+      "output_tokens_details": {
+        "thinking_tokens": 559
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20144__NCT00841789__inc"
+}

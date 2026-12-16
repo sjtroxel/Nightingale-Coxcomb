@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1aa4835b83339660295c3a22339d7c3763b6c280ebf5e5ebd7aea981588af069",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQStQgKEAgkGAI4AUIIdGhpbmtpbmcSDMJAmCT5Zsij5jMbgRoM1klHZsLR1KMye7keIjDB++YaqSI+CcypujQjaKG619ugLtI7bYDM69UAWlyl5Qm3Nb3kzzMVrXF38aRBwNkq0gcrvlY420rxedTmD3Wws/kg1GutIb6ZhyAX9/qDfNC8lw0vJNIsnM+UJPXy1CsbyXV3/+th6gCiSRnxdMl05KTSOqjzGMZr/ka3UvX3El0aCF6dPJFoiGHrbSytRj1BXmSKnbd1M3aSpSQEoffDtA4BRqAxhKHYuAQ9Nz6/RteQXug1iEVJnLAeyyttPOLpJ3FwqYpk0e2kuX2BXWxoOz1LNVGMUp/cwnb/tVt+PYP3IBrjVxZ8jHWKoZg/HWsaE8GNHRgE9/i4AleatdhI93WWA3AOxXGSzaTMhkHrHbM5OGxK7X0J+wdVMC8kFz9lrIt1HscsfsZtexAeFghysCgr2fEr++j+pPTxAhp54PoQX0hiGyyUzOlwM+2cnlLNpm+kFpixFbtrvu9/myxkzSJ/WLNgNxTh5n+/oRtpcwu2fdGUsRfWTSzbzhJSQYjhsqBA7WmzWgVHpLmNMc7zoL1mD9nKvX9y0r4bCQj1Cs6E1J1CDH3O3rhUx7vLPth5g0nEeR7yR9iTlJ1LqBcwauA0gH9Gh3JFhljL0yKmTDqO0vpxxx0R7LKaR0MmmmWS256kQn4OQtiJRN5ttaFRST2TbtSW2yjk7G/DgyGatAKJrJ0Eqx12cfr2SogUiAdveUPI4ITVu7ScFI5rAeLExnhz5dzAWZh8UsRtoTXeJuLbzsDPPdADXH/9BfS3nAAyMljFJRHMXiIolmW1FfFlz12mIoIlrl0JpRoAdea9Scz7lGv53N/EpHCuvMTzoMLxAkX5m4ykVt8i/1Unq7FYvpuohaIQD8YFBAD7p7VJToxkTFHWgr8qnKS8a68u0Lsn1fKXLv2Su9ag2PR83HTzcIvBGMi34fo9bgF5b6nxoGJvlUS91YqjEu6gJ6yZ2EeXOP7kRaFn3uAlVbUInP/qw0tR3K70GNqnGyb2rQS9LjNapslwkEXkikRhegImPyk78FJYM4rOXnkQhT5IyIJ168qvSP950zsti2F7+3pomXi5qAnDxGn3qM0kFnV8qZTdysx86bS2ndtdIfnlfIdm6JKnih0jJgVhk6hrEJaEn/e9KUigUyER6kPX/RMUx0yi1hRdDKGrERQCnSyyrN1eibxIS9VIm1RFtN6H2RtMA6WZ8n28Jr0AjVCkhbDky6uZtHGDqsSE9NkD2VtvYRjTAeiBANQk643Td1FHlit5DWgfctTn1RRFZ0RJimVcklsiYRVs2bEoie9rmQ+VTlkWK595w43pO1xApxol0mPh9ZodVrJAksII61IIkTYIcnUcWi+wHiIHr54SYmLGYyP3xVUBfdQYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion is met by the craniofacial fracture branch ('and/or'). The patient sustained a skull fracture in an automobile accident (sentence 0), and skull fractures are part of the craniofacial skeleton. Clear fluid dripping from the nose (sentence 1) further supports a skull base fracture. GCS is not documented, but the criterion is satisfied by the fracture alone.\",\n    [0, 1],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6E6D92yonhdrsn7m",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1052,
+      "output_tokens": 363,
+      "output_tokens_details": {
+        "thinking_tokens": 198
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201512__NCT02418169__inc"
+}

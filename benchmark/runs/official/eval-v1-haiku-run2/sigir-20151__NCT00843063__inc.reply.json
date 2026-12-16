@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "93b79892c6950a8bc558e994e84396a02bc4e581188bebe42e4c8caa1d0b2229",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSmCYKEAgkGAI4AUIIdGhpbmtpbmcSDABLTGSZFos7Vbnq+BoMPVoFppL5Kyxd4jlmIjCXQVvTDWmzh9vVa5mF227U/ZRoEj0+yI1GUE9kTYu13KN6fb5nmNtilG20HYRMknMqtSUJwErF2e86JOKcJN8deaIyrMnqs7K6/5XlZU83hZDyvfYDibhOpO5et1/ih1FF6IiBYChHAUJIjC4fOAi52JfS/QoLgRHmP8N9FpUYy914Sm5FwO4xaLttt/iZ7kTJcq8UMzSE/77oMlvydVWYNCm7nR4DpK7IpGZmLix/ykh3W5NzVzCdSWppVe7VSYy3yjtS6A6M/Z9jDQkxTyyuItSo+uOwGggiLI4V99jUxsLIzOJdQMwfz08Yo97VBPil06Tqiym0dxzXbZnr1sGwag/031Hv7NttMClyOm4ErRSUmySYCv81lORMuLtExD3wcuv8Gj0tpstgXDFN/fvh/b1VrmLYp/RD3Wreev55Gr8SQXV8Q6BuiKrdv4eEM+p7qOnDGrqywYOy9j0YpNKdZQo1H4rFlq97IBHgMTPdmfChTXXCaLMXfwW7zCcvTzlJu59S3PSOJgArx+gNgjN+2dzFeWJ7hTnXrl4iA8ZGlwjE7OPGeyFo50PFjxRkONE4XOaeYJFELCFGj3Kj4EfMk5nE995p4hRNbZpCgs083EZWRUtS/RxaoT5Po/VefPvJlOXVergHBKPAlq3Uw50CUCVAUcmAKAPPrErLsnbSnJlsieQCM7m5ILyQgj/ryzCjbBGmBrr4GdxEsL8nFVTpQO7ZNK/jHtL8fGQX5zrmJ3l0bD/Ahv9FGoW15Q2OS1XF1z7vNwBVNsviNRh5qh9YYtxFe/2lQWYxVdq9nX8P8w0eV+XfjexKr0m+BA8f18tO7zVF2oct03L2KlTt8mZYsfZjUBTQ3vs02CGtS/jCPKWlsMDiSRvzEHRXJxdoGAKEkreJNoT6BxabmtpxkOWH+gvvMQOpKdYt4Vgk+VKg30elYhBg3uBp9rnr+qacO9GGZ9Ymm5fIsLtfWzwnEa/VRUOwkxrydwAPjCWJEoZgP2ZvLUkkMFfSFy2nHUhvltmvOK7aPJECLx3yvvgNYzv5Wa/EgYWGbA4ros/nFhMEVPgsVqIsfzUCH+8Kl5CcNPaW9EOOyUtdTOmzihZKqwO9q+JLwRkj0M0gpq7wAMbjdusOTPNiytFs92BwXMsis8SLKsARr72YasrXSUeARA3QRQlYoyMLFcnGZQsfziEqVH5Q6uq7r01GLN4Tff3u4dtmWeYQCbbkct9twp9BR5XVchNAwq0ZArrpofCKxlXWGXmWKfCCqlpSYVa3WDXbzkmXuP6erAjMtkxoXSs+IKn/HuQELF67q6j86L1cu2n7Ovd5d+rk31H5aZGoITJ0hXpzBcH/zFjElOJjvLUKIvsbb5DLUpQbvKc1Eg6t05o4zz2h/BhIfFD4d/KuHwsJKJgRMsKmc7+fYTYNLP2t03MnracWJPP+EmdCAHkUzOM8T3ikM1muwtVagi1Xrg4eSnjU0VTQy2oacmiIvYcqVVE6BvCnXxxD+rdLOWSaC7gb3vfnaJOTqtETD9MB06ll0gfVqGAx4XJ1yCpJnCYSP8sgA06jBlwnoTGPevGdnn2ky4ufgs0xaOd4YnYSEHiLEG5u4dPNEUBGEzZPHVx1KNgjEAmQR6PugNnLwstLVsv+sNlo+OoZlCtBwCsubHxtujOLOVrovq2vZb/87ImLxQEyjE+Iwz3hpM+zVreF0rx7WLSMjOK3O08Tf2skZYGHeKzuviffEkBkZX3YX1F2HObPn6KHoPH44hzRjFMT+t2PwW9ohT1B2miiVAsKpDrlDWdz5SX5jIOioEIHmN5+DN2QLUu2dlxE0jEwf2FWqPPq/w0deaDYTcNCIUOYkG9E8pDMaqbNDRJ5JFXogEDIUHpSuHCIwtD5rH68J8ty30T8jT3TVG63oW0QmYpOIi6ii43ql8jDA2DcTPGJOEjGGu6aG/ra0RslNtmk55SUzMyIORb403lwQmzqSS5lC68DlPl4MW8pJAMrdUmzE5HnLpw7Hm/TLylx6PxOa2weOuA2eANS2uZqqSLS5J5LoZ1xGsEYv2B6ZYlnwp3n1Ui/kmopoR7VUvsn3n2PPwNyL+iJu6eGbUnsRZsFcNb6+indWwo7suUXqyyMNfTnat3ksIiYJzXaEupGRa6uKEXs8kV/pRCkBSnBUK+Q++RA5pCkLumM0s9GRaUjYH6BJ6oOCKybruDAU0l9QASBODoV8ODKLQ9wAxIs+7733eQdgceHPRN3wDXzm2/3hRhFa7oBpYQT4z3Kx8r3gGROk6QjQr1LH2Opq5gNkQyo2OdSgDgcmwFjs4BcoVnRzEru7jKGlQE1KHjkv0uxmoH6ZqPb0+yYEDgnzur2STvNwBxcy8TgW1R0AyTRsT2XHC7EQFbMAr9AJXf8t2rN4hmhkaXs88iInpVyBCkpFn8FN7ameIbXRNJBvGs1qePqbcxcikpbn9IN/R3EAHhBnT+YoTeSDW4T5pKrXRrEmQNPDsd6vmgrXR9G9UGw6do36ordYJn2dZYQmJ01xPrw6d2M47KJQvQ55AJghN/wt2FYpYKNkkHk3m4jby2h5mwYeTLPbbEAwx6IhrmEs9nQmmqq7ue9PjV7ZuyQZ6747DADnuCw0JNkDgDait+Gh55UVaWNe/S5rPs9wieZZfypCff9qBxmdub8RZb2GonNijnKdC5ogitDtG+hvgqEVhH7n4iXKvwjJ2KQSdIcDbRnbU3enlFLbpmvOO1ByxcxCkbQfRB0QQ9HJUN7r28ts8nhalxkYy8XPycHqK/oSWhHaG6W9jD3xhOh3wMMxfFjy5bol6gSqKd9IhFKhyImyX/VQVkDTo2MqDPpqJFhPgVBxh20KLJkXkBmvuh/m6P8h8n9RVDfmsmeDq3AY5cPPlqhEm2aE5n6o7+9ZrIkm+vvnpxCys4zDQxZutTdhb8MRNcLuEkeciquMAQSnUrCGvMClr1xJcW0OaMrnKX4HuhG+7eHdX2Fpz48wGCmKC31oybWkv7yMmYywuqVbY8UQzqlcSVyPqP8yxIHJEMlp5HzOg/u04fwN7UTgwtW3XDxVVrIAo/nVu+/l0ZIMiPiHsvsIdc0BMz1iPX7+XZ3aLnfSfjZcm3ugP1wna1G7eJIp3SC0DZAVAD81Ex9SsfQz/umYZgSW6hRkFGRtt5HmRMj7dIe9iWKI4uw/CQNvPOpGHVjAAjLdUAj6Ai1MFrQA7yIUENpeyRPq0gM1EC4wITvvxk8FeRKYPi3QfosuK6wr2v9hCs9pbsn+cm/42TQLgPQNFKUmEr/t9vJj6S0uxglBrG5C+HwF4GdETUU+Gp9+xqFnrNVCnaUm2nLdJW+BzAzO1711/2FAjbSXx5Bn3o65x3YpAgilVeUZXn65NH+mAhclDqpHYk1Q/Bzn9HCJXBFk8VljGmpDLOc6E0v7rXdfyvl+vpge9jtsji2A9O8ONt2wto0IUX01FhgENoknnHfQ3SzoOGdp+aIeUrz85i7hV7sN66XOLVr056TIjyhP5eK+MXQqqLp+dhxcTv5/yEm3aPVY7hyKmQRNfn0SUbg/hZj96lCq0W6Occ+JdWO83c3K8ARHxpzlUrn/RB1Evg/zkQMW2AV9qixbTHcCoFzi4GW5xECCU7LrBm9g6aw+qCuLzBfJ6gA+FbuRe6crBPELlLX7V8nG+3t+/MJs8EDEN2oLhSSgZgP4rGmZS0QGv485+W81KO5Ayejav+lvwmiu0lfJ0OD3CDNVpeUqs7iWycz5DYWjJnoVKYVRQgaBX4NDxOaQ6BAvUQWOlpJkjjKzNw9LbdODtWOXpcpWXeUrAeVcjaZAu6DcDmM3Z0bD2ugqN9GVQWtmTTV8wHuLJxxnY0JXdVSfuLg85n6AxtAeMJXAMKXlaVxCOssDXHnBlGpy1zJNimVLBMcVKfMEkle+gvDEP6EXfj+6cxWwl0Psq52ChiNyRlTfpT79BskCnNplYgPTvbE/FaCV3JcJvOWq6PJPTP3gNX8n/z1NFGzporA6RQAvkKEVzYKw05cY6RYyiPFOSAEdQvtUAOBNXWY9bElhLOAD19OqrB5klOAiYO+KrDYS35LcCdNCrwJUFj3y+s1MycRLduL8ahRT2lNOHJuHqa70z+eC7O0d7VZOOvNH9OV9Pl+k/et0FqYNkYrAcTuQyukvYJyCATe9p5B4/awCFBWo5ruSPHSZBnCLPXGZY/+DHoPnf2S6c4uKbvmt7OOw1Kshi/X4PcYM0e8+XnF7/UX4j16+pYDsqAelZPnzAlXmU34IBfgZ3Vf1Ed7AUMuCQlDuQ9MbPFt+sLJi+jcda28+ZuEKyW04YYE07XR9cKp85nPiocshxPTHMWJWlQ1XDA/mjBbwLVwzLMW97GqxOtUETIKJHzQtrXeDgoLfPoAztDAFMupFolEIirI+Y+Z8sWtNljX2seLaJ+tbLKZ7FDUOYzfJsIqX89Ki/AnNYu8ISeUGhHhUvVRDScA1T5P1dBhpj3+KFvc1J2mWFUFuZ0+hfo7gVuuNeir9FXm1uCcgHFjoEQ07LipCRShTXawMFBGMMBI2rSgPARBdtozsxjFK6UMglnB+Lj2vddO60yPTAK5Riy6+G972kZR9IVCYhDeDoCKhohqEDiI4ZBOc+A2f0B8ypoWZj0Y44eZbFqOfI8iH0mkfsT5hZvyDVxYm+OEAsHf/FWmrk8Y5knKWP0YWCQhRFOS6GSclngVpsZX08ILA7TfI9BXsHRKI+N5SgvUdlfa4XrkfxkIQX8UBjYpFHKK7A5VKC/7MptEDOIDqkk+SnwX6N+fj/FeB+VniQ3GNhqug/+7qYgy/r35o0OZo3B0MfajeOO2DoPI/AVnicaEWNa3MI154n4GJsSKYJLzr8ol3R37kR/TzWnxajc7o4xoLer3GrGppVXihYJ2T7759FAbuLd5hFxbVYbbQk9DyCehQDPwqAwvsBpBAghvEYNqw5o+r7acHZyd8iRBCRRg1ZEHJU9/cBTF4gVxgzqL+cd4wUikht/2Nlv1Go24JbFnQS3vEyhAh/u27bjkgUIDza6OVnGD8Y+8fs1Y7jLpt9uxo+JWFfwAGriNjN1vQAmOBVtT5VlUEmfO5MeF7E47TX7ql5bW8qMhS/31MoGkDg27X7kxr0fO0ZsIxkUZyh8YGcF8SZfEBBljgaAiP0KdeD2jyh7eiZFw2xBZMPxAPN3y+paOe5kHw1EZszaRTaZiAqo4Pa0oCl6irvopNVUy5X15krneHD+m/sZ+v6aZs+mPmujt7qdIpqwlUR020XhDBn8jt7lEg6o8KQqdCQzceJjF1JLVlUT9lu++MtuJrPBCOjau7/PiNuH3CNGF4pfQjZAgj14w5oF/lHqWmQh9+rtQ8A4TI+R6c8Uv15ntSGvW3RFfBTU9PFFZXahv2MgFwIO9O/h9ZQkRleD7zWpMVcfByxd5nAFYSSTo/T7tddo+qWVGDzNpQIDn0xhp1WkjYFXxSB78DzAO2ZPj96WEPrHuR3hr6xBwwWEL0NgzMSRBD34k5q5txyfxU+WEkYkeRzYGHPeuPtuMJjmrkkTsuSFH9d8L/kVLvrn8HV1OFuuDj3y+cbNnPiszXonDnDBUo3Er5DmYpFFpyeDjp7tTxPRFb4xgIAKW1qH2EKGwnjA80BNNBW9ViE4Z93xMj4PdswH0lIpahck37KrVu/1IJ0HEXvkyKWTFhylVe/TMlagrMAV1j2c74Kt7VEm1j/1RcUaX0qfnMZ0V/hoIfMzJ9zY79AcamyTvXvDwj3yDDRIyRa9iwfJMXJq7IWO1SdW5vNKA9Ui/OU92Z0TUIBRMSG6fhQCrG++917/+0SIxVYDqT6QExc17PZRMS0nbI2D0/Ke6MqKYPpDcxrBvqXlosl+nx3m5HYpUKl4dE7KDymMK6CqOJI9L7q6j3qxnR/LmunIPQGi+HDCCZtRqRnPv5eMP1L27pivlIqOPG+ftqstG95/o5otJoJUyS4XKcuA/HJTngTwWJJWQLlnnVB3HWG+4E9NaykdvMe2QTEctEQCd5xdoIgyiBFRRsfZc+tW46NjcYLhLuVxzxTNPvuLEWTK0dqmsZX++L0F2epDrWAgR8Q42tDH/9qUETPfnd8A9YN967TU2aYUUJDhBlR474QpAsBEg8cRMD0mDaQkDBuQXlvCPS532VhaoSqdmcMpKutWo0hhryMxwpPyH67Jx0cFzJhaVrL4BlEFondctZR9Awp3KlMeIPToOZ+43YqzeKy1fGzl4vJ4YVZSY1oe657RS4SmJxFmfqQRIWx0wZzP+PeiG3lPrDy0ooomJda+3FBoswvJBNxYt+ZJC1/mEaSTwGlZraYcFvYfpnBa0o+1Amnb92HWn7fo8wDBYbMuntEdE3KeMHml3P+n/G5zKxi2F6acGyfgvN0oZaNMJNcEGqgF8UZr1J+qDeC3YM8ghuuPBBqYC16CftUrCZEdL2nlCsQGemgNzGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient has an upper GI bleed, suggested by coffee-ground vomiting with hemodynamic instability and transfusion (sentences 0-3). However, the note never mentions aspirin use or its daily dose, so the requirement of low-dose aspirin (80-320 mg) is not met by available evidence. A note of this detail would likely record aspirin use, so it is assumed not to be true.\",\n    [0],\n    \"not included\"\n  ],\n  \"1\": [\n    \"No endoscopy is documented, so there is no evidence of a gastric or duodenal ulcer of 3 mm or more or more than 5 erosions. The brief emergency note could plausibly omit endoscopy results performed later, so this cannot be confirmed or ruled out.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The note does not mention aspirin use, a secondary-prevention indication (coronary, peripheral vascular, or cerebrovascular disease), or any chronic antiplatelet therapy. A patient with this requirement would typically have it documented in the medication or history section, so it is assumed not to be true.\",\n    [],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The patient is 44 years old, which satisfies the requirement of being 18 or older (sentence 0).\",\n    [0],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68DbFERDTxHeSm6tivi",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1417,
+      "output_tokens": 1992,
+      "output_tokens_details": {
+        "thinking_tokens": 1538
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20151__NCT00843063__inc"
+}

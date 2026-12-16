@@ -2,18 +2,21 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-16 ~2:35 PM (BASE ARM AND PROBE DONE; THE CLAUDE BATCHES NEXT)
+## START HERE — where things stand, 2026-12-16 ~4:05 PM (EVERY OFFICIAL RUN DONE; RECORD CHECKS NEXT)
 
-> **C3 `ea76a84` is pushed, CI green** (the scoring lock, `projection.md`, the rehearsal's close; step 4 done but for
-> the morning-of items). **The base arm ran** (1:20-2:18 PM, one pass): 210 of 210 replies, lock hash and C3's commit
-> on every one, 1 loop; **the probe ran**: 10 of 10, none unprobeable. Counts in
-> `docs/phases/evidence/phase-3/run-log.md`. **No Claude Batch has been submitted.** **Next:** his backup commit of
-> both folders and these docs; then the runbook's step 2 (`scratch/phase-3-runbook.md`): the price page re-read
-> live, `models-check` (today's file, 2026-12-16, already exists), then `official-submit --run eval-v1-haiku`. Eight
-> Batches in all (Haiku, Sonnet, Opus in two parts, Haiku runs 2-5), about $3.60 expected, $5.40 projected; **no
-> commit while a Batch is open.** **Spent:** $1.75 of $30. **Calendar (corrected, his read 12/16):** the runs are
-> about **five days** ahead (Phase 3's batches were planned for 12/21-12/27); the "about two weeks" in the blocks
-> below was wrong.
+> **Every official run is complete** (§14 steps 1-5, one afternoon): the base arm and the probe (free), then eight
+> Claude Batches (Haiku, Sonnet, Opus in two parts, Haiku runs 2-5), every one collected and charged, **no
+> resubmission, no "no reply", every reply carrying the lock hash `c1446de36bb0`**. Each arm's counts, Batch IDs and
+> times: `docs/phases/evidence/phase-3/run-log.md`. **Line 2 spent $3.00** (projected $5.40, cap $13.00); **v1 spent
+> $4.75 of $30**. **No score has been computed or seen.** **Next:** his commit of runs 2-5; then `record-checks`
+> (print, every check passed), `record-checks --write`; then **the reveal** (`reveal`, once: the first time anyone
+> sees a score); then the cost patch to `planning/03` §4 line 2 and the close (§16a step 6, v0.3.0).
+> **Calendar:** the runs are about five days ahead (planned 12/21-12/27).
+
+## 2026-12-16 ~2:35 PM — base arm and probe done; the Claude Batches next (the START HERE block as it stood)
+
+> C3 `ea76a84` pushed, CI green; the base arm (210/210, 1 loop) and the probe (10/10) ran 1:20-2:31 PM. Next were
+> the eight Claude Batches. (Corrected that day: the runs were about five days ahead, not two weeks.)
 
 ## 2026-12-16 ~1:20 PM — step 4 written; his C3 next (the START HERE block as it stood)
 

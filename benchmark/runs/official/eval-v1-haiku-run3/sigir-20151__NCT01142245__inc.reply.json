@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a0f53b8277550f709ca6f2180acce85e934a91d45e11b93b2c7f60e23b601de8",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient is a 44-year-old male, which satisfies the age requirement of 18 or older.\", [0], \"included\"],\n  \"1\": [\"The note describes coffee-ground emesis, hypotension, and tachycardia suggestive of an upper GI bleed, but it does not report endoscopy, an ulcer diagnosis, or a Forrest classification. Ulcer bleeding and Forrest class are therefore not confirmed in the note, and the bleeding source is unknown.\", [0, 1], \"not enough information\"],\n  \"2\": [\"The note describes resuscitation with crystalloid, packed red cell transfusion, and ICU admission, but it does not mention any endoscopic procedure or hemostasis. A note describing this acute presentation would likely mention endoscopic hemostasis if it had occurred, so it is not achieved.\", [3], \"not included\"],\n  \"3\": [\"The note states that the patient will provide informed consent, which indicates that consent is expected and will be obtained for trial participation.\", [4], \"included\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1chBUs3AtRPXvr4s",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1456,
+      "output_tokens": 1740,
+      "output_tokens_details": {
+        "thinking_tokens": 1391
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20151__NCT01142245__inc"
+}

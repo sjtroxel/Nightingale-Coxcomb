@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017rinKBb9S9p3fKa7LJVeup",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9f332eb8b5b8796506e2e59480491ad3afd081f9847c6ca19d6fe8f2a6abe846",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:52:13Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient will provide informed consent and comply with the trial protocol (sentence 7), so the patient does not refuse consent. The criterion is not met.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The note describes an acute presentation of oliguria shortly after major surgery (sentence 0), with generalized edema and acute-appearing urinary findings. It does not mention chronic renal failure, chronic dialysis, or any renal replacement therapy history. A good patient note would likely mention chronic dialysis if present, so the criterion is assumed not to be true.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The serum creatinine is 1.3 mg/dL (sentence 3), which is not greater than 2 mg/dL. The note does not describe a chronically elevated creatinine above 2 mg/dL, so the criterion is not met.\",\n    [3],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69Vu37VVqV4gHB6e6VS",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1354,
+      "output_tokens": 744,
+      "output_tokens_details": {
+        "thinking_tokens": 414
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201418__NCT00557219__exc"
+}

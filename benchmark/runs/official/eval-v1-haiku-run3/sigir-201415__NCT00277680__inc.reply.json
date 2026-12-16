@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "32f10620b59f21428d77c59a47f364d550b7b0a9a2ddc9f73abaa704255a0d4c",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The patient presents with 12 weeks of amenorrhea and current vaginal spotting, not menorrhagia. Her abdominal findings (uterus enlarged to 18-week size, tenderness, nausea and vomiting) are not described as fibroid-related bulk symptoms such as pelvic pressure, urinary frequency, or constipation. Fibroids are only a differential diagnosis (vesicular mole vs fibroid degeneration), not a confirmed diagnosis. A good note would likely document heavy menstrual bleeding or bulk symptoms if present, so the criterion is judged not met.\", [0, 1, 4, 5], \"not included\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1JazEZR4unWQCgEG",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1394,
+      "output_tokens": 921,
+      "output_tokens_details": {
+        "thinking_tokens": 691
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201415__NCT00277680__inc"
+}

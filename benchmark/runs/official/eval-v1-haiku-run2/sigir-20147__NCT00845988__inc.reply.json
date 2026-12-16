@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "de6d7e413b0b47d48e74bcfb66dfb489e3c9a6a53bcfd5a3d104b7d4c3cadd18",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient has a documented history of bipolar disorder. The note does not specify the subtype (I, II, or NOS) or state that the DSM-IV criteria were used, but the diagnosis is compatible with the criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is 26 years old, which falls within the 18 to 65 age range.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The note indicates the patient will provide informed consent, which supports decisional capacity. However, the patient is not in syndromal remission. She currently reports depressed mood, difficulty sleeping, excessive anxiety and agitation, suicidal thoughts, and increasing irritability, so she does not meet the CGI-BP ≤ 3 remission requirement.\",\n    [1, 2, 4, 6],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires a clinically significant weight gain after starting a current antipsychotic. The patient's current medications are lithium carbonate and zolpidem, and no antipsychotic is listed. The premise of the criterion therefore does not apply. Her obesity and weight struggles are noted, but they are not attributed to an antipsychotic.\",\n    [0, 5],\n    \"not applicable\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68Db9GrBha5sRcpChsi",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1250,
+      "output_tokens": 1384,
+      "output_tokens_details": {
+        "thinking_tokens": 942
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20147__NCT00845988__inc"
+}

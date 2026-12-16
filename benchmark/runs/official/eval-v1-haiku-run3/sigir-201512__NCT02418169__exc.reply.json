@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ccbf2bc461de03de4f1e7014d4871aad617ab638c972aaa802fc0c21077d5e2f",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS6AgKEAgkGAI4AUIIdGhpbmtpbmcSDCpN9serFGM3pswcABoMHgyX0j2z/vVpQj91IjC8pDpQfswP7KCPIsrCTAhnAn43VdcvpKpgPbr5iN0igu5jNauS/+2fcrcM/0+8oVgqhQhLJz4a6BQq7YThqlzE03vqfuUDAMNAY9tS48chm09uvsojpPuyC5M/Q6f/x+8GOoV2+mhd07DLbdYBWJ60XcW4iHFkU8vJkaRAZdd1t0uf4Lwz5tiUXn2iTqcUninNIVjwDmc6DyJJ+wPlR2DoydQilHnaBOmcKlPrVAZaIy+sK1ob+Lzi4LqyRy3ddtUKoZ36K8AYUmqvchYEdoMMAOC0N005poLm6H8N0MOuJiUxLXaUuoA1Yn4CnDDy/yBfwkp0rHQ2XP/svHSNCZcZinejFFOs3B74o6Tz/5DTuEtD3bnbYx0+GhzKcfdoKsPYL2FkfuM4u/RvQPgxQOwsMiTiEF71J7FIlsTDJFQ5cJ7XHOX53P7LMXOsQGbiPamgVNsO+LSi//lkOEBM9+PLvE5kIHj5R1J2XYBzMlbmjeKKGouCa+5K+Ny+J6xkBklThiciArkXDfqxlUsTYUK8TTg3JVEVOxZYjroo4f9A+4TUSpTmedy25iIL0Q5bVn7lXqfliLpGKpl0VFxYqHaTrfi5csgfTAv/CGbKGDzcUYjt3V0IOXuHEbzhQISf6hiSuNNlkAfqaY2rJPsaBqe/gpu5Glu4ULgULCQFrQKbOFZjPrIp/hv01sxCO6ldeAx4odhIloPoTqBBmk8Xd2UQiBy9HJQsXtecoMKS1itY3FpM8NdyaKXcHF0MDwcCbVy/0m5uNgTspNTDJMIcebM3DnKfwsRvyvjzGnsQrh1HY+NcSCIO7KWO20TBlqyi/TO5QCVXuZi5jMt+u5s1VMWw/1VtjIxbixpPkhmWwNan1TspU35dQk6Mn7Ht63zdT6telQBvNQV6JTFPhZvBByrUmv3w6lIvQ+OXxP7Ai+5GT5kCJbSXzmTpZYrwkmOqu2NjlhyGmDHkhKOQKrNb0LYuYPxvtOOXHBDQwsseGiKXY9z+wuodmImIb76bFKlV77ejNWzMsDKHtvvnBeWPWbpqfXmOtJIdgu9VQp/6Ke5DdXvZBdq+pc1HP0PF6fyJSHLIulgA+zpM6PCxUm0R8RMHpEiEDgcVHs4FwxkmrAz8KdjmnaWYv8lpy44M7ytzecCE7Trz+e9rRkRNvO+1+ZWJed68mROTaPp9d1aBjcvsRHxA+Wbnq6bfqGNJMCCWmoZHRagxBEApW0ECdZjmIjk1Xfo5pvvy0xudnPoc5AxUmBh5xZ1tmXWXu2WUPW9b1wcFUoXEi8Nq53uh4Vv6tMe8uA/T7eKOyV829+WimFeV4Ur5PUHwrFNvKYDQFFpZ1ME6nYXNS5VAXjge3UbkPuE9STlwmPKFJPyHV6cld6tYKlNFwZw+C4hO22cETpe1ESvoF8jKnJ04Jb5aN1gs2D3BZW9hGBf4AWAYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion applies to patients who died before hospital admission. The patient was seen in the emergency room, so he was admitted and alive, and nothing in the note suggests death before admission. The criterion is not met.\",\n    [0, 1],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1fAfpUnLfjMjMcJ8",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1044,
+      "output_tokens": 309,
+      "output_tokens_details": {
+        "thinking_tokens": 205
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201512__NCT02418169__exc"
+}

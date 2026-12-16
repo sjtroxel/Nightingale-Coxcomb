@@ -57,3 +57,20 @@ Before `eval-v1-haiku` (§13 items 3-5):
   replies, 0 to resubmit, 0 no reply. **Charged $0.95, line 2** (153,459 input and 64,306 output tokens).
   `official-status` over both parts: 210 replies, 0 no reply; lock hash `c1446de36bb0` and commit `5635a240a475` on
   all 210; answering model `claude-opus-5-5` 210; stop reason `end_turn` 210; parser outcome `ok` 210.
+- **`eval-v1-haiku-run2` to `-run5`** (`07` §9), each submitted at commit `a62659a` (Opus's backup commit), in order,
+  no commit between them (D6); live count 305,851 each, equal to Phase 2's; projection $0.1488 and worst case $0.3321
+  each; no fresh reading asked. Every one: 210 replies, 0 to resubmit, 0 no reply; lock hash `c1446de36bb0` and commit
+  `a62659a3413e` on all 210; answering model `claude-haiku-5-5` 210; stop reason `end_turn` 210. **Charged $0.09
+  each, line 2.**
+
+  | Run | Batch | Created → ended (UTC) | Output tokens | Parser outcome |
+  |---|---|---|---|---|
+  | run2 | `msgbatch_01CsqhuXi6kYyg4C88dhXSTE` | 21:35:24 → 21:38:13 (2 m 49 s) | 292,264 | `ok` 208, `unparseable` 2 |
+  | run3 | `msgbatch_01X3W58ZHMbHmjyogFDt826q` | 21:48:01 → 21:49:59 (1 m 58 s) | 287,228 | `ok` 209, `unparseable` 1 |
+  | run4 | `msgbatch_017rinKBb9S9p3fKa7LJVeup` | 21:52:13 → 21:54:14 (2 m 1 s) | 290,954 | `ok` 207, `unparseable` 3 |
+  | run5 | `msgbatch_013Li744DVudXtvg9z4tSvHC` | 21:56:53 → 21:58:29 (1 m 36 s) | 295,944 | `ok` 209, `unparseable` 1 |
+
+  run3's first collect found the Batch in progress and wrote nothing; the second collected it.
+- **Every official run is complete: 8 Batches, every one collected and charged, no resubmission, no "no reply".**
+  **Line 2 spent: $3.00** (projected $5.40, cap $13.00). **v1 spent: $4.75 of $30.** Computed Anthropic balance
+  about $7.68.

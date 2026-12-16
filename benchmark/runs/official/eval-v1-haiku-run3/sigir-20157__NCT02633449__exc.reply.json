@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1650d3e50efd067c0892b09c5ffa54f54fa53d72e7294592fd527a25a41fd10a",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS5xAKEAgkGAI4AUIIdGhpbmtpbmcSDHM3P+hW1sc9xzAoxRoMkKCKDqIfKQFkid1cIjC4mm/fSRHKWqdm3no1smDAXlxmhlJf2rQ3/07sQxds48doOPAqAQa/UjtoAm1Zp08qhBD0JRElcdTe+2OyT3Z8XXT3ZVWryw6m+kkaX6iZDzVOQUzEIhVyrI3A2+eOyb6HAKfWTCv4FzunFVq5JxCsFH2wCY/DddJx7tHYaLhcE9BEbYrfnFXaYg4unsTS1YztIxojms4PUmtcHjE5rR8MrfdcyofwUs5B56+FAHaYisRTtD+x4k+AY5sqSotV4CMmUDWaYiu3ltBxSoYCzAjqxaQA2qoAJdwDZbZdEeRG298KGPqFWqGwCiNFgkFdTqProSg6M16/ncqYkGiVoSzcvv/ruPOF0hxrhbDCUKATHkbYJposD44FkD5GYnpHo8seM1Q/b/nfwAaq2uUMx7jKqeCTuiC138wKPGFRdimfp/Rq0DISodbe7nE4pyalIPCHgrrOAIFMGTDNwr0ysxjp+ML6DkyDVgr9iowxgkU++JlKhZ5FPAckuqZJLqJ4i3oz8NYYunwTjeRt5lMD1DB3Z92k+ncxcdtkpkY6G/DvbA2ytVHKKsvR7qx2VRI+LpJye+dGkSitgoc9M0UYAuJ0SfIwFKEyDODjLCxc1PfnoOy9QvVIq56KuG6W6NqqhO9QGpo7CjMxqQyPkF5jVlrWiw9EnPdCUheBQFGk+riYDtb3tJ68vZokQFeB3k6BMeNqBHw3cCecpYqSGzwjjSY/vJtu66t6nxfc8r4skF02tNYHrcdxvoVwbr/CXG7AyLsld0NHHzAZnkAlpT6/4oI/ykxLFnasF11CivFjKn6eFOXxRM0VHsMbk7sCRxuNwLSQpblMEd1MaUWz6+NLUl2elcYuPoVM1W1Jw7LyWC+wJid8bO/cdnk0Ae7UEC2bgtIVp94XZYK2WHC+NHLnIoCSmhtGBboQnLKxmh/25OLLVOK6xoIvDLgyDCLUdvGvSdjvZsY1jPEwA2MQq5uhxHq4SdowfE6QXzpQ9FYzHyG8ZaD+9EaV14KWzpPoKc0P0/esECEWAv/z7ZCIULJAkOKkPD+dSMcXl5qs916PEmuda6VcDtNcsWKte3rhTpffo1Bx8cfMON9WkNDC02LZGzkiUa0OzLjVCuXluzvPFfE8LgHH98ZkWzIzACV2//ATh0dZt7xF176DNPfDo4vZiGTKuEZ2wfJbgiIWaen/+KCGdIqWGTC5bO6cejRvAmWF5cNIh6NY0XUN1LvzrrLK02BrSW6bU1g3swCQUXe9w9WuhoU4tRozBgXrhiSZRDR54VdhsSk4JPi9+656sGpdv0jjKwPdbdcfm5m3gjInTs5D0BxQ2kgcw2RLpHXjxqerueebjS3Xz3/IFyQZEXABnyzeA3ceREcsQC+M/WMbyipBJ8/VTUmuYwI0QmSRDlG7Fh6HDwqkZut1jrJKmN0w6x5GX8/rFOjV4kL2lWOESFaPARDzJ8A4F8KiixNKGLWTCWHPpWQED9IbD6p4170hpEE2Cfyn1JzQP10TXKQxdz1Af+UNS2ALSNRcr6ES03j+QoVti26ga5tot77yc86xmxbGg43ZQsF+Y8EPlAy0EZCT/iGzVwUw/SB1T1MgA7/MO2JLRyIVe7E4XIKZigwG/YZkEavq3wQ2L//nigBqOGtkpQCiQ596tlVA0ViYlqFxnr4lWqbdR1BUyAvK5Zk9YfHBjtS3nEN+8Soe3NRAxiRaBEaDI9Cy7SMt4uginiZiJ0O2zay0+m4jvjKinUh+qL+R5pcJpCylGlMv76xyXJIO4bEBZEKkrhlCH635QnPaSeudXaoBKiZtT1uAb2E8fDxwU9bPv8/ZETW6u4PMFquNN5uxKD2eTmuN7fGo3ESM40NqdeA6K4f6A9sx0G1pOSjGPIRyjH5tGWazTQo+HknOcjgcQqlC/oE01KDZG3zQAkxCnakGoagmKuDEKNfNKFVQrlllb36qFsGo4WdaJn7zEO7NC0TH4TZAPuQpZscENpkAJ8yE0PzO8Y/Cv+9E7dbXamvXBi/0Y5t9S7nmuLtCXa0AzGMj5wqHIUta/0dx5yVZnIsn9uf3uRFyDt6kMAOOlEAn+k0Jy97mCu5eaqy0uXheANQsytki9x9Kx96D85TnjTOZ1W3xwws54JvvP49bb4zUr23G7hL6bi+HfpzmTBSnzyW+O4ZhxByLRwtoM3CwEIygVziy5pyRmJ/85jpNiPEMmojwdS/LuMmkDP4N0wIZVMU+BMX/37Ihg9M5lNVuAuPfq052Lo01RQuZMjMwh5tOc1gIXnI+NVnOcnu9yIIxxIDuaOanLzo3XvzWTfakKQUeT4/k8Ow9Hq+jg8kjFrS+XDBuZOVh+nz4spuk77TFC+YXsvP3xPpUpDiy4FuKSvhX+rUbVysUptxnxedqgZOPC+ZuIWMG+R7RDuzlpCDGKdhmHv0u3O+R6PMlILEPqM4QHrv/fceuEmeKcTKYY7+QwsYKWAmSzPVLWc8QWlB5jG9IFb2oRYcxL240oRGn92IALd+mMKetn6xSjCuRWQkk3DFX+DtQBZb+0EQTPf7mYZEL3VFrxWcWJ0lOJv5JeWi6qdWTZIM0nZGPMruB8Q9hYi9YKdMjfYS0gxp0wzDAVbvcIQAPQ87eWLGy6AGoypUySIchVHxgU6dXUWbKTmpLibwNYcUll2I4AHXh6njzalo35FF9KomPG5e7fqC64eQQqFBcFyyDJRbY58W8krc2eglRM4wxrNz5CMVlYVN8GofiniGI/QjktAkpEgr0mM5g6Mk61KFhRAEIkJolnnZNfNLDl2Q49Zj1k2MyawBABmtqkZ4YAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient has no significant past medical history, and no neurological or other psychiatric diagnosis is mentioned. The presenting symptoms (fatigue, hypersomnia, hyperphagia, poor concentration, anhedonia, guilt) fit the target depressive disorder. Normal physical exam and labs argue against a medical or neurological cause.\", [0, 1, 2, 3], \"not excluded\"],\n  \"1\": [\"The note does not mention any current medications. A medically relevant current medication list would normally be documented, and the note reports no significant history, so it is reasonable to assume no non-SSRI/mirtazapine medication is being taken.\", [], \"not excluded\"],\n  \"2\": [\"No manic episodes are mentioned. The reported increased sleep and appetite are depressive features (hypersomnia and hyperphagia) and are not described as elevated mood, decreased need for sleep, or grandiosity.\", [1], \"not excluded\"],\n  \"3\": [\"No psychotic symptoms, hallucinations, or delusions are mentioned in the history or presentation. The symptoms described are depressive, and psychosis would be a significant finding the note would likely document.\", [], \"not excluded\"],\n  \"4\": [\"The note does not mention any prior or current psychotherapy. The patient presents as a new complaint with no significant past history, so prior psychotherapy within 2 years is assumed absent.\", [], \"not excluded\"],\n  \"5\": [\"The note does not mention any history of electroconvulsive therapy. ECT is a significant treatment that would be documented in a note describing treatment history, and the patient has no significant past history, so it is assumed absent.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1NJp3oewyq7AMBS5",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1246,
+      "output_tokens": 1129,
+      "output_tokens_details": {
+        "thinking_tokens": 568
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20157__NCT02633449__exc"
+}

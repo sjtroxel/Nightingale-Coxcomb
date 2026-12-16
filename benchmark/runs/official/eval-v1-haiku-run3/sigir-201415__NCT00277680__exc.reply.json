@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "fdcee4a49ebebdb397787c4ced02f1333245f6a5c4f11b72ebcc04f7d167aa5a",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"No malignancy is mentioned. The differential (vesicular mole vs fibroid degeneration) does not establish a malignancy, and the note contains no cancer diagnosis or history.\", [], \"not excluded\"],\n  \"1\": [\"Point-of-care beta-HCG is negative, which argues against a current pregnancy. The 12 weeks of amenorrhea and enlarged uterus are noted, but no planned pregnancy is mentioned.\", [0, 3], \"not excluded\"],\n  \"2\": [\"The note describes an enlarged uterus with multiple cystic areas and fibroid degeneration in the differential, but it does not state the location of any fibroids, so submucous fibroids suitable for hysteroscopic resection cannot be confirmed or excluded.\", [4, 5], \"not enough information\"],\n  \"3\": [\"The patient is a 36-year-old woman, so she is not postmenopausal.\", [0], \"not excluded\"],\n  \"4\": [\"Adenomyosis is not mentioned. The differential diagnosis is vesicular mole vs fibroid degeneration, and no finding suggests adenomyosis.\", [], \"not excluded\"],\n  \"5\": [\"The exam describes an 18-week-sized uterus, which is generally below the umbilical level (the fundus typically reaches the umbilicus around 20 weeks). The ultrasound measures the uterus at 12 x 9 x 7 cm, which is not large enough to exceed the umbilicus.\", [1, 4], \"not excluded\"],\n  \"6\": [\"No contraindication to laparoscopic surgery is documented. Complete blood count and biochemical profile are normal, and no cardiopulmonary, coagulation, or other surgical contraindication is mentioned.\", [2], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1mcnZWLXKmyGXKwT",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1486,
+      "output_tokens": 2383,
+      "output_tokens_details": {
+        "thinking_tokens": 1787
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201415__NCT00277680__exc"
+}

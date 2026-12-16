@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "02ca5c4d9efcc2ab61056b920815e967bb53ffb5f7aac71849c9efbe7e29f2ae",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSiAgKEAgkGAI4AUIIdGhpbmtpbmcSDMIvxXlEYEh1DTamThoMiqCE4t/zpgwgZcOwIjDzVQgbK/cYRb3nzgXWQaFyBJb2iz1r7Eh3dKhcYeD/KnhKHjQahacOG3n9C739clgqpQcZ/dGGMvWvxH1VfGNzeGJv/h+JYQP8ltLCVLo5h5mthEtH+kLNg/rdDb/FHNfqf8GJu2ZvTsGHvdKuKIBGHR18ZIcwlxXvEfedVRsFS4lG6R+xhy2sR1I4shS+a5JGOASC+prVQOgIW9bafBI4GHOr86NdXtTxCHbFriL0rXQT90BXkvkbzk1DkJznVXr/HLP/0MGudOO651Te28h/CYvA6RGS16eCnuSGsldvb+KM7Bdm4yOtUa3XiTYrG4IsEcsLrr3N6Yzwi3bDD8IVzz+ZtqEaCX94V48arGAWolQPIPxtHzMSTzt8V7IBRmT4XqEh4yWyxKaQ/Tc4FrNbzuJNOfcPzOCEFHbqKDhTXDHQKpaOcXCKrx0FSCksq9VHOVjNZV9viWJYiTzEMndxgt4gdDn+GMlpSM5GZ9HfMLFKDfkhq5u1cdMziE3FzJAR4ocDXJ5uaj4KVgKrI65gA8MEkXWkIMLo+77W0AO34/HB38UQw1zs95cPIZnLdrEyz78/S2mDjCdhrGBsQYihY6/1ulKLrykgdv+oG17UWg8YHumHfMvO/pg5Ro/W7CLPUYYgqQHK/vTBzqmcYCik2o/mpPNO5FsM0RC/g8CfAHECL0U/YDLNdcoDTX01Sm+K5sFjPFCrFhEuA9enYPZ0IP43wBpNSvQeWJBIlHMJZNJj/rdObbdWyUJqW6SAZ1h2BuN+ck1iMXbBnN5fj1WzKN6D6xnsvqdQKr2w0hQKIS0YJeBDZIDZ8+D8tvoF3Qp3cinOwjPoHjo/ij750gU9xVRyi35JK0PWGdvh0dYvMgdSFO1pYB131WZ3XyD7XIei+yDMwtbOTQWzuTSVMzgbm63RQNIfUOEndKLAYtDjkFEjzlSEd139DIBEFckBGaeCccq5yXkHxWDSTipcGOO+90HgDL/U3VQXUsG+T5DubW1pTwWk38tIZdywGJUrEJVS3qYKYB90v7EgXCY6ZHMWrm4K+muUg7w1rbpRQUZKshQtUdzO/76qajAEWBo9GyaR27p0w0Kcwe1UfgrmsTTgI+6UOGAT9NxUWYuMKWgzrdTrIQuSSCoZCawfOEfomw2LGnURIeTMa8bQ1JUIB6jMJtOuLoC4gKB7/L+cmBiTNQhhGCPLxXqCjdC2XleDKs1H4mcAVwLmLr02oAQ2adeUAaH+Q3Dw1VMgrpBg8S6UwoDS1XVVcBmXV7Vx7xQCmQhGr7ET3zB0VZcNGmk4h+81weCR0RWx2yoYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion applies to females, and the patient is a 38-year-old woman. The note describes severe menstrual pelvic pain (consistent with dysmenorrhea and chronic pelvic pain), heavy periods (menorrhagia), and spotting between periods (metrorrhagia). These match several listed pelvic congestion symptoms, so the patient meets the criterion.\",\n    [0],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6RzuDFar9AqMnwtt",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1039,
+      "output_tokens": 332,
+      "output_tokens_details": {
+        "thinking_tokens": 177
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201510__NCT02340533__inc"
+}

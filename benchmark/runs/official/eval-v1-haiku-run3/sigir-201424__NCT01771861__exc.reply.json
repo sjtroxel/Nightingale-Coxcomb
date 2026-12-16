@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "04ef3b712b86a569ea3f2f17fd73409224a1b3ed0be2a3c2a919dd86c144072e",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "{\"0\": [\"The criterion applies to secondary admissions (transfers) occurring more than 24 hours after injury. The note describes a direct presentation to the ER (sentence 0) and does not mention transfer from another facility or a prior admission. The injury occurred about a week earlier (sentence 1), but the patient came to the ER directly, so this is not a secondary admission. A transfer would be medically important information for a trauma trial, so its absence suggests none occurred.\", [0, 1], \"not excluded\"]}",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1YEFC1Wa8p9WnW5L",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1218,
+      "output_tokens": 882,
+      "output_tokens_details": {
+        "thinking_tokens": 715
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201424__NCT01771861__exc"
+}

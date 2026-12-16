@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c62b64d08410510959815ea6cea2dbc308810a75fb8423e886df79d1d64d0b85",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion requires acute pulmonary embolism diagnosed in the emergency department. It is applicable, since the patient presents to the ER. The note describes suggestive features: acute dyspnea, tachypnea (RR 35), pleuritic left chest pain, right calf pain, and a right total hip replacement two weeks earlier. However, no PE diagnosis, imaging, or confirmatory test is documented, so the diagnosis cannot be confirmed from the note.\",\n    [0, 1, 2],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6TysR7mAsBNAHLWF",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1343,
+      "output_tokens": 856,
+      "output_tokens_details": {
+        "thinking_tokens": 660
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20153__NCT01326507__inc"
+}

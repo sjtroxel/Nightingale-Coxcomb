@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5463686262dc048387018c2d5fd76396aa34befa5f1cfc3a2dbf3f3b33811ae4",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSlgkKEAgkGAI4AUIIdGhpbmtpbmcSDJEkQjbCdrKPSDEfcxoMBfgKIyjf/1jiZ5xrIjA8ffb41NpvuJnBCcHtnQj//P7+LmlsLNEeFdEMijyiTeyDXY4Pc8B46S4KiCvBtakqswgL3njrEiUPExAk4l/O1zxiAy+0gmXiKmY0oB0ail2KLaiyW95K3QiNpzjuSJcQJlIYTGyv/CZY/01mO5UmJDAW/8ztikJl3kogcrPCR76QCZeiq3jQ9ViSI1Xx8orGfzniRuo2OOnytlJLKQN99xCSo7n+Et/VSB/A4Msegs8QXTCRb9495GpY3xmF2uO9VU2NF/mrzLwk+Gk8MfngDLyI0qliYO2svzmQX/w9N2XMaMhjHf3SD3J7cgt9upTZ9X0lkN+paJk9lzJRN53MbWWX8ggR80s+GJvQQRe+h/Ql4EbPMv44eloaSTAX/AS0ohmrNxkT2gvJonPHy5Zp/sFa3+/6u3S9t0GQfnM+s7RxQh2J8RyrrEpb1PsxAsXWq/72O95ZYKIvGkYMpfox8DtfrTPMrXNdpvniW2ECms4hihgew1aL/LzuO8Uk6Ihk0lQxq72EeXFE9TCtTwhP5wBcEcsN35ZpUP/4bTHGq56gx2eoHqi3GMZk+CGVI2t0gC7OKz9TchLbDcewaZRO0644D+u7Yg5AfUiHyGTQaAyp+xfi1fhkPQij31ouXYC2Lmrkeqd7pofT/IZfeDe8+N/QPM2/Xh8t9jJXgmqdzIQPbV3XGwHRdEvgYGglicjqr08r4NFHXuAgk/fQ+5uwAAqjWPxQBKk1mInGaFxu2VRThpujjXCFBuPI4le2a9zWoZR1dyRHPK5VF5CfHPgo/T2oeXOT6KGN1g8s+sjqX6gUGZGlQ9uO0cjiEJzqf4LhimumW7swR/aN+rQqerhGQDg0x2fK6Rua96nISgKeF60nbXo/So6xXxgvG0W7xATgF/vhKA9n+Kw3v1Eu/+IMU45jBWQYfs/92PV+cQ+z/c78h5j4QZhWK1xX5U1QycZjLI6Ph9RRH+F8BErQGSDwS2q2ZrdansmFjBDSsJrbYUGZKI/0AnSigsxuZl8ydAlX9tW3aQf5enHxGeE5MDG67sPMMjiUEM45opkTBZGXcl75rhaGVxvx65lGCZc1oUjnadO2VIl9okmKDT4CcllCwBbXsAb/E1MDndWnZZIPro3W8MQ9jhMJ290kEvwCEiyAiuAHr8WUysbAZfzCGfsNQn254QHyCuLu12RvvyaDi8Trdsj4JamSWFCY2X9uhEtoXCh79XSt6NlTyfuZXv1WtGJFsZVn7fWQ2gQpPpGWwMUQldDTsrJC9fq/hf6WSFdhyo7/kJmOWC3o0kQ4ZDdzBssKXxyO7MTk20MrIwKExQYPAguQf7cbkNl5UpPpQtAhZ6wJUkilNc/XXWbmsKkO3qLXBc3UweoNey7UHpwWFUexZMrSu9t4CaMCcShu+/UuGhqiJxYieAGA9EVwu86Ab6j1cV955yau3xuHLFqOBPKo3WBmPVh0F5QbhisF6ldXG6yyDyNRHk0Wt/0b365WBckHZWORGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is 27 years old, which falls within the 15-45 age range (sentence 0). The note does not mention whether she resides in the predefined study area, so residency cannot be confirmed or excluded.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient is pregnant at 11 weeks gestation (sentence 0). Repeat labs two weeks later (sentence 3) would place her around 13 weeks, still below 23 weeks.\",\n    [0],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68DbUNXLwMR6V8dpfwk",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1306,
+      "output_tokens": 425,
+      "output_tokens_details": {
+        "thinking_tokens": 237
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201514__NCT01308112__inc"
+}

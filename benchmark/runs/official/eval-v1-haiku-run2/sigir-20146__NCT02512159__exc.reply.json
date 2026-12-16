@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "de481901d0932fd4c698817511262a953039b831b86fac2151bd0df956541d8f",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The note does not mention hemodynamic status or instability. A good note would likely document this if present, so it is assumed not to be true.\", [], \"not excluded\"],\n  \"1\": [\"The note does not mention septic shock or any sepsis. A good note would likely document this if present, so it is assumed not to be true.\", [], \"not excluded\"],\n  \"2\": [\"The note describes a painful skin lesion that is enlarging and oozing. It does not mention exposed organs, osteomyelitis, or vascular or nerve exposure. The lesion is described as a skin lesion, so a deep ulcer with these features is assumed not to be present.\", [2, 3], \"not excluded\"],\n  \"3\": [\"The note does not mention an enteral fistula or any gastrointestinal history. A good note would likely document this if present, so it is assumed not to be true.\", [], \"not excluded\"],\n  \"4\": [\"The criterion appears to target cancerous or tumor-related ulcers. The note describes a non-healing skin lesion with no mention of cancer or tumor. Although the lesion is an ulcer-type wound, the note does not indicate a malignant or tumor-related cause, so the criterion is assumed not to be met.\", [2, 3], \"not excluded\"],\n  \"5\": [\"The note states the lesion is oozing. Oozing typically refers to serous or purulent exudate rather than active hemorrhage. The note does not mention bleeding, so active bleeding is assumed not to be present.\", [3], \"not excluded\"],\n  \"6\": [\"The note does not mention necrosis or necrotic tissue of the lesion. A good note would likely document this if present, so it is assumed not to be true.\", [], \"not excluded\"],\n  \"7\": [\"The note does not mention leishmaniasis or insect bites. A good note would likely document this if present, so it is assumed not to be true.\", [], \"not excluded\"],\n  \"8\": [\"The note does not mention burns as the cause of the ulcer. A good note would likely document this if present, so it is assumed not to be true.\", [], \"not excluded\"],\n  \"9\": [\"The note states that the patient will provide informed consent and comply with the protocol. The patient therefore does not meet this exclusion criterion.\", [4], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68DbGDkVqWFUbprcezV",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1314,
+      "output_tokens": 2165,
+      "output_tokens_details": {
+        "thinking_tokens": 1425
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20146__NCT02512159__exc"
+}

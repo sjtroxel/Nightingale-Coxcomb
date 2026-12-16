@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "385d1e259ff7c5c7d0a2ff2bb7fb27974c0936ffbb4f35ab900bb6bbfda32410",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS7BsKEAgkGAI4AUIIdGhpbmtpbmcSDLzcuCjPcMvA4MrNTxoM2TjfX9nNwpgnepZ4IjC/SxXjQ4jOIQS/qj1XOkG8hMv09pRw05b4LDDLujoZYXJiycpgtxTrA71cwOYneb0qiRtHEPHEIaBPoD1fbdi1NlGC/Cc+d57ut6XpsdK3JaGjajeKucGtnF7CfhLfc0XgiPbSxLmE0z/Erdhe5bELmZBsdZEiI9OifHfnfKa8cuL2UiGVJ0caqlgkMZgPr6rPiAnCbBdWVfih45dz88U0jL8zpyls31fG/AEI8mlZrZSuc4NY5hBENyAx8GT4728tYyIkPII615v033oxlqDZa6uZPUmb/WQ5cBNTn+RIVq1uxCoKsrhPHgFkI2XzpCR/BiQIUEMVBmgNRMCVzfiO2vfUiZUDZZoUAL+bAnouHPIKYUyL5PzMzHPC771LYSUsE+LvdCw78/aRae9PvodfoK+d2iRO17jupCTEVZNkz2RFNfc/1amgbGp6ACy0uZtiSRNtTDby1ciagCXRxDhRwkWNFNMNQHbk72rZhY5ldNJINxDnb9+6ZzRxJXissHWjCFbuwlUEwaAVhJXocCDGoFctPlrri1lrDudXp6/+/aqkK6T3CjcV/MGsYqxI0Jj+QUzo/ObzFypwtCHSPFIjdyBFk8PI+wTd+XI/FR05/IXAWdfLdspMSLPMEBja0l+EfBX6NTJwcLvk97nZBGTPIyDgpirIi5baP8GL/ur8LOKJ6zlaRXrfXVdYGpsp0XszZtYVIMf0B44iRQd0f/7LOUYta6LPVt0QHDKOUzjFaJBn79AuPUBLUzco/jqveFCrx0P+zknRcNJmzYDeLpQj7nm78gwCWGnClpcUxw/g8BpGhbd6sL2gTQn7JRpfkKeVkikRSQpcN9QYlmVx2e1js46wYK5XNJAoSlfqT80WAA321EJMFsukQjaduGBPWubiNgAtosKGyvgahxj1utN48zY9K1Vy2ibWwLxpt0xe9HzZjx/HpQ59QPSDk/bEyCn9M9DHpXbJ7VDykB1s1k0v/v94QbS4feeYB4liuW6J1R8yonQEir6iukBANiZYtJnncMiIqBIld3W0X53oTlDF3reoSoYX/YGerZ0Nz99/PCT2JvIO0d3GNS+fVd5xAgsJTMD9hu45AU3vMRfMkx3bSMVadInyfCchZt3f+pNIRje0cRUSmlDDYt3FYOgef9cicbLBvVkP7oyWVTHjRy34Ac0GS08PCI58HD8rUNXmUiw0qwXqDR9HWwPITZrdRbtio8Vo5hi4PjOxmVffQ+uz6wSeFSfnM93zKTqs2Q70Y4CPG/EK0J/kSkgG9ocoXGkDfwQDiuC/FsGimOl/8TOs+JLk6CxCx/WdQjtk8dGGqNZd8xz2++8eQvPjNmZovS56m7/KAGCTUr3jcbCuqxU2wfD2pkFs6w1Zbi8TWNQVnDQIKAzepslsQMsRcpxm08R+la0P7/FWLzu+rI1It9RqOWBflDE9j7+TsBUlW89bOdbKwYGCVPIRC7Q1jJ0yoIMMHp+4j4gZws7BmG6MKHDM3MAo8ULXnuIj74m+W8a2wgjJTo7NoAv5NSncL6LBQ5TaOBxAInaeOpI8H3MW+AWh1wcegMVIhG77z3Zq/ix2tE1X50wr4UpBfEuOF4kFqNsn4aL+LQgcX/8oCuoTKbdMTs90lmcxbaRIVbAm2mB5IwUbBGk/NCLvydv3GByIyATDfGgb7QxAPpKh80rVqoX2V+UmIk+ZJyjqLIImE/qGPye2jDFntgTeEdGw2htDnSXr0nxpDSqU+FMErKr1UykFYKs4lALFcGsjs12OqvzfAICY27xnijQATtBl+2LO0fx122Ki1zNQMwL7N9ADRlCKt7uY8xj1tPEvDhbMauJx5qtcjqdnkAPOuVEllmfZgTNGD7PmQ0wbv4mUJ1j/TCDqlGWdD9kGz8F3UZ7obp5/Ieht7vDR0L2sRaSQEXyRHtcaRZxcR6A+EkuRHrtr8ZlHQJo6u7htN1v3H51blbWbQaZbvr8PUbQ7eLwMQtnnJyCnvetqfe50ovgjuhNDzqBgBQhFzt/k0JyG4MUXx3EUKNw/Osde9V7a8XRqI5k/tPkm/6WWdXkchgr0AL3yI4jgMRa5psNw7DxcY3zLQxB3JWZGg7ZjhMUEG8xt3eiiRFinUjbzuukBqKMnYYspNWBB/AVZUxyUpt/cHo7IaQoUU2Aqv6D7w+7tOZapNECTlgKzzgOwRU2j07EzK7hs1T9R6Hf+217W8D2i9XBvZoPY+XbRTs4EAlf4URUSHEt0CzYptkNRpFv1LtPOl27TccTcZdojROX17vJ9fenpKS7LxQwvqZRSQPKUdvzZprcrwfGDyJLIBUfjKywb6HlsWSouLFuyhMLv9QQqeFM6cxmXTyzHJY8xAyeXF1BkQJ4hm3yCdPfiuBOhNWgoR4LUUzh7yNja95HGQaOMRSWBRuTmZZFVK5JRHNpUxMnT6h0Y23exiJ3pahsZ5TRWVH7Crs3vBnXC6ZaxbVzLOFCKgjwK97zak3JvF8iOBEKK04ijpcmcRTtOc1SnLnIq61NNBO067+la9gmqiw5XNB+VEDOHA+HQV/GeWdHba1Dg4idBTAenxLKAxQjKAIGyVvRcLjChDqUOzogfsu5PU0llxnobyafucL/MfGkmE59Q6gjIrtIseTCOIR6IGfJAe43p7uNpfhMbLISJD259A4PRU3TaSq5q5WDs61KlAvMoIbwwU238hmMhMRMF8gaiTQTpCBzWiDEXoYMmQcQBrqqj71tjPAG9EB6JbM29fzCHVvLAsI1citPK3Y2aKqQETcEJAVtmtLRDlU2W4sPdXTHylHUBNRTsGBb61VoL4RfR3pF/uwwrEHsDCB8B2E/5It1dMz+lf/5EbUEomjJ/bHc/8fE3yg8xYbkZ3KAUffKfCxIk6BJBfpEWZbKmraOff1epieOnqMZAkS7Dq/o0k+EyQA8JF8Aagua8O+/aOm2E0VZ7M7youW3m/SWVGwjXOmOApba+HgeG87cuUzO8OBUQ/8GZWJ8zYGJFwMr4jwqKlu2jAlvhdY8zjodXozOh2EU4ARFZL6rZel2GtXMsmjre51GGqaTcOnyxHUg3VOkWos5Tcltb9YvqoAvf6uYtSsGqdlhWckv7sM7m7y7OfDF4b5iYQ6jgwqT4LrlvfclkJjjqfDXsGEjoPFPV+FX4iX0tQvi9IxiscPlKTAJ50uej7Cjf+bxXOOFIrWpAuI/ZEUZmk+qA5WkV3C3/puZcyZDnEyvNcUMowbUitiHAKuX3pzMgRiyrurlI3mp4kOOnOqJlywXa80MlWnATGdeuY+myTQH1Y4804Yw3EZaEzA6aaA/rq7bnHgfVbjwEghDo1QYilMZzigI20RNrVJ4mFaok1Y9X1kaL4Q+sjhB99IOydqC24tQwtdItQstubnBDzKXsmxayXANLjzXd4A0UpBKAaPQTnE3RVjnJ2VtW3Tc58xAUmO3H3fsLGsYPXzQXCzhEwtEa7aF040UgHB9cR9IXbQr4Svy2zcDsZAUBqOuqBEDO2NGHk5H5BK3JUe94sH+cIgvvoab81C1OM2c7jj8GOtn0vdnkP4Ff7kzLObkIOkMkQPVCeqBa3bMUBohKzzxjJQ49xuNGHPTVNvd6YFaWt9w/MOB9JYlXztDsyhOQ1piyHFdk1dmYEdVGyiF4pikbB7NrDJ57TNgYKVj3ZUQebtAQTDYXyzkyG76fxTputFUYYvWBqYQ/w7HFj3ki1CN8pPZHu2mI6+xXaEhGlK/k4hKqqflYbmLqMQjzNFmBupmBJ706VwtTY4Hbq7FAg/Y5JnYx0lKNVBkOmXA5oAwKo+QvevgKRfE9nQog4xne3BzNOx1B/GJdcjZupi5VxOq5AfbvPuHuRUqL+EUraIgrQKU0hKDnq38cTjPak1zHvXMNwou2KBCw6IW0hgDeVmRm1R0Au2N+KyLVSyx0dwCMnPWNeJsgiUxV9H8mj+LNlN14VMxAnYqfKlB7uHPYttSk+UpZ4NAyinacT33GEnYHeqwcizP+JCzZGgTs8ogIkOt+4Zd/Hr1NkiqJqI1ymmYjlO39/M0EOwRNMtmvol8zcu4G3aOguQ9obfQATpAe1ii/8heffX8OqzH9gl/x16HdmQbaSjz9nGrwhEuX/DAnKVUN6mSjTIYxUBI+mvfpS5Qp0U/b0lLk2acSNVgN78RIh8/MlvPirD9qHVmrj6+jrN4tjHQ55hIOJNfnEZB06oO19cPwttLSptUxQanuAfEhyYHH9OtIGB9APe0/50SjWKQcQZdUEr8SJLBDcHsw/S965oMEKx1HUYps0vV9Y2gE8HJbd5jSJaxXLrga0SAznzHW6Its0RtGrz+pVBeiOR4NuQUWThTgiZeIlJl4RNQp85bjWA119LFTYMhv759BdJbpjYLz/P1FQyAy8QiveRHMti0JN1WtD/Q4Jx7/SCfk7aRUFyxl3FqTj0HbbOB+g5hf14y1+YgQzD/2OXZiYIOFfWq30HU2tmJu9iau08bDufQhYX6llSGZA2Sr4aA79xmYsbpdfMxiKUVCib5kSolNE6K27pOo1aSMhz4s4Kl6HxnUyC7ZZusLMTYaAffUIQzgTXft4bB3siimto3BstIHqdpBs1zs/QVPfsSUb8LI/m3ggsc9p2JKZptMb81ndjpS4Q9LcRZ1HPpg+AgI+EGvvcfRGUsmnqaNUCmuqix0MQrbd8Y/ujLwuzAI6RcYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient is a 20-year-old female college student, which satisfies the requirement of current undergraduate enrollment. Sentence 0 states she is a college student.\", [0], \"included\"],\n  \"1\": [\"The patient is 20 years old, which falls within the 18-24 age range. Sentence 0 documents her age.\", [0], \"included\"],\n  \"2\": [\"The criterion applies to all patients. The note does not mention any alcohol use or binge drinking episodes. Binge drinking is a core, medically important fact for this trial and would typically be documented in the history, so its absence suggests it is not true for the patient.\", [], \"not included\"],\n  \"3\": [\"The criterion requires a BDI-II score between 12 and 29. The note does not report a BDI-II score, which is typically captured in screening questionnaires rather than routine notes. Sentences 1 and 2 describe depressive symptoms (altered sleep and appetite, poor concentration, anhedonia, guilt), which suggest at least mild depression, but they do not establish the score range or rule out severe depression.\", [1, 2], \"not enough information\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68DbKwiBYCUa5CiWNeQ",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1237,
+      "output_tokens": 1366,
+      "output_tokens_details": {
+        "thinking_tokens": 994
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20157__NCT01632319__inc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017rinKBb9S9p3fKa7LJVeup",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "86d267e5aaa35ab3bf8a58d839e12f25fb3eeb29646d5517cc2ebfb3da7008f2",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:52:13Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"No mention of a known allergy to chlorhexidine gluconate in the note. A known CHG allergy is a medically important fact that a good note would document, so it is assumed absent.\", [], \"not excluded\"],\n  \"1\": [\"The patient is a trauma patient with multiple injuries (fractures, abdominal trauma). An estimated AIS of 6 denotes a maximal, typically non-survivable injury. The patient is fully awake and alert with stable vital signs, so an AIS of 6 is inconsistent with the presentation and is assumed not to apply.\", [1, 2, 3], \"not excluded\"],\n  \"2\": [\"An ASA score of 5 indicates a moribund patient not expected to survive without surgery. The patient is fully awake and alert, with stable blood pressure (134/74 mm Hg) and pulse (87/min), which is inconsistent with ASA 5.\", [2, 3], \"not excluded\"],\n  \"3\": [\"The patient is a 32-year-old woman, so the criterion applies. Pregnancy or breastfeeding is not mentioned. Pregnancy status would be documented for a woman of childbearing age admitted for trauma, so it is assumed absent.\", [0], \"not excluded\"],\n  \"4\": [\"The note describes peritoneal signs (tenderness, guarding, rebound, absent bowel sounds) suggesting a laparotomy may be needed, but no damage control procedure is mentioned. The patient is hemodynamically stable and alert, which argues against a damage control approach, so it is assumed not to apply.\", [3, 4], \"not excluded\"],\n  \"5\": [\"The note describes the abdominal exam but mentions no pre-operative incision, such as one made in the trauma bay. A trauma-bay incision would be documented in an ER note for abdominal trauma, so it is assumed absent.\", [4], \"not excluded\"],\n  \"6\": [\"The note does not mention participation in any other interventional randomized trial. Sentence 6 refers only to consent and compliance with this trial's protocol. Current enrollment in another trial would be documented, so it is assumed absent.\", [], \"not excluded\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69Vu75n81gtnznB2mg8",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1370,
+      "output_tokens": 2116,
+      "output_tokens_details": {
+        "thinking_tokens": 1400
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201420__NCT02255487__exc"
+}

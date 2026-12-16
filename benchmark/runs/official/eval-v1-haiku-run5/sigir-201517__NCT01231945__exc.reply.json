@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b8ffeb808683ca23cfffae996e4db8335ae7982d08f4953d151ac0736d14af8a",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"Not excluded. The patient is 32 and presents for Pap smear results, so a cervix is presumed present. The note records no surgical history ('no previous medical history'), so there is no evidence of a total hysterectomy. The 'not married AND never had intercourse' premise is not supported: the HPV-positive result makes prior sexual activity likely, and marital status is not mentioned.\",\n    [0, 2],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"Not excluded. The note states the patient has no previous medical history, and there is no mention of cervical cancer. A history of cervical cancer would be a major finding that a good note would document.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"Not excluded. The note states the patient is in general good health with no complaints, and explicitly says she will provide informed consent and comply with the trial protocol. There is no evidence of physical or mental inability to undergo screening or consent.\",\n    [1, 3],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"Not excluded. Pregnancy is not mentioned anywhere in the note. Pregnancy status is medically important for a 32-year-old female patient, so a good note would document it if the patient were pregnant or had been pregnant within the last month. The patient's presentation (Pap smear result discussion, general good health, no complaints) gives no indication of pregnancy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"Not excluded. Menstrual status at enrollment is not mentioned in the note. The note describes the patient as being in good health with no complaints and presenting for Pap result discussion, with no indication she is currently menstruating. A good note would likely mention active menstruation if it were relevant.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6RzvmHeQpe4RHPeS",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1792,
+      "output_tokens": 1646,
+      "output_tokens_details": {
+        "thinking_tokens": 1041
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201517__NCT01231945__exc"
+}

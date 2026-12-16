@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "33469b3baaf70deddf4795221829ad932298d7b47ca697bb23e2acf9c7af9225",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion requires mild cognitive impairment. The patient has progressive memory loss (sentence 0) and severe cognitive deficits with memory dysfunction on examination (sentence 1). Severe deficits are inconsistent with mild cognitive impairment, so the patient does not meet this criterion.\",\n    [0, 1],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The note does not mention any current medications or whether a medication regimen has been stable for 2 months. The criterion applies to all patients, so it is not inapplicable, but there is no direct or inferable evidence either way.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion has two parts. Capacity to consent is supported by the statement that the patient will provide informed consent (sentence 5). However, the patient must not meet Parkinson's disease dementia criteria. The patient has progressive memory loss, severe cognitive deficits, and moderately advanced cerebral atrophy (sentences 0, 1, 3), which together suggest dementia rather than a non-dementia state. The patient therefore likely meets dementia criteria and does not satisfy this criterion.\",\n    [1, 3, 5],\n    \"not included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1ieGAjk8Wr3iuSmF",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1502,
+      "output_tokens": 1331,
+      "output_tokens_details": {
+        "thinking_tokens": 910
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20148__NCT01519271__inc"
+}

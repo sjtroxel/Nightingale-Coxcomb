@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a71de73a38aa95dd691647b2f86daa2c0acf4093b590c2d0e244108398f670e8",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSuwgKEAgkGAI4AUIIdGhpbmtpbmcSDAG7/eTp6jn6Yc5cIxoMBayOrzA2+XRzgse2IjBGk+Ko6NX80E0EzkycbfA7djatIRKayQyj99tmaOK35y2ejfl1kCAUZpnzSa5H7wEq2Af+mmkfAxmeEsI+218o0wsblRhVCf4AD0WJgIq686iC3xvVMxtbBl615+qx25pFaGvzNwPLsigMl0IS+fXxm4gUC0tancsylS62ntYT0tG5TrzI5oSG172DYaTC9ISY9oZjCNiquw+AP2Ub+hN9qszcx7eWQH8P+tKnnUbOOCoJMEOpWR690o9JA9njWRz7MFaA2/cOIGrAOaUb5Hz+BWcTWFFqSQlIwoY5s+H+6uWdBdVQxV9XAwVmSMznx6fQoa7OhQFHmhlu3QzLmgqetBVLH513FGw+IOYPs9I4g4Dc3/P1M0zIedpK8Sp3MIoDYQ3lSWuCSivNg3Bai5FYzgEaWjcYiWsAxadnMzQikWVGLqqWxMzX+1l4waB0yKidMVOJyd26qULlBtGU+nGQVB4A83jVlEjlnYZZOLZJRIgSpHC1inYCAYj6BmTjCGwiSxFcKnzauA4yKzBdj+ewxWX4w9JZiR/sjqELAA4tUWszWnEluLG7hBnR9LE6/RDbVF8eBcPeNLQirZSUUPw/YKTvivKo7zXIB8j/DUdblqbTk4HQ7vDpZaS/UCO5gpFqfXcPbsF1nvHgTOuD93hEsV/JA++ha3lSl8BzxSB2rdJ/v+xpDbLpDfWnnhx0LfIKdMAHAEL+qhO8jNXkeuBgH9aP+SGbLiB+5DY4li6p7CjQ+urtSYYHrRhWOqBt7dkKSZuXtYUWu4HH1Lxwz/jD8rcAwThWbsjNaXA0/0yhUBNpbEMgCuu1OUKvx6rWf7Kk6FkY3vCwSD5jEwDGC42fKEa9QHPsAhaLU2g4NVoQ9IetMr62tgVXTaAveMS/yVhNJx2BlVZunEhKytOAn9tF2HNhSNJHBiJgLWt6HLt8phmWJIZutJCvGTacBBrKQuiVCBfRoRz47+pTByMubOQqmr112OVVvjhG9SD27WeEmwByKf/V8QtaUo0uD4HQafmDdtctDew4mlCTTMiuI6hTZuqw0xE6WY854Stu5VbxYk8X6Xst6J1C3+xwdv568SkbWA7u8ZQFTT6gNyAzSitnPM7KHAAtcyY4Wtjvv0VMpNqjgVceCG+WB36ftU4192K5XGyooyMnoIiGI0W2uZTBJvdKahuM4k8fT7Ka7M0OWAE5DrbRTw88/D3JQquTgg6MaQpAdHHBHoB85+Jpw86YnixAOfW5GXE2wGkx5/nW17jpeWpCERzArV8ulWgwbBkN2wPk4gTFV75HtIAza4nyNzxpXM8AvVfvkeaTwPbqdfnqijpwJ38zA2cEpsorRGocthji2FkCDRI9gFuVOKz4EsIG3E403nEluUgYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The criterion is applicable because the patient presents to the ED with shortness of breath (sentence 0). She is 30 years old, which does not meet the requirement of being over 40. The triage category is not mentioned, but the age requirement alone is not met, so the criterion is not satisfied.\", [0], \"not included\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6icCsCv94ZHBajYU",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1182,
+      "output_tokens": 286,
+      "output_tokens_details": {
+        "thinking_tokens": 173
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201413__NCT00163709__inc"
+}

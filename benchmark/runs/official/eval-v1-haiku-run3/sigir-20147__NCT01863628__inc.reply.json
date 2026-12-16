@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3e614d49b2ae80ae0edd08e42e929f64721c2a61552775f5148f01872d0d81d2",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The note describes the patient's own bipolar disorder but says nothing about her biological parents' diagnoses. A good note for this patient would plausibly omit parental history, so the criterion cannot be confirmed or excluded.\",\n    [],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion is an OR across syndromes, and the patient is not excluded from any of them. Depressive symptoms: depressed mood (0), insomnia/difficulty sleeping (1), and suicidal thoughts (2) are reported as recent, which meets the two-or-more major depressive symptom threshold, though the explicit one-week duration is not stated. Hypomania/hyperactivity-type symptoms are also present: psychomotor agitation and inability to sit still (1, 3) and increasing irritability (4), though the four-day duration is not stated. The patient is not in the offspring age/prodrome population the trial targets, but the criterion text itself is met by the reported symptoms.\",\n    [0, 1, 2, 3, 4],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1bhbb1VAiSHRgXN9",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2826,
+      "output_tokens": 1673,
+      "output_tokens_details": {
+        "thinking_tokens": 1309
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20147__NCT01863628__inc"
+}

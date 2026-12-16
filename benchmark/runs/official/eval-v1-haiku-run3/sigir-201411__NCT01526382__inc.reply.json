@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a575e59f52404d209cef73a2203d9cbe249af28a6d5b3bcd9f1ab89f0f4a64bf",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The note describes hypotension (BP 80/60), tachycardia, tachypnea, and pallor, which suggest shock, but no shock or ARDS diagnosis is documented.\", [2, 3], \"not enough information\"],\n\"1\": [\"Shock requires all four components. The vasopressor component (4) is not documented and is assumed not met, so the composite definition is not met. Tachypnea and tachycardia are documented, but hypoperfusion signs are not.\", [2, 3], \"not included\"],\n\"2\": [\"Patient is tachycardic on examination, which meets heart rate of at least 90/min.\", [2], \"included\"],\n\"3\": [\"Patient is documented as tachypneic, which meets respiratory rate of at least 20/min.\", [2], \"included\"],\n\"4\": [\"Patient is hypotensive (BP 80/60), but no vasopressor or low-dose dopamine/dobutamine use is mentioned. Vasopressor use is a medically important treatment and is assumed not to be present.\", [3], \"not included\"],\n\"5\": [\"None of the three hypoperfusion signs (urine output, confusion/GCS, lactate) are documented. Pallor is not one of the listed signs, so the criterion is assumed not met.\", [2], \"not included\"],\n\"6\": [\"No documentation of ARDS. The note does not describe respiratory failure, imaging, oxygenation, or ventilation, so ARDS is assumed not present.\", [], \"not included\"],\n\"7\": [\"No PaO2/FiO2 ratio is documented, so the criterion of 200 mmHg or lower is assumed not met.\", [], \"not included\"],\n\"8\": [\"No chest imaging or bilateral infiltrates are documented, so the criterion is assumed not met.\", [], \"not included\"],\n\"9\": [\"Positive pressure ventilation is not mentioned, so the requirement is assumed not met. The absence of left atrial hypertension is also not documented.\", [], \"not included\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1WVQuUgYLhxFhE1U",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1598,
+      "output_tokens": 2767,
+      "output_tokens_details": {
+        "thinking_tokens": 2119
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201411__NCT01526382__inc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ccbf2bc461de03de4f1e7014d4871aad617ab638c972aaa802fc0c21077d5e2f",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSxwgKEAgkGAI4AUIIdGhpbmtpbmcSDGFrcOfT9jWfbppD6BoMqOEu8yhwpvsG09psIjAKc2LPiurKmEKbYcD9Ke9oRjmrmer7hssgPTcGqhpfEZpXCueJ/536AtTiSfMmhRwq5AeG6uigGXzCb3olsHkJfnirILwnv17gfkwNOORmSqacauVRUgZ0ja/OpXhmMqYHw52EqJg6rVTMURWq2K6SpAnx+XkLpc5N0YqYZ4lMoK/jQfShDo4BdG2YJxMVk7ETsmm8E3SCmbJ3ofnFeOfLctI5C7WvtoNVUE9MfIilu+1EC4b9y9NGKrpjmLPWRoq93L23CkdHeZY/dh5pJ9V0UVA8ZDhPa7i9Z+BlnRSxJQPDPRFBJDUlMC4AafL2NwcdD8xR0j3287n+E+EmISuC1SMBJPu3V19z377ZFq3ZWBMaBX5u2phP82Aq/+URmw24nQ6oB4ufIsJmXq56RvnNhcjN/qideQAZ02BCwsKVl5fwOfwD9Ad1uLEKEFE8Sva68n26ILUZD3rA3qpd5bpyZaesnoiuR68Pw6lkVUYhD/S3oB02sGzeR5nodrLBOf8O7l+oESy9xcEzRF1kxmAlAvb+SAi9gEHMzNoSR5cJDCGEGv77d0wn3PD+LjBCkp74tcLvEnFOGFomTOFaKa7NW3lm2ijzQz16w8gHOc0eSNr3nSXuGSdyb+uaeg6+SdnYgaL/3FKt551vNKgol4cRDyK09qAWAkDtSZI6l32UBFIzl16s3ZwlH48Ndo7oyu7WoR/78zZF4UC/XJwYoFx4YV/qUTJ2nQuaUO2PF0e5kCmH5988VuGZMZRcnlyYIG2mePCnGg8QyNPzyhYIEvuEORa3ZttG3qcvOT9GMXCjOWPzszGtsTiz3XYNudU351JuWz+pA4nnkXPAtKPKOK9hFj4uSZXX9Cr1E8uLWqNJyciED5N8Y4v3DWS7eOGIqCW7EA5wUZEkxdOuzl+2+oZlD9dQyadBUUXq6kJeJTfUuqSZoJD4L/389bYqknBgvWiwRK4oQsDStn0XXZ4eqhZWTzE3G6NHKGmI7+BJxRwiEEtL6Mwdelb0DGWVoOUF+7iAgu2zPYUBCQkNCreYrHUaNgkacFFrWQl2WWNBww32aWhwHVxS+mAJvo56/NzTrEqNgOciPmTZiVwjUiNDAjQVdfOGB3vSuybYBj/JiMzQBZznPvMVit4Rb9HUEN2Sg1i8cgAuTFWD+HBphviw4/VDdbHBc1E4rJwHPsaTUlkjbWS1Kz93rgUEh+tDQuJnJg2eYaTvZoxwAvwV+bnkCeDIrqmTIHRnIOB3XIi8QoIHzXfKwheOrnvymH9NikLEa826KDM1BoqivqHTdhoIpNU313C1Gig+fltaRdx5fgNRN+CYoGk3nElWmaIcidaaHqlpvAGN+Qu1G36HHfN8DjvdcglEp5VpCeAI6pX9MAkO9Sn4AzQSZHkYAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient was seen in the emergency room after the accident and later developed symptoms the following day, so he was alive and reached the hospital. The criterion of dying before hospital admission is not true.\",\n    [0, 1, 2],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6YwLT3WCNrHfdrua",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1044,
+      "output_tokens": 276,
+      "output_tokens_details": {
+        "thinking_tokens": 175
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201512__NCT02418169__exc"
+}

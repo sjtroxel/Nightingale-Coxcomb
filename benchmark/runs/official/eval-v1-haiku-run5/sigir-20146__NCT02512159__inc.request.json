@@ -1,0 +1,23 @@
+{
+  "backend": "anthropic-batch",
+  "body": {
+    "max_tokens": 6000,
+    "messages": [
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 64-year-old obese female with diagnosis of diabetes mellitus and persistently elevated HbA1c.\n1. She is reluctant to see a nutritionist and is not compliant with her diabetes medication or exercise.\n2. She complains of a painful skin lesion on the left lower leg.\n3. She has tried using topical lotions and creams but the lesion has increased in size and is now oozing.\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Skin Ulcers Treatment With an Handicraft Topical Device\nTarget diseases: Foot Ulcer, Varicose Ulcer\nInterventions: drenovac handcrafted, Healing\nSummary: The aim of this study was to evaluate the efficacy of a handicraft topical device of negative pressure versus traditional healing treatment for skin ulcers in lower limbs; in patients with diabetes mellitus, venous stasis and arterial insufficiency.\nInclusion criteria:\n 0. Patients with cutaneous leg ulcers due to diabetes mellitus, venous stasis and arterial insufficiency requiring healing or tissue debrided sent to managing their disease to regional general hospital No. 17, Instituto Mexicano del Seguro Social, Benito Juárez, Quintana Roo.\n1. Patients of both sexes.\n2. Patients over 18 years.\n3. Patients that have basic laboratory at admission (complete blood count with differential).\n4. Patients with comorbidities associated as Diabetes Mellitus , Hypertension, stroke, heart disease, nephropathy, venous insufficiency and arterial insufficiency, etc.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "output_config": {
+      "effort": "high"
+    },
+    "system": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}."
+  },
+  "body_sha256": "3aebc8c6e4b11bf708acca2a69b5b0403b4492063211296b73029ddf9b259637",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT02512159",
+  "patient_id": "sigir-20146",
+  "request_id": "sigir-20146__NCT02512159__inc"
+}

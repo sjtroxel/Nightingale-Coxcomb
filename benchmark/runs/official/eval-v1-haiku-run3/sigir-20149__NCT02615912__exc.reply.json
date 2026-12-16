@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "bac8b2e567fa412ba2159b6c3d698ae4369f2934d09bf5dfbbc52a3da5f11495",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSzAgKEAgkGAI4AUIIdGhpbmtpbmcSDG8UUMseTZFlRMBz9hoMu8qD1rPCdO3MbXDUIjCJsp4fqzjRasdf+2M5hC7RVX+JnaClCyn/fYymA2aqKWMGzi4dgeQYuIoLfptemyMq6QdhZET31BPiKFkEm/mA+S8nXTS92805uRAvBKgoeGHVHZBnY4tWPgisyFvTrjY1AejomAde5WVjo6hyrXOUA3v5nweoYqVNly7QT4YudjSNn/HcJruDctxzTweS1l8A0wkhzL9t1RgVVdIMJ2R1+cMwH24mccrrFEXjr6n+j9axNg8EZBQddgycogYm54g01VVF5MqDyAD41zYfyT+77TuIYeF4UQt2nB8jE7BWeF3WnQscOhMPPkMDgQFP3VoX9mOgYYwDHXv90byYzKm7vAT24on3oK8FaVvkSAnQpodtXvcqqRLPyDhjWgzSYBb8b+aWbi6Vjl/Yf1U/ht5bVf+YmC6sepL7/ByHGenaIP8wfzweBwAUYyGRL0p6+lf8oftfHD4eNG94Hetr8dFiKd9dyWd9Ge1E3hOF2+1AzwR1UMMWYmgTA5p7+BQayrNUlEwbwo7auu9R4lcnfoIdLvCkcLT/Wym3vIeFs5ozgXUJG7r8IWg082JO/h2zmp0d7jhSPs9RdEEwQJMU+0DptzXYg0Pk6nDWYWAwjiHk0VUYnjcC4ft65fdDVqAoxC0QwoLKnyzqzKmwisqPFElWRfu8cw8p/oVhv0OLDFzFrCqkPihePvz/0xCPo3uJmBoM7pwZgx0dwgRpLPX6SBjcJoQ+4xjqH9gkCf7eDTUTQqVssqNeMg6xRXw2ziUQ2pzxZezrYcoVJnDEXxK8C9K25DtGD5eidhF83pwGzizmkoYfwWNqCAxZioCMA8l4s0I9+xKtCBUtl9WmUBWybkwiQtfXFlqbd9/IiFQ65aEjQeWJ5DDkj7yuiYrV3dRntAgYJLvIFYX6kxGKxoq8ZlBYTUux6zCpZBzNNI1hk0C++RWRGijgylbshNpL6S89y9gLyAkYd/h1A/7vXa+bGhFzN/L1m6HRWlmdhhtu2rCGPZcZtl5x/slToHyxlTRwB0SAOvOhB7OZceSwBxW2fY4/WclIpmtJ0srdOsM69RxqIchzfyfNksCJ/r3IsL/YsS8fmP2ajLy2zPgkVMfjzjzFoJaU2r8G+1wh96NuUD+sdO7eJc2pArTdoiviBolqh3Kzlu6fGkeruNGhSa7fNWpAy8ZdMHcXv7WXDKCUDAfYoWhXIWlJNyR2tlJsn3WvFn1rmMF1kbvLqq1i692q3+Z1GzrPdI9J4Tq8p3j9mDWD50KoGji+aGjgnkrAa/sizMcVAppxEA3hp8EhZfu2SwA4e4tNI/FTBs0ct15ejFsYN0QQvN8WSE8i2rKMAGyeZZmHhFBvlDDQZUkQZw4xFvotv5S5/t5J4wmio+QWJsCG7FFyP20GEv1Ow7T9ihgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion is applicable because the patient is an adult with skin findings. The note describes multiple visible lesions on the neck that are small, soft, and pedunculated, which is consistent with skin tags (acrochordons), a visible skin condition. The lesions also show color variation from flesh-colored to slightly hyperpigmented, which counts as abnormal skin color. The note does not mention tattoos, but one qualifying condition is sufficient for exclusion.\",\n    [1, 2, 3, 4],\n    \"excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1ch2kY61cTQCUMEJ",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1268,
+      "output_tokens": 384,
+      "output_tokens_details": {
+        "thinking_tokens": 192
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20149__NCT02615912__exc"
+}

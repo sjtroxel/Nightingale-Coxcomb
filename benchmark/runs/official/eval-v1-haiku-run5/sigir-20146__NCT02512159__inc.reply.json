@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3aebc8c6e4b11bf708acca2a69b5b0403b4492063211296b73029ddf9b259637",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient has diabetes mellitus and a painful, oozing, enlarging skin lesion on the left lower leg that has not responded to topical treatments, which fits a non-healing diabetic leg ulcer requiring healing. The note does not explicitly call the lesion an ulcer or state its cause, and it does not mention referral to Regional General Hospital No. 17, but the clinical picture supports the condition.\", [0, 2, 3], \"included\"],\n  \"1\": [\"The patient is female, so she meets the requirement for both sexes.\", [0], \"included\"],\n  \"2\": [\"The patient is 64 years old, which is over 18.\", [0], \"included\"],\n  \"3\": [\"The note does not mention admission laboratory tests, including a complete blood count with differential. A good note would likely document this if it had been done, but its absence means this cannot be confirmed.\", [], \"not enough information\"],\n  \"4\": [\"The patient has diabetes mellitus, which is a listed comorbidity.\", [0], \"included\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6UE3PDs1WSAi9Etx",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1290,
+      "output_tokens": 1307,
+      "output_tokens_details": {
+        "thinking_tokens": 967
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20146__NCT02512159__inc"
+}

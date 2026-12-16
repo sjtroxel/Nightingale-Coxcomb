@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017rinKBb9S9p3fKa7LJVeup",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "52f6bb2de1165a1b24dbb83b6e5e1c4c9aca2bdcc8b846c165fd8a0fbb76ba10",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:52:13Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQShwkKEAgkGAI4AUIIdGhpbmtpbmcSDE5FxVhTEHZNE1WBLhoMH1CkQAjZe6XGyq3NIjDV+YGe+Uth+cgtFE0m0yPXPhTODBlq/h+SFIsHa/yXFkHd1gszdmHhsLdI6CwFC14qpAgxsOLF3Znxeot4cIcShaTH/hI+vJQVDcbAQaa/uikhicxvKJEPaidXX1kQBzK3fBkE5MfTrk02N50PcheEim5BRUA6a/wqshquQnHJlcgaZunOuj0zaANOcdQ2pp2sxeKxuzmcIUj4FzrRI/imKfiwTCgjgpxgvylFjvxa4DkmJZDc/yPMnj9GPSRNBUqfQ53xvdQ6oxEVKu1mH6rtr40EAQdvj5M9nujTePouWgpCQnlOZhQg2F4SpKST7ExG5WsgvKidS4ANb3AnXSNr3Yff8TL0O1n9LrvRti/nVyWIZ97wwOc6bEmD77YWZKtuPIXUFUndT/U6qqC6zBooQXNpc4bj6Zgtggoct44u2kZVcdTrLzu4Erkly+hr7EaRzU5WM36cTSnOc9i2o/ykU9I3d3n/Yd5cf3fq9u7M7YO8KjBI0BQfJPVse+ctmhA5dYZ3IHC2rz6R2qCmpSDQs0IU9SyHvoAMsDc3Azw6caM0V8KuSU58YM/J+U9Sey4i3Ffu1CTOs1iSRWoRcL5G00tczR7miRpqkoIEY2uJiMdTLopWZSizm64DNQKqbwbUixqtM2/do/wanQGB6xYmhF0kWdMiz86rlmsu2WAuxEk2vSIyrMT7Mdv/vAWUiDAnyLL3idGCQ3mibzs6TfUwmbL/vXukoGPfAJPzrbHRxDEOY8iNJoayQqc64TIOeNUhMeDF/Wm/GoziOw9l32aObwVoO/CJIxjNP4hiEyZyhhPp0MiA1Qhe/s7HdrwGBGXxmHfuvf7l4/QC6XJSCwxluqM0ParEptjJ2LFn3RTMTuJwCE+mRWYOTGhm7a8M0ckvEkex8XzY6dHCNaBFKfpDaIz4d/Opiq+iveyKar6PHD6fMZZhVZ4M0uz1XGXpoFWdfwUfJQfD5AF7qncPWgokYGEg8ewNI05AFiX/qrgod35iuuPedzSLMGuKF2eig2Y/z/dcrrW8fMptWd7tZab2LJRG5FojSuZuuGAmjes29N6edJwXorHJD1fZaYQNS/fzEM+6XY8gFJuQ3kW5L06lhzagRK1qT3owZf7b374SNr4xdp0oyizE0Mq/jhReWY4Hi94Isb4X7m7BXSpg0vEp3Upnyw7wfpSx7gH2i2t4UdKy+qxDFC1fBTokr1dG+otUF7HsSUOWbJ6FVKU0d6wjdEf/SzLQbUl6HUsWvY61Z571vtpncDcMIuepjr1RTbsMv0OH+0YcLsT7hF9PNXvsex5oHKnzhxl8QvaKBAzixnv6Onmo7CyMI12WNPEjMkSiPjJNXZ4UEt77UCKCbT9uq5b05FAqI9Ckz0FdiIuYCD1Pb3NT4LzZGG6ReXxgAvJJLE4o5ZqW13mlQHWSb3hzWIQS7rairX8eyvDQYiLGYISLal/irjNnZ3qmH6xTAlCBijRHpZqzGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The patient will provide informed consent and comply with the protocol, as stated in the note. This indicates the patient is expected to sign informed consent, which meets the criterion.\", [6], \"included\"],\n  \"1\": [\"The patient presents with dyspnea (shortness of breath) and cough for 2 days, which directly meets the criterion.\", [0], \"included\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69VuAJmoE7hzmxgYh8z",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1151,
+      "output_tokens": 330,
+      "output_tokens_details": {
+        "thinking_tokens": 200
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20142__NCT00711399__inc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a79ed42ff40f95c60663f299c114d97c044db37851014611ceabd2ae70835bf0",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion has four parts. (1) Traumatic cause of dyspnea: the note describes spontaneous shortness of breath starting 2 hours before admission, with an otherwise unremarkable exam and no mention of trauma, so this is not present. (2) Severe renal disease (creatinine >250 micromol/L): no renal history is reported, the patient has no past health problems, and no creatinine value is given, but a good note would mention known severe renal disease, so it is assumed absent. (3) Cardiogenic shock: BP is 110/70 with tachycardia and tachypnea but no hypotension, altered mentation, or hypoperfusion is described, so shock is not present. (4) Early transfer to another hospital within 24 hours: the note describes only the presentation and says nothing about transfer, which is not a presenting fact a note would be expected to document at admission, so it is assumed not to apply. No part of the exclusion criterion is met.\",\n    [0, 1, 3, 4, 5],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6D6mADhZEZZ4wHgp",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1241,
+      "output_tokens": 929,
+      "output_tokens_details": {
+        "thinking_tokens": 575
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201413__NCT00163709__exc"
+}

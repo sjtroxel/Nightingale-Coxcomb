@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "acf332ed2045057d1e4031f4b42b32e347a09936fa775b0aee6d84f60e5f4ad7",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSuBAKEAgkGAI4AUIIdGhpbmtpbmcSDH9X40P9za6U+S778xoMmJy+6Uk/5GCENqqUIjBkyDmHuN5eZOijftzXjrnfOXMexHMLQRKv/lbRfRihrTMfxB8ImGiyKQrU8XMEQbUq1Q9YJB7T4WwCnn40ljpVi8ewZCKYsHcwplXeIOdH/Ox/CqS6ooQOjgxI4yBPTx16ehzq6JGY5HQVhtf4H9HIy+MvZokbEHnCfYmXUzx5/0knIw3Q6HKSSgwG1/DJKbqdi/Jp2YxyVYTDKK8TZR+J4VOpeycPpLqjv3DccEQt6etjJUoG33MQ5bYhPge+/cwPE+U4a3TxYqYtGGLj4RctAuKwAH5Iei97s1OKp46JSUVX1lrpRBAdSeaAbexT694BXGwN60cX0IUlQvSmW8l4rzm4w5Kx7trnLdOr6pkMjFLBlW7xVLRLvwK01//9jX9sJgn/r/rg6QbNLZxsXEW0YgBSxxeeAhfxvogRcKsXexbyMxp9TatmOGLvc/86nsbEUMy/ktZmodaIkkTeh2udAQDW2OtlT0JW/E+u6soq2qLbm1yXsQn0IqVnM6yfLkhWe0jyxhWUamYTL3Kkiw9b3ZM1MygLU/zt/QgbnqAXz4Gpm8Kurhlr4WxIfiSRbAUEfcZnKdwd9CEQeaLhX42lBgmpdMPkyRLDgvNnnFZFQCIH3w4wSZf2SblKotX1S5TEtASYXqjH6ZGPoljOu9H6NpcrB4meguxtgOF+BG0rke8REmosBHkopwTaipaV6xZEMaVMZ5V4LLLGQEEZEmtLCuobLqIK1SW7n8q+WolRaWTNAvLYDzp+AB0cQArhsIbfv5wAduRYYSZjHOF2GChegKRsAkREIb4HX3PIM0iaNzp90EJDbx5DAUHfF/R/9GHaxZ8HCMCPo5uZAzzuofnoaJiNwEKMHBt9VfPS9tlhBBm3JGAMJMyfT1dX/DBAivjOnHHFx/GBoidgBnidWpoS4g/GDTZGlFYtS1H+l3FuL/WstSdSTz//1OfUqyJBXIgtGCXlzHZ7exv/ZL2lD05Nch7kjUEj+XZe3RiTVPqtDxjdS7WPuMKxAC7vngIy5EiBaxAPJM8LqOPagMR5aNrpSWhhd3LRQDzR1mvu+OPXfnZniJjAgBhPXBCquDq4jTH+0QBTX1JD59qh8SEGG1pMn8Ouig/OcXqxSYy5SfZdRdPQqpA2HNOKuLaxPS2Hr1eIPsieiBWz7Nf9PKF/0WRQeo5PZ5KKAhSSGZggbG0bqekcJc5/6y/D1jZuXYEQVDqKaV7NYVaRvwVPHaTg30Da+we9flo5ZMtz7v1t9IsUpxz0PM2wKSquAP+HgPCNVQSv/dk8XJYwPHv/4F0GzvVbDg4kCAYEbj8UMBzARRKbACoVFPWjSB8Q3IJA29jGJ7QZvZ2t0kxMYgKNp7lDfPPkVqToBIMN4cZFWP02VgVM+YrNkHHF4uaIufGDn7gDkB1tkEDjS24ItfFopzMwC3qTXwJnWHZceWHdXgs6IX+cG2soIRA7IwxUk8eVmcjKMI2zyqHSlOzQJJLW0oIJlYoF7hWJrQJnoUQsPyYdee4UwuHXP0kF5CSnl6Zka2r+/SUGAAO6VGzk4eESt+exYyRlbIOkOcQpw9cm4zHr0DDlG4mOpKgDAkwVReJnECr1MZWUOICNxxQ9W2uIsLSoCYl6W+NNKJqQDCJJuPfn67VAiHKJsS56TpJtrMGPSLCX8I4480pfsJ+OPaqThoEgA+KyfCs6r+SrQNl0jgbR0laDytRC4ASXsCpKp545BZ1j0bCngN7l8vbg6ckho18szbERUmpM9hYSFxnXvLWwfmHYMGejm0dyFl0vVWeOkgwGGc91loNj0bCucMzrh+mHbWP+rQ2GJD9NBkY8Bzumv1aBWd7+M3kMXPzdsczr5MvED3lWTjetGUnvfUZsVp6dpWRetAGDAg962cNw3Vjj+6qRqEF8Xe/W26WwUdPi05oPRr9Iq/0e36eccq+q8KWR+4w6YY4aCtxiqMsCCPI6TB7QD/8XI5rvd4z3dDBEu41C3PycZ0Yp323AX8BPATfiC5/HcuODCK1lQOUeVpFd4BIp7jXmTscpnoa0TKPvAThtIV1SUzKYrid+jfuMcg8ZBQRAdDfUtKW6i+7ldJUZnB+yGL0Mvi+3oNOSHwwEj/1eGPY8wkpvQAM6ykeT6pEojekau8w/K/wv2DF4E6xKO+BclygGVmVKRbFoPSKoWLNBj/T3LLimTiID8PKZ04s1tAkFcFT/a43WP/bHxBU1V6PXGH71wFOpDx5wcmDoVU0iszFOt7F+4vEolhom2cuLFGxcFW0CyZnEh2ANUeceVQPm9IWtbzAwKFunTUEHnMjZaOp78bWbkyvytdHxlBOVreLomY9W90wpAkcemLw1vbGOC2QSbP7kmpO9xPyyBtrbDdrM9KODjwRsIWfESKM2YqayglngxDSWEGEYIf5cbLYsKgwkaYC4BRvlk7+cc4bS2gb/ncSTaCWUz4JZGPGCCIBHkzPjHf9G62BNTdR6155FgAZISxi+pG7DLmOPHTP2ne8T8SIJSHAGL/8lJTz7hc7Ux2DhuA+kDZUA3qavEtcPjFIj3DNtEyx+jzVika96dddAnQabd/47BP15eNHMtbWMredDlROgHoOcAxCqW1UY3JEItByRtOkW5vW1kRbeCNttiCpZiDy7mylWQZvjP3vY99ZFrlJef6CBb069QNU08C+xbvon1U+ghmgZkFfN1+PYin6j0driQ1oIqhph5XUqnbxu6/kOlqmKGnR5C8WWXPeEKoMGtyAMGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"Acute liver or kidney disease is applicable to this patient. The note describes tuberculosis history, hemoptysis, and a cavitary lung lesion, but it does not mention liver or kidney disease, abnormal renal or hepatic labs, or related symptoms. Acute liver or kidney disease is a medically important condition that a detailed note would likely mention, so it is reasonable to assume it is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"Conditions that compromise the ability to take or absorb oral drugs are applicable in general. The note contains no mention of vomiting, dysphagia, malabsorption, gastrointestinal surgery, or other swallowing or absorption problems. The patient's ability to take oral medication is not described as impaired, so the criterion is assumed not to be met.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1Q3VsUFzaMAYN3Zd",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1407,
+      "output_tokens": 836,
+      "output_tokens_details": {
+        "thinking_tokens": 530
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201522__NCT02534727__exc"
+}

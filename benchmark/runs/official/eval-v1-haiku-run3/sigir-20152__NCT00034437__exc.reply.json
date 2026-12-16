@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "cb49881920b59dc2939a1bea26569ca54e0299d7650f3790bb3ca1623653aa96",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The note does not state CMV serostatus directly. Owl's eye inclusion bodies in BAL are a cytopathic feature of CMV infection, which strongly suggests the patient is CMV-seropositive. A CMV-infected patient with this finding is very unlikely to be seronegative, so the criterion is inferred to be not true.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The note contains no blood count values (hemoglobin, platelets, neutrophils, lymphocytes), so whether this criterion applies cannot be determined.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The note lists no history of heart, lung, kidney, liver, or bleeding disorders. The current pneumonia is an acute infection, not a known chronic lung disease history. A medically important prior condition would likely be mentioned, so the criterion is inferred not to be true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"HIV infection is not mentioned. Immunosuppression is attributed to medications, not HIV. The criterion is inferred not to be true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient takes immunosuppressive medications, including prednisone, which indicates an iatrogenic immunosuppressed state. This meets the criterion of a diagnosis or suspicion of an immunodeficiency state.\",\n    [1],\n    \"excluded\"\n  ],\n  \"5\": [\n    \"Intravenous drug use is not mentioned. The criterion is inferred not to be true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient is a 62-year-old male, so pregnancy does not apply.\",\n    [0],\n    \"not applicable\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1MZnsNesbMKdepjj",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1447,
+      "output_tokens": 1588,
+      "output_tokens_details": {
+        "thinking_tokens": 982
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20152__NCT00034437__exc"
+}

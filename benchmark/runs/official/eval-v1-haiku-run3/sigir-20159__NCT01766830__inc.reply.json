@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "590e1292c6a473c38d1fc9f311ea3644a29e2feb42a298ef11878e6831a25a51",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient had a low-grade fever two weeks ago (sentence 1) and presents with a fever of 39.5 C now (sentence 3). The note implies the febrile illness has persisted for more than one week, so the patient meets the requirement of fever for at least 1 week.\",\n    [1, 3],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is 10 years old (sentence 0), which meets the general requirement of being at least 5 years old. The note does not state the trial site. The stricter 18-year threshold applies only if enrolment occurs in Cambodia, and the site is not specified.\",\n    [0],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1WjtD6HNYLkNgmqH",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2028,
+      "output_tokens": 923,
+      "output_tokens_details": {
+        "thinking_tokens": 694
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20159__NCT01766830__inc"
+}

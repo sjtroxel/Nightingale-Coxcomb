@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b9c95a7efdb388535627920de2624d6a1abaf87b3dffbb723dbff5d983da2e1f",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQShAgKEAgkGAI4AUIIdGhpbmtpbmcSDPU+Ax2qG3aQQ1O0QBoMRLRVbNv0SZrc+Wd9IjB9TqOmOZHDtx1X/uFZi9R/0cdKJwykQA6ItJWAtGnoxcFCJjULHaa8jI6TZO0wCbwqoQfafyNAPDwRRws6l7UYAnk+yCO0gTqyLNEkKZoByCy68cL2GYzuTv8VwzooNmPRHi5ku1bbNyH9KrJ+28H9hm+o3uheDFcZ94iy8ozPxT5KHmeSLkv3Brz6UI53/0DFQ1zOiQHPGhhdkD0lfdt2vGcLAvWZkZnXhV8Cg2mj6OQ/Ta7QIAHjb+4UP27aAWkjyolA+jPwcdEIwgburWXXbSUpViB/DUbY1vrhuJ6zhLYj6MTHZaIn4v9/esvTl/ECWSfHPZaPX+NB7FgUAHqm/PErBZUWwfKQCIErVANrxBg7kDbCcr2lSLXXNvUzupHZGSqZZU7BjIYBNJzWTWx3+G47pz0trQBjhRtNk5DfUww6M1glOhHhp8XrIAdh7+Ltbf7dq0SqhqaHKHrB9SP5SCKDmPoOmoRQPqbOnf/0tqBRlO8qqAeSwMGE4j+dJuumBczmNi+RYa3Iq7Yb1MYlFh5ox1O6jQEoBsWvcPArC4ATivLhr+bh9EFItwaDPA9nYZxVZOR+QhBumEwZUtBc1Y4Zn6NyR8f4NcWO7WPHy6OEl3eosTMpSHH/At+wbKY4jykI79nFh2bsu/68QxUYBax3fx7Ku5ws2mXxKzDInKZ0gXahxfpP9AHMxNZ9yNoi43m1JLusUTpBeTDVmrm+eT1iDmHA9l9UsIkv7GFIh9CEKwUz2cJxc58ErBciFRFk75jJWz9rsZoyJFeZB5Thbk1w5F9BURMpXdbEcxcifrnblAKNlh2ld3oj46mOuI2zximjnA73F7CdfHTsqJ+z9C0ia+1sovAO855RUNLS5ZXlaP7x7b/fHsnBERDz1kzjl8Hc+D3p5NRovurHNv8bFSCzElhnh7LSAQw0S9+yl60WAI0zeH/BqTvxnIH3vDuLAND2Q46/lTMAriO/vfA3rqOF/u7r+dvJwTWnbDvYQclNj9A2y78ZB8A4OpJNYo2G1RgwUh9XBL9Ju4fDQL6kb9DxyjY9lR3ISO91/YgBrlQMFUgOM68IwMAj0vL6eU7UzQmmHR4SVal2QSEcTf/3ZvpbnTKgpS6OFp0K6AHapTrqy8+B/kXvIq9reKIrGatCpxvi2jXkEDkif3fAJ51M7kjcTcduIIHZHWRlYA2HMwI0KcdU94Ytfh8/yG3Cnkt3LNJ2K2R7GawYUowX3z+1eCb+44HNm5/h4UIJKhm+HFFLH5rSHpjBJSNODb4pulCqjsnC2G7RKz1R7KEjShTUSV6IcxgB",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The patient is a 21-year-old female, so the trial's population premise applies. The note describes a malar rash across the nose bridge and cheeks, alopecia, arthralgia with wrist and ankle swelling, normocytic anemia, thrombocytopenia, a 4/4 positive ANA and anti-dsDNA, and urinary protein with RBC casts. Together these findings meet the clinical picture of systemic lupus erythematosus, and the note does not describe an alternative diagnosis.\",\n    [1, 2, 3],\n    \"included\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1Jb9TkJcoNSXs7Kd",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1100,
+      "output_tokens": 374,
+      "output_tokens_details": {
+        "thinking_tokens": 172
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201421__NCT01520155__inc"
+}

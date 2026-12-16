@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a6d8bd07240ea81070d1314c275573398647d09a75b6d092f91947829cabef9f",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQSxQgKEAgkGAI4AUIIdGhpbmtpbmcSDGmCpAYFFvpBWHASnxoM3sqqm6Rt9E3jU5krIjBfimPb2c7rTXeKqGA6v/DLN53UP/gaT82/rgWzbRj5Aoc5BGtywj8syquxtWzAVa4q4gemNE+bdvoyEviuBOrXBstuOsyEne0/jdF3ekZU+O6Rq9JjdU721hHaKMdUOo3SrJj7+ZhwsNEki8GI109A3aBmtkmxesVpTyXT3ClbB2o/SiVIVG6GHQQG6ze7NyfADlX0Pmo2kC45l8i1cuAyNnqq+XUmuDchdVlS6h7yEukk7qlqHBrMRDj183Zbv3pQ7o4arFZfZ3q5LQLl2i3AJdcCcr+IG68a4VPxpZxRKuEtkHtKRzWpceywB8JKZjBdTh0yLAEQsG0ya7/QJ58HTIaKLLOqG7yf7aJVJXv3Qaq9yz/Ycc1mUAx2Jr6lEHEpFf50D43Cd6AzcVKEceUeZ81m0DwhCiSDTNJvFokMdOv2YkCRCOqaz5YApNE43K1TR+50og9LrlwcKaphsz54uSzyvZWEiMyilp3cWRvYnA1dsp+HqKj798A/vnLonuhAZLEYI3TzxQ8c4tq2v0Fb1vgi1zLnH3LkRxbJlk44FBTPwIQ3Vl4XUXhuhAA33Jwr4FOXBFZ9n+4ULO5kMovPkig+qbZU9qT6RwWB+4UTmdBd+QMWv9V4RKUPXRbDKcc3pedYzNMikyIxd4VKjtnOKeiCEwE1wnertycVsidebthqVNUviDV+VlRxW0qEvSiMfJaOOnUfp5HC5vPoJWpv3PndGu9N9TXsr6uEdLqqwgjcMTW7Nklan35Rlh0drdg92C0m6IXRjQ6vw7ktFtGm/TO4ASsk/L2GLKCtkVLgvZEZW2xXNe7w5gNub3v/KQ2XMAcRsVz76NNdPEjmNXFL0Uvs67qZMnqghPpe+uVXdbIDPy6d0uQJzZrSc4NJqrtKYi+Z2h79CYZSrtBA+tbAqHfKMQ4rbFC5tySb1qBJtaZkvRb0WAyhRAWGdjumBT0DLUptwDbn5K1D0f3P48XRrK4S39E/ARIp07uue/iS0aAAzYHAb0UYjto4tqauJQJ0ex504obLsWBHhv9bxlzSDxEucv81/KTrz53FfAu4UVZ9vFTLujEyrk+XDG5KsHx8LBbOhtI4BMejppGEgyt0FyMi0Flu8l8ovb1S+kKkt4cBRbV+84K6NprNaAQurjriOL+IGRT39aSC9oV9S8tNHE1W2lwfpTQAfAlqLwZcci7p/i3sJNlXYPbLPpGZ2L9OWlA2veuzIfFQG3ktFaKhOk6skDhOUFebNiUQ4Cvr/GA8PkfL9+dHrrRWqIXkd6btTkb+GiPOn4G0bfkC3KxdFI1F3SNg5gqdR19MWcuxP7AuvXqNcA8s2vQUrlD4GsUlFDc+d73GMInrg4yLmxZHXlcYUIMdBKJguyLhtfm+/vUDkicTGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion concerns missing informed consent, which applies to every trial participant. Sentence 3 states that the patient will provide informed consent, so consent is not missing and the criterion is not met.\",\n    [3],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6D6u1tjhCXtvwexa",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1132,
+      "output_tokens": 272,
+      "output_tokens_details": {
+        "thinking_tokens": 175
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20143__NCT02490059__exc"
+}

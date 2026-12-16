@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f7f52be7758ac6e5b15adaef19c6289b2a7d41f72c837dcd4855364f2a2f08d0",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The note describes hypothyroid symptoms (cold sensitivity, fatigue, constipation, dry skin, hyporeflexia, slowed movement) but does not mention thyroid surgery, neck irradiation, radioactive iodine therapy, any of the listed medications (lithium, methimazole, propylthiouracil, ethionamide, amiodarone, sunitinib), or prior celiac disease serologic testing. These are medically important facts that a good patient note would likely document, so they are assumed to be absent.\", [], \"not excluded\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6BsAW6qPGEvVnQW1",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1207,
+      "output_tokens": 647,
+      "output_tokens_details": {
+        "thinking_tokens": 455
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201511__NCT01862510__exc"
+}

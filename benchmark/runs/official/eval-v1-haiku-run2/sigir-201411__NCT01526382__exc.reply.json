@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8b9686535199cb2e1fbf9d724cf78bcd7c6127573dc069355ff21fa1f1adc6c3",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The note does not describe the patient as moribund or imminently dying. She is in moderate discomfort, with hypotension (80/60), tachycardia, and tachypnea, which are concerning but do not establish moribund status. A good note would likely state explicitly if the patient were moribund, so it is assumed not to be true.\",\n    [2, 3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"No do-not-resuscitation order is mentioned anywhere in the note. A signed DNR order is a medically important fact that a good note would document, so it is assumed to be absent.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68DbNAtoFde7mm4162x",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1207,
+      "output_tokens": 609,
+      "output_tokens_details": {
+        "thinking_tokens": 387
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201411__NCT01526382__exc"
+}

@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_017rinKBb9S9p3fKa7LJVeup",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "31baf0799e5c818910afa98c96dc7c652ba5da0fe068c29963b713178429ca93",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:52:13Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"Applicability: the criterion applies to any patient with thyroiditis. Evidence: the patient has hypothyroid symptoms (fatigue, hair loss, voice change, weight gain, cold intolerance) and a soft, uniform anterior cervical mass, which points to active, diffuse goiter-type thyroiditis rather than end-stage atrophic disease. No note states end-stage disease, and the note does not describe an atrophic or fibrotic gland. Assuming the criterion is not true is reasonable.\",\n    [2, 3, 4],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"Applicability: applies to all patients. Evidence: the note does not mention tobacco or smokeless tobacco use. A good note would likely document smoking status, so the criterion is assumed not true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"Applicability: applies to all patients. Evidence: the note lists no current medications, including systemic glucocorticoids, interferon-alpha, anti-CD20, or anti-CTLA-4 antibodies. The patient is presenting for new complaints, so these are assumed absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"Applicability: applies to all patients. Evidence: the note mentions no treatment for autoimmune thyroiditis, and the patient presents with untreated symptoms. No medication other than L-thyroxine is documented, so the criterion is assumed not true.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69Vu3cNLe5VJq31osnv",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1237,
+      "output_tokens": 1124,
+      "output_tokens_details": {
+        "thinking_tokens": 600
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201412__NCT01551498__exc"
+}

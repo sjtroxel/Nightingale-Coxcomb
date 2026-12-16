@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3e3d63d9625a828bfc7de14914b80a82179621373759ec56fc315e0230ccb963",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\"The note does not mention alcohol, drug, or other substance use, dependence, or abuse. A good note for a depression patient would likely document substance use history, so substance dependence or abuse is assumed absent.\", [], \"not excluded\"],\n  \"1\": [\"The note reports no diagnosis of bulimia, psychosis, or bipolar disorder. The increased sleep and appetite describe depressive symptoms, not a bipolar diagnosis, and no mania or psychotic symptoms are described.\", [], \"not excluded\"],\n  \"2\": [\"The note does not mention any psychosocial treatment for depression or substance abuse in the past month, so this is assumed not to be true.\", [], \"not excluded\"],\n  \"3\": [\"The note does not mention any prior CBT for depression or alcohol use in the past 6 months, so this is assumed not to be true.\", [], \"not excluded\"],\n  \"4\": [\"The note mentions no current pharmacological treatment for depression or substance abuse, so the premise of this criterion is not met.\", [], \"not applicable\"],\n  \"5\": [\"The note mentions no antidepressant use or discontinuation, so the premise of this criterion is not met.\", [], \"not applicable\"],\n  \"6\": [\"The note describes depressive symptoms (anhedonia, guilt, hypersomnia, hyperphagia, poor concentration) but does not document symptom severity or any suicidal or homicidal ideation or risk assessment. Severe depression or serious suicide risk cannot be ruled out from the available information.\", [1, 2], \"not enough information\"]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1ahkayKr2XKH4BRW",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1335,
+      "output_tokens": 1842,
+      "output_tokens_details": {
+        "thinking_tokens": 1319
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20157__NCT01632319__exc"
+}

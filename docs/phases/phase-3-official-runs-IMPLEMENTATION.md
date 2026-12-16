@@ -539,7 +539,7 @@ the frozen code, never from the results.
 | 2 **[built, same; §16b]** | `assemble.py`, its known-answer tests (§10.2), `lock-scoring`, `gate.check_scoring`, `make results-check`; tests | as step 1 | C2 |
 | 3 **[done 2026-12-16: run 9:09-9:36 AM; findings 1-2 fixed, §16d; `rehearsal-probe-2` and `record-checks --rehearsal`, every check passed, ~12:44 PM]** | **The rehearsal** (§9), his terminal for the Batch; findings fixed | him; Opus reads back | C3 (with step 4); *his commit of the fixes and the records comes first, because the gate refuses a modified tracked file* |
 | 4 **[done 2026-12-16: the scoring lock from `a56f8ae`, `projection.md`, the runbook; C3 `ea76a84` pushed, CI green ~1:17 PM]** | `lock-scoring --write`; §13's checklist; the runbook written | him; Opus | **C3, pushed, CI green: the last commit before a test patient is sent** |
-| 5 **[in progress: §14 step 1, the base arm and the probe, done 2026-12-16 1:20-2:31 PM; `run-log.md`]** | The runs (§14 steps 1-5) | him; Opus reads back | backup commits, his choice |
+| 5 **[done 2026-12-16 1:20-4:00 PM: the base arm, the probe and all eight Batches; line 2 $3.00; `run-log.md`]** | The runs (§14 steps 1-5) | him; Opus reads back | backup commits, his choice |
 | 6 | Record checks, the reveal, the cost patch, the explanation, the DoD audit, START HERE, ROADMAP, version 0.3.0 | Opus; him | C-close |
 
 **The commits are his**, each after `make check`, `phase 3: ...`. **Model choice:** Sonnet for steps 1-2's code, Opus for

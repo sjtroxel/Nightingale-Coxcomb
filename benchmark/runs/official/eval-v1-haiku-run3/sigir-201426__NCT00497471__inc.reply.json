@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2abf8ebabf4d4fd34337e9d8c601ad97b427ed722932a006a7e256a6173556ec",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The trial enrolls infants aged 2 to 12 months born at a specific Tanzanian hospital. The note describes a group of 14 adult humanitarian workers traveling to Brazil, with no mention of birth location or infancy, so the birth-site premise does not apply to these individuals.\", [], \"not applicable\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1aD92nnfYAvRA5FW",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1120,
+      "output_tokens": 1317,
+      "output_tokens_details": {
+        "thinking_tokens": 1200
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201426__NCT00497471__inc"
+}

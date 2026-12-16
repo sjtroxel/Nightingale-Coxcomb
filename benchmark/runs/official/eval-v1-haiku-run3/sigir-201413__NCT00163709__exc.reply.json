@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01X3W58ZHMbHmjyogFDt826q",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a79ed42ff40f95c60663f299c114d97c044db37851014611ceabd2ae70835bf0",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:48:01Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion has four sub-conditions. (1) Traumatic cause of dyspnea: the note describes spontaneous shortness of breath with no mention of trauma, so this is not met. (2) Severe renal disease (creatinine >250 micromol/L): the patient is described as generally healthy with no past health problems besides 2 natural abortions, and no renal disease is mentioned. A patient with severe renal disease would likely be noted, so this is not true. Creatinine is not reported, but the normal CBC and unremarkable exam make severe renal disease unlikely. (3) Cardiogenic shock: BP 110/70 and no hypotension or signs of hypoperfusion are documented; the patient is apprehensive and tachycardic, which does not establish shock. (4) Early transfer to another hospital within 24 hours: no transfer is mentioned. None of the sub-conditions is met.\",\n    [0, 1, 3, 4, 5],\n    \"not excluded\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69A1cwZPXJTUYo4SQwY",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 1241,
+      "output_tokens": 1015,
+      "output_tokens_details": {
+        "thinking_tokens": 675
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-201413__NCT00163709__exc"
+}

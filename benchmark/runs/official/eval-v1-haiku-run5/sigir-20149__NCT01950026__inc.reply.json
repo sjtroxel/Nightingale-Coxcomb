@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_013Li744DVudXtvg9z4tSvHC",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a2e6793cc8abdc1e69b230a017a15e030a9723abaf409a0b015adfa13d056089",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:56:53Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS3QsKEAgkGAI4AUIIdGhpbmtpbmcSDOHZa39+CM7WLb/JShoM/5Cbzf56fQu2BXpxIjDQIyxjveMopZtFGIICciFUV7LI+ErmTZkpXKJOOeCeb6y1aySUTf8sMj/cuuWP6S4q+goqcvgrOcbzFPiHIXY+dkITeJegW19V4EzuB24yqpUW4JcDzYtmgHDZymPy/9/ZKHlfzwFBMBRMnTRRYHJ/eBtQdwmIMeRd+ApQEKZ6992NAL26gVOuWa9wfRAXbp4j6V/ha6EOoBuewr2ohnbcrLzLfDQmdWXf5dH7Rj+cBa46ncqo7bIybqXWQCHh822eRAoZB0aitCUCZW+gqkgCoeFHTAtrGsXOOH8yLaGZWcIuZ9z3Ux6zj1bG4RDSDw/tpTglKBHo4gefDbGT0f2SSe1yz5+/EyrlKGLOquX1ZjXQ0xejlpvVWPRRW6vpzmn3ndTeNo87SjPEDxdD/6A1SBmS1Ad61lPOO1obW0YKjxyswAkBpVhKXngTPn6JUeC2SFyCYLaahNumqErnOqOUJnBVtjAhnVng4GFtdB+WW8nkn03v9Krs5WSPOq97cJMIps9xjnODLr6HdoMjFgKLlcmVjMkcRa0zraeWbHpR77OGI46eP4G/C+2sagClsvy3FJfimd1Q/m0GWSEAWDD8XNTcF8FGSXSPa5/x4DADNbvgv3q9s3uz1+/diy1kVYwK3COJ1rOBqRss7u5zSPikireRGDQqPurBefxkTUoPHgKhZm4b6rc2preVmkSGhIaXiKtVfAM21PjIEn+YVq6aNJG3tXm/uPHywC7D0RjKlpre6adPEW6qBvXwEghpat4+IitvrV2w1HixzR40rkCg9u2UAvxInUuURTHNJWUg1y8D476h/MSubZb6aMLg1a0f22+PyFHxgsIGmIr3LtyTDFsOrm60/bWHr7vv/lJgpYdc4f8a6XJM3JZnsHUHESOlik6MT6F5syFtDkqnck9wZGzg0e9KplFWKZK158IEoQM9uWFKONnFXH0rX/Q/lPIB+DSq//NQ/p44dg55JPHM9eTau7WG+y4VDDh+WndIl+c8/2UgUfOoGoKL7209hGKx+pQ/2HSGg/y1BXcoy0YkwY9AppJPcKlIWCXfVbF3Fz5aGUrsLgS3OoUb1qiFRH9YEsD8ssJ0o4arHpLEqGAk1Rpjok876fg7dsxjchp4ShfYeDOmWeOxdvXik8ColyfcWaPN012Z59Rl0NXgyfEE4QJWI0jgrzdDS4Hfd4UYSTMx7o/OQZgZl4ZV53sy8PRL6XPMR9eeLRjkZMNSlGOjlITm47TfHtYN7PKTdGADpsJLEOAoX2XfP2uK4F9WJlUI5NbDZ0RXhkMRkeiPbmgURCmnXxgzfhE4nIZ0yVEkrKLMuWapncq+zW0j9N67ShwFz1zusxJtfVNbfK89siS2MiszQ8imZ7pkQIC4QYZBkaZkA8VnlwP+K0XxW4fxbTbA5SpewzrJ8NR6oDAhtmvgBUHWxM1Ie8/bKCCiYhD6HogGlnAiha0PjLp47sIiIN7JLWy60GJLsJESn0mCjBr6PMuvEwtkn80P0Jt1YnLS5qgiVweEWfmBL1DkYhGYmwNxJ7KbAamuxivNALsVoKgT2fcpxWZYZcgY0utGmSn0UOmJ3Y/hYkUKr+uCl2tGv1mbhy3Kbc6yH8VZg2hLLoMRM+qZZEGuYi/+pVDr9ADjk0a30NmbQMh8V2IWS5Pbgr5+xxK+n7/F4WLY2XK7ssLbseplOJlhDEaGMm3PN8NDN/91xnUvX+AfOXZjU0ZIP/B2V/pJaq4NUiqzcmkAEz9mwzlCPK8EfyNAo/M6gFLDx57RXPPCzd82xjLl0rEWyv6g4fDNSzHQIAqS/kWoAD2EMYxmj4oURvxnPKdUcXgs4m/w8uucxTgCm8NlxqhpZi4CLe5XBGHPS5ONHp+D7aPDwCKshgtS3ugcDaNaPgSvLrCD8/XWMvI+HrU2JQp08H3ix2ro3j7TJm8yLaoRGAE=",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\"0\": [\"The criterion requires the patient to belong to specific ethnic groups, but the trial does not name them and the patient note never mentions the patient's ethnicity or race. Because the requested groups are unspecified and ethnicity is a demographic detail a complete note would usually record, eligibility cannot be determined from the note.\", [], \"not enough information\"]}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci69q6KJFEKWND8uxvQny",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 991,
+      "output_tokens": 427,
+      "output_tokens_details": {
+        "thinking_tokens": 304
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20149__NCT01950026__inc"
+}

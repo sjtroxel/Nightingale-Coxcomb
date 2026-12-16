@@ -1,0 +1,71 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "claude-haiku-5-5",
+    "anthropic": {
+      "api_version": "2026-10-21",
+      "batch_id": "msgbatch_01CsqhuXi6kYyg4C88dhXSTE",
+      "effort": "high",
+      "max_tokens": 6000,
+      "request_id_header": null,
+      "sdk_version": "2.17.0"
+    },
+    "attempts": 1,
+    "backend": "anthropic-batch",
+    "git_clean": false,
+    "git_commit": "a62659a3413e0b6e9ecf2402e006065c860d7ed4",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": null,
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3e614d49b2ae80ae0edd08e42e929f64721c2a61552775f5148f01872d0d81d2",
+    "requested_model": "claude-haiku-5-5",
+    "seconds": null,
+    "started_utc": "2026-12-16T21:35:24Z"
+  },
+  "reply": {
+    "container": null,
+    "content": [
+      {
+        "signature": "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",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "citations": null,
+        "text": "```json\n{\n  \"0\": [\n    \"The criterion requires at least one biological parent with bipolar disorder (I or II). The note describes the patient's own bipolar disorder history (sentence 0) but says nothing about her parents' psychiatric history. Parental bipolar disorder is a medically important family history fact that a good note would likely document, so it is reasonable to assume it is not true for this patient.\",\n    [],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires at least one of four syndromes. Applicability: the patient is not a child or adolescent offspring, but the criterion itself is applicable to any patient who meets the syndrome definitions. (i) Hypomania/mania: irritability (sentence 4) and psychomotor agitation/fidgeting (sentences 1 and 3) are present, which could meet two or more symptoms, but the 4-day duration is not stated. (ii) Major depressive symptoms: depressed mood (sentence 0), insomnia (sentence 1), suicidal thoughts (sentence 2), and psychomotor agitation (sentence 3) are present, which could meet two or more symptoms, but the 1-week duration is not stated. (iii) Psychotic symptoms: none are mentioned, so they are assumed absent. (iv) ADHD: fidgeting and inability to sit still (sentence 3) could represent one or two hyperactivity symptoms, but the note does not describe the required clinically significant functional impairment or the number of symptoms. Because duration and impairment are not documented for the mood and ADHD syndromes, eligibility cannot be determined.\",\n    [0, 1, 2, 3, 4],\n    \"not enough information\"\n  ]\n}\n```",
+        "type": "text"
+      }
+    ],
+    "diagnostics": null,
+    "id": "msg_011Ci68Db2LQY9Nn3qjrXyKR",
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 2826,
+      "output_tokens": 2424,
+      "output_tokens_details": {
+        "thinking_tokens": 1861
+      },
+      "server_tool_use": null,
+      "service_tier": "batch",
+      "speed": "standard"
+    }
+  },
+  "request_id": "sigir-20147__NCT01863628__inc"
+}
