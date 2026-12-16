@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 29532800,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f27e59e00f7aef4659506714ebb70d8299b5103ddd0d54fe0dc938c438acf420",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 9.915902209992055,
+    "started_utc": "2026-12-16T19:59:49Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:59:59.3489586Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 326,
+    "eval_duration": 8962896000,
+    "load_duration": 29532800,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"Reasoning: The criterion requires age > 18. The patient note explicitly states the patient is 72 years old. There is direct evidence. 72 > 18 is true. It is possible for a note to miss age if not recorded, but here it is recorded. Therefore, the criterion is met.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"Reasoning: The criterion requires the patient to be seen at UCSF Medical Center for cryptogenic stroke or high-risk TIA. The patient note states she was hospitalized for 'cryptogenic stroke' and mentions she is seen at the 'University of California at San Francisco (UCSF) Neurovascular service' in the context of enrollment. The note confirms the diagnosis (cryptogenic stroke) and the location (UCSF). It is possible for a note to miss the specific hospital name if it's not the primary focus, but the text explicitly links the patient to UCSF. Therefore, the criterion is met.\",\n    [0, 5],\n    \"included\"\n  ],\n  \"2\": [\n    \"Reasoning: The criterion requires onset of symptoms within the previous 60 days. The patient note states she was hospitalized for cryptogenic stroke 'two weeks ago'. Two weeks is 14 days, which is within 60 days. There is direct evidence regarding the timing. Therefore, the criterion is met.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 406,
+    "prompt_eval_count": 1076,
+    "prompt_eval_duration": 593439000,
+    "total_duration": 9878082500
+  },
+  "request_id": "sigir-201515__NCT00932425__inc"
+}

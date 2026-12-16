@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 14495100,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a7f2f0c0ff30f49d146a5c0e654b186e9c8b0b09112d53065b6a2eb92cfc0a58",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 22.256411955982912,
+    "started_utc": "2026-12-16T19:24:27Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:24:49.3251054Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 786,
+    "eval_duration": 21675317000,
+    "load_duration": 14495100,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion requires the patient to have uterine fibroids and desire pregnancy within 12 months. The patient note mentions amenorrhea, vaginal spotting, and a uterus sized at 18 weeks, with a differential diagnosis including vesicular mole vs fibroid degeneration. However, the pregnancy test is negative, and the ultrasound shows multiple cystic areas but does not explicitly confirm the presence of uterine fibroids. The desire for pregnancy is not explicitly stated, though the patient is willing to comply with the protocol. There is no direct evidence confirming uterine fibroids or the specific desire for pregnancy within 12 months.\",\n        [],\n        \"not enough information\"\n    ],\n    \"1\": [\n        \"The criterion requires testing for normal ovarian function if the couple has failed to conceive for more than 1 year. The patient note does not mention any history of infertility or attempts to conceive. The amenorrhea and negative pregnancy test suggest a possible pregnancy-related issue, but there is no information about prior conception attempts or infertility duration.\",\n        [],\n        \"not enough information\"\n    ],\n    \"2\": [\n        \"The criterion requires the patient to be undergoing fertility treatment or plan to have sperm donation. The patient note does not mention any fertility treatment or plans for sperm donation. The negative pregnancy test and amenorrhea suggest a different clinical scenario, but there is no explicit mention of fertility treatment or sperm donation plans.\",\n        [],\n        \"not enough information\"\n    ],\n    \"3\": [\n        \"The criterion requires the patient to have maintained use or non-use of non-steroidal treatments for excessive vaginal bleeding for three months prior to the study procedure. The patient note mentions vaginal spotting but does not specify the use of any non-steroidal treatments like antifibrinolytic agents or NSAIDs. There is no information about the duration of such treatment use or non-use.\",\n        [],\n        \"not enough information\"\n    ],\n    \"4\": [\n        \"The criterion requires a clinically normal PAP smear within the timing of national guidelines. The patient note does not mention any Pap smear results or cervical cancer screening.\",\n        [],\n        \"not enough information\"\n    ],\n    \"5\": [\n        \"The criterion requires the patient to be able and willing to give consent and attend all study visits. The patient note explicitly states that the patient will provide informed consent and comply with the trial protocol without any practical issues.\",\n        [6],\n        \"included\"\n    ],\n    \"6\": [\n        \"The criterion requires the patient to have uterine fibroids that are device accessible. The patient note mentions a differential diagnosis including fibroid degeneration but does not confirm the presence of uterine fibroids or their accessibility. The ultrasound shows multiple cystic areas, but this does not definitively confirm fibroids or their accessibility.\",\n        [],\n        \"not enough information\"\n    ],\n    \"7\": [\n        \"The criterion requires tumors to be clearly visible on non-contrast MRI. The patient note mentions an ultrasound but does not include any MRI results or mention of non-contrast MRI scans.\",\n        [],\n        \"not enough information\"\n    ],\n    \"8\": [\n        \"The criterion requires the largest fibroid to be 8 cm in diameter or 12 cm if receiving GnRH. The patient note mentions a uterus size of 12 cm x 9 cm x 7 cm but does not specify the size of any fibroids. The differential diagnosis includes fibroid degeneration, but there is no direct measurement of fibroid size.\",\n        [],\n        \"not enough information\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 455,
+    "prompt_eval_count": 1153,
+    "prompt_eval_duration": 466388000,
+    "total_duration": 22262241100
+  },
+  "request_id": "sigir-201415__NCT00180739__inc"
+}

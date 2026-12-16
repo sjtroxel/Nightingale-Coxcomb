@@ -1,0 +1,19 @@
+{
+  "body": {
+    "model": "nc-qwen3.5-4b-base",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 50,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "prompt": "A 52-year-old African American man with a history of heavy smoking and drinking, describes progressive dysphagia that began several months ago. He first noticed difficulty swallowing meat. His trouble swallowing then progressed to include other solid foods, soft foods, and then liquids.",
+    "raw": true,
+    "stream": false
+  },
+  "body_sha256": "d06a5928e761d8f9e8cd00ae4999f59c71162935fcbbb69e6887f4a451461142",
+  "patient_id": "sigir-201419"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 66yo female with significant smoking history and chronic cough for the past two years presents with recent, progressive shortness of breath.\n1. She is in moderate respiratory distress after walking from the waiting room to the examination room.\n2. Physical exam reveals mildly distended neck veins, a barrel-shaped chest, and moderate inspiratory and expiratory wheezes.\n3. She has smoked 1 to 2 packs per days for the past 47 years.\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Case Method Education on COPD to General Practitioners\nTarget diseases: COPD\nInterventions: Case method education in COPD, Traditional education in COPD\nSummary: Background:~COPD is an inflammatory and chronic obstructive lung disease, mainly caused by smoking. Most patients with COPD are discovered and treated in primary health care. Co-morbidity with heart disease, hypertension, diabetes, osteoporosis and underweight is common. It is important to diagnose COPD at an early stage, primarily to motivate smoking cessation, which is the most important factor for decelerating the progress of COPD. In addition, medication and rehabilitation to reduce symptoms of COPD can be given. Previous studies in Sweden have shown poor quality of primary health care provided to patients with COPD.~As general practitioners often deal with multiple medical problems and patients' motivation when diagnosing and treating COPD we hypothesize that case method education (see description under intervention) in COPD has better effect than traditional education (see description under intervention).This study aims to examine the effect of case method education on (1) learning in COPD among general practitioners and on (2) health in their patients with COPD.~Method:~Primary health care centers (PHCC) in Stockholm will be recruited. The PHCCs will be randomized to either case method education (n=9 PHCCs) or traditional education (n=9 PHCCs) in COPD for their general practitioners. The educations will be held during two times (two hours each) within a time range of three months, covering examination and treatment of patients with COPD. At least 10.000 patients should be listed at PHCCs included. Random sampling of 45 patients with COPD at stage 2-3 will be done from each PHCC. The patients will fill in a self-assessment questionnaire including CCQ, CAT and LINQ (see outcome measures) as well as questions about medication, exacerbations and other chronic diseases. The questionnaire will be sent to the patients 1-2 months before the education and 18 months after the education. Differences in assessments in the questionnaire before and after the education will be compared between the patients listed at the PHCCs that have received case method education vs. traditional education. In addition, general practitioners (approximately, n=180) at the PHCCs will fill in a questionnaire, immediately before and 12 months after the education, covering the learning outcomes in order to study differences in learning between the two intervention groups.\nInclusion criteria:\n 0. Primary Health Care Centers (PHCC): >10.000 patients listed. >70% permanent employed general practitioners\n1. Patients: Diagnosis of COPD registered at the COPD. Grade of COPD 2-3 (GOLD) at the latest spirometry completed since 2008.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-4b-base",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "12de20e4885b6d61b1fca6e24cd0ddb4cfb9c082921ff008229f0669ce08a172",
+  "criterion_count": 2,
+  "kind": "inclusion",
+  "nct_id": "NCT02213809",
+  "patient_id": "sigir-201519",
+  "request_id": "sigir-201519__NCT02213809__inc"
+}

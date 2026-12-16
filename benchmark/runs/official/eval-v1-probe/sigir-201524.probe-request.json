@@ -1,0 +1,19 @@
+{
+  "body": {
+    "model": "nc-qwen3.5-4b-base",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 50,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "prompt": "A 31 yo male with no significant past medical history presents with productive cough and chest pain. He reports developing cold symptoms one week ago that were improving until two days ago, when he developed a new fever, chills, and worsening cough. He has right-sided chest pain that is aggravated by coughing.",
+    "raw": true,
+    "stream": false
+  },
+  "body_sha256": "90bce02121f8a5635c4f19e2d776541b59e690b47d814561ae9258accb9e11d6",
+  "patient_id": "sigir-201524"
+}

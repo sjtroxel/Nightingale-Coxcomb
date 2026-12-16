@@ -1,0 +1,19 @@
+{
+  "body": {
+    "model": "nc-qwen3.5-4b-base",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 50,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "prompt": "A 66yo female with significant smoking history and chronic cough for the past two years presents with recent, progressive shortness of breath. She is in moderate respiratory distress after walking from the waiting room to the examination room.",
+    "raw": true,
+    "stream": false
+  },
+  "body_sha256": "cd1c89d4d4b96326dc8101fb94223b0d989d8e158061591ccef84b6ec37488fd",
+  "patient_id": "sigir-201519"
+}

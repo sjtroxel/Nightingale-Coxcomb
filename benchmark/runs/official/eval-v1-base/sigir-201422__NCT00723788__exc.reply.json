@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 15828900,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9c8ea5916fe08d823a7173b24525f22f009e6eb4e243ca9e0b2ce16dc76081e8",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 4.11817850600346,
+    "started_utc": "2026-12-16T19:36:22Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:36:26.1914167Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 135,
+    "eval_duration": 3681295000,
+    "load_duration": 15828900,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The criterion addresses MRI metal screening and claustrophobia/sedation needs. The patient note states she will comply with the trial protocol without practical issues and will provide informed consent, implying no barriers like claustrophobia or sedation needs. There is no direct mention of metal implants, but the note's assertion of compliance suggests absence of such issues. If the criterion were true (failure to pass screening), it would likely be explicitly stated as a reason for exclusion or inability to proceed, which is not the case here.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 399,
+    "prompt_eval_count": 751,
+    "prompt_eval_duration": 326995000,
+    "total_duration": 4112952100
+  },
+  "request_id": "sigir-201422__NCT00723788__exc"
+}

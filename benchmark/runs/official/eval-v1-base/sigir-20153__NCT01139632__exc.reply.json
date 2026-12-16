@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 17609500,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "cf7d49619f736586ef02314468efcbbc2f5a4ae84d93a2b093c8af9941c7304d",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 14.374609688005876,
+    "started_utc": "2026-12-16T20:13:58Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T20:14:13.3352216Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 494,
+    "eval_duration": 13623690000,
+    "load_duration": 17609500,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion specifies 'Acute coronary syndrome presentation'. The patient note describes acute onset of shortness of breath, tachypnea, and left-sided chest pain worsening with inspiration, which are symptoms consistent with acute coronary syndrome. However, the note does not provide direct evidence of ST segment deviation, cardiac troponin elevation, positive tests for myocardial ischemia, or hemodynamic instability. The absence of these specific diagnostic findings in the note suggests they are not present, but without explicit mention, there is not enough information to definitively confirm or deny the presence of ACS.\",\n        [],\n        \"not enough information\"\n    ],\n    \"1\": [\n        \"The criterion specifies 'ST segment deviation on ECG'. The patient note does not mention an ECG or any ST segment deviation.\",\n        [],\n        \"not enough information\"\n    ],\n    \"2\": [\n        \"The criterion specifies 'Cardiac troponin elevation'. The patient note does not mention cardiac troponin levels.\",\n        [],\n        \"not enough information\"\n    ],\n    \"3\": [\n        \"The criterion specifies 'Chest pain in combination with positive tests for myocardial ischemia'. The patient note mentions chest pain but does not mention any positive tests for myocardial ischemia.\",\n        [],\n        \"not enough information\"\n    ],\n    \"4\": [\n        \"The criterion specifies 'Hemodynamic instability on presentation'. The patient note does not mention hemodynamic status.\",\n        [],\n        \"not enough information\"\n    ],\n    \"5\": [\n        \"The criterion specifies 'Inability to write informed consent'. The patient note explicitly states that the patient will provide informed consent and comply with the trial protocol.\",\n        [3],\n        \"not excluded\"\n    ],\n    \"6\": [\n        \"The criterion specifies 'Age <18 years'. The patient note states the patient is 65 years old.\",\n        [0],\n        \"not excluded\"\n    ],\n    \"7\": [\n        \"The criterion specifies 'Participation in an investigational study within the previous 30days'. The patient note does not mention any participation in other investigational studies.\",\n        [],\n        \"not enough information\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 464,
+    "prompt_eval_count": 878,
+    "prompt_eval_duration": 438718000,
+    "total_duration": 14352087700
+  },
+  "request_id": "sigir-20153__NCT01139632__exc"
+}

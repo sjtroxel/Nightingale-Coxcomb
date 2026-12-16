@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 14528300,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4c2918e056d32fff13225342550b172c44061f6636cfdfae63e1f7f25af097f0",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 4.8901403849886265,
+    "started_utc": "2026-12-16T19:48:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:48:18.658Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 162,
+    "eval_duration": 4428402000,
+    "load_duration": 14528300,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires patients referred for a CT pulmonary angiogram to exclude pulmonary embolus. The patient note states the patient presents to the emergency department with shortness of breath and malaise, and physical exam findings (decreased breath sounds, elevated D-dimer) are consistent with pulmonary embolus. However, the note does not explicitly state that the patient was referred specifically for a CT pulmonary angiogram as the primary action or that this specific test has been ordered or is the reason for referral in the context of the trial protocol. While the clinical picture suggests the need for such a test, the explicit statement of 'referral for CT pulmonary angiogram' is missing.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 470,
+    "prompt_eval_count": 870,
+    "prompt_eval_duration": 362536000,
+    "total_duration": 4885392500
+  },
+  "request_id": "sigir-20145__NCT01935141__inc"
+}

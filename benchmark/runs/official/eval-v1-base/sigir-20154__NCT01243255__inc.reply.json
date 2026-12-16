@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 12349200,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a16f98fa095bb16aefb86639af6be75cbb285d8c0501251a9f01e8e669b335d9",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 5.972804222983541,
+    "started_utc": "2026-12-16T20:15:15Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T20:15:21.6165608Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 197,
+    "eval_duration": 5417061000,
+    "load_duration": 12349200,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion requires the patient to be on lipid-lowering drug treatment. The patient note mentions hypercholesterolemia but does not explicitly state that the patient is currently taking any lipid-lowering medication.\",\n        [],\n        \"not enough information\"\n    ],\n    \"1\": [\n        \"The criterion requires the patient to have been on lipid-lowering drug treatment for at least 3 months. Since it is unclear if the patient is on any such treatment, the duration cannot be determined.\",\n        [],\n        \"not enough information\"\n    ],\n    \"2\": [\n        \"The criterion requires no change in lipid-lowering drug or dose for at least 6 weeks prior to enrolment. Without confirmation of the patient's current medication status, the duration of stability cannot be assessed.\",\n        [],\n        \"not enough information\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 699,
+    "prompt_eval_count": 1027,
+    "prompt_eval_duration": 350281000,
+    "total_duration": 5965245900
+  },
+  "request_id": "sigir-20154__NCT01243255__inc"
+}

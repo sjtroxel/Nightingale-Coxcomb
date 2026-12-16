@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Karen is a 72-year-old woman with hypertension and type 2 diabetes, who was hospitalized for cryptogenic stroke two weeks ago.\n1. At the time, computed tomography was negative for brain hemorrhage and she was given thrombolytic therapy with resolution of her symptoms.\n2. Transesophageal echocardiogram and magnetic resonance angiogram of brain and great vessels found no evidence of abnormalities.\n3. She presents currently with a blood pressure of 120/70 mm Hg, normal glucose, and normal sinus rhythm on a 12-lead electrocardiogram.\n4. She reports history of occasional palpitations, shortness of breath and chest pain lasting for a few minutes and then stopping on their own.\n5. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Long-term Cardiac Monitoring After Cryptogenic Stroke (CMACS)\nTarget diseases: Stroke\nInterventions: Cardionet Mobile Cardiac Outpatient Telemetry (MCOT)\nSummary: Atrial fibrillation (AF) is a common and treatable cause of ischemic stroke, but it can be paroxysmal and asymptomatic, and therefore difficult to detect. Patients with stroke routinely undergo 24 hours of continuous cardiac telemetry during hospitalization for stroke as a means of excluding AF. Small studies indicate that extending the duration of monitoring with portable outpatient telemetry devices detects more cases of AF. However, these studies are small and lack control groups, and cannot demonstrate that prolonged cardiac monitoring detects more cases of AF than routine clinical follow-up. The investigators therefore propose a pilot study to determine the feasibility of randomizing patients to prolonged cardiac monitoring or routine clinical follow-up. The investigators will enroll 40 consecutive adult patients seen at the University of California at San Francisco (UCSF) Neurovascular service with cryptogenic stroke or high-risk TIA (ABCD2 score 4 or greater). Enrolled patients will be randomized in a 1:1 fashion. Group A will be assigned to wear an ambulatory cardiac event monitor for 21 days. Group B will be discharged home without a monitor and will serve as controls during routine clinical follow-up. The investigators' primary outcome will be feasibility, defined as more than 80% of randomized patients completing full clinical follow-up and more than 70% of cardiac monitoring if applicable. The investigators' secondary outcomes will be diagnoses of AF at 90 days and 1 year and diagnoses of recurrent stroke at 1 year.\nInclusion criteria:\n 0. Age > 18 years\n1. Seen at UCSF Medical Center for cryptogenic stroke or high-risk TIA\n2. Onset of stroke or TIA symptoms within the previous 60 days\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-4b-base",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f27e59e00f7aef4659506714ebb70d8299b5103ddd0d54fe0dc938c438acf420",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT00932425",
+  "patient_id": "sigir-201515",
+  "request_id": "sigir-201515__NCT00932425__inc"
+}

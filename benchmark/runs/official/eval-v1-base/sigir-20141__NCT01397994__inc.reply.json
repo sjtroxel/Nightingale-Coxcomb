@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9892400,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b6908684547905b45e24560aa63e369689c7dcf6147fb624d9cf2a1c4217bd3f",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 15.267001818981953,
+    "started_utc": "2026-12-16T19:32:41Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:32:57.2503068Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 539,
+    "eval_duration": 14732505000,
+    "load_duration": 9892400,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The criterion requires patients with chronic stable angina and abnormal Exercise Myocardial Perfusion Spect Scan with reversible ischemic changes. The patient note mentions episodic chest pain consistent with angina but does not mention an Exercise Myocardial Perfusion Spect Scan or its results. If the criterion is true, it is possible that a good patient note might miss specific diagnostic test results if they were not performed or reported in this note. Therefore, there is not enough information.\",\n    [],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion states that both male and female patients are eligible. The patient note identifies the patient as a woman. If the criterion is true, it is impossible for a good patient note to miss the patient's gender. Therefore, the patient meets this criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion specifies an age range of 25 to 65 years. The patient note states the patient is 58 years old. If the criterion is true, it is impossible for a good patient note to miss the patient's age. Therefore, the patient meets this criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires the patient to understand, be willing, able, and likely to comply with study procedures and comprehend diary cards. The patient note states she will provide informed consent and comply with the trial protocol without practical issues. If the criterion is true, it is possible that a good patient note might not explicitly mention understanding diary cards if it is assumed that compliance with the protocol implies understanding. However, the note does not explicitly mention diary cards. If the criterion is true, it is possible that a good patient note might miss the specific mention of diary cards. Therefore, there is not enough information.\",\n    [8],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion requires the patient to give voluntary written informed consent. The patient note states she will provide informed consent. If the criterion is true, it is possible that a good patient note might not specify 'written' if it is assumed that consent is typically written in clinical trials. However, the note does not explicitly state 'written'. If the criterion is true, it is possible that a good patient note might miss the word 'written'. Therefore, there is not enough information.\",\n    [8],\n    \"not enough information\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 364,
+    "prompt_eval_count": 862,
+    "prompt_eval_duration": 406764000,
+    "total_duration": 15251932600
+  },
+  "request_id": "sigir-20141__NCT01397994__inc"
+}

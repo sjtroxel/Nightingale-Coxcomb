@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9272100,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a54864caab75349c8af2d782c18df40fae71b3f8fdb81a143194095d0cadd4da",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 41.40976207199856,
+    "started_utc": "2026-12-16T19:32:00Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:32:41.8662458Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1484,
+    "eval_duration": 40843402000,
+    "load_duration": 9272100,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion specifies hypertension > 170/100 mmHg. The patient note states she has hypertension but does not provide specific blood pressure readings. If the criterion is true, it is possible a good note would miss the exact BP value. Therefore, there is not enough information.\",\n        [],\n        \"not enough information\"\n    ],\n    \"1\": [\n        \"The criterion specifies valvular heart disease or cardiomyopathy. The patient note states her physical examination is normal and does not mention any heart valve issues or cardiomyopathy. If the criterion is true, it is unlikely a good note would miss such a specific structural finding. Therefore, the criterion is not met.\",\n        [6],\n        \"not excluded\"\n    ],\n    \"2\": [\n        \"The criterion specifies myocardial infarction in < 6 months. The patient note states the chest pain began two days earlier for the first time in her life and the EKG shows nonspecific changes, not indicative of a recent MI. If the criterion is true, it is unlikely a good note would miss a recent MI history. Therefore, the criterion is not met.\",\n        [0, 2, 7],\n        \"not excluded\"\n    ],\n    \"3\": [\n        \"The criterion specifies unstable angina. The study title and summary define the target disease as 'Chronic Stable Angina'. The patient presents with episodic pain that has resolved (ended half an hour prior) and is not increased on inspiration, which fits the description of stable angina rather than unstable angina. If the criterion is true, it is unlikely a good note would miss the distinction between stable and unstable angina given the clear description of the pain pattern. Therefore, the criterion is not met.\",\n        [0, 1, 2],\n        \"not excluded\"\n    ],\n    \"4\": [\n        \"The criterion specifies congestive cardiac failure. The patient note states her physical examination is normal and she has no mention of symptoms like orthopnea or edema associated with heart failure. If the criterion is true, it is unlikely a good note would miss such a significant clinical finding. Therefore, the criterion is not met.\",\n        [6],\n        \"not excluded\"\n    ],\n    \"5\": [\n        \"The criterion specifies severe anemia (Hb < 7 g/dl). The patient note does not mention hemoglobin levels or anemia. If the criterion is true, it is possible a good note would miss this lab value. Therefore, there is not enough information.\",\n        [],\n        \"not enough information\"\n    ],\n    \"6\": [\n        \"The criterion specifies cardiac arrhythmias or II/III degree AV block. The patient note states the EKG shows nonspecific changes and does not mention arrhythmias or AV blocks. If the criterion is true, it is unlikely a good note would miss a specific arrhythmia diagnosis. Therefore, the criterion is not met.\",\n        [7],\n        \"not excluded\"\n    ],\n    \"7\": [\n        \"The criterion specifies significant liver or renal dysfunction. The patient note does not mention liver or renal function tests. If the criterion is true, it is possible a good note would miss these lab values. Therefore, there is not enough information.\",\n        [],\n        \"not enough information\"\n    ],\n    \"8\": [\n        \"The criterion specifies IDDM (Type-1 diabetes mellitus). The patient note explicitly states she denies diabetes. If the criterion is true, it is unlikely a good note would miss a denial of diabetes. Therefore, the criterion is not met.\",\n        [4],\n        \"not excluded\"\n    ],\n    \"9\": [\n        \"The criterion specifies systolic blood pressure < 100 mm Hg. The patient note states she has hypertension, implying her blood pressure is elevated, but does not give a specific number. If the criterion is true, it is possible a good note would miss the exact BP. Therefore, there is not enough information.\",\n        [3],\n        \"not enough information\"\n    ],\n    \"10\": [\n        \"The criterion specifies pregnant and nursing women. The patient note states she is a 58-year-old woman. While age alone doesn't rule out pregnancy, the context of a 58-year-old presenting with chest pain and no mention of pregnancy makes it highly unlikely. However, strictly speaking, the note does not explicitly state she is not pregnant. If the criterion is true, it is possible a good note would miss the pregnancy status. Therefore, there is not enough information.\",\n        [0],\n        \"not enough information\"\n    ],\n    \"11\": [\n        \"The criterion specifies known hypersensitivity to nicorandil. The patient note states she takes no medications and does not mention any drug allergies. If the criterion is true, it is possible a good note would miss a specific allergy to nicorandil. Therefore, there is not enough information.\",\n        [5],\n        \"not enough information\"\n    ],\n    \"12\": [\n        \"The criterion specifies being on calcium channel blockers. The patient note states she currently takes no medications. If the criterion is true, it is unlikely a good note would miss the fact that she is not on any meds. Therefore, the criterion is not met.\",\n        [5],\n        \"not excluded\"\n    ],\n    \"13\": [\n        \"The criterion specifies patients not eligible for Tc 99m SPECT. The patient note does not mention any contraindications to SPECT imaging (e.g., renal failure, pregnancy). If the criterion is true, it is possible a good note would miss the eligibility status for this specific test. Therefore, there is not enough information.\",\n        [],\n        \"not enough information\"\n    ],\n    \"14\": [\n        \"The criterion specifies patients in whom beta blockers are contraindicated. The patient note states she takes no medications. If the criterion is true, it is unlikely a good note would miss the contraindication status if she were already on beta blockers or had a specific contraindication like severe bradycardia (which isn't mentioned). Given she takes no meds, she is not currently on beta blockers, and no contraindication is listed. If the criterion is true, it is unlikely a good note would miss the lack of contraindication in a patient taking no meds. Therefore, the criterion is not met.\",\n        [5],\n        \"not excluded\"\n    ],\n    \"15\": [\n        \"The criterion specifies geographical inaccessibility. The patient note does not mention location or travel issues. If the criterion is true, it is possible a good note would miss geographical details. Therefore, there is not enough information.\",\n        [],\n        \"not enough information\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 460,
+    "prompt_eval_count": 982,
+    "prompt_eval_duration": 440418000,
+    "total_duration": 41382862600
+  },
+  "request_id": "sigir-20141__NCT01397994__exc"
+}

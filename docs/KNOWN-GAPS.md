@@ -2,23 +2,23 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-16 ~1:20 PM (STEP 4 WRITTEN; HIS C3 NEXT)
+## START HERE — where things stand, 2026-12-16 ~2:35 PM (BASE ARM AND PROBE DONE; THE CLAUDE BATCHES NEXT)
 
-> **Step 3, the rehearsal, is done** (`a56f8ae`; `record-checks --rehearsal` passed every check, table in
-> `docs/phases/evidence/phase-3/rehearsal.md`). **Step 4 is written, uncommitted:** `lock-scoring --write` ran
-> ~1:00 PM from `a56f8ae` (`assemble.py` `03c84cc4...`, hashes checked independently, `make lock-check` matches);
-> §13's checklist in `docs/phases/evidence/phase-3/projection.md` (spent $1.75; line 2 projected $5.40 against
-> $13.00; central total about $17.51; no cut forced; **the tightest point is Opus part 2, margin about $0.93** if his
-> other projects spend nothing on the shared balance meanwhile; arm 5's rule confirmed to read no score); the runbook
-> in `scratch/phase-3-runbook.md` (every command, the line to look for, F4's moved-HEAD recovery). **Nothing official
-> has been sent; no test patient has been sent.** **Next:** his read of `projection.md` and the runbook; then **C3**
-> (his call ~12:57 PM: the rehearsal-close docs fold into it), pushed, CI green: the last commit before a test patient
-> is sent; then the runbook's step 1, the base arm (free). **Finding 3 DECIDED** (his, ~12:57 PM): local replies'
-> `git_clean: false` is stated in the methods, no code change. **Hook fix, in C3:** both pre-commit fixers exclude
-> `benchmark/lock-scoring*.json` (written read-only, like `lock.json`, whose crash on 12/14 this prevents at C3).
-> **§13 items 3-5 (prices, `models-check`, Ollama) go in an untracked `run-log.md` on the morning of the first
-> submit**, never into a tracked file (the gate). `make check` green, 2,846. **Calendar:** about two weeks ahead
-> (Phase 3's batches were planned for 12/21-12/27).
+> **C3 `ea76a84` is pushed, CI green** (the scoring lock, `projection.md`, the rehearsal's close; step 4 done but for
+> the morning-of items). **The base arm ran** (1:20-2:18 PM, one pass): 210 of 210 replies, lock hash and C3's commit
+> on every one, 1 loop; **the probe ran**: 10 of 10, none unprobeable. Counts in
+> `docs/phases/evidence/phase-3/run-log.md`. **No Claude Batch has been submitted.** **Next:** his backup commit of
+> both folders and these docs; then the runbook's step 2 (`scratch/phase-3-runbook.md`): the price page re-read
+> live, `models-check` (today's file, 2026-12-16, already exists), then `official-submit --run eval-v1-haiku`. Eight
+> Batches in all (Haiku, Sonnet, Opus in two parts, Haiku runs 2-5), about $3.60 expected, $5.40 projected; **no
+> commit while a Batch is open.** **Spent:** $1.75 of $30. **Calendar (corrected, his read 12/16):** the runs are
+> about **five days** ahead (Phase 3's batches were planned for 12/21-12/27); the "about two weeks" in the blocks
+> below was wrong.
+
+## 2026-12-16 ~1:20 PM — step 4 written; his C3 next (the START HERE block as it stood)
+
+> Step 4 written, uncommitted: the scoring lock from `a56f8ae`, `projection.md` (Opus part 2 the tightest money
+> point, margin about $0.93), `scratch/phase-3-runbook.md`. Next was C3, pushed, CI green, then the base arm.
 
 ## 2026-12-16 ~12:45 PM — rehearsal done; step 4 next (the START HERE block as it stood)
 

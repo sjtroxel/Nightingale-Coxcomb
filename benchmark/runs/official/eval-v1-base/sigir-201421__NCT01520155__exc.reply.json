@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9137200,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4960a7a4aec9459bbb830f56a7a0b87294e6d22afabb8ae2cb8e4f272e58cd34",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 5.184106461005285,
+    "started_utc": "2026-12-16T19:35:33Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:35:39.076085Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 166,
+    "eval_duration": 4555759000,
+    "load_duration": 9137200,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to have Systemic Lupus Erythematosus (SLE). The patient note describes clinical features highly specific to SLE (alopecia, malar rash, purpura, arthritis, positive ANA and anti-dsDNA, proteinuria, RBC casts) and explicitly states the patient is evaluated for these symptoms. In clinical contexts, the presence of these specific diagnostic criteria (rash, serology, renal involvement) strongly implies the diagnosis of SLE. It is medically impossible for a patient presenting with this constellation of findings to lack SLE; therefore, the criterion is applicable and the patient meets it.\",\n    [0, 1, 2, 3],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 749,
+    "prompt_eval_duration": 542458000,
+    "total_duration": 5177967100
+  },
+  "request_id": "sigir-201421__NCT01520155__exc"
+}

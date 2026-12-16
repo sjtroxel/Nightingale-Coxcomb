@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 8312000,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "988080dba7aa640cd31c6395e46cb6379b890db49f4b1eb9424c2a334b5351df",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 11.115598614996998,
+    "started_utc": "2026-12-16T19:37:04Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:37:15.1411458Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 388,
+    "eval_duration": 10630970000,
+    "load_duration": 8312000,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion states the first diagnosis causing hospitalization is not acute exacerbation of COPD. The patient note mentions symptoms of cough, shortness of breath, productive cough, purulent sputum, and difficulty breathing requiring home oxygen, along with a chest x-ray showing hyperinflation. These findings are consistent with acute exacerbation of COPD. There is no evidence suggesting the diagnosis is something else.\",\n        [0, 1, 3, 5, 6],\n        \"not excluded\"\n    ],\n    \"1\": [\n        \"The criterion states chest radiography shows congestive heart failure. The patient note mentions a chest x-ray showing hyperinflation with no consolidation. It does not explicitly mention signs of congestive heart failure such as cardiomegaly or pulmonary edema, but hyperinflation is typical for COPD. Without direct evidence of CHF, we assume it is not present.\",\n        [6],\n        \"not excluded\"\n    ],\n    \"2\": [\n        \"The criterion states chest CT shows lung cancer, active pulmonary tuberculosis, pulmonary thromboembolism, or interstitial lung diseases. The patient note only includes a chest x-ray, not a CT scan. There is no mention of these conditions in the note. Since there is no evidence of these conditions, we assume they are not present.\",\n        [],\n        \"not excluded\"\n    ],\n    \"3\": [\n        \"The criterion states serious cardiac failure, renal insufficiency, or hepatic dysfunction. The patient note mentions a history of hypothyroidism and diabetes but does not mention serious cardiac failure, renal insufficiency, or hepatic dysfunction. There is no direct evidence of these conditions.\",\n        [1],\n        \"not excluded\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 569,
+    "prompt_eval_count": 1001,
+    "prompt_eval_duration": 376476000,
+    "total_duration": 11105440100
+  },
+  "request_id": "sigir-201423__NCT02219360__exc"
+}

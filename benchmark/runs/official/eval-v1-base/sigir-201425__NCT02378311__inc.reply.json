@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11806400,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a850b102c54b023c53492aacd644d49acf73be72a002e1e6d34dc24c135ba83c",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 8.490047707018675,
+    "started_utc": "2026-12-16T19:38:48Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:38:57.0522323Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 286,
+    "eval_duration": 7843773000,
+    "load_duration": 11806400,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The patient is an 8-year-old boy, which falls within the age range of 0-15 years inclusive. The patient note explicitly states the patient's age and gender.\",\n        [0],\n        \"included\"\n    ],\n    \"1\": [\n        \"The patient was transferred to the emergency department and presented with symptoms like drowsiness, vomiting, and altered consciousness, indicating he is presenting for assessment or treatment. The patient note mentions his transfer to the emergency department and clinical findings upon arrival.\",\n        [3, 4, 5],\n        \"included\"\n    ],\n    \"2\": [\n        \"The patient sustained a fall from his bike resulting in drowsiness, vomiting, asymmetrical pupils, and impaired movement, which are signs of injury. The Glasgow Coma Scale (GCS) was 6/15, indicating significant injury. The patient note describes the mechanism of injury and clinical signs of trauma.\",\n        [0, 2, 5],\n        \"included\"\n    ],\n    \"3\": [\n        \"The patient fell from his bike, which is a non-motorized vehicle. The patient note explicitly states the patient fell from his bike.\",\n        [0],\n        \"included\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 454,
+    "prompt_eval_count": 1224,
+    "prompt_eval_duration": 535657000,
+    "total_duration": 8483719500
+  },
+  "request_id": "sigir-201425__NCT02378311__inc"
+}

@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11910900,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7ae475db5ca08885e6dc7c43ac5f39b80960051d99451cb33dc84d1e12dd9843",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 3.9100850249815267,
+    "started_utc": "2026-12-16T19:37:21Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:37:25.385897Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 127,
+    "eval_duration": 3435388000,
+    "load_duration": 11910900,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The exclusion criterion specifies a secondary admission (transfer) occurring more than 24 hours after the injury. The patient note states the patient fell off his bike a week earlier (7 days) and presented to the ER with pain since that day. This implies the patient was admitted to the ER immediately after the injury or within a very short timeframe, not as a secondary transfer after 24 hours. Therefore, the premise of the criterion (secondary admission >24h post-injury) is not met.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 399,
+    "prompt_eval_count": 804,
+    "prompt_eval_duration": 373635000,
+    "total_duration": 3904124300
+  },
+  "request_id": "sigir-201424__NCT01771861__exc"
+}

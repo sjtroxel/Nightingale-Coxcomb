@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 17391900,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "39a84a5d3a71e77745b74552e464d870974456946be838dbffb6ba6ada2cb223",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 16.766496738011483,
+    "started_utc": "2026-12-16T20:04:32Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T20:04:49.5991955Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 579,
+    "eval_duration": 16003478000,
+    "load_duration": 17391900,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\"The patient note does not mention any history of concurrent erosive or ulcerative esophagitis. Given the context of vomiting with 'coffee ground' appearance and hemodynamic instability, the primary concern is upper GI bleeding, but there is no specific mention of esophagitis. It is possible that a good patient note might miss this detail if it was not the primary focus of the initial assessment, but without direct evidence, we cannot confirm its presence.\", [], \"not enough information\"],\n    \"1\": [\"The patient note does not mention any history of pyloric stenosis. There is no direct evidence to suggest the presence or absence of this condition.\", [], \"not enough information\"],\n    \"2\": [\"The patient note does not mention any history of gastric or duodenal surgery other than oversewing of a perforation. There is no direct evidence to suggest the presence or absence of this condition.\", [], \"not enough information\"],\n    \"3\": [\"The patient note does not mention any history of thrombocytopenia. There is no direct evidence to suggest the presence or absence of this condition.\", [], \"not enough information\"],\n    \"4\": [\"The patient note does not mention any history of renal failure or estimated creatinine clearance less than 10 ml/min. There is no direct evidence to suggest the presence or absence of this condition.\", [], \"not enough information\"],\n    \"5\": [\"The patient note does not mention any history of active cancer. There is no direct evidence to suggest the presence or absence of this condition.\", [], \"not enough information\"],\n    \"6\": [\"The patient note does not mention any known allergy to aspirin, famotidine, or pantoprazole. There is no direct evidence to suggest the presence or absence of this condition.\", [], \"not enough information\"],\n    \"7\": [\"The patient note does not mention the patient's pregnancy status, lactation status, child-bearing potential, or use of contraception. There is no direct evidence to suggest the presence or absence of this condition.\", [], \"not enough information\"],\n    \"8\": [\"The patient note does not mention any psychosomatic disorder. There is no direct evidence to suggest the presence or absence of this condition.\", [], \"not enough information\"],\n    \"9\": [\"The patient note does not mention any planned co-prescription of nonsteroidal anti-inflammatory drugs, corticosteroids, or anticoagulants. There is no direct evidence to suggest the presence or absence of this condition.\", [], \"not enough information\"],\n    \"10\": [\"The patient note does not mention any disorders that might modify the absorption of study drugs. There is no direct evidence to suggest the presence or absence of this condition.\", [], \"not enough information\"]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 372,
+    "prompt_eval_count": 951,
+    "prompt_eval_duration": 533489000,
+    "total_duration": 16739468700
+  },
+  "request_id": "sigir-20151__NCT00843063__exc"
+}

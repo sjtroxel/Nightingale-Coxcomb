@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9102400,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b01bc1e61547ec531998ea6f1dbebdcdbe7bf343f3c6900922cfc2b8e2f514ea",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 17.767308577982476,
+    "started_utc": "2026-12-16T19:21:29Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:21:47.38478Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 909,
+    "eval_duration": 17199126000,
+    "load_duration": 9102400,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion requires a diagnosis of Shock, ARDS, or both. The patient note describes symptoms consistent with shock (tachycardia, hypotension) but does not explicitly state a diagnosis of Shock or ARDS. There is no direct evidence of the diagnosis in the note.\",\n        [0, 2, 3],\n        \"not enough information\"\n    ],\n    \"1\": [\n        \"This criterion defines Shock based on specific criteria including heart rate, respiratory rate, blood pressure, vasopressor use, and signs of hypoperfusion. The patient note mentions tachycardia (tachycardic) and hypotension (BP 80/60), but does not provide specific values for respiratory rate, PaCO2, vasopressor use, urine output, lactate levels, or Glasgow coma scale. Without these specific values, we cannot confirm if the patient meets the definition of Shock.\",\n        [0, 2, 3],\n        \"not enough information\"\n    ],\n    \"2\": [\n        \"The criterion specifies a heart rate of at least 90/min. The patient note states the patient is 'tachycardic', but does not provide the exact heart rate value. We cannot determine if the heart rate is ≥90/min based on the term 'tachycardic' alone without a specific number.\",\n        [0, 2],\n        \"not enough information\"\n    ],\n    \"3\": [\n        \"The criterion specifies a respiratory rate of at least 20/min or other conditions. The patient note states the patient is 'tachypneic', but does not provide the exact respiratory rate value. We cannot determine if the respiratory rate is ≥20/min based on the term 'tachypneic' alone without a specific number.\",\n        [0, 2],\n        \"not enough information\"\n    ],\n    \"4\": [\n        \"The criterion requires the use of vasopressors to maintain a systolic blood pressure of at least 90mmHg. The patient note states the blood pressure is 80/60, which is below 90mmHg, and there is no mention of vasopressor use. The patient does not meet this criterion.\",\n        [0, 3],\n        \"not included\"\n    ],\n    \"5\": [\n        \"The criterion requires at least one sign of hypoperfusion (e.g., low urine output, neurologic dysfunction, high lactate). The patient note does not provide information on urine output, neurologic status, or lactate levels. We cannot determine if the patient meets this criterion.\",\n        [0, 2],\n        \"not enough information\"\n    ],\n    \"6\": [\n        \"This criterion defines ARDS based on specific criteria including PaO2/FIO2 ratio, chest radiograph findings, and requirement for positive pressure ventilation. The patient note does not provide information on PaO2/FIO2, chest radiograph findings, or the use of positive pressure ventilation. We cannot determine if the patient meets this criterion.\",\n        [0, 2],\n        \"not enough information\"\n    ],\n    \"7\": [\n        \"The criterion specifies a PaO2/FIO2 ratio of 200mmHg or lower. The patient note does not provide information on PaO2 or FIO2 values. We cannot determine if the patient meets this criterion.\",\n        [0, 2],\n        \"not enough information\"\n    ],\n    \"8\": [\n        \"The criterion requires bilateral pulmonary infiltrates or chest radiograph consistent with edema. The patient note does not provide information on chest radiograph findings. We cannot determine if the patient meets this criterion.\",\n        [0, 2],\n        \"not enough information\"\n    ],\n    \"9\": [\n        \"The criterion requires no clinical evidence of left atrial hypertension and requirement for positive pressure ventilation. The patient note does not provide information on left atrial hypertension or the use of positive pressure ventilation. We cannot determine if the patient meets this criterion.\",\n        [0, 2],\n        \"not enough information\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1062,
+    "prompt_eval_duration": 482559000,
+    "total_duration": 17757951300
+  },
+  "request_id": "sigir-201411__NCT01526382__inc"
+}

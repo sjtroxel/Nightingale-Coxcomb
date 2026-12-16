@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 22859800,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9c2d7065cf90b8ce38367ad8231f46da29b595aac62f4c8668dbafa9c1a164fa",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 9.448172309988877,
+    "started_utc": "2026-12-16T20:15:50Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T20:15:59.8210408Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 321,
+    "eval_duration": 8780351000,
+    "load_duration": 22859800,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The criterion specifies an age range of 21 to 65. The patient note states the patient is a 46-year-old woman. There is direct evidence that the patient meets this criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion specifies a BMI range of 25 to 45. The patient note mentions a 20 lb weight loss over 9 months but does not provide the patient's initial weight, height, or current BMI. While the patient has lost weight, we cannot determine if her BMI falls within the required range without specific measurements. It is possible a patient note might omit BMI if it's not immediately relevant to the presenting symptoms (weight loss, sweating, etc.), but for a weight loss trial, BMI is crucial. Since the information is missing and not inferable from the text, we cannot confirm eligibility.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion specifies sleeping 7 hours or less most nights. The patient note mentions insomnia as a symptom but does not quantify the duration of sleep. Insomnia is a symptom, but it does not definitively prove the patient sleeps 7 hours or less 'most nights' without further data. It is possible a patient note focusing on other symptoms might omit specific sleep duration details, making this information potentially missing.\",\n    [],\n    \"not enough information\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 449,
+    "prompt_eval_count": 749,
+    "prompt_eval_duration": 376539000,
+    "total_duration": 9438378300
+  },
+  "request_id": "sigir-20156__NCT01717352__inc"
+}

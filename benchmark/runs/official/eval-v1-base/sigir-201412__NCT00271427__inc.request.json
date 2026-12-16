@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 25-year-old woman presents to the clinic complaining of prolonged fatigue.\n1. She denies difficulty sleeping and sleeps an average of 8 hours a night.\n2. She also notes hair loss, a change in her voice and weight gain during the previous 6 months.\n3. She complains of cold intolerance.\n4. On examination she has a prominent, soft, uniform anterior cervical mass at the midline.\n5. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Selenium Treatment in Autoimmune Thyroiditis (AIT)\nTarget diseases: Autoimmune Thyroiditis, Hashimotos Thyroiditis\nInterventions: L-Selenomethionine\nSummary: Selenium suppresses autoimmune destruction of thyrocytes and decreases titers of serum TPOAb in AIT patients. Older 4 clinical trials approved the efficacy of the daily dose of 200micg. It's believed that Se saturates the deficient stores of GPX so GPX saves the thyrocytes against to oxidative stresses. Although less than 70 micg/d is sufficient to maximize GPX activity, none of the authors tested the doses less than 200 micg/d. Our hypothesis was that If 100 micg/d can not suppress the TPOAb titers,it means autoimmune destruction can not be blocked by saturation of deficient stores of GPX solely and the mechanism of action requires more than repletion of deficient stores. It's important not only to estimate the optimal dose but to understand the mechanism of action. High dose therapy may also suppress TPOAb levels in Se-non-deficient AIT patients, if it is so, Se therapy may becomes the solely treatment modality which can suppress the autoimmunity in more than 400 million AIT patients. Because there've been no way to suppress autoimmune war and replacement of LT4 had been the only treatment modality for palliation. An other independent part of the study is to test the effect of Se in adolescent AIT patients.\nInclusion criteria:\n 0. Clinically approved AIT patients who do not use any medication other than LT4 to keep TSH in the lower half of normal range.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-4b-base",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "1ac9c6392a71c4af06d933a23aa76dc60fd4fcc8b62b333daf3a5328e5c5ca93",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT00271427",
+  "patient_id": "sigir-201412",
+  "request_id": "sigir-201412__NCT00271427__inc"
+}

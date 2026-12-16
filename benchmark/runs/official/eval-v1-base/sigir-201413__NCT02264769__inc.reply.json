@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9339900,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "73f2ebc5d21caa59659e242db816b8ce1c4e73bad80b98a628eddcf964a9c42c",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 7.144217147986637,
+    "started_utc": "2026-12-16T19:22:39Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:22:46.9218006Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 331,
+    "eval_duration": 6734783000,
+    "load_duration": 9339900,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion requires an elective cesarean delivery under spinal anesthesia. The patient note mentions she gave birth 3 weeks ago and presents with shortness of breath, but does not specify the mode of delivery (vaginal vs. cesarean) or the type of anesthesia used. It is possible a good patient note would miss the specific anesthesia type if it's not the primary focus of the admission reason, but the mode of delivery is a key historical fact. Since the note does not confirm an elective cesarean delivery occurred, we cannot assume it did.\",\n        [],\n        \"not enough information\"\n    ],\n    \"1\": [\n        \"The criterion requires written informed consent. The patient note explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This is direct evidence.\",\n        [6],\n        \"included\"\n    ],\n    \"2\": [\n        \"The criterion requires a term pregnancy. The patient note states she gave birth to a healthy child 3 weeks before and had 2 natural abortions. However, the gestational age of the previous birth is not specified. It is possible a good patient note would omit the exact gestational age if it is not immediately relevant to the current presentation (shortness of breath), but for inclusion criteria, it is a critical fact. Without explicit mention of 'term' or gestational age >= 37 weeks, we cannot confirm this.\",\n        [],\n        \"not enough information\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 455,
+    "prompt_eval_count": 944,
+    "prompt_eval_duration": 319969000,
+    "total_duration": 7132550300
+  },
+  "request_id": "sigir-201413__NCT02264769__inc"
+}

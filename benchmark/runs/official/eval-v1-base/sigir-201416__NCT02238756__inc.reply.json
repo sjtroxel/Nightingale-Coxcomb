@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11360600,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ca669fb3beb8dcf0d949662d852ba13ac75b62d607b6703f4e59fcbed75210de",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 9.08618682899396,
+    "started_utc": "2026-12-16T19:26:15Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:26:24.9098076Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 314,
+    "eval_duration": 8613284000,
+    "load_duration": 11360600,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The patient note states that the patient will provide informed consent and comply with the trial protocol without any practical issues. This directly addresses the criterion of being compliant with protocol procedures and available for follow-up.\",\n        [4],\n        \"included\"\n    ],\n    \"1\": [\n        \"The patient note mentions slight tremors and almost imperceptible spasticity on physical exam, which are described as unremarkable except for these findings. However, the note does not provide laboratory results or explicitly state if they are clinically significant. The presence of tremors and spasticity might be considered clinically significant depending on the context, but the note lacks definitive information on the overall clinical significance of these findings in relation to the trial's criteria.\",\n        [1],\n        \"not enough information\"\n    ],\n    \"2\": [\n        \"The patient note does not provide the patient's height, weight, or Body Mass Index (BMI). Without this information, it is impossible to determine if the patient meets the BMI criterion of ≥ 18.0 and ≤ 32.0 kg/m2.\",\n        [],\n        \"not enough information\"\n    ],\n    \"3\": [\n        \"The patient note does not mention the patient's reproductive status, contraceptive methods, or plans regarding sperm donation. This information is crucial for determining eligibility for this criterion.\",\n        [],\n        \"not enough information\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 455,
+    "prompt_eval_count": 853,
+    "prompt_eval_duration": 351165000,
+    "total_duration": 9104903100
+  },
+  "request_id": "sigir-201416__NCT02238756__inc"
+}

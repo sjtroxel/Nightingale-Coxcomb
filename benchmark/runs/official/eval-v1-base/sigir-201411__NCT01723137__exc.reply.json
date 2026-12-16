@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 19273900,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8cc9727e7fa807cbaf560871102760e282ddb19f012633d2d1a095bc6f5811ff",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 7.137609816010809,
+    "started_utc": "2026-12-16T19:21:47Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:21:54.6020494Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 357,
+    "eval_duration": 6724555000,
+    "load_duration": 19273900,
+    "message": {
+      "content": "```json\n{\n  \"0\": [\n    \"The criterion specifies patients less than 18 years of age. The patient note states the patient is a 40-year-old woman. Since 40 is greater than 18, the patient does not meet the premise of this exclusion criterion.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The criterion specifies a decreased level of consciousness. The patient note describes the patient as 'pale and in moderate discomfort, as well as tachypneic and tachycardic' but does not mention any altered mental status or decreased consciousness. There is no direct evidence of decreased consciousness, and based on the provided information, it is reasonable to assume the patient has a normal level of consciousness.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion specifies an inability to answer questions. The patient note states 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' Providing informed consent implies the ability to understand and communicate, which contradicts the criterion of being unable to answer questions. Therefore, the patient does not meet this exclusion criterion.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion specifies being a prisoner. The patient note describes the patient as presenting to the ER with excruciating pain and provides no information suggesting she is a prisoner. There is no direct evidence of imprisonment, and based on the context of a standard ER presentation, it is reasonable to assume she is not a prisoner.\",\n    [],\n    \"not excluded\"\n  ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 302,
+    "prompt_eval_count": 867,
+    "prompt_eval_duration": 302128000,
+    "total_duration": 7114760000
+  },
+  "request_id": "sigir-201411__NCT01723137__exc"
+}

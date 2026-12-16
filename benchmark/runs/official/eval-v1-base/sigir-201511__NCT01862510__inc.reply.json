@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 8173000,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d98a7e1d56f69cc222b016b0547e076b8b8965db0061d2de65ce6e45aee610a4",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 3.837868652015459,
+    "started_utc": "2026-12-16T19:56:15Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:56:19.1107065Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 115,
+    "eval_duration": 3141524000,
+    "load_duration": 8173000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a diagnosis of hypothyroidism requiring thyroid replacement therapy. The patient note describes symptoms consistent with hypothyroidism (fatigue, cold sensitivity, dry skin, delayed reflexes) but does not explicitly state a diagnosis of hypothyroidism or the use of thyroid replacement therapy (levothyroxine). While the symptoms strongly suggest the condition, the specific medical fact of the diagnosis and treatment is missing from the text.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 241,
+    "prompt_eval_count": 748,
+    "prompt_eval_duration": 474775000,
+    "total_duration": 3813960500
+  },
+  "request_id": "sigir-201511__NCT01862510__inc"
+}

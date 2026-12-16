@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9309000,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "33016627d9a8723da1be5e038df4e8807c03f81e0a6580c22798db97bd5e0942",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 4.2976736620184965,
+    "started_utc": "2026-12-16T19:42:35Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:42:40.1298004Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 151,
+    "eval_duration": 3980228000,
+    "load_duration": 9309000,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion requires signed informed consent. The patient note explicitly states in sentence 6 that the patient will provide informed consent and comply with the protocol. There is no reason to assume this information would be missing from a good note given its explicit mention.\",\n        [6],\n        \"included\"\n    ],\n    \"1\": [\n        \"The criterion requires the patient to have cough or shortness of breath. The patient note mentions in sentence 0 that the patient presents with cough and dyspnea (shortness of breath). This is direct evidence that the patient meets this criterion.\",\n        [0],\n        \"included\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 470,
+    "prompt_eval_count": 765,
+    "prompt_eval_duration": 224308000,
+    "total_duration": 4292939600
+  },
+  "request_id": "sigir-20142__NCT00711399__inc"
+}

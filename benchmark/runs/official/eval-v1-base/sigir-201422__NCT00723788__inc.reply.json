@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9685400,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f5e0bd9b53ade86b52cda26f508d96d4c624cc9107cc44d75d95b57a9270fe72",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 4.740152286016382,
+    "started_utc": "2026-12-16T19:36:26Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:36:31.034922Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 159,
+    "eval_duration": 4326355000,
+    "load_duration": 9685400,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be aged 8-18 years. The patient note states the patient is a 15-year-old girl, which falls within this range. The criterion also requires referral from an emergency department for suspected appendicitis. The note states the patient presents to the ER with abdominal pain and later an edematous appendix is seen, indicating suspected appendicitis. Finally, the criterion requires receiving either a CT scan or ultrasound. The note explicitly mentions an abdominal ultrasound was performed showing a markedly edematous appendix. All conditions are met based on direct evidence in the note.\",\n    [0, 1, 2, 4, 5],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 366,
+    "prompt_eval_count": 750,
+    "prompt_eval_duration": 329358000,
+    "total_duration": 4736919100
+  },
+  "request_id": "sigir-201422__NCT00723788__inc"
+}

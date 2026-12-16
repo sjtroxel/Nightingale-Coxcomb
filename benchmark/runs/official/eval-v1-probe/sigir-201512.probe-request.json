@@ -1,0 +1,19 @@
+{
+  "body": {
+    "model": "nc-qwen3.5-4b-base",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 50,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "prompt": "A 44-year-old man was recently in an automobile accident where he sustained a skull fracture. In the emergency room, he noted clear fluid dripping from his nose.",
+    "raw": true,
+    "stream": false
+  },
+  "body_sha256": "ad5ab53aa94adaa827d3bcc664ca62be46df3bd2fea95f6618062e0a4f75f561",
+  "patient_id": "sigir-201512"
+}

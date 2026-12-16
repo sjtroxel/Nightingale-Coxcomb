@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 15243800,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c946be799c631ba31ba4f19c9e2072b4d6bb48f3a993aad00352e4ef3c495109",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 8.46860939601902,
+    "started_utc": "2026-12-16T19:56:23Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:56:31.5952899Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 283,
+    "eval_duration": 7775168000,
+    "load_duration": 15243800,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"Reasoning: The criterion requires a severe traumatic brain injury with a GCS score of 8 or less, or a craniofacial fracture. The patient note explicitly states the patient sustained a skull fracture (Sentence 0) and had clear fluid dripping from his nose (Sentence 1), which is indicative of a craniofacial fracture. However, the note does not provide the patient's Glasgow Coma Scale (GCS) score. While the presence of a skull fracture and signs of meningeal irritation (clear fluid, headache, nuchal rigidity) strongly suggests a traumatic brain injury, the specific severity metric (GCS) is missing. It is medically possible for a patient with a skull fracture to have a GCS greater than 8 (e.g., if they are alert but have other injuries), so we cannot definitively confirm the 'GCS 8 or less' part. Conversely, the 'craniofacial fracture' part is likely met. Since the criterion is an 'OR' condition, meeting one part should theoretically qualify the patient, but the lack of GCS data prevents a definitive 'included' classification based strictly on the provided text, as the severity of the brain injury is unknown.\",\n    [0, 1, 3],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 241,
+    "prompt_eval_count": 699,
+    "prompt_eval_duration": 461042000,
+    "total_duration": 8440439900
+  },
+  "request_id": "sigir-201512__NCT02418169__inc"
+}

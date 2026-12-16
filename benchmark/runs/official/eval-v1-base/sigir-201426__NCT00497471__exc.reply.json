@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 8096100,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6a54d52e4af9fe9392b08561626630e4768b2a783476c35d36742d78e1d03ae9",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 19.22608796300483,
+    "started_utc": "2026-12-16T19:39:31Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T19:39:50.835411Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 686,
+    "eval_duration": 18830370000,
+    "load_duration": 8096100,
+    "message": {
+      "content": "{\n  \"0\": [\"The criterion specifies 'severe congenital malformation'. The patient note describes a group of 14 humanitarian service workers preparing a trip to the Amazon Rainforest. There is no mention of any congenital malformation in the patient note. Since the note does not mention such a condition, and the absence of such information in a medical note typically implies the condition is not present, we assume the patient does not meet this criterion.\", []], \"1\": [\"The criterion specifies 'Twins'. The patient note states 'A group of 14 humanitarian service workers' and later refers to 'three of the women'. It does not explicitly state that any of these individuals are twins. However, the context of the note (adult workers on a trip) contradicts the trial's target population (infants 2-12 months). The criterion itself ('Twins') is a specific exclusion for infants. Without explicit mention of twins in the note, and given the note describes adults, we cannot confirm the patient is a twin. Assuming the absence of evidence for 'twins' means the criterion is not met.\", []], \"2\": [\"The criterion specifies 'Birth weight < 1,5 kg'. The patient note describes 'humanitarian service workers' and 'women', implying adults. The trial targets infants. There is no information about birth weight in the note. Since the patient appears to be an adult based on the description, the criterion regarding birth weight is not applicable to them.\", []], \"3\": [\"The criterion specifies 'Clinical signs of cerebral asphyxia'. The patient note mentions 'humanitarian service workers' and 'women' traveling to the Amazon. There is no mention of cerebral asphyxia. In the absence of evidence for this condition, we assume the patient does not have it.\", []], \"4\": [\"The criterion specifies 'Clinical signs of neonatal or congenital infection'. The patient note mentions 'up-to-date vaccine certificates' but does not mention any active infections. There is no direct evidence of neonatal or congenital infection. Assuming the absence of such information means the patient does not have it.\", []], \"5\": [\"The criterion specifies 'Mother unreliable (deaf, mentally handicapped)'. The patient note mentions 'three of the women' but does not describe their mental state or hearing ability. However, the trial targets infants, and the note describes adult workers. If the 'patient' in the note refers to the infants (which is unlikely given the text), we lack info. If the 'patient' refers to the workers, the criterion about the 'Mother' is not applicable to the workers themselves. Given the ambiguity and lack of info on the mother's status, we must be cautious. However, usually, if the note doesn't say the mother is unreliable, we assume she is reliable. But strictly, the note doesn't mention a mother. Let's assume the 'patient' in the note is the subject of the trial. The trial is for infants. The note describes adults. This is a mismatch. If we treat the note as describing the potential subjects (infants), we have no info on their mothers. If we treat the note as describing the workers, the criterion is not applicable. Let's assume the criterion is not applicable because the note describes adults, not infants with mothers.\", []]}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 471,
+    "prompt_eval_count": 808,
+    "prompt_eval_duration": 296757000,
+    "total_duration": 19219415800
+  },
+  "request_id": "sigir-201426__NCT00497471__exc"
+}

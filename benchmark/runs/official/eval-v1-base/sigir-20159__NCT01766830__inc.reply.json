@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 27323400,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "759660f160db75df651a339d5b4d8dc441e59f3b912a06e9a9ddf707df59e458",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 8.647931426996365,
+    "started_utc": "2026-12-16T20:18:18Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T20:18:27.5617744Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 258,
+    "eval_duration": 7157747000,
+    "load_duration": 27323400,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The criterion requires a fever lasting at least 1 week. The patient note states the patient was seen 2 weeks ago for low-grade fever, but does not explicitly state the duration of the current fever or confirm if it has persisted for ≥ 1 week. However, the context of 'persistent fever' in the study summary and the history of fever 2 weeks ago suggests the fever is ongoing. If the criterion is true (fever ≥ 1 week), is it possible a good note would miss this? No, because the note mentions the fever started 2 weeks ago. Therefore, we can infer the patient meets this criterion.\",\n        [1],\n        \"included\"\n    ],\n    \"1\": [\n        \"The criterion requires the patient to be ≥ 5 years old. The patient note explicitly states the patient is a 10-year-old child. If the criterion is true (age ≥ 5), is it possible a good note would miss this? No, because age is a fundamental demographic fact usually recorded in the first sentence. Therefore, we can infer the patient meets this criterion.\",\n        [0],\n        \"included\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 468,
+    "prompt_eval_count": 1274,
+    "prompt_eval_duration": 746433000,
+    "total_duration": 8576326100
+  },
+  "request_id": "sigir-20159__NCT01766830__inc"
+}

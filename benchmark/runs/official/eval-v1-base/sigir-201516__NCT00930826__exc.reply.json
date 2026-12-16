@@ -1,0 +1,57 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-4b-base",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "ea76a849003d5ac24f73b2a63a5ab570c8164d8a",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 36977400,
+      "model_digest": "2270a565fa0dc1321c0672e3975a9a07d66ab645c4222a65b903a91f3466dce1",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.2.5",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "fae66b524f6ab79ada4f799160f2291657837017c5cd1a76240ae571d56770fe",
+    "requested_model": "nc-qwen3.5-4b-base",
+    "seconds": 3.6432946209970396,
+    "started_utc": "2026-12-16T20:02:33Z"
+  },
+  "reply": {
+    "created_at": "2026-12-16T20:02:36.888311Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 98,
+    "eval_duration": 2690406000,
+    "load_duration": 36977400,
+    "message": {
+      "content": "```json\n{\n    \"0\": [\n        \"The exclusion criterion is 'Steroid inhalation or ingestion'. The patient note does not mention any history of steroid use, inhalation, or ingestion. Given that this is a specific medical history detail, if it were true, it would likely be mentioned in the patient note. Therefore, we can assume the patient does not meet this criterion.\",\n        [],\n        \"not excluded\"\n    ]\n}\n```",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-base",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 747,
+    "prompt_eval_duration": 742277000,
+    "total_duration": 3605360300
+  },
+  "request_id": "sigir-201516__NCT00930826__exc"
+}
