@@ -2,7 +2,38 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-16 ~5:00 PM (PHASE 3 CLOSED; HIS CLOSE COMMIT NEXT)
+## START HERE — where things stand, 2026-12-17 ~9:15 AM (STEP 2 BUILT AND REVIEWED; DRAWS AND STAGE 1 WRITTEN; HIS C2 NEXT)
+
+> **Step 2's code is built** (Sonnet) **and reviewed** (Opus): no defect in the laptop code; three fixes at review
+> (his yes), all in files stage 1 hashes: `train.py` checks that the trainer's collator keeps the completion-only
+> labels before the first step; `pod.sh warm` loads the teacher before every timed run (the rule's wording says so);
+> `train.py` records which modules the adapter reaches. **His call: the guide's seven LoRA names kept** (every
+> layer's feed-forward block, 8 of 32 layers' attention). Record: Part 1 IMPLEMENTATION doc §16b. **Step 3's writes
+> are done and ride in C2:** the held-out slice (seed 20261202), both orderings (training 26,538 calls, 773 KB, whole;
+> validation 4,336), `addendum-1.toml`; `arm5 draws --check` equal. `make check` green. **Nothing sent, rented or
+> downloaded.** **Next, in order:** his read of `benchmark/arm5/addendum-1.toml`; **his C2** (step 0's docs, step 1's
+> `checks.md`, step 2's code, the draws, stage 1); `lock-arm5 --stage 1 --write` (Opus); **his C3, the lock alone,
+> pushed, CI green: the last commit before any teacher call**; then his RunPod console items (§9.1) and the terminate
+> test. **Calendar:** about five days ahead; Part 1 could close around 12/20-12/23.
+
+## 2026-12-17 ~8:15 AM — Part 1 approved; step 2's prompt next (the START HERE block as it stood)
+
+> **Phase 3 fully closed:** his close commit `01d4e15` pushed, CI green (run 49924911008), so its DoD 8 is met (the
+> Phase 3 doc still says "pending CI"; recorded here). **The 12/17 halfway re-plan:** nothing slipped, so no lever
+> is pulled; the one item parked for it, the three-story cut line, is answered by the calendar: **no cut, four
+> stories** as the Phase 5 scope doc plans (his call, 2026-12-17 ~7:35 AM; `planning/05` status line). Phase 5's
+> story drafting runs in Phase 4's waits (his, as recommended).
+> **Phase 4 Part 1's IMPLEMENTATION doc is APPROVED** (his, ~7:59 AM, D1-D6 all as recommended):
+> `docs/phases/phase-4-fine-tuned-arm-part-1-IMPLEMENTATION.md`. Step 0 done: the scope doc's amendment block,
+> deviations log entry 6 (`07` §10 made exact by a three-stage addendum), `planning/05` §5.1 and ROADMAP (**arm 5's rule
+> is applied as soon as Part 1's record is complete, no later than 1/04**). **Next:** (his C1 folded into C2, his call ~8:05 AM) step 1 (the free
+> checks: the teacher file's revision and SHA-256, the 27B's tokenizer against the 4B's, his RunPod console and SSH
+> key); then step 2's code by a fresh Sonnet session from `scratch/p4-s2-part1-code-prompt.md` (written ~8:35 AM), reviewed by a separate Opus, then his C2 (step 0's docs included). Found writing the doc: the
+> gate still refuses arm 5 (the Phase 2.5 amendment was doc-only; Part 2 builds it); nothing yet proves Unsloth's
+> merged save keeps the base arm's tensors (the zero-step check, D6). **Calendar:** about five days ahead; Part 1 could
+> close around 12/20-12/23.
+
+## 2026-12-16 ~5:00 PM — Phase 3 closed; his close commit next (the START HERE block as it stood)
 
 > **Phase 3 is closed** (v0.3.0; DoD 1-8 in `docs/phases/phase-3-official-runs-IMPLEMENTATION.md` §16e), pending his
 > close commit and its CI read. Every official run ran 2026-12-16 in one afternoon, none stopped, resubmitted or

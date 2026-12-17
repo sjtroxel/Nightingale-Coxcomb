@@ -8,6 +8,7 @@
 | ``pick-pilot`` | no | Draws the pilot's 5 calls (seeded); writes ``pilot.toml`` once (Phase 2.5) |
 | ``local --run ID [--pairs N]`` | no | The local backend over the skeleton's pair, or N seeded pairs |
 | ``local --run ID --settings PATH --calls bakeoff`` | no | The bake-off's calls, with per-run overrides |
+| ``local --calls arm5-training [--from K] [--first N] [--parallel P]`` | no | An arm-5 ordering |
 | ``bakeoff-summary --runs ID ... [--compare LIB EXPORTED]`` | no | Reads saved bake-off runs; sends nothing |
 | ``models-check`` | no (needs the key) | ``models.retrieve`` for the three Claude IDs, to evidence |
 | ``count-tokens`` | no (needs the key) | The free count of every test call per Claude model (§11) |
@@ -62,6 +63,7 @@ from pathlib import Path
 from typing import Any
 
 from nightingale_coxcomb import assemble, ledger
+from nightingale_coxcomb.arm5 import draws as arm5_draws
 from nightingale_coxcomb.instrument import memorization
 from nightingale_coxcomb.instrument import request_builder as rb
 from nightingale_coxcomb.instrument.request_body import anthropic_body, ollama_body
@@ -117,6 +119,12 @@ BAKEOFF_SETTINGS = Path("benchmark/settings/bakeoff.toml")
 # has more. A literal, so no run/ module names the test set's folder (tests/test_architecture.py, without
 # exception); tests/test_cli_bakeoff.py checks it equals the test set's record, so it cannot go stale.
 TEST_SET_LARGEST = 29
+# `local --calls`: the bake-off's list, or a committed ordering of Phase 4 (arm5/draws.py).
+ORDERINGS = {
+    "arm5-training": arm5_draws.ORDER_TRAINING,
+    "arm5-validation": arm5_draws.ORDER_VALIDATION,
+}
+CALL_LISTS = ("bakeoff", *ORDERINGS)
 
 
 class SetupError(Exception):
@@ -179,6 +187,19 @@ def draw_pairs(index: Sequence[Pair], count: int, seed: int = PAIR_SEED) -> list
         if position not in chosen:
             chosen.append(position)
     return [ordered[position] for position in chosen]
+
+
+def _slice(ids: Sequence[str], first: int | None, start: int | None) -> Sequence[str]:
+    """``--from start`` (1-based) then ``--first first``: the IDs a command sends."""
+    if start is not None:
+        if not 1 <= start <= len(ids):
+            raise SetupError(f"--from must be between 1 and {len(ids)}, not {start}")
+        ids = ids[start - 1 :]
+    if first is not None:
+        if not 1 <= first <= len(ids):
+            raise SetupError(f"--first must be between 1 and {len(ids)}, not {first}")
+        ids = ids[:first]
+    return ids
 
 
 def build_calls_for(pairs: Sequence[Pair]) -> list[rb.MatchingCall]:
@@ -312,7 +333,8 @@ class Runner:
             raise SetupError(
                 f"{self.settings_path} has no [skeleton] pair yet: `pick-pair` writes it (step 8)"
             )
-        return self.build_calls([(pair.patient_id, pair.nct_id)])
+        calls = self.build_calls([(pair.patient_id, pair.nct_id)])
+        return [call for call in calls if pair.kind is None or call.kind == pair.kind]
 
     def _client(self) -> backends.Client:
         """Ask for the key, hidden, and make the client. The key lives in this frame only."""
@@ -382,7 +404,9 @@ class Runner:
             )
         return EXIT_OK
 
-    def _bakeoff_calls(self, settings: Settings, first: int | None) -> list[rb.MatchingCall]:
+    def _bakeoff_calls(
+        self, settings: Settings, first: int | None, start: int | None = None
+    ) -> list[rb.MatchingCall]:
         """The bake-off's calls, built by the existing builder and put in the file's order."""
         chosen = settings.bakeoff
         if chosen is None:
@@ -390,20 +414,27 @@ class Runner:
                 f"{self.settings_path} has no [bakeoff]: `--calls bakeoff` needs the settings that "
                 "`pick-bakeoff` wrote (--settings benchmark/settings/bakeoff.toml)"
             )
-        ids = chosen.calls
-        if first is not None:
-            if not 1 <= first <= len(ids):
-                raise SetupError(f"--first must be between 1 and {len(ids)}, not {first}")
-            ids = ids[:first]
-        pairs: list[Pair] = []
+        return self._calls_for_ids(_slice(chosen.calls, first, start), "bake-off")
+
+    def _ordered_calls(
+        self, name: str, first: int | None, start: int | None
+    ) -> list[rb.MatchingCall]:
+        """A committed arm-5 ordering's calls (Phase 4 Part 1 IMPLEMENTATION doc §5), in its order."""
+        try:
+            ids = arm5_draws.read_ordering(self.root / ORDERINGS[name])
+        except arm5_draws.DrawError as error:
+            raise SetupError(str(error)) from error
+        return self._calls_for_ids(_slice(ids, first, start), name)
+
+    def _calls_for_ids(self, ids: Sequence[str], what: str) -> list[rb.MatchingCall]:
+        pairs: dict[Pair, None] = {}  # in first-seen order
         for request_id in ids:
             patient, nct, _ = request_id.split("__")
-            if (patient, nct) not in pairs:
-                pairs.append((patient, nct))
-        built = {call.request_id: call for call in self.build_calls(pairs)}
+            pairs[(patient, nct)] = None
+        built = {call.request_id: call for call in self.build_calls(list(pairs))}
         missing = [request_id for request_id in ids if request_id not in built]
         if missing:
-            raise SetupError(f"the builder did not make these bake-off calls: {missing}")
+            raise SetupError(f"the builder did not make these {what} calls: {missing[:5]}")
         return [built[request_id] for request_id in ids]
 
     def pick_pilot(self) -> int:
@@ -452,32 +483,53 @@ class Runner:
         think: bool = False,
         num_predict: int | None = None,
         presence_penalty: float | None = None,
+        start: int | None = None,
+        parallel: int | None = None,
     ) -> int:
         """The local backend. With no new argument it is what it was: the skeleton's pair, or ``pairs`` seeded
         pairs, under ``skeleton.toml``. ``settings`` names another file; ``calls="bakeoff"`` takes that file's
         ``[bakeoff]`` calls in its order (``first`` keeps the first N). ``model``, ``think``, ``num_predict``
         and ``presence_penalty`` override the file **before** the context is built, so ``run.json``'s pin and
         every reply's provenance carry the values actually sent.
+
+        Phase 4 Part 1 (IMPLEMENTATION doc §7): ``calls`` may also name a committed arm-5 ordering; ``start``
+        (``--from``) begins at the K-th call (1-based) and ``first`` then keeps N of them; ``parallel``
+        (``--parallel``) sends with that many workers by ``run_ollama_parallel``, which also records each
+        invocation's wall clock. Without it the sequential ``run_ollama`` runs, as before. A host that is not
+        this machine is refused before any call is built.
         """
-        if calls is not None and calls != "bakeoff":
-            raise SetupError(f"--calls takes `bakeoff`, not {calls!r}")
+        if calls is not None and calls not in CALL_LISTS:
+            raise SetupError(
+                f"--calls takes `bakeoff`, `arm5-training` or `arm5-validation`, not {calls!r}"
+            )
         if calls is not None and pairs is not None:
             raise SetupError("--pairs and --calls cannot be combined")
         if first is not None and calls is None:
             raise SetupError("--first keeps the first N of --calls bakeoff; it needs --calls")
+        if start is not None and calls is None:
+            raise SetupError("--from starts at the K-th of --calls; it needs --calls")
+        if parallel is not None and parallel < 1:
+            raise SetupError(f"--parallel must be at least 1, not {parallel}")
         loaded = self._settings(settings)
         loaded = self._overridden(loaded, model, think, num_predict, presence_penalty)
+        backends.require_loopback(loaded.ollama.host)
         directory = self._directory(run_id)
         ctx = self._context(directory, loaded)
-        if calls is not None:
-            run_calls = self._bakeoff_calls(loaded, first)
+        if calls == "bakeoff":
+            run_calls = self._bakeoff_calls(loaded, first, start)
+        elif calls is not None:
+            run_calls = self._ordered_calls(calls, first, start)
         elif pairs is None:
             run_calls = self._skeleton_calls(loaded)
         else:
             run_calls = self.build_calls(draw_pairs(self.pair_index(), pairs, PAIR_SEED))
         backends.check_calls(run_calls, ctx)
         directory.mkdir(parents=True, exist_ok=True)
-        summary = backends.run_ollama(self.http, run_calls, ctx)
+        summary = (
+            backends.run_ollama(self.http, run_calls, ctx)
+            if parallel is None
+            else backends.run_ollama_parallel(self.http, run_calls, ctx, parallel)
+        )
         self.say(
             f"local {run_id}: sent {summary.sent}, skipped {summary.skipped} (already saved), "
             f"no reply {summary.no_reply}"
@@ -1509,6 +1561,7 @@ def measure_ollama_command(
             f"cannot read the settings {settings_path or SETTINGS}: {error}"
         ) from error
     settings = Runner._overridden(settings, model, False, num_predict, None)
+    backends.require_loopback(settings.ollama.host)
     try:
         calls = all_trec_calls()
         proof = None
@@ -1644,9 +1697,21 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
         "--settings", type=Path, default=None, help="a settings file (default: the skeleton's)"
     )
     local.add_argument(
-        "--calls", default=None, help="`bakeoff`: the calls named in the settings' [bakeoff]"
+        "--calls",
+        default=None,
+        help="`bakeoff` (the settings' [bakeoff]), `arm5-training` or `arm5-validation`",
+    )
+    local.add_argument(
+        "--from",
+        type=int,
+        default=None,
+        dest="start",
+        help="start at the K-th of --calls (1-based)",
     )
     local.add_argument("--first", type=int, default=None, help="keep the first N of --calls")
+    local.add_argument(
+        "--parallel", type=int, default=None, help="send with P workers (and record the wall clock)"
+    )
     local.add_argument("--model", default=None, help="override the settings' model for this run")
     local.add_argument(
         "--think", action="store_true", help="override the settings' think: on for this run"
@@ -1804,6 +1869,8 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
                 think=args.think,
                 num_predict=args.num_predict,
                 presence_penalty=args.presence_penalty,
+                start=args.start,
+                parallel=args.parallel,
             )
         if args.command == "bakeoff-summary":
             return runner.bakeoff_summary(args.runs, args.compare)

@@ -13,6 +13,20 @@
 > to **Monday 2027-01-04**, and "Part 2 can start by 12/29" reads "by 01/05". Where this doc says 12/28, read
 > 2027-01-04 (`planning/05` §5.1).
 >
+> **Amended 2026-12-17 (his, the Part 1 IMPLEMENTATION doc `phase-4-fine-tuned-arm-part-1-IMPLEMENTATION.md`, D1-D6
+> as recommended, ~7:59 AM):** (1) **the rule is applied as soon as Part 1's record is complete, no later than Monday
+> 2027-01-04**, by the same five conditions; "Part 2 can start by 01/05" reads "Part 2's doc can be approved within a
+> day" (D1). (2) **The prerequisite "the lock and gate amended to accept the arm-5 addendum" was met in the Phase 2.5
+> doc only**; the gate still refuses `fine`. The gate's acceptance and the scoring assembly's reading of the teacher's
+> and arm 5's runs are Part 2's, before its first official call (finding 1). (3) **Delivers 3's sample "matching the mix
+> of trial-level relevance labels the test set's pairs hold" is superseded by `07` §10.1 as locked** (made exact
+> 2026-12-13): equal numbers of calls from each of TREC 2021's three labels (finding 2). (4) **The addendum is three
+> write-once, hashed stages** (before the teacher's first call; after the toy run; after the export), not one file
+> completed later (finding 4; deviations log entry 6). (5) **The teacher's file is a Q4_K_M GGUF at a pinned Hugging
+> Face revision, checked by SHA-256** (D2). (6) **Delivers 2's RunPod key is not made** unless a later step needs one:
+> the console and the pod's own key suffice (smaller choice 1). (7) The toy run also passes only with the **zero-step
+> identity check** (D6), and every pod carries a **dead-man timer** (D5).
+>
 > **The sixth scope doc of the series.** Phases 5-7 follow, one at a time, then the calendar check.
 
 ## What this phase is for

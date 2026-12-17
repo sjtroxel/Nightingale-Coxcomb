@@ -37,6 +37,9 @@
 - **Patched 2026-12-06 (his, the calendar check, `docs/phases/calendar-check.md`):** §5.1, the target moves to Sunday
   2027-01-17 with the full scope planned; a new six-week table; arm 5's rule moves to Monday 2027-01-04; Phase 1 goes
   before Phase 1.5; §8 item 2 re-decided. The calendar is a rough sketch, reported against each session.
+- **Patched 2026-12-17 (his, Phase 4 Part 1 IMPLEMENTATION doc D1):** §5.1 arm 5's rule is applied when Part 1's
+  record is complete, no later than Monday 2027-01-04. **The 12/17 halfway re-plan (his, the same morning):** nothing
+  slipped, no lever pulled; §5.3 item 2, the three-story cut, is not taken: four stories.
 - **Patched 2026-12-03 (publishability, before the public repo):** §5.1 one personal aside removed; §8 a quote of his reply
   removed (the decision stands).
 - **Read after:** `04-RISK-REGISTER`. **Read before:** `06-READER-DESIGN-AND-VOCABULARY`.
@@ -292,7 +295,10 @@ week, so they may themselves push Phase 1 into week 2; that is the first thing t
 launch need the last week's remaining time. Deciding on the 28th leaves enough time for either outcome.
 
 **The 12/28 rule** (*re-dated 2026-12-06 by the calendar check: it now runs on **Monday 2027-01-04**, and "by 12/29"
-reads "by 01/05"; the conditions are unchanged*) (*patched 2026-12-06, his, Phase 4 scope doc decision 2*; by then arms 1-4 are likely scored, so
+reads "by 01/05"; the conditions are unchanged*) (*patched 2026-12-17, his, Phase 4 Part 1 IMPLEMENTATION doc D1: **it is
+applied as soon as Part 1's record is complete, no later than Monday 2027-01-04**, by the same conditions; "by
+01/05" reads "Part 2's doc can be approved within a day". The rule reads no score, so its date was a deadline, not a
+start*) (*patched 2026-12-06, his, Phase 4 scope doc decision 2*; by then arms 1-4 are likely scored, so
 the decision reads no score): arm 5 is kept only if every one of these is true on Monday 12/28, each shown by a
 recorded fact: Phase 2's export worked; the toy run passed (an adapter exported by Phase 2's path loads in Ollama
 on the laptop and its reply to a TREC call parses); the teacher's timing run produced valid answers and the sample-size

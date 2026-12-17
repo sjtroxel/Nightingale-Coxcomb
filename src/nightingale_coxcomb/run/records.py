@@ -46,7 +46,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal, Self
 
-from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from nightingale_coxcomb import fetch
 from nightingale_coxcomb.instrument.parser import (
@@ -193,6 +193,8 @@ class SkeletonSettings(_Frozen):
     patient_id: str
     nct_id: str
     seed: int  # the seed the draw was made with, for the record
+    # Phase 4 Part 1: send only this half of the pair (the toy check's exclusion call); absent means both.
+    kind: Kind | None = None
 
     @model_validator(mode="after")
     def _named(self) -> Self:
@@ -529,6 +531,10 @@ class RunRecord(_Frozen):
     prompt_sha256: str
     inputs: dict[str, str]  # manifest file ID -> SHA-256
     created_utc: str
+    # Phase 4 Part 1 (IMPLEMENTATION doc §7.2): the workers of ``run_ollama_parallel``; None is the sequential
+    # runner, and is then left out of the file, so a sequential run writes the same ``run.json`` as before and
+    # every older pin loads as None.
+    parallel: int | None = Field(default=None, ge=1, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def _settings_match_the_backend(self) -> Self:
@@ -549,23 +555,54 @@ class RunRecord(_Frozen):
 
 RUN_FILE = "run.json"
 
-Record = RequestRecord | ReplyRecord | AttemptRecord | BatchRecord | CollectedRecord | RunRecord
+
+class InvocationRecord(_Frozen):
+    """``invocation-<n>.json``: one ``run_ollama_parallel`` command's wall clock, written once when it ends
+    (Phase 4 Part 1 IMPLEMENTATION doc §7.2). Under parallel load a reply's own ``seconds`` is not its compute
+    time, so the cost per valid answer is read from these."""
+
+    n: int
+    parallel: int
+    started_utc: str
+    ended_utc: str
+    seconds: float  # monotonic, from the first submission to the pool's drain and the identity read
+    sent: int
+    skipped: int
+    no_reply: int
+    ended_by: str | None  # the exception's type name if the command stopped on one
+
+    @property
+    def filename(self) -> str:
+        return f"invocation-{self.n}.json"
+
+
+Record = (
+    RequestRecord
+    | ReplyRecord
+    | AttemptRecord
+    | BatchRecord
+    | CollectedRecord
+    | RunRecord
+    | InvocationRecord
+)
 
 
 def run_differences(old: RunRecord, new: RunRecord) -> list[str]:
     """Each pinned field that differs, e.g. ``"settings.num_ctx: was 16384, now 8192"`` (not created_utc)."""
     before, after = old.model_dump(mode="json"), new.model_dump(mode="json")
     found: list[str] = []
-    for field in before:
+    # A field one record leaves out (``parallel``, None) is still compared.
+    for field in [*before, *(key for key in after if key not in before)]:
         if field == "created_utc":
             continue
-        if isinstance(before[field], dict):
+        if isinstance(before.get(field), dict):
             for key in sorted(set(before[field]) | set(after[field])):
                 was, now = before[field].get(key, "<absent>"), after[field].get(key, "<absent>")
                 if was != now:
                     found.append(f"{field}.{key}: was {was!r}, now {now!r}")
-        elif before[field] != after[field]:
-            found.append(f"{field}: was {before[field]!r}, now {after[field]!r}")
+        elif before.get(field) != after.get(field):
+            was, now = before.get(field, "<absent>"), after.get(field, "<absent>")
+            found.append(f"{field}: was {was!r}, now {now!r}")
     return found
 
 

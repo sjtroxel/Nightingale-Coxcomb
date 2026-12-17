@@ -38,6 +38,19 @@ RECORDS = (
     "benchmark/results/eval-v1-extras.json",
     "docs/phases/evidence/phase-3/record-checks.md",  # written read-only, once (2026-12-16)
     "docs/phases/evidence/phase-3/summary.md",  # the reveal's summary, written read-only, once
+    "benchmark/arm5/held-out-v1.toml",  # Phase 4's draws, written once and hashed (2026-12-17)
+    "benchmark/arm5/order-training-v1.txt",
+    "benchmark/arm5/order-validation-v1.txt",
+    "benchmark/arm5/addendum-1.toml",  # the arm-5 addendum's stages
+    "benchmark/arm5/addendum-2.toml",
+    "benchmark/arm5/addendum-3.toml",
+    "benchmark/lock-arm5-1.json",  # the stage locks
+    "benchmark/lock-arm5-1-2.json",
+    "benchmark/lock-arm5-2.json",
+    "docs/phases/evidence/phase-4/timing.json",
+    "docs/phases/evidence/phase-4/timing.md",
+    "docs/phases/evidence/phase-4/measurements.json",
+    "benchmark/runs/dev/arm5-timing-p4/invocation-1.json",  # the parallel runner's wall clock
 )
 NOT_A_RECORD = "docs/KNOWN-GAPS.md"
 

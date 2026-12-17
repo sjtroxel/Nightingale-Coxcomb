@@ -676,6 +676,49 @@ def test_the_label_reader_does_name_the_answer_columns() -> None:
     assert all(name in text for name in ANSWER_COLUMNS)
 
 
+# *Added 2026-12-17 (Phase 4 Part 1):* arm5/ is run code for the fine-tuned arm, TREC 2021 only. It may import
+# run/, instrument/, fetch, the ledger and the token counter; never anthropic, never the test set.
+ARM5_MAY_IMPORT = {"arm5", "run", "instrument", "testset", "fetch", "ledger"}
+
+
+def arm5_modules() -> list[Path]:
+    return [p for p in _modules() if p.relative_to(PACKAGE).as_posix().startswith("arm5/")]
+
+
+def arm5_testset_imports(source: str, package_parts: tuple[str, ...]) -> list[str]:
+    """Everything imported from the test set's package except its token counter."""
+    tokens = f"{TESTSET_PACKAGE}.tokens"
+    return [
+        name
+        for _, name in import_targets(source, package_parts)
+        if name.startswith(TESTSET_PACKAGE + ".")
+        and name != tokens
+        and not name.startswith(tokens + ".")
+    ]
+
+
+def test_the_arm5_testset_rule_has_teeth() -> None:
+    source = (
+        "from nightingale_coxcomb.testset import tokens\n"
+        "from nightingale_coxcomb.testset.tokens import render\n"
+        "from nightingale_coxcomb.testset import build\n"
+    )
+    parts = ("nightingale_coxcomb", "arm5")
+    assert arm5_testset_imports(source, parts) == ["nightingale_coxcomb.testset.build"]
+
+
+def test_arm5_follows_its_rules() -> None:
+    assert len(arm5_modules()) >= 8, "the scan must see arm5/"
+    for path in arm5_modules():
+        name = path.relative_to(PACKAGE).as_posix()
+        source = path.read_text(encoding="utf-8")
+        names = package_names(source, _package_parts(path))
+        assert not outside(names, ARM5_MAY_IMPORT), (name, outside(names, ARM5_MAY_IMPORT))
+        assert not arm5_testset_imports(source, _package_parts(path)), name
+        assert "anthropic" not in {n.split(".")[0] for _, n in imports(source)}, name
+        assert TESTSET_PATH not in source, name
+
+
 def test_the_check_catches_third_party_imports() -> None:
     """The checker has teeth: plain, dotted, from- and nested imports of a third-party module are caught."""
     source = (

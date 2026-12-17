@@ -77,3 +77,24 @@ Not a new deviation: the facts entries 2 and 4 said would be recorded, written a
 - **Run-code fixes during the runs: none.** No official run was stopped, resumed, resubmitted or retried; no attempt
   record exists.
 - **Effect on the runs:** none.
+
+## 6. 2026-12-17 — `07` §10 made exact by the arm-5 addendum
+
+- **What:** `07` §10.1 puts arm 5's settings in "a dated addendum ... hashed before the teacher's first call, and
+  completed with the exported model's digest before arm 5 is scored", and says "the addendum sets only the seed and the
+  total". Read literally, that leaves unset three things the run cannot go without, and it describes one file where the
+  scope doc's steps need three moments. Made exact, before any teacher call:
+  - **the addendum is three write-once stages**, each hashed into its own lock record naming the previous one's hash
+    (`benchmark/arm5/addendum-<n>.toml`, `benchmark/lock-arm5-<n>.json`): stage 1 before the teacher's first call (the
+    teacher's file and settings, the draws, the size rule, the training settings and stopping rule, the export path);
+    stage 2 after the toy run (only measurements on TREC calls, and the sample size the rule computes from them);
+    stage 3 after the export (the student's identity). No stage-1 value can change after it is hashed;
+  - **the stratified sample is the first N of a fixed ordering** (each label's calls shuffled by its own seed, then
+    interleaved round-robin), so which calls are answered is fixed before N exists;
+  - **the validation set is the first ceil(N / 10) calls** of the same ordering over the held-out slice's patients;
+  - **training runs at most 3 epochs**, the validation loss read after each, and **one training setting is tried**
+    (`07` §10.3 allows up to three).
+- **Why:** each of these would otherwise be chosen during Phase 4, after some of its runs were seen. Phase 4 Part 1
+  IMPLEMENTATION doc findings 3-4, D3 (a) and D4 (a); his decision 2026-12-17 ~7:59 AM.
+- **Effect on the runs:** none on arms 1-4, scored 2026-12-16 before it. Arm 5 and the teacher's reference score have
+  not run. No file `lock.json` hashes changes.

@@ -43,10 +43,13 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable, Collection, Mapping, Sequence
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -67,6 +70,7 @@ from nightingale_coxcomb.run.records import (
     BatchRecord,
     CollectedRecord,
     GitState,
+    InvocationRecord,
     ModelMismatch,
     NotAnAnswer,
     OllamaProvenance,
@@ -240,7 +244,12 @@ def _pin_run(ctx: Context, backend: Backend, calls: Sequence[MatchingCall]) -> N
     store.pin_run(ctx.directory, _run_record(ctx, backend, calls))
 
 
-def _run_record(ctx: Context, backend: Backend, calls: Sequence[MatchingCall]) -> RunRecord:
+def _run_record(
+    ctx: Context,
+    backend: Backend,
+    calls: Sequence[MatchingCall],
+    parallel: int | None = None,
+) -> RunRecord:
     prompts = sorted({(call.prompt_version, call.prompt_sha256) for call in calls})
     if len(prompts) != 1:
         raise ValueError(
@@ -254,6 +263,7 @@ def _run_record(ctx: Context, backend: Backend, calls: Sequence[MatchingCall]) -
         prompt_sha256=sha256,
         inputs=dict(ctx.inputs),
         created_utc=ctx.utc(),
+        parallel=parallel,
     )
 
 
@@ -1203,4 +1213,142 @@ def run_ollama(http: Http, calls: Sequence[MatchingCall], ctx: Context) -> Summa
         sent += 1
         no_reply += outcome == "no reply"
         _compare_identity(identity, read_identity(http, s.host, s.model), "during the run")
+    return Summary(sent, skipped, no_reply)
+
+
+# --- Ollama, several calls at once (Phase 4 Part 1) ---------------------------
+
+# The only hosts a local run may name: the teacher's pod is reached through `ssh -L`, never a public port
+# (Phase 4 Part 1 IMPLEMENTATION doc §7.3), so a mistyped public URL cannot send a patient note in the clear.
+LOOPBACK_HOSTS = ("localhost", "127.0.0.1", "::1")
+
+
+def require_loopback(host: str) -> None:
+    """Refuse an Ollama host whose hostname is not loopback, before any request is built."""
+    try:
+        name = urllib.parse.urlsplit(host).hostname
+    except ValueError:
+        name = None
+    if name not in LOOPBACK_HOSTS:
+        raise Refused(
+            f"the Ollama host {host!r} is not this machine ({', '.join(LOOPBACK_HOSTS)}): a remote "
+            "Ollama is reached through an SSH tunnel, never directly. Nothing was sent"
+        )
+
+
+def _next_invocation(directory: Path) -> int:
+    numbers = [
+        int(match[1])
+        for path in directory.glob("invocation-*.json")
+        if (match := re.fullmatch(r"invocation-(\d+)\.json", path.name))
+    ]
+    return max(numbers, default=0) + 1
+
+
+def run_ollama_parallel(
+    http: Http, calls: Sequence[MatchingCall], ctx: Context, workers: int
+) -> Summary:
+    """``run_ollama`` with ``workers`` calls at once (Phase 4 Part 1 IMPLEMENTATION doc §7.2).
+
+    The same checks, pin (the worker count joins it), re-check of saved replies and identity read before
+    the first call; each call is the same ``_ollama_call``. **The first stop or error stops new
+    submissions**; calls in flight finish and are saved, and that first error is raised after the pool
+    drains. The identity is read again after the pool and compared as ``run_ollama`` compares it. Every
+    invocation that reaches the pool writes ``invocation-<n>.json`` with its wall clock, however it ends.
+    """
+    if workers < 1:
+        raise ValueError(f"the parallel count must be at least 1, not {workers}")
+    s = ctx.settings.ollama
+    require_loopback(s.host)
+    check_calls(calls, ctx)
+    store.pin_run(ctx.directory, _run_record(ctx, "ollama", calls, parallel=workers))
+    _recheck_saved(ctx)
+    identity = read_identity(http, s.host, s.model)
+    saved = _saved_identities(ctx.directory)
+    if len(saved) > 1:
+        raise OllamaChanged(
+            f"this run's saved replies already disagree on Ollama's identity: {saved}"
+        )
+    if saved:
+        _compare_identity(next(iter(saved)), identity, "since this run's saved replies")
+    done = store.saved_replies(ctx.directory)
+    pending = [call for call in calls if call.request_id not in done]
+    skipped = len(calls) - len(pending)
+
+    stop = threading.Event()
+    say_once = threading.Lock()
+    problems: list[str] = []
+
+    def note_memory_problem(problem: str) -> None:
+        with say_once:
+            problems.append(problem)
+            if len(problems) == 1:  # once per command, not once per call
+                ctx.say(
+                    f"note: {problem}; the model's size in memory is recorded as None for any call "
+                    "whose /api/ps read fails (the run goes on)"
+                )
+
+    def one(call: MatchingCall) -> Literal["reply", "no reply"]:
+        try:
+            check_calls([call], ctx)  # the second guard, just before sending
+            return _ollama_call(http, call, identity, ctx, note_memory_problem)
+        except BaseException:
+            stop.set()
+            raise
+
+    sent = no_reply = 0
+    first_error: BaseException | None = None
+    ended_by: str | None = None
+    started, t0 = ctx.utc(), ctx.clock()
+    try:
+        queue = iter(pending)
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            running: list[Future[Literal["reply", "no reply"]]] = []
+
+            def fill() -> None:
+                while len(running) < workers and not stop.is_set():
+                    call = next(queue, None)
+                    if call is None:
+                        return
+                    running.append(pool.submit(one, call))
+
+            try:
+                fill()
+                while running:
+                    finished, _ = wait(running, return_when=FIRST_COMPLETED)
+                    for future in [f for f in running if f in finished]:
+                        running.remove(future)
+                        error = future.exception()
+                        if error is None:
+                            sent += 1
+                            no_reply += future.result() == "no reply"
+                        elif first_error is None:
+                            first_error = error
+                    fill()
+            except BaseException:
+                stop.set()  # Ctrl-C: nothing new is sent; the pool waits for what is in flight
+                raise
+        if first_error is not None:
+            ctx.say(
+                f"stopped: {sent} of {len(pending)} calls finished and were saved; no new call was "
+                "sent after the first error"
+            )
+            raise first_error
+        _compare_identity(identity, read_identity(http, s.host, s.model), "during the run")
+    except BaseException as error:
+        ended_by = type(error).__name__
+        raise
+    finally:
+        record = InvocationRecord(
+            n=_next_invocation(ctx.directory),
+            parallel=workers,
+            started_utc=started,
+            ended_utc=ctx.utc(),
+            seconds=ctx.clock() - t0,
+            sent=sent,
+            skipped=skipped,
+            no_reply=no_reply,
+            ended_by=ended_by,
+        )
+        store.write_once(ctx.directory / record.filename, dump(record))
     return Summary(sent, skipped, no_reply)

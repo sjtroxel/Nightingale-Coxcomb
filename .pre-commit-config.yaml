@@ -68,10 +68,12 @@ repos:
       # Added 2026-12-16 (Phase 3's close, before the commit could crash): the reveal's outputs. record-checks.md and
       # summary.md are written read-only, once; eval-v1.json and eval-v1-extras.json are compared byte for byte by
       # `make results-check`, so a fixer's added newline would fail CI.
+      # Added 2026-12-17 (Phase 4 Part 1, before any is written): the arm-5 draws, the addendum stages and their
+      # locks (written read-only, once, and hashed), and phase-4's timing and measurements evidence.
       # tests/test_precommit_config.py keeps this exclusion in place.
       - id: end-of-file-fixer
-        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check[^/]*|pilot-summary)\.json$|docs/phases/evidence/.*(\.raw\.json|\.meta\.json|/review\.md)$|benchmark/settings/eval-v[0-9]+\.toml$|benchmark/lock(-scoring(-[0-9]+)?)?\.json$|benchmark/results/eval-v[0-9]+(-extras)?\.json$|docs/phases/evidence/[^/]+/(record-checks|summary)\.md$)
+        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check[^/]*|pilot-summary)\.json$|docs/phases/evidence/.*(\.raw\.json|\.meta\.json|/review\.md)$|benchmark/settings/eval-v[0-9]+\.toml$|benchmark/lock(-scoring(-[0-9]+)?)?\.json$|benchmark/results/eval-v[0-9]+(-extras)?\.json$|docs/phases/evidence/[^/]+/(record-checks|summary)\.md$|benchmark/arm5/(held-out-v[0-9]+\.toml|order-(training|validation)-v[0-9]+\.txt|addendum-[0-9]+\.toml)$|benchmark/lock-arm5-[0-9]+(-[0-9]+)?\.json$|docs/phases/evidence/phase-4/(timing|measurements)\.(json|md)$)
       - id: trailing-whitespace
-        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check[^/]*|pilot-summary)\.json$|docs/phases/evidence/.*(\.raw\.json|\.meta\.json|/review\.md)$|benchmark/settings/eval-v[0-9]+\.toml$|benchmark/lock(-scoring(-[0-9]+)?)?\.json$|benchmark/results/eval-v[0-9]+(-extras)?\.json$|docs/phases/evidence/[^/]+/(record-checks|summary)\.md$)
+        exclude: ^(benchmark/runs/|benchmark/testset/|demo/|docs/planning/08b-|docs/phases/evidence/[^/]+/(models-check[^/]*|pilot-summary)\.json$|docs/phases/evidence/.*(\.raw\.json|\.meta\.json|/review\.md)$|benchmark/settings/eval-v[0-9]+\.toml$|benchmark/lock(-scoring(-[0-9]+)?)?\.json$|benchmark/results/eval-v[0-9]+(-extras)?\.json$|docs/phases/evidence/[^/]+/(record-checks|summary)\.md$|benchmark/arm5/(held-out-v[0-9]+\.toml|order-(training|validation)-v[0-9]+\.txt|addendum-[0-9]+\.toml)$|benchmark/lock-arm5-[0-9]+(-[0-9]+)?\.json$|docs/phases/evidence/phase-4/(timing|measurements)\.(json|md)$)
 
 # Deliberately NOT included: no-commit-to-branch. He commits directly to main.

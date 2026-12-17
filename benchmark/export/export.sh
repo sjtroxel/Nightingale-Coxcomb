@@ -21,7 +21,11 @@ REVISION=851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
 LLAMA_TAG=b12931            # the newest build at least 7 days old on 2026-12-09 that registers Qwen3.5 (§8.1 step 2)
 LLAMA_COMMIT=cdaf1d9e8741c7e859ff88ed99d737737d3e2a64
 TARBALL_SHA256=f4c0dab286fa2fa5a9ed515f19d518c05eaf819ff2b06a86844e71b66418a92f
-MODEL_NAME=nc-qwen3.5-4b-base
+MODEL_NAME=${MODEL_NAME:-nc-qwen3.5-4b-base}
+# Phase 4 (its IMPLEMENTATION doc §13): which folder `convert` reads and the prefix of the GGUF names. With
+# neither set, every command is the Phase 2 one. `weights` still downloads only the pinned base revision.
+EXPORT_WEIGHTS=${EXPORT_WEIGHTS:-weights}
+EXPORT_NAME=${EXPORT_NAME:-base}
 EXPORT_DIR=${EXPORT_DIR:-$HOME/nc-export}
 HERE=$(cd "$(dirname "$0")" && pwd)
 OLLAMA=${OLLAMA:-ollama}
@@ -62,18 +66,18 @@ for e in json.load(open('tree.json')):
     sha256sum llama.cpp/convert_hf_to_gguf.py
     ;;
   convert)
-    /usr/bin/time -v venv/bin/python llama.cpp/convert_hf_to_gguf.py weights \
-      --outtype bf16 --outfile base-bf16.gguf 2>&1 | tee convert.log
+    /usr/bin/time -v venv/bin/python llama.cpp/convert_hf_to_gguf.py "$EXPORT_WEIGHTS" \
+      --outtype bf16 --outfile "${EXPORT_NAME}-bf16.gguf" 2>&1 | tee convert.log
     ;;
   quantize)
-    /usr/bin/time -v "bin/llama-$LLAMA_TAG/llama-quantize" base-bf16.gguf base-q4_k_m.gguf Q4_K_M 2>&1 \
+    /usr/bin/time -v "bin/llama-$LLAMA_TAG/llama-quantize" "${EXPORT_NAME}-bf16.gguf" "${EXPORT_NAME}-q4_k_m.gguf" Q4_K_M 2>&1 \
       | tee quantize.log
     ;;
   inspect)
-    sha256sum base-q4_k_m.gguf
+    sha256sum "${EXPORT_NAME}-q4_k_m.gguf"
     PYTHONPATH=llama.cpp/gguf-py venv/bin/python -c "
 import collections, gguf
-r = gguf.GGUFReader('base-q4_k_m.gguf')
+r = gguf.GGUFReader('${EXPORT_NAME}-q4_k_m.gguf')
 print('architecture', bytes(r.fields['general.architecture'].parts[-1]).decode())
 print('tensors', len(r.tensors), 'weights', sum(int(t.n_elements) for t in r.tensors))
 for name, n in sorted(collections.Counter(t.tensor_type.name for t in r.tensors).items()):
@@ -82,6 +86,7 @@ for name, n in sorted(collections.Counter(t.tensor_type.name for t in r.tensors)
     ;;
   load)
     cp "$HERE/Modelfile" Modelfile
+    [ "$EXPORT_NAME" = base ] || sed -i "s|^FROM .*|FROM ./${EXPORT_NAME}-q4_k_m.gguf|" Modelfile
     "$OLLAMA" create "$MODEL_NAME" -f Modelfile
     ;;
   *)

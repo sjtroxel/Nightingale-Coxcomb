@@ -1,0 +1,20 @@
+# The teacher's development settings (Phase 4 Part 1 IMPLEMENTATION doc §7.1): Qwen3.5-27B on the rented pod,
+# reached through `ssh -N -L 11435:127.0.0.1:11434 ...`, so the host here is this machine. The [ollama] sampling
+# values are the base arm's, equal to eval-v1.toml's [local] and to the stage-1 addendum (a test checks).
+# [anthropic] is required by the settings' form and copied from skeleton.toml; nothing here sends to Claude.
+
+[anthropic]
+model = "claude-haiku-5-5"
+effort = "medium"
+max_tokens = 8000
+
+[ollama]
+host = "http://127.0.0.1:11435"
+model = "nc-qwen3.5-27b-teacher"
+num_ctx = 16384
+num_predict = 8192
+seed = 20261202
+top_k = 20
+top_p = 0.95
+presence_penalty = 0
+think = false

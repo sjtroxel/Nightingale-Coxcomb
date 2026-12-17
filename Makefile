@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check web-check deploy-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum web-check deploy-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -108,6 +108,20 @@ manifest-check: ## The input manifest is well formed and every URL names its pin
 lock-check: ## The frozen files equal benchmark/lock.json; passes before a lock exists (inside check; CI runs it)
 	@$(PY).run lock-check
 
+# Phase 4 (its IMPLEMENTATION doc §5-§6). Read-only here; writing is `python -m nightingale_coxcomb.arm5 ... --write`.
+# `arm5-draws` and `arm5-draws-check` read TREC 2021, which CI does not fetch, so they are not in `check`.
+lock-arm5-check: ## The arm-5 stage locks match the tree; passes before any exists (inside check; CI runs it)
+	@$(PY).arm5 lock-arm5-check
+
+arm5-draws: ## The held-out slice and orderings as counts and first IDs (writes nothing)
+	@$(PY).arm5 draws
+
+arm5-draws-check: ## The committed draws equal a rebuild, byte for byte (local only: needs TREC)
+	@$(PY).arm5 draws --check
+
+arm5-addendum: ## The stage-1 addendum as it would be written (writes nothing)
+	@$(PY).arm5 addendum --stage 1
+
 # Last in `check` on purpose: every Python-side check reports before it, so while a placeholder of his is still in
 # web/src/copy.json (the Vitest test "his words are written" fails by design) the run stops at its last step.
 web-check: ## The page: Prettier, strict TypeScript, Vitest, the production build and check-dist.mjs (inside check)
@@ -123,7 +137,7 @@ doctor: ## Check the hooks are installed; report Ollama's version (never a failu
 
 # CI never has the hooks, so `doctor` is skipped there BY NAME, and says so (scope doc, decision 2).
 # Everything else is identical, so a green local `make check` predicts a green check on GitHub.
-check: lint typecheck test score-check results-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check lock-check web-check ## Everything CI runs, plus doctor when not in CI
+check: lint typecheck test score-check results-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check web-check ## Everything CI runs, plus doctor when not in CI
 ifdef CI
 	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
 else

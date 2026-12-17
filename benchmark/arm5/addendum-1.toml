@@ -1,0 +1,77 @@
+# The arm-5 addendum (Phase 4 Part 1 IMPLEMENTATION doc §6). Written once by `arm5 addendum`;
+# hashed by `lock-arm5`. Never edited: a fix is a new lock and an entry in the deviations log.
+stage = 1
+
+[teacher]
+repo = "bartowski/Qwen_Qwen3.5-27B-GGUF"
+revision = "d7b113c40283f4d99f4eb0ec20d126ad653cc736"
+file = "Qwen_Qwen3.5-27B-Q4_K_M.gguf"
+bytes = 17984872928
+sha256 = "81657841d62f1821c748d0fea6c260b7d3508844fe4e9250253ef81c4e4d9edf"
+model = "nc-qwen3.5-27b-teacher"
+ollama_version = "0.40.22"
+modelfile = "benchmark/arm5/Modelfile.teacher"
+parallel_rule = "the parallel count with the lowest seconds per valid answer in the timing run, among those whose 20 replies were valid at least 18 times; a tie goes to the smaller count. Seconds per valid answer is the run's wall clock over its valid replies, with the teacher loaded at num_ctx before the run starts (pod.sh warm), so no run's clock holds the load"
+parallel_calls = 20
+parallel_min_valid = 18
+
+[teacher.settings]
+num_ctx = 16384
+num_predict = 8192
+seed = 20261202
+top_k = 20
+top_p = 0.95
+presence_penalty = 0.0
+think = false
+
+[draws]
+held_out = "benchmark/arm5/held-out-v1.toml"
+training_ordering = "benchmark/arm5/order-training-v1.txt"
+validation_ordering = "benchmark/arm5/order-validation-v1.txt"
+held_out_seed = 20261202
+training_seed_base = 20261217
+validation_seed_base = 20261218
+
+[sample]
+size_rule = "N = min(max_calls, floor((R - F) / (validation_factor * a + t))); arm 5 is cut if N < min_calls; validation is the first ceil(N / validation_divisor) calls"
+min_calls = 1000
+max_calls = 3000
+validation_divisor = 10
+headroom = "1.25"
+validation_factor = "1.1"
+
+[training_file]
+patients = "TREC 2021 only"
+model = "the teacher's manifest digest only"
+parse = "planning/07 §6.1, by the frozen parser; replies kept whole"
+drop = ["unparseable", "cut off", "refused", "no reply"]
+completion_suffix = "<|im_end|>"
+split = "validation is the held-out patients' calls; training is every other patient's"
+
+[training]
+base_model = "Qwen/Qwen3.5-4B"
+base_revision = "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+precision = "bf16"
+lora_r = 16
+lora_alpha = 16
+lora_dropout = 0.0
+target_modules = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+bias = "none"
+learning_rate = 0.0002
+lr_scheduler = "linear"
+warmup_fraction = 0.05
+weight_decay = 0.01
+optimizer = "adamw_8bit"
+batch_size = 1
+accumulation_steps = 16
+loss = "completion tokens only"
+max_seq_length = 16384
+max_epochs = 3
+seed = 20261202
+stopping = "the epoch with the lowest validation loss; a tie goes to the earlier epoch"
+
+[export]
+script = "benchmark/export/export.sh"
+llama_cpp_tag = "b12931"
+quantization = "Q4_K_M"
+modelfile = "benchmark/export/Modelfile"
