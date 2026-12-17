@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1336474,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "af0bc5b237b06cd5b5675744993c0562a30bb275c2096b23a1bca9b7b1d3296a",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 15.355524512997363,
+    "started_utc": "2026-12-17T20:49:35Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:48:53.271687546Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 384,
+    "eval_duration": 13089114000,
+    "load_duration": 1336474,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be a 'Mother'. The patient note states she is married and has 4 children (Sentence 10), confirming she is a mother. However, the trial specifically targets mothers of preterm infants. The note does not mention a current pregnancy or a preterm infant, but it does confirm the status of being a mother.\",\n    [10],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires commitment to finish questionnaires and create a CD. Sentence 16 explicitly states the patient will provide informed consent and comply with the trial protocol without practical issues, which implies commitment to the study requirements.\",\n    [16],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires the patient to be older than 18 years. Sentence 0 states the patient is a 47-year-old woman, which satisfies the age requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires the patient to have an 'Infant'. The patient note mentions she has 4 children (Sentence 10) but does not specify their ages or if she is currently pregnant or has a newborn/preterm infant. The trial targets mothers of preterm infants, and there is no evidence of a current infant in the note.\",\n    [],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion requires the infant to have a gestational age between 26 0/7 and 30 6/7 weeks. Since there is no mention of a current infant or pregnancy in the patient note, this criterion cannot be met.\",\n    [],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1172,
+    "prompt_eval_duration": 1177858000,
+    "total_duration": 14504625438
+  },
+  "request_id": "trec-202134__NCT04559620__inc"
+}

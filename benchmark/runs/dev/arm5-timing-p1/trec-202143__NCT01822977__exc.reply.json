@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2085991,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 18214216007,
+      "size_vram_bytes": 18214216007,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "dcd47b7e36c8aaf19827e78b1da8a370ca68b5b255c7b266c6114a9ed855cac5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 27.400699962017825,
+    "started_utc": "2026-12-17T20:39:11Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:38:41.622454974Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1056,
+    "eval_duration": 25251076000,
+    "load_duration": 2085991,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a confirmed diagnosis of Clostridium difficile infection (CDI) based on positive toxin tests and clinical symptoms. This criterion specifically applies to 'Healthy Subjects'. Since the patient is not a healthy subject, the criterion is not applicable.\",\n    [0, 4],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient note describes a recent acute illness (aspiration pneumonia, CDI) and hospitalization but contains no mention of prior gastrointestinal surgeries such as appendectomy or cholecystectomy. In the absence of documented surgical history, it is assumed the patient has not undergone such procedures.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is currently on a 'second course of intravenous antibiotics' for pneumonia. While this is acute use, the criterion excludes 'chronic daily use' of medications altering GI function. The note does not mention chronic use of such medications (e.g., chronic PPIs, chronic anticholinergics). The acute antibiotic use is addressed in criterion 7. Assuming no chronic use of other GI-altering meds based on lack of evidence.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has acute infections (pneumonia, CDI) and hemodynamic instability (hypotension, tachycardia). The criterion excludes 'chronic disease likely to affect gastrointestinal motility'. While the patient is sick, the note does not explicitly state a chronic condition like uncontrolled diabetes or chronic renal disease. The acute nature of the current presentation suggests these are not chronic motility-affecting diseases, though the patient is clearly not 'healthy'. However, strictly regarding the text of this criterion, there is no evidence of the specific chronic diseases listed.\",\n    [0, 1, 3],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is a 60-year-old woman. Women of childbearing age are typically defined as those who have not reached menopause (usually up to age 50-55). At 60, it is highly probable the patient is post-menopausal and thus not of childbearing age. Therefore, the requirement for birth control or pregnancy testing is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient note mentions the patient will provide informed consent and comply with the protocol, but does not mention any history of psychiatric disease. There is no evidence of significant untreated psychiatric disease.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"This criterion refers to a 'Table 4' of prohibited medications which is not provided in the text. However, the subsequent criteria (7-11) list specific prohibited medication classes. Without the table, we cannot definitively check for other prohibited drugs, but we can check the specific classes listed in 7-11. Since the prompt asks to evaluate based on the provided text, and the specific classes are covered in 7-11, we assume no other prohibited meds are mentioned. The note does not list any other specific medications besides antibiotics.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note explicitly states the patient has a 'recent history of a second course of intravenous antibiotics'. This indicates antibiotic use within the last 2 months. This meets the exclusion criterion.\",\n    [0],\n    \"excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention the use of probiotics (e.g., Florastor, Align, etc.). In the absence of evidence, we assume the patient has not taken probiotics within the last 2 weeks.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention the use of fiber supplements (e.g., Metamucil, Citrucel). In the absence of evidence, we assume the patient has not taken these supplements.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention chronic use of proton pump inhibitors (PPIs) or histamine2 receptor antagonists. The patient is currently being treated for CDI and pneumonia, but no chronic acid-suppressing medication history is provided. We assume no chronic use.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note mentions diarrhea and abdominal pain but does not list the use of chronic medications affecting motility such as prokinetics, narcotics, laxatives, anticholinergics, or antidiarrheal agents. The patient is currently symptomatic, but there is no evidence of chronic use of these specific drug classes.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 358,
+    "prompt_eval_count": 1286,
+    "prompt_eval_duration": 948200000,
+    "total_duration": 26417537470
+  },
+  "request_id": "trec-202143__NCT01822977__exc"
+}

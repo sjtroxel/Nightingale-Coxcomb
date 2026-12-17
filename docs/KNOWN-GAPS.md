@@ -2,7 +2,28 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-17 ~11:45 AM (RUNPOD READY, TERMINATE TEST PASSED; THE RENTAL NEXT)
+## START HERE — where things stand, 2026-12-17 ~4:45 PM (THE RENTAL IS DONE, $0.80; STEP 6'S RECORDS NEXT)
+
+> **Step 5, the rental, is done** (~1:06-4:28 PM, a community **RTX 3090** at $0.24/hr all in; **$0.80**; deleted by
+> `pod.sh _fire 0`, HTTP 204; Pods list empty). Every fact is in `scratch/phase-4-rental-log.md`. **Results:** the
+> 27B teacher passes `07` §10.1 (19 of 20 valid at P=1 and P=4); **the rule chose parallel 4, 7.37 s per valid
+> answer** pooled (`timing.json`, `timing.md`); 17 of 20 replies differ between P=1 and P=4 (recorded). Training files:
+> 47 kept, 3 unparseable; 5 validation. **The zero-step check passed on the pod** (393 of 393 tensors equal; nothing
+> needed restoring); **the toy adapter trained** (bf16, the collator check passed, 766 tokens/s, eval_loss 0.3227),
+> exported, and **its one laptop check call parsed** (`arm5-toy-check`, ok). Adapter: 21,233,664 weights.
+> **Findings for Part 2:** (1) **the export is not bit-portable across machines**: the pod's base export differs from
+> the laptop's base arm in 35 values of the 21 `ssm_a` tensors, each by 1 ULP (`-exp(A_log)` rounding, Intel vs
+> AMD): arm 5's export must match the base arm's (convert on the laptop, or take `ssm_a` from the base arm's GGUF);
+> (2) **Unsloth 2026.12 runs a 3090's frozen base in int8 by default**: the toy set `UNSLOTH_LORA_BASE_INT8=0` to
+> keep stage 1's bf16; `train.py` needs it (a dated fix, `lock-arm5-1-2`); (3) the host's driver (CUDA 12.5) needed
+> torch's cu126 build; (4) the pod's clock ran ~2 h slow; (5) idle SSH drops: use `-o ServerAliveInterval=30`.
+> Ledger: lines 3-4 **$0.81 of $8**, gpu balance $9.19, v1 **$5.56 of $30**. One test corrected (every saved run
+> pin now may carry a parallel count when its run has invocation files). `make check` green, 3,021.
+> **Next:** his backup commit of the run folders and today's records; then **step 6** (Opus): `toy-run.md`, the
+> measurements, stage 2 and its lock, the size rule's N, the cut-rule record, the LoRA explainer, ROADMAP.
+> **Calendar:** about five days ahead; Part 1 can close 12/18-12/19.
+
+## 2026-12-17 ~11:45 AM — Runpod ready, terminate test passed; the rental next (the START HERE block as it stood)
 
 > **Steps 1-4 of Part 1 are done** (`docs/phases/evidence/phase-4/checks.md`). His Runpod account: **$10 deposited**
 > (the console's minimum; **$8 stays the spending stop**, his call), Auto-Pay disabled, signed in through GitHub, no

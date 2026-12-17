@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1628293,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "83fde1ecb6139534328b238cd22f60c65d406f32e2a0ed7fa745136fa87a5846",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.45398491001106,
+    "started_utc": "2026-12-17T20:54:04Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:53:33.596948711Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 600,
+    "eval_duration": 24183200000,
+    "load_duration": 1628293,
+    "message": {
+      "content": "{\n  \"1\": [\n    \"The patient note states the patient is a 15-year-old girl (Sentence 0). The criterion requires the patient to be between 6 and 17 years of age inclusive. 15 falls within this range.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires that usual home therapy or at least one dose of oral ibuprofen/acetaminophen has not provided satisfactory relief. The note mentions the patient is 'under treatment' (Sentence 5) and has recurrent attacks (Sentence 1), but it does not explicitly state that the current treatment has failed to provide relief or that specific oral medications were tried and failed during the current episode. While recurrent attacks imply ongoing issues, the specific failure of the required therapies is not directly documented.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires that intravenous therapy is indicated by the treating ED physician. The note mentions the patient is under treatment and will comply with the protocol (Sentence 12), but it does not contain a statement from an ED physician indicating that IV therapy is specifically indicated for this patient at this time.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion requires a history of migraine as defined by ICHD-2. The note explicitly states 'She is diagnosed with the migraine headache' (Sentence 5). This confirms the history of migraine.\",\n    [5],\n    \"included\"\n  ],\n  \"5\": [\n    \"The criterion requires at least 1 of: nausea/vomiting OR two of five specific symptoms during headache. The note states 'The attacks are associated with nausea and photophobia' (Sentence 3). Nausea satisfies the first condition (nausea and/or vomiting). Additionally, photophobia is one of the five listed symptoms, and nausea is not in that specific list of five, but the presence of nausea alone is sufficient to meet the 'at least 1' requirement.\",\n    [3],\n    \"included\"\n  ],\n  \"6\": [\n    \"The criterion requires at least 2 of the following characteristics: location (bifrontal/bitemporal/unilateral), quality (pulsating/throbbing), intensity (moderate/severe), or aggravation by physical activity. The note states: 'The pain is pulsating in quality' (Sentence 2), 'severe in intensity' (Sentence 2), and 'causing trouble in her routine physical activity' (Sentence 2). This provides three matching characteristics (pulsating, severe, aggravation by activity), satisfying the requirement of at least 2.\",\n    [2],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 434,
+    "prompt_eval_count": 1151,
+    "prompt_eval_duration": 855092000,
+    "total_duration": 25361875470
+  },
+  "request_id": "trec-202135__NCT01596166__inc"
+}

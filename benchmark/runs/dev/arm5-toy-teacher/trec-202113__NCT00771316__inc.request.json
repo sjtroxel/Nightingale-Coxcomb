@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 62 yo male with hx of CVA, neurogenic bladder with indwelling suprapubic catheter with multiple prior admissions for UTIs, altered mental status, and urosepsis presents to the hospital in urosepsis now resolved after treatment with vanc/meropenem.\n1. Per CT there is a non-obstructing stone in the L ureter, no evidence of urethral strictures.\n2. Significant leaking around suprapubic cath site.\n3. Started on ditropan changed over to detrol.\n4. Urologist not concerned with leaking and will f/u with pt next week.\n5. s/p CVA\nNeurogenic bladder s/p suprapubic cath\nRecurrent UTIs with Klebsiella/Pseudomonas\nNon-hodgkins Marginal Zone Lymphoma of the left orbit Dx in 03\n(s/p R-CHOP x 6 cycles)\nBells Palsy\nBPH\nHypertension\nPartial Bowel obstruction s/p colostomy\nHepatitis C\nCryoglobulinemia\nSLE with transverse myelitis, anti-dsDNA Ab+\nInsulin Dependant Diabetic\nFungal Esophagitis Stage IV?\n6. Urinary Tract Infections-pseudomonas & enterococcus\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Clinical Trial to Study the Safety and Effectiveness of MK0826 and Other Antibiotic Therapy in Patients With Complicated Urinary Tract Infection (0826-054)\nTarget diseases: Urinary Tract Infections\nInterventions: MK0826 (ertapenem), Comparator: meropenem\nSummary: The purpose of this study is to demonstrate that MK0826 is comparable to Meropenem in the treatment of complicated Urinary Tract Infections (UTIs) in adults.\nInclusion criteria:\n 0. Patient has a clinically suspected and /or bacteriologically documented complicated UTI or acute pyelonephritis judged by the investigator to be serious\n1. Patient has one positive urine culture within 48 hours of enrollment\n2. Patient has one or more signs or symptoms of either upper or lower UTI\n3. Patient is male with or without a bladder catheter or urologic abnormalities; OR patient is a female with a history or clinical evidence of one or more urologic abnormalities\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "2590f02377e33002ad14e369d3939f890e8598a0e61637dae09b729a2508559d",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT00771316",
+  "patient_id": "trec-202113",
+  "request_id": "trec-202113__NCT00771316__inc"
+}

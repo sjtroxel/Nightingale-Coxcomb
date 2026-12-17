@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2148172,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 18214216007,
+      "size_vram_bytes": 18214216007,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d3d470ef80310348a766ba2f62d9ff3c3b31074e3299f6eddccf3400b4d75924",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.771358756988775,
+    "started_utc": "2026-12-17T20:40:33Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:39:51.612568596Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 550,
+    "eval_duration": 13092639000,
+    "load_duration": 2148172,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 7 that the patient will provide informed consent, satisfying the requirement for written informed consent prior to study activities.\",\n    [7],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires a mean GH concentration from a 5-point profile > 2.5 µg/L and IGF-1 > 1.3 x ULN. The note provides a random GH level of 4 ug/L (sentence 3) and an IGF-1 level of 4.5 ULN (sentence 2). While the IGF-1 level clearly meets the threshold, the GH level provided is a 'random' measurement, not the required 'mean GH concentration of a 5-point profile'. A random GH level cannot be definitively equated to the mean of a 5-point profile without further data, and the note does not mention such a profile was performed. Therefore, there is insufficient evidence to confirm the GH criterion is met.\",\n    [2, 3],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires treatment with maximum doses of octreotide LAR or lanreotide ATG for at least 6 months. Sentence 6 states the patient takes only vitamin D and multivitamins after surgery, and sentence 5 notes the past medical history is significant only for acromegaly and recent surgery. There is no mention of prior treatment with octreotide or lanreotide, implying the patient has not received these specific medications for the required duration.\",\n    [5, 6],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires a diagnosis of pituitary micro- or macro adenoma. Sentence 5 explicitly states the patient has 'acromegaly due to pituitary adenoma', and sentence 4 confirms a 'residual pituitary tumor'. This satisfies the diagnosis requirement.\",\n    [4, 5],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion requires completion of a 24-week treatment period in a core study. The patient note describes a patient who underwent surgery 4 months ago and is currently on follow-up, with no mention of participation in a prior core study or completion of a 24-week treatment period. This criterion is specific to patients transitioning from a core study to an extension, which does not apply to this patient's current status described in the note.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 464,
+    "prompt_eval_count": 1017,
+    "prompt_eval_duration": 665132000,
+    "total_duration": 14014683318
+  },
+  "request_id": "trec-202156__NCT01137682__inc"
+}

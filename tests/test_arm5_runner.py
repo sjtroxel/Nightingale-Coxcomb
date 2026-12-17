@@ -124,10 +124,14 @@ def test_a_sequential_run_writes_the_old_run_json_and_an_old_pin_resumes(tmp_pat
 
 
 def test_every_committed_run_record_still_loads_and_compares(tmp_path: Path) -> None:
+    """Every saved pin loads; a run has a parallel count exactly when the parallel runner wrote its wall
+    clock (``invocation-<n>.json``). Corrected 2026-12-17 after the rental: the first version assumed no saved
+    run had one, true only until Phase 4's timing runs existed."""
     pins = sorted((ROOT / "benchmark/runs").rglob("run.json"))
     assert pins
     for path in pins:
-        assert load(RunRecord, path.read_bytes()).parallel is None, path
+        parallel = load(RunRecord, path.read_bytes()).parallel
+        assert (parallel is not None) == any(path.parent.glob("invocation-*.json")), path
 
 
 def test_the_first_error_stops_new_submissions_and_is_raised_with_a_count(

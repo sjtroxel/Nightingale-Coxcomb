@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1435271,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "58ed92ec2ec4cb13b6e2d4f1f6f779d8cb0d9958efd400d7a5926d69807982ca",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 60.721591488982085,
+    "started_utc": "2026-12-17T20:49:11Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:49:15.083184573Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1436,
+    "eval_duration": 58199200000,
+    "load_duration": 1435271,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has papillary thyroid cancer (confirmed in sentence 1). The note states the patient is 'unable to perform thyroidectomy' due to high bleed risk and tumor proximity to vital structures, satisfying the 'cannot be removed by surgery' condition. The patient received RAI ablation (sentence 1), and the current presentation of worsening dysphagia, weight loss, and metastatic spread to adrenal glands implies disease progression despite this therapy. However, the note does not explicitly state the patient is currently on thyroxine suppression therapy, which is a requirement for WDTC patients. While common, the absence of explicit mention makes this specific sub-criterion unverifiable.\",\n    [0, 1],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient has metastatic disease to lymph nodes and adrenal glands (sentence 1). However, the note does not provide specific measurements (e.g., longest diameter >= 20mm) for these lesions, nor does it mention elevated thyroglobulin levels. Without specific dimensions or biochemical markers, we cannot confirm the disease is 'measurable' per the strict definition in the criterion.\",\n    [1],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient presents with worsening dysphagia, weight loss, and lethargy (sentence 0), and has metastatic disease (sentence 1). While these symptoms suggest progression, the note does not explicitly state that objective growth or rising biomarkers occurred 'within the last 6 months'. The timeline of the 'last several weeks' of weight loss is mentioned, but this does not definitively confirm tumor growth within the specific 6-month window required.\",\n    [0, 1],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The note does not mention prior use of receptor tyrosine kinase inhibitors or chemotherapy regimens, so we assume these have not been received. However, the patient has a history of 'XRT 19 sessions' (sentence 0) and 's/p XRT to neck' (sentence 1). The criterion excludes patients who received prior external beam radiation to the 'measured tumor constituting the target lesion(s)'. Since the target lesions are not defined in the note, and the radiation was to the neck while metastases are in the adrenal glands, it is unclear if the specific target lesions were irradiated. This ambiguity prevents a definitive exclusion or inclusion.\",\n    [0, 1],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient is 75 years old with metastatic cancer, weight loss, and lethargy. While the prognosis is poor, the note does not provide a specific physician estimate of life expectancy. We cannot definitively state if it is greater than 12 weeks based solely on the provided text.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The patient has 'some lethargy' and 'poor oral intake' (sentence 0), which may impact performance status. However, no specific ECOG score or Karnofsky score is provided in the note. Without a numerical assessment, eligibility cannot be determined.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The patient note contains no laboratory values regarding leukocyte count.\",\n    [],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The patient note contains no laboratory values regarding absolute neutrophil count.\",\n    [],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The patient note contains no laboratory values regarding platelet count.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient note contains no laboratory values regarding hemoglobin.\",\n    [],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"The patient note contains no laboratory values regarding serum calcium.\",\n    [],\n    \"not enough information\"\n  ],\n  \"11\": [\n    \"The patient note contains no laboratory values regarding total serum bilirubin.\",\n    [],\n    \"not enough information\"\n  ],\n  \"12\": [\n    \"The patient note contains no laboratory values regarding AST or ALT.\",\n    [],\n    \"not enough information\"\n  ],\n  \"13\": [\n    \"The patient note contains no laboratory values regarding creatinine or creatinine clearance.\",\n    [],\n    \"not enough information\"\n  ],\n  \"14\": [\n    \"The patient note contains no ECG data regarding the corrected QT interval.\",\n    [],\n    \"not enough information\"\n  ],\n  \"15\": [\n    \"The patient note does not mention cardiac history or baseline echocardiogram/MUGA results. This criterion is conditional on having specific cardiac issues; without evidence of such issues or the required test results, we cannot determine eligibility for this specific conditional group.\",\n    [],\n    \"not enough information\"\n  ],\n  \"16\": [\n    \"The patient note does not mention a history of heart failure.\",\n    [],\n    \"not enough information\"\n  ],\n  \"17\": [\n    \"The patient note does not mention prior anthracycline exposure.\",\n    [],\n    \"not enough information\"\n  ],\n  \"18\": [\n    \"The patient received XRT to the neck (sentence 1). The criterion specifies 'central thoracic radiation that included the heart'. Neck radiation is distinct from central thoracic radiation. Therefore, this specific exclusion/inclusion condition regarding thoracic radiation is likely not met, but without explicit confirmation of the radiation port, we cannot be 100% certain. However, given the location (neck vs thorax), it is highly probable the patient does not fall into this specific group requiring NYHA II status.\",\n    [0, 1],\n    \"not applicable\"\n  ],\n  \"19\": [\n    \"The patient is a 75-year-old male (sentence 0). The criterion regarding contraception and pregnancy tests applies to 'women of childbearing potential'. This is not applicable to a 75-year-old male.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"20\": [\n    \"Sentence 2 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly satisfies the requirement for the ability to understand and willingness to sign informed consent.\",\n    [2],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 421,
+    "prompt_eval_count": 1900,
+    "prompt_eval_duration": 1390520000,
+    "total_duration": 59862382875
+  },
+  "request_id": "trec-202111__NCT00381641__inc"
+}

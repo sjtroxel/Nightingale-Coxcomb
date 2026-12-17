@@ -1,0 +1,87 @@
+{
+  "rule": {
+    "calls": 20,
+    "chosen_parallel": 4,
+    "chosen_run": "arm5-timing-p4",
+    "min_valid": 18,
+    "parallel_1_below_threshold": false,
+    "seconds_per_valid_answer": 7.370385063724206
+  },
+  "runs": [
+    {
+      "calls": 20,
+      "differs_from_parallel_1": null,
+      "invocations": 1,
+      "largest_load_seconds": 0.003284819,
+      "largest_size_vram_bytes": 18214216007,
+      "parallel": 1,
+      "pooled": false,
+      "prompt_count_differences": [],
+      "run_id": "arm5-timing-p1",
+      "seconds_per_valid_answer": 18.14816057157862,
+      "statuses": {
+        "ok": 19,
+        "unparseable": 1
+      },
+      "valid": 19,
+      "visible_tokens": {
+        "largest": 1868,
+        "mean": 634.15,
+        "median": 410.5
+      },
+      "wall_seconds": 344.8150508599938
+    },
+    {
+      "calls": 20,
+      "differs_from_parallel_1": {
+        "compared": 20,
+        "differ": 17
+      },
+      "invocations": 1,
+      "largest_load_seconds": 0.001948408,
+      "largest_size_vram_bytes": 21906126274,
+      "parallel": 4,
+      "pooled": false,
+      "prompt_count_differences": [],
+      "run_id": "arm5-timing-p4",
+      "seconds_per_valid_answer": 7.409988290106412,
+      "statuses": {
+        "ok": 19,
+        "unparseable": 1
+      },
+      "valid": 19,
+      "visible_tokens": {
+        "largest": 1776,
+        "mean": 605.95,
+        "median": 425.5
+      },
+      "wall_seconds": 140.78977751202183
+    },
+    {
+      "calls": 30,
+      "differs_from_parallel_1": {
+        "compared": 0,
+        "differ": 0
+      },
+      "invocations": 1,
+      "largest_load_seconds": 0.053046121,
+      "largest_size_vram_bytes": 21906126274,
+      "parallel": 4,
+      "pooled": true,
+      "prompt_count_differences": [],
+      "run_id": "arm5-toy-teacher",
+      "seconds_per_valid_answer": 7.343511445821995,
+      "statuses": {
+        "ok": 28,
+        "unparseable": 2
+      },
+      "valid": 28,
+      "visible_tokens": {
+        "largest": 1974,
+        "mean": 667.0666666666667,
+        "median": 618.5
+      },
+      "wall_seconds": 205.61832048301585
+    }
+  ]
+}

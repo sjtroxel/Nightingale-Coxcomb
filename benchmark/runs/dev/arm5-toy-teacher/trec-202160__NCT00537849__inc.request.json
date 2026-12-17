@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 63-year-old man presenting to the Emergency Department with a history of acute urinary retention in the past 2 days.\n1. Abdominopelvic CT scan revealed a large prostate and a bladder filled with urine.\n2. He is a candidate for urethral catheterization and TURP.\n3. Further evaluation revealed:\nPost-void residual: 71 mL\nProstate volume (TRUS): 63 mL\nProstate-specific antigen (PSA) level: 3.5 ng/mL\nHis recent blood chemistry (3 days ago) was normal: \nHgb: 13.6 g/dl\nWBC: 133000 /mm3\nPlt: 370000 /ml\nPT: 12 second\nPTT: 34 second\nINR: 0.9\nCreatinine: 0.5 mg/dl\nBUN: 10 mg/dl\nU/A:\nColor: yellow\nAppearance: cloudy\nPH: 5.3\nSpecific gravity: 1.010\nGlc: 100\nNitrite: negative\nKetone: none\nLeukocyte esterase: negative\nRBC: negative\nWBC: 2 WBCs/hpf\nU/C: negative\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Investigational Study For the Treatment of Localized (T1c/T2a) Prostate Cancer With High Intensity Focused Ultrasound (HIFU) Using the Sonablate 500 (SB-500) System in Canada\nTarget diseases: Prostate Cancer\nInterventions: Sonablate 500(SB-500)\nSummary: An investigational study on the use of HIFU in the management of localized prostate cancer as a primary non-comparative study~High intensity focused ultrasound (HIFU) is a non-invasive acoustic ablation technique that uses intersecting, precision focused ultrasound waves to raise the temperature of the target to )80-90 degrees C in 2-3 seconds, destroying the targeted tissues (prostate cancer). The tissue targeting is highly precise, minimizing collateral damage.~The overall hypothesis is that HIFU with Sonablate can safely, effectively and selectively ablate prostate cancer tissue, resulting in complete tissue necrosis, in patients diagnosed with localized T1c/T2a prostate cancer, with minimal morbidity.~The specific hypothesis is that the Sonablate has the ability to:~COmpletely destroy prostate cancer tissue, without causing damage to the intervening tissue, with a drop in PSA levels to <0.5ng/ml.~Result in negative biopsies for evidence of viable malignant cells after the treatment(12 months if Nadir is not reached or PSA rises from Nadir)~Safely treat localized prostate cancer pts., with minimal and acceptable adverse effects.\nInclusion criteria:\n 0. Male patients with an initial presentation of organ confined prostate cancer;(clinical stages T1c and T2a only)\n1. Age 40 yrs. and older up to and including age 80 yrs.;\n2. Anesthesia SUrgical Assignment (ASA) categories I, II or III only;\n3. PSA levels equal tyo or less than 10ng/ml;\n4. Pre-HIFU Gleason score equal to or less than 7;\n5. Clearly imageable prostate on TRUS;\n6. Prostate total volume less than 40cc with an AP height less than or equal to 4.2cm. (If volume is greater than 40cc or height greater than 4.2 cm, one 3 monthly shot of an LHRH analogue may be provided, followed by re-imaging of the prostate to document total volume below 40cc).\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "db7025838e57883fb96c332c1db0f40fdd10471a6b7ab26fa97840f34ba374f1",
+  "criterion_count": 7,
+  "kind": "inclusion",
+  "nct_id": "NCT00537849",
+  "patient_id": "trec-202160",
+  "request_id": "trec-202160__NCT00537849__inc"
+}

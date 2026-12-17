@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1404785,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c140c3e945b95e79b82255c9e28b92d7902f3e8a64342aa50f0736ce9f6ac3e6",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 11.732648128992878,
+    "started_utc": "2026-12-17T20:54:18Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:53:33.411331273Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 266,
+    "eval_duration": 9889430000,
+    "load_duration": 1404785,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with abdominal pain, leukocytosis, and CT findings consistent with appendicitis, meeting the premise of suspected acute appendicitis in an emergency setting.\",\n    [0, 1, 2, 3, 4, 6, 7, 8, 9],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states that a Computed Tomography of the abdomen with contrast was performed, which satisfies the requirement for an intravenous contrast-enhanced CT examination requested due to suspicion of appendicitis.\",\n    [9],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note states the patient will comply with the trial protocol without practical issues, but does not explicitly mention the provision of telephone or cell phone numbers for follow-up. While likely, the specific evidence is missing.\",\n    [11],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient note explicitly states that the patient will provide informed consent, which directly satisfies the criterion of signed informed consent provided prior to study entry.\",\n    [11],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 464,
+    "prompt_eval_count": 881,
+    "prompt_eval_duration": 655433000,
+    "total_duration": 10892525388
+  },
+  "request_id": "trec-202122__NCT01925014__inc"
+}

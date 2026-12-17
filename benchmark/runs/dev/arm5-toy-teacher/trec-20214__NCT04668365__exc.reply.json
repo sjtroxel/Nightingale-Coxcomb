@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 53046121,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "18dc26b4274cf12d73a56c076e604939ba803745d0a41aef56082d93cd6da6a9",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 46.24679036199814,
+    "started_utc": "2026-12-17T20:53:21Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:53:10.688591061Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1238,
+    "eval_duration": 43034225000,
+    "load_duration": 53046121,
+    "message": {
+      "content": "{\n  \"0\": \"The patient note explicitly states the diagnosis is Burkitt's lymphoma (Sentence 1, 2). Burkitt's lymphoma is classified as a high-grade B-cell lymphoma. Therefore, the patient meets the exclusion criterion of being diagnosed with high-grade B-cell lymphoma.\",\n  \"1\": [1, 2],\n  \"2\": \"excluded\"\n},\n{\n  \"1\": \"The patient is diagnosed with Burkitt's lymphoma, not grey-zone lymphoma. There is no mention of grey-zone lymphoma in the note.\",\n  \"2\": [1, 2],\n  \"3\": \"not excluded\"\n},\n{\n  \"2\": \"The patient has primary cardiac lymphoma (Burkitt's type), not primary mediastinal large B-cell lymphoma. The location is the right atrium, not the mediastinum.\",\n  \"2\": [3, 4],\n  \"3\": \"not excluded\"\n},\n{\n  \"3\": \"The patient's fluid analysis shows CD20 positive cells (Sentence 2). The criterion excludes CD20 negative patients. Since the patient is CD20 positive, they do not meet this exclusion criterion.\",\n  \"2\": [2],\n  \"3\": \"not excluded\"\n},\n{\n  \"4\": \"The patient has a single diagnosis of Burkitt's lymphoma. There is no mention of any other active malignant tumor requiring treatment simultaneously.\",\n  \"2\": [],\n  \"3\": \"not excluded\"\n},\n{\n  \"5\": \"The patient's history includes PCOS, obesity, HTN, migraines, viral encephalitis, DVT, and knee surgery. There is no mention of a history of other malignant tumors.\",\n  \"2\": [5, 6, 7, 8, 9, 10, 11, 12, 13],\n  \"3\": \"not excluded\"\n},\n{\n  \"6\": \"The patient had a pericardiocentesis (a procedure, not necessarily 'serious surgery' in the context of major trauma) and a lumbar puncture. The note mentions 'Knee surgery' in the past history but does not specify the date. However, the most recent procedures (pericardiocentesis, LP) are diagnostic/therapeutic for the current condition. Without a specific date for the knee surgery or evidence of recent serious surgery/trauma within 2 weeks, and assuming the current presentation is the primary event, we cannot confirm exclusion. However, 'serious surgery' is vague. Given the lack of specific dates for past surgeries other than the current admission context, and no mention of recent trauma, we assume not excluded based on available info.\",\n  \"2\": [1, 3, 13],\n  \"3\": \"not excluded\"\n},\n{\n  \"7\": \"The patient has a history of viral encephalitis/meningitis and sinus infection, but there is no mention of current systemic therapy for a serious acute or chronic infection. The current treatment is for lymphoma.\",\n  \"2\": [10],\n  \"3\": \"not excluded\"\n},\n{\n  \"8\": \"The patient has a pericardial effusion and a cardiac mass, but the note does not mention congestive heart failure, uncontrolled coronary heart disease, arrhythmia, or heart infarction within the last 6 months. The effusion was treated with pericardiocentesis.\",\n  \"2\": [0, 1, 4],\n  \"3\": \"not excluded\"\n},\n{\n  \"9\": \"There is no mention of recent vaccination with a live attenuated vaccine in the patient note.\",\n  \"2\": [],\n  \"3\": \"not excluded\"\n},\n{\n  \"10\": \"There is no mention of HIV, AIDS, or untreated active hepatitis in the patient note.\",\n  \"2\": [],\n  \"3\": \"not excluded\"\n},\n{\n  \"11\": \"The patient has a history of R LE DVT (Sentence 12) with an IVC filter placement. However, the note does not specify the date of the DVT. It is listed under 'Past Medical History' alongside other conditions. Without a specific date, we cannot determine if it was less than 12 months ago. However, the instruction says to assume facts not mentioned are not true if medically important. But DVT is a specific history item. If the date is missing, it is 'not enough information' strictly speaking, but often in these tasks, if it's listed as 'Past' without a recent qualifier, it might be assumed old. However, to be safe and accurate: the note says 'R LE DVT s/p IVC filter placement' but gives no date. We cannot confirm if it is < 12 months. Thus, not enough information.\",\n  \"2\": [12],\n  \"3\": \"not enough information\"\n},\n{\n  \"12\": \"The patient has a history of viral encephalitis/meningitis causing residual deficits and seizures/stroke, but there is no explicit mention of a 'mental illness' diagnosis (e.g., depression, schizophrenia, bipolar). Neurological deficits do not equate to mental illness in this context.\",\n  \"2\": [10],\n  \"3\": \"not excluded\"\n},\n{\n  \"13\": \"The note states the patient will provide informed consent and comply with the protocol (Sentence 14). There is no indication that researchers have determined the patient unsuited.\",\n  \"2\": [14],\n  \"3\": \"not excluded\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1214,
+    "prompt_eval_duration": 1978733000,
+    "total_duration": 45314416992
+  },
+  "request_id": "trec-20214__NCT04668365__exc"
+}

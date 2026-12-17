@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1462988,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7b3146bdd6822ceda96abb0a979f0c16e85c2fc250855759ab55ab4ed0796be0",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 43.35528385700309,
+    "started_utc": "2026-12-17T20:53:21Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:53:07.220350683Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1158,
+    "eval_duration": 39411465000,
+    "load_duration": 1462988,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes symptoms of depression (sadness, loss of interest, worthlessness) but contains no mention of suicidal ideation. In clinical notes, the absence of a mention of suicidal ideation typically implies its absence, as it is a critical safety finding that would be documented if present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has 'digestive issues' (sentence 6), but the note explicitly states her 'past medical history is unremarkable' (sentence 10). Digestive issues are not listed as examples of serious/unstable medical illnesses (cardiovascular, kidney, liver, etc.), and without further detail suggesting severity or instability, the criterion is not met.\",\n    [6, 10],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note mentions a history of depression and digestive issues but contains no mention of a seizure disorder. The absence of this specific history in the medical record allows us to assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has MDD (sentence 0) and a negative family history for psychologic problems (sentence 11). There is no mention of organic mental disorder, schizophrenia, bipolar disorder, or substance dependence. The absence of these diagnoses in the note implies they are not present.\",\n    [0, 11],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention a diagnosis of dementia. While a Mini Mental Status Examination (MMSE) score is not provided, the patient is described as able to provide informed consent and comply with the protocol (sentence 13), which suggests cognitive function is sufficient. Without evidence of dementia or a low MMSE score, we assume the criterion is not met.\",\n    [13],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any history of adverse drug reactions or allergies to study drugs (Escitalopram). The absence of this information implies no such history exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"Sentence 3 states the patient 'is on anti-depressants for the past 6 months'. This directly confirms the patient is currently taking antidepressant medications, which meets the exclusion criterion.\",\n    [3],\n    \"excluded\"\n  ],\n  \"7\": [\n    \"The patient note mentions 'digestive issues' and 'menopausal' status but contains no clinical or laboratory evidence of hypothyroidism. The absence of this specific diagnosis implies the patient does not have hypothyroidism.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient has been on antidepressants for 6 months (sentence 3), but the specific medication, dosage, and whether it was an 'adequate trial' (defined as 40mg citalopram or equivalent) are not specified. Furthermore, the note says symptoms are 'still present', which suggests non-response, but without knowing if the previous treatment met the specific 'adequate trial' definition (dosage and duration of specific drug), we cannot definitively confirm exclusion based on the strict definition provided. However, the note lacks the specific drug name and dose required to verify the 'adequate trial' definition. Thus, there is not enough information to confirm if the failure to respond was to an *adequate* trial as defined.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient note contains no mention of electroconvulsive therapy (ECT) in the patient's history. The absence of this information implies the patient has not undergone ECT recently.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient is a 46-year-old woman who is 'menopausal' (sentence 8). Menopause typically indicates the cessation of menstruation and the inability to conceive naturally. While pregnancy is theoretically possible in perimenopause, the explicit statement of being menopausal in a clinical context usually implies she is not pregnant. Additionally, there is no mention of pregnancy testing or positive pregnancy status.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient's HAM-D score is 20 (sentence 12). The exclusion criterion requires a CGI score of 6 or 7. The note does not provide a CGI score. However, a HAM-D score of 20 indicates moderate to severe depression, but it does not automatically equate to a CGI of 6 or 7. Without the specific CGI score, we cannot confirm exclusion. However, since the note does not mention a CGI score of 6 or 7, and such a severe rating would likely be noted if present, we assume the patient does not meet this specific exclusion threshold based on available data.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not provide the patient's height, weight, or BMI. Therefore, it is impossible to determine if the BMI is 39 or greater.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1132,
+    "prompt_eval_duration": 2594179000,
+    "total_duration": 42357900797
+  },
+  "request_id": "trec-202170__NCT00183677__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1235700,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "56e9eb21f13653ba6d64ee9c78292c85aa51cec45e0d6621b1fb77ff0163ecc1",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 41.06488424100098,
+    "started_utc": "2026-12-17T20:54:23Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:54:07.262817425Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1029,
+    "eval_duration": 38401836000,
+    "load_duration": 1235700,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the baby was born at 38 weeks gestational age (Sentence 1), which falls within the required 37-41 weeks range.\",\n    [1],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is currently 5 months old and is breastfed (Sentence 4). This falls into the 'Greater than 3 months' age interval for the Breastmilk Category. The note confirms exclusive breastfeeding, meeting the criteria for this category.\",\n    [4],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient is 5 months old and exclusively breastfed (Sentence 4), fitting the 'Greater than 3 months' sub-criterion for the Breastmilk Category.\",\n    [4],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient is 5 months old, which is outside the 0-48 hours age interval specified for this criterion.\",\n    [],\n    \"not applicable\"\n  ],\n  \"4\": [\n    \"The patient is 5 months old, which is outside the 49 hours - 3 months age interval specified for this criterion.\",\n    [],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient is 5 months old and exclusively breastfed (Sentence 4), which satisfies the condition for the 'Greater than 3 months' Breastmilk Category.\",\n    [4],\n    \"included\"\n  ],\n  \"6\": [\n    \"The patient note does not mention any soy intake. Since the patient is exclusively breastfed (Sentence 4), it is reasonable to infer no soy foods have been consumed. The absence of mention for a medically relevant exclusion factor in a detailed note allows assuming the restriction is met.\",\n    [4],\n    \"included\"\n  ],\n  \"7\": [\n    \"The patient is exclusively breastfed, not on cow-based formula, so this category is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"8\": [\n    \"The patient is 5 months old, outside the 0-48 hours interval, and not on cow-based formula.\",\n    [],\n    \"not applicable\"\n  ],\n  \"9\": [\n    \"The patient is 5 months old, outside the 49 hours - 3 months interval, and not on cow-based formula.\",\n    [],\n    \"not applicable\"\n  ],\n  \"10\": [\n    \"The patient is 5 months old, outside the 'Greater than 3 months' interval for cow-based formula, and is not on cow-based formula.\",\n    [],\n    \"not applicable\"\n  ],\n  \"11\": [\n    \"The patient is exclusively breastfed, not on cow-based formula, so this exception does not apply.\",\n    [],\n    \"not applicable\"\n  ],\n  \"12\": [\n    \"The patient is not in the cow-based formula category, so this restriction is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"13\": [\n    \"The patient is exclusively breastfed, not on soy formula, so this category is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"14\": [\n    \"The patient is 5 months old, outside the 0-48 hours interval, and not on soy formula.\",\n    [],\n    \"not applicable\"\n  ],\n  \"15\": [\n    \"The patient is 5 months old, outside the 49 hours - 3 months interval, and not on soy formula.\",\n    [],\n    \"not applicable\"\n  ],\n  \"16\": [\n    \"The patient is 5 months old, outside the 'Greater than 3 months' interval for soy formula, and is not on soy formula.\",\n    [],\n    \"not applicable\"\n  ],\n  \"17\": [\n    \"The patient is not on soy formula, so this exception does not apply.\",\n    [],\n    \"not applicable\"\n  ],\n  \"18\": [\n    \"The patient's birth weight is stated as 3200 grams (Sentence 3), which falls within the required range of 2501-4499 grams.\",\n    [3],\n    \"included\"\n  ],\n  \"19\": [\n    \"The patient is a 5-month-old male (Sentence 0). The criterion allows male babies from birth to 6 months of age. The patient meets this age requirement.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 459,
+    "prompt_eval_count": 1744,
+    "prompt_eval_duration": 1386723000,
+    "total_duration": 40072288494
+  },
+  "request_id": "trec-202150__NCT00340652__inc"
+}

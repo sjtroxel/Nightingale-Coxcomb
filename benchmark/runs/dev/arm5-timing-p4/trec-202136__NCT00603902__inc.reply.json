@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1765229,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "78187a4494464c2b75d540b766ed7838887b53a6b41ea1e80b7352a6b035a06b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 13.009787396003958,
+    "started_utc": "2026-12-17T20:48:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:47:29.0720934Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 152,
+    "eval_duration": 9797226000,
+    "load_duration": 1765229,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient's BMI is explicitly stated as 41.54 in sentence 8. The inclusion criterion requires a BMI between 30 and 45 kg/m2 for overweight/obese patients. Since 41.54 falls within this range, the patient meets the criterion.\",\n    [1, 8],\n    \"included\"\n  ],\n  \"1\": [\n    \"Sentence 11 explicitly states that the patient will comply with the trial protocol without any practical issues, which directly implies the ability to complete the study duration. Therefore, the patient meets the criterion.\",\n    [11],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 971,
+    "prompt_eval_duration": 2309495000,
+    "total_duration": 12115178966
+  },
+  "request_id": "trec-202136__NCT00603902__inc"
+}

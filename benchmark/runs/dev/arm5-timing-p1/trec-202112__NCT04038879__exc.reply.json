@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1652094,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 18214216007,
+      "size_vram_bytes": 18214216007,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "cdd91060b6fae5e1b02ad1018e735eac7efef83ec0b7300028566fe68a403ba3",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 20.219994329003384,
+    "started_utc": "2026-12-17T20:40:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:39:36.765293803Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 765,
+    "eval_duration": 18220657000,
+    "load_duration": 1652094,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 4 that 'The patient will provide informed consent', directly contradicting the exclusion criterion of inability to provide consent.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient is a 34-year-old woman with a history of gestational diabetes and c-sections, but there is no mention of current pregnancy. In clinical notes, if a patient is currently pregnant, it is a critical fact that would be explicitly stated. Its absence allows us to assume she is not pregnant.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any history of claustrophobia. Since this is a specific psychological condition that would typically be noted if present (especially for an MRI study), and there is no evidence of it, we assume the patient does not have claustrophobia.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has a history of various surgeries (c-section, laser eye, cataract, foot surgery) and Marfan's syndrome, but none of these are described as metallic contraindications to MRI (e.g., non-compatible aneurysm clips). There is no evidence of such contraindications.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note lists Marfan's syndrome, MVP, and regurgitation, but does not mention any known intracardiac shunt (such as ASD or VSD). Without explicit mention of a shunt, we assume this condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"Sentence 1 states the patient 'is now prepared to undergo mitral valve repair/replacement surgery'. Sentence 0 mentions she was 'planned for a MV repair'. This indicates a planned concomitant cardiac surgical procedure (valve procedure), which meets the exclusion criterion.\",\n    [0, 1],\n    \"excluded\"\n  ],\n  \"6\": [\n    \"The patient note mentions 'severe mitral valve prolapse with regurgitation' and 'severe mitral regurgitation', but does not mention any stenosis (narrowing) of the mitral or aortic valves. In the absence of a diagnosis of stenosis, we assume the patient does not have more than mild stenosis.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient has severe mitral regurgitation. The criterion excludes patients with mitral regurgitation who also have greater than mild aortic regurgitation. The note does not mention aortic regurgitation at all. Assuming no mention implies absence or severity less than mild, the patient does not meet this exclusion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"This criterion applies to patients enrolled with aortic regurgitation. The patient has mitral regurgitation, not aortic regurgitation, so this specific criterion is not applicable to her enrollment status.\",\n    [],\n    \"not applicable\"\n  ],\n  \"9\": [\n    \"The patient has Marfan's syndrome and mitral valve prolapse, but there is no mention of Hypertrophic Cardiomyopathy (HCM). These are distinct conditions. Without evidence of HCM, we assume the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 358,
+    "prompt_eval_count": 1038,
+    "prompt_eval_duration": 778958000,
+    "total_duration": 19310401535
+  },
+  "request_id": "trec-202112__NCT04038879__exc"
+}

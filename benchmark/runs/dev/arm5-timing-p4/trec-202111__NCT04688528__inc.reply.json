@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1408927,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c33a1f5e5505ab812fa319ff97459ade9d7d4f44aad9f8cf689ae6d950a812e5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 32.39262226302526,
+    "started_utc": "2026-12-17T20:48:29Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:48:04.422664015Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 979,
+    "eval_duration": 30164206000,
+    "load_duration": 1408927,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 2 that the patient will provide informed consent and comply with the protocol.\",\n    [2],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note mentions 'lethargy' and 'poor oral intake' but does not provide a specific WHO performance status score (0-1). While lethargy might suggest a lower performance status, it is not definitive evidence of meeting the 0-1 criteria without a formal assessment.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient is described as a '75 yo M' in sentence 0, which clearly indicates the patient is 75 years old, satisfying the age requirement of ≥ 18 years.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient has 'metastatic papillary thyroid cancer' (sentence 0 and 1). The trial requires 'invasive HNSCC' (Squamous Cell Carcinoma of Head and Neck). Papillary thyroid cancer is a distinct histological type from HNSCC. Therefore, the patient does not have the required disease type.\",\n    [0, 1],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The patient has a history of XRT and RAI ablation (sentence 1), but the note does not mention a current decision by a Multidisciplinary Tumor Board for primary treatment with radical radiotherapy for HNSCC. Furthermore, since the patient does not have HNSCC (criterion 3), this criterion is not applicable to the current clinical context of the patient's disease.\",\n    [1],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient note does not contain any information regarding baseline imaging of the neck (CT, MRI, or PET/CT) performed for this specific trial screening.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"No information regarding specific CT slice thickness or iodine injection is provided in the note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"No information regarding MRI is provided in the note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"No information regarding FDG-PET/CT is provided in the note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient has papillary thyroid cancer, not HNSCC. Therefore, the T-classification criteria for HNSCC are not applicable to this patient's diagnosis.\",\n    [0, 1],\n    \"not applicable\"\n  ],\n  \"10\": [\n    \"The patient has papillary thyroid cancer, not HNSCC. Therefore, the N-classification criteria for HNSCC are not applicable to this patient's diagnosis.\",\n    [0, 1],\n    \"not applicable\"\n  ],\n  \"11\": [\n    \"The patient has papillary thyroid cancer, not HNSCC. Therefore, the specific contralateral node criteria for HNSCC are not applicable.\",\n    [0, 1],\n    \"not applicable\"\n  ],\n  \"12\": [\n    \"The patient has papillary thyroid cancer, not HNSCC. Therefore, the specific contralateral node criteria for HNSCC are not applicable.\",\n    [0, 1],\n    \"not applicable\"\n  ],\n  \"13\": [\n    \"The patient has papillary thyroid cancer, not HNSCC. Therefore, the specific contralateral node criteria for HNSCC are not applicable.\",\n    [0, 1],\n    \"not applicable\"\n  ],\n  \"14\": [\n    \"The patient has papillary thyroid cancer, not HNSCC. Therefore, the specific ipsilateral node criteria for HNSCC are not applicable.\",\n    [0, 1],\n    \"not applicable\"\n  ],\n  \"15\": [\n    \"The patient note explicitly states the cancer is 'Metastatic to lymph nodes and adrenal glands' (sentence 1). The trial requires 'No distant metastasis'. Adrenal gland metastasis constitutes distant metastasis. Thus, the patient does not meet this criterion.\",\n    [1],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 421,
+    "prompt_eval_count": 1339,
+    "prompt_eval_duration": 1032948000,
+    "total_duration": 31384832221
+  },
+  "request_id": "trec-202111__NCT04688528__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "7c67694b291e8b40039e46d54f24fb6a64d47b74",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2534788,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7edce0e42171a452bef5217fce392038717fa59cd88764318f368065878d6ddf",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 42.54020733499783,
+    "started_utc": "2026-12-17T20:54:59Z"
+  },
+  "reply": {
+    "created_at": "2026-12-17T18:54:44.294531567Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1164,
+    "eval_duration": 40138669000,
+    "load_duration": 2534788,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 46 years old (Sentence 0). This falls within the acceptable range of 18 to 70 years. Therefore, the patient does not meet the exclusion criterion of being under 18 or over 70.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states she is on anti-depressants for the past 6 months (Sentence 3). This constitutes current antidepressant treatment, which is an exclusion criterion.\",\n    [3],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"The patient is currently on anti-depressants (Sentence 3), but the note does not specify the class of the medication (whether it is an SSRI) nor does it mention a previous failed response to an SSRI at maximum tolerated dose for at least 4 weeks. While she has symptoms despite treatment, the specific criteria of 'failed response to SSRI' cannot be confirmed as true based on the text. However, since the note does not mention a prior SSRI failure, we cannot assume it happened. But more importantly, the criterion requires a *previous* failed response. The current treatment is ongoing. Without evidence of a prior failed SSRI trial, we cannot classify as excluded based on this specific criterion alone, though the current treatment (Criterion 1) already excludes her. For this specific criterion, there is no direct evidence of a failed SSRI trial.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any known or suspected hypersensitivity to antidepressants or their ingredients. In the absence of such a report, we assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note describes symptoms of depression (sadness, loss of interest, worthlessness) but does not mention current high suicide risk, suicidal ideation, or attempts. Without explicit mention of high suicide risk, we assume the patient is not at high risk.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient's primary diagnosis is MDD (Sentence 0). The note mentions family history of cancer and her own digestive issues, but does not state that she has a comorbid panic or anxiety disorder as a primary diagnosis. We assume she does not have this comorbidity as the primary diagnosis.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient's past medical history is described as 'unremarkable' (Sentence 10). There is no mention of pre-existing or current diagnosed heart disease. We assume the patient does not have heart disease.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient has 'some digestive issues recently' (Sentence 6). The exclusion criterion lists 'gastrointestinal illness' as a comorbid medical condition that may impair absorption. While 'digestive issues' is vague, it could potentially fall under gastrointestinal illness. However, the note does not specify the severity or if it impairs absorption. Given the instruction to minimize 'not enough information' and assume facts not mentioned are not true, and 'digestive issues' is not explicitly 'gastrointestinal illness' in a medical sense that excludes, we lean towards not excluded, but it is borderline. However, looking at the list: type 1 diabetes, medicated hypertension, epilepsy, etc. are not mentioned. The 'digestive issues' are recent and vague. Without confirmation of a specific GI illness that impairs absorption, we cannot definitively exclude. But wait, the criterion says 'gastrointestinal illness... that may impair antidepressant absorption'. If the patient has digestive issues, is it an illness? It's ambiguous. However, usually 'unremarkable' history (Sentence 10) covers major conditions. Sentence 6 is a complaint. Let's assume 'digestive issues' does not equate to a disqualifying 'gastrointestinal illness' without further specification of severity or type (e.g., IBD, ulcers). Thus, not excluded.\",\n    [6, 10],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient's past medical history is unremarkable (Sentence 10) and no clinically significant abnormalities or unstable medical conditions are mentioned. The digestive issues are noted but not described as serious or unstable. We assume no such conditions exist.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient is a 46-year-old woman who is menopausal (Sentence 8). The exclusion criterion excludes pregnant or breastfeeding women. Menopause implies she is not pregnant or breastfeeding. Therefore, she does not meet this exclusion criterion.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient is menopausal (Sentence 8). The criterion states that women who are postmenopausal (amenorrhea for at least 12 consecutive months) are not considered Women of Childbearing Potential (WOCP). Since she is menopausal, she is not WOCP, and thus the requirement for contraception does not apply. She is not excluded by this criterion.\",\n    [8],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 622,
+    "prompt_eval_count": 1678,
+    "prompt_eval_duration": 1124297000,
+    "total_duration": 41574174991
+  },
+  "request_id": "trec-202170__NCT01568307__exc"
+}
