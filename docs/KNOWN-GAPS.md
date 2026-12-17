@@ -2,7 +2,35 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-17 ~9:15 AM (STEP 2 BUILT AND REVIEWED; DRAWS AND STAGE 1 WRITTEN; HIS C2 NEXT)
+## START HERE — where things stand, 2026-12-17 ~11:45 AM (RUNPOD READY, TERMINATE TEST PASSED; THE RENTAL NEXT)
+
+> **Steps 1-4 of Part 1 are done** (`docs/phases/evidence/phase-4/checks.md`). His Runpod account: **$10 deposited**
+> (the console's minimum; **$8 stays the spending stop**, his call), Auto-Pay disabled, signed in through GitHub, no
+> API key, Runpod's agent setup declined. SSH key `~/.ssh/nc-runpod` on Credentials. Prices that hour: **community
+> 4090 $0.34** but **"Unavailable" with Public IP ticked**; secure 4090 $0.89, unavailable; with a public IP, a
+> community **RTX 3090 (24 GB) $0.22** and 3090 Ti $0.27 were listed. **The terminate test PASSED, $0.01:** a
+> community 3070 with a public IP took `scp` and `ssh` with the new key, `pod.sh deadman 2` deleted the pod by
+> itself (Pods list empty, spend $0.000/hr). Ledger: lines 3-4 **$0.01 of $8**, gpu balance $9.99, v1 $4.76.
+> **Next: the rental (§12-§13), one sitting of about three hours with him at the terminal.** Open before it: the
+> card (a community 4090 with a public IP when one is listed, or the 3090; the card is stage 2's), the template and
+> CUDA version for training, and a runbook of every command in order. **~12:15 PM: the runbook is written**
+> (`scratch/phase-4-rental-runbook.md`, twelve steps); **smaller choice 6's copy-back had no code, now built**
+> (`benchmark/arm5/restore_untouched.py`, his call; the Part 1 doc §16b item 4). **Uncommitted:** these docs,
+> `checks.md`, the ledger, the copy-back and its tests; **his commit is the runbook's step 0**, before deploying. **Calendar:** about five days ahead; Part 1 could close around 12/20-12/23.
+
+## 2026-12-17 ~9:20 AM — stage 1 locked and pushed; his Runpod checks next (the START HERE block as it stood)
+
+> **Steps 2 and 3 are done.** His C2 `9ff6faf` (the Part 1 doc, step 1's `checks.md`, step 2's code with the review's
+> three fixes, the draws, `addendum-1.toml`) and C3 `5f37f92` (`benchmark/lock-arm5-1.json`, written from `9ff6faf`)
+> are pushed; **CI green** (run 50085143659; `lock-arm5-check` matches). Arm 5's settings are now fixed before the
+> teacher's first answer (DoD 2). **Nothing sent, rented or downloaded; lines 3-4 still $0 of $8.** **Next:** his
+> RunPod console items (§9.1: the 4090's community and secure prices that day, the deposit of no more than $8 with
+> auto-pay off, the zero-balance wording, a new `~/.ssh/nc-runpod` key added, whether community 4090s list a public
+> IP with TCP 22) into `checks.md` and a ledger `balance` row; then **the terminate test** (§9.2, about two cents);
+> then the rental (§12-§13). **This doc edit is uncommitted and rides with the next commit.** **Calendar:** about
+> five days ahead; Part 1 could close around 12/20-12/23.
+
+## 2026-12-17 ~9:15 AM — step 2 reviewed; draws and stage 1 written; his C2 next (the START HERE block as it stood)
 
 > **Step 2's code is built** (Sonnet) **and reviewed** (Opus): no defect in the laptop code; three fixes at review
 > (his yes), all in files stage 1 hashes: `train.py` checks that the trainer's collator keeps the completion-only

@@ -468,10 +468,10 @@ a short check of three or four questions for him.
 | Step | What | Who | Commit |
 |---|---|---|---|
 | 0 **[done 2026-12-17 ~8:10 AM]** | He takes D1-D6; the amendments (§3) applied | him; Opus | ~~C1~~ **folded into C2** (his call, 2026-12-17 ~8:05 AM: nothing between them needs a clean tree) |
-| 1 **[Claude's part done 2026-12-17 ~8:20 AM, `evidence/phase-4/checks.md`: the file pinned, the tokenizers equal; his §9.1 items open]** | The free checks: the teacher file's revision, SHA-256 and license notice; the 27B's tokenizer hash against the 4B's; Ollama's install script takes a version; his console (§9.1); his SSH key | Opus; him | in C2 |
+| 1 **[done 2026-12-17: Claude's part ~8:20 AM; his §9.1 items ~10:50-11:30 AM, `evidence/phase-4/checks.md`: $10 deposited (the console's minimum; $8 stays the stop, his call), community 4090 $0.34, full SSH through a public IP proved]** | The free checks: the teacher file's revision, SHA-256 and license notice; the 27B's tokenizer hash against the 4B's; Ollama's install script takes a version; his console (§9.1); his SSH key | Opus; him | in C2 |
 | 2 **[done 2026-12-17 ~9:15 AM: built by Sonnet (report `scratch/p4-s2-report.md`), reviewed by Opus, three fixes at review, §16b]** | The code: `arm5/draws.py`, the addendum models and `lock-arm5`, `run_ollama_parallel` and `local`'s three flags, the loopback rule, `arm5 timing`, `arm5 build-training`, `arm5 size`, `arm5 compare-gguf`, `train.py`, `pod.sh`, `export.sh`'s two variables (defaults unchanged, so `export.sh` with none set is the Phase 2 path), the large-file and fixer excludes for the new write-once files; tests on fakes | **Sonnet, from a `scratch/` prompt**; a **separate Opus reviews** | C2 |
-| 3 **[draws and stage 1 written 2026-12-17 ~9:00 AM, ride in C2; the lock after C2]** | The draws run; stage 1 written; `lock-arm5 --stage 1 --write` | Opus; him reads stage 1 | **C2 carries the draws and stage 1** (`lock-arm5 --write` refuses a file not committed in `HEAD`, so the lock cannot share their commit); **C3 is the lock alone, pushed, CI green: the last commit before any teacher call** (review finding 4, his, 2026-12-17) |
-| 4 | The terminate test (§9.2) | him; Opus reads back | ledger rows, with step 6's commit |
+| 3 **[done 2026-12-17 ~9:15 AM: draws and stage 1 in his C2 `9ff6faf`; `lock-arm5-1.json` written from it, his C3 `5f37f92`, pushed, CI green (run 50085143659)]** | The draws run; stage 1 written; `lock-arm5 --stage 1 --write` | Opus; him reads stage 1 | **C2 carries the draws and stage 1** (`lock-arm5 --write` refuses a file not committed in `HEAD`, so the lock cannot share their commit); **C3 is the lock alone, pushed, CI green: the last commit before any teacher call** (review finding 4, his, 2026-12-17) |
+| 4 **[done 2026-12-17 ~11:40 AM: PASSED, $0.01; `checks.md`]** | The terminate test (§9.2) | him; Opus reads back | ledger rows, with step 6's commit |
 | 5 | The rental (§12-§13), one command at a time | him; Opus reads back each | backup commit of the run folders after the pod is gone |
 | 6 | The laptop check (§14), stage 2, `lock-arm5 --stage 2 --write`, the cut-rule record, the explanation, START HERE, ROADMAP | Opus; him | C-close of Part 1 |
 
@@ -494,7 +494,7 @@ are all accepted. Checked live: RunPod's v2 terminate is `DELETE https://api.run
 runner when a request's runner options match (`server/sched.go`, `reloadReason`); TRL's current collator keeps a
 `labels` column.
 
-**Fixed at review** (his yes, 2026-12-17 ~8:54 AM), before stage 1 was written, since stage 1 hashes these files:
+**Fixed at review** (his yes, 2026-12-17 ~8:54 AM), before stage 1 was written, since stage 1 hashes these files (items 1-3; item 4 came later that morning):
 
 1. **The loss on the completion only was an assumption about TRL's version.** Current TRL keeps a dataset's `labels`;
    older releases rebuilt them from `input_ids`, which would have trained on the prompt too, silently, and `pod.sh
@@ -512,6 +512,20 @@ runner when a request's runner options match (`server/sched.go`, `reloadReason`)
    adapted, and the attention of 8. By arithmetic from the config, not run: about 21 million adapter weights; the
    linear-attention projections would add about 11 million. `train.py` now writes the adapted modules by part and
    name, and the trainable weight count, into `losses.json` and `MERGE-RECORD.json`; Phase 6's methods page states it.
+
+4. **Smaller choice 6 had a rule and no code** (found 2026-12-17 ~11:45 AM writing the rental runbook): step 2
+   built only the report of which tensors differ (`compare_gguf.py --allow-from-publisher`), not the copy-back the
+   rule names. **Built by Opus at his call (~11:48 AM), before the rental:** `benchmark/arm5/restore_untouched.py`
+   (standard library only, run on the pod's Python): every tensor the publisher's checked download holds and a
+   merged folder lacks is copied **byte for byte** into `model-restored.safetensors` and named in the folder's
+   index (llama.cpp `b12931`'s converter reads the index when present, else every `model*.safetensors`:
+   `conversion/base.py`, read that day); **only `mtp.` and `model.visual.` names may be restored**, any other
+   missing tensor refuses and writes nothing; `RESTORE-RECORD.json` lists each one with its SHA-256. Run after every
+   merge (a no-op when nothing is missing), so the rule is applied the same way whatever the merge does. Tests on
+   fake folders (`tests/test_arm5_restore.py`, 9); a read-only check on the laptop's real 4B (738 tensors, 312 in
+   the untouched parts: "NOTHING MISSING"). A new file, so stage 1's lock is unchanged; Part 2's stage 3 hashes it.
+   Expected to matter: by Claude's knowledge, unverified, the transformers model class does not load `mtp.*`, so a
+   merged save may lack it.
 
 **Noted, not changed:** stage 1 hashes `pod.sh`, `train.py` and `compare_gguf.py`, none of which has run on a pod,
 so a fix there makes `lock-arm5-1-2.json` and a deviations entry (cheap and honest; expect one). `addendum-1.toml` is

@@ -33,3 +33,6 @@ date,kind,provider,line,amount_usd,source,note
 2026-12-16,charge,anthropic,2,0.09,"runner, billed usage","run eval-v1-haiku-run3; 210 billed replies, 305851 input and 287228 output tokens; batch msgbatch_01X3W58ZHMbHmjyogFDt826q"
 2026-12-16,charge,anthropic,2,0.09,"runner, billed usage","run eval-v1-haiku-run4; 210 billed replies, 305851 input and 290954 output tokens; batch msgbatch_017rinKBb9S9p3fKa7LJVeup"
 2026-12-16,charge,anthropic,2,0.09,"runner, billed usage","run eval-v1-haiku-run5; 210 billed replies, 305851 input and 295944 output tokens; batch msgbatch_013Li744DVudXtvg9z4tSvHC"
+2026-12-17,balance,gpu,,10.00,"RunPod console, Billing",starting deposit; the console minimum is $10 (his call 2026-12-17: $8 stays the spending stop for lines 3-4); auto-pay disabled
+2026-12-17,charge,gpu,4,0.01,"RunPod console, balance difference","terminate test (Part 1 IMPLEMENTATION doc §9.2): community RTX 3070 with a public IP, $0.13/hr, about 5 minutes; deleted by its own dead-man timer"
+2026-12-17,balance,gpu,,9.99,"RunPod console, Billing",after the terminate test; spend rate $0.000/hr; no pod listed

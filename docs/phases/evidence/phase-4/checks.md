@@ -15,12 +15,60 @@ sent anywhere but public reads.
 
 ## His checks (§9.1), to do before the terminate test
 
-1. **Price:** the 4090's community and secure hourly rates in his RunPod console, that day: _____
-2. **Deposit:** prepaid **$8.00, no more**, auto-pay off. The console's minimum deposit: _____ (if above $8, his call)
-3. **The zero-balance rule** as his console or billing page states it: _____
+1. **Price:** the 4090's community and secure hourly rates in his RunPod console, that day: **2026-12-17 ~11:15 AM,
+   legacy deploy flow: Community Cloud RTX 4090 $0.34/hr (24 GB VRAM, 46 GB RAM, 16 vCPU, "Low" availability);
+   Secure Cloud RTX 4090 $0.89/hr, "Unavailable"** (the morning's $0.69 secure figure was stale; the new deploy flow
+   shows only the secure price, $0.89, with container disk $0.007/hr per 50 GB). Secure cards with stock that hour, for
+   the record: A40 48 GB $0.59, RTX A6000 48 GB $0.69, L4 24 GB $0.69 (all "Low"). The card is stage 2's, not stage
+   1's. At $0.34 the Part 1 rental's timer-bounded worst case is about $1.36 plus disk.
+2. **Deposit:** prepaid **$8.00, no more**, auto-pay off. The console's minimum deposit: **"The minimum transaction is
+   $10"** (Billing, 2026-12-17 ~10:54 AM). **His call, ~10:59 AM: deposit $10, and $8 stays the spending stop** (the
+   ledger's lines 3-4, the size rule's R and the cut rule are unchanged; the other $2 is unused and not refundable).
+   Deposited 2026-12-17 ~10:58 AM: **balance $10.00, Auto-Pay "Disabled"**, one card saved, spend rate $0.000/hr. The
+   account's Usage Limits tab has no spending cap, only concurrency (Starter tier: 8 GPUs at once), so Runpod's own
+   $0 stop now sits at $10, behind the dead-man timer and his terminate. Signed in through GitHub; Runpod MFA left off
+   (his call: the login is GitHub's, prepaid, no auto-pay). Runpod's agent setup (`agents.runpod.io`) declined: it
+   would let Claude create pods, against smaller choice 1. No API key made.
+3. **The zero-balance rule** as his console or billing page states it: **the Billing page does not state it.** His
+   settings page: a low-balance email below $5.00 "and a console alert when your Pods are about to be force-stopped".
+   Runpod's docs (the IMPLEMENTATION doc §2, read that morning): pods without a network volume are terminated at $0.
 4. **SSH:** a new `ed25519` key (`~/.ssh/nc-runpod`), its public half on the console's credentials page; whether
    community 4090 listings show a public IP with TCP 22: _____
-5. **The ledger:** a `balance` row for `gpu` with the deposit.
+   **Key done 2026-12-17 ~11:09 AM:** `~/.ssh/nc-runpod` made on the laptop (ed25519, no passphrase, fingerprint
+   `SHA256:LU8089eWV0/IqBR20HpQ3PjGpNcbsNOHMahnERv6kUw`); its public half added on Credentials, SSH public keys, named
+   `nc-runpod` (the console shows the name and date, no fingerprint; the first SSH login proves the match).
+   **Public IP, 2026-12-17 ~11:18-11:22 AM:** the legacy flow has a "Public IP" filter. With it ticked (Community
+   Cloud, any internet speed) **the 4090 was "Unavailable"**; unticked, it had shown $0.34 "Low" minutes earlier
+   (with the internet-speed filter at "Med - 400 Mb/s" it was also hidden). Availability moves by the minute; the
+   rental waits for a community 4090 with a public IP, checked free at other hours. Not decided: if none appears, a
+   Secure Cloud 4090 ($0.89, unavailable that hour) or a community RTX 5090 (32 GB, $0.69, "Low") are the candidates,
+   decided with real listings (the card is stage 2's). The terminate test does not need a 4090: the cheapest
+   community card with a public IP proves the timer, the key and full SSH at once.
+   **With Public IP ticked, ~11:24 AM (Community, any speed), priced and listed:** RTX 3070 8 GB $0.13, RTX 3090
+   24 GB $0.22, V100 16 GB $0.23, RTX 3090 Ti 24 GB $0.27, RTX 5080 16 GB $0.39, A100 SXM 80 GB $1.39, H100 NVL 94 GB
+   $2.59 (all "Low"); 4090 and 5090 "Unavailable".
+5. **The ledger:** a `balance` row for `gpu` with the deposit. **Done 2026-12-17: $10.00.**
+
+## The terminate test (§9.2, D5), 2026-12-17 ~11:30-11:40 AM CST: PASSED
+
+- **The pod:** `nc-terminate-test`, Community Cloud, Public IP ticked, 1x RTX 3070 (8 GB) at $0.13/hr plus disk
+  $0.003/hr, On-Demand, template Runpod PyTorch 2.4.0 (`runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04`),
+  container disk 20 GB, **volume 0, no network volume**, Jupyter off. The console warned of a CUDA mismatch (the host
+  runs CUDA 13.0, the template lists 12.4-12.9; no GPU was used) and of the host's removal from Runpod from Dec 19
+  (irrelevant to a ten-minute pod; the rental avoids a host with maintenance inside its window).
+- **Full SSH works:** the Connect panel listed "SSH over exposed TCP (Supports SCP & SFTP)", `root@64.119.209.250 -p
+  21744`. `scp` with `~/.ssh/nc-runpod` copied `pod.sh` (9,350 bytes, the committed and locked file; no password
+  asked: **the key matches**); `ssh` logged in (Ubuntu 22.04.5, `root@5b6b15ef6d0e`).
+- **The timer:** `bash pod.sh deadman 2` printed `armed: pod 6afqpngb6a2tjn is deleted at 17:36 UTC (2 min)` (the ID
+  equals the Connect panel's). At 17:36 UTC the session ended, "Connection to 64.119.209.250 closed by remote host";
+  the log's status line did not reach the screen first (the pod was gone before the script could print it).
+- **Passed:** afterwards **the Pods list is empty** (a stopped pod would still be listed, as "Exited") and the spend
+  rate is **$0.000/hr**: the pod-scoped key may delete its own pod, so **the `runpodctl stop` fallback was not
+  needed and D5 (a) stands.** Cost: **$0.01** ($10.00 to $9.99), ledger line 4.
+- **Confirmed by the console's Audit logs** (read ~11:41 AM): "created a Pod 6afqpngb6a2tjn" and "created an API key"
+  at 11:30:21 AM; **"deleted a Pod 6afqpngb6a2tjn" and "deleted an API key" at 11:36:24 AM**, the timer's minute.
+  The key is the pod-scoped one Runpod makes with each pod (he made none): **it is deleted with its pod**, so no
+  credential outlives the rental.
 
 ## The dashboard, after each rental
 
