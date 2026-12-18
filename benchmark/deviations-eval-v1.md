@@ -98,3 +98,17 @@ Not a new deviation: the facts entries 2 and 4 said would be recorded, written a
   IMPLEMENTATION doc findings 3-4, D3 (a) and D4 (a); his decision 2026-12-17 ~7:59 AM.
 - **Effect on the runs:** none on arms 1-4, scored 2026-12-16 before it. Arm 5 and the teacher's reference score have
   not run. No file `lock.json` hashes changes.
+
+## 7. 2026-12-18 — stage 1's training script keeps the frozen base in bf16 (`lock-arm5-1-2.json`)
+
+- **What:** `benchmark/arm5/train.py`, hashed by stage 1, now sets `UNSLOTH_LORA_BASE_INT8=0` before Unsloth is
+  imported and records it in `losses.json` and `MERGE-RECORD.json`. Stage 1 is re-locked as
+  `benchmark/lock-arm5-1-2.json`; `addendum-1.toml` and every other file it hashes are unchanged, and
+  `lock-arm5-1.json` stays as the record of what was hashed before the teacher's first call.
+- **Why:** on the Part 1 rental's RTX 3090, Unsloth 2026.12.10 ran a LoRA's frozen 16-bit base in int8 by default
+  ("int8 LoRA base on 128 Linear layers"). Stage 1's `precision = "bf16"` (and `05`, which rejected a quantized base)
+  does not allow it. The toy run set the variable by hand (`docs/phases/evidence/phase-4/toy-run.md` §6); the fix makes
+  the script do what stage 1 already says. Expected at step 2's review (Part 1 IMPLEMENTATION doc §16b, "Noted, not
+  changed").
+- **Effect on the runs:** none. No setting changes; arms 1-4 do not use the script; the teacher's TREC answers were
+  made before it; arm 5 has not been trained. Stage 2 (`lock-arm5-2.json`) names this lock as its previous stage.

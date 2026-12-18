@@ -72,4 +72,7 @@ sent anywhere but public reads.
 
 ## The dashboard, after each rental
 
-_____
+- **After the Part 1 rental, 2026-12-17 ~4:30 PM CST** (read back that afternoon): the Pods list empty, spend rate
+  $0.000/hr, balance **$9.19** (the rental $0.80; ledger line 4). Detail: `toy-run.md` §1.
+- **Re-checked 2026-12-18 ~9:15 AM CST (his read of the console):** **no pods, no network volumes**, spend rate
+  **$0.000/hr**, balance **$9.19**. Nothing on the account bills. This is Part 1's last dashboard line (DoD 7).

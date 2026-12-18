@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "training": {
+      "cut off": 0,
+      "kept": 47,
+      "no reply": 0,
+      "refused": 0,
+      "unparseable": 3
+    },
+    "validation": {
+      "cut off": 0,
+      "kept": 5,
+      "no reply": 0,
+      "refused": 0,
+      "unparseable": 0
+    }
+  },
+  "runs": {
+    "arm5-timing-p1": {
+      "records_sha256": "fa92abe5d0d61ecb3efe3a51e04dfe59564dad1141f22717b48c27cca5f86cbb",
+      "replies": 20,
+      "split": "training"
+    },
+    "arm5-toy-teacher": {
+      "records_sha256": "7330920a3455a8c355f97e0254328bbc28e477ca5e1a43d306f73fcf7b646d46",
+      "replies": 30,
+      "split": "training"
+    },
+    "arm5-toy-validation": {
+      "records_sha256": "6c8c881ed059ef9a9c0684f0883e5a541b5ea2f55fbf3931df8a036c695a52b5",
+      "replies": 5,
+      "split": "validation"
+    }
+  },
+  "teacher": {
+    "digest_from": "--teacher-digest",
+    "model": "nc-qwen3.5-27b-teacher",
+    "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd"
+  },
+  "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+}

@@ -21,6 +21,12 @@ the pure parts are tested on the laptop with the standard library alone.
    and the publisher's non-weight files are copied over Unsloth's copies.
 
 ``--steps 0``: no training; an untouched adapter is created and merged into ``out/merged-zero/`` (§13.2).
+
+**The frozen base stays bf16** (*fixed 2026-12-18, `lock-arm5-1-2.json`, deviations entry 7*): on the Part 1
+rental's RTX 3090, Unsloth 2026.12 ran a LoRA's frozen 16-bit base in int8 by default ("int8 LoRA base on 128
+Linear layers"), which stage 1's ``precision = "bf16"`` does not allow. ``main`` sets
+``UNSLOTH_LORA_BASE_INT8=0`` before Unsloth is imported (the toy run set it by hand), and both records carry
+the environment it ran with.
 """
 
 from __future__ import annotations
@@ -42,6 +48,8 @@ END_OF_TURN = "<|im_end|>"
 IGNORE = -100
 HERE = Path(__file__).resolve().parent
 WEIGHTS_LIST = HERE.parent / "export" / "weights-sha256.txt"
+# Set by ``main`` before any Unsloth import, and recorded: stage 1's bf16 holds for the frozen base too.
+ENVIRONMENT = {"UNSLOTH_LORA_BASE_INT8": "0"}
 
 Listed = list[tuple[str, int, str]]  # (path, size, SHA-256)
 
@@ -285,6 +293,7 @@ def _merge(
         "publisher_files_copied": copied,
         "versions": versions(),
         "adapter": dict(adapter),
+        "environment": {name: os.environ.get(name) for name in ENVIRONMENT},
     }
     (merged / "MERGE-RECORD.json").write_text(
         json.dumps(record, indent=2, sort_keys=True) + "\n", encoding="utf-8"
@@ -338,6 +347,7 @@ def train(
         "validation_records": len(held),
         "train_tokens_per_epoch": sum(len(e["input_ids"]) for e in encoded),
         "epochs": epochs,
+        "environment": {name: os.environ.get(name) for name in ENVIRONMENT},
     }
 
     def save_losses() -> None:
@@ -411,6 +421,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     os.environ["HF_HUB_OFFLINE"] = (
         "1"  # everything is local: a missing file fails, nothing downloads
     )
+    os.environ.update(ENVIRONMENT)  # before any Unsloth import: the frozen base stays bf16
     try:
         training = tomllib.loads(args.addendum.read_text(encoding="utf-8"))["training"]
         listed = parse_weights_list(WEIGHTS_LIST.read_text(encoding="utf-8"))

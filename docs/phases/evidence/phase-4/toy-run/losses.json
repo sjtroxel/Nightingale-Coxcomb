@@ -1,0 +1,42 @@
+{
+  "adapter": {
+    "adapted_modules": {
+      "language:down_proj": 32,
+      "language:gate_proj": 32,
+      "language:k_proj": 8,
+      "language:o_proj": 8,
+      "language:q_proj": 8,
+      "language:up_proj": 32,
+      "language:v_proj": 8
+    },
+    "trainable_weights": 21233664
+  },
+  "chosen_epoch": 1,
+  "epochs": 1,
+  "peak_gpu_memory_reserved_mib": 18406.0,
+  "tokens_per_second": 766.5305195460642,
+  "train_records": 47,
+  "train_runtime_seconds": 110.9584,
+  "train_tokens_per_epoch": 85053,
+  "training": [
+    {
+      "epoch": 0.3404255319148936,
+      "loss": 0.4392871558666229,
+      "step": 1
+    },
+    {
+      "epoch": 0.6808510638297872,
+      "loss": 0.4385635554790497,
+      "step": 2
+    },
+    {
+      "epoch": 1.0,
+      "loss": 0.3992105722427368,
+      "step": 3
+    }
+  ],
+  "validation": {
+    "1": 0.32274937629699707
+  },
+  "validation_records": 5
+}

@@ -194,6 +194,23 @@ def test_a_bad_weights_folder_stops_before_any_model_is_loaded(
     assert "torch" not in sys.modules and not (tmp_path / "out").exists()
 
 
+def test_the_frozen_base_is_kept_bf16_before_unsloth_is_imported(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """The Part 1 rental's finding (deviations entry 7): Unsloth 2026.12 runs the frozen base in int8 on a
+    3090 unless ``UNSLOTH_LORA_BASE_INT8=0``. ``main`` sets it before anything can import Unsloth."""
+    assert train.ENVIRONMENT == {"UNSLOTH_LORA_BASE_INT8": "0"}
+    monkeypatch.delenv("UNSLOTH_LORA_BASE_INT8", raising=False)
+    monkeypatch.delenv("HF_HUB_OFFLINE", raising=False)
+    stage = tmp_path / "addendum-1.toml"
+    stage.write_text(addendum.render(addendum.template_stage1(ROOT)), encoding="utf-8")
+    argv = ["--weights", str(tmp_path), "--out", str(tmp_path / "out"), "--addendum", str(stage)]
+    assert train.main([*argv, "--steps", "0"]) == 1  # refused at the weights check, before any load
+    capsys.readouterr()
+    assert os.environ["UNSLOTH_LORA_BASE_INT8"] == "0"
+    assert "unsloth" not in sys.modules
+
+
 # --- compare_gguf.py --------------------------------------------------------------------------
 
 
