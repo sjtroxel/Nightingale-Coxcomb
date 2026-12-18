@@ -1,0 +1,66 @@
+{
+  "base": {
+    "run": {
+      "failed_attempts": 0,
+      "no_reply": 0,
+      "reply_from_another_model": 0
+    },
+    "tokens": {
+      "eval_count": {
+        "largest": 8192,
+        "mean": 579.557143,
+        "median": 376.0,
+        "replies": 210
+      },
+      "largest_prompt_eval_count": 1930
+    }
+  },
+  "n": 959,
+  "schema": "nightingale-coxcomb/eval-v1-teacher-extras/1",
+  "teacher": {
+    "card": {
+      "cloud": "community",
+      "gpu": "RTX 3090",
+      "price_read_on": "2026-12-17",
+      "price_usd_per_hour": "0.237"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "ollama_manifest_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+    "ollama_version": "0.40.22",
+    "run": {
+      "failed_attempts": 0,
+      "no_reply": 0,
+      "reply_from_another_model": 0
+    },
+    "timing": {
+      "answered_call_seconds": {
+        "largest": 76.956665,
+        "mean": 18.221936,
+        "median": 12.775979,
+        "replies": 210
+      },
+      "invocations": [
+        {
+          "ended_by": null,
+          "n": 1,
+          "no_reply": 0,
+          "parallel": 4,
+          "seconds": 977.234324,
+          "sent": 210,
+          "skipped": 0
+        }
+      ],
+      "label": "under parallel load (P = 4)",
+      "parallel": 4
+    },
+    "tokens": {
+      "eval_count": {
+        "largest": 2041,
+        "mean": 484.07619,
+        "median": 333.5,
+        "replies": 210
+      },
+      "largest_prompt_eval_count": 1930
+    }
+  }
+}
