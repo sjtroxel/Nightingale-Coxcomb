@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 937291,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4ccbcb9d8eff236833a4e58f59ee6e887ca945fe353dffa8806a17a5c7187a58",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 22.95180755201727,
+    "started_utc": "2026-12-18T20:52:04Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:52:27.074549038Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 592,
+    "eval_duration": 21771317000,
+    "load_duration": 937291,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with symptoms of OSA (snoring, pauses in breathing). The note explicitly states 'No history of headache or night terrors' but does not mention other specific sleep disorders like narcolepsy, periodic leg movements, or central sleep apnea. Since the note does not list these conditions and they are not implied by the current symptoms, we assume they are not present.\",\n    [0, 1],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes a 10-year-old boy with sleep symptoms and behavioral issues but does not mention any acute or unstable medical conditions such as heart attack or congestive heart failure. In the absence of such mentions, we assume the patient is medically stable.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not contain any information regarding the patient's current or past medication use, specifically psychotropic medications. While the note mentions behavioral issues, it does not confirm or deny medication use. However, per the instruction to assume a fact is not true if not mentioned in a medically important context, we assume no such medications are being used.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient is a 10-year-old boy. The criterion regarding recreational drug use or alcohol abuse is not explicitly addressed in the note. However, given the patient's age and the lack of any mention of substance abuse, and following the instruction to assume negative for unmentioned medically important facts, we assume no history of abuse.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is a 10-year-old male. Pregnancy is biologically impossible for this patient, making the criterion not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The note states the patient will 'provide informed consent' and 'comply with the trial protocol'. Providing informed consent implies the ability to communicate verbally, read, and write. Therefore, the patient does not meet the exclusion criterion.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The note mentions the patient has 'declining grades' and 'lack of attention', which could suggest cognitive issues, but these are symptoms of sleep deprivation rather than a confirmed cognitive impairment. The note does not explicitly state the patient has visual, hearing, or cognitive impairment. Furthermore, the ability to provide informed consent (Sentence 3) suggests no severe cognitive impairment preventing participation. We assume no such impairments exist based on the lack of direct evidence.\",\n    [2, 3],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 486,
+    "prompt_eval_count": 915,
+    "prompt_eval_duration": 580652000,
+    "total_duration": 22616974326
+  },
+  "request_id": "sigir-20158__NCT00393913__exc"
+}

@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1123580,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e20cd4bc49ebd4f5f19dc7889c9660406fedc98053485acb687609890f00e189",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 10.863666090008337,
+    "started_utc": "2026-12-18T20:45:40Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:45:51.153861797Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 351,
+    "eval_duration": 9706824000,
+    "load_duration": 1123580,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be a child with probable bacterial meningitis. The patient note describes a 44-year-old man (Sentence 0), which fails the age requirement for 'children'. Additionally, while the patient has fever, neck stiffness, and a history of skull fracture with clear fluid (suggesting CSF leak), there is no mention of cerebrospinal fluid (CSF) examination results (turbidity, cell count, protein, glucose) required to establish 'probable bacterial meningitis' per the criterion's definition. Since the age criterion is definitively not met, the patient is excluded.\",\n    [0, 2, 3],\n    \"not included\"\n  ],\n  \"1\": [\n    \"This criterion requires laboratory confirmation of a bacterial pathogen in CSF or blood. The patient note mentions symptoms consistent with meningitis (fever, nuchal rigidity) but contains no information regarding CSF culture, Gram stain, antigen detection, or blood culture results. As there is no evidence of confirmed bacterial meningitis, and the patient is an adult (not a child), the criterion is not met.\",\n    [],\n    \"not included\"\n  ],\n  \"2\": [\n    \"This criterion requires the patient to be a child with a clinical syndrome consistent with bacterial meningitis. The patient is explicitly stated to be a 44-year-old man (Sentence 0), which does not meet the 'child' requirement. Therefore, the criterion is not applicable to this patient's demographic profile for this specific study.\",\n    [0],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 462,
+    "prompt_eval_count": 868,
+    "prompt_eval_duration": 622364000,
+    "total_duration": 10466757721
+  },
+  "request_id": "sigir-201512__NCT02467309__inc"
+}

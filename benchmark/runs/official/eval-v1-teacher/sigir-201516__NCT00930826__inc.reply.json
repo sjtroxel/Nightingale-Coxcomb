@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 984521,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4439bb4794be6918187c4d3fa3912ce95f48dad3b0afe42c81c4cc1dd4e81fac",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 8.357194722018903,
+    "started_utc": "2026-12-18T20:47:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:47:09.169064551Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 258,
+    "eval_duration": 7150249000,
+    "load_duration": 984521,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with wheezing and a history of allergic rhinitis, but the note explicitly states 'no history of wheezing' prior to this event. A clinical diagnosis of bronchial asthma typically requires a history of recurrent symptoms or specific diagnostic testing, neither of which is confirmed in this note. The current episode could be due to aspiration (sandbox incident) rather than asthma. Therefore, there is insufficient evidence to confirm a diagnosis of bronchial asthma.\",\n    [0, 1, 2, 3, 6],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient is a 4-year-old boy. While the note states the patient will comply with the protocol, it does not explicitly state the patient's ability to swallow tablets. However, in clinical contexts, a 4-year-old's ability to swallow tablets is often uncertain without specific mention, and the note does not provide direct evidence of this capability. Since the note does not confirm this specific physical ability, and it is a critical inclusion criterion, we cannot assume it is met.\",\n    [0, 8],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 462,
+    "prompt_eval_count": 750,
+    "prompt_eval_duration": 584786000,
+    "total_duration": 7943136812
+  },
+  "request_id": "sigir-201516__NCT00930826__inc"
+}

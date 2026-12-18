@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1502037,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "fbb1deeeccc978ed7a26bfb35a40d99511fb2c8cd71057be6e306e37b6cd18cf",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 47.82703133299947,
+    "started_utc": "2026-12-18T20:45:51Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:46:38.906960099Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1369,
+    "eval_duration": 44953784000,
+    "load_duration": 1502037,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with dysphagia, drooling, fever, and a muffled 'hot potato' voice, which are classic signs of epiglottitis rather than simple tonsillitis/pharyngitis. While cough is not explicitly mentioned, the presence of severe upper airway obstruction symptoms (drooling, leaning forward, toxic appearance) strongly suggests a deep tissue infection or a condition distinct from uncomplicated streptococcal T/P. However, the criterion specifically lists 'cough' as a symptom suggesting non-streptococcal T/P. The patient's symptoms (dysphagia, drooling) are not in the exclusion list for criterion 0, but they point towards criterion 2. For criterion 0 specifically, there is no direct evidence of laryngitis, coryza, conjunctivitis, diarrhea, or cough. The symptoms present are severe but do not match the specific list in criterion 0. Therefore, based strictly on the text of criterion 0, the patient does not meet the exclusion criteria listed there, though they likely meet criterion 2.\",\n    [0, 1, 2],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes acute symptoms of a current infection (dysphagia, fever, drooling). There is no mention of a past history of a positive throat culture in the absence of symptoms. The current presentation is symptomatic, so the premise of 'absence of clinical signs' is not met for the current episode, and no history is provided.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient presents with progressively worsening dysphagia, drooling, fever, vocal changes, a toxic appearance, leaning forward, and a muffled 'hot potato' voice. These are classic clinical signs of epiglottitis, which is explicitly listed in the exclusion criterion as an 'infection of the deep tissues of the upper respiratory tract'. The patient meets this exclusion criterion.\",\n    [0, 1, 2],\n    \"excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any history of rheumatic heart disease. In the absence of such a specific medical history in the note, it is assumed the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is a 5-year-old boy. The criterion applies to 'Females of childbearing potential (ie, have reached menarche)'. Since the patient is male, this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient note does not mention a known congenital prolonged QT syndrome. Without this specific history, the patient is not excluded based on this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not provide laboratory values for potassium or magnesium, nor does it mention a heart rate (bradycardia). However, the patient is described as 'toxic-appearing' with fever, which might imply tachycardia rather than bradycardia, but specific values are missing. Given the instruction to assume facts not mentioned are not true if they are medically important and unlikely to be missed in a good note, we assume no uncorrected hypokalemia, hypomagnesemia, or bradycardia is present unless stated. However, the 'toxic' state might warrant caution, but strictly based on the text, there is no evidence of these specific exclusions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention a diagnosis of Myasthenia gravis. This is a specific chronic condition that would likely be noted if present. Assuming it is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not provide creatinine clearance values or mention impaired renal function. Assuming normal renal function in the absence of evidence to the contrary.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"This appears to be a header or incomplete criterion in the provided text ('The subject:'). It does not contain a specific exclusion condition on its own. It is likely a formatting artifact leading into criterion 10. As a standalone criterion, it is not applicable or not enough information, but logically it serves as a prefix. Treating it as not applicable since it lacks a condition.\",\n    [],\n    \"not applicable\"\n  ],\n  \"10\": [\n    \"The patient note does not list any current medications. There is no mention of cisapride, pimozide, astemizole, terfenadine, ergotamine, dihydroergotamine, Class IA/III antiarrhythmics, or statins. Assuming the patient is not on these prohibited drugs.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention any current or recent (within 14 days) treatment with systemic antibacterials or investigational medications. The parents are delaying vaccines, but no antibiotics are mentioned. Assuming no recent antibiotic use.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention treatment with rifampicin, phenytoin, carbamazepine, or St. John's wort within the last 2 weeks. Assuming these were not administered.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention any history of hypersensitivity or intolerance to macrolides, penicillins, or cephalosporins. Assuming no such history exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note does not mention previous enrollment in this study or previous treatment with telithromycin. Assuming this is the first time.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient note does not identify the patient as a child of the investigator or study staff. Assuming no such relationship exists.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 486,
+    "prompt_eval_count": 1402,
+    "prompt_eval_duration": 1698404000,
+    "total_duration": 47259242514
+  },
+  "request_id": "sigir-201513__NCT00315042__exc"
+}

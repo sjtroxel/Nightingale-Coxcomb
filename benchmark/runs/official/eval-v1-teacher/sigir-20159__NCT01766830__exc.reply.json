@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1474657,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6b90b82226e4de8f7a6e42c85eb5c6c0d8315ad758a6ecac7e9c7e7354915bd9",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 10.207584724004846,
+    "started_utc": "2026-12-18T20:52:15Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:52:24.795903115Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 311,
+    "eval_duration": 8651206000,
+    "load_duration": 1474657,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 6 that the patient will provide informed consent, directly contradicting the exclusion criterion of being unwilling or unable to give consent.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states in sentence 6 that the patient will comply with the trial protocol without any practical issues, directly contradicting the exclusion criterion of being unable to comply with study requirements.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes a recent diagnosis of a 'viral illness' (sentence 1) but does not mention any laboratory-confirmed diagnosis for the specific target diseases of the trial (e.g., Visceral Leishmaniasis, Malaria, etc.). The current presentation involves undifferentiated symptoms and pending investigation. There is no evidence of an existing confirmed diagnosis for the target conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient presents with severe vital signs including a respiratory rate of 40/min (sentence 3), cyanosis (sentence 4), and shortness of breath (sentence 0). These findings indicate significant respiratory distress, which typically necessitates immediate intensive care, meeting the premise of this exclusion criterion.\",\n    [0, 3, 4],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 464,
+    "prompt_eval_count": 1304,
+    "prompt_eval_duration": 915478000,
+    "total_duration": 9752799760
+  },
+  "request_id": "sigir-20159__NCT01766830__exc"
+}

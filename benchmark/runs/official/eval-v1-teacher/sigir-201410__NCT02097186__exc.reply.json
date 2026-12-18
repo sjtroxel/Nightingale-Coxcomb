@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1139580,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2492d0c3c220afca44df177844be9c08bc124320dff4201f96ec81788067353e",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 28.788918859994737,
+    "started_utc": "2026-12-18T20:36:42Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:37:10.939167581Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 698,
+    "eval_duration": 26273019000,
+    "load_duration": 1139580,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 67-year-old woman. There is no mention of pregnancy in the note. As pregnancy is a medically significant condition that would be explicitly documented if present, we assume the patient is not pregnant.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has a vascular issue in the right femoral artery (lower limb) following catheterization. The note does not mention any disease in the upper limbs. Since upper limb peripheral arterial disease is a specific condition that would be noted if present, we assume it is absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The note describes a complication in the right femoral artery (lower limb) but contains no information regarding a history of deep vein thrombosis in the upper limbs. Absence of mention for this specific history implies it is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The note does not list any current medications, specifically glibenclamide or nicorandil. It also does not provide renal function data (GFR). Assuming standard documentation practices, the absence of these specific drug names and the lack of reported renal failure suggests the patient does not meet these exclusion criteria.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note details a vascular complication but does not mention a history of myocarditis, pericarditis, or amyloidosis. These are specific cardiac conditions that would be documented if present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The note does not contain any laboratory results regarding the patient's glomerular filtration rate (GFR). However, in the absence of explicit mention of renal failure or low GFR, and given the instruction to assume facts not mentioned are not true if they are medically important, we assume the GFR is not < 30mls/min/1.73m2.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"There is no mention of hepatic disease or International Normalised Ratio (INR) values in the patient note. Without evidence of severe hepatic disease or elevated INR, the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention respiratory disease or the use of home oxygen therapy. The absence of this information suggests the patient does not have severe respiratory disease as defined by the trial.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The note describes a patient presenting for a complication after a procedure, but there is no record of previous enrollment in this specific trial. We assume this is the patient's first interaction with the trial.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient underwent cardiac catheterization via the right femoral artery (groin). There is no mention of any previous surgery in the axillary (armpit) region. We assume no such history exists.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1137,
+    "prompt_eval_duration": 2090498000,
+    "total_duration": 28370153480
+  },
+  "request_id": "sigir-201410__NCT02097186__exc"
+}

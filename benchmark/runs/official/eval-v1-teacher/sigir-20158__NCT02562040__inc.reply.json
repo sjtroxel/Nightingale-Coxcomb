@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1383638,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "15f1dab473e825455fff741a6b6267a2cf56e06fcdb144c688b83c6bdda0fe7d",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 28.18115086000762,
+    "started_utc": "2026-12-18T20:52:12Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:52:40.500914432Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 872,
+    "eval_duration": 26768637000,
+    "load_duration": 1383638,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a diagnosis of mild sleep-disordered breathing (MSDB) which is a composite of criteria 1, 2, 3, 4, and 5. Since the patient note lacks direct evidence for the polysomnogram results (criterion 2), tonsillar hypertrophy grade (criterion 3), ENT evaluation (criterion 4), and primary indication (criterion 5), the composite diagnosis cannot be confirmed. Specifically, the absence of PSG data makes it impossible to verify the OAI/AHI limits, and medical notes typically omit negative findings or unperformed tests, so we cannot assume the patient meets these requirements.\",\n    [0, 1, 2],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion requires caregiver report of habitual snoring occurring most of the night on at least three nights per week for at least three months. The patient note mentions 'nighttime snoring' (sentence 0) but does not specify the frequency (nights per week), duration (most of the night), or the chronicity (at least three months). While snoring is present, the specific quantitative thresholds required by the criterion are missing. It is possible a good note might omit exact frequency if the diagnosis is assumed, but without explicit confirmation of the '3 nights/week for 3 months' rule, we cannot definitively include the patient.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires a centrally-scored polysomnogram (PSG) confirming specific indices (OAI <1/hour, AHI ≤3/hour) and no oxygen desaturation <90%. The patient note contains no mention of a PSG being performed or any results from such a test. Since a PSG is a specific medical procedure, if it were performed and met the criteria, it would almost certainly be documented in the note. The absence of this information implies the test has not been done or the results are not available, meaning the patient does not meet this criterion based on the provided text.\",\n    [],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires tonsillar hypertrophy ≥2 based on a standardized scale. The patient note describes symptoms of sleep-disordered breathing but does not mention a physical examination of the tonsils or a specific hypertrophy grade. Tonsil size is a standard part of an ENT exam for snoring; if the patient had significant hypertrophy (≥2), it would likely be noted. The absence of this specific finding suggests it is either not present or not documented, preventing inclusion.\",\n    [],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion requires the patient to be deemed a candidate for adenotonsillectomy (AT) by an otolaryngologist (ENT) with no contraindications. The note mentions the patient will comply with the protocol (sentence 3) but does not state that an ENT has evaluated the patient or deemed them a surgical candidate. An ENT evaluation is a specific prerequisite step; its absence in the note implies it has not occurred or the result is unknown. Therefore, we cannot confirm eligibility.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The criterion requires the primary indication for AT to be nocturnal obstructive symptoms, excluding recurrent infections. The patient note lists 'nighttime snoring, pauses in breathing' (sentence 0) and 'excessive sleepiness' (sentence 2), which are nocturnal obstructive symptoms. There is no mention of recurrent infections or other indications. While the note does not explicitly state 'primary indication is nocturnal symptoms', the symptoms described align with this, and no conflicting indications are mentioned. However, without an explicit statement from a physician defining the 'primary indication', there is a slight ambiguity, but the evidence strongly points to inclusion based on the described symptoms being the sole reason for concern.\",\n    [0, 2],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 462,
+    "prompt_eval_count": 980,
+    "prompt_eval_duration": 748137000,
+    "total_duration": 27763123788
+  },
+  "request_id": "sigir-20158__NCT02562040__inc"
+}

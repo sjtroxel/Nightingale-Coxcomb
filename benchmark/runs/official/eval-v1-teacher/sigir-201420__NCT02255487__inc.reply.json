@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1201319,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d3486d02956031b2942e37a8aa191256655d7b5d16800a46bafd8c075ef240c5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 12.749159119004617,
+    "started_utc": "2026-12-18T20:40:11Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:40:23.84144129Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 336,
+    "eval_duration": 11167756000,
+    "load_duration": 1201319,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 32-year-old woman. This directly satisfies the requirement of being male or female and 18 years of age or older.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states in sentence 6 that 'The patient will provide informed consent'. This meets the criterion of providing written informed consent.\",\n    [6],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient has sustained injuries from a car accident (blunt trauma) and has a tender abdomen with guarding and rebound, suggesting abdominal trauma. However, the note does not explicitly state that the patient has undergone or is scheduled for an 'open abdominal laparotomy with primary closure'. While the clinical picture suggests surgery might be needed, the specific surgical procedure required by the criterion is not documented in the note. Without explicit mention of the laparotomy, we cannot confirm this criterion is met.\",\n    [0, 1, 4],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient presents with a tender abdomen, guarding, and rebound, which are signs of an acute surgical abdomen. However, similar to criterion 2, the note does not explicitly state that the patient has undergone or is scheduled for an 'open abdominal laparotomy with primary closure'. The specific surgical intervention required by the criterion is missing from the documentation.\",\n    [4, 5],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 377,
+    "prompt_eval_count": 809,
+    "prompt_eval_duration": 871723000,
+    "total_duration": 12376033335
+  },
+  "request_id": "sigir-201420__NCT02255487__inc"
+}

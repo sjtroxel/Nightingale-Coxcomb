@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 935211,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9f9c525d03a9f11a5193f7414bd9e13bbd5b1c16d6a00c76e19f7dae76f12f34",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.13327899100841,
+    "started_utc": "2026-12-18T20:50:46Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:51:00.149874942Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 396,
+    "eval_duration": 12978295000,
+    "load_duration": 935211,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires active acute GVHD grades II-IV. The patient note mentions the patient is on immunosuppressive medications and has a viral infection, but there is no mention of Graft-versus-Host Disease (GVHD). Since GVHD is a specific condition typically occurring after a transplant and is not mentioned, and the absence of such a critical diagnosis in a clinical note usually implies it is not present, we assume the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with uncontrolled bacterial or fungal infections. The patient note describes a viral infection (indicated by owl's eye inclusion bodies, characteristic of CMV) and fever. There is no mention of any bacterial or fungal infection. Assuming the absence of mention implies the absence of the condition, the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with an uncontrolled relapse of malignancy. The patient note details a viral infection and immunosuppression but contains no information regarding a history of cancer or malignancy. In the absence of evidence for malignancy, we assume the patient does not have an uncontrolled relapse.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients who received ATG or alemtuzumab within 2 weeks of VST infusion. The patient note states the patient is on immunosuppressive medications including prednisone, but does not mention ATG or alemtuzumab. Since these are specific drugs and their recent use would likely be documented if present, the absence of mention suggests the patient has not received them recently.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 486,
+    "prompt_eval_count": 763,
+    "prompt_eval_duration": 505198000,
+    "total_duration": 13677763523
+  },
+  "request_id": "sigir-20152__NCT02532452__exc"
+}

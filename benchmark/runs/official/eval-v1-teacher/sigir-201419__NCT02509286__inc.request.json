@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 52-year-old African American man with a history of heavy smoking and drinking, describes progressive dysphagia that began several months ago.\n1. He first noticed difficulty swallowing meat.\n2. His trouble swallowing then progressed to include other solid foods, soft foods, and then liquids.\n3. He is able to locate the point where food is obstructed at the lower end of his sternum.\n4. He has lost a total of 25 pounds.\n5. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Perioperative Chemotherapy Compared To Neoadjuvant Chemoradiation in Patients With Adenocarcinoma of the Esophagus\nTarget diseases: Esophageal Adenocarcinoma (UICC TNM7), Adenocarcinoma of the Esophagogastric Junction\nInterventions: 5-Fluorouracil, Leucovorin, Oxaliplatin, Docetaxel, Carboplatin, Paclitaxel, Neoadjuvant radiation\nSummary: The trial is designed to investigate differences in outcome of patients with esophageal adenocarcinoma and junctional adenocarcinoma treated with perioperative (neoadjuvant + adjuvant) chemotherapy (FLOT) plus surgical resection versus neoadjuvant chemoradiation (CROSS) plus surgical resection.\nInclusion criteria:\n 0. Histologically verified adenocarcinoma of the esophagus according to the UICC definition (TNM7)\n1. Pre-treatment stage cT1N+, M0 or cT2-4a, N0/+, M0\n2. Age ≥18 years\n3. No prior abdominal or thoracic radiotherapy\n4. ECOG Performance status 0-2\n5. Adequate cardiac function ( Patients with a cardiac history (e.g. myocardial infarction, heart failure, coronary artery disease) should have a cardiology review)\n6. Adequate bone marrow function (WBC>3x10^9/l; Hb>9g/dl; platelets >100x10^9/l)\n7. Adequate respiratory function. Symptomatic Patients should have pulmonary function tests with FEV1 >65% of predicted)\n8. Adequate renal function (GFR >60ml/min)\n9. Adequate liver function (serum bilirubin <1.5x Upper level of Normal (ULN); AST <2.5x ULN and ALT <3x ULN (ULN as per institutional standard)\n10. written informed consent\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "726a2ac00758f9a95c3d493b7e1f8ac02496f8b41ea219cd5dd766f02e79f84e",
+  "criterion_count": 11,
+  "kind": "inclusion",
+  "nct_id": "NCT02509286",
+  "patient_id": "sigir-201419",
+  "request_id": "sigir-201419__NCT02509286__inc"
+}

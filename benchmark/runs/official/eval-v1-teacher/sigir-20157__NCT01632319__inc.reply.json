@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 913532,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "17bcad544be7e20c1e313574df4291f502bf8383672c67242b8fd62bb09093fe",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 13.204157706000842,
+    "started_utc": "2026-12-18T20:51:52Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:52:05.335780913Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 357,
+    "eval_duration": 11536422000,
+    "load_duration": 913532,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient is a 'college student' (Sentence 0). However, the note does not specify whether she is an 'undergraduate' or a 'graduate' student. While 'college student' often implies undergraduate, it is not definitive. Given the instruction to assume facts not mentioned are not true if they are medically important, and enrollment level is a key eligibility factor, we cannot confirm she is an undergraduate.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient note states the patient is '20 yo' (Sentence 0). The inclusion criterion requires ages 18-24 years inclusive. 20 falls within this range.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The inclusion criterion requires evidence of two binge drinking episodes in the past month. The patient note describes symptoms of depression (fatigue, sleep changes, guilt) but contains no mention of alcohol consumption or binge drinking. Following the instruction to assume a fact is not true if not mentioned in the note, the patient does not meet this criterion.\",\n    [],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The inclusion criterion requires a specific BDI-II score between 12 and 30. The patient note describes symptoms consistent with depression (fatigue, anhedonia, guilt) but does not provide a BDI-II score or any specific psychometric test results. Without the specific score, we cannot determine if the patient meets the numerical threshold.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 462,
+    "prompt_eval_count": 808,
+    "prompt_eval_duration": 908406000,
+    "total_duration": 12783570068
+  },
+  "request_id": "sigir-20157__NCT01632319__inc"
+}

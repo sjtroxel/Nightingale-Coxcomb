@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1014241,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8f9f151a43b897933782d55dbb6c731c685ee2aa288f1f2976573ef592b6e9f9",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 21.824315475008916,
+    "started_utc": "2026-12-18T20:41:55Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:42:17.301436297Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 648,
+    "eval_duration": 20769815000,
+    "load_duration": 1014241,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a group of humanitarian workers traveling to Brazil, but does not mention HIV status or WHO staging. Since the trial targets HIV-infected individuals, the premise of having HIV is not established in the note. Without evidence of HIV infection, the specific exclusion of HIV stage III or IV is not applicable to the described subjects.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The note mentions the group has up-to-date vaccine certificates and is preparing for travel, but provides no information regarding underlying chronic diseases such as cardiac, renal, hepatic issues, malnutrition, or TB. As these are medically significant conditions that would typically be documented if present, their absence suggests the patients do not have them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The note states the group is preparing a trip to the Amazon Rainforest in Brazil. The trial is conducted in Luanshya, Zambia. While the note does not explicitly state the patients' intent to move out of the study area, the context of a planned trip to a different continent implies they are not residents of the study catchment area or intend to leave it. However, strictly speaking, the note does not confirm their residence or intent to move *during* the study period relative to the study site. Given the strong implication of travel to Brazil vs. a study in Zambia, it is highly likely they are not eligible due to location, but the specific criterion of 'intent to move out' is ambiguous without knowing their current residence. Assuming the note implies they are not in the catchment area or will leave, but lacking explicit 'intent to move' statement, we lean towards not enough information regarding the specific 'intent' phrasing, though practically they are likely excluded. However, following the instruction to assume facts not mentioned are not true: if they are not mentioned to intend to move, we assume they do not. But the trip itself is a move. Let's re-evaluate: The criterion is 'Intent to move out of the study catchment area'. The note says they are going to Brazil. If they are currently in Zambia, they intend to move out. If they are not in Zambia, the criterion is not applicable. The note does not state their current location. Thus, not enough information.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The note mentions the group has up-to-date vaccine certificates but does not mention any history of allergies to Mefloquine (MQ), related drugs, or sulfa drugs. Since allergies are significant medical history that would be recorded, the absence of this information allows us to assume the patients do not have such allergies.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The note explicitly states in sentence 2 that 'three of the women are in different stages of pregnancy'. This directly satisfies the exclusion criterion of 'obvious pregnancy'.\",\n    [2],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 486,
+    "prompt_eval_count": 795,
+    "prompt_eval_duration": 515979000,
+    "total_duration": 21489320169
+  },
+  "request_id": "sigir-201426__NCT00373048__exc"
+}

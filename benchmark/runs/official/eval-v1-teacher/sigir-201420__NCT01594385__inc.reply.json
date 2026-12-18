@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1174599,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6a9eacbd80284d7287e7ee6037f2bb8a9200c783818d728504f8b6727ae8d837",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 12.395375232008519,
+    "started_utc": "2026-12-18T20:40:04Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:40:16.529207574Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 340,
+    "eval_duration": 11061402000,
+    "load_duration": 1174599,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a trauma victim with a tender abdomen, guarding, and rebound (sentences 0, 1, 4), suggesting the need for surgical intervention. However, the note does not explicitly state that the patient is undergoing 'Damage Control/Open Abdomen (DC/OA) management'. While the clinical presentation is severe, the specific management strategy (DC/OA) is not documented. Since DC/OA is a specific surgical protocol not mentioned, and a good note would typically specify the planned surgical approach for such a critical case, we cannot confirm this criterion is met.\",\n    [0, 1, 4],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states the patient is a '32-year-old woman' (sentence 0). This age is greater than 18, satisfying the criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient is described as 'fully awake and alert' (sentence 2) with stable vital signs (BP 134/74, pulse 87/min in sentence 3). While the patient has severe abdominal injuries, there is no mention of imminent death or conditions that would limit life expectancy to less than 48 hours. In the absence of evidence suggesting a life expectancy under 48 hours, and given the patient is alert and hemodynamically stable, it is reasonable to infer the criterion is met.\",\n    [2, 3],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 441,
+    "prompt_eval_count": 878,
+    "prompt_eval_duration": 634652000,
+    "total_duration": 11964590969
+  },
+  "request_id": "sigir-201420__NCT01594385__inc"
+}

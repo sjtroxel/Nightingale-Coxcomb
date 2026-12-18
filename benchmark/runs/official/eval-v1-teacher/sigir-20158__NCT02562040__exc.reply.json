@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 972071,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9b714626f4181ce1a586d4d5939e3bda499f986e25bee7919640bbbb2515afd9",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 49.063602555019315,
+    "started_utc": "2026-12-18T20:52:10Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:52:58.912606948Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1727,
+    "eval_duration": 47763044000,
+    "load_duration": 972071,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a 10-year-old boy with snoring and sleep issues but contains no mention of any prior surgical history, specifically no mention of a previous tonsillectomy. In clinical notes, a history of major surgery like a tonsillectomy is a critical piece of information that would almost certainly be documented if present. Therefore, we can infer the patient has not had this procedure.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The exclusion criterion requires a history of recurrent tonsillitis meeting specific frequency thresholds. The patient note mentions snoring, breathing pauses, and behavioral issues but does not mention any history of tonsillitis or throat infections. Since recurrent tonsillitis is a significant medical history item, its absence in the note suggests the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with severe obesity (BMI z-score ≥3). The patient note provides the patient's age (10 years) and gender (boy) but does not provide height, weight, or BMI data. While obesity is a common condition, it is not explicitly mentioned, and without specific measurements, we cannot definitively rule out severe obesity. However, the instruction suggests assuming a fact is not true if not mentioned, but BMI is a specific metric often required for eligibility. Given the lack of data, it is safer to classify as not enough information, though the prompt encourages minimizing this. Re-evaluating: If a patient had severe obesity, it would likely be noted as a comorbidity or reason for referral. The note focuses on sleep and behavior. Assuming the absence of mention implies absence of the condition is a reasonable clinical inference for this specific task constraint.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with failure to thrive (height or weight <5th percentile). The note does not provide height or weight percentiles. Similar to the obesity criterion, failure to thrive is a significant growth issue that would typically be documented. The absence of this mention suggests the patient is growing normally.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"This is a general category for severe chronic health conditions. The note mentions snoring and sleep issues (the target condition) and behavioral concerns (declining grades, lack of attention). It does not list any other severe chronic conditions. The behavioral issues seem related to the sleep disorder rather than a separate severe chronic condition hampering participation.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes severe cardiopulmonary disorders like cystic fibrosis or congenital heart disease. The patient note does not mention any such diagnoses. These are major conditions that would be explicitly stated in a medical history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes bleeding disorders. There is no mention of bleeding issues, bruising, or coagulation problems in the patient note. Such a condition would be critical to document before any surgical consideration.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes Sickle Cell Disease. This is a specific genetic condition that would be clearly documented in the patient's history if present. No mention is made in the note.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The criterion excludes epilepsy requiring medication. The note mentions 'night terrors' are absent (sentence 1) and lists sleep issues, but does not mention seizures or epilepsy. The behavioral symptoms (lack of attention) could be ADHD, but not epilepsy. No mention of anti-epileptic drugs.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The criterion excludes significant cardiac arrhythmia noted on a Polysomnogram (PSG). The patient note describes symptoms (snoring, pauses) but does not mention that a PSG has been performed or report any results from one. Since the criterion specifically requires the finding to be 'noted on PSG', and no PSG is mentioned, the criterion cannot be met based on the current text. However, if a PSG hasn't been done, the patient might be excluded later, but based strictly on the text provided, there is no evidence of this exclusion. The prompt asks to judge based on the note. The note does not contain the evidence to exclude.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The criterion excludes other severe chronic health problems like diabetes, narcolepsy, or poorly controlled asthma. The note mentions sleepiness and snoring, which are the target symptoms, but does not mention a diagnosis of narcolepsy, diabetes, or asthma. The sleepiness is attributed to the sleep-disordered breathing context.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The criterion excludes known genetic, craniofacial, neurological, or psychiatric conditions likely to affect airway, cognition, or behavior. The patient has behavioral issues (declining grades, lack of attention), but these are presented as consequences of the sleep disorder (snoring, sleepiness). There is no mention of a diagnosed genetic syndrome, craniofacial anomaly, or primary psychiatric condition. The note does not provide evidence of these specific exclusions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The criterion excludes current use of psychotropic medication (with specific exceptions). The note does not mention any current medications. The behavioral symptoms might suggest ADHD, but there is no mention of medication use. Without evidence of medication use, the patient is not excluded by this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The criterion excludes a diagnosis of autism spectrum disorder. The note mentions behavioral issues (lack of attention, declining grades) but does not state a diagnosis of autism. These symptoms are attributed to the sleep disorder in the context of the note.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The criterion excludes intellectual deficit or assignment to a self-contained classroom. The note mentions declining grades and lack of attention, but does not state the child has an intellectual deficit or is in a self-contained classroom. The issues are likely secondary to sleep deprivation.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The criterion excludes history of severe developmental disability or ABAS-3 score ≤60. There is no mention of developmental disability or any standardized testing scores in the note.\",\n    [],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The criterion excludes children/caregivers planning to move out of the area within the year. The note does not contain any information regarding the family's residence plans or future relocation.\",\n    [],\n    \"not enough information\"\n  ],\n  \"17\": [\n    \"The criterion excludes children in foster care. The note mentions the patient's parents and teacher, implying a stable family unit, but does not explicitly state the custody status. However, the mention of 'parents' and 'teacher contacting parents' strongly implies the child is not in foster care, as foster care status is a significant demographic detail usually noted if relevant to consent or stability. We can reasonably infer the child is not in foster care.\",\n    [],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The criterion excludes children/caregivers who do not speak English or Spanish well enough to complete measures. The note is written in English and mentions a teacher and parents, but does not explicitly state the language proficiency of the family. However, the ability to communicate with the teacher and the context of the note (written in English) suggests English proficiency. Without explicit mention of a language barrier, we assume the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 486,
+    "prompt_eval_count": 1208,
+    "prompt_eval_duration": 757983000,
+    "total_duration": 48689529624
+  },
+  "request_id": "sigir-20158__NCT02562040__exc"
+}

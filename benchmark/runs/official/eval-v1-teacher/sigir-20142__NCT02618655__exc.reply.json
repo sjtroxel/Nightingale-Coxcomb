@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1139100,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7a4fb44da9f72eddeff9027bcd060a6684d7498e065621cd28107e5bf15b6b92",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 12.37064042800921,
+    "started_utc": "2026-12-18T20:43:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:43:12.940831956Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 258,
+    "eval_duration": 10363373000,
+    "load_duration": 1139100,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with fever, dyspnea, cough, and bilateral lung infiltrates, which strongly suggests an infectious etiology (e.g., pneumonia) rather than a non-infectious cause like rheumatic autoimmune disease or tumor. There is no mention of a history of autoimmune disease or malignancy. Based on the principle that unmentioned medically important facts are assumed false, the patient does not meet this exclusion criterion.\",\n    [0, 4, 5],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note states in sentence 6 that the patient will comply with the trial protocol without any practical issues. This implies the patient meets the selection criteria and will remain in the study, contradicting the condition of not meeting selection criteria during the observation period.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note indicates in sentence 6 that the patient will comply with the trial protocol without practical issues, which implies the patient will not leave with automatic discharge. There is no evidence of the patient leaving the study prematurely.\",\n    [6],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 486,
+    "prompt_eval_count": 775,
+    "prompt_eval_duration": 748863000,
+    "total_duration": 11378743346
+  },
+  "request_id": "sigir-20142__NCT02618655__exc"
+}

@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 916232,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d26f08e6d6588c689030dc06e3f5a0cf3342dc0fb8f0b4890f88d745f67df5c7",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 11.460713473992655,
+    "started_utc": "2026-12-18T20:51:20Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:51:31.147186221Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 226,
+    "eval_duration": 9653325000,
+    "load_duration": 916232,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with a known past history of myocardial infarction. The patient note describes the current event as the first episode of ACS (implied by the trial context and lack of prior MI mention) and explicitly states in sentence 7 that coronary angiography showed 'no stenosis or clinically significant disease,' which makes a prior MI highly unlikely. Furthermore, the patient's history in sentence 1 lists hypertension, renal issues, etc., but does not list a prior MI. Based on the principle that unmentioned medically important facts are assumed false, the patient does not meet this exclusion criterion.\",\n    [1, 7],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients who have not signed informed consent. Sentence 11 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This is direct evidence that the patient meets the requirement for consent.\",\n    [11],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1200,
+    "prompt_eval_duration": 1050460000,
+    "total_duration": 10908184045
+  },
+  "request_id": "sigir-20154__NCT00844987__exc"
+}

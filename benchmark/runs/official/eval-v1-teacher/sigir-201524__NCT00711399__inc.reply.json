@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1063231,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "150c18908dd7d0d2db6bc5e9584b5e61f73bea614bd65400e03549f8e6e66226",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 4.39531186100794,
+    "started_utc": "2026-12-18T20:50:29Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:50:33.781589747Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 114,
+    "eval_duration": 3135199000,
+    "load_duration": 1063231,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 6 that the patient will provide informed consent, directly satisfying the requirement for signed consent.\",\n    [6],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note describes the patient presenting with a 'productive cough' in sentence 0 and 'worsening cough' in sentence 1, which directly meets the criterion of having cough.\",\n    [0, 1],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 462,
+    "prompt_eval_count": 807,
+    "prompt_eval_duration": 605140000,
+    "total_duration": 3989320130
+  },
+  "request_id": "sigir-201524__NCT00711399__inc"
+}

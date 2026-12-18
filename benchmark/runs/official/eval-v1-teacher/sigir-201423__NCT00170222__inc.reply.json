@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1168570,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c6ab3ebd724831b7b21a084fb6d6f53a1b36661a9832cdd6a83d181a27aed3a7",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 11.80075821801438,
+    "started_utc": "2026-12-18T20:41:04Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:41:15.922306942Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 335,
+    "eval_duration": 10379034000,
+    "load_duration": 1168570,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with symptoms of an acute exacerbation (cough, purulent sputum, increased oxygen use) and has a history consistent with COPD (heavy smoking, barrel-shaped chest, hyperinflation on X-ray). However, the specific classification of the exacerbation as 'Type I or II according to GOLD' requires arterial blood gas analysis (pH, PaCO2, PaO2) which is not provided in the note. While the clinical picture strongly suggests an exacerbation, the specific GOLD typing cannot be confirmed without ABG data.\",\n    [0, 1, 3, 5, 6],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient is described as having difficulty breathing and using home oxygen, but there is no mention of cognitive impairment, physical inability, or refusal to perform lung function tests. The note states the patient will comply with the trial protocol without practical issues, which implies the ability to perform required procedures like lung function tests. In the absence of evidence to the contrary, we assume the patient is capable.\",\n    [7],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient is conscious, able to present with symptoms, and the note explicitly states the patient will comply with the trial protocol without practical issues. There is no mention of swallowing difficulties, unconsciousness, or other barriers to taking oral medication. Therefore, the patient is assumed to be able to take oral medication.\",\n    [7],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 462,
+    "prompt_eval_count": 863,
+    "prompt_eval_duration": 670953000,
+    "total_duration": 11401892786
+  },
+  "request_id": "sigir-201423__NCT00170222__inc"
+}

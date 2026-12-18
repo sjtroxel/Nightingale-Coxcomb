@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 888221,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "42616576936cf0b6ad9f640968d16fda53aa1adb63c759b6fe21fc825d661fb2",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 11.549519934982527,
+    "started_utc": "2026-12-18T20:51:27Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:51:38.690444741Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 257,
+    "eval_duration": 9995151000,
+    "load_duration": 888221,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note lists hypercholesterolemia as a comorbidity (Sentence 1), but does not explicitly state that the patient is currently taking lipid-lowering medication. While treatment is standard for this condition, the note lacks direct evidence of current drug therapy. Since the absence of a mention of medication in a clinical note often implies it is not currently being administered or documented, we cannot assume the patient is on treatment.\",\n    [1],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion requires lipid-lowering treatment to last at least 3 months. The patient note does not mention the duration of any lipid-lowering therapy, nor does it confirm the patient is currently on such therapy. Without evidence of current treatment, the duration cannot be verified.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires no change in lipid-lowering drug or dose for 6 weeks prior to enrollment. The patient note contains no information regarding the patient's medication history, recent changes, or stability of any lipid-lowering regimen.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 462,
+    "prompt_eval_count": 1027,
+    "prompt_eval_duration": 686203000,
+    "total_duration": 11029688202
+  },
+  "request_id": "sigir-20154__NCT01243255__inc"
+}

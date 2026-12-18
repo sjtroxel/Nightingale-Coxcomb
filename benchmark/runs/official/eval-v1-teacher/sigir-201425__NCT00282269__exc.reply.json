@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1258009,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6d99fc8eb2965fd1e362b4c634df22c75ffa9dd858c1c2eb69f02e6907449ff7",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 32.96955648899893,
+    "started_utc": "2026-12-18T20:41:34Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:42:06.561893241Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 970,
+    "eval_duration": 31516686000,
+    "load_duration": 1258009,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients not randomized by 6 hours after injury. The note states the patient fell, became drowsy after 30 minutes, and was transferred to the ED. It does not specify the exact time of randomization or if it occurred within 6 hours. However, the note mentions the neurosurgical team advised immediate treatment and the patient will comply with the protocol, suggesting the trial process is underway. Without explicit timing of randomization, we cannot confirm if the 6-hour window was met. However, assuming a standard clinical workflow where 'immediate treatment' and 'compliance' are noted for a trial candidate, it is possible the note omits the specific timestamp if the patient is already being considered. But strictly, there is no direct evidence of the randomization time. Given the instruction to assume facts not mentioned are not true if medically important, the lack of mention of a delay suggests the patient might be eligible, but the specific constraint of '6 hours' is not explicitly verified. However, looking at the flow: injury -> 30 mins -> ED -> immediate treatment advice. This suggests the patient is being treated early. We will assume 'not excluded' as there is no evidence of a delay beyond 6 hours, and the note implies active trial participation.\",\n    [0, 2, 3, 6, 7],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with penetrating brain injuries. The patient note describes a fall from a bike striking the temple on pavement, which is a blunt force mechanism. There is no mention of a penetrating object entering the skull. Therefore, the patient does not meet this exclusion criterion.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with fixed dilated pupils and GCS = 3. The note states the GCS is 6/15 (not 3) and pupils are asymmetrical (not fixed and dilated). Therefore, the patient does not meet this exclusion criterion.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with proven cervical spinal cord injury. The note mentions impaired movement of the right upper and lower extremities, which could suggest spinal injury, but it does not state a 'proven' cervical spinal cord injury diagnosis. The impairment is likely due to the brain injury (hemiparesis) given the context of TBI and asymmetrical pupils. Without a specific diagnosis of cervical spinal cord injury, we cannot assume it is present. Thus, the patient is not excluded based on this criterion.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with more than mild neurodevelopmental disability prior to injury. The note describes an 8-year-old boy with no prior medical history mentioned. There is no evidence of pre-existing neurodevelopmental disability. Therefore, the patient does not meet this exclusion criterion.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with an acute isolated epidural hematoma expected to recover rapidly after surgery. The note mentions the neurosurgical team advised deferring the CT scan for immediate treatment, implying a severe injury requiring intervention, but does not diagnose an 'isolated epidural hematoma' or state an expectation of rapid recovery. The clinical picture (GCS 6, vomiting, drowsiness) suggests a more complex or severe injury than a simple isolated epidural. There is no evidence to support this specific exclusion.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients who have had a post-traumatic seizure with a normal CT scan. The note mentions vomiting and drowsiness but does not mention any seizures. Furthermore, the CT scan was deferred, so there is no 'normal CT scan' result to evaluate. Therefore, the patient does not meet this exclusion criterion.\",\n    [2, 6],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes patients with refractory shock (systolic BP > 2 SD below mean for age despite fluid resuscitation). The patient's blood pressure is 155/98, which is elevated (hypertensive), not hypotensive. Therefore, the patient does not have shock and does not meet this exclusion criterion.\",\n    [4],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 486,
+    "prompt_eval_count": 983,
+    "prompt_eval_duration": 642714000,
+    "total_duration": 32350152064
+  },
+  "request_id": "sigir-201425__NCT00282269__exc"
+}

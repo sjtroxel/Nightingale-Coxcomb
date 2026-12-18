@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1163280,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "39755d0d3a81de84014e36b6d7301ec9757b627bf9247d5d5f11f477bf97162a",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 17.863714753009845,
+    "started_utc": "2026-12-18T20:41:42Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:42:00.056665672Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 522,
+    "eval_duration": 16366567000,
+    "load_duration": 1163280,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the child fell from his bike striking his temple on the pavement (Sentence 0). There is no mention of a motor vehicle collision. Since the mechanism of injury is clearly a fall from a bicycle and not a motor vehicle collision, the criterion is not met.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes a solo fall from a bike (Sentence 0). There is no evidence or mention of the child being injured by another rider. The absence of such a specific detail in a trauma note allows us to assume it did not occur.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes the injury mechanism as falling from a bike and striking the temple (Sentence 0). There is no mention of the bicycle being fitted with 'bull bars'. As this is a specific equipment feature not mentioned, we assume the bike did not have them.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note mentions the patient will provide informed consent (Sentence 7), but it does not explicitly state the language fluency of the parents or guardians. However, the note is written in English and implies a standard clinical interaction. Without explicit evidence of non-fluency, and given the instruction to assume facts not mentioned are not true if they are medically important for exclusion, we assume the parents are fluent or the history is clear.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note describes the patient arriving at the emergency department with a GCS of 6/15 and being advised for immediate treatment (Sentences 3, 5, 6). The patient is clearly alive upon arrival. Therefore, the criterion regarding being dead on arrival is not met.\",\n    [3, 5, 6],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note indicates the patient is currently in the emergency department receiving treatment (Sentences 3-6) and will provide consent (Sentence 7). There is no mention of the patient dying during admission. We assume the patient is alive based on the context of ongoing care and consent.\",\n    [3, 5, 6, 7],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 486,
+    "prompt_eval_count": 1307,
+    "prompt_eval_duration": 868502000,
+    "total_duration": 17451553629
+  },
+  "request_id": "sigir-201425__NCT02378311__exc"
+}

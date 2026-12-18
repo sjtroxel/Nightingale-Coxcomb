@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1231899,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "12737d0f6ec6ffb1ea36de07f75eea30607b0a5ecc62f53bf8c510945d28a21e",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 33.44820762699237,
+    "started_utc": "2026-12-18T20:43:48Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:44:21.282836277Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 963,
+    "eval_duration": 32041119000,
+    "load_duration": 1231899,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 2-year-old boy, which means he is neither preterm, a neonate, nor pregnant. The criterion is not applicable to this patient's demographics.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient presents with classic signs of Kawasaki Disease (conjunctivitis, strawberry tongue, etc.) and coronary artery dilation. There is no mention of any alternative diagnosis being suspected. Since the note describes a clear presentation of the target disease without suggesting other causes, we assume no other diagnosis is suspected.\",\n    [0, 1, 4],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has leukocytes in urine (20/mL) but the note explicitly states 'no bacteria identified'. This suggests the leukocytes are likely due to the systemic inflammation of Kawasaki Disease rather than an overt bacterial infection. There is no evidence of an overt concomitant bacterial infection.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note describes the current presentation and acute symptoms but does not mention any prior treatment history with biotherapies. In the absence of evidence for previous biotherapy, and assuming a good note would mention such significant prior interventions, we infer the patient has not been treated with another biotherapy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note details acute symptoms and lab results but contains no mention of immunodeficiency or cancer. Assuming the absence of mention implies the absence of these conditions for a standard clinical note, the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"There is no information in the patient note regarding risk factors for TB infection (e.g., travel history, exposure, symptoms). However, the note does not mention any specific risk factors. Assuming a good note would flag high-risk factors, we infer the patient does not have an increased risk.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention any history of recent tuberculosis infection or active TB symptoms. Without evidence of TB, and assuming the note would report such a critical finding, the patient is not excluded based on this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The note does not mention any close contact with a patient with TB. Assuming the absence of this information implies no such contact, the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"There is no mention of the patient's travel history or recent arrival from a country with high TB prevalence. Assuming the note would include such relevant travel history if present, we infer the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note mentions an echocardiogram but does not mention a chest radiograph. Since no chest radiograph is reported as suggestive of TB, and assuming a relevant radiograph would be noted if performed and positive, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient has elevated liver enzymes and an enlarged liver, but the note does not state 'liver failure'. The white blood cell count is 17,580/mm3, which is not neutropenia (<1500/mm3). There is no mention of end-stage renal disease, diabetes, or specific eGFR values. While liver involvement is present, it does not explicitly meet the 'liver failure' threshold defined in the criterion. Thus, the patient is not excluded.\",\n    [2, 3],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention any history of hypersensitivity to Anakinra or its excipients. Assuming the absence of this information implies no known hypersensitivity, the patient is not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The note states the patient will comply with the trial protocol but does not mention participation in any other biomedical research. Assuming the note would disclose concurrent trial participation, the patient is not excluded.\",\n    [5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 486,
+    "prompt_eval_count": 1055,
+    "prompt_eval_duration": 677132000,
+    "total_duration": 32954714818
+  },
+  "request_id": "sigir-20144__NCT02390596__exc"
+}

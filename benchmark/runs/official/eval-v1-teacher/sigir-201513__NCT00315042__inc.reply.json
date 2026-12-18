@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1100760,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "fabb712d58726b34e0af2032698bb8b899d5c871f079907609396427fdaddd7a",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 21.481846100999974,
+    "started_utc": "2026-12-18T20:45:51Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:46:12.736019733Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 619,
+    "eval_duration": 18617892000,
+    "load_duration": 1100760,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 5-year-old boy (Sentence 0). This falls within the required age range of 6 months to less than 13 years.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient presents with dysphagia, fever, and a 'hot potato' voice, suggesting an upper airway infection. However, the note does not explicitly state a clinical diagnosis of acute tonsillitis/pharyngitis caused by Streptococcus pyogenes. The symptoms described (drooling, leaning forward) are more characteristic of epiglottitis than simple tonsillitis, and the specific etiology (Strep pyogenes) is not confirmed in the text.\",\n    [0, 1, 2],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The inclusion criterion requires a positive rapid detection throat swab test for Group A streptococcal antigen. The patient note mentions the patient is delaying vaccines (Sentence 3) but contains no information regarding the results of any throat swab tests or rapid antigen tests.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient has dysphagia (pain on swallowing) and fever (Sentence 0). However, the note does not explicitly list the other required clinical signs (tonsil/pharyngeal erythema/exudate, cervical adenopathy, or uvular edema) to meet the 'at least 2 of the following' requirement. While 'hot potato' voice and drooling suggest severe inflammation, the specific signs listed in the criterion are not documented.\",\n    [0, 2],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion requires tonsil and/or pharyngeal erythema and/or exudate. The patient note describes symptoms like dysphagia and a muffled voice but does not provide a physical examination finding of erythema or exudate.\",\n    [],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The criterion requires cervical adenopathy. The patient note does not mention any findings regarding the lymph nodes in the neck.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The criterion requires uvular edema. While the patient has a 'hot potato' voice and drooling which can be associated with uvular edema, the note does not explicitly state that uvular edema was observed during the examination.\",\n    [],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The patient note explicitly states the patient has a fever (Sentence 0). This meets the criterion for fever.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 462,
+    "prompt_eval_count": 1051,
+    "prompt_eval_duration": 1822094000,
+    "total_duration": 21030164055
+  },
+  "request_id": "sigir-201513__NCT00315042__inc"
+}

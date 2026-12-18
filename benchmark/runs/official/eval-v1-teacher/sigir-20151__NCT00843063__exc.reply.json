@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1108570,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "64f82e57515e9d7fc38837a72100b1437d2aa0308612ada0920d56c0c4edf951",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 35.990397036017384,
+    "started_utc": "2026-12-18T20:47:50Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:48:26.199688799Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 912,
+    "eval_duration": 34792099000,
+    "load_duration": 1108570,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with vomiting of 'coffee ground' appearance, suggesting upper GI bleeding, but the note does not specify the location of the lesion (esophagus vs. stomach/duodenum). While coffee ground emesis often implies gastric bleeding, it does not definitively rule out esophagitis. However, without explicit mention of esophagitis, and assuming a good note would mention a specific diagnosis like 'erosive esophagitis' if present, we infer the criterion is not met.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes vomiting and hemodynamic instability but contains no mention of pyloric stenosis or symptoms specifically indicative of gastric outlet obstruction (e.g., projectile vomiting, distension). Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The note details the patient's acute presentation and treatment but does not mention any history of gastric or duodenal surgery. In the absence of such a history in the medical record, we assume the patient has not undergone such procedures.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient received packed red blood cell transfusion due to bleeding, but there is no mention of low platelet count (thrombocytopenia). While bleeding can occur with thrombocytopenia, it is not the only cause. Without a specific lab value or diagnosis of thrombocytopenia, we assume the patient does not have this condition.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The note mentions the patient is in the ICU and received fluids/blood, but provides no renal function data (creatinine levels or clearance). However, the criterion specifies a very severe threshold (<10 ml/min). Without evidence of renal failure, and assuming a good note would flag such severe organ failure, we infer the patient does not meet this specific exclusion threshold.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note describes an acute GI bleed but contains no mention of a cancer diagnosis. Assuming the absence of mention implies no active cancer.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The note does not mention any known allergies to aspirin, famotidine, or pantoprazole. The trial involves aspirin-induced ulcers, implying the patient is likely on aspirin, but no allergy is stated. We assume no allergy exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient is a 44-year-old male. The criterion regarding pregnancy and lactation is not applicable to males. The 'child-bearing potential' clause is also not applicable to males.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"8\": [\n    \"The patient has decreased mental status (sentence 2), but this is described in the context of hemodynamic shock (hypotension, tachycardia) rather than a primary psychosomatic disorder. There is no evidence of a psychosomatic disorder.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient is presenting with aspirin-induced symptoms (implied by the trial context and coffee ground vomiting), but the note does not mention the planned co-prescription of NSAIDs, corticosteroids, or anticoagulants. The patient is receiving blood products, but this is treatment, not a planned co-prescription of anticoagulants for the trial duration. We assume no such planned co-prescription exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The note mentions vomiting and shock, which could theoretically affect absorption, but there is no specific diagnosis of a disorder that modifies drug absorption (e.g., short bowel syndrome, malabsorption syndrome). The acute vomiting is a symptom of the bleed, not necessarily a chronic disorder modifying absorption. We assume no such disorder is present.\",\n    [0, 2],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 486,
+    "prompt_eval_count": 951,
+    "prompt_eval_duration": 654073000,
+    "total_duration": 35632260522
+  },
+  "request_id": "sigir-20151__NCT00843063__exc"
+}

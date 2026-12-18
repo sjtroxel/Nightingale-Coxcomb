@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1244269,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3d2254c1dbc8c4b3b0cfe6a33c39a970feea9d8c325d53b86a3214b20a7deb27",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 25.04169491599896,
+    "started_utc": "2026-12-18T20:50:59Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:51:23.866688127Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 673,
+    "eval_duration": 23805522000,
+    "load_duration": 1244269,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with acute onset of shortness of breath and left-sided chest pain, but the note explicitly states 'no significant history of cardiovascular disease' and attributes the pain to inspiration (pleuritic) and recent hip surgery (suggesting DVT/PE). There is no direct evidence of an Acute Coronary Syndrome (ACS) diagnosis. Given the explicit negative history and the alternative explanation for symptoms, it is reasonable to assume ACS is not present.\",\n    [0, 1, 2],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention an ECG was performed or report any ST segment deviations. In clinical trial screening, if a specific diagnostic test result (like ST deviation) is not mentioned in the note, and the patient is not described as having an acute cardiac event, we assume the criterion is not met based on the absence of evidence for a positive finding.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention cardiac troponin levels or any laboratory results indicating elevation. Following the principle that unmentioned medically important negative findings are assumed absent, we infer no troponin elevation.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has chest pain, but the note describes it as 'worsens with inspiration' (pleuritic) and links the clinical picture to recent hip surgery and calf pain (suggesting DVT/PE). There is no mention of positive tests for myocardial ischemia (e.g., stress test, angiogram). Without evidence of positive ischemia tests, the combination required for exclusion is not met.\",\n    [0, 2],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has a respiratory rate of 35 and tachypnea, which indicates respiratory distress, but there is no mention of hypotension, shock, or other signs of hemodynamic instability (e.g., low blood pressure). Respiratory rate alone does not constitute hemodynamic instability.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"Sentence 3 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly confirms the patient is able to provide consent.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"Sentence 0 states the patient is a '65 yo male'. Since 65 is greater than 18, the patient does not meet the exclusion criterion of being under 18 years old.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient underwent hip replacement two weeks prior, but there is no mention of participation in any 'investigational study' within the previous 30 days. Standard surgical procedures are not investigational studies. Without evidence of recent investigational study participation, the criterion is not met.\",\n    [1],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 464,
+    "prompt_eval_count": 878,
+    "prompt_eval_duration": 620627000,
+    "total_duration": 24678328400
+  },
+  "request_id": "sigir-20153__NCT01139632__exc"
+}

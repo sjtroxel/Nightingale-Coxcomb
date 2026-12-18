@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "7fdcae2a3b270050b0ee85e528f93f2f26df80c1adeec566ce7ea56dc42f1c0b",
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "18ec733189c5ccda74bffe21f09bcb256af89a00",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1032661,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5fe8f1ac2385b78c9a53721f9cc8e3de131ed09b1bd5427b1e5ce552b06cf79b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 19.292195707006613,
+    "started_utc": "2026-12-18T20:49:52Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T20:50:11.248331041Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 458,
+    "eval_duration": 17957397000,
+    "load_duration": 1032661,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is an 18-year-old male, meeting the age and gender requirement. The patient presents with fever, chills, and symptoms consistent with malaria after travel to Asia, and blood work shows leukopenia and thrombocytopenia, which supports a malaria diagnosis. However, the note does not explicitly state the diagnosis is 'uncomplicated' or provide the specific blood smear results (parasite count between 1000-100,000/mL) or the exact temperature measurement required by the criterion. While the symptoms suggest malaria, the specific quantitative evidence for parasitemia and the exact fever threshold are missing. Assuming a good note would mention the confirmed diagnosis and parasite count if available, this information is insufficient.\",\n    [0, 1],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion requires serum glucose >= 60 mg/dL. The patient note mentions a complete blood count (leukopenia, hematocrit, thrombocytopenia) but does not mention serum glucose levels or a fingerstick test result. Since glucose is a standard vital sign or lab value often recorded, its absence suggests it was not measured or is not available in this note. Without direct evidence, we cannot confirm the patient meets this criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires a positive rapid diagnostic test (Binax NOW ICT) for P. falciparum. The patient note describes symptoms and blood count abnormalities consistent with malaria but does not mention the result of any rapid diagnostic test. As this is a specific diagnostic requirement, the absence of this information in the note means we cannot confirm eligibility.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion applies to 'Women of childbearing potential'. The patient is explicitly identified as an 18-year-old male in sentence 0. Therefore, this criterion regarding pregnancy testing and contraception is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 462,
+    "prompt_eval_count": 961,
+    "prompt_eval_duration": 740587000,
+    "total_duration": 18921289332
+  },
+  "request_id": "sigir-201523__NCT00084240__inc"
+}
