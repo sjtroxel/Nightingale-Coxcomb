@@ -14,6 +14,8 @@ row). Opus is sent as **two parts of 105** in the test set file's order (D1): it
 Haiku run is sent as two parts (the first 3 calls, then 2) so the split, the order check between parts and
 the charge are all exercised before any test patient is sent.
 
+**Phase 4 Part 2** adds ``PART2`` (the teacher's and arm 5's official runs, both kind ``local``).
+
 Run code, not frozen.
 """
 
@@ -42,7 +44,7 @@ from nightingale_coxcomb.run.records import (
 OFFICIAL_RUNS = Path("benchmark/runs/official")
 DEV_RUNS = store.DEV_RUNS
 
-Arm = Literal["haiku", "sonnet", "opus", "base"]
+Arm = Literal["haiku", "sonnet", "opus", "base", "teacher", "fine"]
 Kind = Literal["batch", "local", "probe"]
 
 
@@ -74,6 +76,14 @@ OFFICIAL: tuple[RunSpec, ...] = (
     RunSpec("eval-v1-opus", "opus", "batch", parts=2),
     *(RunSpec(f"eval-v1-haiku-run{n}", "haiku", "batch") for n in range(2, 6)),
 )
+# Phase 4 Part 2 (IMPLEMENTATION doc §4, §5.2): the teacher's 210 test calls (rental A, through the tunnel,
+# sent with the parallel count stage 2 pins) and arm 5's (the laptop, one at a time). **Not in
+# ``OFFICIAL``**: ``record-checks`` reads that tuple as "every run must be complete", and the teacher's
+# reveal comes before arm 5 exists. Each Part 2 command names the runs it requires.
+PART2: tuple[RunSpec, ...] = (
+    RunSpec("eval-v1-teacher", "teacher", "local"),
+    RunSpec("eval-v1-fine", "fine", "local"),
+)
 REHEARSAL: tuple[RunSpec, ...] = (
     RunSpec("rehearsal-base", "base", "local", rehearsal=True),
     # "rehearsal-probe" is superseded by "-2" (its pin lacks the probe's options); its folder stays.
@@ -81,7 +91,7 @@ REHEARSAL: tuple[RunSpec, ...] = (
     RunSpec("rehearsal-probe-2", "base", "probe", rehearsal=True),
     RunSpec("rehearsal-haiku", "haiku", "batch", parts=2, rehearsal=True),
 )
-SPECS: Mapping[str, RunSpec] = {spec.run_id: spec for spec in (*OFFICIAL, *REHEARSAL)}
+SPECS: Mapping[str, RunSpec] = {spec.run_id: spec for spec in (*OFFICIAL, *PART2, *REHEARSAL)}
 
 # The rehearsal runs that ``record-checks --rehearsal`` reads (§9's "the checks pass on good records").
 REHEARSAL_CHECKED: tuple[RunSpec, ...] = tuple(
@@ -107,7 +117,7 @@ def spec_for(run_id: str, kind: Kind) -> RunSpec:
     """The run's spec, refused unless it is one of the fixed set and of the command's kind."""
     spec = SPECS.get(run_id)
     if spec is None:
-        names = ", ".join(s.run_id for s in (*OFFICIAL, *REHEARSAL) if s.kind == kind)
+        names = ", ".join(s.run_id for s in SPECS.values() if s.kind == kind)
         raise OfficialError(f"{run_id!r} is not one of the fixed runs of this kind: {names}")
     if spec.kind != kind:
         raise OfficialError(f"{run_id} is a {spec.kind} run, not a {kind} run")

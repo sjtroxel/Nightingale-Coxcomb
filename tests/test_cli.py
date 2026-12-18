@@ -814,7 +814,7 @@ def test_a_command_without_its_run_id_and_an_unknown_argument_are_usage_errors()
         ["local"],
         ["pick-pair", "--bogus"],
         ["official"],
-        ["official", "--arm", "fine", "--dry-run"],
+        ["official", "--arm", "gpt", "--dry-run"],  # `fine` and `teacher` are arms since Part 2
         ["official", "--arm", "haiku", "--anything"],
     ):
         with pytest.raises(SystemExit) as stop:

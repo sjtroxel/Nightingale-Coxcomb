@@ -5,7 +5,7 @@ the toy run) and ``addendum-3.toml`` (Part 2, after the export). Every model ref
 key and has no default. **Stage 1 holds the doc §6.2 table's values**, rendered from the constants here;
 the teacher's sampling settings and Ollama's version are read from ``eval-v1.toml``'s ``[local]``, so the
 teacher and the base arm cannot drift apart. Stage 2 holds only measurements and computations from them:
-no training setting.
+no training setting. Stage 3 (Part 2) holds arm 5's identity and both rentals' cards.
 
 Money and measured rates are written as TOML strings and read as ``Decimal``, never as a float.
 """
@@ -215,11 +215,21 @@ class Stage2(_Frozen):
 
 
 class Stage3(_Frozen):
+    """Arm 5's identity (Part 2 IMPLEMENTATION doc §5.4, D6): the exported GGUF, the digest Ollama gives the
+    model made from it, the adapter's hash, the epoch kept, and the two rentals' cards and prices (flat:
+    the four original values keep their place, the rentals' six follow)."""
+
     stage: Literal[3]
     exported_gguf_sha256: Sha256
     ollama_manifest_digest: Sha256
     adapter_sha256: Sha256
     chosen_epoch: Annotated[int, Field(ge=1, strict=True)]
+    teacher_gpu: str
+    teacher_cloud: Literal["community", "secure"]
+    teacher_price_usd_per_hour: Positive
+    training_gpu: str
+    training_cloud: Literal["community", "secure"]
+    training_price_usd_per_hour: Positive
 
 
 MODELS: Mapping[int, type[_Frozen]] = {1: Stage1, 2: Stage2, 3: Stage3}
@@ -261,6 +271,133 @@ class Measurements(_Frozen):
             export_minutes=self.export_minutes,
             transfer_minutes=self.transfer_minutes,
         )
+
+
+# --- the files stage 3 is rendered from ---------------------------------------------------------------
+
+EVIDENCE = Path("docs/phases/evidence/phase-4")
+EXPORT_RECORD = EVIDENCE / "arm5-export.json"  # ``check_export.py``'s output
+RENTALS = EVIDENCE / "rentals.json"  # the two rentals' cards and prices, written by hand
+TRAINING_EVIDENCE = (
+    EVIDENCE / "training"
+)  # losses.json, MERGE-RECORD.json, summary.json, the freeze
+TRAINING_FREEZE = Path("benchmark/arm5/pip-freeze-train.txt")  # the toy's versions (Part 2 D5)
+FINE_MODEL = "nc-qwen3.5-4b-fine"  # tests keep this equal to ``run/gate.FINE_MODEL``
+
+
+class ExportCheck(_Frozen):
+    """``arm5-export.json``: ``benchmark/arm5/check_export.py``'s verdict on arm 5's GGUF against the base
+    arm's. Every key is required."""
+
+    fine_gguf_sha256: Sha256
+    base_gguf_sha256: Sha256
+    tensors_in_fine: Annotated[int, Field(ge=0, strict=True)]
+    tensors_in_base: Annotated[int, Field(ge=0, strict=True)]
+    tensors_in_both: Annotated[int, Field(ge=0, strict=True)]
+    tensors_differing: Annotated[int, Field(ge=0, strict=True)]
+    differing_tensors: tuple[str, ...]
+    metadata_keys_differing: tuple[str, ...]
+    failed_conditions: tuple[str, ...]
+    verdict: Literal["passed", "failed"]
+
+
+class Rentals(_Frozen):
+    """``rentals.json``: each rental's card and price (D6: recorded in stage 3). Every key is required."""
+
+    teacher_gpu: str
+    teacher_cloud: Literal["community", "secure"]
+    teacher_price_usd_per_hour: Positive
+    training_gpu: str
+    training_cloud: Literal["community", "secure"]
+    training_price_usd_per_hour: Positive
+
+
+def _load_json[M: _Frozen](model: type[M], path: Path, what: str) -> M:
+    try:
+        return model.model_validate(
+            json.loads(path.read_text(encoding="utf-8"), parse_float=Decimal)
+        )
+    except (OSError, ValueError, ValidationError) as error:
+        raise AddendumError(f"cannot read {what} {path}: {error}") from error
+
+
+def load_export_check(path: Path) -> ExportCheck:
+    return _load_json(ExportCheck, path, "the export check")
+
+
+def load_rentals(path: Path) -> Rentals:
+    return _load_json(Rentals, path, "the rentals")
+
+
+def chosen_epoch(losses_path: Path, merge_path: Path) -> int:
+    """The epoch stage 3 records: ``MERGE-RECORD.json``'s epoch, **and** the epoch with the lowest validation
+    loss in ``losses.json`` (a tie goes to the earlier, as ``train.py``'s ``best_epoch`` picks). The two must
+    agree, and so must ``losses.json``'s own ``chosen_epoch`` if it has one."""
+    try:
+        losses = json.loads(losses_path.read_text(encoding="utf-8"))
+        merged = json.loads(merge_path.read_text(encoding="utf-8"))
+        validation = {int(epoch): loss for epoch, loss in losses["validation"].items()}
+        merged_epoch = merged["epoch"]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise AddendumError(
+            f"cannot read the training record ({losses_path}, {merge_path}): {error}"
+        ) from error
+    if not validation:
+        raise AddendumError(f"{losses_path} has no validation loss")
+    for epoch, loss in validation.items():
+        if isinstance(loss, bool) or not isinstance(loss, int | float) or loss != loss:
+            raise AddendumError(f"{losses_path}: epoch {epoch}'s validation loss is not a number")
+    lowest = min(validation, key=lambda epoch: (validation[epoch], epoch))
+    if (
+        isinstance(merged_epoch, bool)
+        or not isinstance(merged_epoch, int)
+        or merged_epoch != lowest
+    ):
+        raise AddendumError(
+            f"the merged epoch ({merged_epoch!r} in {merge_path}) is not the epoch with the lowest "
+            f"validation loss in {losses_path} ({lowest})"
+        )
+    recorded = losses.get("chosen_epoch")
+    if recorded is not None and recorded != lowest:
+        raise AddendumError(f"{losses_path}'s own chosen_epoch ({recorded!r}) is not {lowest}")
+    return lowest
+
+
+def freeze_difference(root: Path) -> str | None:
+    """Why rental B's freeze is not the toy's (Part 2 D5), or None if they are the same bytes."""
+    name = TRAINING_EVIDENCE / "pip-freeze-train.txt"
+    try:
+        theirs = (root / name).read_bytes()
+        ours = (root / TRAINING_FREEZE).read_bytes()
+    except OSError as error:
+        return f"cannot read the freezes: {error}"
+    if theirs != ours:
+        return f"{name} is not {TRAINING_FREEZE} byte for byte: Part 2 trained on other versions"
+    return None
+
+
+def template_stage3(
+    export: ExportCheck, ollama_digest: str, adapter_sha256: str, epoch: int, rentals: Rentals
+) -> Stage3:
+    """Stage 3. Refused (``AddendumError``) unless the export check passed."""
+    if export.verdict != "passed":
+        raise AddendumError(
+            f"the export check did not pass ({'; '.join(export.failed_conditions) or 'no reason given'}): "
+            "stage 3 is not written"
+        )
+    return Stage3(
+        stage=3,
+        exported_gguf_sha256=export.fine_gguf_sha256,
+        ollama_manifest_digest=ollama_digest,
+        adapter_sha256=adapter_sha256,
+        chosen_epoch=epoch,
+        teacher_gpu=rentals.teacher_gpu,
+        teacher_cloud=rentals.teacher_cloud,
+        teacher_price_usd_per_hour=rentals.teacher_price_usd_per_hour,
+        training_gpu=rentals.training_gpu,
+        training_cloud=rentals.training_cloud,
+        training_price_usd_per_hour=rentals.training_price_usd_per_hour,
+    )
 
 
 def load_measurements(path: Path) -> Measurements:

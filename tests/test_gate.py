@@ -78,7 +78,7 @@ def test_the_real_lock_matches_the_real_files() -> None:
     assert lock.differences(lock_tree.ROOT, locked) == []
 
 
-@pytest.mark.parametrize("arm", gate.ARMS)
+@pytest.mark.parametrize("arm", gate.PHASE3_ARMS)
 def test_it_opens_when_everything_matches_and_returns_the_locks_hash(root: Path, arm: str) -> None:
     assert check(root, arm) == lock.load(root / lock.LOCK)[1]
 
@@ -166,8 +166,7 @@ def test_every_failure_is_reported_at_once(root: Path) -> None:
     assert all(line.startswith("official refused: ") for line in message.splitlines())
 
 
-def test_the_fine_tuned_arm_and_an_unknown_arm_are_refused(root: Path) -> None:
-    assert "arm 5 is Phase 4's addendum" in refusal(root, "fine")
+def test_an_unknown_arm_is_refused(root: Path) -> None:
     assert "no arm 'gpt'" in refusal(root, "gpt")
 
 
@@ -289,7 +288,7 @@ def tree_of(root: Path) -> dict[str, bytes]:
     }
 
 
-@pytest.mark.parametrize("arm", gate.ARMS)
+@pytest.mark.parametrize("arm", gate.PHASE3_ARMS)
 def test_the_dry_run_builds_210_calls_and_sends_asks_and_writes_nothing(
     root: Path, arm: str
 ) -> None:

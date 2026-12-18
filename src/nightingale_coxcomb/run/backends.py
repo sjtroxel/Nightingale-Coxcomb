@@ -139,6 +139,10 @@ class Context:
     # Phase 3: the lock's SHA-256, written into every reply's provenance and every Batch record; None for a
     # development run.
     lock_sha256: str | None = None
+    # Phase 4 Part 2: the SHA-256 of the arm-5 stage lock the run's arm needs (``gate.addendum_lock_sha256``),
+    # written into every reply's provenance beside the lock's. None for every run but the official teacher's
+    # and arm 5's.
+    addendum_lock_sha256: str | None = None
     # Phase 3: the request IDs an official run may send (exactly its share of the frozen 210). None for a
     # development run, which takes TREC 2021 patients only. Set together with ``lock_sha256``.
     official_ids: frozenset[str] | None = None
@@ -336,6 +340,7 @@ def _provenance(
         git_commit=ctx.git.commit,
         git_clean=ctx.git.clean,
         lock_sha256=ctx.lock_sha256,
+        addendum_lock_sha256=ctx.addendum_lock_sha256,
         started_utc=started_utc,
         seconds=seconds,
         attempts=attempts,

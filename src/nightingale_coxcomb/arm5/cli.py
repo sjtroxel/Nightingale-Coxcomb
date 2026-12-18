@@ -5,7 +5,7 @@
 | ``draws`` | nothing | Counts per pool and label, and the first 5 IDs of each ordering |
 | ``draws --write`` | 3 files, once | The held-out slice and the two orderings (``benchmark/arm5/``) |
 | ``draws --check`` | nothing | The committed three against a rebuild (needs TREC; not in CI) |
-| ``addendum --stage 1\\|2 [--write]`` | one stage, once | Render a stage; 2 needs ``--measurements`` |
+| ``addendum --stage 1\\|2\\|3 [--write] [...]`` | one stage, once | Render a stage; 2 and 3 take inputs |
 | ``lock-arm5 --stage n [--write]`` | the lock, once | A stage's hashes |
 | ``lock-arm5-check`` | nothing | Every existing stage lock against the tree (``make check``) |
 | ``timing --runs ID ... [--pool ID ...] [--write]`` | 2 files, once | Timing, the parallel rule |
@@ -18,6 +18,7 @@ No command prints a note, a criterion or a reply's text.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import sys
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
@@ -37,7 +38,7 @@ from nightingale_coxcomb.arm5 import (
     timing,
 )
 from nightingale_coxcomb.instrument import request_builder as rb
-from nightingale_coxcomb.run import eval_settings, lock, store
+from nightingale_coxcomb.run import backends, eval_settings, lock, store
 from nightingale_coxcomb.run.cli import build_calls_for
 from nightingale_coxcomb.testset import tokens
 
@@ -67,6 +68,9 @@ class Env:
     labeled_calls: Callable[[], list[draws.LabeledCall]] = draws.load_labeled_calls
     builder: build_training.Builder = build_calls_for
     counter: Callable[[], tuple[Callable[[str], int], str]] = field(default=_counter)
+    http: backends.Http = (
+        backends.urllib_http
+    )  # stage 3 reads the laptop's Ollama (free; no model call)
 
     def directory(self, run_id: str) -> Path:
         if not store.RUN_ID.fullmatch(run_id):
@@ -115,9 +119,49 @@ class Env:
 
     # --- the addendum and its locks ---
 
-    def addendum(self, stage: int, write: bool, measurements: Path | None) -> int:
-        stage_model: addendum.Stage1 | addendum.Stage2
-        if stage == 1:
+    def _stage3(self, adapter: Path | None) -> addendum.Stage3:
+        """Stage 3 from the files Part 2 wrote and the laptop's Ollama. Every refusal is named; nothing is
+        written. The export check is read first, so a failed one never reaches Ollama."""
+        if adapter is None:
+            raise Arm5Error(
+                "stage 3 is rendered from --adapter PATH (the chosen epoch's adapter file)"
+            )
+        export = addendum.load_export_check(self.root / addendum.EXPORT_RECORD)
+        if export.verdict != "passed":
+            raise Arm5Error(
+                f"{addendum.EXPORT_RECORD}'s verdict is {export.verdict!r}, not 'passed': "
+                f"{'; '.join(export.failed_conditions) or 'no reason given'}"
+            )
+        epoch = addendum.chosen_epoch(
+            self.root / addendum.TRAINING_EVIDENCE / "losses.json",
+            self.root / addendum.TRAINING_EVIDENCE / "MERGE-RECORD.json",
+        )
+        if (why := addendum.freeze_difference(self.root)) is not None:
+            raise Arm5Error(why)
+        rentals = addendum.load_rentals(self.root / addendum.RENTALS)
+        try:
+            adapter_sha256 = hashlib.sha256(adapter.read_bytes()).hexdigest()
+        except OSError as error:
+            raise Arm5Error(f"cannot read the adapter {adapter}: {error}") from error
+        host = eval_settings.load_eval_settings(self.root / eval_settings.EVAL_SETTINGS).local.host
+        try:
+            identity = backends.read_identity(self.http, host, addendum.FINE_MODEL)
+        except backends.RunStopped as error:
+            raise Arm5Error(
+                f"the Ollama at {host} does not list {addendum.FINE_MODEL} (create it from "
+                f"benchmark/arm5/Modelfile.fine first): {error}"
+            ) from error
+        return addendum.template_stage3(
+            export, identity.model_digest, adapter_sha256, epoch, rentals
+        )
+
+    def addendum(
+        self, stage: int, write: bool, measurements: Path | None, adapter: Path | None = None
+    ) -> int:
+        stage_model: addendum.Stage1 | addendum.Stage2 | addendum.Stage3
+        if stage == 3:
+            stage_model = self._stage3(adapter)
+        elif stage == 1:
             stage_model = addendum.template_stage1(self.root)
         elif stage == 2:
             if measurements is None:
@@ -125,9 +169,7 @@ class Env:
             spent = size.gpu_spent(ledger.read_rows(self.ledger_path))
             stage_model = addendum.template_stage2(addendum.load_measurements(measurements), spent)
         else:
-            raise Arm5Error(
-                "only stages 1 and 2 are written in Phase 4 Part 1 (stage 3 is Part 2's)"
-            )
+            raise Arm5Error(f"the addendum has stages 1, 2 and 3, not {stage}")
         text = addendum.render(stage_model)
         self.say(text.rstrip("\n"))
         if write:
@@ -240,7 +282,10 @@ def parser() -> argparse.ArgumentParser:
     mode.add_argument("--write", action="store_true", help="write the three files, once")
     mode.add_argument("--check", action="store_true", help="compare the files with a rebuild")
     add = commands.add_parser("addendum", help="Render a stage of the addendum")
-    add.add_argument("--stage", type=int, required=True, choices=(1, 2))
+    add.add_argument("--stage", type=int, required=True, choices=(1, 2, 3))
+    add.add_argument(
+        "--adapter", type=Path, default=None, help="stage 3: the chosen epoch's adapter file"
+    )
     add.add_argument("--write", action="store_true", help="write it, once")
     add.add_argument("--measurements", type=Path, default=None, help="stage 2's measurements JSON")
     lock = commands.add_parser("lock-arm5", help="A stage's lock")
@@ -270,7 +315,7 @@ def main(argv: Sequence[str] | None = None, env: Env | None = None) -> int:
         if args.command == "draws":
             return env.draws(args.write, args.check)
         if args.command == "addendum":
-            return env.addendum(args.stage, args.write, args.measurements)
+            return env.addendum(args.stage, args.write, args.measurements, args.adapter)
         if args.command == "lock-arm5":
             return env.lock(args.stage, args.write)
         if args.command == "lock-arm5-check":

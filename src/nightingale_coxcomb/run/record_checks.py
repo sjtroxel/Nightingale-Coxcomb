@@ -21,6 +21,18 @@ usage and file names only, never a reply's text, a label or a judgment**, so run
   so an uncommitted record would pass it unread).
 - **Frozen files:** the tree's frozen files equal the lock.
 
+**Phase 4 Part 2** (IMPLEMENTATION doc §5.2; its step 2 prompt §3) adds the teacher's and arm 5's official
+runs (``official.PART2``, never part of ``official.OFFICIAL``). ``default_inputs(part2=...)`` takes the ones
+required: ``record-checks`` with no flag takes each whose folder exists; ``reveal-teacher`` requires
+``eval-v1-teacher``; ``reveal-fine`` both. A required run that is absent or incomplete fails "Complete". For
+those runs: **Lock** also wants every record's ``addendum_lock_sha256`` to be the arm's highest stage
+lock's (``gate.addendum_lock_sha256``); **Settings**, the pin equals ``gate.request_settings(arm)`` and
+the teacher's pinned ``parallel`` is stage 2's (arm 5's is sequential); **Local identity**, a teacher reply
+carries stage 1's Ollama version and stage 2's digest, an arm-5 reply the lock's version and stage 3's
+digest; **Model**, each reply requested the arm's model. Every other check applies as written. A scoring
+lock is read at each commit as its highest-numbered one, so a commit holding ``lock-scoring.json`` and
+``lock-scoring-2.json`` answers to the second.
+
 **Rehearsal mode** (``record-checks --rehearsal``) runs the same checks by the same code over
 ``official.REHEARSAL_CHECKED`` in ``benchmark/runs/dev/``: its 5 calls and probeable patients, money on
 line 1, untracked files looked for in those folders only, and **no scoring lock required** (§16b item 2),
@@ -33,13 +45,23 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from nightingale_coxcomb import ledger
-from nightingale_coxcomb.run import lock, lock_scoring, official, probe, runs_check, spend, store
+from nightingale_coxcomb.arm5 import addendum, lock_arm5
+from nightingale_coxcomb.run import (
+    gate,
+    lock,
+    lock_scoring,
+    official,
+    probe,
+    runs_check,
+    spend,
+    store,
+)
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run.records import (
     AnthropicSettings,
@@ -88,6 +110,12 @@ class Inputs:
     specs: Sequence[official.RunSpec] = official.OFFICIAL
     money_line: str = spend.OFFICIAL_LINE
     require_scoring_lock: bool = True
+    # Phase 4 Part 2: what the teacher's and arm 5's runs are held to, keyed by arm. ``addendum_locks`` is the
+    # SHA-256 of the arm's highest stage lock; ``local_identity`` its (Ollama version, model digest);
+    # ``teacher_parallel`` stage 2's pinned worker count. An arm with no entry is held to nothing it can pass.
+    addendum_locks: Mapping[str, str] = field(default_factory=dict)
+    local_identity: Mapping[str, tuple[str, str]] = field(default_factory=dict)
+    teacher_parallel: int | None = None
 
 
 def _json(path: Path) -> dict[str, Any]:
@@ -159,6 +187,16 @@ def scoring_at_commit(root: Path, lock_sha256: str) -> Callable[[str], list[str]
     return check
 
 
+def _identity_of(arm: str, inputs: Inputs) -> tuple[str, str]:
+    """(Ollama version, model digest) a local arm's replies must carry: the base arm's are the lock's; the
+    teacher's and arm 5's are their stages'. An arm with none is held to values no reply carries."""
+    if arm == "base":
+        return inputs.locked.local.ollama_version, inputs.locked.local.base_digest
+    return inputs.local_identity.get(
+        arm, ("no identity to compare with", "no identity to compare with")
+    )
+
+
 def run_checks(inputs: Inputs) -> list[Check]:
     root = inputs.root
     checks = {
@@ -178,6 +216,7 @@ def run_checks(inputs: Inputs) -> list[Check]:
     }
     commits: set[str] = set()
     for spec in inputs.specs:
+        part2 = spec.arm in gate.PART2_ARMS
         folder = root / spec.base / spec.run_id
         expected = list(inputs.probe_patients) if spec.kind == "probe" else list(inputs.test_ids)
         if not folder.is_dir():
@@ -226,6 +265,13 @@ def run_checks(inputs: Inputs) -> list[Check]:
                 checks["Settings"].problems.append(
                     f"{spec.run_id}: its pin is not the gate's settings"
                 )
+            if part2 and pin.parallel != (
+                inputs.teacher_parallel if spec.arm == "teacher" else None
+            ):
+                checks["Settings"].problems.append(
+                    f"{spec.run_id}: its pin's parallel count is {pin.parallel}, not "
+                    f"{inputs.teacher_parallel if spec.arm == 'teacher' else 'none (sequential)'}"
+                )
         if len(checks["Settings"].problems) == settings_problems:
             checks["Settings"].found.append(
                 f"{spec.run_id}: pin matches the base arm's settings and the probe's options"
@@ -243,6 +289,12 @@ def run_checks(inputs: Inputs) -> list[Check]:
             if provenance.get("lock_sha256") != inputs.lock_sha256:
                 checks["Lock"].problems.append(
                     f"{spec.run_id}/{path.name}: not eval-v1's lock hash"
+                )
+            if part2 and provenance.get("addendum_lock_sha256") != inputs.addendum_locks.get(
+                spec.arm, "no stage lock to compare with"
+            ):
+                checks["Lock"].problems.append(
+                    f"{spec.run_id}/{path.name}: not the arm-5 stage lock's hash"
                 )
             commit = provenance.get("git_commit")
             if isinstance(commit, str):
@@ -267,20 +319,18 @@ def run_checks(inputs: Inputs) -> list[Check]:
                 (
                     checks["Model"].problems if spec.kind == "probe" else checks["Model"].found
                 ).append(other)
-            if spec.arm == "base":
+            if spec.arm == "base" or part2:
                 part = provenance.get("ollama") or {}
-                if (
-                    part.get("version") != inputs.locked.local.ollama_version
-                    or part.get("model_digest") != inputs.locked.local.base_digest
-                ):
+                version, digest = _identity_of(spec.arm, inputs)
+                if part.get("version") != version or part.get("model_digest") != digest:
                     checks["Local identity"].problems.append(f"{spec.run_id}/{path.name}")
                 local += 1
         checks["Model"].found.append(f"{spec.run_id}: {answering}")
         checks["After the tag"].found.append(f"{spec.run_id}: {read} records read")
-        if spec.arm == "base":
+        if spec.arm == "base" or part2:
+            version, digest = _identity_of(spec.arm, inputs)
             checks["Local identity"].found.append(
-                f"{spec.run_id}: {local} replies, Ollama {inputs.locked.local.ollama_version}, "
-                f"digest {inputs.locked.local.base_digest[:12]}"
+                f"{spec.run_id}: {local} replies, Ollama {version}, digest {digest[:12]}"
             )
 
         if spec.kind == "batch":
@@ -378,6 +428,46 @@ def lines(checks: Sequence[Check]) -> list[str]:
     return out
 
 
+def part2_expectations(
+    root: Path, specs: Sequence[official.RunSpec]
+) -> tuple[dict[str, str], dict[str, tuple[str, str]], int | None]:
+    """What the Part 2 runs among ``specs`` are held to: (the stage lock's SHA-256 per arm, the Ollama version
+    and digest per arm, the teacher's pinned parallel count). Read from the committed addenda; anything
+    unreadable is refused (``OfficialError``), so a required run is never checked against nothing."""
+    locks: dict[str, str] = {}
+    identity: dict[str, tuple[str, str]] = {}
+    parallel: int | None = None
+    try:
+        for spec in specs:
+            if spec.arm not in gate.PART2_ARMS:
+                continue
+            sha256 = gate.addendum_lock_sha256(spec.arm, root)
+            assert sha256 is not None
+            locks[spec.arm] = sha256
+            if spec.arm == "teacher":
+                stage1, stage2 = addendum.load_stage1(root), addendum.load_stage2(root)
+                identity["teacher"] = (
+                    stage1.teacher.ollama_version,
+                    stage2.teacher.ollama_manifest_digest,
+                )
+                parallel = stage2.teacher.parallel
+            else:
+                stage3 = addendum.load(3, root)
+                assert isinstance(stage3, addendum.Stage3)
+                local = lock.load(root / lock.LOCK)[0].local
+                identity["fine"] = (local.ollama_version, stage3.ollama_manifest_digest)
+    except (
+        gate.GateClosed,
+        addendum.AddendumError,
+        lock_arm5.LockArm5Error,
+        lock.LockError,
+    ) as error:
+        raise official.OfficialError(
+            f"the record checks cannot read what the Part 2 runs are held to: {error}"
+        ) from error
+    return locks, identity, parallel
+
+
 def default_inputs(
     root: Path,
     settings_for: Callable[[str], AnthropicSettings | OllamaSettings],
@@ -386,16 +476,21 @@ def default_inputs(
     prices: pricing.PriceFile,
     *,
     rehearsal: bool = False,
+    part2: Sequence[official.RunSpec] = (),
 ) -> Inputs:
     """The real inputs for the tree at ``root``. ``rehearsal`` picks the rehearsal's runs, line, lock rule and
-    folders; ``test_ids`` and ``probe_patients`` are then the rehearsal's."""
+    folders; ``test_ids`` and ``probe_patients`` are then the rehearsal's. ``part2`` names the Part 2 runs
+    that are required, checked after ``official.OFFICIAL`` (never with the rehearsal)."""
     locked, lock_sha256 = lock.load(root / lock.LOCK)
-    specs = official.REHEARSAL_CHECKED if rehearsal else official.OFFICIAL
+    if rehearsal and part2:
+        raise official.OfficialError("the rehearsal has no Part 2 runs")
+    specs = official.REHEARSAL_CHECKED if rehearsal else (*official.OFFICIAL, *part2)
     run_folders = (
         [(spec.base / spec.run_id).as_posix() for spec in specs]
         if rehearsal
         else [official.OFFICIAL_RUNS.as_posix()]
     )
+    addendum_locks, local_identity, teacher_parallel = part2_expectations(root, part2)
     return Inputs(
         root=root,
         lock_sha256=lock_sha256,
@@ -416,4 +511,7 @@ def default_inputs(
         specs=specs,
         money_line=spend.LINE if rehearsal else spend.OFFICIAL_LINE,
         require_scoring_lock=not rehearsal,
+        addendum_locks=addendum_locks,
+        local_identity=local_identity,
+        teacher_parallel=teacher_parallel,
     )

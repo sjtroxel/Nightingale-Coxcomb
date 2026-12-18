@@ -51,6 +51,22 @@ RECORDS = (
     "docs/phases/evidence/phase-4/timing.md",
     "docs/phases/evidence/phase-4/measurements.json",
     "benchmark/runs/dev/arm5-timing-p4/invocation-1.json",  # the parallel runner's wall clock
+    # Phase 4 Part 2 (2026-12-18): the teacher's and arm 5's results, tables, summaries, stage 3's inputs.
+    "benchmark/results/eval-v1-teacher.json",
+    "benchmark/results/eval-v1-teacher-extras.json",
+    "benchmark/results/eval-v1-arm5.json",
+    "benchmark/results/eval-v1-arm5-extras.json",
+    "docs/phases/evidence/phase-4/record-checks-teacher.md",
+    "docs/phases/evidence/phase-4/summary-teacher.md",
+    "docs/phases/evidence/phase-4/record-checks-arm5.md",
+    "docs/phases/evidence/phase-4/summary-arm5.md",
+    "docs/phases/evidence/phase-4/arm5-export.json",
+    "docs/phases/evidence/phase-4/rentals.json",
+    "docs/phases/evidence/phase-4/training/losses.json",
+    "docs/phases/evidence/phase-4/training/MERGE-RECORD.json",
+    "docs/phases/evidence/phase-4/training/summary.json",
+    "docs/phases/evidence/phase-4/training/pip-freeze-train.txt",
+    "benchmark/lock-arm5-3.json",  # stage 3's lock
 )
 NOT_A_RECORD = "docs/KNOWN-GAPS.md"
 

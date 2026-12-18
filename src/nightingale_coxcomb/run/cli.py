@@ -23,6 +23,7 @@
 | ``lock-check`` | no | The frozen files against ``lock.json``; passes before a lock exists (CI) |
 | ``official --arm A --dry-run`` | no | The gate, the 210 test calls built and checked; sends nothing |
 | ``official --arm A`` | - | Refused: the official send path is Phase 3's |
+| ``reveal-teacher`` / ``reveal-fine`` | no | Phase 4 Part 2's two scorings, each once (free; no key) |
 
 **The paid commands are run by him in his own terminal, never through Claude Code**, so the key never passes
 through the conversation (scope decision 2). The key is typed into ``getpass``, held in memory for the one
@@ -63,6 +64,7 @@ from pathlib import Path
 from typing import Any
 
 from nightingale_coxcomb import assemble, ledger
+from nightingale_coxcomb.arm5 import addendum as arm5_addendum
 from nightingale_coxcomb.arm5 import draws as arm5_draws
 from nightingale_coxcomb.instrument import memorization
 from nightingale_coxcomb.instrument import request_builder as rb
@@ -125,6 +127,9 @@ ORDERINGS = {
     "arm5-validation": arm5_draws.ORDER_VALIDATION,
 }
 CALL_LISTS = ("bakeoff", *ORDERINGS)
+# Phase 4 Part 2 (IMPLEMENTATION doc §5.6 item 6, DoD 3): the teacher's sample is answered only after the
+# teacher-beats-base rule has been applied and holds. These two run IDs are the sample's (§4).
+SAMPLE_RUNS = ("arm5-teacher-training", "arm5-teacher-validation")
 
 
 class SetupError(Exception):
@@ -299,6 +304,9 @@ class Runner:
     # Phase 3: where the official runs live, read relative to ``root`` (a test points both at tmp_path).
     official_base: Path = official_runs.OFFICIAL_RUNS
     evidence: Path = Path("docs/phases/evidence/phase-3")
+    evidence_part2: Path = Path(
+        "docs/phases/evidence/phase-4"
+    )  # the Part 2 reveals' tables and summaries
     utc: Callable[[], str] = utc_now
     clock: Callable[[], float] = time.monotonic
 
@@ -498,6 +506,8 @@ class Runner:
         invocation's wall clock. Without it the sequential ``run_ollama`` runs, as before. A host that is not
         this machine is refused before any call is built.
         """
+        if run_id in SAMPLE_RUNS:  # first, before anything is read or sent
+            self._refuse_unless_teacher_rule_holds(f"local --run {run_id}")
         if calls is not None and calls not in CALL_LISTS:
             raise SetupError(
                 f"--calls takes `bakeoff`, `arm5-training` or `arm5-validation`, not {calls!r}"
@@ -535,6 +545,30 @@ class Runner:
             f"no reply {summary.no_reply}"
         )
         return EXIT_OK
+
+    def _refuse_unless_teacher_rule_holds(self, command: str) -> None:
+        """``OfficialError`` unless ``eval-v1-teacher.json`` exists, **is committed in ``HEAD`` unchanged**,
+        and its ``comparisons.teacher_rule.holds`` is true (``planning/07`` §10.7: the rule is applied before
+        the teacher answers a training call; the commit order shows it). Fails closed on every doubt."""
+        name = assemble.TEACHER_RESULTS.as_posix()
+        why: str | None = None
+        try:
+            committed = locking.head_bytes(self.root, name)
+            if committed is None:
+                why = f"{name} is not committed in HEAD"
+            elif not (self.root / name).is_file() or (self.root / name).read_bytes() != committed:
+                why = f"{name} on disk is not the one committed in HEAD"
+            else:
+                rule = json.loads(committed)["comparisons"]["teacher_rule"]
+                if rule is None or rule["holds"] is not True:
+                    why = "the rule does not hold in it"
+        except (locking.LockError, OSError, ValueError, KeyError, TypeError):
+            why = f"{name} cannot be read"
+        if why is not None:
+            raise official_runs.OfficialError(
+                f"{command} is refused: the teacher-beats-base rule (planning/07 §10.7) must hold, from a "
+                f"committed {name}, before the teacher answers the sample: {why}. Nothing was read or sent"
+            )
 
     @staticmethod
     def _overridden(
@@ -1028,7 +1062,7 @@ class Runner:
         )
         calls = self._official_calls()
         settings = gate.request_settings(
-            arm, official_settings.load_eval_settings(self.root / locking.SETTINGS)
+            arm, official_settings.load_eval_settings(self.root / locking.SETTINGS), self.root
         )
         built: list[rb.MatchingCall] = []
         for call in calls:
@@ -1055,6 +1089,8 @@ class Runner:
         backends.check_official_calls(built, [call.request_id for call in calls])
         self.say(f"official {arm}: {json.dumps(settings.model_dump(), sort_keys=True)}")
         self.say(f"  lock sha256: {lock_sha256}")
+        if (addendum_sha256 := gate.addendum_lock_sha256(arm, self.root)) is not None:
+            self.say(f"  arm-5 stage lock sha256: {addendum_sha256}")
         self.say(f"  test calls built and checked: {len(built)}")
         self.say("dry run: nothing sent")
         return EXIT_OK
@@ -1098,9 +1134,12 @@ class Runner:
         """The run's context: both settings sections from the gate's ``request_settings``, the lock's hash,
         and the official guard (an official run) or the TREC guard (the rehearsal)."""
         settings = self._eval_settings()
-        claude_arm = spec.arm if spec.arm != "base" else "haiku"  # Settings needs both sections
+        local_arm = spec.arm if spec.arm in gate.LOCAL_ARMS else "base"
+        claude_arm = (
+            "haiku" if spec.arm in gate.LOCAL_ARMS else spec.arm
+        )  # Settings needs both sections
         anthropic = gate.request_settings(claude_arm, settings)
-        local = gate.request_settings("base", settings)
+        local = gate.request_settings(local_arm, settings, self.root)
         assert isinstance(anthropic, AnthropicSettings) and isinstance(local, OllamaSettings)
         if spec.rehearsal:
             return backends.Context(
@@ -1120,6 +1159,7 @@ class Runner:
             git=self.git(),
             inputs={locking.TEST_SET: locked.files[locking.TEST_SET]},
             lock_sha256=lock_sha256,
+            addendum_lock_sha256=gate.addendum_lock_sha256(spec.arm, self.root),
             official_ids=frozenset(call.request_id for call in calls),
             say=self.say,
         )
@@ -1304,11 +1344,17 @@ class Runner:
         return EXIT_OK
 
     def official_local(self, run_id: str) -> int:
-        """The base arm (or its rehearsal) on the laptop: the gate (Ollama's version and digest read live)."""
+        """The base arm (or its rehearsal), the teacher or arm 5: the gate (Ollama's version and digest read
+        live). The teacher is sent through ``run_ollama_parallel`` with the count stage 2 pins; every other
+        run through ``run_ollama``, one call at a time."""
         spec = official_runs.spec_for(run_id, "local")
         _, calls, ctx = self._official_open(spec)
         ctx.directory.mkdir(parents=True, exist_ok=True)
-        summary = backends.run_ollama(self.http, calls, ctx)
+        if spec.arm == "teacher":
+            workers = arm5_addendum.load_stage2(self.root).teacher.parallel
+            summary = backends.run_ollama_parallel(self.http, calls, ctx, workers)
+        else:
+            summary = backends.run_ollama(self.http, calls, ctx)
         self.say(
             f"official-local {run_id}: sent {summary.sent}, skipped {summary.skipped} (already saved), "
             f"no reply {summary.no_reply}"
@@ -1403,30 +1449,47 @@ class Runner:
         prompts, _ = probe.first_halves(notes, self._probe_patients(spec, notes))
         return list(prompts)
 
-    def record_checks(self, write: bool, rehearsal: bool = False) -> int:
-        """The record checks (§11): counts, IDs, hashes and dates; never a label or a score. ``rehearsal``
-        reads the rehearsal's folders and only prints."""
-        if rehearsal and write:
-            raise official_runs.OfficialError(
-                "--write is not taken with --rehearsal: record-checks.md is the official runs' evidence. "
-                "Run without --write and paste the table into rehearsal.md"
-            )
+    def _record_checks_text(
+        self,
+        rehearsal: bool = False,
+        part2: Sequence[official_runs.RunSpec] | None = None,
+    ) -> tuple[str, list[str]]:
+        """Run the checks, say each table line, and return (the table's text, the failed checks' names).
+        ``part2`` is the Part 2 runs required; None takes each whose folder exists."""
         calls = self._rehearsal_calls() if rehearsal else self._official_calls()
         probe_spec = official_runs.SPECS["rehearsal-probe-2" if rehearsal else "eval-v1-probe"]
         settings = self._eval_settings()
+        if part2 is None:
+            part2 = (
+                []
+                if rehearsal
+                else [spec for spec in official_runs.PART2 if self._official_folder(spec).is_dir()]
+            )
         inputs = record_checks.default_inputs(
             self.root,
-            lambda arm: gate.request_settings(arm, settings),
+            lambda arm: gate.request_settings(arm, settings, self.root),
             [call.request_id for call in calls],
             self._probeable(probe_spec, calls),
             pricing.load_prices(self.prices_path, today=self.today()),
             rehearsal=rehearsal,
+            part2=part2,
         )
         checks = record_checks.run_checks(inputs)
         text = "\n".join(record_checks.lines(checks)) + "\n"
         for line in text.splitlines():
             self.say(line)
-        failed = [check.name for check in checks if not check.passed]
+        return text, [check.name for check in checks if not check.passed]
+
+    def record_checks(self, write: bool, rehearsal: bool = False) -> int:
+        """The record checks (§11): counts, IDs, hashes and dates; never a label or a score. ``rehearsal``
+        reads the rehearsal's folders and only prints. The Part 2 runs (``official.PART2``) are checked too
+        if their folders exist; ``--write`` still writes Phase 3's ``record-checks.md`` alone."""
+        if rehearsal and write:
+            raise official_runs.OfficialError(
+                "--write is not taken with --rehearsal: record-checks.md is the official runs' evidence. "
+                "Run without --write and paste the table into rehearsal.md"
+            )
+        text, failed = self._record_checks_text(rehearsal)
         if write:
             out = self.root / self.evidence / "record-checks.md"
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -1438,6 +1501,15 @@ class Runner:
         self.say("record-checks: every check passed")
         return EXIT_OK
 
+    def _assemble_paths(self) -> assemble.Paths:
+        return assemble.Paths(
+            **{
+                name: self.root / value
+                for name, value in vars(assemble.Paths()).items()
+                if name != "instrument_dir"
+            }
+        )
+
     def reveal(self) -> int:
         """The scoring, once (§10.5): ``check_scoring``; **the record checks, every one passing** (the second
         review's F6); then the assembly writes both results files."""
@@ -1446,13 +1518,7 @@ class Runner:
             raise official_runs.OfficialError(
                 "the reveal is refused: a record check failed (above). Nothing was scored"
             )
-        paths = assemble.Paths(
-            **{
-                name: self.root / value
-                for name, value in vars(assemble.Paths()).items()
-                if name != "instrument_dir"
-            }
-        )
+        paths = self._assemble_paths()
         assemble.run_write(paths)
         lines = summary_lines(json.loads(paths.results.read_text(encoding="utf-8")))
         out = self.root / self.evidence / "summary.md"
@@ -1464,6 +1530,75 @@ class Runner:
             self.say(line)
         self.say(f"reveal: wrote {paths.results}, {paths.extras} and {out}")
         return EXIT_OK
+
+    def _part2_reveal(
+        self,
+        command: str,
+        required: Sequence[str],
+        write: Callable[[assemble.Paths], int],
+        names: tuple[str, str],
+        summary: Callable[[Mapping[str, Any]], list[str]],
+        results_of: Callable[[assemble.Paths], Path],
+        title: str,
+    ) -> int:
+        """What ``reveal-teacher`` and ``reveal-fine`` share, after their own refusals: the record checks with
+        ``required`` runs, every one passing; the assembly's pair; the table and the summary, each once, in
+        ``evidence_part2``; the summary printed."""
+        specs = [official_runs.SPECS[run_id] for run_id in required]
+        text, failed = self._record_checks_text(part2=specs)
+        if failed:
+            raise official_runs.OfficialError(
+                f"{command} is refused: a record check failed (above). Nothing was scored"
+            )
+        paths = self._assemble_paths()
+        write(paths)
+        lines = summary(json.loads(results_of(paths).read_text(encoding="utf-8")))
+        folder = self.root / self.evidence_part2
+        folder.mkdir(parents=True, exist_ok=True)
+        table, summary_file = (folder / name for name in names)
+        store.write_once(table, (f"# {title}: the record checks\n\n" + text).encode("utf-8"))
+        store.write_once(
+            summary_file, (f"# {title}: the summary\n\n" + "\n".join(lines) + "\n").encode("utf-8")
+        )
+        for line in lines:
+            self.say(line)
+        self.say(f"{command}: wrote {table} and {summary_file}")
+        return EXIT_OK
+
+    def reveal_teacher(self) -> int:
+        """The teacher's score (``planning/07`` §10.6-§10.7), once, before arm 5 exists: the scoring gate,
+        no ``eval-v1-fine`` folder, the record checks with ``eval-v1-teacher`` required, then the assembly.
+        Prints the teacher's accuracy, teacher minus base, and whether the rule holds; nothing else."""
+        gate.check_scoring(root=self.root)
+        if self._official_folder(official_runs.SPECS[assemble.FINE_RUN]).exists():
+            raise official_runs.OfficialError(
+                "reveal-teacher is refused: eval-v1-fine has a folder, and the teacher's score comes "
+                "before arm 5 is run. Nothing was scored"
+            )
+        return self._part2_reveal(
+            "reveal-teacher",
+            [assemble.TEACHER_RUN],
+            assemble.run_write_teacher,
+            ("record-checks-teacher.md", "summary-teacher.md"),
+            teacher_summary_lines,
+            lambda paths: paths.teacher_results,
+            "Phase 4 Part 2, the teacher",
+        )
+
+    def reveal_fine(self) -> int:
+        """Arm 5's score, once: the scoring gate, the teacher's rule holding in its committed file, the record
+        checks with both Part 2 runs required, then the assembly. Prints P2 and the teacher beside it."""
+        gate.check_scoring(root=self.root)
+        self._refuse_unless_teacher_rule_holds("reveal-fine")
+        return self._part2_reveal(
+            "reveal-fine",
+            [assemble.TEACHER_RUN, assemble.FINE_RUN],
+            assemble.run_write_arm5,
+            ("record-checks-arm5.md", "summary-arm5.md"),
+            arm5_summary_lines,
+            lambda paths: paths.arm5_results,
+            "Phase 4 Part 2, arm 5",
+        )
 
 
 # --- the reveal's summary (§10.5): what he reads first ----------------------------
@@ -1521,6 +1656,70 @@ def summary_lines(results: Mapping[str, Any]) -> list[str]:
         out.append(
             f"- **{primary['name']}** ({primary['a']} minus {primary['b']}): "
             f"{_pct(difference['value'])} points, 98.3% interval {interval_text}: {result['wording']}"
+        )
+    return out
+
+
+def _interval_text(band: Mapping[str, Any] | None) -> str:
+    return "none" if band is None else f"{_pct(band['low'])} to {_pct(band['high'])}"
+
+
+def _accuracy_text(name: str, results: Mapping[str, Any], result_id: str) -> str:
+    accuracy = results["results"][result_id]["figures"]["accuracy"]
+    return (
+        f"{name} accuracy over N: {_pct(accuracy['value'])}% ({accuracy['count']} of {accuracy['of']}), "
+        f"95% interval {_interval_text(accuracy['interval'])}"
+    )
+
+
+def teacher_summary_lines(results: Mapping[str, Any]) -> list[str]:
+    """What ``reveal-teacher`` prints and writes, and nothing else: the teacher's accuracy over N with its 95%
+    interval, teacher minus base with its 95% interval, and whether the rule holds (``planning/07`` §10.7).
+    Never a label or a judgment, and no arm's figure but the base arm's, in the difference."""
+    rule = results["comparisons"]["teacher_rule"]
+    difference = rule["comparison"]["difference"]
+    return [
+        f"N = {results['n']} judgments",
+        _accuracy_text("teacher", results, "teacher"),
+        f"teacher minus base: {_pct(difference['value'])} points, "
+        f"95% interval {_interval_text(difference['interval'])}",
+        "the teacher-beats-base rule holds"
+        if rule["holds"]
+        else "the teacher-beats-base rule does not hold",
+    ]
+
+
+def arm5_summary_lines(results: Mapping[str, Any]) -> list[str]:
+    """What ``reveal-fine`` prints and writes: P2 (arm 5 minus the base arm) at 98.3% with ``07`` §7.2's
+    wording, the teacher's accuracy beside it, and the teacher against arm 5. Every other figure is in
+    the file."""
+    out = [f"N = {results['n']} judgments"]
+    p2 = next(item for item in results["comparisons"]["primaries"] if item["name"] == "P2")
+    result = p2["result"]
+    if result is None:
+        out.append("P2: not run")
+    else:
+        difference = result["comparison"]["difference"]
+        out.append(
+            f"P2 ({p2['a']} minus {p2['b']}): {_pct(difference['value'])} points, 98.3% interval "
+            f"{_interval_text(difference['interval'])}: {result['wording']}"
+        )
+    out.append(_accuracy_text("teacher", results, "teacher"))
+    pair = next(
+        (
+            item
+            for item in results["comparisons"]["secondaries"]
+            if (item["a"], item["b"]) == ("teacher", "open-fine-tuned")
+        ),
+        None,
+    )
+    if pair is None:
+        out.append("teacher minus arm 5: not computed")
+    else:
+        difference = pair["difference"]
+        out.append(
+            f"teacher minus arm 5: {_pct(difference['value'])} points, "
+            f"95% interval {_interval_text(difference['interval'])}"
         )
     return out
 
@@ -1801,7 +2000,10 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
                 "--part", type=int, default=None, help="1 or 2, for a run in parts"
             )
     for name, text in (
-        ("official-local", "The base arm on the laptop (free; the gate reads Ollama live)"),
+        (
+            "official-local",
+            "The base arm, the teacher or arm 5 (free; the gate reads Ollama live)",
+        ),
         ("official-probe", "The memorization probe, after the base arm (free)"),
         ("official-status", "What a run folder holds, as counts; never a score (free)"),
     ):
@@ -1814,6 +2016,13 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
         "--rehearsal", action="store_true", help="check the rehearsal's runs; print only"
     )
     commands.add_parser("reveal", help="Score the official runs, once (free)")
+    commands.add_parser(
+        "reveal-teacher",
+        help="Score the teacher against the base arm and read the teacher-beats-base rule, once (free)",
+    )
+    commands.add_parser(
+        "reveal-fine", help="Score arm 5, once, after the teacher's rule holds (free)"
+    )
     official = commands.add_parser(
         "official", help="The official arms' dry run: the gate and the 210 calls; sends nothing"
     )
@@ -1894,6 +2103,10 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
             return runner.record_checks(args.write, args.rehearsal)
         if args.command == "reveal":
             return runner.reveal()
+        if args.command == "reveal-teacher":
+            return runner.reveal_teacher()
+        if args.command == "reveal-fine":
+            return runner.reveal_fine()
         if args.command == "count-tokens":
             return runner.count_tokens()
         if args.command == "standard":

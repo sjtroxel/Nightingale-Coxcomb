@@ -339,6 +339,10 @@ class Provenance(_Frozen):
     package_version: str
     anthropic: AnthropicProvenance | None = None
     ollama: OllamaProvenance | None = None
+    # Phase 4 Part 2: the SHA-256 of the highest arm-5 stage lock the run's arm needs (the teacher's stage 2,
+    # arm 5's stage 3), written by an official teacher or fine run and by no other. None is left out of the
+    # file, so every older record's bytes and every Phase 3 record are as they were.
+    addendum_lock_sha256: str | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def _one_sub_model_matching_the_backend(self) -> Self:
@@ -354,6 +358,10 @@ class Provenance(_Frozen):
         ):
             if not _HEX64.fullmatch(value):
                 raise ValueError(f"{name} must be 64 lowercase hex characters")
+        if self.addendum_lock_sha256 is not None and not _HEX64.fullmatch(
+            self.addendum_lock_sha256
+        ):
+            raise ValueError("addendum_lock_sha256 must be 64 lowercase hex characters")
         if not _HEX40.fullmatch(self.git_commit):
             raise ValueError("git_commit must be 40 lowercase hex characters")
         if not _UTC.fullmatch(self.started_utc):

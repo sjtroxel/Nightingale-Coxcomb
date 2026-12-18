@@ -26,7 +26,8 @@ FOLDER = Path("benchmark")
 _NAME = re.compile(r"lock-arm5-(\d+)(?:-(\d+))?\.json")
 EVIDENCE = Path("docs/phases/evidence/phase-4")
 
-# What each stage's values were made from or will be run by. Stage 3 is Part 2's.
+# What each stage's values were made from or will be run by. Stage 3 (Part 2) hashes the training environment,
+# the export's check and arm 5's own Modelfile.
 DEPENDENCIES: dict[int, tuple[str, ...]] = {
     1: (
         *(path.as_posix() for path in draws.FILES),
@@ -41,7 +42,19 @@ DEPENDENCIES: dict[int, tuple[str, ...]] = {
         (EVIDENCE / "timing.json").as_posix(),
         (EVIDENCE / "measurements.json").as_posix(),
     ),
-    3: (),
+    3: (
+        "benchmark/arm5/pip-freeze-train.txt",
+        "benchmark/arm5/restore_untouched.py",
+        "benchmark/arm5/Modelfile.fine",
+        "benchmark/arm5/check_export.py",
+        (EVIDENCE / "training/losses.json").as_posix(),
+        (EVIDENCE / "training/MERGE-RECORD.json").as_posix(),
+        (EVIDENCE / "training/summary.json").as_posix(),
+        # rental B's own freeze: stage 3 is written only if it equals the pin above; hashed so it stays so
+        (EVIDENCE / "training/pip-freeze-train.txt").as_posix(),
+        (EVIDENCE / "arm5-export.json").as_posix(),
+        (EVIDENCE / "rentals.json").as_posix(),
+    ),
 }
 
 
