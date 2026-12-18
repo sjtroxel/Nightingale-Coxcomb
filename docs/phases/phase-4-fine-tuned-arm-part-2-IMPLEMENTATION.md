@@ -1,7 +1,7 @@
 # Phase 4 — The Fine-Tuned Arm, Part 2 (the teacher's score, its answers, training, arm 5 scored once): IMPLEMENTATION
 
-> **DRAFT, 2026-12-18 ~10:15 AM (Opus), awaiting his decisions D1-D7 (§13). Nothing in it has run; no money is
-> committed by it.** Written immediately after Part 1 closed, from the scope doc `phase-4-fine-tuned-arm.md` (Delivers
+> **Drafted 2026-12-18 ~10:15 AM (Opus). APPROVED 2026-12-18 ~11:18 AM (his), D1-D7 all as recommended (§13).**
+> Nothing in it has run yet. Written immediately after Part 1 closed, from the scope doc `phase-4-fine-tuned-arm.md` (Delivers
 > 7-13, decisions 3-5, its amendment blocks and "Left for the IMPLEMENTATION docs"); the Part 1 IMPLEMENTATION doc
 > (§6, §10, §11, §16c, §19); `docs/phases/evidence/phase-4/toy-run.md` (§9's findings) and `cut-rule.md`;
 > `benchmark/arm5/addendum-1.toml`, `addendum-2.toml` and their locks; `planning/07` §10; `planning/05` §2, §3.1,
@@ -163,6 +163,80 @@ the GGUF's SHA-256, the Ollama digest, the adapter's SHA-256 and the chosen epoc
 The pod's steps stay `pod.sh`'s, unchanged (finding 7), and every rental command is typed from a runbook
 (`scratch/phase-4-part-2-runbook.md`, written at step 3) one at a time, as Part 1's were.
 
+### 5.6 Refinements found writing step 2's prompt (2026-12-18 ~12:40 PM, Opus; his to overrule)
+
+Reading the code for the prompt showed six places where §5 as written would not work, or left a rule unfixed that
+must be fixed before `lock-scoring-2.json`:
+
+1. **`ARM_RUNS` stays as it is.** `build()` runs `compare()` over every arm in it, so adding the two runs would change
+   `eval-v1.json` the moment the teacher's folder existed (against D3). The new builds are separate functions in
+   `assemble.py` (`build_teacher`, `build_arm5`), and a test proves Phase 3's pair rebuilds with both folders present.
+2. **Two files per reveal, as Phase 3 wrote two**: `eval-v1-teacher.json` and `-extras.json`, `eval-v1-arm5.json` and
+   `-extras.json`. The results file is the frozen writer's (`results_bytes`: for the teacher, the base arm and the
+   teacher only, the rule computed by the frozen `compare`); the extras hold what its schema has no place for (the
+   teacher's timing under parallel load, the card).
+3. **The teacher's runs are not added to `official.OFFICIAL`**, which the record checks read as "every run complete":
+   the teacher's reveal comes before arm 5 exists. Each command names the Part 2 runs it requires.
+4. **Arm 5's one-time costs** (`07` §8) are fixed by rule now: one item per ledger `gpu` charge row dated on or before
+   arm 5's last reply (the terminate test and Part 1's rental included), labelled from the row; never per judgment.
+5. **The tensor check needs a decider.** `compare_gguf.py` only reports and is locked; a new
+   `benchmark/arm5/check_export.py` applies §9.2's rule (and: at least one tensor differs; metadata differs in
+   `general.name` at most, as in the toy run) and writes `arm5-export.json`, which stage 3 depends on. Stage 3 also
+   records both rentals' cards (D6) from a committed `rentals.json`, and refuses unless rental B's freeze equals
+   `pip-freeze-train.txt` (D5; the runbook must make that equality possible: a fresh venv installed from the freeze,
+   or a freeze compared before training).
+6. **A guard on the sample** (DoD 3): `local --run arm5-teacher-training|arm5-teacher-validation` is refused unless a
+   committed `eval-v1-teacher.json` says the rule holds; `reveal-fine` is refused unless it does too.
+
+Also noted: from C2 until C3, every official send is refused (`check_scoring_lock` reads `lock-scoring.json`, which no
+longer matches the new `assemble.py`): the order the doc intends. Step 3 adds the deviations-log entry
+`lock_scoring.py` asks for with a second scoring lock.
+
+### 5.7 As built (step 2, 2026-12-18; Sonnet built, Opus reviewed)
+
+Built from `scratch/p4-s2-part2-code-prompt.md` (report: `scratch/p4-s2-part2-report.md`). `make check` 3,022 to
+3,154 passed, web 145, ruff and mypy strict clean; every target green **except `lock-check`**, red by design until C3
+(below). Nothing was sent, written to a run folder, or locked. §5.6's six refinements are built as written.
+
+**Departures, each kept at review:**
+
+1. **Stage 3 is flat**: the four original values keep their place and the two rentals' six follow (`teacher_gpu`,
+   `teacher_cloud`, `teacher_price_usd_per_hour`, `training_gpu`, `training_cloud`, `training_price_usd_per_hour`).
+   **`rentals.json` has the same six keys, every one required** (the runbook writes it by hand).
+2. **`arm5-export.json`'s keys** (the prompt fixed its content, not its keys): `fine_gguf_sha256`,
+   `base_gguf_sha256`, `tensors_in_fine`, `tensors_in_base`, `tensors_in_both`, `tensors_differing`,
+   `differing_tensors`, `metadata_keys_differing`, `failed_conditions`, `verdict`. `check_export.py` refuses
+   unless the base file's SHA-256 is `--base-sha256` (the runbook passes `benchmark/export/record.md`'s).
+3. **`build()` was refactored** (its setup shared by the two new scorings), not left byte-identical as text; what it
+   produces is unchanged, proved by `assemble check` and a test with both Part 2 folders present. `ARM_RUNS` is as
+   it was.
+4. **Check 3 for the teacher also compares stage 1's Ollama version with `[local]`'s**, and the assembly's rule 8
+   checks the version as well as the digest: wider than asked, neither can refuse what the record checks pass.
+5. **The teacher's per-call seconds in its extras are the recorded `seconds` whole**, labelled "under parallel load
+   (P = n)", beside each `invocation-<n>.json`'s wall clock; the teacher's `LocalTime` is `None`.
+6. **The kind `local-parallel` is not used**: both runs are kind `local`, and `official-local` picks
+   `run_ollama_parallel` for the teacher by arm.
+7. **Three existing tests changed**: two in `test_gate.py` parametrized over `gate.PHASE3_ARMS`; the refusal of
+   `fine` became the refusal of an unknown arm; `test_cli.py`'s usage-error test uses `gpt` as its invalid arm (with
+   `fine` valid it would have read the laptop's Ollama).
+
+**Noted, for the runbook:** arm 5's one-time cost labels are the ledger note's text before its first `" ("`, so a
+rental's ledger row is written `<short label> (<details>)`. `record-checks` with no flag now also checks every
+Part 2 run whose folder exists (complete, and carrying its stage lock's hash). The teacher's dry run with no tunnel
+waits about 30 seconds and is refused as "Ollama is not answering" (WSL forwards localhost). The two reveals are
+tested with the assembly and record checks stubbed. The assembly is proved on the real frozen inputs, so the first
+real `reveal-teacher` is the first time they run together.
+
+**Changed at review (Opus):** `DEPENDENCIES[3]` also hashes `docs/phases/evidence/phase-4/training/pip-freeze-train.txt`
+(stage 3 compares it with the pin when written; without the hash, a later edit would go unnoticed); the deviations
+log's entry 8 (the second scoring lock).
+
+**The commits (Opus's call at his say-so, ~1:08 PM): C2 and C3 back to back, pushed once.** `lock-scoring.json` hashes
+`assemble.py`, so C2 makes `lock-check` red, and `lock-scoring-2.json` can only be written from a commit holding the
+new file. C2 holds the code and tests alone (`91c9cdf`); C3 the lock and every doc, since `lock-scoring --write` needs only
+`assemble.py` and `lock.json` committed. Pushed together, CI runs on C3 alone, which is green; `make check` before C2 is red on that one line and no
+other. Every official send and both reveals are refused in between (a test).
+
 ## 6. Rental A: the teacher
 
 ### 6.1 Bring-up
@@ -271,7 +345,8 @@ ledger inside $8; (7) `make check` and CI green.
 
 ## 13. Decisions for him
 
-Recommendations are Claude's; each decision is his.
+Recommendations are Claude's; each decision is his. **All seven decided 2026-12-18 ~11:18 AM (his), as
+recommended: (a) each.**
 
 **D1. Where arm 5 is exported** (finding 4).
 - (a) **Recommended: on the laptop.** The merged weights come down (about 15 minutes of rental B) and `export.sh` runs
@@ -328,10 +403,10 @@ the pod mid-run (the replies are safe on the laptop; the rental restarts at setu
 
 | Step | What | Who | Commit |
 |---|---|---|---|
-| 0 | He takes D1-D7; amendments (the scope doc's Delivers 10 for D1; START HERE) | him; Opus | with step 2 |
-| 1 | The day's live checks (§2's last row) | Opus; him for the console | — |
-| 2 | The code (§5), on fakes; review; `make check` | **Sonnet from a `scratch/` prompt; Opus reviews** | C2 |
-| 3 | `lock-scoring-2.json` from C2; the runbook | Opus | **C3 alone, pushed, CI green: the last commit before the teacher's first official call** |
+| 0 **[done 2026-12-18 ~12:00 PM: D1-D7 his ~11:18 AM; the scope doc's amendment block (D1, and D4, which also supersedes its Delivers 9 "Committed" and decision 5 (a)'s training file); `planning/05` patched (§4.5 item 0, §5's Phase 4 row, status line), since it also said "exported on the rented machine"; `07` needs nothing (§10.5 names the path, not the machine)]** | He takes D1-D7; amendments (the scope doc's Delivers 10 for D1; START HERE) | him; Opus | with step 2 |
+| 1 **[done 2026-12-18 ~12:05 PM, `evidence/phase-4/checks.md`'s Part 2 section: the teacher's file unchanged at its revision (ETag = stage 1's SHA-256); Ollama 0.40.22 downloadable; all 118 training pins exist (none yanked; cp311 CUDA 12.6 torch wheels); laptop on AC: sleep never, hibernate 15 min (counts from sleep on Modern Standby), screen-off and lid unsettled, so a keep-awake goes in the runbook; the RunPod price is his, at the deploy]** | The day's live checks (§2's last row) | Opus; him for the console | — |
+| 2 **[done 2026-12-18 ~1:30 PM: built by Sonnet, reviewed by Opus, no defect; §5.7]** | The code (§5), on fakes; review; `make check` | **Sonnet from a `scratch/` prompt; Opus reviews** | C2 |
+| 3 | `lock-scoring-2.json` from C2; the runbook | Opus | **C3 alone, pushed with C2 (one push), CI green: the last commit before the teacher's first official call** (the runbook is in `scratch/`, untracked) |
 | 4 | Rental A (§6) | him at the terminal; Opus reads back | run-folder commits as §6 says |
 | 5 | The training file (§7) | Opus; him | the summary |
 | 6 | Rental B (§8) | him; Opus | the training evidence |

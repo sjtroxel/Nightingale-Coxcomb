@@ -112,3 +112,23 @@ Not a new deviation: the facts entries 2 and 4 said would be recorded, written a
   changed").
 - **Effect on the runs:** none. No setting changes; arms 1-4 do not use the script; the teacher's TREC answers were
   made before it; arm 5 has not been trained. Stage 2 (`lock-arm5-2.json`) names this lock as its previous stage.
+
+## 8. 2026-12-18 — the scoring assembly gains the teacher's and arm 5's scorings (`lock-scoring-2.json`)
+
+- **What:** `src/nightingale_coxcomb/assemble.py`, which `benchmark/lock-scoring.json` hashes, gains two scorings
+  beside Phase 3's, never inside it: `build_teacher` (the base arm and the teacher; `07` §10.7's teacher-beats-base
+  rule, by the frozen `compare`) and `build_arm5` (everything Phase 3 scored, the teacher and arm 5; P2). Each writes
+  its own pair of files once (`benchmark/results/eval-v1-teacher.json` and `-extras.json`, `eval-v1-arm5.json` and
+  `-extras.json`), from `run reveal-teacher` and `run reveal-fine`. Its rules 8-11 (the module's docstring) require
+  every Part 2 record to carry the arm's highest arm-5 stage lock's hash and the Ollama version and digest the stages
+  name, keep the teacher's per-call time out of `LocalTime` (it ran under parallel load), and fix arm 5's one-time
+  costs by rule from the ledger's `gpu` charge rows. `build()` was refactored to share its setup; what it produces is
+  unchanged. The new version is frozen as `benchmark/lock-scoring-2.json`, written from the commit that holds it and
+  committed before the teacher's first official call; `lock-scoring.json` stays as the record of what scored arms 1-4.
+- **Why:** Phase 3's assembly scored the four arms run under `eval-v1` and nothing else; the teacher's reference score
+  and arm 5 (`07` §10) could not be scored without it. Phase 4 Part 2 IMPLEMENTATION doc §5.3 and §5.6; his decisions
+  D1-D7, 2026-12-18 ~11:18 AM.
+- **Effect on the runs:** none on arms 1-4. `ARM_RUNS` is unchanged, and `eval-v1.json` and `eval-v1-extras.json`
+  rebuild byte for byte from the new file (`make results-check`, and a test with the teacher's and arm 5's run folders
+  present). The teacher and arm 5 have not run. From the commit holding the new file until `lock-scoring-2.json` is
+  committed, every official send and both reveals are refused (the scoring lock doing its job).

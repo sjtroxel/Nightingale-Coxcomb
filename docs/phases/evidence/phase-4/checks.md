@@ -76,3 +76,29 @@ sent anywhere but public reads.
   $0.000/hr, balance **$9.19** (the rental $0.80; ledger line 4). Detail: `toy-run.md` §1.
 - **Re-checked 2026-12-18 ~9:15 AM CST (his read of the console):** **no pods, no network volumes**, spend rate
   **$0.000/hr**, balance **$9.19**. Nothing on the account bills. This is Part 1's last dashboard line (DoD 7).
+
+# Phase 4 Part 2 — the day's live checks (Part 2 IMPLEMENTATION doc §2's last row, step 1)
+
+## Claude's checks, 2026-12-18 ~12:05 PM CST (public endpoints and the laptop's own settings)
+
+- **The teacher's file is unchanged:** `bartowski/Qwen_Qwen3.5-27B-GGUF` at revision `d7b113c4...` still serves
+  `Qwen_Qwen3.5-27B-Q4_K_M.gguf`; the response's `X-Repo-Commit` is the pinned revision, `X-Linked-ETag` is stage 1's
+  SHA-256 `81657841...`, `X-Linked-Size` 17,984,872,928 bytes. (The pod still checks the SHA-256 after download.)
+- **Ollama 0.40.22 still downloads by `pod.sh ollama`'s path:** `install.sh` still honours `OLLAMA_VERSION` as
+  `?version=`; `ollama-linux-amd64.tar.zst?version=0.40.22` redirects to GitHub release `v0.40.22`, 1,681,162,041
+  bytes.
+- **D5's frozen training versions all still exist:** of `benchmark/arm5/pip-freeze-train.txt`'s 118 pins, the 116
+  PyPI pins all have files on PyPI and none is yanked; `torch==2.14.1+cu126` and `torchvision==0.29.1+cu126` have
+  `cp311` `manylinux_2_28_x86_64` wheels on `download.pytorch.org/whl/cu126` (the pod's Python is 3.11.10,
+  `toy-run.md`). *Not checked:* a full resolve on the pod's Python, which happens at rental B.
+- **The laptop's power settings** (`powercfg`, read from WSL; Balanced scheme; **Modern Standby**, S0 Low Power Idle):
+  on AC, **sleep after: never**, **hibernate after: 15 minutes**, screen off after 15 minutes; on battery, sleep after
+  25 minutes. Microsoft's docs: on Modern Standby the hibernate timer runs from sleep, and sleep is "never" on AC, so
+  an idle laptop on AC should not hibernate. **Not settled for this machine:** whether screen-off alone enters
+  standby (reported on some machines), and the lid-close action (its query returned nothing). **So the runbook
+  (step 3) keeps the laptop plugged in, the lid open, and a keep-awake running for each long run.**
+
+## His checks, at the deploy (not now: availability changes by the hour)
+
+- RunPod's price and availability for a community RTX 3090 with a public IP, at rental A's deploy; D6's fallback
+  (any 24 GB-or-larger card up to $0.40/hr, cost re-projected first) if none.

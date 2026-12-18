@@ -2,7 +2,21 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-18 ~9:35 AM (PHASE 4 PART 1 CLOSED; ARM 5 KEPT; PART 2'S DOC NEXT)
+## START HERE — where things stand, 2026-12-18 ~1:30 PM (PART 2 STEP 2 BUILT AND REVIEWED; C2, THEN C3, ONE PUSH)
+
+> **12/18 ~1:30 PM: Part 2's step 2 is built (Sonnet) and reviewed (Opus): no defect.** As built: the Part 2
+> IMPLEMENTATION doc §5.7. `make check` 3,154 passed, every target green **except `lock-check`, red by design**:
+> `lock-scoring.json` hashes `assemble.py`, and its successor can only be written from a commit holding the new file.
+> **So C2 and C3 go back to back, pushed once** (Opus's call at his say-so): his C2 (the code and its tests
+> alone), then `run lock-scoring --write` from C2 writes `benchmark/lock-scoring-2.json`, then his C3
+> (that file, every doc and deviations entry 8), one push, **CI green on C3**. Every official send and both reveals are refused until
+> C3. One change at review: stage 3's lock also hashes rental B's own freeze. **Next after C3: the runbook for rental
+> A (`scratch/phase-4-part-2-runbook.md`), then rental A, the teacher's 210 test calls and `reveal-teacher`.**
+> **~1:30 PM: C2 is `91c9cdf`** (the code alone; the docs ride in C3); **`lock-scoring-2.json` written from it**
+> (`assemble.py` `d381529d...`, checked by hand against `git show 91c9cdf`), `make check` fully green, 3,154.
+> Ledger unchanged: v1 **$5.56 of $30**.
+
+## 2026-12-18 ~9:35 AM — Part 1 closed; arm 5 kept; Part 2's doc next (the START HERE block as it stood)
 
 > **Part 1 is closed** (its IMPLEMENTATION doc §16c, DoD 1-8 met), with his two commits: `2da3bfe` (stage 2, the
 > records, the `train.py` fix; `lock-arm5-check` red there by design) and the close commit (both locks, these docs),
@@ -16,6 +30,20 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > `checks.md`'s dashboard line (12/18 ~9:15 AM, his: no pods, no network volumes, $0.000/hr, $9.19), and
 > **`docs/lora-and-distillation-explained.md`, with a four-question check for him.** Ledger: v1 **$5.56 of $30**;
 > lines 3-4 $0.81 of $8. `make check` green, 3,022.
+> **12/18 ~12:45 PM: Part 2 steps 0-1 DONE, step 2's prompt WRITTEN** (all uncommitted; rides in C2 with the code).
+> Step 0: the scope doc's amendment block (D1; and D4, which supersedes its Delivers 9 "Committed"), `planning/05`
+> patched (§4.5 item 0 and the Phase 4 row also said "exported on the rented machine"). Step 1 (`checks.md`, Part 2
+> section): teacher file, Ollama 0.40.22 and all 118 training pins still available; **laptop: hibernate after 15 min
+> on AC** (sleep never; on Modern Standby it counts from sleep), screen-off and lid unsettled, so the runbook adds a
+> keep-awake. **Next: a fresh Sonnet session builds from `scratch/p4-s2-part2-code-prompt.md`**, reporting to
+> `scratch/p4-s2-part2-report.md`; then an Opus review, his C2, then step 3 (`lock-scoring-2.json`, the runbook,
+> C3). The prompt carries six refinements to the doc's §5, recorded as its §5.6 (his to overrule): Phase 3's
+> `ARM_RUNS` untouched so `eval-v1.json` never moves; two files per reveal; the Part 2 runs kept out of `OFFICIAL`;
+> arm 5's one-time costs by rule from the ledger; a new `check_export.py` decides the tensor check; a guard on the
+> sample runs until the rule holds.
+> **12/18 ~11:20 AM: CI green on the close commit `1170949`** (C-A `2da3bfe` was pushed alone and is red on the
+> by-design `lock-arm5-check`; nothing to fix). **Part 2's doc APPROVED, D1-D7 as recommended (his); work continues
+> in a new Opus session from step 0 (amendments) and step 1 (live checks), then step 2's Sonnet prompt.**
 > **12/18 ~10:20 AM: Part 2's IMPLEMENTATION doc DRAFTED** (`docs/phases/phase-4-fine-tuned-arm-part-2-IMPLEMENTATION.md`,
 > committed as a draft with the close at his call, nothing run): **next, his D1-D7 (§13) after his run**, then the
 > code (Sonnet), `lock-scoring-2`, rental A. The draft answers each of these, from `toy-run.md` §9: (1) **arm 5's export must match the base arm's**

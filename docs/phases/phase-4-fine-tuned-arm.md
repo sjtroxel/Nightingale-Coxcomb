@@ -27,6 +27,20 @@
 > the console and the pod's own key suffice (smaller choice 1). (7) The toy run also passes only with the **zero-step
 > identity check** (D6), and every pod carries a **dead-man timer** (D5).
 >
+> **Amended 2026-12-18 (his, the Part 2 IMPLEMENTATION doc `phase-4-fine-tuned-arm-part-2-IMPLEMENTATION.md`, D1-D7 as
+> recommended, ~11:18 AM):** (1) **Delivers 10's export runs on the laptop, not on the rented machine** (D1): the toy
+> run found the pod's export of unchanged weights differs from the base arm's in 21 `ssm_a` tensors, 1 ULP, from the
+> machine alone (`evidence/phase-4/toy-run.md` §8). So the merged weights come down from the pod and Phase 2's path
+> runs where the base arm's export ran; "on the same machine" now means the base arm's machine, and a tensor check
+> against the base arm's GGUF passes only if every differing tensor is a LoRA target. `planning/05` §4.5 and §5's
+> Phase 4 row patched the same day. (2) **Delivers 9's "Committed" and decision 5 (a)'s training file are superseded**
+> (D4): about 25 MB at 3,000 calls, over the large-file hook, so the file is rebuilt byte for byte from the committed
+> raw replies by the committed builder; its summary with both files' SHA-256 is committed, and the file itself rides on
+> the release beside the adapter. (3) The teacher runs in one rental and training in a second (D2); the teacher's and
+> arm 5's results go to new files, leaving Phase 3's `eval-v1.json` unchanged (D3). (4) Delivers 7's and 11's "from a
+> checkout of the tag" read as Phase 3 ran it: from a commit matching `lock.json` and a scoring lock
+> (`lock-scoring-2.json` here; `planning/05` patched 2026-12-15).
+>
 > **The sixth scope doc of the series.** Phases 5-7 follow, one at a time, then the calendar check.
 
 ## What this phase is for
