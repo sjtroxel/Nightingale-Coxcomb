@@ -2,7 +2,30 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-17 ~4:45 PM (THE RENTAL IS DONE, $0.80; STEP 6'S RECORDS NEXT)
+## START HERE — where things stand, 2026-12-18 ~9:35 AM (PHASE 4 PART 1 CLOSED; ARM 5 KEPT; PART 2'S DOC NEXT)
+
+> **Part 1 is closed** (its IMPLEMENTATION doc §16c, DoD 1-8 met), with his two commits: `2da3bfe` (stage 2, the
+> records, the `train.py` fix; `lock-arm5-check` red there by design) and the close commit (both locks, these docs),
+> **pushed together; read CI on the close commit.** **The arm-5 rule: all five conditions hold, arm 5 is kept**
+> (`docs/phases/evidence/phase-4/cut-rule.md`). **Stage 2** (`benchmark/arm5/addendum-2.toml`, `lock-arm5-2.json`):
+> RTX 3090 community at $0.237/hr, teacher digest `7461781e...`, P=4, **N 3,000, V 300** (3,663 would fit; Part 2
+> projected $6.00 of the $7.19 left). **Stage 1 re-locked** as `lock-arm5-1-2.json`: `train.py` now sets
+> `UNSLOTH_LORA_BASE_INT8=0` itself (deviations entry 7; no setting changed). **Records:** `toy-run.md` (the rental,
+> from the running log; corrections: the training's memory peak was 18,768 MiB, not 21,237, which was the teacher;
+> the export time is a bound, about 4 minutes), `toy-run/` (the pod's small files), `benchmark/arm5/pip-freeze-train.txt`,
+> `checks.md`'s dashboard line (12/18 ~9:15 AM, his: no pods, no network volumes, $0.000/hr, $9.19), and
+> **`docs/lora-and-distillation-explained.md`, with a four-question check for him.** Ledger: v1 **$5.56 of $30**;
+> lines 3-4 $0.81 of $8. `make check` green, 3,022.
+> **12/18 ~10:20 AM: Part 2's IMPLEMENTATION doc DRAFTED** (`docs/phases/phase-4-fine-tuned-arm-part-2-IMPLEMENTATION.md`,
+> committed as a draft with the close at his call, nothing run): **next, his D1-D7 (§13) after his run**, then the
+> code (Sonnet), `lock-scoring-2`, rental A. The draft answers each of these, from `toy-run.md` §9: (1) **arm 5's export must match the base arm's**
+> (the `ssm_a` 1-ULP finding; Claude recommends converting the merged weights on the laptop); (2) the driver and the
+> torch CUDA 12.6 swap; (3) **about 7 h of teacher calls and hours of training**, past the 240-minute timer, so the
+> sittings and timers are planned; (4) the longest examples' memory; (5) the gate's and the scoring assembly's
+> acceptance of the teacher and arm 5 (Part 1 doc §19); the teacher's 210 test calls first, and the teacher-beats-base
+> rule. **Calendar:** about five days ahead; Phase 5's stories fill Part 2's waits.
+
+## 2026-12-17 ~4:45 PM — the rental done, $0.80; step 6's records next (the START HERE block as it stood)
 
 > **Step 5, the rental, is done** (~1:06-4:28 PM, a community **RTX 3090** at $0.24/hr all in; **$0.80**; deleted by
 > `pod.sh _fire 0`, HTTP 204; Pods list empty). Every fact is in `scratch/phase-4-rental-log.md`. **Results:** the

@@ -1,0 +1,358 @@
+# Phase 4 — The Fine-Tuned Arm, Part 2 (the teacher's score, its answers, training, arm 5 scored once): IMPLEMENTATION
+
+> **DRAFT, 2026-12-18 ~10:15 AM (Opus), awaiting his decisions D1-D7 (§13). Nothing in it has run; no money is
+> committed by it.** Written immediately after Part 1 closed, from the scope doc `phase-4-fine-tuned-arm.md` (Delivers
+> 7-13, decisions 3-5, its amendment blocks and "Left for the IMPLEMENTATION docs"); the Part 1 IMPLEMENTATION doc
+> (§6, §10, §11, §16c, §19); `docs/phases/evidence/phase-4/toy-run.md` (§9's findings) and `cut-rule.md`;
+> `benchmark/arm5/addendum-1.toml`, `addendum-2.toml` and their locks; `planning/07` §10; `planning/05` §2, §3.1,
+> §4.5; the Phase 3 IMPLEMENTATION doc (the gate, the scoring lock, the reveal); and the code at the Part 1 close
+> (`run/gate.py`, `run/official.py`, `assemble.py`, `instrument/comparisons.py`, `instrument/results.py`,
+> `run/backends.py`). **Live facts are not yet re-read** (§2's last row): that is step 1, on the day.
+> Each step is marked `[done]` with its date when it lands. It may turn out wrong; it may not be silently wrong.
+
+**The point of this part, in one line:** score the teacher first and apply the teacher-beats-base rule before any
+training money is spent; if it holds, answer the 3,000-call sample, train once, export arm 5 so it differs from the
+base arm by the adapter alone, lock its identity, and score it once.
+
+## 1. What this part delivers
+
+- **The code** (step 2, Sonnet from a `scratch/` prompt, Opus reviews; $0): the gate accepts the arms `teacher` and
+  `fine` against `lock.json` and the arm-5 stage locks; an official parallel runner for the teacher over the tunnel;
+  the scoring assembly reads the teacher's and arm 5's runs under a **second scoring lock**, `lock-scoring-2.json`,
+  committed before the teacher's first official call; stage 3's addendum and its lock's dependencies; two scoring
+  commands, one for the rule and one for arm 5 (§5).
+- **Rental A (the teacher):** its 210 test calls (`eval-v1-teacher`, official), **the teacher-beats-base rule applied
+  on the laptop mid-rental**, then, only if it holds, the sample: 3,000 training calls and 300 validation calls (dev
+  runs). Terminated when the last reply is on the laptop (§6).
+- **Or, if the rule fails:** rental A is terminated at once, arm 5 is reported as uninterpretable with the teacher's
+  score (`07` §10.7's wording), and the phase goes to its close (§11).
+- **The training file** built on the laptop (§7); **rental B (training)**: three epochs at most, the epoch by the
+  validation loss, the merge; the merged weights brought to the laptop (§8).
+- **Arm 5's export on the laptop** by Phase 2's path, the tensor check against the base arm's GGUF, a TREC check call,
+  **stage 3 written and locked** (§9).
+- **Arm 5 scored once** (`eval-v1-fine`, official, on the laptop), P2 and the teacher's reference by the frozen
+  analysis (§10).
+- **The dashboard last, the release asset (the adapter), the close** (§11).
+
+**Cost: projected $6.00 of the $7.19 left in lines 3-4** (stage 2, with the rule's 1.25 headroom); about $4.80 at
+the measured rates. Worst cases by the timers: §6.5, §8.5.
+
+## 2. What Part 1 fixed, and what is read again on the day
+
+| Thing | Value | From |
+|---|---|---|
+| Teacher | `bartowski/Qwen_Qwen3.5-27B-GGUF` Q4_K_M at `d7b113c4...`, SHA-256 `81657841...`, Ollama 0.40.22, manifest digest **`7461781e...`** (expected to recur on a new pod: Ollama's digest hashes the manifest, which names the same layers; **checked before the first call**, and the gate refuses another) | stages 1-2 |
+| Teacher settings | the base arm's, every one; **parallel 4** for every teacher call, the test run included | stages 1-2 |
+| Sample | **N 3,000** training calls (the first 3,000 of `order-training-v1.txt`), **V 300** (the first 300 of `order-validation-v1.txt`); answered afresh, the toy's 50 included (Part 1 smaller choice 8) | stage 2 |
+| Training | bf16 LoRA r 16, alpha 16, the seven modules, lr 2e-4 linear, warmup 5%, wd 0.01, `adamw_8bit`, batch 1 × 16, completion-only loss, max 16,384 tokens, **at most 3 epochs, the lowest validation loss** | stage 1 |
+| Card | **community RTX 3090, $0.237/hr** | stage 2 |
+| Rates | 7.37 s per valid teacher answer at P=4; 766.5 training tokens/s (understates the steady rate about 4x, `toy-run.md` §6); 89 min setup (Part 1's, the training environment included) | stage 2 |
+| Money | lines 3-4: $0.81 spent, **$7.19 left**; RunPod balance $9.19 ($8 stays the stop); v1 $5.56 of $30 | ledger, 2026-12-18 |
+| **Read again at step 1** | RunPod's price and availability for a 3090 (and the fallbacks, D6); Ollama 0.40.22 still downloadable; the toy's frozen training versions still installable (D5); his laptop's sleep settings | — |
+
+## 3. What writing this doc found
+
+1. **The frozen analysis already holds both new results.** `instrument/comparisons.py` knows `teacher` and
+   `open-fine-tuned`: P2 (arm 5 minus base, 98.3%), the teacher-beats-base rule (teacher minus base at 95%, holds only
+   if the interval's low is above 0), and teacher against arm 5. **No frozen file changes.** What is missing is all
+   run code: the gate refuses `fine` and has no `teacher` (`gate.py` line 93), `official.py` has no such runs, and
+   `assemble.py` maps only arms 1-4 (`ARM_RUNS`).
+2. **Two scorings, not one reveal.** The rule must be read before the TREC answers (`07` §10.6-§10.7); P2 only after
+   arm 5 runs. So the assembly runs twice under one lock: once with the teacher and arms 1-4 (it writes the teacher's
+   score and the rule's outcome), once with arm 5 too (P2 and the teacher beside it). **The scoring lock is written
+   before the teacher's first official call**, as Phase 3's was before the first Batch, so neither scoring's rules are
+   chosen after a score exists.
+3. **`eval-v1.json` is a published record.** The Phase 3 reveal wrote it, `make results-check` rebuilds it byte for
+   byte, and the site reads it. If the new assembly rewrote it, Phase 3's record would change under it. **D3.**
+4. **The export must not be the pod's** (`toy-run.md` §8): the pod's export of unchanged weights differs from the base
+   arm's in 35 values of 21 `ssm_a` tensors (1 ULP, Intel against AMD). Arm 5 exported on the pod would differ from the
+   base arm by the adapter *and* the machine. The scope doc's Delivers 10 says "on the same machine"; it was written
+   before this was known. **D1.**
+5. **The training file will not fit the repo.** The toy's 47 records were 397 KB; 3,000 are about 25 MB, over the
+   1,024 KB large-file hook. But it is rebuilt byte for byte from committed run folders by `arm5 build-training`
+   (deterministic: the frozen builder, the counter, the committed orderings). Scope decision 5 (a) published "the
+   training file and raw replies"; the raw replies are committable (about 15 KB a call, **about 50 MB for 3,300 calls,
+   each file small**), the file is not. **D4.**
+6. **The training environment should be the one that passed the toy run.** `pod.sh train-env` installs the newest
+   Unsloth; the toy ran on `benchmark/arm5/pip-freeze-train.txt` (unsloth 2026.12.10, torch 2.14.1+cu126, ...). A newer
+   release between now and the rental could change a default again, as the int8 base did. **D5.**
+7. **Every file stages 1 and 2 hash is now frozen in practice.** A change to `train.py`, `pod.sh`, `compare_gguf.py`,
+   `export.sh`, the Modelfiles or the draws makes `lock-arm5-1-3.json` **and** `lock-arm5-2-2.json` (stage 2 names
+   stage 1's current lock) and a deviations entry. Allowed, honest, and to be avoided: every Part 2 step below is
+   written to need none. New files (the runner, the scripts below) are hashed by stage 3.
+8. **The teacher runs are long, and the laptop runs them.** Replies are written on the laptop as they arrive through
+   the tunnel: 210 + 3,300 calls at 7.37 s is about **7.2 hours**. The laptop (Windows and WSL) must not sleep; the
+   SSH session needs `ServerAliveInterval`; a dropped tunnel stops the run with the calls in flight saved, and running
+   the same command again **resumes** (the runner skips every request with a reply, `backends.py`), at the same
+   parallel count (pinned). The dead-man timer is set for the whole job, not 240 minutes (§6.5).
+9. **"The same teacher" includes the card.** At temperature 0, replies can differ with the arithmetic (17 of 20
+   differed between P=1 and P=4 on one card). The teacher's test score and its training answers should come from one
+   rental on one card, so the score describes the teacher whose answers the student learns. **This decides D2's
+   shape: the test run and the TREC answers share rental A.**
+10. **The longest training examples are unmeasured** (a 5,760-token prompt with a long reply). The toy peaked at
+    18,768 MiB of 24,576. Unsloth's gradient checkpointing adapts to free memory ("keeps 3 of 32 layers' activations ...
+    shorter batches keep more"), so a long example should cost time, not fail; the first epoch's log shows it, and an
+    out-of-memory stop is a re-plan, never a silent truncation (`train.py` refuses a record over the maximum).
+11. **The training file is built from the sample's answered calls, and some will not parse** (3 of 50 in the toy,
+    6%). N = 3,000 is the calls answered; about 2,800 kept examples are expected, and the dropped count is recorded
+    (`07` §10.2). The size rule counted calls, so nothing changes.
+
+## 4. The run set, fixed now
+
+| Run ID | Arm / model | Calls | P | Where | Kind |
+|---|---|---|---|---|---|
+| `eval-v1-teacher` | `teacher` (`nc-qwen3.5-27b-teacher`) | the 210 test calls | 4 | rental A, over the tunnel | **official** (gate, lock, stages 1-2) |
+| `arm5-teacher-training` | the teacher | training ordering 1-3,000 | 4 | rental A | dev (TREC only) |
+| `arm5-teacher-validation` | the teacher | validation ordering 1-300 | 4 | rental A | dev (TREC only) |
+| `arm5-fine-check` | `nc-qwen3.5-4b-fine` | the skeleton's exclusion call | 1 | the laptop | dev |
+| `eval-v1-fine` | `fine` (`nc-qwen3.5-4b-fine`) | the 210 test calls | 1 | the laptop | **official** (gate, lock, stages 1-3) |
+
+`arm5-teacher-training` runs **only if the rule holds**. The validation run goes first of the two (it is a tenth the
+size and makes the held-out split exist early; smaller choice 1).
+
+## 5. The code (step 2): Sonnet, then an Opus review, then lock-scoring-2
+
+All run code; **no file `lock.json` or the stage locks hash changes** (finding 7). Tests on fakes, $0.
+
+### 5.1 The gate (`run/gate.py`)
+
+- `ARMS` gains `teacher` and `fine`. For both, check 1 also requires **every arm-5 stage lock the arm needs** to be
+  committed and to match (`lock_arm5.check`): `teacher` needs stages 1-2; `fine` needs 1-3.
+- **`teacher`'s settings** are stage 1's `[teacher.settings]` with the host `http://127.0.0.1:11435` (the tunnel;
+  the loopback rule refuses anything else), the model `teacher.model`, and parallel = stage 2's `teacher.parallel`.
+  Check 5 reads, through the tunnel, Ollama's version (stage 1's) and the model's digest (stage 2's).
+- **`fine`'s settings** are `eval-v1.toml`'s `[local]`, every value (the base arm's), with the model
+  `nc-qwen3.5-4b-fine`; check 5 reads the laptop's Ollama version (the lock's) and the digest (stage 3's).
+- The refusal for an unknown arm, and every existing check, unchanged; the base arm's path byte for byte (a test).
+
+### 5.2 The runs (`run/official.py`, `run/cli.py`)
+
+- `RunSpec("eval-v1-teacher", "teacher", "local-parallel")` and `RunSpec("eval-v1-fine", "fine", "local")`.
+- `official-local --run eval-v1-teacher` sends through `run_ollama_parallel` (Part 1's, unchanged) with stage 2's
+  count; `--run eval-v1-fine` through `run_ollama`, as the base arm did. Each reply records `lock.json`'s hash, as now,
+  **and the current stage lock's hash** (a new provenance field, `addendum_lock_sha256`).
+- `official-status` and `record-checks` know both runs; `record-checks` adds for them: every reply's digest is the
+  stage's; the parallel count is the pinned one.
+
+### 5.3 The assembly (`assemble.py`) and `lock-scoring-2.json`
+
+- `ARM_RUNS` gains `teacher -> eval-v1-teacher` and `open-fine-tuned -> eval-v1-fine`, each **read only if its run
+  folder exists**; their records must carry the lock hash and the right stage lock hash; the model rule (§3 of the
+  module's rules) reads the stage's model and digest.
+- **With neither run present, the build is `eval-v1.json` and `eval-v1-extras.json` byte for byte** (a test, and
+  `make results-check` keeps passing unchanged).
+- The outputs (D3): `reveal-teacher` writes `benchmark/results/eval-v1-teacher.json` (the teacher's accuracy over N
+  with its interval, and the rule: the interval of teacher minus base at 95%, and whether its low is above 0; nothing
+  else), once; `reveal-fine` writes `benchmark/results/eval-v1-arm5.json` (every result, P1-P3, the secondaries, the
+  rule again), once. Neither touches `eval-v1.json`.
+- Time for the teacher: each call's seconds as recorded under parallel load, reported as such, with the run's wall
+  clock (the base arm's per-call compute time is not comparable, and is not compared).
+- **`lock-scoring --write` writes `lock-scoring-2.json`** (the module's mechanism, Phase 3 §10.5): written from a
+  commit holding the new `assemble.py`, committed and pushed, CI green, **before `eval-v1-teacher`'s first call**.
+
+### 5.4 Stage 3 (`arm5/addendum.py`, `arm5/lock_arm5.py`)
+
+`Stage3` exists (Part 1). Its lock's dependencies, now empty, become: `benchmark/arm5/pip-freeze-train.txt`,
+`benchmark/arm5/restore_untouched.py`, `benchmark/arm5/Modelfile.fine` (the base arm's Modelfile with its `FROM`
+changed), `docs/phases/evidence/phase-4/training/losses.json` and `MERGE-RECORD.json`, the training-file summary, and
+`docs/phases/evidence/phase-4/arm5-export.md` (the tensor check's output). `arm5 addendum --stage 3 --write` reads
+the GGUF's SHA-256, the Ollama digest, the adapter's SHA-256 and the chosen epoch from those files.
+
+### 5.5 A guard, not a command
+
+The pod's steps stay `pod.sh`'s, unchanged (finding 7), and every rental command is typed from a runbook
+(`scratch/phase-4-part-2-runbook.md`, written at step 3) one at a time, as Part 1's were.
+
+## 6. Rental A: the teacher
+
+### 6.1 Bring-up
+
+As Part 1 (§12.1 there), without `train-env`, `weights` or `export-tools`: deploy (D6's card), `deadman` (D7),
+`pod.sh ollama`, `pod.sh teacher`, **the digest compared with stage 2's before anything else** (a mismatch stops the
+rental: the gate would refuse anyway), `ollama-restart 4`, the tunnel, `curl` the version. About 30 minutes.
+
+### 6.2 The test run and the rule
+
+1. `official --arm teacher --dry-run` (free; the gate through the tunnel), then `official-local --run eval-v1-teacher`:
+   210 calls, about 26 minutes.
+2. `official-status`, then **his commit of the run folder** (the scoring needs a clean tree), then `reveal-teacher`.
+   The pod idles meanwhile (about 15 minutes, $0.06).
+3. **If the rule fails:** terminate at once (`pod.sh _fire 0`), the dashboard, and §11. **If it holds:** go on.
+
+### 6.3 The sample
+
+`local --settings benchmark/arm5/teacher-dev.toml --calls arm5-validation --first 300 --parallel 4 --run
+arm5-teacher-validation` (about 37 minutes), then `--calls arm5-training --first 3000 --run arm5-teacher-training`
+(about 6.1 hours). Walk-away; the laptop awake. A stop is resumed by the same command.
+
+### 6.4 The end
+
+`official-status`-style counts for both runs (a reply or a recorded non-answer for every call), the timer re-armed
+at 45, **terminate**, the dashboard, the ledger's charge row. His backup commit of the run folders (about 50 MB).
+
+### 6.5 Its timer and worst case (D7)
+
+Expected about 8 hours (setup 0.5, test 0.5, rule 0.25, sample 6.75). **`deadman 600`** at the start, re-armed after the
+rule: worst case 10 hours at $0.237, **$2.37**.
+
+## 7. The training file (on the laptop, free)
+
+`arm5 build-training --training arm5-teacher-training --validation arm5-teacher-validation --out ~/nc-arm5/part2-data`
+(the digest now read from `addendum-2.toml`). Every refusal of Part 1 applies (SIGIR, another model, the held-out
+split). Its `summary.json` is committed into `docs/phases/evidence/phase-4/training/`, with the two files' SHA-256s
+added by hand to the record (D4). Expected: about 2,800 training and 280 validation records.
+
+## 8. Rental B: training
+
+### 8.1 Bring-up
+
+Deploy (the same card type as A if listed, else D6), `deadman` (D7), `pod.sh train-env` **then D5's pinned install**,
+the torch check (`torch.cuda.is_available()`), `pod.sh weights` (the publisher's 4B, checked). `scp` the two JSONL
+files up. About 40 minutes.
+
+### 8.2 Training
+
+`env UNSLOTH_LORA_BASE_INT8=0 python train.py --training ... --validation ... --weights ... --out ... --addendum
+addendum-1.toml` (the variable is now set by `train.py` itself; typing it too is harmless and shows in the log),
+**no `--epochs`**: stage 1's three. The log is checked after the first epoch's first steps for: no `int8` line, the
+collator line, memory under the card. Expected 1.5-6 hours (the 766.5 tokens/s was the toy's first-step-heavy rate).
+`train.py` keeps the epoch with the lowest validation loss and merges it; `restore_untouched.py restore` after.
+
+### 8.3 What comes down
+
+`losses.json`, `MERGE-RECORD.json`, the chosen epoch's adapter, the logs, both freezes, and **the merged folder**
+(about 9.3 GB, about 15 minutes at Part 1's 10.8 MB/s) for D1 (a). Then terminate, the dashboard, the ledger.
+
+### 8.4 If it fails
+
+An out-of-memory stop or a refusal: terminate (the timer would anyway), record it, and a re-plan with him. **No
+second training setting is tried** (Part 1 D4: one setting). A changed setting would be a new stage-1 lock and is
+his decision, never made on the pod.
+
+### 8.5 Its timer and worst case
+
+**`deadman 480`**: worst case 8 hours, **$1.90**. Rentals A and B together, worst case **$4.27**, inside $7.19.
+
+## 9. Arm 5 on the laptop (free)
+
+1. `EXPORT_WEIGHTS=~/nc-arm5/part2/merged EXPORT_NAME=fine export.sh convert`, `quantize`, `inspect` (Phase 2's path,
+   on the machine the base arm's export ran on; D1 (a)).
+2. **The tensor check:** `compare_gguf.py compare --allow-from-publisher fine-q4_k_m.gguf ~/nc-export/base-q4_k_m.gguf`.
+   **Passes only if every differing tensor is a LoRA target** (`attn_q/k/v/output`, `ffn_gate/up/down`) and **no tensor
+   outside them differs**: the `ssm_a` tensors, norms, embeddings and linear-attention projections all equal the base
+   arm's byte for byte. Output into `arm5-export.md`. This is the property P2 rests on.
+3. `ollama create nc-qwen3.5-4b-fine -f benchmark/arm5/Modelfile.fine`; `arm5-fine-check` (one TREC call, parses).
+4. `arm5 addendum --stage 3 --write`; his commit; `lock-arm5 --stage 3 --write`; his commit, pushed, CI green.
+   **Stage 3 is committed before arm 5's first test call.**
+5. `official --arm fine --dry-run`, then `official-local --run eval-v1-fine` (about an hour, as the base arm's).
+
+## 10. Arm 5 scored once
+
+`official-status`, `record-checks`, his commit, then **`reveal-fine`, once**: `eval-v1-arm5.json` with P2 (arm 5
+minus base, 98.3%, `07` §7.2's two wordings only), the teacher's reference and teacher against arm 5. Any re-train
+after this is exploratory and never arm 5 (`05` §2). A short addition to `docs/lora-and-distillation-explained.md`:
+what the number means, in plain words, after it exists, and said so.
+
+## 11. The close
+
+- The dashboard last: no pod, no network volume, $0.000/hr; the balance into the ledger.
+- **The release asset** (scope decision 5 (a)): the adapter (85 MB), and the training JSONL if D4 (a), with the
+  notice; his `gh release` command.
+- If the teacher-beats-base rule failed: arm 5 is moved to v1.1 in `ROADMAP.md` with that condition named (the scope
+  doc's definition of done), and the teacher's score and the rule's outcome are published, worded as `07` §10.7 says.
+- `0.4.0`, the ROADMAP row, START HERE, DoD (§12) checked; the scope doc's Delivers 10 amended per D1.
+
+## 12. Definition of done
+
+As the scope doc's (1-7), read with: (1) stage 3 committed before `eval-v1-fine`'s first call; (3) the rule applied
+from `eval-v1-teacher.json` before `arm5-teacher-training`'s first reply (commit order shows it); (4) the training
+file's refusals by test and its summary's counts; (5) arm 5's tensor check passed (§9.2); (6) the dashboard and
+ledger inside $8; (7) `make check` and CI green.
+
+## 13. Decisions for him
+
+Recommendations are Claude's; each decision is his.
+
+**D1. Where arm 5 is exported** (finding 4).
+- (a) **Recommended: on the laptop.** The merged weights come down (about 15 minutes of rental B) and `export.sh` runs
+  where the base arm's did. No new code; the export path is Phase 2's exactly; §9.2's check then expects every
+  non-target tensor equal, and would catch anything else.
+- (b) On the pod, then the 21 `ssm_a` tensors replaced with the base arm's. Saves the download; needs new code that
+  edits a GGUF, which is harder to explain on the methods page than "the same machine".
+
+**D2. One rental or two** (finding 9).
+- (a) **Recommended: two.** A: the teacher (test run, rule, sample; about 8 hours, walk-away after the first hour,
+  can run overnight). B: training (about 2-7 hours). The rule's outcome and the training file sit between them on the
+  laptop, and a sleep fits between. Costs about 30 minutes more setup (about $0.12).
+- (b) One long rental (about 10-15 hours): no second setup, but the training environment is installed while the
+  teacher is still needed, and the whole thing must run in one stretch.
+
+**D3. Where the new results go** (finding 3).
+- (a) **Recommended: new files**, `eval-v1-teacher.json` (the rule) and `eval-v1-arm5.json` (P2), each written once;
+  `eval-v1.json` stays Phase 3's record, byte for byte. The site reads the new file for arm 5 (Phase 6).
+- (b) `eval-v1.json` rewritten with all five arms. One file to read, but Phase 3's published record changes after the
+  fact.
+
+**D4. The training file** (finding 5).
+- (a) **Recommended: not committed; rebuilt.** The raw replies are committed (the source), the builder is committed,
+  and `summary.json` with both files' SHA-256 records what it built; the JSONL rides on the release beside the adapter.
+  Anyone can rebuild it and check the hash.
+- (b) Committed in parts under 1 MB each. About 25 files of TREC text; no gain over (a) but a browsable copy.
+
+**D5. The training environment** (finding 6).
+- (a) **Recommended: the toy's exact versions.** After `pod.sh train-env`, one typed command installs
+  `pip-freeze-train.txt` (with the CUDA 12.6 index for torch), so Part 2 trains on what passed the toy run. Stage 3
+  hashes the freeze.
+- (b) Whatever `train-env` installs that day (newest Unsloth). A new default could change something, as int8 did.
+
+**D6. If no community 3090 is listed.**
+- (a) **Recommended: any 24 GB-or-larger card at up to $0.40/hr** (a 3090 Ti, 4090, A5000), both teacher runs on that
+  one card, the card and price recorded in stage 3; the projected cost re-computed at the new price before the deploy,
+  and a stop if it passes $7.19 less what is spent. A different card changes cost and speed, not the settings.
+- (b) Wait for a 3090.
+
+**D7. The timers.** (a) **Recommended: as §6.5 and §8.5** (600 and 480 minutes, re-armed at each milestone; worst
+case $4.27 together). (b) Part 1's 240, re-armed by hand every few hours through the night: a missed re-arm deletes
+the pod mid-run (the replies are safe on the laptop; the rental restarts at setup).
+
+## 14. Smaller choices (any of them his to overrule)
+
+1. The validation run before the training run (§4).
+2. The teacher's per-call seconds under parallel load are reported with the run's wall clock and never compared with
+   the base arm's per-call compute time (§5.3).
+3. `eval-v1-teacher` and the sample in one rental with the rule between (finding 9).
+4. The run folders committed in his backup commits, as Part 1's were.
+5. `Modelfile.fine` is a new file, not an edit of `benchmark/export/Modelfile` (finding 7).
+
+## 15. Order of work
+
+| Step | What | Who | Commit |
+|---|---|---|---|
+| 0 | He takes D1-D7; amendments (the scope doc's Delivers 10 for D1; START HERE) | him; Opus | with step 2 |
+| 1 | The day's live checks (§2's last row) | Opus; him for the console | — |
+| 2 | The code (§5), on fakes; review; `make check` | **Sonnet from a `scratch/` prompt; Opus reviews** | C2 |
+| 3 | `lock-scoring-2.json` from C2; the runbook | Opus | **C3 alone, pushed, CI green: the last commit before the teacher's first official call** |
+| 4 | Rental A (§6) | him at the terminal; Opus reads back | run-folder commits as §6 says |
+| 5 | The training file (§7) | Opus; him | the summary |
+| 6 | Rental B (§8) | him; Opus | the training evidence |
+| 7 | The export, the check, stage 3 (§9.1-§9.4) | Opus; him | stage 3, then its lock, pushed, CI green |
+| 8 | `eval-v1-fine`, the reveal (§9.5, §10) | him; Opus | the run, the results |
+| 9 | The close (§11) | Opus; him | C-close, `0.4.0` |
+
+**Against the calendar:** step 2 is about a session; rental A one evening into the night; B a day's afternoon; steps
+7-8 an evening. **Part 2 could close around 12/22-12/24**, before the 2027-01-04 date the rule was given and well
+inside the 1/17 target. Phase 5's stories fill the waits.
+
+## 16. Deliberately not in this part
+
+- **A second training setting**, a re-train after the score, a second student size (`05` §2, §6; Part 1 D4).
+- **Publishing the merged GGUF** (scope decision 5): rebuilt from the publisher's weights, the adapter and the path.
+- **The site's presentation of arm 5**: Phase 6.
+
+## 17. What is uncertain, named
+
+- **Whether the teacher's manifest digest recurs on a new pod** (expected; checked first, §6.1).
+- **Training time and memory on the longest examples** (finding 10).
+- **Whether a 3090 is listed on the day** (D6).
+- **How the laptop holds a 7-hour run** (sleep, Wi-Fi, the tunnel): the run resumes, the pod waits on the timer.
+- **The rule's outcome.** Unknown by design, and either outcome ships.

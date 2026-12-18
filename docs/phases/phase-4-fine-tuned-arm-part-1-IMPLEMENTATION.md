@@ -13,6 +13,8 @@
 > **APPROVED 2026-12-17 ~7:59 AM (his), D1-D6 all as recommended (§17); the amendments of §3 applied the same
 > morning (step 0).**
 > Each step is marked `[done]` with its date when it lands. It may turn out wrong; it may not be silently wrong.
+> **PART 1 CLOSED 2026-12-18** (§16c): every step done, DoD 1-8 met; **$0.81** of lines 3-4; the arm-5 rule applied:
+> **kept**, N 3,000, V 300. Part 2's IMPLEMENTATION doc is next.
 
 **The point of this part, in one line:** prove every piece of the fine-tuned arm's pipeline on TREC patients for
 about a dollar or two, fix arm 5's settings in a hashed file before the teacher answers anything, and reach the cut
@@ -473,7 +475,7 @@ a short check of three or four questions for him.
 | 3 **[done 2026-12-17 ~9:15 AM: draws and stage 1 in his C2 `9ff6faf`; `lock-arm5-1.json` written from it, his C3 `5f37f92`, pushed, CI green (run 50085143659)]** | The draws run; stage 1 written; `lock-arm5 --stage 1 --write` | Opus; him reads stage 1 | **C2 carries the draws and stage 1** (`lock-arm5 --write` refuses a file not committed in `HEAD`, so the lock cannot share their commit); **C3 is the lock alone, pushed, CI green: the last commit before any teacher call** (review finding 4, his, 2026-12-17) |
 | 4 **[done 2026-12-17 ~11:40 AM: PASSED, $0.01; `checks.md`]** | The terminate test (§9.2) | him; Opus reads back | ledger rows, with step 6's commit |
 | 5 **[done 2026-12-17 ~1:06-4:28 PM, $0.80, community RTX 3090; running log `scratch/phase-4-rental-log.md`, to become `toy-run.md`]** | The rental (§12-§13), one command at a time | him; Opus reads back each | backup commit of the run folders after the pod is gone |
-| 6 | The laptop check (§14), stage 2, `lock-arm5 --stage 2 --write`, the cut-rule record, the explanation, START HERE, ROADMAP | Opus; him | C-close of Part 1 |
+| 6 **[done 2026-12-18 ~9:30 AM; laptop check 2026-12-17 ~4:35 PM]** | The laptop check (§14), stage 2, `lock-arm5 --stage 2 --write`, the cut-rule record, the explanation, START HERE, ROADMAP; *added:* the `train.py` bf16 fix and `lock-arm5-1-2.json` (deviations entry 7), `toy-run.md` from the running log | Opus; him (measurements read and the dashboard checked ~9:15 AM) | **two commits, his call 2026-12-18:** C-A `2da3bfe` (stage 2, the records, the fix; `lock-arm5-check` red there by design, since a lock is written only from committed files) and C-close (both locks and these docs), pushed together so CI sees C-close |
 
 **The commits are his**, each after `make check`, `phase 4: ...`. **Model choice:** Sonnet for step 2's code (his
 practice since 12/07, and the 12/15 memory), Opus for the review, the rental read-backs and anything that goes wrong
@@ -532,6 +534,24 @@ so a fix there makes `lock-arm5-1-2.json` and a deviations entry (cheap and hone
 write-once under a fixed name, so §12.2's 35B replacement has no write path yet; built only if the 27B misses 18 of
 20. The zero-step check's risk is the multi-token-prediction block alone: the export already drops the vision tower
 (`benchmark/export/record.md`, "text model only").
+
+## 16c. Part 1's close (2026-12-18): the definition of done, checked
+
+| # | Met? | The proof |
+|---|---|---|
+| 1 | yes | `evidence/phase-4/checks.md`; the ledger's `gpu` balance rows ($10.00 deposited, the console's minimum; $8 stays the stop, his call) |
+| 2 | yes | `lock-arm5-1.json` in `5f37f92`, before `arm5-timing-p1`'s first reply (20:35:04 UTC, 2026-12-17); CI green on it |
+| 3 | yes | `timing.md`, `timing.json`: P=4, 7.37 s per valid answer; 19 of 20 valid at P=1 and P=4 |
+| 4 | yes | `evidence/phase-4/toy-run.md` §5-§8 (the zero-step comparison read back from the pod; the cross-machine comparison re-run on the laptop and quoted); `runs/dev/arm5-toy-check/` |
+| 5 | yes | `addendum-2.toml` (N 3,000, V 300, by `arm5 size`), `lock-arm5-2.json`, naming `lock-arm5-1-2.json` |
+| 6 | yes | `evidence/phase-4/cut-rule.md`: all five conditions hold, **arm 5 kept**; ROADMAP unchanged on that point |
+| 7 | yes | `checks.md`'s dashboard lines, the last 2026-12-18 ~9:15 AM (no pods, no network volumes, $0.000/hr, $9.19); `make ledger-check`: lines 3-4 $0.81 of $8 |
+| 8 | yes, CI to be read | `make check` green on C-close; `docs/lora-and-distillation-explained.md` |
+
+**What Part 2's doc inherits** (`toy-run.md` §9): arm 5's export must match the base arm's (`ssm_a`, 1 ULP across
+machines; Claude recommends converting on the laptop); the driver's CUDA and the torch swap; Part 2 runs about 7 h of
+teacher calls and some hours of training, past the 240-minute timer; the longest examples are not yet measured in
+memory; the gate's and the scoring assembly's acceptance of the teacher and arm 5 (§19).
 
 ## 17. Decisions for him
 
