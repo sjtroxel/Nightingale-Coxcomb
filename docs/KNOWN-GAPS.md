@@ -2,7 +2,22 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-18 ~9:15 PM (RENTAL A DONE: THE RULE HOLDS; THE SAMPLE IS IN)
+## START HERE — where things stand, 2026-12-19 ~9:45 AM (STEP 5 DONE: THE TRAINING FILE, 2,798 + 285)
+
+> **12/19: Part 2 step 5 done, uncommitted** (laptop, free, Opus). `arm5 build-training` wrote `~/nc-arm5/part2-data`:
+> **training 2,798 kept** (195 unparseable, 4 cut off, 3 tokenizer gap), **validation 285** (15 unparseable); rebuilt
+> once elsewhere, **byte-identical**. **Its first try refused:** 3 of 3,300 prompts hold U+037E GREEK QUESTION MARK
+> (trial text, looks like ";"); the pinned tokenizer's NFC normalizer makes it ";", Ollama's llama.cpp does not, so the
+> counter read 1, 1, 5 tokens fewer. **His call ~9:28 AM: Opus changed `build_training.py` in-session** to drop such a
+> record (only when NFC changes the prompt and Ollama counted more; any other gap still refuses), counted and listed;
+> 3 tests; **deviations entry 9**. No test prompt holds such a character (base and teacher 210/210 match): no score
+> moves. Record + SHA-256s: `docs/phases/evidence/phase-4/training/` (`training.md`, `summary.json`); Part 2 doc §7
+> as-built note, §15 steps 3-5 marked done. `make check` **3,159** pytest + 145 Vitest, green. Ledger unchanged:
+> v1 **$7.61 of $30**. **Calendar:** on the doc's pace for Part 2's close ~12/22-12/24; v1.0 target 1/17.
+> **Next: his commit of step 5; then rental B's runbook (Opus), then rental B (training, an afternoon, him at the
+> terminal).**
+
+## 2026-12-18 ~9:15 PM — rental A done: the rule holds; the sample is in (the START HERE block as it stood)
 
 > **12/18: Part 2 steps 2-4 done.** C2 `91c9cdf` + C3 `18ec733` (`lock-scoring-2.json`) pushed together, CI green.
 > **Rental A** (~1:45-9:07 PM, community **RTX 3090 Ti**, $0.28/hr, D6 (a): no 3090 listed; **$2.05**): the teacher's

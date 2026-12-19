@@ -1,0 +1,55 @@
+{
+  "counts": {
+    "training": {
+      "cut off": 4,
+      "kept": 2798,
+      "no reply": 0,
+      "refused": 0,
+      "tokenizer gap": 3,
+      "unparseable": 195
+    },
+    "validation": {
+      "cut off": 0,
+      "kept": 285,
+      "no reply": 0,
+      "refused": 0,
+      "tokenizer gap": 0,
+      "unparseable": 15
+    }
+  },
+  "runs": {
+    "arm5-teacher-training": {
+      "records_sha256": "58b11caaaae284342db3e766990be510e5856bdf48323ed316fe28c3a517f1d0",
+      "replies": 3000,
+      "split": "training"
+    },
+    "arm5-teacher-validation": {
+      "records_sha256": "a6a0fa912011d9465a2b81af3f43f0701ee3573b225be0c3f0ae1e2e8e3311a4",
+      "replies": 300,
+      "split": "validation"
+    }
+  },
+  "teacher": {
+    "digest_from": "addendum-2",
+    "model": "nc-qwen3.5-27b-teacher",
+    "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd"
+  },
+  "tokenizer_gaps": {
+    "trec-202159__NCT03269318__exc": {
+      "counter": 1303,
+      "ollama": 1304,
+      "split": "training"
+    },
+    "trec-202175__NCT02786433__exc": {
+      "counter": 1068,
+      "ollama": 1069,
+      "split": "training"
+    },
+    "trec-20219__NCT03321240__inc": {
+      "counter": 1207,
+      "ollama": 1212,
+      "split": "training"
+    }
+  },
+  "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+}

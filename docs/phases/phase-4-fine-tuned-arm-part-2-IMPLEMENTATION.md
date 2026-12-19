@@ -276,6 +276,15 @@ rule: worst case 10 hours at $0.237, **$2.37**.
 split). Its `summary.json` is committed into `docs/phases/evidence/phase-4/training/`, with the two files' SHA-256s
 added by hand to the record (D4). Expected: about 2,800 training and 280 validation records.
 
+**As built, 2026-12-19 ~9:40 AM (Opus, his decision on the change):** **2,798 training and 285 validation records**
+(training: 195 unparseable, 4 cut off, 3 tokenizer gap; validation: 15 unparseable). The first build refused: 3 of
+3,300 prompts hold U+037E GREEK QUESTION MARK from trial text, which the pinned tokenizer's NFC normalizer makes ";"
+and Ollama's llama.cpp does not, so the counter read 1, 1 and 5 tokens fewer than Ollama. `build_training.py` now
+drops such a record (only when NFC changes the prompt and Ollama counted more; any other gap still refuses), counts
+it and lists it in `summary.json`; deviations log entry 9. No test prompt holds such a character; no score moves.
+Rebuilt once into a second folder: byte-identical. Record, hashes and the finding:
+`docs/phases/evidence/phase-4/training/training.md`.
+
 ## 8. Rental B: training
 
 ### 8.1 Bring-up
@@ -406,9 +415,9 @@ the pod mid-run (the replies are safe on the laptop; the rental restarts at setu
 | 0 **[done 2026-12-18 ~12:00 PM: D1-D7 his ~11:18 AM; the scope doc's amendment block (D1, and D4, which also supersedes its Delivers 9 "Committed" and decision 5 (a)'s training file); `planning/05` patched (§4.5 item 0, §5's Phase 4 row, status line), since it also said "exported on the rented machine"; `07` needs nothing (§10.5 names the path, not the machine)]** | He takes D1-D7; amendments (the scope doc's Delivers 10 for D1; START HERE) | him; Opus | with step 2 |
 | 1 **[done 2026-12-18 ~12:05 PM, `evidence/phase-4/checks.md`'s Part 2 section: the teacher's file unchanged at its revision (ETag = stage 1's SHA-256); Ollama 0.40.22 downloadable; all 118 training pins exist (none yanked; cp311 CUDA 12.6 torch wheels); laptop on AC: sleep never, hibernate 15 min (counts from sleep on Modern Standby), screen-off and lid unsettled, so a keep-awake goes in the runbook; the RunPod price is his, at the deploy]** | The day's live checks (§2's last row) | Opus; him for the console | — |
 | 2 **[done 2026-12-18 ~1:30 PM: built by Sonnet, reviewed by Opus, no defect; §5.7]** | The code (§5), on fakes; review; `make check` | **Sonnet from a `scratch/` prompt; Opus reviews** | C2 |
-| 3 | `lock-scoring-2.json` from C2; the runbook | Opus | **C3 alone, pushed with C2 (one push), CI green: the last commit before the teacher's first official call** (the runbook is in `scratch/`, untracked) |
-| 4 | Rental A (§6) | him at the terminal; Opus reads back | run-folder commits as §6 says |
-| 5 | The training file (§7) | Opus; him | the summary |
+| 3 **[done 2026-12-18 ~1:50 PM: C3 `18ec733`, pushed with C2, CI green]** | `lock-scoring-2.json` from C2; the runbook | Opus | **C3 alone, pushed with C2 (one push), CI green: the last commit before the teacher's first official call** (the runbook is in `scratch/`, untracked) |
+| 4 **[done 2026-12-18 ~9:07 PM, $2.05: `eval-v1-teacher` `44b1841`, the rule holds `f81212c`, the sample `ea260a5`]** | Rental A (§6) | him at the terminal; Opus reads back | run-folder commits as §6 says |
+| 5 **[done 2026-12-19 ~9:40 AM: 2,798 + 285; the tokenizer gap, deviations entry 9; §7's as-built note]** | The training file (§7) | Opus; him | the summary |
 | 6 | Rental B (§8) | him; Opus | the training evidence |
 | 7 | The export, the check, stage 3 (§9.1-§9.4) | Opus; him | stage 3, then its lock, pushed, CI green |
 | 8 | `eval-v1-fine`, the reveal (§9.5, §10) | him; Opus | the run, the results |

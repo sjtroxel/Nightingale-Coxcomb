@@ -8,9 +8,18 @@
 
 and the split: a held-out patient in a training run, or any other patient in a validation run; a request
 ID twice; a rebuilt prompt that is not the one sent, or whose token count differs from what Ollama
-counted. A reply that is saved and not an answer (a filled window) is an instrument fault and refuses too.
+counted, unless NFC explains the gap (below). A reply that is saved and not an answer (a filled window)
+is an instrument fault and refuses too.
 
-**Dropped, and counted by kind:** unparseable, cut off, refused, no reply. A kept reply is kept whole.
+**Dropped, and counted by kind:** unparseable, cut off, refused, no reply, tokenizer gap. A kept reply is
+kept whole.
+
+**A tokenizer gap** (2026-12-19, rental A's sample; Part 2 IMPLEMENTATION doc §7): the pinned
+``tokenizer.json`` normalizes with NFC and Ollama's llama.cpp does not, so a prompt holding a character NFC
+changes (U+037E GREEK QUESTION MARK, from trial text, became ";") is fewer tokens by the counter than Ollama
+read. The pod would train on tokens the student is never shown, so the record is dropped, counted, and
+listed in ``summary.json`` by request ID. Only when NFC changes the prompt and Ollama counted more; any
+other difference still refuses.
 
 ``prompt`` is ``testset.tokens.render`` of the request builder's own system and user strings, rebuilt here
 and never read from a reply; ``completion`` is the reply's ``message.content`` verbatim followed by
@@ -21,6 +30,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import unicodedata
 from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -43,7 +53,7 @@ END_OF_TURN = "<|im_end|>"
 TRAINING_NAME = "training.jsonl"
 VALIDATION_NAME = "validation.jsonl"
 SUMMARY_NAME = "summary.json"
-DROP_KINDS = ("unparseable", "cut off", "refused", "no reply")
+DROP_KINDS = ("unparseable", "cut off", "refused", "no reply", "tokenizer gap")
 
 Count = Callable[[str], int]
 Pair = tuple[str, str]
@@ -96,6 +106,15 @@ def _read(run_id: str, directory: Path, split: str) -> list[_Found]:
             raise BuildRefused(f"{run_id}: {request_id}'s records name another request")
         found.append(_Found(run_id, split, reply, request, hashlib.sha256(data).hexdigest()))
     return found
+
+
+def _nfc_explains(prompt: str, counted: int, ollama: object) -> bool:
+    """NFC changes the prompt, and only in the one direction it can: Ollama read more tokens."""
+    return (
+        isinstance(ollama, int)
+        and ollama > counted
+        and unicodedata.normalize("NFC", prompt) != prompt
+    )
 
 
 def _check_door(
@@ -159,6 +178,7 @@ def build(
 
     kept: dict[str, list[dict[str, Any]]] = {"training": [], "validation": []}
     counts: dict[str, Counter[str]] = {"training": Counter(), "validation": Counter()}
+    gaps: dict[str, dict[str, Any]] = {}
     for item in found:
         request_id = item.reply.request_id
         call = calls.get(request_id)
@@ -174,7 +194,12 @@ def build(
             counts[item.split]["no reply"] += 1
             continue
         assert record.reply is not None
-        if record.reply.get("prompt_eval_count") != tokens:
+        ollama_tokens = record.reply.get("prompt_eval_count")
+        if ollama_tokens != tokens and _nfc_explains(prompt, tokens, ollama_tokens):
+            counts[item.split]["tokenizer gap"] += 1
+            gaps[request_id] = {"counter": tokens, "ollama": ollama_tokens, "split": item.split}
+            continue
+        if ollama_tokens != tokens:
             raise BuildRefused(
                 f"{request_id}: the prompt is {tokens} tokens by the counter and "
                 f"{record.reply.get('prompt_eval_count')!r} by Ollama"
@@ -230,6 +255,7 @@ def build(
             "digest_from": teacher.digest_from,
         },
         "tokenizer_sha256": tokenizer_sha256,
+        "tokenizer_gaps": dict(sorted(gaps.items())),
     }
     return Built(tuple(kept["training"]), tuple(kept["validation"]), summary)
 

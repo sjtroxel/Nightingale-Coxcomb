@@ -132,3 +132,18 @@ Not a new deviation: the facts entries 2 and 4 said would be recorded, written a
   rebuild byte for byte from the new file (`make results-check`, and a test with the teacher's and arm 5's run folders
   present). The teacher and arm 5 have not run. From the commit holding the new file until `lock-scoring-2.json` is
   committed, every official send and both reveals are refused (the scoring lock doing its job).
+
+## 9. 2026-12-19 — the training file drops a prompt whose token gap NFC explains
+
+- **What:** `src/nightingale_coxcomb/arm5/build_training.py` (in no lock) drops, counts as "tokenizer gap" and lists in
+  `summary.json` a record whose rebuilt prompt is fewer tokens by the counter than Ollama's `prompt_eval_count`, when the
+  prompt holds a character Unicode NFC changes. Any other difference still refuses, as the Part 1 IMPLEMENTATION doc
+  §10.1 designed. `07` §10's item 2 drops only replies that fail to parse; this is a second, named drop.
+- **Why:** the first build from rental A's sample refused on 3 of 3,300 prompts, each holding U+037E GREEK QUESTION
+  MARK from trial text. The pinned `tokenizer.json` normalizes with NFC (it becomes ";", one token); Ollama's llama.cpp
+  does not (two tokens). Each gap equals the character's count (1, 1, 5). The pod tokenizes with the pinned tokenizer,
+  so those three would train arm 5 on prompt tokens it is never shown when Ollama serves it. An input fault, not a
+  model's answer. His decision, 2026-12-19 ~9:28 AM. Record: `docs/phases/evidence/phase-4/training/training.md`.
+- **Effect on the runs:** arm 5 trains on 2,798 records, at most three fewer than it would have (the three were dropped before parsing; validation unchanged, 285). None on arms 1-4, the
+  teacher's score or any scoring: no test prompt holds such a character, and `eval-v1-base` and `eval-v1-teacher` match
+  the counter on 210 of 210.

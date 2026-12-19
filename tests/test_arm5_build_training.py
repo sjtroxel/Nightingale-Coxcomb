@@ -148,6 +148,7 @@ def test_drops_are_counted_by_kind_and_nothing_else_is_dropped(tmp_path: Path) -
         "cut off": 1,
         "refused": 0,
         "no reply": 1,
+        "tokenizer gap": 0,
     }
     assert [r["request_id"] for r in built.training] == [calls[0].request_id, calls[4].request_id]
 
@@ -214,6 +215,62 @@ def test_a_prompt_whose_count_differs_is_refused(tmp_path: Path) -> None:
             [good_run(tmp_path, "t", TRAIN_PATIENT)],
             [good_run(tmp_path, "v", HELD_PATIENT, 2)],
             count=lambda _p: 11,
+        )
+
+
+# U+037E GREEK QUESTION MARK: NFC makes it ";". The pinned tokenizer.json normalizes with NFC; Ollama's
+# llama.cpp does not, so it reads the raw character as more tokens (rental A's sample, 2026-12-19).
+GREEK_QUESTION_MARK = "\u037e"
+
+
+def nfc_call(n: int = 1) -> MatchingCall:
+    import dataclasses
+
+    return dataclasses.replace(
+        training_call(n), user=f"USER 0. a sentence{GREEK_QUESTION_MARK}\n1. b."
+    )
+
+
+def nfc_builder(pairs: Any) -> list[MatchingCall]:
+    swapped = {nfc_call(2).request_id: nfc_call(2)}  # call 2 only; the others stay plain
+    return [swapped.get(c.request_id, c) for c in builder(pairs)]
+
+
+def test_a_count_gap_nfc_explains_is_dropped_counted_and_listed(tmp_path: Path) -> None:
+    plain, odd = training_call(1), nfc_call(2)
+    training = a_folder(tmp_path, "t", (plain, teacher_record(plain)), (odd, teacher_record(odd)))
+    built = build(
+        [training],
+        [good_run(tmp_path, "v", HELD_PATIENT, 9)],
+        builder=nfc_builder,
+        count=lambda p: 9 if GREEK_QUESTION_MARK in p else 10,  # Ollama said 10 for both
+    )
+    assert [r["request_id"] for r in built.training] == [plain.request_id]
+    assert built.summary["counts"]["training"]["tokenizer gap"] == 1
+    assert built.summary["counts"]["training"]["kept"] == 1
+    assert built.summary["counts"]["validation"]["tokenizer gap"] == 0
+    assert built.summary["tokenizer_gaps"] == {
+        odd.request_id: {"counter": 9, "ollama": 10, "split": "training"}
+    }
+
+
+def test_a_count_gap_without_an_nfc_change_still_refuses(tmp_path: Path) -> None:
+    with pytest.raises(build_training.BuildRefused, match="tokens"):
+        build(
+            [good_run(tmp_path, "t", TRAIN_PATIENT)],
+            [good_run(tmp_path, "v", HELD_PATIENT, 2)],
+            count=lambda _p: 9,  # Ollama counted more, and NFC changes nothing: not explained
+        )
+
+
+def test_an_nfc_prompt_the_counter_counts_higher_still_refuses(tmp_path: Path) -> None:
+    odd = nfc_call(2)
+    with pytest.raises(build_training.BuildRefused, match="tokens"):
+        build(
+            [a_folder(tmp_path, "t", (odd, teacher_record(odd)))],
+            [good_run(tmp_path, "v", HELD_PATIENT, 9)],
+            builder=nfc_builder,
+            count=lambda _p: 11,  # NFC only ever makes the counter's side shorter
         )
 
 
