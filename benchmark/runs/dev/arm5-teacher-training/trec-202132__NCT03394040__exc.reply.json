@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1522096,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "973616b52f4f36dc9ee2094959122ff5104e72be5f47f3ffc0eba8dde9b4c62b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.423927714989986,
+    "started_utc": "2026-12-19T00:05:48Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:06:02.806571584Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 398,
+    "eval_duration": 13213653000,
+    "load_duration": 1522096,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with severe symptoms including vomiting, fever, jaundice, and significantly elevated creatinine (3.6 mg/dL) and BUN (73 mg/dL), along with schistocytes indicating Hemolytic Uremic Syndrome (HUS). These findings suggest a critical condition requiring emergent care or hospitalization, meeting the definition of a clinically unstable patient.\",\n    [0, 2, 3, 4],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The criterion states antibiotic use is not exclusionary. The patient note explicitly states the patient is not on any medications, meaning no antibiotics are being used. Since the criterion is not exclusionary regardless, and the patient has no antibiotic use, the patient is not excluded.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes NINR employees, subordinates, relatives, or co-workers. The patient note provides no information regarding the patient's employment status or relationship to NINR. However, as this is a specific employment-based exclusion and the patient is a 17-year-old boy presenting with acute illness, it is highly improbable that this information would be omitted if true. We assume the patient is not an employee or relative of NINR staff.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes NIH employees who are subordinates, relatives, or co-workers of the study investigator. The patient note contains no information about the patient's employment at NIH or relationship to the investigator. Similar to criterion 2, given the patient's age and acute medical presentation, it is reasonable to assume this specific employment relationship does not exist and would be noted if it did.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 1115,
+    "prompt_eval_duration": 704580000,
+    "total_duration": 14055506317
+  },
+  "request_id": "trec-202132__NCT03394040__exc"
+}

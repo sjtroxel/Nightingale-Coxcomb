@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1147280,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a0134296c54df20965857a139a47e2ff080e0142bde2b9f17bf68f675742f1d5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 19.719983347022207,
+    "started_utc": "2026-12-19T01:48:38Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:48:57.622697813Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 563,
+    "eval_duration": 18396804000,
+    "load_duration": 1147280,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 9 that the patient will provide informed consent, satisfying the requirement for written informed consent/assent.\",\n    [9],\n    \"included\"\n  ],\n  \"1\": [\n    \"Sentence 0 states the patient is 15 years old, which meets the criterion of being at least 12 years of age.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient has a diagnosis of severe asthma exacerbation (sentence 3) and a history of asthma (sentence 0). While 'general good health' is subjective, the note mentions 'past medical history is non-significant' (sentence 6) aside from the asthma being treated. However, the patient is currently admitted for a severe exacerbation (sentence 3), which typically precludes 'general good health' required for steady-state studies. Without explicit confirmation of recovery to a stable state, the current acute presentation suggests they do not meet the 'general good health' criterion at this moment.\",\n    [3, 6],\n    \"not included\"\n  ],\n  \"3\": [\n    \"Sentence 0 states asthma was diagnosed a year ago, meeting the ≥3 months duration. Sentence 5 shows FEV1 is 60%, which falls within the 50-80% range. However, the note does not contain any information regarding the reversibility of the FEV1 (≥15% reversibility). Since reversibility is a critical physiological measurement for asthma classification and would be recorded if present, its absence implies the criterion cannot be confirmed.\",\n    [0, 5],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"Sentence 8 mentions the patient used to be treated with inhaled corticosteroids, but does not specify the current dose, the specific drug, or the duration of stability (at least 4 weeks). Sentence 2 notes a lack of response to the 'usual' inhaler, and sentence 4 suggests a need for general corticosteroid therapy, implying the current regimen might be changing or insufficient. There is no direct evidence of a stable dose for the required 4-week period.\",\n    [2, 4, 8],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"Sentence 5 explicitly states that spirometry was performed and revealed an FEV1 of 60%, indicating the patient has the ability to perform spirometry in an acceptable manner.\",\n    [5],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 369,
+    "prompt_eval_count": 905,
+    "prompt_eval_duration": 692360000,
+    "total_duration": 19230527658
+  },
+  "request_id": "trec-202159__NCT01747629__inc"
+}

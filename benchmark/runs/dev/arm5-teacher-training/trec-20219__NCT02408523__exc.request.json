@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 41 year old man with history of severe intellectual disability, CHF, epilepsy presenting with facial twitching on the right and generalized shaking in at his NH which required 20 mg valium to cease seizure activity.\n1. Per outside medical patient was felt to have focal epilepsy with secondary generalization, likely due to anoxic brain injury at birth, and probably related to the atrophic changes seen on MRI, particularly in the left temporal lobe.\n2. The patient first developed seizures at age 13 found by family to have a generalized convulsion.\n3. He had a second seizure two years after his first episode.\n4. He was maintained on Dilantin and phenobarbital.\n5. The patient went 20 years without another seizure.\n6. He was recently tapered off Dilantin, and it was felt that perhaps this medication was necessary to maintain him seizure free.\n7. The patient had no further events during the hospital course and was back at his baseline at the time of discharge.\n8. Full EEG reports are pending at the time of dictation.\n9. Past Medical History:\nEpilepsy as above, CHF, depression\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: A Study to Assess the Safety and Efficacy of Lacosamide Versus Placebo (a Pill Without Active Medication) in Patients With Idiopathic Generalised Epilepsy Who Are Already Taking Anti-epileptic Medications\nTarget diseases: Epilepsy\nInterventions: Lacosamide Tablet, Lasosamide Oral Solution, Placebo Tablet, Placebo Oral Solution\nSummary: Evaluating efficacy & safety of lacosamide versus Placebo in a blinded fashion as add-on Therapy for Primary Generalized Tonic-clonic (PGTC) seizures in subject 4 years of age or greater with idiopathic generalized epilepsy currently taking 1 to 3 antiepileptic drugs. Maximum duration of study drug administration is 28 weeks. Eligible subjects may choose to enter the open-label extension study after completion.\nExclusion criteria:\n 0. Subject is receiving any investigational drugs or using any experimental devices in addition to Lacosamide (LCM)\n1. Subject meets the withdrawal criteria for SP0982 or is experiencing an ongoing serious adverse event (SAE)\n2. Subject has an active suicidal ideation as indicated by a positive response ('Yes') to either Question 4 or Question 5 of the 'Since Last Visit' version of the Columbia-Suicide Severity Rating Scale (C-SSRS)\n3. Subject has >=2x upper limit of normal (ULN) of any of the following: alanine aminotransferase (ALT), aspartate aminotransferase (AST), alkaline phosphatase (ALP), or >ULN total bilirubin (>=1.5xULN total bilirubin if known Gilbert's syndrome). If subject has elevations only in total bilirubin that are >ULN and <1.5xULN, fractionate bilirubin to identify possible undiagnosed Gilbert's syndrome (ie, direct bilirubin <35%)\n4. For randomized subjects with a Baseline result >ULN for ALT, AST, ALP, or total bilirubin, a Baseline diagnosis and/or the cause of any clinically meaningful elevation must be understood and recorded in the electronic case report form (eCRF).\n5. If subject has >ULN ALT, AST, or ALP that does not meet the exclusion limit at screening, repeat the tests, if possible, prior to dosing to ensure there is no further ongoing clinically relevant increase. In case of a clinically relevant increase, inclusion of the subject must be discussed with the Medical Monitor.\n6. Tests that result in ALT, AST, or ALP up to 25% above the exclusion limit may be repeated once for confirmation. This includes re-screening.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "351004000a1a12baeb31739459813a1bff7f46be8cf2defbd5bb47bd9ed8d914",
+  "criterion_count": 7,
+  "kind": "exclusion",
+  "nct_id": "NCT02408523",
+  "patient_id": "trec-20219",
+  "request_id": "trec-20219__NCT02408523__exc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 60 year old man complaining of frequent headaches, generalized bone pain and difficulty  chewing that started 6 years ago and is  worsening.\n1. Examination shows bilateral swellings around the molars.\n2. The swellings have increased since his last examination.\n3. Several extraoral lesions are detected in the head and face.\n4. The swellings are non-tender and attached to the underlying bone.\n5. Further evaluation shows increased uptake of radioactive substance as well as an increase in urinary pyridinoline.\n6. His serum alkaline phosphatase is 300 IU/L (the normal range is 44- 147 IU/L).\n7. His family history is only significant for hypertension in his mother and DM type 2 in his father.\n8. The diagnosis of Paget's Disease of Bone was confirmed and  Bisphosphonate will be started as first-line therapy.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Zoledronic Acid Compared to Percutaneous Treatment in Osteoid Osteoma\nTarget diseases: Osteoid Osteoma\nInterventions: Thermal destruction with radiofrequency or laser, Acide Zoledronique\nSummary: Osteoid osteoma (OO) is a benign osteogenic tumor occurring in children and young adults, responsible for intense bone pain, which has a tendency to spontaneously heal with mineralization of the nidus, but extremely slowly. This healing may be accelerated in patients taking NSAIDs regularly during a few years. The long delay for healing and intense pain, explain why patients are quickly directed to surgeons or specialized radiology departments for tumor ablation. But percutaneous treatment or surgical excision destruction can expose the patient to a substantial risk in terms of neurologic or joint damages, depending on the location. Bisphosphonates treatment may be an effective alternative to percutaneous treatment by accelerating the natural history of OO.\nInclusion criteria:\n 0. Age superior or equal to 10 years\n1. Patient with a typical osteoid osteoma diagnosed on clinical and radiological criteria (MRI and scanner), validated by a binomial clinician / radiologist.\n2. OO never treated or in treatment failure, or recurrent OO.\n3. OO percutaneously accessible\n4. Pain intensity is superior or equal to 40 mm on a VAS at inclusion visit.\n5. Written informed consent signed by the patient or his representative (for minors, agreement of the child and signature of the two mandatory parents).\n6. Patient affiliated to the social security.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "a71a5b15ccb8539411c2f099ec0db192d05cb804f76c0420b3acd5c74aacae97",
+  "criterion_count": 7,
+  "kind": "inclusion",
+  "nct_id": "NCT02739555",
+  "patient_id": "trec-202140",
+  "request_id": "trec-202140__NCT02739555__inc"
+}

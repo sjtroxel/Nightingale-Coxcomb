@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 41-year-old man and a known case of Acromegaly who underwent transsphenoidal surgery 4 months ago.\n1. He came to the clinic for the follow up lab studies after his primary resection surgery.\n2. His lab study shows the IGF-1 level of 4.5 ULN adjusted by sex and age.\n3. His random GH level is 4 ug/L.\n4. The recent brain MRI confirmed the residual pituitary tumor.\n5. His past medical history is only significant for acromegaly due to pituitary adenoma and the recent surgery.\n6. After his surgery he takes only vitamin D and multivitamins.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Prediction of Tumor Shrinkage in Acromegaly\nTarget diseases: Acromegaly\nInterventions: Octreotide-LAR\nSummary: In the last two decades, somatostatin analogs have become a cornerstone of medical therapy for acromegaly. One year of treatment with octreotide-LAR (LAR) controls GH and IGF-I excess in 54% and 63% of unselected patients, with an increasing proportion of subjects achieving IGF-I normalization prolonging the treatment. Clinically significant tumor shrinkage (20-30% vs. baseline) has also been reported, with a higher proportion in patients treated first-line [231 of 448 patients (52%)] than in those treated after surgery and/or radiotherapy [52 of 248 patients (21%)]. The highest rate of clinically significant shrinkage (>20%) occurred in patients treated first-line with LAR (80%) as compared to the short-lasting octreotide formulation (50%) or lanreotide slow-release formulation (35%. In 99 de novo patients with acromegaly, we recently reported control of GH levels in 57.6%, of IGF-I levels in 45.5% and a greater than 50% tumor shrinkage in 44.4% after 12 months of first-line treatment with somatostatin analogues, either LAR or lanreotide. Besides the different drug used, the duration of treatment also plays an important role on the shrinkage magnitude. In a homogeneous cohort of 56 patients treated with LAR only and continuously for 24 months, we noted an even more sustained effect on tumor shrinkage: overall, tumor volume decreased by 68.1±16.5% using dosages up-titrated to 40 mg every 28 days.~Despite this evidence, there is still a debate on the use of first-line treatment with somatostatin analogues. Of paramount importance would be the possibility to predict the results of one year treatment early after treatment beginning. Controversy has been reported on the predictive value of initial tumor size, inhibition of GH and IGF-I levels during treatment, and dose or type of the somatostatin analogue used during treatment. We found that percent suppression of IGF-I after 12 months of LAR treatment was the parameter that best predicted the amount of tumor shrinkage after the same period, but did not investigate the results of short-term treatment in the same series.~This observational, analytical, open, retrospective study was designed to evaluate the predictive value of tumor shrinkage, GH and IGF-I suppression after 3 months of Octreotide-LAR (LAR) on tumor shrinkage obtained after 12 months. As secondary parameters we also studied baseline patients profile such as age of diagnosis, gender, estimated disease duration, GH and IGF-I levels and tumor size.\nInclusion criteria:\n 0. No previous treatment for acromegaly\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "100ab5dff58147555c97e774d14c50001677c8bc95a0dbab69fa6a2b9ae959e3",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT00616408",
+  "patient_id": "trec-202156",
+  "request_id": "trec-202156__NCT00616408__inc"
+}

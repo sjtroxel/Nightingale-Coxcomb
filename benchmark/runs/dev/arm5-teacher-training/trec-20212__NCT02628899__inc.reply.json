@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1535556,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f9442a77d84a7e6c5327f9e859e742f1888d0b5e0c0fe64dbbe6d8cc49922fc6",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 37.319621188013116,
+    "started_utc": "2026-12-18T23:57:35Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:58:12.364068068Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1049,
+    "eval_duration": 35783885000,
+    "load_duration": 1535556,
+    "message": {
+      "content": "{\n  \"0\": \"The patient note explicitly states 'severe aortic stenosis' (Sentence 1, 6) and 'bicuspid aortic valve' (Sentence 0, 6). While 'degenerative' is not explicitly stated, bicuspid valves are a common cause of degenerative stenosis in this context, and the severity is confirmed. However, the specific hemodynamic measurements (gradient, Vmax, area) required by criteria 1 and 2 are missing, but criterion 0 is a general definition header. Given the explicit 'severe' diagnosis, we assume the definition is met pending specific numbers in sub-criteria.\", \"1, 6\", \"included\"},\n  \"1\": \"The patient note mentions 'severe aortic stenosis' but does not provide the specific hemodynamic values: mean aortic valve gradient or Vmax. The note does not state these values are absent, but they are not reported. Without direct evidence of the gradient ≥40 mm Hg or Vmax ≥4 m/sec, we cannot confirm this criterion is met.\", [], \"not enough information\"},\n  \"2\": \"The patient note mentions 'severe aortic stenosis' but does not provide the calculated aortic valve area or area index. There is no direct evidence of the area being ≤1.0 cm2 or index ≤0.6 cm2/m2. Without these specific numbers, we cannot confirm this criterion.\", [], \"not enough information\"},\n  \"3\": \"The patient presented with 'progressive SOB' (Sentence 0) and 'worsening SOB' (Sentence 5). Dyspnea is a symptom of AS. However, the note does not explicitly state the NYHA functional class (e.g., NYHA II, III, or IV). While progressive SOB suggests at least NYHA II, the specific classification is missing. We cannot definitively confirm the NYHA class without explicit mention.\", \"0, 5\", \"not enough information\"},\n  \"4\": \"The patient note describes symptoms of SOB and edema but does not mention 'angina pectoris' or chest pain. There is no evidence to support this specific symptom.\", [], \"not included\"},\n  \"5\": \"The patient note describes SOB and edema but does not mention 'cardiac syncope' or fainting episodes. There is no evidence to support this specific symptom.\", [], \"not included\"},\n  \"6\": \"The note states the patient underwent a 'preop workup for valvular replacement' (Sentence 7) and 'cardiac cath' (Sentence 8), implying a Heart Team evaluation. However, the note does not explicitly state that the Heart Team deemed the patient 'reasonable for transfemoral TAVR'. While the patient is being evaluated, the specific consensus decision is not documented in the text.\", \"7, 8\", \"not enough information\"},\n  \"7\": \"The note mentions the patient is undergoing workup but does not provide the calculated STS score. The trial requires an STS score ≤3%. Without the specific score, we cannot determine if the patient is low-risk.\", [], \"not enough information\"},\n  \"8\": \"The patient underwent a 'preop chest CT scan' (Sentence 7), which is used for anatomical feasibility. However, the note does not state the result of this assessment (i.e., that the Heart Team agreed transfemoral TAVR is anatomically feasible). The mere existence of the scan does not confirm the feasibility conclusion.\", \"7\", \"not enough information\"},\n  \"9\": \"The note states the patient 'presented here for evaluation' and is undergoing workup, but does not explicitly state the procedure status is 'elective'. While likely, the text does not confirm the elective nature versus an emergency admission status for the procedure itself.\", [], \"not enough information\"},\n  \"10\": \"The note mentions the patient has severe AS and is undergoing workup, but does not provide any information regarding the patient's 'expected survival' or life expectancy. There is no data to confirm if it is at least 24 months.\", [], \"not enough information\"},\n  \"11\": \"This criterion is a header for the bicuspid cohort. It is applicable because the patient has a bicuspid valve, but the specific requirement is in criterion 13.\", \"0, 6\", \"not applicable\"},\n  \"12\": \"This criterion is a header for the bicuspid cohort. It is applicable because the patient has a bicuspid valve, but the specific requirement is in criterion 13.\", \"0, 6\", \"not applicable\"},\n  \"13\": \"The patient note explicitly states the patient has a 'bicuspid aortic valve' (Sentence 0, 6) and 'severe aortic stenosis' (Sentence 1, 6). This directly meets the requirement for the bicuspid cohort.\", \"0, 6\", \"included\"}\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 398,
+    "prompt_eval_count": 1228,
+    "prompt_eval_duration": 885653000,
+    "total_duration": 36821250940
+  },
+  "request_id": "trec-20212__NCT02628899__inc"
+}

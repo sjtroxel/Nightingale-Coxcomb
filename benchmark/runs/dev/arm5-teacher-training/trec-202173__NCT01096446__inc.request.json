@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 3-day-old female infant with jaundice that started one day ago.\n1. She was born at 34w of gestation and kept in an incubator due to her gestational age.\n2. Vital signs were reported as: axillary temperature: 36.3°C, heart rate: 154 beats/min, respiratory rate: 37 breaths/min, and blood pressure: 65/33 mm Hg.\n3. Her weight is 2.1 kg, length is 45 cm, and head circumference 32 cm.\n4. She presents with yellow sclera and icteric body.\n5. Her liver and spleen are normal to palpation.\n6. Laboratory results are as follows: \nSerum total bilirubin: 21.02 mg/dL\nDirect bilirubin of 2.04 mg/dL\nAST: 37 U/L\nALT: 20 U/L\nGGT: 745 U/L\nAlkaline phosphatase: 531 U/L\nCreatinine: 0.3 mg/dL\nUrea: 29 mg/dL\nNa: 147 mEq/L\nK: 4.5 mEq/L\nCRP: 3 mg/L\nComplete blood cell count within the normal range.\n7. She is diagnosed with neonatal jaundice that may require phototherapy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Intravenous Fat Emulsions and Premature Infants\nTarget diseases: Hypertriglyceridemia, Hyperglycemia\nInterventions: Intravenous Fat Emulsions\nSummary: The purpose of this study is to study the tolerances of Extremely Low Birthweight Infants who are born at less than 750 grams who are started at a higher infusion rate of intravenous lipid emulsions (2 gm/kg/day). These infants will be compared with a control group who are at the standard lipid emulsion infusion rate (0.5 gm/kg/day).~hypothesis:~A. Objectives of this project.~Null Hypothesis: There will not be a significant difference for Extremely Low Birth Weight Infants (ELBW) <750 grams being able to tolerate a higher infusion rate of Intravenous Fat Emulsions (IVFE) within the first days of life (days 1-7) as evidenced by maintenance of a serum triglyceride level of 200 mg/dl or less.~Alternative Hypothesis: There will be a significant difference (p<0.05) for Extremely Low Birth Weight Infants (ELBW) <750 grams being able to tolerate a higher infusion rate of Intravenous Fat Emulsions (IVFE) within the first days of life (days 1-7) as evidenced by maintenance of a serum triglyceride level of 200 mg/dl or less.\nInclusion criteria:\n 0. All infants will be recruited who are admitted to the Neonatal Intensive Care Unit at Children's Hospital of Illinois.\n1. A total of 70 ELBW infants classified as Appropriate for Gestational Age (AGA) and who are between 500 grams to 750 grams in weight at birth.\n2. Thirty-five infants will be randomized into the control group and thirty-five infants will be randomized into the experimental group.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "86a4f3ef9583ae28ffcd981549a068dcea8f9b3f39e76fea9ebb29cb18cac773",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT01096446",
+  "patient_id": "trec-202173",
+  "request_id": "trec-202173__NCT01096446__inc"
+}

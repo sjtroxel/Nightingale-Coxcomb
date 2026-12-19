@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 37-year-old woman who came to the clinic for a routine Pap smear.\n1. The test revealed stage 1B of cervical cancer.\n2. The patient tested positive for HPV 16.\n3. She has three sexual partners and   four children.\n4. She underwent tubal ligation.\n5. She smokes 30 packs/year and drinks alcohol frequently.\n6. She is otherwise healthy.\n7. She was offered a radical hysterectomy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Screen and Treat for Cervical Cancer Prevention\nTarget diseases: Cervical Cancer\nInterventions: HPV DNA Testing + Cryosurgery, VIA + Cryosurgery\nSummary: The study measures the impact of screen-and-treat on the prevalence of high-grade cervical intraepithelial neoplasia and cancer (CIN 2+). It is a three-arm, randomized clinical trial comparing two screen-and-treat approaches to delayed evaluation as a control. The primary outcome is biopsy-confirmed CIN 2+ at 6 months and significant complications within 6 months of randomization with continued follow-up to detect CIN2+ and other complications up to 36 months post-randomization.\nExclusion criteria:\n 0. Has previously had a Pap smear\n1. Has previously undergone treatment for cervical squamous intraepithelial lesion (SIL)\n2. Have lesions suspicious for cancer, have large acetowhite lesions extending over 70% of the cervix or into endocervical canal, are unsuitable for cryotherapy because of severe atrophy, polyps, cervix distorted, cervix cannot be adequately visualized\n3. Is unable to cooperate with study procedures or tolerate the insertion of a speculum\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "9ebfbc23cb8ba69ee65d000afd85aa11cd99bc0cb9d4696c0c04d62091eba790",
+  "criterion_count": 4,
+  "kind": "exclusion",
+  "nct_id": "NCT00233727",
+  "patient_id": "trec-202131",
+  "request_id": "trec-202131__NCT00233727__exc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 46-year-old Asian woman  with MDD  complains of persistent feelings of sadness and loss of interest in daily activities.\n1. She states that her mood is still depressed most of the days.\n2. She complains of loss of energy and feelings of worthlessness nearly every day.\n3. She is on anti-depressants for the past 6 months, but the symptoms are still present.\n4. She does not drink alcohol or smoke.\n5. She used to exercise every day for at least 30 min., but she doesn't have enough energy to do so for the past 3 weeks.\n6. She also has some digestive issues recently.\n7. She is married and has 4 children.\n8. She is menopausal.\n9. Her husband was diagnosed with colon cancer a year ago and is undergoing chemotherapy.\n10. Her past medical history is unremarkable.\n11. Her family history is negative for any psychologic problems.\n12. Her HAM-D score is 20.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Event Related Potentials in Borderline Personality Disorder and Major Depression\nTarget diseases: Borderline Personality Disorder, Major Depression\nInterventions: \nSummary: This study examines whether depression in people with borderline personality disorder is different than depression in people without borderline personality disorder.~Unlike people who have depression alone (i.e. without borderline personality disorder), people with borderline personality disorder have depressions that often do not improve with medications. This makes treating depression much more challenging in someone with borderline personality disorder than without borderline personality disorder.~Borderline personality disorderis associated with difficulty in understanding and communicating feelings. Impaired emotion processing may reflect dysfunction of an area of the brain, the anterior cingulate.~Depression is associated with changes in anterior cingulate activity. The investigators believe that when borderline personality disorder is present with depression, brain activity changes in the anterior cingulate will not be the same as in depressed patients without borderline personality disorder.~An electroencephalogram records brain electrical activity. In this study, the investigators will measure electroencephalogram indices reflecting anterior cingulate activity.~HYPOTHESIS: In this study, the investigators predict that when borderline personality is present with depression, electroencephalogram indices of anterior cingulate activity will be different from when depression is present alone (without borderline personality). This could help to explain why people with borderline personality have depressions that are harder to treat than depressions in people without borderline personality.~The investigators also predict that electroencephalogram indices of the anterior cingulate will reflect emotional processing ability, as measured by validated questionnaires.\nInclusion criteria:\n 0. age between 18 and 45\n1. female\n2. noncontrols diagnosis: major depression &/or borderline personality disorder\n3. Control participants should have neither major depression or borderline pers.\n4. meet Structured Controlled Interview for DSM - II cut off scores\n5. meet Beck Depression Inventory (BDI)cut off scores\n6. meet Borderline Evaluation of Severity Over Time(BEST) cut off scores.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f4947e1dc24a0f546039fa5f15d41a17434da45947b0a1e14d741cde5eb8e1fc",
+  "criterion_count": 7,
+  "kind": "inclusion",
+  "nct_id": "NCT01469663",
+  "patient_id": "trec-202170",
+  "request_id": "trec-202170__NCT01469663__inc"
+}

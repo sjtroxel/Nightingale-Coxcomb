@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 63-year-old man presenting to the Emergency Department with a history of acute urinary retention in the past 2 days.\n1. Abdominopelvic CT scan revealed a large prostate and a bladder filled with urine.\n2. He is a candidate for urethral catheterization and TURP.\n3. Further evaluation revealed:\nPost-void residual: 71 mL\nProstate volume (TRUS): 63 mL\nProstate-specific antigen (PSA) level: 3.5 ng/mL\nHis recent blood chemistry (3 days ago) was normal: \nHgb: 13.6 g/dl\nWBC: 133000 /mm3\nPlt: 370000 /ml\nPT: 12 second\nPTT: 34 second\nINR: 0.9\nCreatinine: 0.5 mg/dl\nBUN: 10 mg/dl\nU/A:\nColor: yellow\nAppearance: cloudy\nPH: 5.3\nSpecific gravity: 1.010\nGlc: 100\nNitrite: negative\nKetone: none\nLeukocyte esterase: negative\nRBC: negative\nWBC: 2 WBCs/hpf\nU/C: negative\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Prostate Magnetic Resonance Imaging in Patient With Previous Negative Biopsies\nTarget diseases: Prostate Cancer\nInterventions: 3T multiparametric MRI, Transrectal ultrasound\nSummary: Prostate cancer has been the most common neoplastic disease in men in Finland over the last ten years. Prostate-specific antigen (PSA) plays an important role in screening of prostate cancer. However, PSA has a limited sensitivity and specificity for prostate cancer detection. Commonly, the diagnosis of prostate cancer is done by transrectal ultrasonography (TRUS) guided biopsy. Because of the low accuracy of TRUS a systematic biopsy is usually performed instead of targeted TRUS biopsy. While, as many as 47% of the ultra-sound guided biopsies may be false negative and biopsies carry a risk of increase in complications, there is an increasing interest in developing more accurate non-invasive imaging modalities.~This study will enroll 150 men with previous negative biopsies and clinical suspicion of prostate cancer due to serum level of PSA higher than 2.5 ng/ml or abnormal digital rectal examination (DRE) or patients in active surveillance due to low risk prostate carcinoma. Anatomical magnetic resonance imaging (MRI) and diffusion weighted imaging (DWI) at 3 Tesla (T) magnetic field using surface coils will be used to non-invasively predict the presence or absence of prostate cancer. In addition to routine 12-core TRUS biopsies, targeted TRUS guided biopsy based on MRI findings will be performed.\nExclusion criteria:\n 0. Language spoken: Finnish or Swedish\n1. Clinical suspicion of prostate cancer and/or previous negative prostate biopsies and MRI target\n2. Previous diagnosis of prostate carcinoma and patient on active surveillance\n3. Mental status: Patients must be able to understand the meaning of the study\n4. Informed consent: The patient must sign the appropriate Ethics Committee (EC) approved informed consent documents in the presence of the designated staff\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "321ea19f8b0cd7dc92fa3444b888593170bef3f5f8e23e29b41f0708d81fdbd0",
+  "criterion_count": 5,
+  "kind": "exclusion",
+  "nct_id": "NCT02388126",
+  "patient_id": "trec-202160",
+  "request_id": "trec-202160__NCT02388126__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1466267,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1045810ef7cfda6ea57b3089829cefdc82cbd7e343dabbee9b6f86e5805991cc",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 15.561307386989938,
+    "started_utc": "2026-12-19T01:00:53Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:01:08.603690138Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 426,
+    "eval_duration": 13798370000,
+    "load_duration": 1466267,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 74-year-old male (Sentence 0). This directly satisfies the age requirement of 18 or more.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient has a history of CAD and prior CABG (Sentence 0, 9), but the note does not provide current angiographic evidence of multivessel CAD with a critical lesion in the LAD and another major vessel. The note details carotid stenosis (Sentence 6, 7) but lacks specific current coronary angiography results required to confirm the specific lesion criteria. Since the note does not mention current multivessel CAD with the specified lesions, and this is a critical medical fact that would be documented if present, we assume the criterion is not met.\",\n    [0, 9],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The patient denies chest pain (CP) and shortness of breath (SOB) (Sentence 1, 5). The note mentions 'occasional dizziness' and 'HA' but no objective evidence of myocardial ischemia (e.g., stress test results) or symptoms of angina. Without evidence of angina or objective ischemia, the indication for revascularization based on these specific criteria is not met.\",\n    [1, 5],\n    \"not included\"\n  ],\n  \"3\": [\n    \"Sentence 10 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly confirms willingness to comply with follow-up visits.\",\n    [10],\n    \"included\"\n  ],\n  \"4\": [\n    \"Sentence 10 explicitly states: 'The patient will provide informed consent'. This directly confirms the patient has signed or will sign the informed consent.\",\n    [10],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1115,
+    "prompt_eval_duration": 982591000,
+    "total_duration": 14993656574
+  },
+  "request_id": "trec-20215__NCT01035567__inc"
+}

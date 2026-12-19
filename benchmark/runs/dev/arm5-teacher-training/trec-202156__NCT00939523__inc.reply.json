@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1092051,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0818be83363eb88c273ce88841ee6f8c88ac86e5987ad4b4c75244c67dd2d7eb",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 20.62983457298833,
+    "started_utc": "2026-12-18T23:49:19Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:49:40.122291162Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 442,
+    "eval_duration": 18630812000,
+    "load_duration": 1092051,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires patients with nonfunctioning adenomas. The patient note states the patient has 'Acromegaly due to pituitary adenoma' (Sentence 5) and elevated IGF-1 and GH levels (Sentences 2, 3), which indicates a functioning GH-secreting adenoma, not a nonfunctioning one. Therefore, the patient does not meet the disease type requirement.\",\n    [0, 2, 3, 5],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires patients with prolactinomas resistant to dopamine agonist therapy. The patient has Acromegaly (GH-secreting tumor), not a prolactinoma. Additionally, the note states the patient takes only vitamins (Sentence 6) and does not mention any history of dopamine agonist therapy or resistance. The disease type mismatch makes this criterion not met.\",\n    [0, 5, 6],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires patients with malignant pituitary tumors. The patient note describes a 'pituitary adenoma' (Sentence 5) and 'residual pituitary tumor' (Sentence 4). Pituitary adenomas are typically benign. There is no mention of malignancy, invasion beyond the sella, or metastasis in the note. Without evidence of malignancy, the patient does not meet this criterion.\",\n    [4, 5],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion applies to patients with visual field deficits and/or compression of the optic chiasm, requiring stability for 6 months. The patient note mentions a residual tumor on MRI (Sentence 4) but does not mention any visual field deficits or optic chiasm compression. Since the premise (presence of deficits/compression) is not established in the note, the criterion is not applicable to this patient's current documented status.\",\n    [4],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 1263,
+    "prompt_eval_duration": 1210441000,
+    "total_duration": 20086946005
+  },
+  "request_id": "trec-202156__NCT00939523__inc"
+}

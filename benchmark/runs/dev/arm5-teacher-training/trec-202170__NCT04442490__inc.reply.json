@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 926932,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "aa04c0f76e93bc2b93b21e5b33f9c485bb9f56a31313f7a159133ef8bf1ab99c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 18.30325332697248,
+    "started_utc": "2026-12-19T02:16:49Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:17:06.980599536Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 471,
+    "eval_duration": 16734886999,
+    "load_duration": 926932,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient has MDD (Sentence 0) and symptoms have been present for at least 3 weeks (Sentence 5 mentions lack of energy for 3 weeks, Sentence 3 mentions symptoms present for 6 months on meds). However, the criterion requires diagnosis by SCID-5-CT and symptoms present for at least 4 weeks. While the patient has MDD, the specific diagnostic tool (SCID-5-CT) is not mentioned. Furthermore, while she has been on meds for 6 months, the duration of the current acute episode is not explicitly stated as >= 4 weeks, though 'persistent' and '6 months' suggests it. However, the lack of explicit SCID-5-CT confirmation makes it impossible to confirm the specific diagnostic method required. Assuming a good note would mention the specific diagnostic interview if it were the basis for inclusion, we cannot confirm this criterion is met.\",\n    [0, 3, 5],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion requires a HAM-D score >= 24. The patient note explicitly states in Sentence 12 that her HAM-D score is 20. Since 20 is less than 24, the patient does not meet this criterion.\",\n    [12],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires participants taking antidepressants to be on the same dose for at least 60 days. Sentence 3 states the patient has been on anti-depressants for the past 6 months. 6 months is approximately 180 days, which is greater than 60 days. Assuming the dose has been stable during this period as implied by the continuous treatment description, the patient meets this criterion.\",\n    [3],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires the participant to be willing to delay starting other medications. Sentence 13 explicitly states the patient will comply with the trial protocol without any practical issues, which implies willingness to adhere to restrictions on new medications.\",\n    [13],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 445,
+    "prompt_eval_count": 1069,
+    "prompt_eval_duration": 703006000,
+    "total_duration": 17712821202
+  },
+  "request_id": "trec-202170__NCT04442490__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 45-year-old postmenopausal woman with cytologically confirmed breast cancer.\n1. A core biopsy revealed a 3 cm invasive ductal breast carcinoma in the left upper outer quadrant.\n2. The tumor is  HER2-positive and ER/PR negative.\n3. Axillary sampling revealed 5 positive lymph nodes.\n4. CXR was remarkable for metastatic lesions.\n5. The patient is using multivitamins and iron supplements.\n6. She does not smoke or consume alcohol.\n7. She is not sexually active and has no children.\n8. She is a candidate for tumor resection and agrees to do so prior to chemotherapy.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Evaluation of Needle Core Biopsy of Axillary Sentinel Lymph Node in Breast Cancer\nTarget diseases: Breast Cancer\nInterventions: PNB of SLN\nSummary: The purpose of the study is to determine if it is possible to identify and perform a needle biopsy of the sentinel lymph node. The investigators hope to identify breast cancer cells in the lymph nodes under the arm without making an operation necessary.~The rationale for this study is that for patients without enlarged lymph nodes under the arm, sentinel lymph node biopsy is the standard way of determining if breast cancer has spread to the lymph nodes under the arm. While the complications from a sentinel lymph node dissection are less than that of a complete axillary lymph node dissection, sentinel lymph node dissection still carries small risks of arm swelling, decreased movement, fluid collections, nerve injury, and pain. Furthermore, the majority of sentinel lymph nodes do not contain cancer. The investigators hope to develop a method to find cancer in the axillary lymph nodes and avoid the complications of an operation.\nExclusion criteria:\n 0. Inflammatory breast cancer\n1. Pregnant or lactating\n2. Preoperative chemotherapy\n3. Prior axillary ultrasound guided core needle biopsy\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "b7e6db338cab2f510428bf3b24d41dc75fff39bf3ba7982bde66d6090e7ed8a5",
+  "criterion_count": 4,
+  "kind": "exclusion",
+  "nct_id": "NCT02046057",
+  "patient_id": "trec-202161",
+  "request_id": "trec-202161__NCT02046057__exc"
+}

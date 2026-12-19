@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 41-year-old man and a known case of Acromegaly who underwent transsphenoidal surgery 4 months ago.\n1. He came to the clinic for the follow up lab studies after his primary resection surgery.\n2. His lab study shows the IGF-1 level of 4.5 ULN adjusted by sex and age.\n3. His random GH level is 4 ug/L.\n4. The recent brain MRI confirmed the residual pituitary tumor.\n5. His past medical history is only significant for acromegaly due to pituitary adenoma and the recent surgery.\n6. After his surgery he takes only vitamin D and multivitamins.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Targeted Therapy With Lapatinib in Patients With Recurrent Pituitary Tumors Resistant to Standard Therapy\nTarget diseases: Pituitary Adenomas, Prolactinomas\nInterventions: Lapatinib\nSummary: This study focuses on new therapies for a challenging disease in pituitary medicine, that of aggressive pituitary tumors which have limited therapeutic options beyond standard surgical, radiotherapy, and select medical therapies, each incurring significant morbidity and mortality, and each not optimally effective. To improve this gap in knowledge, we seek to translate findings from the laboratory into clinical practice and hone in on therapies directed at pituitary molecular targets, namely ErbB receptors. We have shown that human prolactinomas express nuclear EGFR and membranous ErbB2, ErbB3 and ErbB4, and expression correlates with tumor invasion. Pituitary tumor cell lines transfected with EGFR and ErbB2 translated to downstream effects on prolactin (PRL) gene expression and secretion,as well as cell proliferation. Animal models implanted with these cell lines developed larger tumors and PRL elevations. Treatment with ErbB tyrosine kinase inhibitors (TKIs) led to regression of tumors xenografted into these animals and attenuated PRL secretion. Primary culture of human prolactinomas confirmed expression of ErbB receptors and inhibitory effects of TKIs on PRL secretion and cell proliferation. Based on these exciting preliminary data, the objective of this new proposal is to conduct a Phase IIa clinical trial as a trenchant test of our translational hypothesis that tyrosine kinase inhibition constitutes highly effective targeted biologic therapy for these hitherto refractory pituitary adenomas. Specifically, our aims are to test the: 1) efficacy of TKI therapy with a clinical trial; 2) threshold level of tumor receptor expression to achieve TKI clinical response. Nineteen subjects will be treated with lapatinib for 6 months in combination with their current dopamine agonist therapy, with monthly measurements of PRL levels and MRI imaging every 3 months to evaluate the primary endpoints of achieving 40% reduction in tumor size and 50% reduction in PRL and secondary endpoints of radiologic stabilization and/or reduction and PRL normalization. Mean ErbB receptor protein expression will be compared between responders to lapatinib and non-responders by immunohistochemistry in pituitary tumor samples of these subjects collected from prior surgeries.\nInclusion criteria:\n 0. Patients with nonfunctioning adenomas who have undergone at least one prior surgical resection and have demonstrated recurrence on MRI\n1. Patients with prolactinomas who are resistant to dopamine agonist therapy\n2. Patients with malignant pituitary tumors\n3. Patients with visual field deficits and/or compression of the optic chiasm must be stable for at least 6 months\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "0818be83363eb88c273ce88841ee6f8c88ac86e5987ad4b4c75244c67dd2d7eb",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT00939523",
+  "patient_id": "trec-202156",
+  "request_id": "trec-202156__NCT00939523__inc"
+}

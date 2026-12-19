@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1522996,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d3d53c2303f6190fdb2476063bd9dbf8f1599057f9821e31a459f3119d670fad",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 11.184073792013805,
+    "started_utc": "2026-12-19T02:28:09Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:28:19.987114385Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 300,
+    "eval_duration": 9624306000,
+    "load_duration": 1522996,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a known case of COPD (sentence 2) presenting with acute worsening of symptoms including shortness of breath (sentences 0, 1) and hypoxia (sentence 9), which aligns with the clinical diagnosis of an acute exacerbation of COPD.\",\n    [0, 1, 2, 9],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states the respiratory rate is 25/min (sentence 9). The criterion requires the rate to be strictly greater than 25. Since 25 is not greater than 25, the patient does not meet this criterion.\",\n    [9],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The patient note provides vital signs including O2sat but does not contain any information regarding arterial blood gas analysis or PaCO2 levels. There is no direct evidence to determine if PaCO2 is > 45 mmHg.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient note does not contain any information regarding arterial blood gas analysis or pH levels. There is no direct evidence to determine if the pH is between 7.35 and 7.38.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 1084,
+    "prompt_eval_duration": 708461000,
+    "total_duration": 10650268435
+  },
+  "request_id": "trec-202128__NCT02140892__inc"
+}

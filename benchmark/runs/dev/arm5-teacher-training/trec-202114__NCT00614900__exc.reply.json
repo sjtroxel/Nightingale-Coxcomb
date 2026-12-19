@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1294348,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2be362aaddef084915ba409524ef298f920d2e0cbbd0f088a60e59dd58d88c00",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 4.988663055002689,
+    "started_utc": "2026-12-18T23:55:51Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:55:55.844412493Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 121,
+    "eval_duration": 3335432000,
+    "load_duration": 1294348,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with acute symptoms including agitation, altered mental status, hypoxia (O2 sats 70s), and increased edema/weight gain, which prompted a change in medication (increased Lasix) and hospital admission. These are classic signs of an acute COPD exacerbation. Since the patient is currently being treated for this acute episode, the exacerbation occurred less than 6 weeks ago.\",\n    [0, 1, 2, 3],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1057,
+    "prompt_eval_duration": 1087948000,
+    "total_duration": 4596919744
+  },
+  "request_id": "trec-202114__NCT00614900__exc"
+}

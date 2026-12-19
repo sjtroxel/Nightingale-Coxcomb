@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1386177,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "186a89919bea7f3c74fc3e910b7fd5234900920a50b44166b9f22d1d16712d6a",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 30.00269477898837,
+    "started_utc": "2026-12-18T22:19:33Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:20:03.302312071Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 917,
+    "eval_duration": 28623223000,
+    "load_duration": 1386177,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentences 1 and 2 that fluid analysis and immunophenotyping (CD10+, myc rearrangement) are consistent with Burkitt's Lymphoma, meeting the histological documentation requirement.\",\n    [1, 2],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note describes the diagnosis and pathology results but does not mention whether the pathology was reviewed at the Brigham and Women's Hospital (BWH). Since this is a specific administrative requirement not mentioned, and assuming a good note would mention if this specific review occurred or if the patient is at that institution, there is insufficient evidence.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"Sentence 4 describes a cardiac mass measuring 3cm x 1cm on MRI, which provides reproducible measurements in two perpendicular dimensions. Sentence 3 confirms the disease is primary cardiac lymphoma, and while bone marrow was negative, the cardiac mass itself serves as measurable disease.\",\n    [3, 4],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient's measurable disease is a cardiac mass (solid tumor) identified on MRI. The exclusion list for sole sites includes ascites, pleural effusion, bone lesions, or CNS disease. Although the patient had a pericardial effusion (sentence 0), the measurable disease is the solid mass, not the effusion. The note also states bone marrow and CNS (lumbar puncture) were negative (sentence 3), so the disease is not solely in excluded sites.\",\n    [0, 3, 4],\n    \"included\"\n  ],\n  \"4\": [\n    \"Sentence 0 states the patient is a 44-year-old female, which is greater than 18 years old.\",\n    [0],\n    \"included\"\n  ],\n  \"5\": [\n    \"The patient note contains no laboratory data regarding Absolute Neutrophil Count (ANC). As this is a critical medical fact required for eligibility, its absence implies the information is not available to confirm the criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The patient note contains no laboratory data regarding platelet count. Without this specific value, eligibility cannot be determined.\",\n    [],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The patient note contains no laboratory data regarding creatinine levels. Without this specific value, eligibility cannot be determined.\",\n    [],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The patient note contains no laboratory data regarding creatinine clearance. Without this specific value, eligibility cannot be determined.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient note contains no laboratory data regarding bilirubin levels. Without this specific value, eligibility cannot be determined.\",\n    [],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"The patient note contains no laboratory data regarding AST and ALT levels. Without this specific value, eligibility cannot be determined.\",\n    [],\n    \"not enough information\"\n  ],\n  \"11\": [\n    \"The patient note contains no laboratory data regarding alkaline phosphatase levels. Without this specific value, eligibility cannot be determined.\",\n    [],\n    \"not enough information\"\n  ],\n  \"12\": [\n    \"The patient note does not mention HIV status. While the patient has a history of viral encephalitis/meningitis (sentence 10), this does not confirm or rule out HIV. As HIV status is a critical inclusion criterion, the lack of explicit negative status means there is not enough information.\",\n    [],\n    \"not enough information\"\n  ],\n  \"13\": [\n    \"The patient note mentions a cardiac mass and pericardial effusion but does not provide a specific value for cardiac ejection fraction (EF). Although a cardiac MRI was performed (sentence 4), the EF result is not reported. Without this specific value, eligibility cannot be determined.\",\n    [4],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 1261,
+    "prompt_eval_duration": 777621000,
+    "total_duration": 29528740443
+  },
+  "request_id": "trec-20214__NCT00126191__inc"
+}

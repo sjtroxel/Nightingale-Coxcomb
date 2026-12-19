@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. This is a 78 year-old male with h/o BPH s/p multiple urological procedures, including s/p Suprapubic prostatectomy.\n1. He was noted to have low urine output and bladder scan showed 360cc residual.\n2. It was impossible for staff to pass a foley.\n3. Urology was consulted, performed a flexible cystoscopy in the ICU and found severe 2cm bulbar urethral stricture.\n4. They were able to pass small catheter through and left in place.\n5. The patient leaked around the catheter, the catheter eventually came out but he continued to have good urine output and post-void bladder scans were performed q4h to ensure he did not have high residual volume.\n6. Urology suggested that when patient is stable he will have to be taken to the OR to have the stricture surgically fixed.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Prostate Artery Embolization: Single Center Experience\nTarget diseases: Benign Prostatic Hyperplasia (BPH), Lower Urinary Tract Symptoms\nInterventions: Prostate artery embolization\nSummary: Benign prostatic hyperplasia (BPH) is an enlarged prostate gland from smooth muscle and glandular hyperplasia seen in the aging population with a prevalence of upto 90% in patients in the ninth decade. Lower urinary tract symptoms (LUTS) and bladder outlet obstruction (BOO) are the most common presenting symptoms of BPH. Patients are initially evaluated with a complete history and physical exam to rule out other causes of LUTS and assess the severity of LUTS with scoring systems such as the American Urologic Association Symptom Index (AUASI) or the International Prostate Symptom Score (IPSS). Patients with mild or no symptoms are treated with watchful waiting. Surgical procedure such as transurethral resection of the prostate and minimally invasive procedures such as microwave ablation and prostate artery embolization are performed in patients with failed medical management or patients who are not able to tolerate the side effects of the medications. Prostate artery embolization is a safe minimally invasive procedure shown to improve IPSS and quality of life with none or potential risk of minor complications shown in short, intermediate, and long term follow up.\nInclusion criteria:\n 0. Anyone with international prostate symptom score greater than or equal to 8 (moderate to severe lower urinary tract symptoms)\n1. Quality of life assessment greater than 3\n2. Prostate volume greater than 40 cm3\n3. Men >45 years old\n4. Indwelling urinary catheter secondary to benign prostatic hyperplasia or moderate-severe lower urinary tract symptoms\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "20132dcd639fb4e35fce2db2dd585c82da92414d57606e754afd887d365c65bb",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT04766268",
+  "patient_id": "trec-202118",
+  "request_id": "trec-202118__NCT04766268__inc"
+}

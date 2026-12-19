@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15-year-old boy with asthma diagnosed a year ago.\n1. He presents with shortness of breath, chest tightening and cough.\n2. According to his mother, he didn't respond to the usual corticosteroid inhaler.\n3. He was admitted to the emergency department with diagnosis of severe asthma exacerbation.\n4. He is a candidate for general corticosteroid therapy.\n5. Spirometry revealed a forced expiratory volume in the first second (FEV1) of 60% of the predicted.\n6. His past medical history is non-significant.\n7. His family history is significant for asthma in his mother and his uncle.\n8. He used to be treated with combination of inhaled corticosteroids and Zafirlukast.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: To Identify Persons Who Are Susceptible to WSP-induced Inflammation and Examine the Role of GSTM1 and Other Factors in This Susceptibility\nTarget diseases: Airway Inflammation, Allergic Asthma\nInterventions: Wood Smoke Particles (WSP)\nSummary: Purpose: This screening protocol is designed to assess PMN (neutrophil) responsiveness to wood smoke particles (WSP) and the effect of the GSTM1 null genotype on this response. The researches will identify persons responsive and resistant to the inflammatory effect of WSP. It is anticipated that the GSTM1 genotype will be a risk factor for increased response to WSP.\nInclusion criteria:\n 0. Age 18-45 of both genders\n1. Negative pregnancy test for females who are not s/p hysterectomy with oopherectomy\n2. Calculated 10 year risk of CVD by the Framingham risk score of <5%\n3. Proof of Covid vaccination\n4. Specific for Healthy Volunteers\n5. 4. No history of episodic wheezing, chest tightness or shortness of breath consistent with asthma, or physician diagnoses asthma.\n6. 5. FEV1 of at least 80% of predicted and FEV1/FVC ratio of at least .70\n7. Specific for Allergic Asthmatic Volunteers\n8. 6. History of episodic wheezing, chest tightness, or shortness of breath consistent with asthma, or physician diagnosed asthma.\n9. 7. A POST-bronchodilator increase in FEV1 of at least 12%, OR a clinical history of asthma after the age of 6.\n10. 8. FEV1 of at least 75% of predicted without use of short acting bronchodilating medications for 12 hours, consistent with lung function of persons with no more than mild episodic or mild persistent asthma.\n11. 9. Mild persistent asthmatics must be well controlled (in accordance with NHLBI guidelines) and willing to discontinue Singulair, inhaled corticosteroids or cromolyn for a period of 2 weeks prior to study visits (except for use of cromolyn exclusively prior to exercise)\n12. 10. Allergic sensitization to at least one of the following allergen preparations: (House Dust Mite f, House dust mite p, Cockroach, Tree mix, Grass Mix, Weed Mix, Mold Mix 1, Mold Mix 2, Rat, Mouse, Guinea Pig, Rabbit, Cat or Dog) confirmed by positive immediate skin test response; or a clinical history consistent with seasonal or perennial allergy symptoms.\n13. 11. Subjects must be willing to avoid caffeine for 12 hours prior to all visits.\n14. Allergy skin testing are performed as part of IRB98-0799, which a subject must complete in order to be considered for this protocol.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "32b72e29d6ede5fd244df86a25ec2db90a0a1c7b5b960e40209ff8f306b3edd9",
+  "criterion_count": 15,
+  "kind": "inclusion",
+  "nct_id": "NCT02767973",
+  "patient_id": "trec-202159",
+  "request_id": "trec-202159__NCT02767973__inc"
+}

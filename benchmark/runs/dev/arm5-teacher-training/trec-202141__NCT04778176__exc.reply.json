@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1308938,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c76b9657c5cc0ddc0f2d72770ab0862c2abeb25d70bc60db1de6e94086fbca14",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 52.62493912500213,
+    "started_utc": "2026-12-19T02:42:30Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:43:22.164401113Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1536,
+    "eval_duration": 48624923000,
+    "load_duration": 1308938,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient was diagnosed with Parkinson's disease (Sentence 0) and describes typical symptoms like tremors and slowness (Sentences 1, 6, 11). There is no mention of atypical features (e.g., early falls, lack of response to levodopa) or secondary causes (e.g., drug-induced, vascular). Since the note does not mention these exclusionary conditions, we assume the patient has idiopathic Parkinson's.\",\n    [0, 1, 6, 11],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes symptoms of Parkinson's (tremors, slowness, freezing) but does not mention dyskinesia (involuntary movements often caused by levodopa). Sentence 10 states medications help with shaking, and Sentence 11 mentions stiffness and slowness. There is no evidence of severe dyskinesia.\",\n    [1, 6, 10, 11],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes motor symptoms and cognitive status but does not mention difficulty swallowing (dysphagia) or excessive drooling (sialorrhea). The patient is described as alert and cooperative (Sentence 12). Without mention of these specific issues, we assume they are not present.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient is currently on Levodopa and Trihexyphenidyl (Sentence 9). The note does not specify the formulation (e.g., immediate release vs. extended release). However, standard Levodopa is immediate release. There is no explicit mention of 'extended release' use. Given the instruction to assume facts not mentioned are not true, we assume he is not on extended release.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has a history of hypertension and hypercholesterolemia (Sentence 2), which are common and generally manageable. The note states he is alert, cooperative, and has no signs of dementia (Sentence 12), and will comply with the protocol (Sentence 14). There is no mention of other significant medical, surgical, or psychiatric conditions that would make him unsuitable.\",\n    [2, 12, 14],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note mentions hypertension (Sentence 2) but does not specifically mention orthostatic hypotension (a drop in blood pressure upon standing). There is no evidence of dizziness or fainting upon standing. We assume this condition is not present as it is not mentioned.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention any history of suicidal ideation or suicide attempts. Sentence 12 states he is alert and cooperative with no signs of dementia. There is no evidence of psychiatric instability. We assume no suicidal ideation.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note explicitly states the patient 'doesn't have any signs of dementia' (Sentence 12) and is 'alert and cooperative'. There is no mention of psychosis or hallucinations. We assume no history of psychosis or hallucinations in the past six months.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note lists past medical history as hypertension and hypercholesterolemia (Sentence 2). There is no mention of any malignancy in the past 5 years. We assume no history of malignancy.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention a diagnosis of malignant melanoma or any suspicious skin lesions. We assume the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient is described as alert and cooperative (Sentence 12) and willing to provide informed consent (Sentence 14). There is no indication of inability to give blood (e.g., severe vascular issues mentioned). We assume he can provide blood.\",\n    [12, 14],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention any history of allergic reactions to plastics. We assume this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient is on oral Levodopa (Sentence 9). There is no mention of LD infusion therapy (Duodopa) or continuous apomorphine infusion. We assume he has not received these specific therapies.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention participation in any other clinical trials. We assume he has not participated in another trial within the last 30 days.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note does not contain any information regarding dental status or the presence of wisdom teeth. While this is a specific physical exam finding, the note does not mention it. However, since this is a specific anatomical feature that might be missed in a general summary, but the instruction says to assume facts not mentioned are not true if medically important, we must decide. Usually, dental exams are specific. But strictly following the 'assume not true' rule for unmentioned facts: we assume he does not have two third molars on the upper dentition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient is described as alert, cooperative, and able to communicate (Sentence 12). He states he will comply with the protocol (Sentence 14). There is no evidence of inability to communicate or cooperate, nor any significant illness compromising safety.\",\n    [12, 14],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient's medications are listed as Levodopa and Trihexyphenidyl (Sentence 9). Neither of these are non-selective monoamine oxidase (MAO) inhibitors. There is no mention of MAO inhibitors.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The patient is currently taking Levodopa (Sentence 9) and reports it helps (Sentence 10). There is no mention of hypersensitivity or allergic reactions to levodopa, carbidopa, or the listed excipients. We assume no hypersensitivity.\",\n    [9, 10],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient note does not mention a diagnosis of narrow-angle glaucoma. We assume this condition is not present.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 431,
+    "prompt_eval_count": 1406,
+    "prompt_eval_duration": 1929461000,
+    "total_duration": 50882815220
+  },
+  "request_id": "trec-202141__NCT04778176__exc"
+}

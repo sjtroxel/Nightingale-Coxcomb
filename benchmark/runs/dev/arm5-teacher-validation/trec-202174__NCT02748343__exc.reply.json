@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1561356,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c4da615ee7fde3b060451543262bca7a1410f0475322c863733149b64432e20e",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 12.345440820994554,
+    "started_utc": "2026-12-18T21:27:53Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:28:05.829469438Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 353,
+    "eval_duration": 10926173000,
+    "load_duration": 1561356,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has Paget's Disease of Bone, which is a metabolic bone disorder, not a tumor, infection, hemorrhagic disorder, or contagion as specified in the criterion. There is no evidence of these serious diseases in the note.\",\n    [0, 5, 6, 9],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient is explicitly identified as a 53-year-old man, making pregnancy biologically impossible.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The patient note details bone symptoms and lab results but contains no mention of cardiopulmonary function or any related abnormalities. In the absence of reported serious cardiopulmonary issues, it is assumed the patient does not have them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"Sentence 10 explicitly states the patient will provide informed consent and comply with the trial protocol, indicating agreement to the interventions.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is 53 years old (Sentence 0), which is not older than 60 years.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The note states the patient will comply with the protocol (Sentence 10) and does not mention any investigator determination of unqualification. Without specific evidence of unqualification, the patient is assumed qualified.\",\n    [10],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 921,
+    "prompt_eval_duration": 902674000,
+    "total_duration": 11980900914
+  },
+  "request_id": "trec-202174__NCT02748343__exc"
+}

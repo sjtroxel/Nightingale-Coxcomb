@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1453826,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "aa32a7e9e302e92b5027f3933a542aafa75c995ceddd08e8b570c06034fbb22d",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 19.761259477003478,
+    "started_utc": "2026-12-19T01:38:54Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:39:14.230708049Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 582,
+    "eval_duration": 18367857000,
+    "load_duration": 1453826,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a diagnosis of MDD. The note states her past medical history is unremarkable (sentence 10) and family history is negative for psychologic problems (sentence 11). There is no mention of PTSD, OCD, schizophrenia, bipolar disorder, or substance abuse. Sentence 4 explicitly states she does not drink alcohol or smoke, ruling out current substance abuse. Assuming the absence of mention for these specific psychiatric comorbidities implies they are not present, the patient does not meet this exclusion criterion.\",\n    [10, 11, 4],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The exclusion criterion targets diseases involving the central nervous system (CNS). The patient note states her past medical history is unremarkable (sentence 10) and mentions only MDD, digestive issues, and menopause. MDD is a psychiatric condition, but the criterion typically refers to organic CNS diseases (e.g., stroke, epilepsy, tumors). There is no evidence of any present or past CNS disease. Assuming the 'unremarkable' history covers this, the patient does not meet this criterion.\",\n    [10, 6],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with clinically significant unstable illness or abnormal vital signs. The note mentions the patient has MDD and digestive issues, but describes her as an outpatient with a HAM-D score of 20 (moderate to severe depression, which is the target population). There is no mention of unstable medical conditions or abnormal vital signs. The note states she will comply with the protocol without practical issues (sentence 13), implying stability. Assuming no unstated unstable illness, the patient does not meet this criterion.\",\n    [12, 13, 6],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient is a 46-year-old woman (sentence 0) who is menopausal (sentence 8). The criterion excludes pregnant women and those on oral contraceptives. Menopause implies the cessation of menstruation and inability to conceive naturally, making pregnancy highly unlikely (though not impossible without testing, in the context of clinical trial screening, menopause is often a proxy for non-pregnancy status). There is no mention of oral contraceptive use. Given she is menopausal, the pregnancy exclusion is likely not applicable or she is not excluded based on current status. There is no evidence of oral contraceptive use. Assuming she is not pregnant due to menopause and not on OCPs due to lack of mention, she does not meet the exclusion.\",\n    [0, 8],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 407,
+    "prompt_eval_count": 1156,
+    "prompt_eval_duration": 811353000,
+    "total_duration": 19383610768
+  },
+  "request_id": "trec-202170__NCT03432221__exc"
+}

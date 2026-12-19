@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 889251,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0db9ca005240fdfac4ef584501c3dc6c7cc32344b63c0e0f4b23dc6600acf6ed",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 60.8792272110004,
+    "started_utc": "2026-12-18T23:32:57Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:33:57.812698946Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1753,
+    "eval_duration": 58839233000,
+    "load_duration": 889251,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"This is a header for the list of exclusion criteria, not a specific criterion itself. It is not applicable as a standalone condition to evaluate.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient note does not mention any allergies or contraindications to contrast media, procedural medications, or catheter materials. Sentence 9 indicates the patient is scheduled for catheterization, implying no known contraindications preventing the procedure. Assuming no unmentioned allergies.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is scheduled for catheterization and EPS (Sentence 9), which are interventional procedures. There is no mention of any contraindication to such procedures. The patient's condition appears to be managed for intervention.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention current or previous amiodarone therapy. The trial compares ablation vs. amiodarone, and the patient is being evaluated for these treatments. No evidence of prior amiodarone use is present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note mentions ventricular tachycardia and syncope but does not mention Atrial Fibrillation (AF). There is no mention of antiarrhythmic drug therapy for AF. Assuming the patient does not have AF requiring such therapy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any contraindications to amiodarone therapy. The patient is being considered for a trial comparing ablation and amiodarone, suggesting no known contraindications.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not specify the patient's NYHA functional class. While the patient had syncope and VT, there is no explicit statement of NYHA Class IV (symptoms at rest). However, without explicit functional class data, it is difficult to definitively rule out Class IV, but the patient is being transferred for active intervention (cath/EPS) rather than being described as bedbound or in severe heart failure at rest. Given the instruction to assume facts not mentioned are not true if medically important, we assume not Class IV.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient has a history of prior MI (Sentence 0), but the note does not specify the date. It states he was 'recently discharged' after a workup, but does not confirm an MI within the past 60 days. The 'prior MI' is listed as a history item, distinct from the current admission cause (syncope/VT). Without a specific date for the MI, we cannot confirm it was within 60 days. Assuming the 'prior' MI is older than 60 days based on the lack of acute MI symptoms (denies chest pain in Sentence 8) and the focus on arrhythmia.\",\n    [0, 8],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention a history of stroke. The patient had syncope and VT, but no neurological deficits or stroke history are recorded. Assuming no stroke within the past 90 days.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient denies chest pain (Sentence 8) and is being transferred for catheterization and EPS. While catheterization is planned, the note does not explicitly state the patient has 'unstable angina'. The symptoms are attributed to VT and syncope. Assuming no unstable angina.\",\n    [8, 9],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient has a history of CAD and prior MI (Sentence 0), which suggests ischemic etiology. The note does not mention Hypertrophic cardiomyopathy, Non-ischemic dilated cardiomyopathy, ARVD, Brugada, Catecholamine sensitive polymorphic VT, or long QT syndrome. The patient's VT is likely ischemic given the CAD history. Assuming none of the listed specific non-ischemic or genetic conditions are present.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient is being transferred for catheterization (Sentence 9), which is often done to evaluate ischemia. However, the note does not explicitly state the patient has 'active ischemia' that is 'eligible for revascularization' as a primary exclusion reason. The patient denies chest pain (Sentence 8). The catheterization is likely for diagnostic purposes or ablation planning (EPS). Without explicit confirmation of active ischemia requiring revascularization, we assume this criterion is not met.\",\n    [8, 9],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention a life expectancy of less than 6 months. The patient is being actively treated and transferred for procedures, suggesting a reasonable life expectancy. Assuming life expectancy is > 6 months.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient had an episode of VT (Sentence 2, 3) and was unresponsive (Sentence 4), requiring CPR. However, the patient returned to sinus rhythm within one minute (Sentence 6) and is now stable enough for transfer. The criterion specifies 'incessant or multiple episodes... requiring immediate therapy'. While the patient had an episode, it was terminated (spontaneously or via CPR) and the patient is now stable. The note does not describe 'incessant' VT (continuous) or 'multiple episodes' in a way that precludes the trial (the trial is for patients with VT). The patient is being evaluated for the trial's intervention. It is ambiguous if this single episode counts as 'requiring immediate therapy' in the context of exclusion, but the patient is currently stable. Given the trial targets patients with VT, a single episode managed by CPR does not necessarily exclude them unless it is incessant. Assuming not incessant.\",\n    [2, 3, 4, 6],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note does not mention thyroid status (hypothyroidism or hyperthyroidism). Assuming the patient is euthyroid or treated, as no thyroid issues are noted.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient note does not mention enrollment in any other investigational drug or device study. Sentence 10 states the patient will comply with the trial protocol, implying no conflicting enrollment.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient note does not mention any other condition that would restrict participation. Sentence 10 explicitly states the patient will comply with the protocol without practical issues.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The patient note does not mention any absolute contraindication to heparin or warfarin. The patient is scheduled for catheterization (Sentence 9), which typically requires anticoagulation, implying no such contraindication.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient note does not mention documented intra-atrial thrombus, ventricular thrombus, tumor, or other abnormalities precluding catheter introduction. The patient is scheduled for catheterization (Sentence 9), suggesting the anatomy is suitable.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"The patient is a 65-year-old man (Sentence 0). This criterion applies to females of childbearing potential. Therefore, it is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 394,
+    "prompt_eval_count": 1496,
+    "prompt_eval_duration": 1144472000,
+    "total_duration": 60300027380
+  },
+  "request_id": "trec-202119__NCT01097330__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 921422,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "596453d699a7418af533df16ad2b05baacd4288e0f00d5b88985820267699767",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 18.64813440098078,
+    "started_utc": "2026-12-18T22:31:17Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:31:35.827550421Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 502,
+    "eval_duration": 16957714000,
+    "load_duration": 921422,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with persistent sadness, loss of interest, depressed mood for 3 weeks, appetite loss, weight loss, loss of energy, and feelings of worthlessness (Sentences 0-4, 8). These symptoms align with a major depressive episode. While the specific ICD-10 code is not explicitly written, the clinical presentation strongly supports an episode of depression. The note does not mention bipolar disorder, but the criterion allows for unipolar or bipolar.\",\n    [0, 1, 2, 3, 4, 8],\n    \"included\"\n  ],\n  \"1\": [\n    \"Sentence 0 explicitly states the patient is a 47-year-old woman. This falls within the required age range of 18 to 70 years and satisfies the gender requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"Sentence 16 explicitly states that the patient will provide informed consent and will comply with the trial protocol without any practical issues, indicating she has the skills to participate.\",\n    [16],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 15 states the patient's HAM-D score is 20. The criterion requires 18 or more points. Since 20 is greater than 18, the patient meets this criterion.\",\n    [15],\n    \"included\"\n  ],\n  \"4\": [\n    \"Sentence 13 states the patient's drug history is only positive for Vit D3 1000 units daily. This implies she is not currently taking any antidepressant drugs. The criterion requires 'Stable antidepressant drugs'. Since she is not on them, she does not meet the condition of having stable antidepressant medication. Alternatively, if the criterion implies 'stable' meaning 'no change' and she is drug-naive, it might be ambiguous, but typically 'stable antidepressant drugs' implies current usage. Given the explicit mention of only Vit D3, she is not on antidepressants.\",\n    [13],\n    \"not included\"\n  ],\n  \"5\": [\n    \"Sentence 16 explicitly states that the patient will provide informed consent.\",\n    [16],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 451,
+    "prompt_eval_count": 996,
+    "prompt_eval_duration": 656134000,
+    "total_duration": 17802862785
+  },
+  "request_id": "trec-202134__NCT01460758__inc"
+}

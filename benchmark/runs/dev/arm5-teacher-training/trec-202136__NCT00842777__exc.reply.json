@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1446467,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f5e83b5e9e74c603619114c33f0c4165c7b70be785df3a5a217dd4e8b96cd3c5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 9.182944465021137,
+    "started_utc": "2026-12-19T01:02:15Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:02:24.266639184Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 245,
+    "eval_duration": 7527745000,
+    "load_duration": 1446467,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with pervasive developmental disorders. The patient note describes a 32-year-old woman with obesity, sleep apnea, and PCO, but contains no mention of any developmental disorders or autism spectrum conditions. As no such condition is reported, we assume it is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with serious psychopathology. The patient note mentions 'dissatisfaction with her body shape' and 'weight concerns', which are common in obesity but do not constitute serious psychopathology (e.g., schizophrenia, severe depression, bipolar disorder). No other mental health diagnoses are listed. Therefore, the patient does not meet this exclusion criterion.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with parental drug abuse. The patient note explicitly states in sentence 5 that 'She doesn't smoke or use any drugs.' This provides direct evidence that the patient does not have a drug abuse history.\",\n    [5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1049,
+    "prompt_eval_duration": 1060224999,
+    "total_duration": 8773342020
+  },
+  "request_id": "trec-202136__NCT00842777__exc"
+}

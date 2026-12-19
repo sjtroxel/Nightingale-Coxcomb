@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1515876,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5e90925d95d290c470c3e6ea7649f8edf9c04a3e0909088dfa9f36e400f33ca7",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 18.935950796003453,
+    "started_utc": "2026-12-19T01:48:57Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:49:16.732802866Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 545,
+    "eval_duration": 17399170000,
+    "load_duration": 1515876,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note lists 'obstructive sleep apnea' in the Past Medical History (Sentence 7), confirming the diagnosis. However, the criterion requires specific quantitative data: an ODI and AHI of ≥20/h at the time of original diagnosis. The note does not provide these specific index values. Since these are critical diagnostic metrics that would be recorded in a medical history if the patient met the threshold, their absence suggests the specific threshold is not documented or met.\",\n    [7],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion requires a specific result from an ambulatory nocturnal pulse oximetry performed on the last night of a four-night period off CPAP (ODI ≥15/h). The patient note mentions the patient is on BiPap (Sentence 0, 6) and has OSA, but contains no record of a recent CPAP withdrawal period or the specific oximetry results required by this criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires the patient to be treated with CPAP for more than 12 months. The note states the patient has OSA and uses BiPap (Sentence 0, 6), and mentions compliance, but does not specify the duration of CPAP/BiPap therapy. While the patient has a long history of other conditions, the specific duration of CPAP treatment is not mentioned.\",\n    [0, 6],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires specific device usage data (>4h/night, >80% of days) and a treated AHI <10 from machine downloads. The note mentions 'compliance with BiPap at night' (Sentence 6) but provides no quantitative data regarding hours per night, percentage of nights, or the AHI achieved with treatment.\",\n    [6],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient is 70 years old (Sentence 0). The criterion requires age between 20 and 75 years. 70 falls within this range.\",\n    [0],\n    \"included\"\n  ],\n  \"5\": [\n    \"Sentence 8 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly addresses the requirement for written informed consent.\",\n    [8],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 393,
+    "prompt_eval_count": 1278,
+    "prompt_eval_duration": 909545000,
+    "total_duration": 18453490393
+  },
+  "request_id": "trec-202114__NCT02493673__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 55-year-old man who was recently diagnosed with Parkinson's disease.\n1. He is complaining of slowness of movement and tremors.\n2. His disease is ranked as mild, Hoehn-Yahr Stage I.\n3. His past medical history is significant for hypertension and hypercholesterolemia.\n4. He lives with his wife.\n5. They have three children.\n6. He used to be active with gardening before his diagnosis.\n7. He complains of shaking and slow movement.\n8. He had difficulty entering through a door, as he was frozen and needed guidance to step in.\n9. His handwriting is getting smaller.\n10. He is offered Levodopa and Trihexyphenidyl.\n11. He is an alert and cooperative man who does not have any signs of dementia.\n12. He does not smoke or use any illicit drugs.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Varenicline for Gait and Balance Impairment in Parkinson Disease\nTarget diseases: Parkinson Disease\nInterventions: Varenicline, Sugar pill\nSummary: The purpose of this study is to determine if varenicline is effective in improving gait and balance impairment in patients with Parkinson disease.\nExclusion criteria:\n 0. Hoehn and Yahr stage V subjects.\n1. Subjects with a history of major psychiatric disorder, deep brain stimulation surgery, recent cerebral trauma, cardiac arrhythmia, or renal insufficiency.\n2. A cardiovascular procedure in the last 5 years (eg, percutaneous transluminal coronary angioplasty) or have cardiovascular instability (including myocardial infarction or unstable angina). Other cardiovascular exclusions include uncontrolled hypertension, significant neurological sequelae of cerebrovascular disease, peripheral vascular disease with prior amputation, or severe congestive heart failure (New York Heart Association class III or IV).\n3. Concurrent treatment with any monoamine oxidase inhibitors (MAOIs), bupropion (Wellbutrin), or nicotine patches.\n4. Dementia or other psychiatric illness that prevents the patient from giving informed consent (Folstein Mini Mental Status Exam score less than 25).\n5. Concurrent treatment with trihexyphenidyl (Artane) or benztropine mesylate (Cogentin).\n6. Significant degree of dysphagia, by history.\n7. Legal incapacity or limited legal capacity.\n8. Presence of severe renal disease (BUN 50% greater than normal or creatinine clearance <60 mL/min) or hepatic disease.\n9. Abnormal creatine kinase and/or platelet count in the past 6 months (as determined by lab reports obtained from primary care physicians or conducted at baseline).\n10. Use of varenicline within the previous 30 days.\n11. Women of childbearing potential who are pregnant at the time of screening or who will not use adequate protection during participation of the study.\n12. Allergy/sensitivity to the drug or its formulations.\n13. Concurrent participation in another clinical study.\n14. Active substance or tobacco use or dependence.\n15. Moderate or severe chronic obstructive pulmonary disease.\n16. Serious illness (requiring systemic treatment/or hospitalization) until the subject either completes therapy or is clinically stable on therapy, in the opinion of the site investigator, for at least 60 days prior to study entry.\n17. Inability or unwillingness of the subject or legal guardian/representative to give written informed consent.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "b788483a8e071047c6c1ad636bf3f4d90e417f5bf884f391c93c171deecb156b",
+  "criterion_count": 18,
+  "kind": "exclusion",
+  "nct_id": "NCT01341080",
+  "patient_id": "trec-202175",
+  "request_id": "trec-202175__NCT01341080__exc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 60-year-old Spanish man presenting with shortness of breath about a day before.\n1. The symptoms began acutely and progressively worsened.\n2. He is a known case of COPD since 2 years ago.\n3. The spirometry revealed post-bronchodilator FEV1/FVC = 60% of predicted values.\n4. He smokes 20 cigarette per day.\n5. His past medical history is remarkable for BPH and he is using Flomax for that.\n6. His family history is positive for HTN in his brother.\n7. His medication includes Duo-Neb inhaled q4 hr PRN, Vit D3 1000 units per day and Flomax for his PBH.\n8. He is an obese man who is acutely ill but oriented and conscious.\n9. The vital signs are as bellow:\nBP: 135/80\nRR: 25/min\nHR: 75 bpm\nBMI: 40\nO2sat: 90%\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: A Comparison Study of Two Respiratory Physical Therapy Methods and Standard Medical Treatment for Treating COPD Patients During Acute Exacerbation\nTarget diseases: Chronic Obstructive Pulmonary Disease, Chronic Bronchitis\nInterventions: respiratory physical therapy manual technique- Autogenic Drainage, respiratory physical therapy technique- IPV\nSummary: One of the main goals of the respiratory physical therapy is to help people who are suffering from accumulating of secretions in their airways and lungs.~Chronic Obstructive Pulmonary Disease (COPD) patients are often hospitalized with an Acute Exacerbation of their medical condition.~Those patients usually get only the standard medical care during the acute phase and don't get respiratory physical therapy treatment.~The study's main aim is to investigate if respiratory physical therapy treatment in addition to standard medical care during the acute phase, can improve the respiratory and medical condition and reduce hospitalization stay.~In order to do so we will compare three groups of COPD patients during acute exacerbation; two groups will get one out of two respiratory physical therapy techniques; manually or Intrapulmonary Percussive Ventilator (IPV) in addition to standard medical care and the third group will get standard medical care alone.\nInclusion criteria:\n 0. clinical diagnosis of Acute Exacerbation of COPD or Acute Exacerbation of Chronic Bronchitis\n1. Respiratory Rate>25\n2. PaCO2> 45 mmHg\n3. 7.35 < PH < 7.38\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "d3d53c2303f6190fdb2476063bd9dbf8f1599057f9821e31a459f3119d670fad",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT02140892",
+  "patient_id": "trec-202128",
+  "request_id": "trec-202128__NCT02140892__inc"
+}

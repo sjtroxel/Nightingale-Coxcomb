@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. This is a 78 year-old male with h/o BPH s/p multiple urological procedures, including s/p Suprapubic prostatectomy.\n1. He was noted to have low urine output and bladder scan showed 360cc residual.\n2. It was impossible for staff to pass a foley.\n3. Urology was consulted, performed a flexible cystoscopy in the ICU and found severe 2cm bulbar urethral stricture.\n4. They were able to pass small catheter through and left in place.\n5. The patient leaked around the catheter, the catheter eventually came out but he continued to have good urine output and post-void bladder scans were performed q4h to ensure he did not have high residual volume.\n6. Urology suggested that when patient is stable he will have to be taken to the OR to have the stricture surgically fixed.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Fetal Cystoscopy for Lower Urinary Tract Obstruction\nTarget diseases: Urethral Obstruction\nInterventions: Fetal Cystoscopy, Fetal vesicoamniotic shunt\nSummary: This is a pilot study to evaluate the safety, feasibility, and effectiveness of fetal cystoscopy as an experimental procedure in avoiding perinatal death and renal impairment and to compare to the investigators clinical experience with fetal vesicoamniotic shunting.\nExclusion criteria:\n 0. Fetal anomaly unrelated to LUTO\n1. Congenital cardiac anomaly\n2. Increased risk for preterm labor including short cervical length (<1.5 cm), history of incompetent cervix with or without cerclage, and previous preterm birth\n3. Placental abnormalities (previa, abruption, accreta) known at time of enrollment - A body-mass index ≥ 35\n4. Contraindications to surgery including previous hysterotomy in active uterine segment\n5. Technical limitations precluding fetoscopic surgery, such as uterine fibroids, fetal membrane separation, uterine anomalies incompatible with fetoscopy\n6. Maternal-fetal Rh isoimmunization, Kell sensitization or neonatal alloimmune thrombocytopenia affecting the current pregnancy\n7. Maternal HIV, Hepatitis-B, Hepatitis-C status positive because of the increased risk of transmission to the fetus during maternal-fetal surgery. If the patient's HIV or Hepatitis status is unknown, the patient must be tested and found to have negative results before enrollment\n8. Maternal medical condition that is a contraindication to surgery or anesthesia\n9. Patient does not have a support person (ie. Spouse, partner, mother) available to support the patient for the duration of the pregnancy at Texas Children's Hospital/Ronald McDonald House\n10. Patient does not have healthy insurance to cover routine clinical care at Texas Children's Hospital including prenatal care, prenatal ultrasound, amniocentesis, tocolysis, admission, delivery, and fetal vesico-amniotic shunting. The exception will be fetal cystoscopy which is considered an experimental procedure.\n11. Inability to comply with the travel and follow-up requirements of the trial\n12. Participation in another intervention study that influences maternal and fetal morbidity and mortality or participation in this trial in a previous pregnancy\n13. Patients declining invasive testing\n14. Family does not meet psychosocial criteria.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "048ea438c7af713727f16c4a9468037903a4620211a690652b3e256a93cb0134",
+  "criterion_count": 15,
+  "kind": "exclusion",
+  "nct_id": "NCT02446184",
+  "patient_id": "trec-202118",
+  "request_id": "trec-202118__NCT02446184__exc"
+}

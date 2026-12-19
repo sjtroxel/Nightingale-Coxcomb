@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1505786,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "61cb149d4e969225817f59c96399d5730bced7b85c28ea421af30e18c6e01d6b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 15.022631327999989,
+    "started_utc": "2026-12-18T23:15:09Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:15:24.419589319Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 352,
+    "eval_duration": 13178500000,
+    "load_duration": 1505786,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 16 years old, which meets the age requirement (12-20). However, the patient note states she was diagnosed with Hashimoto disease and does not mention any treatment with atypical antipsychotics. Since the note does not mention this specific medication and it is a critical inclusion factor, we assume the patient is not taking them.\",\n    [0, 5],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient has gained 5 kg in the past few weeks. However, the criterion requires weight gain of more than 10% than expected for age. The note provides absolute weight gain (5 kg) and current BMI (24), but does not provide the patient's expected weight or the percentage of weight gain relative to that expectation. Without the baseline expected weight, we cannot calculate if the 5 kg gain exceeds 10% of the expected weight.\",\n    [1],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires the patient to be overweight by more than 10% than expected for age and height. The patient's BMI is 24, which is generally considered normal weight (18.5-24.9) for adults, though adolescent BMI percentiles differ. The note does not provide the specific percentage of weight above expected for her age and height. A BMI of 24 does not automatically confirm being >10% overweight. There is no direct evidence to confirm this specific threshold is met.\",\n    [1],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 467,
+    "prompt_eval_count": 1337,
+    "prompt_eval_duration": 969658000,
+    "total_duration": 14275397816
+  },
+  "request_id": "trec-202166__NCT00845936__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 37-year-old woman who came to the clinic for a routine Pap smear.\n1. The test revealed stage 1B of cervical cancer.\n2. The patient tested positive for HPV 16.\n3. She has three sexual partners and   four children.\n4. She underwent tubal ligation.\n5. She smokes 30 packs/year and drinks alcohol frequently.\n6. She is otherwise healthy.\n7. She was offered a radical hysterectomy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Prime-boost Vaccine Study in Women With Low-grade Cervical HPV Lesions\nTarget diseases: HPV Infection, CIN1\nInterventions: ChAdOx1-HPV, MVA-HPV, Placebo\nSummary: A Phase 1b/2 multi-centre study evaluating the safety, efficacy and immunogenicity of prime-boost vaccines ChAdOx1-HPV and MVA-HPV in women with HPV related low grade cervical lesions.\nInclusion criteria:\n 0. Females aged ≥25 and ≤55 years of age at screening.\n1. Persistent hrHPV infection defined as a documented cervical infection with hrHPV type(s) in the 6 to 18 months prior to screening and confirmed at screening (participants in the main and expansion phases only). Participants in the lead-in phase are only required to have the screening result.\n2. Low- grade cervical lesion (CIN1 or HPV-related change only) confirmed by histology and/or cytology report within the 1 year prior to screening.\n3. Not pregnant or breast feeding and one of the following:\n4. Of non-childbearing potential (i.e. women who have had a hysterectomy or tubal ligation or are postmenopausal, as defined by no menses for at least 12 months and without an alternative medical cause)\n5. Of childbearing potential but agrees to practice highly effective contraception for 4 weeks prior to administration of the first dose of study vaccine and throughout the study until 8 weeks after administration of the second dose. Highly effective methods of contraception include one or more of the following:\n6. Male partner who is sterile (medically effective vasectomy) prior to the female participant's entry into the study and is the sole sexual partner for the female participant\n7. Hormonal (oral, intravaginal, transdermal, implantable or injectable). Progestogen-only hormonal contraceptives without inhibition of ovulation are not considered to be highly effective.\n8. An intrauterine hormone releasing system\n9. An intrauterine device\n10. Bilateral tubal occlusion\n11. Sexual abstinence, only if the participant refrains from heterosexual intercourse during the entire study period and it is the usual lifestyle of the participant\n12. Willing to abstain from sexual activity for 48 hours prior to all swabbing procedures\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "38355f6ee94e6f4cd286559e70b7d7306bc511557995f604c6b46d24d0bb1eaf",
+  "criterion_count": 13,
+  "kind": "inclusion",
+  "nct_id": "NCT04607850",
+  "patient_id": "trec-202131",
+  "request_id": "trec-202131__NCT04607850__inc"
+}

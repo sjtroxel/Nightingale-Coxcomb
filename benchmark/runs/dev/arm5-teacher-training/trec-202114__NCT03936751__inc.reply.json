@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1454996,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "358d75f120b0f4e904a13e00c0bacbbc0dfb1f339fe72126b9248ee5fc98df14",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 13.233392449998064,
+    "started_utc": "2026-12-18T21:55:55Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:56:08.218464381Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 310,
+    "eval_duration": 11878842000,
+    "load_duration": 1454996,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a history of CHF and presents with hypoxia, agitation, and altered mental status, which are consistent with acute cardiogenic pulmonary edema (ACPE). However, the inclusion criterion specifically requires 'Hypertensive' acute cardiogenic pulmonary edema. The patient note mentions dCHF and symptoms of fluid overload but does not provide any blood pressure readings or explicitly state that the patient is hypertensive during this acute episode. Since hypertension is a critical defining feature of this specific criterion and is not mentioned, we cannot assume it is present.\",\n    [0, 3, 7],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient note explicitly lists 'obstructive sleep apnea' in the Past Medical History (sentence 7) and mentions the patient is on BiPap (sentence 0, 6), which is a treatment for OSA. However, the inclusion criterion requires 'Moderate to Severe' OSA. The note confirms the diagnosis of OSA but does not provide the severity classification (e.g., Apnea-Hypopnea Index or AHI score) to determine if it is moderate or severe. While the use of BiPap suggests significant disease, it is not definitive proof of the specific 'moderate to severe' classification required without the AHI data.\",\n    [0, 6, 7],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 457,
+    "prompt_eval_count": 1095,
+    "prompt_eval_duration": 719654000,
+    "total_duration": 12829371559
+  },
+  "request_id": "trec-202114__NCT03936751__inc"
+}

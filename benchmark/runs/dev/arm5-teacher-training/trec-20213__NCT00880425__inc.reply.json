@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1591996,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d689f1daf2399d525381cd6692fafa783dfbfa50716bafebfe3b88007a9dfa43",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 7.699662365019321,
+    "started_utc": "2026-12-18T21:52:18Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:52:26.01215531Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 209,
+    "eval_duration": 6588691000,
+    "load_duration": 1591996,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to have a specific chronic headache diagnosis (Chronic Migraine, New Daily Persistent Headache, Chronic Tension type headache, or chronic post traumatic headache). The patient note describes an acute event: a sudden 'exploding' headache following a head injury (sentence 1, 2) diagnosed as intraventricular hemorrhage and AVM (sentence 3, 5). While the patient had a headache, the note describes an acute post-traumatic headache in the context of a hemorrhage, not a chronic daily headache condition. Furthermore, the note does not mention the patient being seen at the 'Jefferson Headache Center'. Since the patient's condition is acute and the specific chronic diagnoses are not mentioned, and assuming a good note would mention a chronic diagnosis if present, the patient does not meet the criterion.\",\n    [0, 1, 2, 3, 5],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 856,
+    "prompt_eval_duration": 538566000,
+    "total_duration": 7367601606
+  },
+  "request_id": "trec-20213__NCT00880425__inc"
+}

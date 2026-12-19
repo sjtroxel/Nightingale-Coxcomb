@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15 year old girl with the history of recurrent bilateral headache.\n1. The attacks come 2 times or more per week and each episode lasts around a day or a half.\n2. The pain is pulsating in quality and severe in intensity, causing trouble in her routine physical activity.\n3. The attacks are associated with nausea and photophobia.\n4. She recently noticed that that there are more attacks around her menstrual period.\n5. She is diagnosed with the migraine headache and is under treatment.\n6. She is a high-school student and living with her both parents.\n7. She is a book worm and spend her free time in a public library near her home.\n8. She is also interested in writing stories and has several short stories in English.\n9. She rarely does exercise.\n10. Her BMI is 21 with the BP of 100/60.\n11. There is nothing remarkable in her physical exam.\n12. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: A Study of Galcanezumab (LY2951742) in Participants 12 to 17 Years of Age With Chronic Migraine\nTarget diseases: Chronic Migraine\nInterventions: Galcanezumab, Placebo\nSummary: The main purpose of this study is to evaluate the efficacy and safety of galcanezumab for the preventive treatment of chronic migraine in participants 12 to 17 years of age. The primary objective is to demonstrate the superiority of galcanezumab versus placebo in the reduction of monthly migraine headache days across the 3-month double-blind treatment period.\nExclusion criteria:\n 0. Participants who are taking, or are expected to take, therapeutic antibodies during the course of the study (adalimumab, infliximab, trastuzumab, bevacizumab, etc.). Prior use of therapeutic antibodies is allowed if that use was more than 12 months prior to baseline, except for antibodies to CGRP or its receptor, which are not allowed at any time prior to study entry.\n1. Known hypersensitivity monoclonal antibodies or other therapeutic proteins, or to galcanezumab or its excipients.\n2. Current use or prior exposure to galcanezumab, another CGRP antibody, or CGRP receptor antibody, including those who have previously completed or withdrawn from this study or any other study investigating a CGRP antibody. Participant must also not have prior oral CGRP antagonist use within 30 days prior to baseline.\n3. History of IHS ICHD-3 diagnosis of new daily persistent headache, cluster headache or migraine subtypes including hemiplegic (sporadic or familial) migraine and migraine with brainstem aura (previously basilar-type migraine).\n4. History of significant head or neck injury within 6 months prior to screening; or traumatic head injury at any time that is associated with significant change in the quality or frequency of their headaches, including new onset of migraine following traumatic head injury.\n5. Participants with a known history of intracranial tumors or developmental malformations including Chiari malformations.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f950cff6775946bae1334da8b38f895bea7753ddeb4de3bfbd03b83a977afa45",
+  "criterion_count": 6,
+  "kind": "exclusion",
+  "nct_id": "NCT04616326",
+  "patient_id": "trec-202135",
+  "request_id": "trec-202135__NCT04616326__exc"
+}

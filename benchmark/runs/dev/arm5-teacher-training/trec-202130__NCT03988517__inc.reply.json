@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 882692,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2a05f176425adde1e224f6baca996216aa4803760d556396a344b3b31f9c0e3c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 10.393430778989568,
+    "started_utc": "2026-12-18T23:55:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:55:11.858122075Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 315,
+    "eval_duration": 8692877000,
+    "load_duration": 882692,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is diagnosed with Hashimoto's thyroiditis (sentence 5), which is a cause of primary hypothyroidism. Sentence 9 shows recent TSH is 2.35 mU/L (normal range), and sentence 7 indicates symptoms improved significantly after treatment, suggesting stability. However, the note does not explicitly state the duration of stability (last 6 months) or provide historical TSH values from the past 6 months to confirm stability over that specific timeframe. While the patient is on a stable dose and has normal recent labs, the explicit 6-month stability record is missing.\",\n    [5, 7, 9],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"Sentence 0 states the patient is a 33-year-old woman. This falls directly within the required age range of 18-70 years old.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note mentions the study context regarding Ramadan in the trial description, but the patient note itself (sentences 0-10) does not explicitly state the patient's religious affiliation or their specific plan to fast during Ramadan. Sentence 10 mentions compliance with the protocol, but does not confirm the intent to fast. Without explicit confirmation of the plan to fast, we cannot assume this criterion is met.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 929,
+    "prompt_eval_duration": 995892000,
+    "total_duration": 10026194205
+  },
+  "request_id": "trec-202130__NCT03988517__inc"
+}

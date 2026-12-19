@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1629415,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9b29dcdaf2bbdf7bb4f4a8f093deef0e4c80b0d61053b7d4a13bcbf31f7f0157",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 25.347029519994976,
+    "started_utc": "2026-12-19T01:00:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:00:38.895425393Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 618,
+    "eval_duration": 23485498000,
+    "load_duration": 1629415,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion 'Cholestasis during the past pregnancy' is not applicable as the patient is currently pregnant (32+6 weeks) and has not yet delivered; therefore, she cannot have a history of cholestasis in a 'past' pregnancy relative to the current state.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The criterion requires AST/ALT levels exceeding twice normal. Sentence 4 explicitly states that liver transaminase levels were normal. This directly contradicts the exclusion condition.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with a history or clinical manifestation of cardiovascular disease. Sentence 7 explicitly states no shortness of breath, cough, chest pain, orthopnea, or palpitations were observed. Sentence 10 states she has no specific past medical issues. There is no evidence of CVD.\",\n    [7, 10],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with a history of diabetes or use of anti-diabetic drugs before pregnancy. Sentence 10 states she has no specific past medical issues. Sentence 12 mentions no drug use (other than prenatal vitamins). There is no evidence of pre-existing diabetes.\",\n    [10, 12],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes significant metabolic, hematologic, pulmonary, cardiovascular, gastrointestinal, neurologic, immune, hepatic, renal, urologic disorders, or cancer. Sentence 4 shows normal hematocrit, platelets, and liver enzymes. Sentence 7 rules out pulmonary and cardiac symptoms. Sentence 8 rules out GI, renal, and urologic symptoms. Sentence 10 states no past medical issues. While she has preeclampsia symptoms (HTN, proteinuria), this is a pregnancy-specific condition, not a pre-existing significant disorder listed in the exclusion criteria context of 'history'.\",\n    [4, 7, 8, 10],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes regular use of medications for weight control, psychosis, and hormonal birth control. Sentence 10 states she only uses prenatal vitamins. Sentence 13 states she has not used any contraceptive methods for 2 years. There is no evidence of using the excluded medications.\",\n    [10, 13],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes current use of medication to treat diabetes. Sentence 10 states she only uses prenatal vitamins. Sentence 12 confirms no drug use. There is no evidence of current diabetes medication use.\",\n    [10, 12],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 1485,
+    "prompt_eval_duration": 1243163000,
+    "total_duration": 24917824817
+  },
+  "request_id": "trec-202142__NCT00849849__exc"
+}

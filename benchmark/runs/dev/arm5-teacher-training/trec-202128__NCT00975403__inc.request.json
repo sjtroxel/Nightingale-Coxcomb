@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 60-year-old Spanish man presenting with shortness of breath about a day before.\n1. The symptoms began acutely and progressively worsened.\n2. He is a known case of COPD since 2 years ago.\n3. The spirometry revealed post-bronchodilator FEV1/FVC = 60% of predicted values.\n4. He smokes 20 cigarette per day.\n5. His past medical history is remarkable for BPH and he is using Flomax for that.\n6. His family history is positive for HTN in his brother.\n7. His medication includes Duo-Neb inhaled q4 hr PRN, Vit D3 1000 units per day and Flomax for his PBH.\n8. He is an obese man who is acutely ill but oriented and conscious.\n9. The vital signs are as bellow:\nBP: 135/80\nRR: 25/min\nHR: 75 bpm\nBMI: 40\nO2sat: 90%\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Pathophysiological Mechanisms of Dyspnea and Activity-limitation in Mild Chronic Obstructive Pulmonary Disease (COPD)\nTarget diseases: Chronic Obstructive Pulmonary Disease\nInterventions: Dead space breathing, Room air breathing\nSummary: Chronic obstructive pulmonary disease (COPD) is a growing cause of death, disability and health care costs in Canada. Nevertheless, COPD remains largely under-diagnosed and under-treated, particularly in its early stages. Patients with mild COPD have variable respiratory symptoms and often go unrecognized by their caregivers. Recent studies indicate that even smokers with near normal breathing test results can have extensive small airway disease/dysfunction at rest, which becomes more pronounced during the stress of exercise thus leading to unpleasant breathing difficulty. This study seeks to better understand the nature and causes of breathing discomfort and activity limitation in a group of patients with mild COPD. The investigators will compare detailed tests of small airway function and conduct an evaluation of several key physiological parameters during the stress of exercise in patients with mild COPD and in healthy, age-matched, non-smoking control subjects. The investigators will also compare detailed physiological responses to exercise under conditions of chemical loading and mechanical unloading of the respiratory system in patients with mild COPD.~The proposed study will be the first to systematically test the hypothesis that pathophysiological abnormalities in ventilatory demand, pulmonary gas exchange, small airway function, dynamic ventilatory mechanics and respiratory muscle function contribute significantly to exertional dyspnea and activity-limitation in patients with mild COPD. This study will be the first to determine if these abnormalities can be manipulated.\nInclusion criteria:\n 0. Post-bronchodilator forced expiratory volume in 1 sec (FEV1) ≥ 80%predicted and a FEV1/forced vital capacity (FVC) ratio < 0.70;\n1. Clinically stable as defined by no changes in medication dosage or frequency of administration with no exacerbations or hospitalizations in the preceding 6 weeks;\n2. A cigarette smoking history ≥ 20 pack-yrs;\n3. Body mass index between 18.5 and 30 kg/m2;\n4. Able to perform all study procedures and provide informed consent.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "e92f5dd751e7dae346fc149ea3f43a05eb45f1d857c1a6d0fd9effc4956be1f8",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT00975403",
+  "patient_id": "trec-202128",
+  "request_id": "trec-202128__NCT00975403__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1475097,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9e9512d1c486cdccc5a3f6c7ef6d40d6f7c99f17fd8cee9b1c04696f3004a10f",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 9.830028755997773,
+    "started_utc": "2026-12-18T23:04:30Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:04:39.862573614Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 251,
+    "eval_duration": 8056393000,
+    "load_duration": 1475097,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presented with shortness of breath about a day before (within 24 hours) and is described as acutely ill with worsening symptoms, consistent with an acute exacerbation of COPD. Sentence 0 confirms the timeline, and sentence 1 confirms the acute worsening.\",\n    [0, 1],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is explicitly stated to be 60 years old in sentence 0, which is greater than the required age of 40.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"Sentence 3 states the spirometry revealed a post-bronchodilator FEV1/FVC of 60% (0.60), which is less than the required 0.70 threshold for confirmed COPD.\",\n    [3],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 10 explicitly states that the patient will provide informed consent and comply with the trial protocol.\",\n    [10],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 448,
+    "prompt_eval_count": 1018,
+    "prompt_eval_duration": 702798000,
+    "total_duration": 9283236208
+  },
+  "request_id": "trec-202128__NCT03286855__inc"
+}

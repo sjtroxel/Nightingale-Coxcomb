@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1626465,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "45990cc0c121af0025b0262cf2aebc82eb7d9e1adfa871306a3e2a923744fd92",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 8.129556368017802,
+    "started_utc": "2026-12-19T02:21:45Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:21:53.696091276Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 203,
+    "eval_duration": 6729162000,
+    "load_duration": 1626465,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 13 that the patient will provide informed consent, directly satisfying the requirement for written informed consent.\",\n    [13],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note confirms a diagnosis of acromegaly through clinical features (sentences 2, 5, 7), elevated IGF-1 and GH levels (sentence 8), and MRI findings of a macroadenoma (sentence 9). Additionally, sentence 10 states the patient is currently on treatment with octreotide LAR, which is a somatostatin analog similar to the study drug (Lanreotide/ATG), satisfying the condition of being diagnosed with acromegaly and already on treatment.\",\n    [2, 5, 7, 8, 9, 10],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 453,
+    "prompt_eval_count": 905,
+    "prompt_eval_duration": 532236999,
+    "total_duration": 7698236420
+  },
+  "request_id": "trec-202120__NCT01840449__inc"
+}

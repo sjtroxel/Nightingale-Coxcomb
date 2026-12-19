@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 39-year-old man came to the clinic with cough and shortness of breath that was not relieved by  his inhaler.\n1. He had these symptoms for 5 days during the past 2 weeks.\n2. He doubled his oral corticosteroids in the past week.\n3. He is a chef with a  history of asthma for 3 years, suffering from frequent cough, wheezing, and shortness of breath and chest tightness.\n4. The symptoms become more bothersome within 1-2 hours of starting work every day and worsen throughout the work week.\n5. His symptoms improve within 1-2 hours outside the workplace.\n6. Spirometry was performed revealing a forced expiratory volume in the first second (FEV1) of 63% of the predicted.\n7. His past medical history is significant for seasonal allergic rhinitis in the summer.\n8. He doesn't smoke or use illicit drugs.\n9. His family history is significant for asthma in his father and sister.\n10. He currently uses inhaled corticosteroid (ICS) and fluticasone 500 mcg/salmeterol 50 mcg, one puff twice daily.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Pilot of Zinc Acetate to Improve Chronic Cough\nTarget diseases: Cough\nInterventions: Zinc Acetate 50 Mg Oral Capsule, Placebo oral capsule\nSummary: The Pilot of Zinc Acetate to Improve Chronic Cough (ZICO) is a study of 36 patients with chronic refractory cough that will be used to (1) assess if zinc acetate (150 mg/day) will improve patient reported measures of cough, (2) to establish if treatment with zinc acetate is well tolerated, and (3) to determine if the trial logistics are feasible.\nInclusion criteria:\n 0. No upper or lower respiratory infection within 4 weeks\n1. Either\n2. Negative evaluation for:\n3. Asthma; no symptoms of disease or no evidence of asthma based on spirometry and/or methacholine challenge test\n4. GERD: no symptoms of acid reflux disease or negative potential of hydrogen (pH) probe\n5. Rhinosinusitis/upper airway cough\n6. Cough persists despite treatment for the following:\n7. Asthma -treated for at least 8 weeks with at least medium dose inhaled corticosteroids or with oral corticosteroids\n8. GERD - treated for at least 8 weeks with either a proton pump inhibitor (PPI) or H2 blocker\n9. Upper airway disease, postnasal drip or sinusitis - treated for at least 8 weeks with nasal steroids, antihistamines or both.\n10. Non-smoker; defined as\n11. no smoking of any substance (e.g., tobacco, e-cigarette, marijuana) in the past 6 months, and\n12. less than 20 pack-year smoking history\n13. Chest x-ray or CT scan in the past 12 months; negative for parenchymal lung diseases (such as interstitial lung disease, idiopathic pulmonary fibrosis, pneumonia, or TB) and negative for lung cancer\n14. Overall Cough Visual Analog Scale (Cough-VAS) score of 30 or higher\n15. Willing to halt use of zinc supplements or multivitamins containing zinc for the duration of the study\n16. Provide written informed consent\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "2cd9562ee398ecedafc47e4b7c3c23297620a643ad0289133217823054dc9652",
+  "criterion_count": 17,
+  "kind": "inclusion",
+  "nct_id": "NCT03135522",
+  "patient_id": "trec-202123",
+  "request_id": "trec-202123__NCT03135522__inc"
+}

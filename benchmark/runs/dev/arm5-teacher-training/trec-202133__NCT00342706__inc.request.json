@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 42-year-old healthy woman came to the clinic to have her flu shot in early October.\n1. She works in a rehab center and has no underlying disease.\n2. It's her first time getting the vaccine  this  year.\n3. She is married for 5 years and uses barrier methods of contraception.\n4. Her menstrual cycle is irregular.\n5. She does not smoke.\n6. She is not on any medications.\n7. She exercises regularly for 30 minutes a day at least 5 days a week.\n8. She has no history of allergies to any food or drugs.\n9. Her past surgical history is significant for tonsillectomy and she is otherwise healthy.\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Building Healthy Teen Relationships and Reproductive Practices to Increase Intervals Between Pregnancies\nTarget diseases: Teen Pregnancy\nInterventions: Community based intervention\nSummary: This study will determine the best ways to help teen mothers stay healthy and to increase the time between their pregnancies to at least 2 years. It is designed to encourage attitudes and behaviors that are generally thought to be related to longer intervals between pregnancies. Children of teen mothers generally receive less health care, have lower IQ scores and are more likely to enter foster care. They have less supportive home environments and higher rates of incarceration and teen childbearing.~African-American and Latino teenagers living in the Washington, D.C., metropolitan area who are pregnant with their first baby may be eligible for this study. Mothers or mother figures of the teens also are encouraged to participate. Candidates must be between 15 and 18 year of age and speak English.~Teen mothers enrolled in the study take a urine pregnancy test every 6 months during this 2-year study. They are randomly assigned to one of the following two groups:~Usual Care Group: Teens in this group are interviewed by telephone for about 1 hour every 6 months and for about 15 minutes at 3, 9, 15 and 21 months. The hour-long interview includes questions about the teen's feelings and behaviors, risks to her health and well being, and how she communicates with her boyfriend and family members. She is also asked about what she does to reach personal goals, what she thinks about sexual health, and what support she gets from her family, boyfriend, or others. The 15-minute interview is an update to check on the teen's health and pregnancy status and to verify contact information.~Intervention Group: Teens in this group are asked the same questions as those in the usual care group; however, they are involved in a project designed to encourage them to set goals of furthering their education and training and wait at least 2 years before becoming pregnant again. Teens in this group are counseled on learning to communicate and work out problems with their family and boyfriend and on how to keep from getting pregnant again soon. The participants meet for a 2-hour group session every 3 months at a local health center and are contacted frequently by a cell phone, which is provided to them at no cost. The phone sessions are about things that are important to the teens, such as problems in their relationships, health, sexually transmitted diseases, and preventing another pregnancy too soon. The conversations are private and take about 45 minutes.~Mothers (or...\nInclusion criteria:\n 0. The following criteria will determine eligibility for the study:\n1. African American and Latino primiparous pregnant or newly parenting (0-6 weeks);\n2. Age 15-18 years inclusive; and\n3. Teens who are 19 years old if they have not graduated from high school.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "524d7321a3432f14968b35d6cf6cc00a994e61b0a8ca6625d0379ef3d9514b5a",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT00342706",
+  "patient_id": "trec-202133",
+  "request_id": "trec-202133__NCT00342706__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1605666,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d0da0b8c2c7ebdfb13c18b22c477745cfbf8cc90976220ed59ed21f963675157",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.499954277998768,
+    "started_utc": "2026-12-19T01:09:09Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:09:23.388059372Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 391,
+    "eval_duration": 12803731000,
+    "load_duration": 1605666,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 11 that the diagnosis of Tinea pedis was confirmed by the observation of segmented fungal hyphae during a microscopic KOH wet mount examination. This directly satisfies the requirement for a microbiologically confirmed clinical diagnosis.\",\n    [11],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is identified as a male in sentence 0. The criterion specifically applies to females of childbearing potential. Therefore, this criterion is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"Sentence 2 describes localized scaling and maceration between the third and fourth toes (interdigital). Sentence 4 states the dorsum and sole were unaffected, meaning lesions are predominately interdigital and there is no mention of hyperkeratotic non-interdigital lesions. This meets the criterion.\",\n    [2, 4],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 11 explicitly confirms the presence of tinea pedis infection by the observation of segmented fungal hyphae during a microscopic KOH wet mount examination, which matches the criterion exactly.\",\n    [11],\n    \"included\"\n  ],\n  \"4\": [\n    \"The patient note mentions the diagnosis was confirmed via KOH wet mount (sentence 11), but there is no mention of a fungal culture being sent to a central laboratory or the identification of specific dermatophytes (Trichophyton rubrum, etc.). Since the note does not mention this specific procedure, and it is a distinct step from the KOH test, we assume it has not been performed or the results are not available in the note.\",\n    [],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 460,
+    "prompt_eval_count": 1116,
+    "prompt_eval_duration": 788255000,
+    "total_duration": 13848660004
+  },
+  "request_id": "trec-202148__NCT00835510__inc"
+}

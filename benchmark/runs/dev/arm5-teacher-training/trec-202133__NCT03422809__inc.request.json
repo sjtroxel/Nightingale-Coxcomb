@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 42-year-old healthy woman came to the clinic to have her flu shot in early October.\n1. She works in a rehab center and has no underlying disease.\n2. It's her first time getting the vaccine  this  year.\n3. She is married for 5 years and uses barrier methods of contraception.\n4. Her menstrual cycle is irregular.\n5. She does not smoke.\n6. She is not on any medications.\n7. She exercises regularly for 30 minutes a day at least 5 days a week.\n8. She has no history of allergies to any food or drugs.\n9. Her past surgical history is significant for tonsillectomy and she is otherwise healthy.\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Cyclic Variation in Micronutrient Concentrations and Plasma Volume\nTarget diseases: Plasma Volume, Micronutrients, Menstrual Cycle\nInterventions: \nSummary: The overall goal of this study is to examine the influence of the menstrual cycle on micronutrient concentrations and plasma volume in healthy, reproductive-age women with regular cycles. The investigators aim to quantify changes in micronutrient biomarker concentrations (zinc, copper, iron, and vitamin A) and plasma volume across the menstrual cycle in healthy women.\nInclusion criteria:\n 0. Female\n1. 18 to 44 years of age\n2. General good health (does not have a known, ongoing health condition/medical issue that requires regular monitoring by a doctor or regular visits to the hospital)\n3. BMI 18.5-24.9 kg/m2\n4. Regular menstrual cycle (26-35 days)\n5. Non-smoker\n6. Non-pregnant\n7. If pregnant before, ≥12 months since last pregnancy\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "d05cd2f3dfdbbfeee6a1da964736b9313c13e7078641076c0c52ea8c074c71b6",
+  "criterion_count": 8,
+  "kind": "inclusion",
+  "nct_id": "NCT03422809",
+  "patient_id": "trec-202133",
+  "request_id": "trec-202133__NCT03422809__inc"
+}

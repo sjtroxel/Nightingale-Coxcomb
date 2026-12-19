@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 64yo woman with multiple myeloma, s/p allogeneic transplant with recurrent disease and with systemic amyloidosis (involvement of lungs, tongue, bladder, heart), on hemodialysis for ESRD who represents for malaise, weakness, and generalized body aching x 2 days.\n1. She was admitted last week with hypercalcemia and treated with pamidronate 30mg, calcitonin, and dialysis.\n2. Patient was Initially treated with melphalan and prednisone, followed by VAD regimen, and autologous stem cell transplant.\n3. With relapse of her myeloma, she received thalidomide velcade and thalidomide, which were eventually also held due to worsening edema and kidney function.\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: High Dose Chemotherapy Using BeEAM for Autologous Transplant in Multiple Myeloma\nTarget diseases: Multiple Myeloma\nInterventions: BeEAM\nSummary: High-dose chemotherapy and autologous stem cell transplantation (ASCT) as part of the up-front treatment of patients with multiple myeloma has been associated with improved disease-free and overall survival in multiple large randomized controlled trials. Following 3-6 cycles of standard induction therapy with biologic agents, consolidation with high dose Melphalan and ASCT has become the standard-of-care approach for fit myeloma patients up to 70 years of age. Single-agent high-dose Melphalan (200mg/m2) is currently the standard-of-care preparative regimen prior to autologous transplant in Myeloma. Historical studies utilizing Busulfan- or Total Body Irradiation-based preparative regimens have yielded similar results to single-agent Melphalan with higher toxicity.\nExclusion criteria:\n 0. Poor cardiac function: left ventricular ejection fraction <40%\n1. Poor pulmonary function: FEV1, FVC, or DLCO <40% predicted\n2. Poor liver function: bilirubin >2.5 mg/dl (not due to hemolysis, Gilbert's or primary malignancy), AST/ALT > 3X ULN\n3. Poor renal function: Creatinine >2.0 mg/dl or creatinine clearance < 40 mL/min (calculated creatinine clearance is permitted)\n4. Ongoing or active systemic infection, active hepatitis B or C virus infection, or known human immunodeficiency virus (HIV) positive.\n5. Women of childbearing potential who currently are pregnant or who are not practicing adequate contraception\n6. Patients who have any debilitating medical or psychiatric illness which would preclude their giving informed consent or their receiving optimal treatment and follow-up.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f412107dff572343d4a1b46ce6d084046eb3c12c9c3ca7903d4c9c08993390db",
+  "criterion_count": 7,
+  "kind": "exclusion",
+  "nct_id": "NCT02416206",
+  "patient_id": "trec-202117",
+  "request_id": "trec-202117__NCT02416206__exc"
+}

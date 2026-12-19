@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1565786,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7548b4bad5c0b1a3717031818eadfcbe4d99992a070fb6b7d32b59d28c37cc55",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 43.67293137399247,
+    "started_utc": "2026-12-18T23:54:18Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:55:01.339221415Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1150,
+    "eval_duration": 41027500000,
+    "load_duration": 1565786,
+    "message": {
+      "content": "{\n  \"0\": \"The patient has a primary cardiac lymphoma. The note explicitly states that lumbar puncture and bone marrow biopsy were negative for involvement (Sentence 3), indicating no CNS involvement. Therefore, the patient does not meet this exclusion criterion.\", [3], \"not excluded\"},\n  \"1\": \"The patient's history includes knee surgery (Sentence 13) and a lumbar drain placement (Sentence 11), but the dates are not provided. There is no mention of any major surgery occurring within the 4 weeks prior to entry. Without specific dates, we cannot confirm if a major surgery occurred in the exclusion window, but given the lack of mention of recent major surgery in a detailed PMH, it is reasonable to assume no recent major surgery occurred.\", [11, 13], \"not excluded\"},\n  \"2\": \"The note does not mention the patient receiving any other concurrent cytotoxic, biologic, or investigational agents. The patient is presenting for a new diagnosis and treatment plan. No evidence suggests concurrent prohibited therapy.\", [], \"not excluded\"},\n  \"3\": \"There is no mention in the patient note of the patient receiving any investigational drugs within the last 14 days. The patient is being evaluated for a new trial.\", [], \"not excluded\"},\n  \"4\": \"The patient has a history of Burkitt's lymphoma (current diagnosis) and no other malignancies are mentioned. The note does not list any other active second malignancies. Therefore, the patient does not meet this exclusion criterion.\", [1, 2], \"not excluded\"},\n  \"5\": \"The patient has a history of seizures (Sentence 10) but there is no mention of current treatment with enzyme-inducing antiepileptic drugs like phenytoin, carbamazepine, or phenobarbital. No other enzyme inducers are listed.\", [10], \"not excluded\"},\n  \"6\": \"The patient note does not mention any history of radiation therapy. Therefore, it is assumed the patient has not received radiation to more than 25% of the bone marrow.\", [], \"not excluded\"},\n  \"7\": \"The patient note does not mention any history of allogeneic bone marrow or organ transplantation.\", [], \"not excluded\"},\n  \"8\": \"The patient has a history of knee surgery (Sentence 13) and lumbar drain placement (Sentence 11), but no mention of partial gastrectomy, small intestine surgery, or celiac disease. No GI disease interfering with absorption is noted.\", [11, 13], \"not excluded\"},\n  \"9\": \"The patient has a history of obesity and PCOS, but no mention of uncontrolled sleep apnea, severe COPD, or requirement for supplemental oxygen.\", [0, 8, 9], \"not excluded\"},\n  \"10\": \"The patient note does not mention a requirement for constant administration of proton pump inhibitors, H2 antagonists, or pancreatic enzymes.\", [], \"not excluded\"},\n  \"11\": \"The patient note does not list any drugs, juices, or herbs that strongly inhibit CYP3A4. The patient is not mentioned to be on such medications.\", [], \"not excluded\"},\n  \"12\": \"The patient has a history of viral encephalitis/meningitis (Sentence 10) and sinus infection, but there is no mention of a systemic infection requiring IV antibiotic therapy within the last 14 days. The current presentation is for lymphoma, not an active severe infection.\", [10], \"not excluded\"},\n  \"13\": \"The patient has a history of stroke and seizures (Sentence 10) and a cardiac mass (Sentence 4), but there is no mention of a myocardial infarction within 6 months, NYHA Class III/IV heart failure, uncontrolled angina, or severe arrhythmias. The cardiac mass is the primary issue, but no specific heart failure classification or recent MI is noted.\", [4, 10], \"not excluded\"},\n  \"14\": \"The patient is a 44-year-old female (Sentence 0). There is no mention of pregnancy or breastfeeding. While a pregnancy test is required for confirmation, the note does not state she is pregnant. Based on the available text, she is not excluded by this criterion.\", [0], \"not excluded\"},\n  \"15\": \"The patient has a complex medical history including stroke and seizures, but Sentence 14 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This suggests no serious medical or psychiatric illness is currently interfering with participation.\", [14], \"not excluded\"},\n  \"16\": \"The patient has a history of stroke and seizures, but Sentence 14 indicates compliance and no practical issues. There is no mention of uncontrolled diabetes, malabsorption, or resection of the pancreas/upper small bowel. The patient appears appropriate for enrollment based on the provided text.\", [10, 14], \"not excluded\"},\n  \"17\": \"Sentence 14 states the patient will comply with the trial protocol. There is no mention of an inability to swallow oral medication.\", [14], \"not excluded\"},\n  \"18\": \"The patient note does not mention the administration of myeloid growth factors or platelet transfusions within the last 14 days.\", [], \"not excluded\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 482,
+    "prompt_eval_count": 2064,
+    "prompt_eval_duration": 1444476000,
+    "total_duration": 42829213216
+  },
+  "request_id": "trec-20214__NCT02700022__exc"
+}

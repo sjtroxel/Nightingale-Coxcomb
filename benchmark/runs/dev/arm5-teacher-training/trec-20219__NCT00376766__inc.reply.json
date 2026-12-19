@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1073700,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3543f62bc4c2eaaa4e9dbc9fa9b40b52f57612931bac3c4d01df9fe8abd5dd89",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 17.093880917003844,
+    "started_utc": "2026-12-19T01:23:58Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:24:15.080336761Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 558,
+    "eval_duration": 15635864000,
+    "load_duration": 1073700,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 41-year-old man (Sentence 0), which falls within the required age range of 18 to 65.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient has a history of epilepsy with focal onset and secondary generalization (Sentence 1), which aligns with partial seizures. However, the note does not explicitly state that the epilepsy is 'drug-resistant' (typically defined as failure of two adequate anti-seizure medications). While the patient had seizures after tapering off Dilantin, this does not confirm drug resistance by standard definitions. There is insufficient evidence to confirm the 'drug resistant' status.\",\n    [1, 6],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient first developed seizures at age 13 (Sentence 2) and is currently 41 years old (Sentence 0). This means the epilepsy has been diagnosed for 28 years, which is well over the required 2 years.\",\n    [0, 2],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient was recently tapered off Dilantin (Sentence 6), indicating a change in treatment within the month before the current event. The criterion requires no change of treatment in the month before enrolment. Therefore, the patient does not meet this criterion.\",\n    [6],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The patient presented with facial twitching and generalized shaking requiring intervention (Sentence 0), and the context implies a recent cluster of seizures leading to hospitalization. However, the note does not explicitly state the exact onset time of the cluster seizure relative to the enrolment time (e.g., 'within 24 hours'). While the presentation suggests recent activity, the specific 24-hour window constraint is not explicitly documented in the text.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The patient is a 41-year-old man (Sentence 0). The criterion regarding effective contraception is specific to women and is therefore not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"The patient note contains no information regarding the patient's nationality, residence, or affiliation with the French social security system. As this is a specific administrative requirement not mentioned in the clinical history, there is no evidence to support eligibility.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 444,
+    "prompt_eval_count": 986,
+    "prompt_eval_duration": 724364000,
+    "total_duration": 16709937571
+  },
+  "request_id": "trec-20219__NCT00376766__inc"
+}

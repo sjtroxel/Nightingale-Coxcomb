@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 63-year-old man presenting to the Emergency Department with a history of acute urinary retention in the past 2 days.\n1. Abdominopelvic CT scan revealed a large prostate and a bladder filled with urine.\n2. He is a candidate for urethral catheterization and TURP.\n3. Further evaluation revealed:\nPost-void residual: 71 mL\nProstate volume (TRUS): 63 mL\nProstate-specific antigen (PSA) level: 3.5 ng/mL\nHis recent blood chemistry (3 days ago) was normal: \nHgb: 13.6 g/dl\nWBC: 133000 /mm3\nPlt: 370000 /ml\nPT: 12 second\nPTT: 34 second\nINR: 0.9\nCreatinine: 0.5 mg/dl\nBUN: 10 mg/dl\nU/A:\nColor: yellow\nAppearance: cloudy\nPH: 5.3\nSpecific gravity: 1.010\nGlc: 100\nNitrite: negative\nKetone: none\nLeukocyte esterase: negative\nRBC: negative\nWBC: 2 WBCs/hpf\nU/C: negative\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: TURP; Complications and Outpatient Care\nTarget diseases: Benign Prostatic Hyperplasia\nInterventions: transurethral resection of the prostate\nSummary: This study aims to investigate the impact of transurethral prostate resection in regard to complications. These are direct surgical complications, such as bleeding, infection and readmissions, as well as the long term complications as incontinence and impotence. Also, the study aims to investigate if selected cases of patients could be performed as outpatient surgery, thereby reducing cost.\nInclusion criteria:\n 0. Planned for transurethral resection of the prostate (TUR P)\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f69047472355c05c249219b482520ec218c279ae06d24b76f8061723a3564fa8",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT03959917",
+  "patient_id": "trec-202160",
+  "request_id": "trec-202160__NCT03959917__inc"
+}

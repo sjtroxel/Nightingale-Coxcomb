@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1356748,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0faff03a1d4271a39bc883aaf6588ceb99b6051d0ac611b2e65fb9c3490530c0",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 15.864684872998623,
+    "started_utc": "2026-12-18T23:15:27Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:15:42.674714712Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 530,
+    "eval_duration": 14592777000,
+    "load_duration": 1356748,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 0 that the patient is a 'pregnant woman' at 24 weeks gestation. This directly meets the exclusion criterion of being pregnant.\",\n    [0],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes symptoms of a urinary tract infection and pyelonephritis but contains no mention of a history of pelvic radiation. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient reports severe flank pain (sentence 2) and tenderness (sentence 4), which are acute symptoms of pyelonephritis. There is no mention of chronic pelvic pain. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient complains of urgency and frequency (sentence 1), but there is no mention of urinary retention (inability to void). Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention any history or physical findings related to pelvic organ prolapse. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"Sentence 5 explicitly states the patient has 'no history of recurrent UTI prior to her pregnancy'. This directly contradicts the criterion of having recurrent UTI (2 in 6 months).\",\n    [5],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note mentions no underlying disease (sentence 5) and does not list any conditions or medications associated with immunosuppression. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention any neurologic disorders. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note describes the onset of symptoms and current status but does not mention any antibiotic usage in the past 4 weeks. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 404,
+    "prompt_eval_count": 965,
+    "prompt_eval_duration": 651441000,
+    "total_duration": 15432059074
+  },
+  "request_id": "trec-202151__NCT03080389__exc"
+}

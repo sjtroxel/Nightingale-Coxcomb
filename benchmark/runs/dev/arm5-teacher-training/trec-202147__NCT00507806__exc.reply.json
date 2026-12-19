@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 916231,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "065358fe420780b435385f8b3303eff800b510706802cb2884484ac63af14152",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 17.13677628702135,
+    "started_utc": "2026-12-19T01:53:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:53:18.835824012Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 539,
+    "eval_duration": 15774254000,
+    "load_duration": 916231,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the presence of a right-to-left cardiac shunt. The patient note mentions a CT angiogram of the head and neck with no acute intracranial findings (Sentence 9) and denies symptoms like dyspnea or palpitations (Sentence 1), but it does not explicitly mention an echocardiogram or specific evaluation for cardiac shunts. However, in the context of stroke workup, if a significant shunt were present and relevant to the acute event, it would likely be noted or investigated. Since the note does not mention a shunt and the CT angiogram (which visualizes major vessels) was negative for acute findings, and assuming a standard stroke workup would have identified a major shunt if present, we infer the patient does not have this condition. Thus, the criterion is not met.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with uncontrolled hypertension. The patient has a history of hypertension (Sentence 2) and is on medication (HTCZ in Sentence 5). Crucially, Sentence 6 states that 'His vital signs were stable in the primary evaluation.' Stable vital signs in a clinical setting typically imply that blood pressure is within an acceptable range and not uncontrolled at the time of assessment. Therefore, the patient does not meet the exclusion criterion of having uncontrolled hypertension.\",\n    [2, 5, 6],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with absent temporal windows, which is a prerequisite for Transcranial Doppler (TCD) ultrasound. The patient note describes the administration of t-PA and the plan for the trial (Sentence 10, 13) but does not contain any information regarding a TCD screening or the status of the patient's temporal windows. While the trial involves TCD, the note does not confirm whether the windows are patent or absent. However, the prompt instruction suggests assuming a fact is not true if not mentioned in a medically important context. If the temporal windows were absent, the patient would likely be ineligible for a TCD-based trial immediately, and this might be noted as a contraindication or reason for exclusion in the note. Since the note states the patient 'will comply with the trial protocol without any practical issues' (Sentence 13), it implies no such anatomical barriers exist. Therefore, we infer the windows are present.\",\n    [13],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 1009,
+    "prompt_eval_duration": 787054000,
+    "total_duration": 16762857414
+  },
+  "request_id": "trec-202147__NCT00507806__exc"
+}

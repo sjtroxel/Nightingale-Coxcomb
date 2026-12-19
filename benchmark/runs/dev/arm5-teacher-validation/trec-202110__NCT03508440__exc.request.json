@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Pt is a 22yo F otherwise healthy with a 5 yr history of the systemic mastocytosis, with flares normally 3/year, presenting with flushing and tachycardia concerning for another flare.\n1. This is patient's 3rd flare in 2 months, while still on steroid taper which is new for her.\n2. She responded well to 125 mg IV steroids q 8 hrs and IV diphenydramine in addition to her continuing home regimen.\n3. CBC was at her baseline, w/normal differential.\n4. Serum tryptase revealed a high value at 84.\n5. The patient failed aspirin challenge due to adverse reaction.\n6. She was stabilized on IV steroids and IV benadryl and transferred back to the medical floor.\n7. She continued on her home histamine receptor blockers and was transitioned from IV to PO steroids and benadryl and observed overnight and was discharged on her home meds, prednisone taper, GI prophylaxis with PPI, Calcium and vitamin D, and SS bactrim for PCP.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Intratympanic Steroid for Bell's Palsy\nTarget diseases: Bell's Palsy, Facial Nerve Paresis\nInterventions: Intratympanic injection, Prednisone\nSummary: Facial nerve paralysis is due to inflammation around the facial nerve. Current treatment for facial nerve paralysis is a 10 day course of oral steroids (which will reduce the inflammation), with electrodiagnostic testing. There have been limited studies on the use of intratympanic steroid injection, in addition to oral steroid, in the recovery of facial nerve paralysis. There are indications that the use of intratympanic injections, in addition to the oral steroids, will speed up the recovery rate of the facial nerve paralysis, as well as improve the complete recovery of the facial nerve paralysis. This study will randomize patients with facial nerve paralysis into two groups: 1) oral steroid only and 2) oral steroid plus a 3 intratympanic steroid injections spaced out over three weeks. There are a subset of patients that are unable to take oral steroids for medical reasons (such as diabetes); these patients will be placed into a third group and only receive 3 intratympanic steroid injections space out over three weeks. Subjects that are to receive the intratympanic injection will receive pre- and post-hearing exams as part of their standard of care. Patients will be evaluated via videorecording by two blinded investigators as well as in person evaluations by the unblinded treating physician.~Subjects will be followed until complete facial nerve paralysis recovery or one year post-treatment, whichever comes first.\nExclusion criteria:\n 0. Another cause of facial nerve paralysis that is not idiopathic\n1. Otologic disease including otitis media, temporal bone fracture, a previous history of facial nerve palsy in either side, history of otologic surgery, and suspected Ramsay Hunt syndrome.\n2. Systemic disease including history of tuberculosis, history of head and neck cancer, other neurological disorders, recent use of ototoxic medications, liver or renal dysfunction, and other illnesses that would contraindicate the use of high-dose steroid therapy.\n3. Pregnancy\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "0282f638702573eed239612d7c5e909d2efa3772061eca85f0231dcb20ed3928",
+  "criterion_count": 4,
+  "kind": "exclusion",
+  "nct_id": "NCT03508440",
+  "patient_id": "trec-202110",
+  "request_id": "trec-202110__NCT03508440__exc"
+}

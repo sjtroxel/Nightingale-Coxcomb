@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 3-day-old Asian female infant presents with jaundice that started a day ago.\n1. She was born at 38w3d of gestation, after an uncomplicated pregnancy.\n2. The family history is unremarkable.\n3. The baby is breastfed.\n4. Vital signs are reported as: axillary temperature: 36.3°C, heart rate: 154 beats/min, respiratory rate: 37 breaths/min, and blood pressure: 65/33 mm Hg.\n5. Her weight is 3.2 kg, length is 53 cm, and head circumference 36 cm.\n6. Her sclera are yellow and her body is icteric.\n7. No murmurs or any other abnormalities are  detected in the heart and lung auscultation.\n8. Her liver and spleen are normal on palpation.\n9. Laboratory results are as follows: \nSerum total bilirubin: 21.02 mg/dL\nDirect bilirubin of 2.04 mg/dL\nAST: 37 U/L\nALT: 20 U/L\nGGT: 745 U/L\nAlkaline phosphatase: 531 U/L\nCreatinine: 0.3 mg/dL\nUrea: 29 mg/dL\nNa: 147 mEq/L\nK: 4.5 mEq/L\nCRP: 3 mg/L\nComplete blood cell count within the normal range.\n10. She is diagnosed with uncomplicated neonatal jaundice that may require phototherapy.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Observational Follow-up of Participants From Clinical Trial 64,185-202 (NCT00850993)\nTarget diseases: Jaundice, Neonatal Hyperbilirubinemia\nInterventions: Stannsoporfin, Placebo Control, Phototherapy (as needed)\nSummary: Observational follow-up of participants from earlier interventional trial 64,185-202 (NCT00850993).~No interventions were administered during this follow-up study.\nExclusion criteria:\n 0. Participants were excluded by the investigator for medical reasons or by parents/guardians withdrawing consent\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "ead39400a1c5473542cc36a2eb7d4e0367fc90759c27e456279f509e06b77413",
+  "criterion_count": 1,
+  "kind": "exclusion",
+  "nct_id": "NCT02033096",
+  "patient_id": "trec-202139",
+  "request_id": "trec-202139__NCT02033096__exc"
+}

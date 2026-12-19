@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 60 year old man complaining of frequent headaches, generalized bone pain and difficulty  chewing that started 6 years ago and is  worsening.\n1. Examination shows bilateral swellings around the molars.\n2. The swellings have increased since his last examination.\n3. Several extraoral lesions are detected in the head and face.\n4. The swellings are non-tender and attached to the underlying bone.\n5. Further evaluation shows increased uptake of radioactive substance as well as an increase in urinary pyridinoline.\n6. His serum alkaline phosphatase is 300 IU/L (the normal range is 44- 147 IU/L).\n7. His family history is only significant for hypertension in his mother and DM type 2 in his father.\n8. The diagnosis of Paget's Disease of Bone was confirmed and  Bisphosphonate will be started as first-line therapy.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: The Efficacy of Denosumab in Active Crohn's Disease\nTarget diseases: Crohn Disease\nInterventions: Denosumab\nSummary: Denosumab, a fully human monoclonal antibody to RANKL was approved for the treatment of postmenopausal osteoporosis in June 2010. It is administered subcutaneously once every 6 months and is highly effective in reducing the risk of vertebral, non-vertebral, and hip fracture risk. There are 3 main concepts underpinning the rationale for using Denosumab to treat CD.~CD is associated with an increased risk for osteoporosis and the biology of osteoporosis and T cell mediated inflammation, thought to be integral in CD, involve the RANKL paradigm~Animal models of bone loss and colitis treated with RANKL inhibitors improve both bone mass and colitis. A dinitrofluorobenzene sulfonic acid (DNBS) model of colitis in our lab showed significant improvement with Denosumab treatment compared to vehicle (saline) treatment.~CD is associated with an increase in mutations at the locus that encodes for RANKL The investigators are conducting an open label pilot study of single dose Denosumab 120 mg s.c. to patients with active Crohn's disease, with assessment of clinical response and remission at 12 weeks.\nInclusion criteria:\n 0. Subject has provided informed consent.\n1. Male or female subjects, 18 to 80 years of age, inclusive.\n2. Prior diagnosis of CD confirmed by endoscopy or imaging for > 3 months prior to enrollment with active disease, defined as a Crohn's Disease Activity Index (CDAI) score >220 to <450 and at least one of either: fecal calprotectin >250 ug/g feces, or CRP >8 mg/L.\n3. Patients will have evidence of ileocolonic, colonic, or ileal disease that is visualized either endoscopically or on MRI within the prior 6 months.\n4. Patients must carry at least one G allele at rs2062305.\n5. Patients will be eligible for the study if they are receiving any of the following:\n6. mesalamine for >8 weeks with the dose remaining stable for 4 weeks prior to screening;\n7. a maximum of 20 mg of prednisone per day (or steroid equivalent), with the dose remaining stable for 2 weeks prior to screening. Steroids must be held stable for the first 4 weeks of the study and then must be tapered by 5 mg per week, to be discontinued entirely by week 8;\n8. 6-mercaptopurine, methotrexate or azathioprine for ≥3 months, with the dose remaining stable for 8 weeks prior to screening;\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "29ae3ebdfc5063a9a2e915e0a81ad39591fc6dfe72f9e1af6bf6e6befba7eabc",
+  "criterion_count": 9,
+  "kind": "inclusion",
+  "nct_id": "NCT02321280",
+  "patient_id": "trec-202140",
+  "request_id": "trec-202140__NCT02321280__inc"
+}

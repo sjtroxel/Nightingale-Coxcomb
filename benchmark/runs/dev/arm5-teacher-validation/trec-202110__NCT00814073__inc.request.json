@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Pt is a 22yo F otherwise healthy with a 5 yr history of the systemic mastocytosis, with flares normally 3/year, presenting with flushing and tachycardia concerning for another flare.\n1. This is patient's 3rd flare in 2 months, while still on steroid taper which is new for her.\n2. She responded well to 125 mg IV steroids q 8 hrs and IV diphenydramine in addition to her continuing home regimen.\n3. CBC was at her baseline, w/normal differential.\n4. Serum tryptase revealed a high value at 84.\n5. The patient failed aspirin challenge due to adverse reaction.\n6. She was stabilized on IV steroids and IV benadryl and transferred back to the medical floor.\n7. She continued on her home histamine receptor blockers and was transitioned from IV to PO steroids and benadryl and observed overnight and was discharged on her home meds, prednisone taper, GI prophylaxis with PPI, Calcium and vitamin D, and SS bactrim for PCP.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Masitinib in Severe Indolent or Smoldering Systemic Mastocytosis\nTarget diseases: Indolent Systemic Mastocytosis\nInterventions: Masitinib, Placebo, Best Supportive Care\nSummary: The objective of this study is to compare the safety and efficacy of masitinib (AB1010) to placebo in patients with mastocytosis with handicap.\nInclusion criteria:\n 0. Patient with one of the following documented mastocytosis as per WHO classification: Smouldering Systemic Mastocytosis, Severe Indolent Mastocytosis\n1. Patient with documented mastocytosis and evaluable disease based upon histological criteria: typical infiltrates of mast cells in a multifocal or diffuse pattern in skin and/or bone marrow biopsy\n2. Patient with documented treatment failure of his/her handicap(s) with at least one of the following therapy used at optimized dose: Anti H1, Anti H2, Proton pump inhibitor, Osteoclast inhibitor, Cromoglycate Sodium, Antileukotriene\n3. Handicapped status defined as at least two of the following handicaps, including at least one among pruritus, flushes, depression and fatigue: pruritus score ≥ 9, number of flushes per week ≥ 8, Hamilton rating scale for depression (HAMD-17) score ≥ 19, number of stools per day ≥ 4, number of mictions per day ≥ 8, Fatigue Impact Scale total score (asthenia) ≥ 75\n4. Patients with OPA ≥ 2 (moderate to intolerable general handicap)\n5. ECOG ≤ 2\n6. Patient with adequate organ function\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "4b07adf9efeeefdd69870c0962dfc60e2cbfbf2451f94a1522e9d06342740407",
+  "criterion_count": 7,
+  "kind": "inclusion",
+  "nct_id": "NCT00814073",
+  "patient_id": "trec-202110",
+  "request_id": "trec-202110__NCT00814073__inc"
+}

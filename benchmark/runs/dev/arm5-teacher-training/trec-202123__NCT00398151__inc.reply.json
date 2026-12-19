@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2332759,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "285c829a91d0a5b6fbfb193379cfc819580d9a66e958288ee35523c248a0c45a",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.514351911988342,
+    "started_utc": "2026-12-19T00:16:23Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:16:37.337030233Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 376,
+    "eval_duration": 13049984000,
+    "load_duration": 2332759,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires symptoms of allergic rhinitis (sneezing, rhinorrhea, obstruction, itchiness). The patient note mentions a history of seasonal allergic rhinitis (sentence 7) but does not explicitly state that the patient is currently experiencing these specific symptoms. Since the trial evaluates markers after initiating therapy, current symptoms are likely required. However, the note does not confirm current symptoms, only a history. Assuming a good note would mention current active symptoms if they were present for recruitment, the absence suggests they may not be currently active or documented.\",\n    [7],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to be an outpatient aged 20 or older. The patient note states the patient is a 39-year-old man (sentence 0) who came to the clinic (sentence 0), implying outpatient status. The age 39 is greater than 20.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires a history of asthma symptoms (cough, wheezing, shortness of breath) AND a positive methacholine bronchoprovocation test. The patient note confirms the history of asthma symptoms (sentence 3). However, there is no mention of a methacholine bronchoprovocation test being performed or its result. Spirometry was performed (sentence 6), but this is a different test. Since a positive methacholine test is a specific diagnostic requirement not mentioned, and such a critical test result would be documented if positive, we assume it was not performed or was negative.\",\n    [3, 6],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 990,
+    "prompt_eval_duration": 940007000,
+    "total_duration": 14150402516
+  },
+  "request_id": "trec-202123__NCT00398151__inc"
+}

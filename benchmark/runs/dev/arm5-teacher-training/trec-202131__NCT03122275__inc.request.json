@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 37-year-old woman who came to the clinic for a routine Pap smear.\n1. The test revealed stage 1B of cervical cancer.\n2. The patient tested positive for HPV 16.\n3. She has three sexual partners and   four children.\n4. She underwent tubal ligation.\n5. She smokes 30 packs/year and drinks alcohol frequently.\n6. She is otherwise healthy.\n7. She was offered a radical hysterectomy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Stepwise Strategy to Improve CANcer Screening Adherence: Cervical Cancer\nTarget diseases: Mass Screening, Early Detection of Cancer, Uterine Cervical Neoplasm, Text Message, Reminder Systems\nInterventions: Customized text message invitation ( Step 1a), Customized automatic phone call invitation (Step 1b), Secretary phone call (Step 2), Health professional face-to-face appointment (Step 3), Written Letter\nSummary: This study aims to assess the effectiveness of a stepwise approach, with increasing complexity and cost, to improve adherence to organized cervical cancer screening: step 1a - customized text message invitation; step 1b - customized automatic phone call invitation; step 2 - secretary phone call; step 3 - health professionals face-to-face appointment.~A population-based randomized controlled trial will be implemented in Portuguese urban and rural areas. Women eligible for cervical cancer screening will be randomized (1:1) to intervention and control. In the intervention group, women will be invited for screening through text messages, automatic phone calls, manual phone calls and health professional appointments, to be applied sequentially to participants remaining non-adherent after each step. Control will be the standard of care (invitation by written letter).~As primary objectives, we intend to test the superiority of interventions based on step 1 (1a+1b) and multistage interventions based on steps 1 and 2 and steps 1 to 3, based on intention-to-treat analyses.\nInclusion criteria:\n 0. Women aged between 25 and 49 years\n1. Medical registration at any of the primary health care units selected for this study\n2. Eligible for cervical cancer screening*\n3. *Defined as all women aged between 25 and 60 years old who do not verify any of the following criteria: hysterectomized, active cervical cancer disease, currently undergoing cervical cancer treatment or did not start sexual activity.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "e07f9020ce33d8484d7aaf1401aa13f7d1e472a80a2b47310b56d579b709f91d",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT03122275",
+  "patient_id": "trec-202131",
+  "request_id": "trec-202131__NCT03122275__inc"
+}

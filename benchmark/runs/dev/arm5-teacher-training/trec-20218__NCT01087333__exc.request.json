@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. This is a 57-year-old gentleman with CLL and large cell transformation.\n1. He presented with his disease back in [**10/2119**] with an elevated white count and LDH.\n2. He was without any splenomegaly or any cytopenias at that time.\n3. He did have some bulky lymphadenopathy.\n4. He then completed four cycles of FCR therapy, which he completed back in 09/[**2119**].\n5. He had an excellent response to therapy and was monitored off treatment for approximately two years.\n6. He then presented in [**7-/2122**] with a rising white count, approximately 50% lymphocytes, and a mildly elevated LDH.\n7. He also had some mild worsening palpable lymphadenopathy.\n8. He then received four cycles of PCR, but did not have much in the way of response and his treatment regimen was switched to R-CVP of which he received two cycles.\n9. He did again not have a significant response, though continued to have an excellent performance status, and he was ultimately switched to Campath therapy.\n10. He did have resolution of his lymphocytosis, and his white count has come down nicely, but did not have much in the way of response in terms of reducing his bulky lymphadenopathy.\n11. He then eventually had developed an enlarging left cervical node which was biopsied and was found to have Richter's transformation.\n12. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Collection of Human Samples to Study Hairy Cell and Other Leukemias, and to Develop Recombinant Immunotoxins for Cancer Treatment\nTarget diseases: Hairy Cell Leukemia (HCL), Chronic Lymphocytic Leukemia (CLL), Non-Hodgkins Lymphoma (NHL), Cutaneous T Cell Lymphoma (CTCL), Adult T Cell Lymphoma (ATL)\nInterventions: \nSummary: Background:~- Researchers who are studying hairy cell leukemia, and how the disease compares with other disorders, are interested in obtaining additional samples from leukemia patients and healthy volunteers. The investigators are particularly interested in samples from individuals who have diseases that can be treated with a new type of drug called immunotoxin, in which an antibody carrying a toxin binds to a cancer cell and allows the toxin to kill the cell.~Objectives:~- To collect a variety of clinical samples, including blood, urine, lymph samples, and other tissues, in order to study the samples and develop new treatments for leukemia.~Eligibility:~- Individuals 18 years of age and older who have been diagnosed with leukemia or other kinds of blood and lymphatic system cancers, or who are healthy volunteers.~Design:~Individuals who have leukemia will be asked to provide blood, bone marrow, urine, and tumor tissue samples as requested by the researchers. Healthy volunteers will provide only blood and urine samples.~No treatment will be given as part of this protocol.\nExclusion criteria:\n 0. All participants\n1. -Known pregnancy at enrollment. NOTE: A pregnancy test will be required in individuals on study prior to any procedure done for research purposes that is greater than minimal risk.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "d1153fd06f43af287b9c21ecd702447ca71880196d16ca1a110f34599d553c84",
+  "criterion_count": 2,
+  "kind": "exclusion",
+  "nct_id": "NCT01087333",
+  "patient_id": "trec-20218",
+  "request_id": "trec-20218__NCT01087333__exc"
+}

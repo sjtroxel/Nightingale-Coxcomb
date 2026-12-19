@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 42 year-old postmenopausal woman who had a screening sonogram which revealed an abnormality in the right breast.\n1. She had no palpable masses on breast exam.\n2. Core biopsy was done and revealed a 1.8 cm infiltrating ductal breast carcinoma in the left upper outer quadrant.\n3. Lumpectomy was done and the surgical margins were clear.\n4. The tumor was HER2-positive and ER/PR negative.\n5. Axillary sampling revealed 1 positive lymph node out of 12 sampled.\n6. CXR was unremarkable.\n7. She is using “well women” multivitamins daily and no other medication.\n8. She smokes frequently and consumes alcohol occasionally.\n9. She is in a relation with only one partner and has a history of 3 pregnancies and live births.\n10. She breastfed all three children.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Partial Breast Irradiation (PBI) for Selected Patients With Early Breast Cancer\nTarget diseases: Breast Neoplasms\nInterventions: Partial Breast Irradiation (PBI)\nSummary: This study investigates the feasibility and safety of delivering radiation therapy only to part of the breast, (the tumor bed and selected areas) rather than the whole breast, for patients with early stage breast cancer.\nInclusion criteria:\n 0. Histologic Documentation:\n1. Patients will have histologically confirmed Unicentric Stage I (T1 N0 M0) invasive ductal breast cancer.\n2. Histologically negative tumor margin 2 mm or more from any inked edges, or no tumor in a re-excision specimen or final shaved specimen.\n3. Tubular, mucinous and medullary variant histologies of infiltrating ductal carcinoma are permitted.\n4. Low-grade DCIS (I and II) of 2 cm or less with histologically negative margins of at least 2 mm margins (or a negative re-excision) are permitted.\n5. Women age 70 years or older with T1 invasive ductal carcinoma which are estrogen-receptor positive (ER+) with clinically negative axillary nodes who do not undergo surgical lymph node evaluation are also eligible if patient will take hormonal therapy.\n6. Patients with T1N0 (i+) tumors on sentinel lymph node mapping or dissection (i.e. is tumor deposit is 0.2mm or less, regardless of whether the deposit is detected by IHC or H&E staining) will also be eligible, provided that completion axillary dissection has been performed to confirm N0 status.\n7. In the case where invasive cancer is present, the invasive cancer's pathology will be used regardless if DCIS is also present.\n8. Prior Treatment: Patient may have been treated with adjuvant chemotherapy. Patients may be on adjuvant hormonal therapy or begin hormonal therapy following XRT at the discretion of the medical oncologist.\n9. Radiation therapy should begin within:\n10. 4-12 weeks from definitive surgical procedure\n11. 2-6 weeks after chemotherapy, if chemotherapy given first\n12. Radiation cannot be delivered concurrently with chemotherapy.\n13. Age >= 18 years of age\n14. ECOG Performance Status 0-2.\n15. Signed Informed Consent\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "2754d1e85ef10b7e24140b8035cfd33f059b21c6e0addc72541566f9925a61e6",
+  "criterion_count": 16,
+  "kind": "inclusion",
+  "nct_id": "NCT00325598",
+  "patient_id": "trec-202125",
+  "request_id": "trec-202125__NCT00325598__inc"
+}

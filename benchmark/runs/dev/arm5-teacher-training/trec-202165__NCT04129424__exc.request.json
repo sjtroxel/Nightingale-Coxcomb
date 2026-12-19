@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 25-year-old man with type 1 diabetes confirmed with molecular analysis 7 years ago.\n1. He presents to the clinic with shortness of breath and fatigue during activities.\n2. He claims mild dyspnea after climbing 3 floors, no dyspnea at rest and no angina (New York Heart Association class 2).\n3. He is diagnosed with cardiomyopathy that will be treated with ACE inhibitors and Beta blockers.\n4. His takes 70/30 Insulin and vitamin D supplements.\n5. His past medical history is not significant for any other medical issues.\n6. His family history is positive for DM type 1 in his uncle and his grandfather.\n7. His lab study is as bellow:\nFBS: 100 mg/dl\nHbA1c: 6.5%\nCholesterol: 190 mg/dl\nTG: 140 mg/dl\nLDL: 125 mg/dl\nHDL: 40 mg/dl\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Preliminary Exploration on the Operational Standards of Insulin Pump Installation in Diabetes Clinic in China\nTarget diseases: Type 1 Diabetes Mellitus, Type 2 Diabetes Mellitus, Gestational Diabetes Mellitus, Pancreatogenic Diabetes Mellitus, Pregestational Diabetes Mellitus, Diabetes Patients in Perioperative Period\nInterventions: Insulin pump (Microtech, Equil®)\nSummary: Continuous subcutaneous insulin infusion (CSII), known as insulin pump therapy, has been widely used for diabetes patients in recent years. Many clinical studies have proved the priority of CSII to multiple insulin injections including better glycaemic control with lower daily insulin requirement, lower glycated haemoglobin (HbA1c) level and reduced risk of severe hypoglycaemia. The best mode of CSII is a kind of programmed and individualized insulin infusion mode. But at present, the applying of insulin pump is mainly during hospitalization period in China, which is not conformed with daily living scenarios of patients. The outpatient insulin pump treatment is much closer to the real living scenarios of patients. However, lack of management experience and widely accepted formative model of insulin pump applying in clinic restricted use of insulin pumps in clinical in China. The investigators aimed to explore a safe and effective management mode of insulin pump operating to enable a wide population to have access to daily use of CSII, and to maximize the rational use of limited medical resources.\nExclusion criteria:\n 0. allergic to dressings and subcutaneous transfusion tubes;\n1. allergic to insulin;\n2. Severe diabetic acute complications within 6 months(diabetic ketoacidosis, diabetic hyperglycemia and hyperosmolar state, diabetic lactic acidosis).\n3. Severe chronic complications of diabetes mellitus, such as peripheral vascular lesions leading to amputation or chronic foot ulcer, end-stage renal disease, etc. who researchers thought not suitable for this study.\n4. Two or more times of severe hypoglycemia occured in the past year (such as consciousness disturbance and coma caused by hypoglycemia), or severe unconscious hypoglycemia.\n5. Patients with severe impairment of cardiac function (NYHA grade III or above), liver function (alanine aminotransferase, aspartate aminotransferase or total bilirubin higher than the upper limit of normal value 2 times or more), renal function (serum creatinine higher than the upper limit of normal value) or circulation disorder;\n6. Patients with mental illness and self-care ability;\n7. Patients or their families could not understand the conditions and objectives of this study.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "201a60849563794c49dd3df7e32ee906d8c5e8ed7bcee08643d0b66785e6f0d2",
+  "criterion_count": 8,
+  "kind": "exclusion",
+  "nct_id": "NCT04129424",
+  "patient_id": "trec-202165",
+  "request_id": "trec-202165__NCT04129424__exc"
+}

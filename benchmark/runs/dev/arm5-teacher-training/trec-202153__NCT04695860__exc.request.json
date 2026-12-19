@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Patient is a 34-year-old woman from Jordan who comes to clinic with some general and non-specific bones and joints pain.\n1. She is married and has 3 children.\n2. Her past medical and drug history are unremarkable.\n3. Her BMI is 23, BP: 120/75, HR: 75/min.\n4. Her laboratory study is remarkable for Vit D: 14ng/ml and otherwise healthy.\n5. (Ca: 9.2mg/dl, Phosphorus: 3.2mg/dl, PTH: 28pg/ml)\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Anti-FGF23 (Burosumab) in Adult Patients With XLH\nTarget diseases: X-linked Hypophosphatemia\nInterventions: Burosumab\nSummary: X-linked hypophosphatemia (XLH) rare genetic disorder due by inactivating mutations in the PHEX gene leading to increased levels in FGF-23. Elevated FGF-23 reduces renal phosphate reabsorbtion and and limits 1-alpha hydroxylase driven Vitamin D activation, eventually leading to phosphate wasting, defective bone mineralization and additional health issues.~Burosumab is a recombinant fully human IgG1 monoclonal antibody developed to treat XLH by binding FGF23, thereby restoring normal phosphate homeostasis.~BUR03 is a Phase 3b open-label, single-arm, single-center study to confirm the efficacy and safety of Burosumab treatment in adult (age ≥18 years) XLH patients without upper age limit and irrespective of baseline pain level and to further evaluate the efficacy in this cohort and the assocaited effect of treatment on physical functioning, mobility and activity.~The study aims at enrolling and treating 34 subjects with a confirmed diagnosis of XLH with q4w s.c. injection of Burosumab 1mg/kg body weight over 48 weeks.~Primary objective is to attiain normal serum phosphorus levels, secondary objectives include key parameters of physical function and activity, mobility and mineral homeostasis.\nExclusion criteria:\n 0. Hypocalcemia or hypercalcemia, defined as serum calcium levels outside the age-adjusted normal limits and deemed as clinically significant in the opinion of the investigator.\n1. Vitamin D deficiency (25OH D3 < 20ng/ml); if Vitamin D is low at screening, substitution is allowed and recompensation has to be confirmed before treatment start by normalized levels of Vitamin D (25OH D3 ≥ 20ng/ml)\n2. Serum intact parathyroid hormone (iPTH) >2.5-fold the upper limit of normal (ULN)\n3. Severe renal insufficiency with a Glomerular filtration rate (eGFR) <30 at screening\n4. Treatment with oral phosphate and / or active vitamin D analogues in addition to Burosumab treatment. (In order to ensure appropriate patient care and preclude any harm due to deficient supply, required supplementation with oral phosphate salts and/or active vitamin D analogues at screening can be continued during the run-in phase but has to be stopped before Baseline and Initiation of treatment with Burosumab.)\n5. Treatment with bisphosphates or Denosumab within the last 6 months\n6. Treatment with Teriparatide within the last 3 months\n7. Intake of calcimimetics within 30 days before screening\n8. Patients with known hypersensitivity to Burosumab and the active substances of any of the excipients of Burosumab\n9. Presence of a concurrent disease or condition that would interfere with study participation or affect safety in the opinion of the investigator\n10. Use of any investigational product other than Burosumab or investigational medical device within 30 days prior to screening, or requirement for any investigational agent prior to completion of all scheduled study assessments.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f8e8bf03aaa08201e81632fd4697dbdd2b513110c9451867d52902249bdbd7a2",
+  "criterion_count": 11,
+  "kind": "exclusion",
+  "nct_id": "NCT04695860",
+  "patient_id": "trec-202153",
+  "request_id": "trec-202153__NCT04695860__exc"
+}

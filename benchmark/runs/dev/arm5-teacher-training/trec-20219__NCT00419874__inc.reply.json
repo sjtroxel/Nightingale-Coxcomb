@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1591715,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f4b06d8a50c9c0d51cf14633bf73ee7f6b25c9d0773d55f442e2fa72601a73a5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 13.101496746006887,
+    "started_utc": "2026-12-19T02:30:58Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:31:11.717990677Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 385,
+    "eval_duration": 11791187000,
+    "load_duration": 1591715,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be within one week of a specific event (TBI, CVA, or CT-confirmed cortex injury). The patient note describes a history of anoxic brain injury at birth and epilepsy, but does not mention any recent traumatic brain injury, stroke, or recent CT scan showing cortex injury. The recent event described is a seizure, which is not one of the qualifying events. Therefore, the patient does not meet the premise of having a recent qualifying injury.\",\n    [],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires a diagnosis of Traumatic Brain Injury (TBI). The patient note states the patient had an 'anoxic brain injury at birth' (Sentence 1), which is distinct from a traumatic brain injury caused by external force. There is no mention of a TBI in the patient's history.\",\n    [1],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires a diagnosis of Cerebro-Vascular Accident (CVA/Stroke). The patient note lists 'CHF', 'epilepsy', and 'depression' in the past medical history (Sentence 9) and mentions 'anoxic brain injury' (Sentence 1), but there is no mention of a stroke or CVA.\",\n    [1, 9],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires a subsequent brain CT showing cerebral cortex injury. The note mentions an MRI showing atrophic changes (Sentence 1) and states that EEG reports are pending (Sentence 8), but there is no mention of a brain CT scan being performed or showing cerebral cortex injury.\",\n    [1, 8],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 900,
+    "prompt_eval_duration": 570545000,
+    "total_duration": 12566686445
+  },
+  "request_id": "trec-20219__NCT00419874__inc"
+}

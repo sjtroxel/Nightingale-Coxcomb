@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 42-year-old healthy woman came to the clinic to have her flu shot in early October.\n1. She works in a rehab center and has no underlying disease.\n2. It's her first time getting the vaccine  this  year.\n3. She is married for 5 years and uses barrier methods of contraception.\n4. Her menstrual cycle is irregular.\n5. She does not smoke.\n6. She is not on any medications.\n7. She exercises regularly for 30 minutes a day at least 5 days a week.\n8. She has no history of allergies to any food or drugs.\n9. Her past surgical history is significant for tonsillectomy and she is otherwise healthy.\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Study to Evaluate Cycle Control With Norgestimate/Ethinyl Estradiol and Drospirenone/Ethinyl Estradiol in Healthy Sexually Active Females\nTarget diseases: Contraception\nInterventions: Norgestimate/ethinyl estradiol; Drospirenone/ethinyl estradiol\nSummary: The purpose of this study in healthy sexually active females is to evaluate the cycle control with norgestimate/ethinyl estradiol versus drospirenone/ethinyl estradiol.\nExclusion criteria:\n 0. History or presence of disorders commonly accepted as contraindications to steroid hormonal therapy\n1. Previously discontinued ORTHO TRI-CYCLEN LO or YAZ due to breakthrough bleeding\n2. Pregnant or lactating\n3. Body mass index (BMI) of >40kg/m2\n4. Clinical evidence of carcinoma or other malignancy (history of basal cell carcinoma of the skin is not exclusionary)\n5. History of alcohol or drug abuse in the investigator's judgment based on history and physical examination (within 12 months prior to Visit 1)\n6. Significant depression or psychiatric disease in the investigator's judgment based on history and physical examination which would result in an unreliable patient\n7. Patient deemed by the investigator to have questionable reliability in her ability to comply with the protocol and provide accurate information\n8. Have any medical condition or planned surgical procedure which, in the opinion of the investigator, may be exacerbated by treatment with study medication or a patient receiving any concurrent therapy that could be affected by treatment with study medication\n9. Disallowed therapies: currently taking therapeutic anticoagulants (e.g,. Coumadin, Heparin) or have a bleeding disorder (e.g. von Willebrand's Disease), DepoProvera or other hormonal injectables in the six months before Visit 1, currently have Norplant or other hormonal implants in place, or have had removal of Norplant within 60 days prior to Visit 1, used a steroid-containing IUD within 3 months prior to Visit 1\n10. Or current use of an IUD\n11. Consistently elevated blood pressure defined as sitting systolic BP>140 mmHg or diastolic BP>90 mmHg\n12. Have an untreated thyroid disorder in the investigator's judgment based on history and physical examination\n13. unable to swallow solid, oral dosage forms whole with the aid of water (participants may not chew, divide, dissolve, or crush the study drug)\n14. Patients who in the opinion of the investigator should not be enrolled in the study based on the product labeling for ORTHO TRI-CYCLEN LO and YAZ including potential drug-drug interactions\n15. Have received an experimental drug or used an experimental medical device within 30 days before the planned start of treatment\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "52f16ec90b62af3b0c2dc0d35cdb88ac7762e9f1bf1d9bc30b2fbbdc3c1dd140",
+  "criterion_count": 16,
+  "kind": "exclusion",
+  "nct_id": "NCT00745901",
+  "patient_id": "trec-202133",
+  "request_id": "trec-202133__NCT00745901__exc"
+}

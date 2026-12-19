@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 54-year-old obese woman admitted to the emergency department with abdominal pain that started 4 days ago with nausea and vomiting.\n1. The epigastric pain radiates to the right upper quadrant, getting worse after eating fatty food.\n2. The patient experienced similar pain twice in the past year.\n3. Her past medical history is remarkable for hypercholesterolemia and 2 NVDs.\n4. She has 2 children, and she is menopausal.\n5. She does not smoke, drink alcohol, or use illicit drugs.\n6. She is mildly febrile.\n7. Her BP is 150/85, HR 115, RR 15, T 38.2, SpO2 98% on RA.\n8. She is an obese woman with no acute distress.\n9. On palpation, she experiences epigastric tenderness and tenderness in the right upper quadrant without rebound.\n10. Bowel sounds are normal.\n11. Laboratory analysis is remarkable for elevated ESR and leukocytosis with a left shift.\n12. The ultrasound revealed several gallstones, biliary sludge and CBD stones.\n13. The smallest stone is 14mm.\n14. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Management and Evolution of Acute Diverticulitis With Pericolic Free Gas\nTarget diseases: Diverticulitis, Diverticulitis Colon, Diverticulitis; Perforation, Bowel, Diverticulitis of Sigmoid\nInterventions: CT imaging\nSummary: The severity of diverticulitis is usually graded with the use of modified Hinchey Criteria. However, there is a condition often seen in the CT scan that is not included in this classification itself; 1-2 pericolic bubbles but no free air or fluid into the abdomen or above the liver. Outcome in these patients remains unknown. We aim to analyse the treatment that these patients and their evolution over the first year after the diagnosis in order to predict the disease related outcome.~The study is set up as a retrospective multicentre observational study. Inclusion criteria are Patients over 18 years old, Diagnosed of acute diverticulitis with a CT scan reported as 1-2 pericolic bubbles with or without free fluid. Exclusion criteria: 1) CT scan showing free distant bubbles in the abdomen. 2) CT scan showing abscess.~Accepting an alpha risk of 0.05 and a beta risk of 0.2 in a two-sided test, 137 subjects are necessary in the observed group to recognize a difference in morbidity greater than or equal to 10%. A proportion in the reference group has been estimated to be 20%. It has been anticipated a drop-out rate of 0%.~Primary outcome is 30-day morbidity and mortality. Secondary outcomes include malignancy and 1 year morbidity including recurrences and ongoing disease. Data will be collected in an online repository. The CT scans will be reviewed by 2 experienced independent radiologists. The management of these patients at the moment of the diagnosis will be recorded, as well as their evolution over the first year during the outpatient clinics. Figure 1 represents the study flow chart.~Data will be collected in an online secure and protected repository (Castor edc). The planned study period is 2 years (01/06/2020 - 31/12/2021).~CT scans will be reviewed by 2 experienced radiologists. Every other CT scan performed during the follow-up will be reviewed by the same radiologists.~The management of these patients at the moment of the diagnosis will be recorded, as well as their evolution over the first year during the outpatient clinics.~This study protocol is a new approach to an unknown entity in diverticulitis. We are convince that the outcomes are clinically relevant to patients and interesting for all physicians treating diverticulitis.\nExclusion criteria:\n 0. CT scan showing free distant bubbles in the abdomen\n1. CT scan showing abscess\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "c46c851b7140cf50f58852c32084657e61e30b56b1d8f032a6674aedbd68d37c",
+  "criterion_count": 2,
+  "kind": "exclusion",
+  "nct_id": "NCT04311385",
+  "patient_id": "trec-202163",
+  "request_id": "trec-202163__NCT04311385__exc"
+}

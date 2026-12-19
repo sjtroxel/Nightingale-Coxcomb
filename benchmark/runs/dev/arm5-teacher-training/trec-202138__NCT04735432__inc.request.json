@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 35-year-old woman with myasthenia gravis, class IIa.\n1. She complains of diplopia and fatigue and weakness that affects mainly her upper limbs.\n2. She had a positive anti-AChR antibody test, and her single fiber electromyography (SFEMG) was positive.\n3. She takes pyridostigmine 60 mg three times a day.\n4. But she still has some symptoms that interfere with her job.\n5. She is a research coordinator and has 3 children.\n6. Her 70-year-old father has hypertension.\n7. She does not smoke or use illicit drugs.\n8. She drinks alcohol occasionally at social events.\n9. Her physical exam and lab studies were not remarkable for any other abnormalities.\n10. BP: 110/75\nHgb: 11 g/dl\nWBC: 8000 /mm3\nPlt: 300000 /ml\nCreatinine: 0.5 mg/dl\nBUN: 10 mg/dl\nBeta hcg: negative for pregnancy\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Evaluating the Pharmacodynamic Noninferiority of Efgartigimod PH20 SC Administered Subcutaneously as Compared to Efgartigimod Administered Intravenously in Patients With Generalized Myasthenia Gravis\nTarget diseases: Generalized Myasthenia Gravis\nInterventions: efgartigimod PH20 SC, efgartigimod IV\nSummary: The purpose of this study is to investigate the Pharmacodynamics (PD), Pharmacokinetics (PK), safety, tolerability, immunogenicity, and clinical efficacy of efgartigimod coformulated with recombinant human hyaluronidase PH20 (rHuPH20) as compared to efgartigimod IV infused in patients with generalized myasthenia gravis (gMG). The study duration is approximately 12 weeks. After screening, patients will be randomized to receive either efgartigimod infusions or efgartigimod PH20 subcutaneously (SC)\nInclusion criteria:\n 0. Bullet list of each inclusion criterium:\n1. Must be capable of giving signed informed consent, which includes compliance with the requirements and restrictions listed in the informed consent form (ICF) and in this protocol.\n2. At least 18 years of age at the time of signing the informed consent form.\n3. Diagnosed with generalized Myasthenia Gravis (gMG) with confirmed documentation and supported by at least 1 of the following:\n4. History of abnormal neuromuscular transmission demonstrated by single fiber electromyography or repetitive nerve stimulation\n5. History of positive edrophonium chloride test\n6. Demonstrated improvement in Myasthenia Gravis (MG) signs upon treatment with oral acetylcholinesterase (AChE) inhibitors as assessed by the treating physician\n7. Meeting the clinical criteria as defined by the Myasthenia Gravis Foundation of America (MGFA) class II, III, IVa, or IVb\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f26daa9c5b86078cdc2e798874de2e775a7a7dc69f67f20b9cf5e1cd78379679",
+  "criterion_count": 8,
+  "kind": "inclusion",
+  "nct_id": "NCT04735432",
+  "patient_id": "trec-202138",
+  "request_id": "trec-202138__NCT04735432__inc"
+}

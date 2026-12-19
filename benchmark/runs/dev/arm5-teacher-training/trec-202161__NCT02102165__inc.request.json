@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 45-year-old postmenopausal woman with cytologically confirmed breast cancer.\n1. A core biopsy revealed a 3 cm invasive ductal breast carcinoma in the left upper outer quadrant.\n2. The tumor is  HER2-positive and ER/PR negative.\n3. Axillary sampling revealed 5 positive lymph nodes.\n4. CXR was remarkable for metastatic lesions.\n5. The patient is using multivitamins and iron supplements.\n6. She does not smoke or consume alcohol.\n7. She is not sexually active and has no children.\n8. She is a candidate for tumor resection and agrees to do so prior to chemotherapy.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: AURORA: Aiming to Understand the Molecular Aberrations in Metastatic Breast Cancer.\nTarget diseases: Metastatic Breast Cancer\nInterventions: metastatic lesion biopsy\nSummary: This program initially aims to recruit 1300 breast cancer patients from a large number of hospitals across Europe. Eligible patients are those who are 18 or older, either female or male, and who have not received more than 1 type of treatment from the time metastases were discovered, metastasi(e)s has just been diagnosed or their disease has come back (disease relapse). Biopsy samples from both the primary and metastatic (or relapsed) tumor will be collected for central analyses, together with blood, serum and plasma samples. Any samples not analyzed immediately will be stored in an independent bio-repository to enable future (not yet defined) research aimed at better understanding metastatic breast cancer.~In summary, the main objectives of AURORA are to better understand the genetic aberrations in metastatic breast cancer and to discover the mechanisms of response or resistance to therapy, in order to ultimately identify the right therapy for each individual patient. At the same time, patients with genetic aberrations that are being targeted by new drugs in development will be offered the possibility to participate in clinical trials, when approved and available in their countries. Ultimately, the aim of AURORA is to improve the outcomes of all patients diagnosed with metastatic breast cancer.\nInclusion criteria:\n 0. Women or men with metastatic or locally relapsed breast cancer manageable with systemic therapy\n1. Eastern Cooperative Oncology Group (ECOG) Performance Status 0 or 1.\n2. Written informed consent prior to enrollment into the program.\n3. Patient aged ≥ 18 years\n4. Patient agrees to provide archived primary tumor tissue\n5. Patient agrees to provide newly collected metastatic lesions tissue samples (archived material up to 6 months is allowed provided both Formalin Fixed Paraffin Embedded (FFPE) block and Frozen Tissue are available and were collected from the same lesion at the same time)\n6. Patient agrees to provide blood samples\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "552e374ca4e136ec4a5730cfd79f08628ba214efc598bb9c15665f93890a2cf9",
+  "criterion_count": 7,
+  "kind": "inclusion",
+  "nct_id": "NCT02102165",
+  "patient_id": "trec-202161",
+  "request_id": "trec-202161__NCT02102165__inc"
+}

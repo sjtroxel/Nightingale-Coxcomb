@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1461107,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "cb8e305dbf9042ec39a6547b4ef20ff05d78d65dbb500dc3af4e4771d2a67711",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 43.27875093798502,
+    "started_utc": "2026-12-19T00:56:36Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:57:19.836633584Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1328,
+    "eval_duration": 41644433000,
+    "load_duration": 1461107,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention any participation in investigational medication studies within the last 3 months. As this is a specific medical history fact that would typically be recorded if present, its absence suggests the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The note mentions the patient lives with his wife and has three children (Sentence 4, 5), but does not state that any immediate family members are site Investigators or sponsor employees. Without specific evidence of this conflict of interest, we assume it is not present.\",\n    [4, 5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has hypertension and hypercholesterolemia (Sentence 3), but these are common conditions and not explicitly described as 'clinically significant' to the point of jeopardizing safety. The note states he is alert, cooperative, and has no dementia (Sentence 11), and no other major comorbidities are listed. Without explicit mention of a condition jeopardizing safety, we assume he does not meet this exclusion.\",\n    [3, 11],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not contain any laboratory results regarding creatinine levels or renal function. While the note mentions hypertension, it does not confirm impaired renal function. However, since specific lab values are required to determine this and are missing, there is not enough information to definitively rule out impaired renal function.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient note does not contain any laboratory results regarding SGOT/AST or SGPT/ALT levels. Without these specific values, it is impossible to determine if hepatic function is impaired as defined by the criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The note does not mention any history of atrioventricular block, sick sinus syndrome, atrial fibrillation, angina, heart failure, or myocardial infarction. It also lacks ECG data (QRS, PR, QTc intervals). While the absence of mention suggests he may not have these conditions, the lack of specific ECG data makes it impossible to confirm he does not have significant ECG abnormalities.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The note states the patient does not smoke or use illicit drugs (Sentence 12) and does not mention unexplained syncope, long QT syndrome, or electrolyte imbalances (hypokalemia, etc.). However, specific lab assessments for electrolytes and family history of long QT/Brugada are not provided. Without these specific data points, we cannot fully rule out risk factors.\",\n    [12],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The patient is described as alert, cooperative, and living with his wife (Sentence 4, 11). There is no mention of acute instability or immediate need for hospitalization. The absence of such a critical status in the note implies he is not at immediate risk.\",\n    [4, 11],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient complains of tremors (Sentence 1, 7) and has Parkinson's disease. However, the disease is ranked as 'mild, Hoehn-Yahr Stage I' (Sentence 2). The criterion requires 'significant' tremor that interferes with assessment. Given the 'mild' classification, it is reasonable to infer the tremor is not significant enough to interfere, though the investigator's opinion is the final arbiter. Based on the 'mild' descriptor, he is likely not excluded.\",\n    [1, 2, 7],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The note mentions the patient is alert and cooperative with no signs of dementia (Sentence 11). It does not list any clinically important abnormalities on physical exam, ECG, or labs. While specific lab/ECG data is missing (as noted in other criteria), the explicit statement of being alert and cooperative with no mentioned abnormalities suggests no clinically important abnormality is present.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient is offered Levodopa and Trihexyphenidyl (Sentence 10). The trial targets patients receiving Levodopa, so Levodopa is allowed. Trihexyphenidyl is an anticholinergic often used in PD. The note does not list a 'Table 6' of disallowed medications, nor does it state that Trihexyphenidyl is disallowed or cannot be discontinued. Without evidence of a disallowed medication that cannot be stopped, we assume he is not excluded.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient explicitly states he does not smoke or use any illicit drugs (Sentence 12). There is no mention of alcohol abuse or substance abuse history. This directly addresses the criterion.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The note does not contain results of a urine drug screen. However, Sentence 12 states he does not use illicit drugs. While a negative screen is a specific test result not present in the text, the explicit denial of drug use and the absence of any contrary evidence suggests he would likely pass. However, strictly speaking, the test result is missing. But following the instruction to assume facts not mentioned are not true if they are medically important and would be recorded, we can infer he is not excluded based on the explicit denial of drug use.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention any allergies, specifically to fipamezole or its excipients. In the absence of a reported allergy, we assume the patient does not have this specific exclusion.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 441,
+    "prompt_eval_count": 1383,
+    "prompt_eval_duration": 941477000,
+    "total_duration": 42789603511
+  },
+  "request_id": "trec-202175__NCT01140841__exc"
+}

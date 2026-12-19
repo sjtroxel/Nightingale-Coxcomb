@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 12 year old girl came to the clinic with her mother, complaining of short stature, delayed in puberty and developmental delay.\n1. Her karyotype study revealed 45X and confirmed the diagnosis of Turner syndrome.\n2. She is treating with GH since 6 months ago without estrogen therapy to avoid menarche and reach the ideal height.\n3. She is an obese, mentally retarded girl in the physical exam.\n4. Her breast bulb were in stage 1 with no course hair in the pubic or axillary.\n5. Her TSH was 3 and FBS was 75 in the latest lab study.\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Dyskinesia, Heterotaxy and Congenital Heart Disease\nTarget diseases: Ciliary Dyskinesia, Primary, Kartagener Syndrome, Congenital Heart Defects, Situs Inversus\nInterventions: \nSummary: This study will examine genetic material obtained from blood and tissue samples of patients with congenital heart disease (CHD) and heterotaxy (an abnormality in the left-right positioning of organs in the body, also called situs inversus) to gain a better understanding of these disorders and of a lung disease called primary ciliary dyskinesia (PCD). CHD is prevalent in patients with heterotaxy. It is believed that certain forms of CHD or heterotaxy may have the same genetic origin as PCD.~Individuals 2 years of age or older who have a CHD or heterotaxy or both may be eligible for this study. Participants undergo some or all of the following tests and procedures:~Blood tests, electrocardiogram (EGC) and chest x-ray.~Saliva collection: Subjects rinse their mouth with water, and then spit approximately 1.5 cc of saliva into a sterile container.~Buccal swabs: A small soft, toothbrush-like swab is rubbed on the inside lining of the cheek to collect tissue samples.~Nasal tests to measure nasal nitric oxide levels and to obtain tissue samples from the inside of the nostrils: For the nitric oxide level test, a rubber probe is inserted into one of the nostrils until it fits snugly and comfortably. The subject then takes a deep breath and then exhales all the way out through the mouth through a plastic device. During exhalation, gas measurements are recorded on a computer. To obtain tissue samples, a device is inserted in a nostril and scraped gently against the inside of the nose.~Echocardiography: This ultrasound test of the heart uses sound waves to obtain pictures of the heart. A small wand with a warm clear gel is moved around the chest to obtain the images.~Abdominal ultrasound: This ultrasound test of the heart uses sound waves to obtain pictures of the abdominal organs. A small wand with a warm clear gel is moved around the abdomen to obtain the images....\nInclusion criteria:\n 0. Patients who have diagnosed congenital heart disease, heterotaxy or situs inversus will be asked to participate in this study regardless of sex, age, or race. In addition, patients who have diagnosed PCD or Kartagener syndrome with documentation or high clinical suspicion of heterotaxy or situs inversus will also be recruited to participate in this study. There is no known ethnic or racial predilection for heterotaxy, congenital heart disease, situs inversus, PCD, or Kartagener syndrome.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "cea6e8e02ab86fa7133b82817ed34b50eea5d39f6cc88fe39ec3859028238e6e",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT00608556",
+  "patient_id": "trec-202149",
+  "request_id": "trec-202149__NCT00608556__inc"
+}

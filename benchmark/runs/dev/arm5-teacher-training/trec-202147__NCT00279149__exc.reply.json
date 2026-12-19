@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1470436,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "10decb858bd123134570b5a04b40f6e8223864462ba3b4da75f44f44db4f2455",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 40.54388363100588,
+    "started_utc": "2026-12-19T01:34:53Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:35:33.723049177Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1203,
+    "eval_duration": 38014109000,
+    "load_duration": 1470436,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient's NIHSS score is explicitly stated as 7 in sentence 8. This is well below the exclusion threshold of 22, and there is no mention of coma.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note lists current medications (Levothyroxine, Atorvastatin, HTCZ) in sentence 5, none of which are oral anticoagulants. There is no mention of INR levels. Assuming the absence of mention implies no current anticoagulant use or elevated INR.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient received t-PA (sentence 10), but there is no mention of heparin treatment in the preceding 24 hours or prolonged APTT. Assuming no heparin use based on lack of evidence.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not contain any information regarding platelet count. However, in the absence of a reported abnormality or bleeding disorder, it is assumed the count is within normal limits.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient presented with acute stroke symptoms (sentence 0, 12). There is no mention of a previous stroke or brain trauma within the last 3 months. Assuming no recent history based on lack of evidence.\",\n    [0, 12],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"Sentence 6 states vital signs were stable, but does not provide specific systolic or diastolic blood pressure values. However, 'stable' in the context of t-PA administration (sentence 10) implies values were within the safe range for treatment (typically <185/110).\",\n    [6, 10],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient presented with acute deficits (weakness, facial drop, slurred speech) and was treated with t-PA. There is no indication that the neurologic deficit was improving at the time of evaluation; rather, the deficits were active and required intervention.\",\n    [0, 7, 10],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The initial CT angiogram (sentence 9) and MRI (sentence 12) showed an acute infarct, not hemorrhage. There is no history of intracranial hemorrhage mentioned.\",\n    [9, 12],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention glycemia levels or treatment with Actrapid. Assuming normal glycemia as no hypoglycemia or hyperglycemia is reported.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient presented with stroke symptoms but there is no mention of an epileptic seizure occurring at the time of onset.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient denied bowel or urinary incontinence (sentence 1) and there is no mention of gastrointestinal or urinary hemorrhage.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The medical history lists hypertension, hyperlipidemia, and hypothyroidism (sentence 2). There is no mention of a recent myocardial infarction within the last 21 days.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"There is no mention of a lumbar puncture or arterial blood sampling in a non-compressible vessel within the last 7 days.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention a history of hemophilia.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient is a 62-year-old man (sentence 0), so pregnancy and breastfeeding are not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"15\": [\n    \"There is no mention of pericarditis in the patient's medical history or current presentation.\",\n    [],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"There is no mention of major surgery within the last 15 days in the patient's history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"There is no mention of a history of aortic dissection.\",\n    [],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"There is no mention of endocarditis within the last 3 months.\",\n    [],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"The criterion 'Brain CT scan' appears to be incomplete or a placeholder in the provided text. However, the patient did undergo a CT angiogram (sentence 9) and MRI (sentence 12). Assuming this criterion refers to a specific contraindication not met or is not applicable as written, and given the patient received t-PA after imaging, they are not excluded based on the imaging itself.\",\n    [9, 12],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 755,
+    "prompt_eval_count": 1319,
+    "prompt_eval_duration": 1641220000,
+    "total_duration": 39883276252
+  },
+  "request_id": "trec-202147__NCT00279149__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1487156,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3e89092b0115e6e1ef43c7ff3675d8e7b0f8ead619692e2b2482b4eee1b97068",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 10.337478381989058,
+    "started_utc": "2026-12-19T02:53:24Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:53:34.258469497Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 312,
+    "eval_duration": 8796619000,
+    "load_duration": 1487156,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions hypertension, chronic pain, and spinal tumor complications, but does not mention any history of chronic hepatic disease. Since chronic liver disease is a significant medical condition, its absence in the note allows us to infer the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes urinary retention and a Foley catheter, which are urological issues, but does not explicitly state renal failure. While urinary retention can lead to renal issues, there is no direct evidence of renal failure (e.g., elevated creatinine, dialysis). Assuming a complete note, the absence of this diagnosis implies the patient does not have renal failure.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note lists hypertension and spinal tumor complications but contains no mention of cardiac failure or heart disease. As cardiac failure is a major condition, its omission suggests the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has a history of anaplastic astrocytoma of the spine, which is a solid tumor, not a hematologic malignancy (such as leukemia or lymphoma). There is no mention of any blood-related cancers in the history.\",\n    [0, 1, 4],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 934,
+    "prompt_eval_duration": 858508000,
+    "total_duration": 9860926137
+  },
+  "request_id": "trec-20211__NCT03633552__exc"
+}

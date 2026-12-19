@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 25-year-old man with type 1 diabetes confirmed with molecular analysis 7 years ago.\n1. He presents to the clinic with shortness of breath and fatigue during activities.\n2. He claims mild dyspnea after climbing 3 floors, no dyspnea at rest and no angina (New York Heart Association class 2).\n3. He is diagnosed with cardiomyopathy that will be treated with ACE inhibitors and Beta blockers.\n4. His takes 70/30 Insulin and vitamin D supplements.\n5. His past medical history is not significant for any other medical issues.\n6. His family history is positive for DM type 1 in his uncle and his grandfather.\n7. His lab study is as bellow:\nFBS: 100 mg/dl\nHbA1c: 6.5%\nCholesterol: 190 mg/dl\nTG: 140 mg/dl\nLDL: 125 mg/dl\nHDL: 40 mg/dl\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: A Research Study to Compare a New Weekly Insulin, Insulin Icodec, and an Available Daily Insulin, Insulin Degludec, Both in Combination With Mealtime Insulin in People With Type 1 Diabetes (ONWARDS 6)\nTarget diseases: Diabetes Mellitus, Type 1\nInterventions: insulin icodec, insulin degludec, insulin aspart\nSummary: This study compares insulin icodec (a new insulin) to insulin degludec (an insulin already available on the market) in people with type 1 diabetes.~The study will look at how well insulin icodec taken weekly controls blood sugar compared to insulin degludec taken daily.~Participants will either get insulin icodec that participants will have to inject once a week on the same day of the week, or insulin degludec that participants will have to inject once a day at the same time every day. Which treatment participants get is decided at random. Participants will also get a mealtime insulin.~The insulin is injected with a needle in a skin fold in the thigh, upper arm or stomach.~The study will last for about 1 year and 2 months. Participants will have 28 clinic visits and 28 phone calls with the study doctor. At 11 clinic visits participants will have blood samples taken.~At 6 clinic visits participants cannot eat or drink (except for water) for 8 hours before the visit.~Participants will be asked to wear a sensor that measures your blood sugar all the time. Participants will be asked to wear it for a total of 57 weeks (around 1 year).~Women cannot take part if pregnant, breast-feeding or plan to become pregnant during the study period.\nInclusion criteria:\n 0. Male or female aged greater than or equal to 18 years at the time of signing informed consent.\n1. Diagnosed with type 1 diabetes mellitus greater than or equal to 1 year prior to the day of screening.\n2. Treated with multiple daily insulin injections (basal and bolus insulin analogue regimes) greater than or equal to 1 year prior to the day of screening.\n3. HbA1c below10% at screening visit based on analysis from central laboratory.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "3578be87ff29bb36b45d7c2667009302c28128d3ac83a4f0b11546737a752821",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT04848480",
+  "patient_id": "trec-202165",
+  "request_id": "trec-202165__NCT04848480__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 24-year-old man who has had type 1 diabetes for 11 years.\n1. He presents to the emergency room with hyperglycemia and concern for possible diabetic ketoacidosis after not taking his insulin for 3 days.\n2. The patient reports that he is currently homeless and has lost his supply of insulin, syringes, glucometer, and glucose testing supplies.\n3. The patient states that at the time of his initial diagnosis with type 1 diabetes he was hospitalized with a glucose value >1000 mg/dL.\n4. At the time, he was experiencing polyuria, polydipsia, and polyphagia.\n5. He reports that he has been on insulin since the time of his diagnosis, and he has never been prescribed oral agents for diabetes management.\n6. Most recently, he has been using insulin glargine 55 units once daily, and insulin aspart sliding scale 3 times daily.\n7. The patient has had previous episodes of diabetic ketoacidosis, for which he was hospitalized.\n8. With this episode of hyperglycemia, he is not experiencing any nausea, vomiting, or abdominal discomfort, and he appears well.\n9. His lab studies showed:\nA1c: 11.3%\nCreatinine: 0.9 mg/dL with eGFR >60 mL/min\nAspartate aminotransferase (AST): 17 U/L\nAlanine aminotransferase (ALT): 14 U/L\nBeta-hydroxybutyrate: 0.1 mmol/L\nBicarbonate: 25 mEq/L\nAnion Gap: 14 mEq/L\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Insulin Detemir Action in Cerebro\nTarget diseases: Type 1 Diabetes\nInterventions: Insulin detemir, Insulin NPH\nSummary: The aim of this study is to test the hypothesis that subcutaneous administration of insulin detemir, as compared to insulin NPH, leads to a more pronounced effect on cerebral glucose metabolism and/or cerebral blood flow in brain regions associated with appetite regulation, to account for the reported difference in weight.\nInclusion criteria:\n 0. Type 1 diabetic patients;\n1. Diabetes duration =/> 1 year;\n2. HbA1c\n3. 7,5%;\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f4c27149efcdb41bdb796af43d258a2384f3ab4738d23649d79986ff3524df1a",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT00626080",
+  "patient_id": "trec-202129",
+  "request_id": "trec-202129__NCT00626080__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 75 yo M w/ metastatic papillary thyroid cancer s/p XRT 19 sessions who presented with 2 days of worsening dysphagia for solids, poor oral intake, weight loss 20 pounds over last several weeks and some lethargy.\n1. Papillary thyroid cancer dx w/ right neck mass\n--s/p neck mass resection; unable to perform thyroidectomy\n--high bleed risk, proximity to trachea and recurrent laryngeal nerve and large tumor size\n--s/p XRT to neck \n--s/p RAI ablation\n--Metastatic to lymph nodes and adrenal glands\n* s/p hernia repair\n* s/p tonsillectomy\n2. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Trial of Laryngeal Preservation Comparing Induced CT Followed by RT vs CT Concomitant to RT\nTarget diseases: Head and Neck Squamous Cell Carcinoma\nInterventions: Docetaxel, Cisplatin, Fluorouracil, radiotherapy\nSummary: This study compare the survival without laryngeal dysfunction 2 years after the end of treatment, obtained by chemotherapy followed by radiotherapy or chemotherapy with cisplatin administrated during radiotherapy.\nInclusion criteria:\n 0. Squamous cell carcinoma of the larynx or hypopharynx, histologically proven, locally advanced:\n1. T2 not accessible to a supra-cricoid partial laryngectomy or not,\n2. T3 without massive infiltration by endolarynx transglottic injury,\n3. N0 to N2c\n4. No distant metastasis\n5. No associated cancer or earlier\n6. Patients Previously Untreated\n7. Age> 18 years and <75 years\n8. PS 0 or 1 according to WHO\n9. Tumor volume assessable by RECIST.\n10. Absence of distant metastasis, confirmed by chest TDM, abdominal ultrasound (or TDM) in case of abnormal liver function and bone scan if local symptoms.\n11. Absence of any participation in a clinical trial within 30 days prior to inclusion.\n12. Absence of any concomitant cancer treatment.\n13. Absence of any chronic treatment ( ≥3 months) with a daily corticosteroid dose is ≥20 mg / day of methylprednisolone or equivalent.\n14. Hematological function: neutrophils ≥1.5 x 109 / L, platelets ≥100 x 109 / l, hemoglobin ≥10 g / dl (or 6.2 mmol / l).\n15. Hepatic function: normal total bilirubin; AST (SGOT) and ALT (SGPT) ≤ 2.5 x ULN (LNS) of each center; alkaline phosphatase ≤ 5 x LNS.\n16. Renal function: serum creatinine ≤ 120 mol / l (1.4 mg / dl); if creatinine > 120 mol / l, creatinine clearance should be ≥ 60 ml / min.\n17. calculated creatinine clearance (Crockcroft formula) or measured ≥ 60 ml / min\n18. Estimated life expectancy ≥ 3 months\n19. Weight loss less than 10% over the last 3 months\n20. Patient has given its written consent before any specific procedure of the Protocol.\n21. Women and men of childbearing age should have accepted a medically effective contraception during the treatment period and at least 6 months after discontinuation of study treatments (Docetaxel, 5-Fluorouracil and Cisplatin. If pregnancy is declared by a patient or partner of a patient, it must be followed to know the evolution of pregnancy.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "aacb86b2cc958ab249cdc9a1d3243e1756a5469b1ebc8f5f9beafe6e826c853a",
+  "criterion_count": 22,
+  "kind": "inclusion",
+  "nct_id": "NCT03340896",
+  "patient_id": "trec-202111",
+  "request_id": "trec-202111__NCT03340896__inc"
+}

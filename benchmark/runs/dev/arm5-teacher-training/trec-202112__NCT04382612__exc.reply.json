@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1416567,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4bb2f2fe854308168c31d23422ae3194b5085b8e73d0c325379966efdb009c02",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 33.7431574119837,
+    "started_utc": "2026-12-18T23:56:02Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:56:36.266272368Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1039,
+    "eval_duration": 32032940000,
+    "load_duration": 1416567,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 34-year-old woman with Marfan's syndrome. While Marfan's can involve skeletal overgrowth, the criterion specifically targets age where 'further growth is expected' (typically children/adolescents). At 34, skeletal growth is generally complete. There is no evidence of ongoing growth. Thus, the criterion is not met.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note lists past medical history including Marfan's, MVP, GERD, diabetes, hypertension, obesity, and surgeries. There is no mention of active infection or endocarditis. In the absence of such a critical diagnosis in the history, it is assumed the patient does not have active endocarditis.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The note mentions an EF of 65% on TTE but does not explicitly state the presence or absence of thrombus in the left ventricle or left atrial appendage. However, the absence of a mention of thrombus in a detailed medical history for a patient being evaluated for valve surgery suggests it is not present. Assuming a good note would mention such a contraindication if present.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has Marfan's syndrome and severe mitral valve prolapse. Marfan's is associated with connective tissue issues, but the note does not mention 'severe mitral annular and/or leaflet calcification'. Calcification is more common in degenerative disease in older adults, whereas this patient is young with a connective tissue disorder. No evidence of calcification is provided.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The note states the patient will comply with the trial protocol without practical issues. It does not mention any bleeding disorders, allergies, or renal failure that would contraindicate anticoagulation or antiplatelet therapy. Assuming no contraindications exist as they are not listed.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient has severe mitral regurgitation due to prolapse. The note does not mention mitral stenosis. In fact, the planned procedure is repair/replacement for regurgitation, which is distinct from stenosis. No evidence of stenosis is present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient has 'severe mitral valve prolapse with regurgitation' and 'MVP with severe mitral regurgitation'. This is classified as degenerative (primary) mitral regurgitation, not functional (secondary) mitral valve disease which is caused by left ventricular dysfunction. The EF is 65%, indicating normal systolic function, further ruling out functional disease.\",\n    [0, 1, 2, 3],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient was 'planned for a MV repair but was lost to follow-up' and is now 'prepared to undergo mitral valve repair/replacement surgery'. This indicates she has not yet undergone the surgery. There is no history of previous mitral valve replacement.\",\n    [0, 1],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient has Marfan's syndrome, which can affect connective tissue, but the note does not mention a 'fragile or thinning apex'. The TTE showed an EF of 65%, suggesting normal ventricular function. Without specific mention of apical thinning or fragility, and given the assumption that such a critical structural defect would be noted, the criterion is not met.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The note lists 'Gastric reflux disease' but does not mention 'upper gastrointestinal bleeding', 'significant dysphagia', 'odynophagia', 'atlantoaxial disease', 'severe generalized cervical arthritis', or 'extensive radiation to the mediastinum'. GERD alone is not a contraindication listed. No evidence of the specific contraindications is found.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient is a 34-year-old woman with a history of 'Hypertension with pregnancy' and 'c-section x 2', indicating past pregnancies. However, the note does not state she is currently pregnant or lactating. Given she is being prepared for surgery and the note does not mention current pregnancy, it is assumed she is not pregnant or lactating.\",\n    [3],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 939,
+    "prompt_eval_duration": 928769000,
+    "total_duration": 33251200701
+  },
+  "request_id": "trec-202112__NCT04382612__exc"
+}

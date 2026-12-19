@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1135100,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "76eb4284c2668b6fe2d4a812c95dcf2a166c1810b453a6e9260ecbf6c0342da8",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 10.305975066003157,
+    "started_utc": "2026-12-18T22:57:49Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:57:59.283604162Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 297,
+    "eval_duration": 8923408000,
+    "load_duration": 1135100,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 34-year-old woman with PCOS and no mention of menopause or hysterectomy. Given her age and active reproductive history (no prior pregnancies, recent lack of contraception), she is presumed premenopausal. A good patient note would explicitly state menopause if it were present; its absence implies she is premenopausal.\",\n    [0, 3, 6],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states she 'had no prior pregnancies' and has not used contraceptives recently, implying she is not currently pregnant. There is no evidence of pregnancy.\",\n    [6],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note does not mention lactation. Since she has no prior pregnancies (sentence 6), she cannot be lactating. Therefore, the criterion is met by inference from the lack of pregnancy history.\",\n    [6],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient note explicitly states she is 'obese' with a BMI of 41.5 (sentences 0, 1, 10). This meets the 'overweight and obese' requirement.\",\n    [0, 1, 10],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 448,
+    "prompt_eval_count": 1034,
+    "prompt_eval_duration": 797243000,
+    "total_duration": 9776341434
+  },
+  "request_id": "trec-202171__NCT01475019__inc"
+}

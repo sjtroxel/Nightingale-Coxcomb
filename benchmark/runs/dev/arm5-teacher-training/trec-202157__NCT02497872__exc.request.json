@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 41-year-old obese woman coming to the emergency room with abdominal pain and vomiting.\n1. The pain that started gradually yesterday is located in the epigastric and periumbilical regions, radiating to her back.\n2. She drinks alcohol frequently and does not smoke.\n3. She has no history of allergies and uses only multivitamins daily.\n4. Her family history is positive for hypertension (her mother).\n5. She lives with her husband and has 3 children.\n6. The abdomen is tender and soft.\n7. Her bowel sounds are normal.\n8. Her heart rate is 115/min and blood pressure 110/75 mmHg.\n9. The lab studies are remarkable for leukocytosis (19.5), urea of 8.5, high CRP (145), high amylase (1200) and Glucose level of 15.\n10. Her abdominal CT scan revealed acute edematous interstitial pancreatitis with enlarged common bile duct and intrahepatic duct confirming gall stone pancreatitis.\n11. Her pregnancy test is negative and she is not breastfeeding.\n12. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Early Precut Versus Pancreatic Stent for Post-ERCP Pancreatitis\nTarget diseases: Common Bile Duct Stones\nInterventions: Biliary stone removal\nSummary: BACKGROUND: The most common complication of endoscopic retrograde cholangiopancreatography (ERCP) is pancreatitis. Precut sphincterotomy has been regarded as a risk factor. However, early precut may actually reduce post-ERCP pancreatitis risk. However, early precut as a preventive measure has not been compared to other preventive measures, such as pancreatic duct stent placement.~AIM: To compare the efficacy of early precut sphincterotomy versus pancreatic duct stent placement in high-risk subjects undergoing ERCP.~MATERIALS AND METHODS: This is a single-blinded, randomized trial that took place in two tertiary referral centers in Buenos Aires. ERCP subjects shall present at least one of the following risk factors: female sex, age less than 40 years, clinical suspicion of Sphincter of Oddi dysfunction, previous pancreatitis, common bile duct diameter of less than 8 mm. Only those who present a difficult biliary cannulation shall be randomized into two groups: those who receive early precut sphincterotomy or those in whom persistency of biliary cannulation is intended with subsequent pancreatic duct stent placement after cholangiography is achieved. The incidence of post-ERCP pancreatitis as well as other complications shall be compared.\nExclusion criteria:\n 0. patients with contrast allergy\n1. pregnant women\n2. patients unable to sign informed consent\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "8c0c6b008bfd4550da7b38d869ff94df8d40b0a2f06543d0344d5bcf4a0e8155",
+  "criterion_count": 3,
+  "kind": "exclusion",
+  "nct_id": "NCT02497872",
+  "patient_id": "trec-202157",
+  "request_id": "trec-202157__NCT02497872__exc"
+}

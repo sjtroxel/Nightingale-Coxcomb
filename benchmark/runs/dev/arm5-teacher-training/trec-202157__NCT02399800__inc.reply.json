@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1419137,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "254e2cf50e724b535e690a3b19da347bf2469e91ae4feba1b845753656568c5e",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 19.845510775980074,
+    "started_utc": "2026-12-19T02:23:08Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:23:28.300916954Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 325,
+    "eval_duration": 17832652000,
+    "load_duration": 1419137,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has acute edematous interstitial pancreatitis confirmed by CT scan (Sentence 10), not chronic pancreatitis. The trial specifically targets patients undergoing EUS for the evaluation of chronic pancreatitis. Since the patient's condition is acute, the premise of undergoing EUS for chronic pancreatitis evaluation is not met.\",\n    [10],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires a MANNHEIM severity index of 6 or greater. The patient note provides lab values (leukocytosis, urea, CRP, amylase, glucose) in Sentence 9, but it does not calculate or state the MANNHEIM score. While some components are present, the specific score cannot be derived without the full formula and potentially missing data points (like age, which is present, but the calculation is not performed in the text). Therefore, there is no direct evidence of the score.\",\n    [9],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires intermittent episodes of pain >3 requiring opiate medication. The patient note describes pain starting yesterday (Sentence 1) and mentions the patient uses only multivitamins (Sentence 3), with no mention of opiate use. The absence of opiate use in the medication history suggests the patient does not meet the requirement of requiring opiate medication.\",\n    [1, 3],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 435,
+    "prompt_eval_count": 1268,
+    "prompt_eval_duration": 1420146000,
+    "total_duration": 19438239636
+  },
+  "request_id": "trec-202157__NCT02399800__inc"
+}

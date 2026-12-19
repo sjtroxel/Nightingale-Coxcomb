@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1799314,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5b13ffaa452a8737844cee46a8e4c26b192f9dc57b3780339caa1eedbfff3d3f",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 10.995232257002499,
+    "started_utc": "2026-12-18T23:05:47Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:05:57.706788078Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 287,
+    "eval_duration": 9648408000,
+    "load_duration": 1799314,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a woman with an abnormal Pap smear (sentence 0) and a positive HPV 16 test (sentence 1). She was offered conization, which implies she is undergoing or scheduled for colposcopy (sentence 6). This meets the premise of undergoing colposcopy for an abnormal Pap or positive HPV.\",\n    [0, 1, 6],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires a negative pregnancy test for women of childbearing potential. The patient is 54 years old and explicitly stated to be menopausal (sentence 3). Menopausal women are not of childbearing potential, so the requirement for a pregnancy test does not apply to her.\",\n    [3],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The patient is described as a 54-year-old woman in sentence 0. This age is clearly greater than the minimum requirement of 21 years.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 7 explicitly states that the patient will provide informed consent and comply with the trial protocol, indicating both the ability to understand and the willingness to participate.\",\n    [7],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 448,
+    "prompt_eval_count": 846,
+    "prompt_eval_duration": 573832000,
+    "total_duration": 10375721959
+  },
+  "request_id": "trec-202167__NCT02420665__inc"
+}

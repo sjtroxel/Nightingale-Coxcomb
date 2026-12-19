@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 42 year-old postmenopausal woman who had a screening sonogram which revealed an abnormality in the right breast.\n1. She had no palpable masses on breast exam.\n2. Core biopsy was done and revealed a 1.8 cm infiltrating ductal breast carcinoma in the left upper outer quadrant.\n3. Lumpectomy was done and the surgical margins were clear.\n4. The tumor was HER2-positive and ER/PR negative.\n5. Axillary sampling revealed 1 positive lymph node out of 12 sampled.\n6. CXR was unremarkable.\n7. She is using “well women” multivitamins daily and no other medication.\n8. She smokes frequently and consumes alcohol occasionally.\n9. She is in a relation with only one partner and has a history of 3 pregnancies and live births.\n10. She breastfed all three children.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Open Label Trial for Post-Menopausal Women With Newly Diagnosed Operable Breast Cancer\nTarget diseases: Breast Cancer\nInterventions: Letrozole in combination with Bevacizumab\nSummary: The purpose of this study is to determine pathological response to a maximum of 18 weeks of neoadjuvant therapy using a combination of letrozole and Bevacizumab in post-menopausal women with pathologically confirmed invasive ductal cancer or invasive lobular cancer of the breast whose tumors are hormone positive.\nExclusion criteria:\n 0. Current, recent (within 4 weeks of the first infusion of this study), or planned participation in an experimental drug study other than this sponsor-investigator Bevacizumab cancer study.\n1. Uncontrolled high blood pressure (150/100 mmHg)\n2. Unstable angina\n3. New York Heart Association (NYHA) Grade II or greater congestive heart failure see Appendix G)\n4. History of myocardial infarction within 6 months\n5. History of stroke within 6 months\n6. Clinically significant peripheral vascular disease\n7. History of a bleeding disorder\n8. Presence of central nervous system or brain metastases\n9. Major surgical procedure, open biopsy, or significant traumatic injury within 28 days prior to Day 0, anticipation of need for major surgical procedure during the course of the study\n10. Minor surgical procedures, fine needle aspirations or core biopsies within 7 days prior to Day 0\n11. Pregnant (positive pregnancy test) or lactating\n12. Urine protein: creatinine ratio 1.0 at screening. Patients demonstrating > 1 gr of protein in 24 hr urine collection within 4 weeks prior to study entry will not participate in the trial.\n13. History of abdominal fistula, gastrointestinal perforation, or intra-abdominal abscess within 6 months prior to Day 0\n14. Serious, non-healing wound, ulcer, or bone fracture\n15. Unwilling or unable to comply with the protocol for the duration of the study.\n16. Psychiatric illness/social situations that would limit compliance with study requirements.\n17. History of another malignancy within the last five years except cured basal cell carcinoma of skin and carcinoma in-situ of uterine cervix.\n18. Patients with metastatic disease.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "b3e983def274c111baa382cf5c6897ecdfedfbb38983d3ce6e2721d2877912a0",
+  "criterion_count": 19,
+  "kind": "exclusion",
+  "nct_id": "NCT00161291",
+  "patient_id": "trec-202125",
+  "request_id": "trec-202125__NCT00161291__exc"
+}

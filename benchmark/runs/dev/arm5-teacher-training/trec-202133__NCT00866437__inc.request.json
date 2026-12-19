@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 42-year-old healthy woman came to the clinic to have her flu shot in early October.\n1. She works in a rehab center and has no underlying disease.\n2. It's her first time getting the vaccine  this  year.\n3. She is married for 5 years and uses barrier methods of contraception.\n4. Her menstrual cycle is irregular.\n5. She does not smoke.\n6. She is not on any medications.\n7. She exercises regularly for 30 minutes a day at least 5 days a week.\n8. She has no history of allergies to any food or drugs.\n9. Her past surgical history is significant for tonsillectomy and she is otherwise healthy.\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Evaluation of Efficacy/Safety of EVE-PMS Skin Test Panel\nTarget diseases: Premenstrual Syndrome\nInterventions: Skin test panel, Skin test panel\nSummary: The EVE-PMS technology is intended for determination of intolerance or sensitivity to sex hormones, among women suffering from severe PreMenstrual Syndrome (PMS).~The system includes skin testing panel for identification of hormones to which the patients might be sensitive. Tests are applied close to the ovulation period and the skin reaction is examined in 20 minutes, 48 hours and daily during the following month. Results of skin tests and patient's history will determine the value of EVE-PMS Skin-Test Panel as a diagnostic tool for severe PMS patients.\nInclusion criteria:\n 0. Person is over the age of 20 but not older than age 45.\n1. Person is willing to participate as evidenced by signing the written informed consent form.\n2. Suffers from known dominant severe symptom of breast swelling and tenderness (level 7-10 according to standard scale of PMS symptoms severity)\n3. Other severe symptoms of Premenstrual syndrome (based on WHO and ACOG criteria). This may include one or more of PMS symptoms with level 7-10 according to standard scale of PMS symptoms severity.\n4. At work, school, home, or in daily routine, at least one of the PMS symptoms caused reduction of productivity or inefficiency\n5. At least one of the PMS symptoms caused avoidance of or less participation in hobbies or social activities\n6. At least one of the PMS symptoms interfere with relationships with others:\n7. i. Timing of PMS symptom(s): during the 14 days prior to onset of menstrual flow (rather than spotting) and up to 5 days during the menstrual flow.\n8. ii. Pattern and length of PMS symptomatic period: minimum of 2 days, up to 14 days.\n9. iii. For PMS diagnosis two out of last three consecutive menstrual cycles were monitored by daily monitoring of symptoms.\n10. iv. Timing and length of asymptomatic phase: day 6 to at least day 10 of the menstrual cycle.\n11. v. Cyclicity - presentation of the 'off-on' phenomenon: there should be a clear shift from no PMS symptoms to PMS symptoms.\n12. vi. Reliable non hormonal contraception.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "9c562408ded6bbbb2ca89b191c038fff53540b5332cfd36e193248317afb83d6",
+  "criterion_count": 13,
+  "kind": "inclusion",
+  "nct_id": "NCT00866437",
+  "patient_id": "trec-202133",
+  "request_id": "trec-202133__NCT00866437__inc"
+}

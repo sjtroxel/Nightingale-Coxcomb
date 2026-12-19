@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15 year old girl with the history of recurrent bilateral headache.\n1. The attacks come 2 times or more per week and each episode lasts around a day or a half.\n2. The pain is pulsating in quality and severe in intensity, causing trouble in her routine physical activity.\n3. The attacks are associated with nausea and photophobia.\n4. She recently noticed that that there are more attacks around her menstrual period.\n5. She is diagnosed with the migraine headache and is under treatment.\n6. She is a high-school student and living with her both parents.\n7. She is a book worm and spend her free time in a public library near her home.\n8. She is also interested in writing stories and has several short stories in English.\n9. She rarely does exercise.\n10. Her BMI is 21 with the BP of 100/60.\n11. There is nothing remarkable in her physical exam.\n12. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Intravenous Ketorolac and Metoclopramide for Pediatric Migraine in the Emergency Department\nTarget diseases: Probable Migraine, Migraine With Aura, Migraine Without Aura\nInterventions: Ketorolac Tromethamine, Metoclopramide\nSummary: Migraine headaches are a common problem for children. When treatment at home fails, children may benefit from intravenous treatment administered in a hospital setting like the Emergency Department. Most treatments used however have only been tested in adults and the best treatment strategy for children is not always clear. The combination of more than one medication is frequently prescribed in Canadian Emergency Departments. The purpose of this study is to investigate whether the combination of ketorolac (an anti-inflammatory pain medication) and metoclopramide (an anti-nauseant that may also relieve migraine headaches) is better than metoclopramide by itself.\nInclusion criteria:\n 0. A patient is legible to participate in this study if they meet the following criteria:\n1. Patient is between 6 and 17 years of age inclusive\n2. Treatment with usual therapy at home or at least one dose of oral ibuprofen or acetaminophen has not provided satisfactory relief\n3. Intravenous therapy is indicated in the opinion of the treating ED physician\n4. Patient has a history of migraine as defined by the International Classification of Headache Disorders - 2nd edition (Appendix 1) and meets the following criteria:\n5. During headache, at least 1 of the following: nausea and/or vomiting; two of five symptoms (photophobia, phonophobia, difficulty thinking, lightheadedness, or fatigue). Symptoms may be inferred from patient's behavior.\n6. Headache has at least 2 of the following characteristics: bifrontal/bitemporal or unilateral location; pulsating/throbbing quality; moderate or severe pain intensity; aggravation by or causing avoidance of routine physical activity. Symptoms may be inferred from patient's behavior.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "83fde1ecb6139534328b238cd22f60c65d406f32e2a0ed7fa745136fa87a5846",
+  "criterion_count": 7,
+  "kind": "inclusion",
+  "nct_id": "NCT01596166",
+  "patient_id": "trec-202135",
+  "request_id": "trec-202135__NCT01596166__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1431757,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ef3621a175bfa9440dfec598519b1a13a1fa51db7ea6dac805500d406846eeba",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 17.263053472997854,
+    "started_utc": "2026-12-19T00:03:44Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:04:01.121584626Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 367,
+    "eval_duration": 15365906000,
+    "load_duration": 1431757,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 4 that a CT scan showed evidence of acute perforated appendicitis, and sentence 5 confirms phlegmon via laparoscopy. This provides direct evidence of a clinical diagnosis of appendicitis.\",\n    [4, 5],\n    \"included\"\n  ],\n  \"1\": [\n    \"Sentence 6 explicitly states the patient is a candidate for emergent laparoscopic appendectomy, which is the surgical removal of the appendix. This indicates the patient meets the criterion of undergoing the procedure.\",\n    [6],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note mentions a 'clinical diagnosis' and 'diagnostic laparoscopy' findings (phlegmon), but it does not explicitly state that a pathological confirmation (histology) of appendicitis has been obtained or will be obtained as part of the trial data. While pathological confirmation is standard after appendectomy, the note does not contain direct evidence of this specific outcome or plan. However, since the patient is undergoing surgery for appendicitis, pathological confirmation is the standard of care and expected outcome. But strictly based on the text provided, there is no sentence confirming the pathological result. Given the instruction to assume facts not mentioned are not true if they are medically important and the note is a pre-op or immediate post-op summary, we cannot confirm the pathology report exists yet. However, in the context of eligibility for a study requiring this, the patient is scheduled for the procedure that yields the pathology. But without explicit mention of the pathology report, we must classify as not enough information based strictly on the text provided.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 795,
+    "prompt_eval_duration": 1081441000,
+    "total_duration": 16854625440
+  },
+  "request_id": "trec-202158__NCT02108340__inc"
+}

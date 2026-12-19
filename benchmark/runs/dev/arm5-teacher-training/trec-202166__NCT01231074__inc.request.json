@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 16-year-old girl came to the clinic complaining of weight gain and abnormal menstrual cycles.\n1. Her BMI was 24, but she has gained 5 kg in the past few weeks.\n2. She gets tired more frequently and does not have energy to go dancing with her friends.\n3. Her lab results were remarkable for high TSH levels (15 mU/L) and low free T4 levels (0.18 ng/dl).\n4. Her anti-TPO levels were extremely high (136 IU/ml).\n5. She was diagnosed with Hashimoto disease.\n6. She does not smoke and she is not sexually active.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Reducing Antipsychotic-Induced Weight Gain in Children With Metformin\nTarget diseases: Obesity, Weight Gain, Psychotropic Induced Weight Gain\nInterventions: Metformin\nSummary: Recent but limited short term studies have shown that Metformin can slow down weight gain in obese children and in children with psychotropic-induced weight gain, two distinct pediatric populations that are at risk for obesity related co-morbid conditions. The purpose of this study is to conduct a long term prospective pilot cohort study to investigate the use of Metformin to prevent or decrease weight gain in two cohorts of children: 1) children with psychotropic induced weight gain on Metformin and 2) children with BMI above the 95th percentile on Metformin. Both study populations will be enrolled in a lifestyle weight management program\nInclusion criteria:\n 0. Children aged 10-17\n1. Currently prescribed one of the following psychotropic medications: Haloperidol, perphenazine, clozapine, olanzapine, risperidone, quetiapine, ziprasidone, aripiprazole, thioridazine, chlorprothixene, loxapine, mesoridazine, thiothixene or trifluoperazine.\n2. Documented weight gain while on prescribed medications\n3. Either >5% weight increase from the start of medication through 3 months on, or crossing into the 95th percentile for BMI, or crossing into the 85-95th percentile plus one obesity related complication.\n4. Children aged 10-17 years old with BMI >95th percentile and fasting insulin level>21.7U/L not currently on psychotropic medications\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "4a041f6cd90b20ea39a3405ed64f4485d2cdb35f19705173271ed3451061b671",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT01231074",
+  "patient_id": "trec-202166",
+  "request_id": "trec-202166__NCT01231074__inc"
+}

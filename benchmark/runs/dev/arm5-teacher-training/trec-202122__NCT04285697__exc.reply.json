@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1198579,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a18b4404b2df4d69750a6416ec30e4c7bd973b4396e7b94ac4978636a7f027fb",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 36.083568988979096,
+    "started_utc": "2026-12-18T22:27:48Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:28:24.239554776Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 977,
+    "eval_duration": 33425423000,
+    "load_duration": 1198579,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a BMI > 40 kg/m2. The patient note mentions the patient is a 31-year-old woman but provides no height or weight data to calculate BMI. However, the patient is undergoing an appendectomy, not brain tumor surgery, making this specific trial criterion contextually irrelevant to the patient's current condition. Assuming the note would mention morbid obesity if present as a significant comorbidity, and given the lack of evidence, we assume the patient does not meet this exclusion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with immune deficiency. The patient note mentions leukocytosis (elevated white blood cells) due to appendicitis, which is a sign of infection response, not immune deficiency. There is no mention of HIV, immunodeficiency disorders, or other causes of immune deficiency. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients using immunosuppressive drugs. The patient note details the patient's symptoms, lab results, and planned surgery (appendectomy) but does not list any current medications, specifically immunosuppressants. Assuming the absence of mention implies the patient is not on such drugs.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients addicted to alcohol and substances. The patient note describes abdominal pain, malaise, and appetite loss but contains no history of substance abuse or alcohol addiction. Assuming the absence of mention implies the patient is not addicted.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients who received radiotherapy or chemotherapy before surgery. The patient is presenting with acute appendicitis and has no history of cancer treatment mentioned. The planned surgery is an appendectomy, not a brain tumor surgery, and there is no evidence of prior oncologic treatment. Assuming the absence of mention implies no prior radiotherapy/chemotherapy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with diseases requiring infective endocarditis prophylaxis (e.g., rheumatic valve diseases, prosthetic valves). The patient note focuses on abdominal symptoms and appendicitis. There is no mention of cardiac history, valve diseases, or prosthetics. Assuming the absence of mention implies the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients with corruption of cranium integrity or planned emergency brain surgery. The patient has an acute appendicitis requiring emergency appendectomy, not brain surgery. There is no mention of cranium integrity issues. The context of the patient's condition (abdominal) makes this criterion not applicable to the specific pathology, but strictly speaking, the patient does not meet the exclusion condition of cranium corruption or emergency brain surgery.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes patients with systemic or intracranial infections. The patient has an acute appendicitis (localized infection) and leukocytosis, but there is no evidence of a systemic infection (sepsis) or an intracranial infection. The infection is abdominal. Assuming the absence of mention of systemic or intracranial involvement implies the patient does not meet this exclusion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The criterion excludes patients planned for transsphenoidal surgery. The patient is planned for a laparoscopic appendectomy. This surgical approach is completely different and not applicable to the patient's condition. Therefore, the patient does not meet this exclusion criterion.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The criterion excludes patients using implants during surgical intervention. The patient is scheduled for a laparoscopic appendectomy, which typically does not involve implants. There is no mention of any implants being used. Assuming the absence of mention implies no implants are planned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The criterion excludes patients using external ventricular drainage or lumbar drainage. The patient is undergoing an appendectomy, a procedure that does not involve ventricular or lumbar drainage. There is no mention of such devices. Assuming the absence of mention implies they are not used.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 955,
+    "prompt_eval_duration": 1502985000,
+    "total_duration": 35176172939
+  },
+  "request_id": "trec-202122__NCT04285697__exc"
+}

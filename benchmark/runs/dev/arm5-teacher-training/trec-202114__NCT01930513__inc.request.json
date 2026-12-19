@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 70 y/o with COPD on 2.5-3.5L O2 at baseline, OSA and obesity hypoventilation syndrome, dCHF, discharged [**2132-8-24**] now presents with agitation and altered mental status with hypoxia and O2 sats 70s on BipAp with 5L.\n1. Pt agitated then somnolent at initial presentation.\n2. Daughter reported increased agitation and altered mental status x 2-3 days with O2 sats 60s-70s at home.\n3. Daughter has also noted increased LE edema and weight gain which prompted a phone call to her PCP and increased lasix dose from 80daily to 100mg daily with some mild improvement in edema.\n4. She has had decreased appetite, PO intake, energy level at home with difficulty with ADLs.\n5. No recent history of fever, cough, chills, sputum production, CP, abd pain, or other complaints other than chronic right thigh pain last 1-2 months.\n6. Daughter also reports med compliance and compliance with BiPap at night.\n7. Past Medical History:\n- CAD; s/p 4 vessel CABG in [**2119**]\n- CHF; EF 55%, mild AS\n- obesity hypoventilation syndrome\n- obstructive sleep apnea\n- DM2\n- ventricular tachycardia; s/p ICD in [**2127**]\n- hypothyroidism\n- schizophrenia\n- COPD\n- Pneumona treated in [**4-7**] at [**Hospital1 **]\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Exercise Capacity and Daily Physical Activity in Obese Subjects With Treated Obstructive Sleep Apnea\nTarget diseases: Obstructive Sleep Apnea, Obesity\nInterventions: \nSummary: Obesity is very common worldwide and breathing problems at night (obstructive sleep apnea, OSA) are common in obesity. Despite the best treatment, obesity and OSA are linked to early death from heart problems. They are also associated with lower levels of physical activity. Exercise strategies for weight loss, increasing physical activity and improving fitness are needed for obesity. In Obese individuals with OSA~The investigators will compare corridor walking tests compared to laboratory exercise tests. The null hypothesis is that the peak oxygen uptake achieved and the cardiopulmonary response during both the six-minute walk test and Incremental Shuttle Walk Test would not be different from that observed during an Incremental Treadmill Test.~The investigators will investigate whether cycling or walking uses more calories for the same intensity. We hypothesise that cycling (weight supported) will be endured for long.~The investigators will compare commonly used exercise tests with levels of daily physical activity.~The information from these three projects will help us set up the optimal exercise program for obese individuals.\nInclusion criteria:\n 0. Obstructive Sleep Apnea\n1. Obesity BMI>30\n2. Controlled on Continuous Positive Airway Pressure for three months\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "33c9802679b46a02f283fc65ce2f06d50eab2537b1cb2559c38fa3391d9f22ad",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT01930513",
+  "patient_id": "trec-202114",
+  "request_id": "trec-202114__NCT01930513__inc"
+}

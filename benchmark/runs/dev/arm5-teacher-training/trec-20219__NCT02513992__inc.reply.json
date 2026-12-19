@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1444127,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "187084d47c344a99416049540e097f1c9077d6d0837b0bd9f0b0c958ddb655d1",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 21.88145691502723,
+    "started_utc": "2026-12-18T22:12:48Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:13:10.28105589Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 664,
+    "eval_duration": 20601555000,
+    "load_duration": 1444127,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient has 'focal epilepsy with secondary generalization' (Sentence 1), which aligns with 'unifocal'. However, the note mentions the patient was seizure-free for 20 years and only recently had a recurrence after tapering medication (Sentences 5, 6). There is no explicit statement that the epilepsy is 'refractory' (i.e., resistant to multiple anti-seizure medications). While the patient has a history of seizures, the current status of being seizure-free for two decades suggests the condition may not be currently refractory, or at least there is insufficient evidence to confirm refractoriness as defined in clinical trials (failure of adequate trials of tolerated AEDs).\",\n    [1, 5, 6],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion requires that a previous 'Early ictal SPECT with intravenous injection' was performed and failed to localize the onset zone. The patient note mentions an MRI (Sentence 1) and pending EEG reports (Sentence 8), but there is no mention of any prior SPECT scan, ictal or otherwise. Since a SPECT scan is a specific diagnostic procedure, if it had been performed, it would likely be documented. Its absence suggests it was not done.\",\n    [],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires 'several seizures per day, or clusters of several seizures per day'. The patient note describes a history of seizures starting at age 13, a second seizure two years later, and then 20 years without seizures (Sentences 2, 3, 5). The recent presentation involved a single seizure event requiring Valium (Sentence 0). There is no evidence of frequent daily seizures or clusters.\",\n    [0, 2, 3, 5],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires seizures of short duration (less than 10-15 seconds). The note describes the seizure as 'facial twitching... and generalized shaking' which required 20 mg of Valium to cease (Sentence 0). The fact that a significant dose of Valium was needed to stop the seizure implies the seizure was not extremely short (i.e., not self-terminating within seconds). There is no specific duration mentioned, but the clinical intervention suggests it lasted longer than the 10-15 second threshold.\",\n    [0],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion requires that the 'Patient asks for epilepsy surgery'. The note states the patient has 'severe intellectual disability' (Sentence 0) and that 'The patient will provide informed consent' (Sentence 10). However, there is no record of the patient or their guardian expressing a specific desire or request for epilepsy surgery. The note focuses on the acute management of a seizure and discharge, not surgical planning.\",\n    [0, 10],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 399,
+    "prompt_eval_count": 1050,
+    "prompt_eval_duration": 718694000,
+    "total_duration": 21519721983
+  },
+  "request_id": "trec-20219__NCT02513992__inc"
+}

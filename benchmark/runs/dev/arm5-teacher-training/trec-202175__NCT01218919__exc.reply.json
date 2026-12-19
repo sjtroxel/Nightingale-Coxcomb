@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1447886,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a94ff0fe40da8cdb6ce1dfa1376f91700d6a833683d2a094ae01182a3af15d1a",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.132489051000448,
+    "started_utc": "2026-12-18T23:01:05Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:01:30.939658322Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 707,
+    "eval_duration": 23934335000,
+    "load_duration": 1447886,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has hypertension and hypercholesterolemia, but these are common chronic conditions. The note does not indicate any 'major illness' that would interfere with study participation, and the patient is described as alert, cooperative, and able to comply with the protocol. Therefore, the criterion is not met.\",\n    [3, 11, 13],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states the patient does not have signs of dementia and is alert and cooperative. There is no mention of depression or other psychiatric co-morbidities. Based on the absence of mentioned psychiatric issues, we assume the patient does not have untreated clinically significant depression.\",\n    [11, 12],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any condition requiring repeated MRI scans. In the absence of such a specific medical history, we assume the patient does not have this requirement.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note lists medications offered (Levodopa and Trihexyphenidyl) but does not mention the use of anticoagulant medications. Without evidence of anticoagulant use, we assume the patient is not on them.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The note explicitly states the patient 'does not have any signs of dementia' and is 'alert and cooperative'. This directly contradicts the exclusion criterion regarding dementia interfering with cooperation or comprehension.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note explicitly states 'He does not smoke or use any illicit drugs'. There is no mention of alcohol abuse. Based on the explicit denial of drug use and lack of evidence for alcohol abuse, the patient does not meet this criterion.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention a history of seizures. In the absence of this specific medical history, we assume the patient does not have a history of seizure.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient has Parkinson's disease, which is chronic, but there is no mention of a terminal illness with a survival prognosis of less than 12 months. The disease is described as 'mild' (Hoehn-Yahr Stage I), which contradicts the concept of a terminal illness with imminent death.\",\n    [0, 2],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient is identified as a '55-year-old man'. This criterion specifically applies to females who are lactating or of childbearing potential. Therefore, this criterion is not applicable to a male patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"9\": [\n    \"The patient note does not mention any participation in drug, device, or biological trials within the preceding 30 days. In the absence of this information, we assume the patient has not participated in such trials recently.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 432,
+    "prompt_eval_count": 1115,
+    "prompt_eval_duration": 799564000,
+    "total_duration": 24862740677
+  },
+  "request_id": "trec-202175__NCT01218919__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1504516,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6814c499b70a79c2ca7948e9e02b97c9474ac1df40d70595ce3f0d763e8f14bc",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 22.993871169019258,
+    "started_utc": "2026-12-18T22:13:18Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:13:41.231617677Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 633,
+    "eval_duration": 21214539000,
+    "load_duration": 1504516,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states her past medical history is unremarkable (Sentence 10) and mentions only minor digestive issues (Sentence 6). There is no evidence of an uncontrolled medical illness. Assuming the absence of mention implies the condition is not present.\",\n    [6, 10],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes symptoms of depression (sadness, loss of interest, worthlessness) but contains no mention of verbally or physically aggressive behavior in the past month. In the absence of such a significant behavioral issue, it is assumed the patient does not exhibit behavioral dyscontrol.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient's primary diagnosis is explicitly stated as MDD (Sentence 0). There is no mention of PTSD as a primary diagnosis. Since the note focuses on MDD and family history is negative for psychologic problems, it is inferred she does not have PTSD as the primary diagnosis.\",\n    [0, 11],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"Sentence 4 explicitly states the patient does not drink alcohol or smoke. There is no mention of other substance use disorders. Based on the explicit denial of alcohol and tobacco use and the lack of other substance mentions, the criterion is not met.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is diagnosed with MDD (Sentence 0). There is no mention of bipolar disorder, psychotic disorders, psychotic symptoms, or acute suicidality/homicidality. The absence of these severe conditions in the note allows us to assume they are not present.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient is on anti-depressants (Sentence 3), but there is no mention of her receiving regular psychosocial treatment (≥ 2 times/month) for depression. The note does not list any therapy sessions. Assuming the absence of mention means she is not receiving such treatment.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient has been on anti-depressants for 6 months (Sentence 3), but there is no record of her participating in CBT for depression within the past 6 months. The absence of this specific treatment history implies she has not received it.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient's past medical history is unremarkable (Sentence 10), and there is no mention of dementia or severe cognitive impairment. The patient is able to provide informed consent and comply with the protocol (Sentence 13), suggesting no severe cognitive impairment requiring assistance with daily living.\",\n    [10, 13],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 1116,
+    "prompt_eval_duration": 720838000,
+    "total_duration": 22166524204
+  },
+  "request_id": "trec-202170__NCT03307070__exc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 55 year old man visiting his primary care physician for lower urinary tract symptoms including frequency, urgency, weak stream, incomplete emptying and intermittent flow for the past 9 months.\n1. Further evaluation revealed:\nIPSS score : 15\nPost-void residual: 70 mL\nProstate volume (TRUS): 60 mL\nProstate-specific antigen (PSA) level: 3.2 ng/mL\n10 mL/sec of maximum flow rate when urine volume was 130 mL\nHe is otherwise healthy only using Vit D 1000 units daily.\n2. His recent blood chemistry (3 days ago) was normal: \nHgb: 13.5 g/dl\nWBC: 135000 /mm3\nPlt: 350000 /ml\nPT: 11 second\nPTT: 35 second\nINR: 0.9\nCreatinine: 0.5 mg/dl\nBUN: 10 mg/dl\nU/A:\nColor: yellow\nAppearance: cloudy\nPH: 5.3\nSpecific gravity: 1.010\nGlc: 100\nNitrite: negative\nKetone: none\nLeukocyte esterase: negative\nRBC: negative\nWBC: 2 WBCs/hpf\nU/C: negative\n3. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Trial of the Safety and Efficacy of Ozarelix in Participants With Benign Prostatic Hyperplasia (BPH)\nTarget diseases: Benign Prostatic Hyperplasia (BPH), Lower Urinary Tract Symptoms (LUTS)\nInterventions: ozarelix, Placebo\nSummary: This is a multi-center, randomized, double-blind, placebo-controlled study to evaluate the efficacy of ozarelix compared to placebo in the treatment of lower urinary tract symptoms (LUTS) secondary to benign prostatic hyperplasia (BPH) in men as assessed by the International Prostate Symptom Score (IPSS) at Week 14.\nInclusion criteria:\n 0. Has the participant given written informed consent?\n1. Is the participant at least 50 years old?\n2. Is the participant diagnosed with BPH and has he had clinical signs and symptoms of BPH for ≥ 6 months?\n3. Does the participant have an IPSS ≥ 13?\n4. Does the participant have a peak urinary flow rate (Qmax) of 4-15 mL/sec (utilizing the 2-second rule) established on a voided volume of at least 125 mL?\n5. Does the participant have an IPSS Quality of life (QoL) score of ≥ 3?\n6. Does the participant have a PSA > 0.8 ng/mL?\n7. For participant with a PSA between 4 and 10 ng/mL or suspicion of prostate cancer, has the patient had a diagnostic evaluation (e.g., biopsy, PSA, velocity, etc.) that reasonably excludes the diagnosis of prostate cancer?\n8. Is the participant willing to agree not to use any other approved or experimental pharmacologic BPH treatments including but not limited to alpha blockers, 5-alpha reductase inhibitors, anti-cholinergic preparations or herbal preparations at any time during the study?\n9. Is the participant willing to restrict use of Phosphodiesterase 5 (PDE 5) inhibitors exclusively to the use of Viagra, one dose per week only and with no dosing in the 5 days immediately preceding scheduled study visit?\n10. Is the patient willing and able to abide by the protocol?\n11. Does the participant have an IPSS ≥ 13?\n12. Does the participant have an IPSS QoL score of ≥ 3?\n13. Does the participant have a post-void residual ≤ 350cc?\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "b3d98c2ce745099308b799b64bd315b1e3c56081977d2d6b96c16a55a23df3dc",
+  "criterion_count": 14,
+  "kind": "inclusion",
+  "nct_id": "NCT00743184",
+  "patient_id": "trec-202124",
+  "request_id": "trec-202124__NCT00743184__inc"
+}

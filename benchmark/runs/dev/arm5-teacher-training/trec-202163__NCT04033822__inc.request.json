@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 54-year-old obese woman admitted to the emergency department with abdominal pain that started 4 days ago with nausea and vomiting.\n1. The epigastric pain radiates to the right upper quadrant, getting worse after eating fatty food.\n2. The patient experienced similar pain twice in the past year.\n3. Her past medical history is remarkable for hypercholesterolemia and 2 NVDs.\n4. She has 2 children, and she is menopausal.\n5. She does not smoke, drink alcohol, or use illicit drugs.\n6. She is mildly febrile.\n7. Her BP is 150/85, HR 115, RR 15, T 38.2, SpO2 98% on RA.\n8. She is an obese woman with no acute distress.\n9. On palpation, she experiences epigastric tenderness and tenderness in the right upper quadrant without rebound.\n10. Bowel sounds are normal.\n11. Laboratory analysis is remarkable for elevated ESR and leukocytosis with a left shift.\n12. The ultrasound revealed several gallstones, biliary sludge and CBD stones.\n13. The smallest stone is 14mm.\n14. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Fast Track Pathway to Accelerated Cholecystectomy\nTarget diseases: Cholecystitis, Cholecystectomy\nInterventions: cholecystectomy\nSummary: More than 10% of Canadians have gallstones, and approximately 10% of these individuals will develop gallbladder inflammation related to gallstones, which is referred to as acute cholecystitis (AC). Patients with AC who do not have their gallbladder surgically removed have a 30% risk of serious complications that can lead to death. Surgery is the only definitive treatment for AC, however, there is controversy regarding the ideal timing of surgery. The two main approaches are early surgery (typically within 7 days of diagnosis) or delayed surgery (7 days to 6 weeks after diagnosis). Although preliminary evidence suggests that early surgery is associated with shorter hospital length of stay, lower risk for complications, and lower costs, practice varies widely regarding the timing of surgery. The limitations of the existing studies include small sample sizes, varied definitions of early versus delayed surgery, and an imbalance of risk between study groups. The proposed pilot study aims to inform the design of a large clinical trial that will compare the outcomes of patients with AC who receive accelerated surgery (i.e., as soon as possible with a goal of surgery within 6 hours of diagnosis) with those who receive standard care.\nInclusion criteria:\n 0. Age ≥45 years; or age ≥18 years and <45 years with at least one of the following co-morbidities: diabetes or chronic respiratory, cardiovascular, or renal disease;\n1. Diagnosis of acute cholecystitis defined by the presence of at least 2 of the following:\n2. Abdominal pain in upper right quadrant,\n3. Murphy's sign,\n4. Leukocytosis >10 × 103/μl, or\n5. Oral temperature <36.5°C or >38°C;\n6. Cholelithiasis (stones/sludge);\n7. Ultrasound signs of cholecystitis;\n8. Acute cholecystitis that requires surgery and is diagnosed during working hours;\n9. Expected to require at least an overnight hospital admission after surgery; and\n10. Provide written informed consent to participate in FAST.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "8ec81a640638a81f1cf5a1f9ea6035456163a8b30db1448820ed59e6e85b6909",
+  "criterion_count": 11,
+  "kind": "inclusion",
+  "nct_id": "NCT04033822",
+  "patient_id": "trec-202163",
+  "request_id": "trec-202163__NCT04033822__inc"
+}

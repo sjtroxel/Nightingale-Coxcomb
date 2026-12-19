@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 34 year old woman with Marfan's syndrome and known severe mitral valve prolapse with regurgitation, who was planned for a MV repair but was lost to follow-up.\n1. She remains symptomatic and is now prepared to undergo mitral valve repair/replacement surgery.\n2. EF of 65% on TTE.\n3. Past Medical History:\nMarfans Syndrome\nMVP with severe mitral regurgitation\nGastric reflux disease\nHistory of gestational diabetes mellitus\nHypertension with pregnancy\nObesity\nc-section x 2\nlaser eye surgery\ncataract surgery\nfoot surgery (shorten bone length)\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: The Effect of Posterior Annulus Elevation Technique in Reducing Residual Regurgitation During Mitral Valve Repair in Children\nTarget diseases: Mitral Valve Insufficiency\nInterventions: Posterior Mitral Annulus Elevation Technique, Conventional Mitral Valve Repair\nSummary: The main problem in mitral valve repair surgery in children is the high number of postoperative residual lesions (49% of the total cases). Residual lesions after mitral valve repair are associated with morbidity and complications in the form of hemolysis and could affect the postoperative reverse remodeling process. Surgery techniques for mitral valve repair in children have fewer choices than adult patients because of the smaller and thinner valve structure. Besides, the weakness of the mitral valve repair technique that often occurs in large left ventricles with severe mitral regurgitation, after repairing with ring annuloplasty, there is usually a mild residual regurgitation due to posterior mitral leaflet that tends to become restrictive due to being attracted by the left ventricular wall that remains big. No technique has been found to overcome the problem of mitral regurgitation residuals that occur postoperatively. Therefore, by analyzing postoperative mitral valve structural abnormalities with conventional techniques, an additional posterior mitral valve elevation technique was designed to increase the area of coaptation between two leaves of the mitral valve so that the incidence of postoperative regurgitation lesions can be reduced.\nInclusion criteria:\n 0. Patients with mitral regurgitation heart disease.\n1. Patients with an age range of 1 day - 18 years\n2. Patients with mitral regurgitation heart disease with atrial septal defects\n3. Mitral valve repair surgery performed by single surgeon (Budi Rahmat, MD)\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "d8220ba961f3c5548f9839f5fa982f1636f84586e24b7033bdc74f6428c67197",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT04518709",
+  "patient_id": "trec-202112",
+  "request_id": "trec-202112__NCT04518709__inc"
+}

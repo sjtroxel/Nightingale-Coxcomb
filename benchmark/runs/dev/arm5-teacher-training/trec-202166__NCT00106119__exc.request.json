@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 16-year-old girl came to the clinic complaining of weight gain and abnormal menstrual cycles.\n1. Her BMI was 24, but she has gained 5 kg in the past few weeks.\n2. She gets tired more frequently and does not have energy to go dancing with her friends.\n3. Her lab results were remarkable for high TSH levels (15 mU/L) and low free T4 levels (0.18 ng/dl).\n4. Her anti-TPO levels were extremely high (136 IU/ml).\n5. She was diagnosed with Hashimoto disease.\n6. She does not smoke and she is not sexually active.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Thyroid and Glucose and Energy Metabolism\nTarget diseases: Thyroid Diseases\nInterventions: Liothyronine and Levothyroxine\nSummary: This study will examine how two thyroid preparations-levothyroxine (T4) and liothyronine (T3)-affect fat and cholesterol metabolism, blood sugar regulation, and thyrotropin secretion in patients who have had their thyroid gland removed. Results of the study may help in the development of better therapies to optimize blood sugar and cholesterol levels in some patients.~Patients 18 years of age or older who have had most or all of their thyroid gland removed and are taking long-term thyroid hormone medication may be eligible for this study after screening.\nExclusion criteria:\n 0. BMI less than or equal to 20 or greater than or equal to 30 kg/m(2).\n1. Metastatic thyroid cancer or history of thyroid cancer with high risk of recurrence requiring suppressive thyroid hormone therapy (Singer 1996).\n2. Significant thyroid residual greater than 1 mL as measured by ultrasound (limited to thyroidectomized patients) or greater than 5 percent uptake at 24H on (123)I thyroid scan while on replacement therapy (limited to hypothyroid patients not undergone total thyroidectomy).\n3. History or symptoms compatible with cardiovascular disease, including paroxysmal supraventricular tachycardia, atrial fibrillation, syncopal episodes or use of prescription medications for heart conditions, including antihypertensives.\n4. Allergy to lidocaine, isoproterenol, TRH, levothyroxine, liothyronine, Tylenol #3, oxycodone, nitroglycerin.\n5. Pregnancy or unwillingness to use non-hormonal contraception during the study.\n6. Breastfeeding\n7. Use of hormonal contraceptives or estrogen replacement therapy.\n8. Use of tobacco (smoking, chewing) for the two weeks preceding the hospital admissions (metabolic testing)\n9. Diabetes mellitus, either type I or II.\n10. Hypercholesterolemia (serum levels greater than or equal to 240 mg/dL), hypertriglyceridemia (plasma levels greater than or equal to 220 mg/dL) and/or use of antilipemic therapy.\n11. Liver disease or ALT serum level greater than two fold the upper laboratory reference limit.\n12. Renal insufficiency or estimated creatinine clearance less than or equal to 50 mL/min.\n13. Use of medications/supplements/alternative therapies known to alter thyroid function.\n14. Current history or symptoms compatible with psychosis including major depression (including history of hospitalization for depression, history of attempted suicide, history of suicidal ideation).\n15. Use of antipsychotic medications\n16. History of drug or alcohol abuse within the last 5 years; current use of drugs or alcohol (CAGE greater than 3).\n17. Keloid formation (relative to skeletal muscle and subcutaneous adipose tissue biopsies).\n18. Current or previous clinically significant (requiring medical/surgical intervention) extrathyroidal manifestations of autoimmune thyroid disease (dermopathy, ophthalmopathy, arthropathy).\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "a5bf196efd0111fa949fa7126790f643b5cf65a45cdd8de8a46ff2b683c0c791",
+  "criterion_count": 19,
+  "kind": "exclusion",
+  "nct_id": "NCT00106119",
+  "patient_id": "trec-202166",
+  "request_id": "trec-202166__NCT00106119__exc"
+}

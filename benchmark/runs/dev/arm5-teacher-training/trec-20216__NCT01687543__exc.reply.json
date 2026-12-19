@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1543566,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "fe1bbcc291e038e6ce6fa4a244de062eaab6a32e2209ce2e40eb7914e81bdc04",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 21.59937763499329,
+    "started_utc": "2026-12-18T22:24:14Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:24:35.283112253Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 599,
+    "eval_duration": 17871654000,
+    "load_duration": 1543566,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with a known positive C. diff test within the last week. The patient note states the C. diff assay was positive on admission (Sentence 5) and the patient was treated for C. diff 1 month ago (Sentence 1) and recently (Sentence 3). The admission date is implied to be recent relative to the note, and the patient is currently being treated for an active infection. Therefore, the patient has a known positive test within the last week.\",\n    [5, 1, 3],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with known ulcers in the mouth, oropharynx, esophagus, and stomach. The patient note describes diarrhea, weakness, sepsis, and C. diff infection but contains no mention of ulcers in the specified areas. Assuming the absence of mention implies the absence of this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with known immune deficiencies. The patient note mentions ESRD, sepsis, and recurrent C. diff, but does not explicitly state a diagnosis of immune deficiency (e.g., HIV, agammaglobulinemia). While ESRD can affect immunity, it is not synonymous with a 'known immune deficiency' diagnosis in this context without further evidence. Assuming no mention means the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients where enteral nutrition is contraindicated. The patient note mentions the patient was in the ICU and treated with oral medications (Vanco po, Flagyl po) and encouraged to take probiotics, implying the ability to tolerate enteral intake. There is no mention of contraindications like bowel obstruction or ileus.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with pancreatitis as an admission diagnosis. The patient note lists the admission diagnosis as C. diff infection with sepsis and diarrhea. There is no mention of pancreatitis.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with ICU admission earlier during this period of illness or who are moribund. The note states the patient was 'initially admitted to the ICU' (Sentence 4) and was septic on pressors. This indicates an ICU admission occurred during the current illness period. Additionally, the patient was septic on pressors, which might suggest a critical state, but the explicit 'ICU admission earlier during this period' is met by the text stating initial ICU admission.\",\n    [4],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 462,
+    "prompt_eval_count": 1199,
+    "prompt_eval_duration": 753785000,
+    "total_duration": 18829360181
+  },
+  "request_id": "trec-20216__NCT01687543__exc"
+}

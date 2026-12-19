@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 929222,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "975949d05c8da01c85db5c5332a039ae251889338c273830fbf00a8ef2821290",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 18.846393793006428,
+    "started_utc": "2026-12-18T22:05:46Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:06:04.736707743Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 551,
+    "eval_duration": 17394060000,
+    "load_duration": 929222,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient has 'severe aortic stenosis' (Sentence 1) and 'critical aortic stenosis' (Sentence 6) with symptoms of 'progressive SOB and LE edema' (Sentence 0). The note also confirms the presence of a 'bicuspid aortic valve' (Sentence 0, 6), which is explicitly included in the criterion.\",\n    [0, 1, 6],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note indicates the patient underwent a 'preop workup for valvular replacement' (Sentence 7) and had no flow-limiting coronary artery disease (Sentence 8), suggesting they are a candidate for surgical intervention (SAVR). The note does not state that the patient is ineligible for TAVR or SAVR; in fact, the preparation for surgery implies eligibility. Therefore, the criterion requiring ineligibility is not met.\",\n    [7, 8],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The patient note identifies the patient as a '48 M' (Sentence 0), which is greater than the required age of 18 years.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 9 explicitly states: 'The patient will provide informed consent'.\",\n    [9],\n    \"included\"\n  ],\n  \"4\": [\n    \"Sentence 9 explicitly states the patient 'will comply with the trial protocol without any practical issues', satisfying the requirement to comply with study follow-up.\",\n    [9],\n    \"included\"\n  ],\n  \"5\": [\n    \"The patient note contains no information regarding the decision or status of a Clinical Review Committee. While the patient meets other criteria, the specific approval by this committee is an external administrative step not documented in the clinical note. However, since the note does not mention a rejection or ineligibility, and this is a future step, it is technically 'not enough information' to confirm the committee's specific decision, but often in these tasks, if not mentioned as a barrier, it is treated as unknown. Given the instruction to minimize 'not enough information' by assuming unmentioned medically important facts are not true, this is tricky. However, committee eligibility is not a medical fact of the patient but an administrative outcome. Thus, we cannot assume they are eligible or ineligible based solely on the note.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1006,
+    "prompt_eval_duration": 877273000,
+    "total_duration": 18503038999
+  },
+  "request_id": "trec-20212__NCT03779620__inc"
+}

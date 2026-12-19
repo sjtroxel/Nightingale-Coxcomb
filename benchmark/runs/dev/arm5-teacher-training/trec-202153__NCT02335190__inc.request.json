@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Patient is a 34-year-old woman from Jordan who comes to clinic with some general and non-specific bones and joints pain.\n1. She is married and has 3 children.\n2. Her past medical and drug history are unremarkable.\n3. Her BMI is 23, BP: 120/75, HR: 75/min.\n4. Her laboratory study is remarkable for Vit D: 14ng/ml and otherwise healthy.\n5. (Ca: 9.2mg/dl, Phosphorus: 3.2mg/dl, PTH: 28pg/ml)\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Ultrasound-guided Sacroiliac Joint Radiofrequency Ablation: A Pilot Study\nTarget diseases: Sprain of Sacroiliac Ligament, Low Back Pain, Osteoarthritis Nos, of Sacroiliac Joint\nInterventions: Radiofrequency ablation, Sensory block, Lidocaine\nSummary: The sacroiliac (SI) joint is a common source of low back pain. Radiofrequency ablation (RFA) can be used to treat low back pain from the SI joint , and is often recommended by physicians to provide long lasting pain relief. However, the use of RFA for SI joint pain has not been as successful as RFA for pain in other areas of the back and neck. X-ray guidance (fluoroscopy) is currently used to perform this procedure. Under fluoroscopy, however, it can be difficult for physicians to identify necessary landmarks, and there are risks to the patient because of radiation exposure. In contrast, ultrasound may provide better image guidance than fluoroscopy, and there is no radiation risk. The purpose of this study is to examine if ultrasound guided SI joint RFA is effective.\nInclusion criteria:\n 0. 18 years of age or older\n1. Clinical presentation compatible with SI joint origin pain (back pain below L5; localized to the SI joint area; >2 positive of 5 SI joint provocative tests).\n2. >50% index pain relief with at least one SIJ intra-articular local anesthetic block and at least one SIJ lateral branch block using the conventional fluoroscopically guided lateral branch block technique. Pain diary records for these interventions need to be on file.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "44ed5023ed0b14f4d4931e85ff256625e36e987c14ba7b845ad67f5d1a087fc0",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT02335190",
+  "patient_id": "trec-202153",
+  "request_id": "trec-202153__NCT02335190__inc"
+}

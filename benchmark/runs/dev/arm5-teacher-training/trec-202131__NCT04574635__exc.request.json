@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 37-year-old woman who came to the clinic for a routine Pap smear.\n1. The test revealed stage 1B of cervical cancer.\n2. The patient tested positive for HPV 16.\n3. She has three sexual partners and   four children.\n4. She underwent tubal ligation.\n5. She smokes 30 packs/year and drinks alcohol frequently.\n6. She is otherwise healthy.\n7. She was offered a radical hysterectomy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Human Papilloma Virus (HPV) Circulating Tumor DNA (ctDNA) in Cervical Cancer\nTarget diseases: Cervical Adenosquamous Carcinoma, Cervical Squamous Cell Carcinoma, Not Otherwise Specified, Infiltrating Cervical Carcinoma, Metastatic Cervical Carcinoma, Recurrent Cervical Carcinoma, Stage I Cervical Cancer FIGO 2018, Stage IA Cervical Cancer FIGO 2018, Stage IA1 Cervical Cancer FIGO 2018, Stage IA2 Cervical Cancer FIGO 2018, Stage IB Cervical Cancer FIGO 2018, Stage IB1 Cervical Cancer AJCC v8, Stage IB2 Cervical Cancer FIGO 2018, Stage IB3 Cervical Cancer FIGO 2018, Stage II Cervical Cancer FIGO 2018, Stage IIA Cervical Cancer FIGO 2018, Stage IIA1 Cervical Cancer FIGO 2018, Stage IIA2 Cervical Cancer FIGO 2018, Stage IIB Cervical Cancer FIGO 2018, Stage III Cervical Cancer FIGO 2018, Stage IIIA Cervical Cancer FIGO 2018, Stage IIIB Cervical Cancer FIGO 2018, Stage IIIC Cervical Cancer FIGO 2018, Stage IIIC1 Cervical Cancer FIGO 2018, Stage IIIC2 Cervical Cancer FIGO 2018, Stage IV Cervical Cancer FIGO 2018, Stage IVA Cervical Cancer FIGO 2018, Stage IVB Cervical Cancer FIGO 2018\nInterventions: Biospecimen Collection\nSummary: This study collects blood samples to determine if the DNA of HPV that causes cervical cancer can be detected in patients with cervical cancer that is new (primary), has come back (recurrent), or has spread to other places in the body (metastatic) and are undergoing treatment with surgery, radiotherapy, chemotherapy, and/or immunotherapy. Researchers may use this information to predict response (good or bad) of the cervical cancer to treatment and detect recurrent cancer sooner.\nExclusion criteria:\n 0. Other active malignancy =< 2 years prior to registration.\n1. EXCEPTIONS: Non-melanotic skin cancer\n2. NOTE: If there is a history or prior malignancy, they must not be receiving other specific treatment for cancer\n3. Pregnancy or lactation\n4. Inability on the part of the patient to understand the informed consent to be compliant with the protocol\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "06ebc63ed773b0e3a273ca6133677e40636ab2316e69e964c766921c43bac075",
+  "criterion_count": 5,
+  "kind": "exclusion",
+  "nct_id": "NCT04574635",
+  "patient_id": "trec-202131",
+  "request_id": "trec-202131__NCT04574635__exc"
+}

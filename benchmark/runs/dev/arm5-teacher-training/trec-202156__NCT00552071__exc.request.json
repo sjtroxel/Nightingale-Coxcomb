@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 41-year-old man and a known case of Acromegaly who underwent transsphenoidal surgery 4 months ago.\n1. He came to the clinic for the follow up lab studies after his primary resection surgery.\n2. His lab study shows the IGF-1 level of 4.5 ULN adjusted by sex and age.\n3. His random GH level is 4 ug/L.\n4. The recent brain MRI confirmed the residual pituitary tumor.\n5. His past medical history is only significant for acromegaly due to pituitary adenoma and the recent surgery.\n6. After his surgery he takes only vitamin D and multivitamins.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Ultrasound Guided Octreotide LAR Injection in Acromegaly\nTarget diseases: Acromegaly\nInterventions: Octreotide LAR 30 MG Injection\nSummary: Approximately half of patients with acromegaly do not respond to treatment with somatostatin receptor ligands such as octreotide LAR. This may be due to inadequate drug delivery if the standard of care regular injection is inaccurately delivered in the intramuscular (IM) compartment. Ultrasound guidance of IM injections may improve accuracy of placement of IM injections and increase drug levels, thereby improving efficacy of octreotide LAR for the treatment of acromegaly. The purpose of this study is to determine whether octreotide LAR drug levels differ if given by ultrasound-guided IM injection or by regular IM injection in patients with acromegaly.\nExclusion criteria:\n 0. Uncontrolled diabetes mellitus\n1. Pregnant or breast feeding\n2. Current gallstones\n3. History of hepatic disease, except patients with < 3 X ULN LFTs indicative of hepatic steatosis\n4. Past or current history of cancer, except for basal cell carcinoma or in situ cancer of the cervix\n5. History of glucocorticoid therapy within the past 6 months, current treatment with any chemotherapeutic agents or exogenous GH therapy\n6. History of investigational drugs administered or received within 30 days of study entry\n7. Known hypersensitivity to octreotide LAR\n8. Any other concomitant illnesses or therapy that would interfere with evaluation of efficacy or safety or increase the risk for study interruption or discontinuation in the opinion of the investigator or sponsor\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "d7c15eb713ef88e7de70bc8a4a112792d0ef6245eb3f2a93addf0f81995f46dc",
+  "criterion_count": 9,
+  "kind": "exclusion",
+  "nct_id": "NCT00552071",
+  "patient_id": "trec-202156",
+  "request_id": "trec-202156__NCT00552071__exc"
+}

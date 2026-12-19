@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 45-year-old postmenopausal woman with cytologically confirmed breast cancer.\n1. A core biopsy revealed a 3 cm invasive ductal breast carcinoma in the left upper outer quadrant.\n2. The tumor is  HER2-positive and ER/PR negative.\n3. Axillary sampling revealed 5 positive lymph nodes.\n4. CXR was remarkable for metastatic lesions.\n5. The patient is using multivitamins and iron supplements.\n6. She does not smoke or consume alcohol.\n7. She is not sexually active and has no children.\n8. She is a candidate for tumor resection and agrees to do so prior to chemotherapy.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Addition of Cisplatin to Neoadjuvant Therapy for T Locally Advanced Breast Cancer\nTarget diseases: Tubular Breast Cancer, Mucinous Breast Cancer, Invasive Ductal Breast Cancer, Inflammatory Breast Cancer\nInterventions: Paclitaxel, Cisplatin\nSummary: The investigators hypotheses that paclitaxel combined with cisplatin in a weekly-based regimen as neoadjuvant chemotherapy is effective and tolerable for locally advanced breast cancer.\nInclusion criteria:\n 0. Women aged ≥18years and ≤70 years\n1. At least on measurable disease according to the Response Evaluation Criteria in Solid Tumors (RECIST). Histologically confirmed invasive breast cancer, tumor size ≥2 cm, T2-4 N0-2M0\n2. ER/PR/HER-2 and Ki-67 status detected on core biopsy. ER/PR positive is defined as >1% stained cells and HER2-positive is defined as immuno-histochemistry (IHC) 3+ or FISH ratio ≥ 2.0\n3. No prior systemic or loco-regional treatment of breast cancer\n4. ECOG 0-2\n5. Adequate bone marrow function:WBC≥4.0×109/L, Absolute neutrophil count（ANC）≥1.5×109/L, Platelets（PLT）≥100×109/L, Hemoglobin（Hb）≥90g/L;aspartate aminotransferase(AST),Alanine aminotransferase (ALT)≤1.5 upper normal limit （UNL）, creatinine≤1.5 UNL, bilirubin≤1.5UNL\n6. No obvious main organs dysfunction\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "e8381bdf004e4cc81d5cfe3c95585d79471f90a3d4419af8205208926cd3307c",
+  "criterion_count": 7,
+  "kind": "inclusion",
+  "nct_id": "NCT02199418",
+  "patient_id": "trec-202161",
+  "request_id": "trec-202161__NCT02199418__inc"
+}

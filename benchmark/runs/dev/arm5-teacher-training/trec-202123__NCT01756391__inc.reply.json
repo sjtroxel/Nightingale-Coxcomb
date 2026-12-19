@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1551546,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8afde776b10e7d158dafe0253df1086a3baa92e267f8e29948e2b4f9a2a1ce8c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 8.753673150989925,
+    "started_utc": "2026-12-18T23:32:25Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:32:33.474650652Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 230,
+    "eval_duration": 7442576000,
+    "load_duration": 1551546,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 39-year-old man, which falls outside the required age range of 4-15 years (Grades K-8). The criterion is not applicable to an adult patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient is an adult chef, not a school-aged child attending grades K-8. Therefore, the requirement to attend a specific school for classroom sampling is not applicable.\",\n    [0, 3],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The patient is 39 years old and legally an adult, so the requirement for 'assent' (typically for minors) and 'parent/guardian' consent is not applicable. While the patient has physician-diagnosed asthma (Sentence 3) and wheezing (Sentence 3), the consent mechanism specified for children does not apply to this adult.\",\n    [3, 11],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 461,
+    "prompt_eval_count": 1033,
+    "prompt_eval_duration": 755703000,
+    "total_duration": 8360293721
+  },
+  "request_id": "trec-202123__NCT01756391__inc"
+}

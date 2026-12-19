@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Patient is a 45-year-old man with a history of anaplastic astrocytoma of the spine complicated by severe lower extremity weakness and urinary retention s/p Foley catheter, high-dose steroids, hypertension, and chronic pain.\n1. The tumor is located in the T-L spine, unresectable anaplastic astrocytoma s/p radiation.\n2. Complicated by progressive lower extremity weakness and urinary retention.\n3. Patient initially presented with RLE weakness where his right knee gave out with difficulty walking and right anterior thigh numbness.\n4. MRI showed a spinal cord conus mass which was biopsied and found to be anaplastic astrocytoma.\n5. Therapy included field radiation t10-l1 followed by 11 cycles of temozolomide 7 days on and 7 days off.\n6. This was followed by CPT-11 Weekly x4 with Avastin Q2 weeks/ 2 weeks rest and repeat cycle.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Armodafinil in Reducing Cancer-Related Fatigue in Patients With High Grade Glioma\nTarget diseases: Fatigue\nInterventions: armodafinil 150 mg, Placebo, armodafinil 250 mg\nSummary: This randomized phase III trial studies armodafinil to see how well it works in reducing cancer-related fatigue in patients with high grade glioma. Armodafinil may help relieve fatigue in patients with high grade glioma.\nInclusion criteria:\n 0. Diagnosed with glioblastoma, gliosarcoma, small cell or large cell glioblastoma, glioblastoma with oligo features, glioblastoma with primitive neuroectodermal tumor-like components (GBM-PNET) features, anaplastic astrocytoma, anaplastic oligodendroglioma, or anaplastic oligoastrocytoma who are clinically stable and have completed radiation therapy (excluding stereotactic radiosurgery) > 21 days and =< 24 months prior to enrollment; NOTE: clinical stability will be defined as a stable or improved Karnofsky performance status (KPS) compared to the prior month\n1. >= 6 score on the worst fatigue question of the BFI (Brief Fatigue Inventory, question 3); it is not required for the patient to complete the entire BFI to meet this criterion\n2. Undergone surgery (gross total or subtotal resection) or biopsy and will have been treated with concurrent radiation therapy and chemotherapy as standard of care for glioblastoma, gliosarcoma, small cell or large cell glioblastoma, glioblastoma with oligo features, glioblastoma with primitive neuroectodermal tumor-like components (GBM-PNET) features, anaplastic astrocytoma, anaplastic oligodendroglioma, or anaplastic oligoastrocytoma patients; Note: radiation must be completed, but chemotherapy is allowed; patients who are currently using Optune device will be eligible to participate in this trial\n3. Negative serum pregnancy test done =< 7 days prior to registration only for women determined to be of childbearing potential by their treating physician\n4. Ability to complete questionnaire(s) by themselves or with assistance\n5. Eastern Cooperative Oncology Group (ECOG) performance status (PS) of 0, 1, 2 or 3\n6. Provide informed written consent\n7. Willing to return to enrolling institution for follow-up (during the Active Monitoring Phase of the study)\n8. Stable dose of corticosteroid >= 14 days prior to registration\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "4686c0a9200bbfc536ecf3bab424bfd5282428868dae8cff9911afc3d3ee823a",
+  "criterion_count": 9,
+  "kind": "inclusion",
+  "nct_id": "NCT01781468",
+  "patient_id": "trec-20211",
+  "request_id": "trec-20211__NCT01781468__inc"
+}

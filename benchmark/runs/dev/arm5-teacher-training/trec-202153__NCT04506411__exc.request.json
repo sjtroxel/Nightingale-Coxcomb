@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Patient is a 34-year-old woman from Jordan who comes to clinic with some general and non-specific bones and joints pain.\n1. She is married and has 3 children.\n2. Her past medical and drug history are unremarkable.\n3. Her BMI is 23, BP: 120/75, HR: 75/min.\n4. Her laboratory study is remarkable for Vit D: 14ng/ml and otherwise healthy.\n5. (Ca: 9.2mg/dl, Phosphorus: 3.2mg/dl, PTH: 28pg/ml)\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Turmeric Efficacy for Mobility and Joint Function\nTarget diseases: Knee Discomfort, Joint Pain\nInterventions: Turmipure GOLD®, Turmeric rhizome PE 95% curcuminoids, Placebo\nSummary: The objective of the study is to test the capacity of a 12-weeks Turmipure GOLD® supplementation to reduce joint discomfort.\nExclusion criteria:\n 0. Subjects with any clinically significant levels of the safety parameters at screening\n1. Pregnant or lactating females, or wishing to become pregnant during the study\n2. Subject with joint pain related to some predisposing conditions that have adversely altered the joint tissues often due to a specific cause\n3. Subject with Kellgren-Lawrence grade 4 in the tibio-femoral compartment of the target knee\n4. Who has clinically apparent tense effusion of the target knee or other joint\n5. Who has/had viscosupplementation in any joint including the target knee or other joint within 6 months prior to screening\n6. Who has concomitant inflammatory disease or other condition that affects the joints deemed exclusionary by the Principal Investigator (e.g. rheumatoid arthritis, metabolic bone disease, psoriasis, gout, symptomatic chondrocalcinosis and active infection, etc…)\n7. Who has symptomatic osteoarthritis of the contralateral knee that is not responsive to paracetamol and requires other therapy\n8. Who is taking any treatment/supplementation which may interfere with study conduct and interpretation of study results (4-weeks washout, e.g. glucosamine, chondroitin, corticosteroids) except calcium and vitamin D supplements\n9. Who is under any medical condition deemed exclusionary by the Principal Investigator\n10. Subject has a history of drug and / or alcohol abuse at the time of enrollment\n11. Change of dietary habit within the preceding month\n12. Subject with known organic disease, including an inflammatory bowel disease, a benign or malign tumor of intestine or colon and significant systemic disease\n13. Subject currently involved in any other clinical trial or having participated in a trial within the preceding 90 days\n14. Subject with known allergy to components of the test product\n15. Subject has any concurrent medical or psychiatric condition that, in the opinion of the Investigator, would compromise his/her ability to comply with the study requirements\n16. History of cancer within the last 5 years, except basal cell carcinoma, non-squamous skin carcinoma, prostate cancer or carcinoma in situ with no significant progression over the past 2 years\n17. Significant cardiovascular, pulmonary, renal, liver, infectious disease, immune disorder, or metabolic/endocrine disorders or other disease that would preclude supplement ingestion and/or assessment of safety and the study objectives\n18. Current illnesses which could interfere with the study (e.g. prolonged severe diarrhea, regurgitation/severe, difficulty swallowing)\n19. Who is taking any anticoagulant or heparin treatment\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "0200a61e16badedbe0661e62a285de7853e593fa9fd505b1130c3470569b9438",
+  "criterion_count": 20,
+  "kind": "exclusion",
+  "nct_id": "NCT04506411",
+  "patient_id": "trec-202153",
+  "request_id": "trec-202153__NCT04506411__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1532766,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d0a9a76de4e6a3d3b26a28dd68cc3f5fe1d9ead2379cd270673077d74a7a03e2",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 9.307748379011173,
+    "started_utc": "2026-12-19T02:12:26Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:12:35.463845993Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 231,
+    "eval_duration": 6564109000,
+    "load_duration": 1532766,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion combines multiple conditions: age 18-65, generally healthy gynecological conditions, normal sexual life, high-risk HPV, and CIN or no cytological changes. 1) Age: Patient is 54 (Sentence 0), meeting 18-65. 2) Health: Patient is 'otherwise healthy' (Sentence 5), meeting the health requirement. 3) Sexual life: Patient is 'sexually active' (Sentence 2), meeting the requirement. 4) HPV: Patient tested positive for HPV 16, a high-risk type (Sentence 1), meeting the requirement. 5) Biopsy/Cytology: Patient has an 'abnormal cervical squamous intraepithelial/glandular lesion' (Sentence 0), which corresponds to CIN or cytological changes. 6) Consent: Patient will provide informed consent (Sentence 7). All sub-conditions are met.\",\n    [0, 1, 2, 5, 7],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 445,
+    "prompt_eval_count": 1030,
+    "prompt_eval_duration": 767697000,
+    "total_duration": 7764380201
+  },
+  "request_id": "trec-202167__NCT03436251__inc"
+}

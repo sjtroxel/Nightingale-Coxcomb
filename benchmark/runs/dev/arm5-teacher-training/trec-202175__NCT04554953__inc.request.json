@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 55-year-old man who was recently diagnosed with Parkinson's disease.\n1. He is complaining of slowness of movement and tremors.\n2. His disease is ranked as mild, Hoehn-Yahr Stage I.\n3. His past medical history is significant for hypertension and hypercholesterolemia.\n4. He lives with his wife.\n5. They have three children.\n6. He used to be active with gardening before his diagnosis.\n7. He complains of shaking and slow movement.\n8. He had difficulty entering through a door, as he was frozen and needed guidance to step in.\n9. His handwriting is getting smaller.\n10. He is offered Levodopa and Trihexyphenidyl.\n11. He is an alert and cooperative man who does not have any signs of dementia.\n12. He does not smoke or use any illicit drugs.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: A Combination Drug Including Fimasartan and Statins in Patients With Hypertension and Dyslipidemia\nTarget diseases: Hypertension and Dyslipidemia\nInterventions: Combination drug containing fimasartan and statins\nSummary: The primary objective of this study is to evaluate the effectiveness of a combination drug containing fimasartan and statins on the control of hypertension and dyslipidemia, and the secondary objective is to evaluate the drug cost reduction effect, patients' satisfaction level and safety of the combination drug administration.\nInclusion criteria:\n 0. Patients who provide written consent on the consent form for use of personal information after listening to explanations regarding the purpose, method, etc. of this study\n1. Adult males and females aged 19 years or above\n2. Patients who correspond to one of the following:\n3. Patients who are planning to be treated with a combination drug containing fimasartan and statins after being newly diagnosed with essential hypertension and primary hypercholesterolemia\n4. Patients who are planning to switch to a combination drug of fimasartan and statins, among those who have been diagnosed with essential hypertension or primary hypercholesterolemia and are receiving hypertension treatment that is containing an ARB or dyslipidemia treatment that is containing a statin\n5. Patients who are planning to switch to a combination drug of fimasartan and statins, among those who have been diagnosed with essential hypertension and primary hypercholesterolemia and are receiving hypertension treatment that is containing an ARB and dyslipidemia treatment that is containing a statin 4. The following test results available within 4 weeks prior to the enrollment date\n6. Total Cholesterol (TC)\n7. HDL-C ③ Triglyceride (TG) ④ LDL-C or LDL-C (Friedewald formula*)\n8. non-HDL-C (Total cholesterol - HDL-C (mg/dL)) *LDL-C = Total cholesterol - HDL-C - (triglyceride/5) (mg/dL)\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "64dd7f74b4c39304a7ff7f9f2777a72a3092e3322d34d44b2f72e671cd5154d4",
+  "criterion_count": 9,
+  "kind": "inclusion",
+  "nct_id": "NCT04554953",
+  "patient_id": "trec-202175",
+  "request_id": "trec-202175__NCT04554953__inc"
+}

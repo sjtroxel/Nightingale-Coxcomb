@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1402967,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2f88f89705d9dad02325bd18c9f60b1e8ab04dc383ea201c9dcb7dd085496271",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 28.409324715990806,
+    "started_utc": "2026-12-19T00:41:45Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:42:13.975836123Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 872,
+    "eval_duration": 27050760000,
+    "load_duration": 1402967,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient was 'planned for a MV repair but was lost to follow-up' (Sentence 0) and is 'now prepared to undergo mitral valve repair/replacement surgery' (Sentence 1). This indicates the surgery has not yet been performed. Therefore, the patient does not have a prior mitral valve replacement or repair surgery.\",\n    [0, 1],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note mentions a history of 'foot surgery', 'laser eye surgery', 'cataract surgery', and 'c-section', but there is no mention of any prior transapical surgery. In the absence of evidence for this specific invasive procedure, it is assumed the patient has not undergone it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note lists 'severe mitral regurgitation' but does not mention severe aortic or tricuspid valve disease. It also does not mention carotid stenosis. Without specific evidence of these conditions, we assume they are not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has an EF of 65% (Sentence 2) and is symptomatic due to valve disease, but there is no mention of ACC/AHA Stage D heart failure (which implies refractory symptoms requiring specialized interventions). The high EF suggests preserved systolic function, making Stage D unlikely based on available data.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has Marfan's syndrome and MVP, but the note does not list hypertrophic cardiomyopathy, restrictive cardiomyopathy, constrictive pericarditis, or other structural heart diseases causing heart failure other than dilated cardiomyopathy. Marfan's is a connective tissue disorder, not one of the listed cardiomyopathies.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note lists Marfan's syndrome and MVP but does not mention any infiltrative cardiomyopathies such as amyloidosis, hemochromatosis, or sarcoidosis. Absence of mention implies absence of these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The note mentions an EF of 65% (left ventricular function) but provides no information regarding right-sided congestive heart failure symptoms or echocardiographic evidence of right ventricular dysfunction. Without evidence of right-sided failure, the criterion is not met.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note describes 'severe mitral valve prolapse with regurgitation' but does not mention 'severe mitral annular calcification'. These are distinct pathologies; prolapse does not imply calcification. No evidence suggests this exclusion criterion is met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not contain any laboratory values regarding kidney function or Glomerular filtration rate (GFR). While the note mentions 'Gastric reflux disease' and 'Obesity', it lacks renal data. However, per instructions, if a medically important fact is not mentioned, we assume it is not true (i.e., GFR is not < 30) unless there is a strong reason to suspect otherwise. No history of renal failure is noted.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient is described as 'symptomatic' but is 'prepared to undergo' surgery and will 'comply with the trial protocol'. There is no mention of hemodynamic instability, systolic pressure < 90 mm Hg, cardiogenic shock, or the need for inotropic support or mechanical assistance. The patient appears stable enough for planned surgery.\",\n    [1, 4],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 418,
+    "prompt_eval_count": 1011,
+    "prompt_eval_duration": 706076000,
+    "total_duration": 28036727438
+  },
+  "request_id": "trec-202112__NCT02719912__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 978501,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9492a06b405fd0f0c4fd572e2d29b069dc67c6ced6bda1b8ce3e5f0f4d914582",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 16.76823767501628,
+    "started_utc": "2026-12-18T22:28:45Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:29:01.475615209Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 408,
+    "eval_duration": 14918403000,
+    "load_duration": 978501,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is explicitly diagnosed with migraine headache in sentence 5, and the note describes symptoms consistent with migraine (pulsating pain, nausea, photophobia) without mentioning other headache types. Therefore, the patient does not meet the exclusion criterion of having headaches other than migraine.\",\n    [5, 2, 3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient's diagnosis is migraine (sentence 5), and the symptoms described (pulsating, severe, associated with nausea/photophobia) are characteristic of migraine, not tension or sinus headaches. There is no mention of episodic tension or sinus headaches.\",\n    [5, 2, 3],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is 15 years old (sentence 0), which is well below the age of 50. Therefore, the criterion regarding onset after age 50 is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The note states the patient is 'under treatment' (sentence 5) but does not specify the number of previous prophylactic regimens tried or whether they failed. However, given the patient is 15 and the note does not mention a history of multiple failed treatments, and assuming a good note would mention significant treatment failure history if it existed, we infer she has not failed more than two regimens.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention any history of overusing pain medications or other medications. In the absence of such a report, and assuming a comprehensive note would flag medication overuse, we infer the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 912,
+    "prompt_eval_duration": 566248000,
+    "total_duration": 15700647462
+  },
+  "request_id": "trec-202135__NCT00236509__exc"
+}

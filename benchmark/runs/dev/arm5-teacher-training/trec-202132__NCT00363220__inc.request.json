@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 17 year old boy  complains of vomiting, non-bloody diarrhea, abdominal pain, fever, chills and loss of appetite for the past 3 days.\n1. He ate a salad at a restaurant prior to his diarrhea onset.\n2. Physical exam was remarkable for pallor, jaundice, and diffuse abdominal tenderness.\n3. Lab results were as follows:\nHemoglobin: 9.7 g/dL\nPlatelet: 110,000 /cu.mm\nCreatinine: 3.6 mg/dL\nblood urea nitrogen (BUN): 73 mg/dL\ndirect bilirubin: 2.4 mg/dL\nlactate dehydrogenase (LDH): 881 IU/L (normal: 110-265 IU/L)\nPeripheral blood smear showed a moderate number of schistocytes and helmet cells.\n4. Shiga-like toxin-producing E. coli (STEC) stx1/stx2 were found in stools.\n5. He has no other underlying disease and he is not on any medications.\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Community - Associated Extended-spectrum Beta-lactamases (ESBL)\nTarget diseases: Infection, E Coli Infections, Klebsiella Infections, Proteus Infections\nInterventions: \nSummary: The purpose of this study is to review patients with E. coli infections at the University of Pittsburgh Medical Center (UPMC) from September 1, 2006 to August 31, 2007 to determine if these infections have arisen in the community rather than in hospitals or nursing homes. The occurrence of such resistant isolates could be devastating if they were associated with bloodstream infection, such as sometimes accompanies a urinary tract infection, since antibiotic resistant E. coli is not suspected in isolates coming from the community. Therefore, the aims of this study are to:~Review whether extended-spectrum beta-lactamase (ESBL)-producing organisms (E. coli, Klebsiella species and Proteus species) are hospital-acquired, healthcare-associated, or community-associated.~Investigate the prevalence of ESBL-positive E. coli in foodstuffs (beef, poultry, turkey, and pork), as a potential source for ESBL producers in the community.~Compare the clonal relationship of the genome and resistance plasmids carried by the ESBL-producing isolates (healthcare-associated, community-associated, and of animal origin) and study the associations of ESBL-mediated resistance with resistance to other classes of antimicrobials.\nInclusion criteria:\n 0. All patients with E. coli, Klebsiella species, and Proteus species infections during the time period of the study will be reviewed. A community-associated E. coli isolate will be defined as one which was recovered from a clinical culture from a patient at UPMC who had no established risk factors for infection with an antibiotic resistant organism. Established risk factors are defined as:\n1. Isolation of the organism two or more days after admission for hospitalization OR\n2. History of hospitalization, surgery, dialysis, or residence in a long-term care facility within one year before the culture date OR\n3. The presence of an indwelling catheter or percutaneous medical device (eg, tracheostomy tube, gastrostomy tube, or Foley catheter) at the time of the culture OR\n4. Previous isolation of an antibiotic resistant organism.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f4b63d41922962466e14fa457c9f7a4ab747853f7f5b3d1ceca650e23c8f66f0",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT00363220",
+  "patient_id": "trec-202132",
+  "request_id": "trec-202132__NCT00363220__inc"
+}

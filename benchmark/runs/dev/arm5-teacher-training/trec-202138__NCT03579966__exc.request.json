@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 35-year-old woman with myasthenia gravis, class IIa.\n1. She complains of diplopia and fatigue and weakness that affects mainly her upper limbs.\n2. She had a positive anti-AChR antibody test, and her single fiber electromyography (SFEMG) was positive.\n3. She takes pyridostigmine 60 mg three times a day.\n4. But she still has some symptoms that interfere with her job.\n5. She is a research coordinator and has 3 children.\n6. Her 70-year-old father has hypertension.\n7. She does not smoke or use illicit drugs.\n8. She drinks alcohol occasionally at social events.\n9. Her physical exam and lab studies were not remarkable for any other abnormalities.\n10. BP: 110/75\nHgb: 11 g/dl\nWBC: 8000 /mm3\nPlt: 300000 /ml\nCreatinine: 0.5 mg/dl\nBUN: 10 mg/dl\nBeta hcg: negative for pregnancy\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Long Term Safety Study of Amifampridine Phosphate in MuSK-MG (Muscle Specific Tyrosine Kinase Myasthenia Gravis)\nTarget diseases: Myasthenia Gravis, MuSK\nInterventions: Amifampridine Phosphate\nSummary: Evaluate the long-term safety of amifampridine phosphate in the symptomatic relief of antibody positive MuSK-MG.\nExclusion criteria:\n 0. Epilepsy and currently on medication\n1. Clinically significant abnormalities in ECG, in the opinion of the Investigator\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f446a1996eb8602306fc44efd00fcdfccf03c46768b3c8b405ef7194087f6f3e",
+  "criterion_count": 2,
+  "kind": "exclusion",
+  "nct_id": "NCT03579966",
+  "patient_id": "trec-202138",
+  "request_id": "trec-202138__NCT03579966__exc"
+}

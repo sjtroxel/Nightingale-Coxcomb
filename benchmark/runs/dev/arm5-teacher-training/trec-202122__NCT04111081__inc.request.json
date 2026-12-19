@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 31-year-old woman complaining of abdominal pain.\n1. The pain started last night as diffuse abdominal discomfort.\n2. She had poor appetite as well as malaise.\n3. The pain worsened in intensity and became sharp in the morning.\n4. The pain became localized to the right lower quadrant in the morning.\n5. The temperature is within the normal limits with normal vital signs.\n6. Focal tenderness and guarding were observed during palpation of the right lower quadrant.\n7. Palpation of the left lower quadrant causes pain on the right.\n8. Her lab work is remarkable for leukocytosis.\n9. Computed Tomography of the abdomen with contrast shows the presence of a distended appendix with thickened appendiceal wall without perforation, abscess or gangrene.\n10. She is a candidate for laparoscopic appendectomy under general anesthesia.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Auricular Pressure for Postoperative Pain After Hemorrhoidectiomy: a Randomized Controlled Trial\nTarget diseases: Postoperative Pain\nInterventions: Auricular pressure, Shame auricular pressure\nSummary: Auricular pressure is effective for postoperative analgesia after hemorrhoidectomy, but the evidence is not sufficient.\nInclusion criteria:\n 0. Meet the diagnostic criteria of grade II-IV mixed hemorrhoids and meet the operation conditions;\n1. Age 18\n2. External stripping and internal ligation of mixed hemorrhoids, general anesthesia or lumbar shu point anesthesia;\n3. VAS score ≥3 points after the implementation of analgesia pump;\n4. Improve clinical auxiliary examination and sign informed consent.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "6f67254ec1693f42070f386f2246e9cd91d93cab0f669cb9b4b2de47f23e6afc",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT04111081",
+  "patient_id": "trec-202122",
+  "request_id": "trec-202122__NCT04111081__inc"
+}

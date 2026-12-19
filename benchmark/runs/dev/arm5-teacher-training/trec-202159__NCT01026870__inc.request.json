@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15-year-old boy with asthma diagnosed a year ago.\n1. He presents with shortness of breath, chest tightening and cough.\n2. According to his mother, he didn't respond to the usual corticosteroid inhaler.\n3. He was admitted to the emergency department with diagnosis of severe asthma exacerbation.\n4. He is a candidate for general corticosteroid therapy.\n5. Spirometry revealed a forced expiratory volume in the first second (FEV1) of 60% of the predicted.\n6. His past medical history is non-significant.\n7. His family history is significant for asthma in his mother and his uncle.\n8. He used to be treated with combination of inhaled corticosteroids and Zafirlukast.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Efficacy and Safety of Mometasone Furoate for Persistent Asthma Previously Treated With Low-Dose Inhaled Glucocorticosteroids (ICS) (Study P06115)\nTarget diseases: Asthma\nInterventions: SCH 32088 mometasone furoate (MF) metered-dose inhaler, Placebo metered-dose inhaler BID\nSummary: Mometasone furoate (MF) is a synthetic glucocorticosteroid that, when administered to asthma patients with a dry powder inhaler (Asmanex® Twisthaler®) at dosages of 100 to 400 mcg twice daily, has been shown to improve lung function, reduce symptoms of asthma, and reduce frequency and severity of exacerbations by reducing airway inflammation, with a relatively low potential to cause systemic side effects such as hypothalamic-pituitary-adrenal (HPA) axis suppression.~An experimental formulation of MF 100 mcg delivered twice daily via a pressurized metered-dose inhaler (MDI) also has been shown to be effective in improving lung function of asthma patients as measured by forced expiratory volume in 1 second (FEV1). This trial is designed to verify the effectiveness of twice daily MF MDI 100 mcg in treating asthma in adults and adolescents previously treated with low dosages of inhaled corticosteroids (ICS), as measured by improvement in morning FEV1 and time to first asthma exacerbation over 12 weeks of treatment.\nInclusion criteria:\n 0. An adult or adolescent subject with a diagnosis of persistent asthma of >=6 months duration may be selected for this study.\n1. Both subject (and/or parent/guardian, if appropriate) and investigator must agree that changing therapy is acceptable and poses no inherent risk.\n2. Subject must have been using a low daily maintenance dose of inhaled corticosteroids (ICS), with or without added long-acting β2-agonist (LABA), for >=12 weeks prior to Screening, and must have been on a stable regimen (daily dose unchanged) for at least the last 2 weeks of that period.\n3. At Screening, the subject must have a prebronchodilator FEV1 between 60% and 90% of the predicted value when restricted medications have been withheld.\n4. To be randomized, the subjects must be symptomatic with FEV1 at Baseline must be between 50% and 85% of predicted.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "99002fedaa61d8111e2b10f6e74656363c956773939383c1cfd92da23c2a5119",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT01026870",
+  "patient_id": "trec-202159",
+  "request_id": "trec-202159__NCT01026870__inc"
+}

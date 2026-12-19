@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1566525,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8abfad18a12bd2ce09d307f705149190b79ea68e177ad20d107982fb24364ee7",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.97408786698361,
+    "started_utc": "2026-12-18T23:24:28Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:24:42.888671539Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 330,
+    "eval_duration": 11717152000,
+    "load_duration": 1566525,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to have delivered between January 2013 and December 2014. The patient note describes a 16-year-old girl with Hashimoto disease who is not sexually active (Sentence 6) and makes no mention of pregnancy or delivery. Since she is not pregnant, she could not have delivered during the specified period.\",\n    [\n      6\n    ],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires a gestational age between 37 and 42 weeks. The patient is not pregnant (Sentence 6 states she is not sexually active), so she has no gestational age. This criterion is not applicable to her current status.\",\n    [\n      6\n    ],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The criterion requires registration with care documents at the first prenatal visit prior to the 15th gestational week. As the patient is not pregnant (Sentence 6), she has not had a prenatal visit. This criterion is not applicable.\",\n    [\n      6\n    ],\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The criterion requires at least five follow-up visits until delivery. Since the patient is not pregnant and has not delivered (Sentence 6), she cannot have had prenatal follow-up visits. This criterion is not applicable.\",\n    [\n      6\n    ],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 821,
+    "prompt_eval_duration": 2257264000,
+    "total_duration": 14241056704
+  },
+  "request_id": "trec-202166__NCT03154268__inc"
+}

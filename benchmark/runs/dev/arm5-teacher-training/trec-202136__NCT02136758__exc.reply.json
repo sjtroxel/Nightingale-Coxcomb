@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1424387,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6d41fb54d53040932f3b3ef25109619baa2999131f60105ad14c07baa47c8000",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 17.070224255992798,
+    "started_utc": "2026-12-18T22:15:07Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:15:23.719502796Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 551,
+    "eval_duration": 15623542000,
+    "load_duration": 1424387,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 32 years old (Sentence 0), which is greater than 18. The criterion for age <18 is not met.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has a heart rate of 195/min (Sentence 8), which indicates a significant arrhythmia. While the note states 'cardiac assessment is normal' (Sentence 9), a heart rate of 195 is clinically inconsistent with a normal assessment and suggests an uncontrolled arrhythmia or unstable condition. This meets the exclusion criterion for uncontrolled arrhythmia.\",\n    [8, 9],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"The patient completed a four square step test (Sentence 7) and has normal joints and ROM (Sentence 10), indicating no physical disabilities precluding exercise. There is no mention of medical conditions preventing diet consumption. The patient is not excluded based on these factors.\",\n    [7, 10],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"Sentence 11 explicitly states the patient will provide informed consent and comply with the protocol. Therefore, the patient does not meet the exclusion criterion of inability or unwillingness to give consent.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note mentions a normal cardiac assessment (Sentence 9) but does not provide specific data on left main stenosis or ejection fraction. However, a 'normal' cardiac assessment in a clinical note typically implies the absence of severe structural defects like significant stenosis or severely reduced ejection fraction. Assuming the note captures critical disqualifying findings, we infer these conditions are not present.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"Sentence 5 states the patient does not smoke or use any drugs. There is no mention of alcohol abuse or history of substance abuse. Based on the explicit denial of drug use and the absence of any mention of alcohol issues, the patient does not meet the exclusion criterion.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient completed the four square step test (Sentence 7) and has normal joints and ROM (Sentence 10), demonstrating the ability to ambulate. The patient is not bedridden.\",\n    [7, 10],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 1018,
+    "prompt_eval_duration": 635847000,
+    "total_duration": 16422630862
+  },
+  "request_id": "trec-202136__NCT02136758__exc"
+}

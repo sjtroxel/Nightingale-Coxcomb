@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1260488,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1d6fcb28bb6c7882271cc357952339a2fec86d9080e941971e2c92a22b23efc2",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.723619109019637,
+    "started_utc": "2026-12-19T01:50:39Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:51:06.184761664Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 746,
+    "eval_duration": 24657714000,
+    "load_duration": 1260488,
+    "message": {
+      "content": "{\n  \"1\": \"The patient note does not mention HIV status. Since HIV is a significant medical condition that would typically be documented in a comprehensive admission note for a TB patient, its absence suggests the patient does not have HIV. Therefore, the criterion is not met.\",\n  \"2\": [],\n  \"3\": \"not excluded\"\n}\n\n{\n  \"2\": \"The exclusion criterion 'Past history of TB' applies only to 'Healthy volunteers'. The patient note explicitly states the patient has been diagnosed with active tuberculosis (positive sputum culture, infiltrate on X-ray). Therefore, this criterion is not applicable to this patient as they are not a healthy volunteer.\",\n  \"2\": [0, 5, 6],\n  \"3\": \"not applicable\"\n}\n\n{\n  \"3\": \"The patient is identified as a 30-year-old male in sentence 0. Pregnancy and lactation are conditions exclusive to females. Therefore, this criterion is not applicable to a male patient.\",\n  \"2\": [0],\n  \"3\": \"not applicable\"\n}\n\n{\n  \"4\": \"The patient note provides a detailed list of lab studies (sentence 7) including glucose-related markers implicitly via general health, but does not explicitly mention a diagnosis of diabetes. Given the patient is described as 'previously healthy' (sentence 2) and no diabetes is listed in the history or labs, it is reasonable to infer the patient does not have a known history of diabetes.\",\n  \"2\": [2, 7],\n  \"3\": \"not excluded\"\n}\n\n{\n  \"5\": \"The patient note mentions the patient is 'previously healthy' (sentence 2) and does not list any current medications. There is no mention of proton pump inhibitors, bismuth, or TB treatment in the last 15 days. Since the patient is being admitted for a new diagnosis (10 days of symptoms) and has no prior treatment history mentioned, it is inferred they have not used these specific preparations recently.\",\n  \"2\": [2, 6],\n  \"3\": \"not excluded\"\n}\n\n{\n  \"6\": \"The patient note states the patient is 'previously healthy' (sentence 2) and has a new diagnosis of TB with drug-sensitive strains (sentence 6). There is no mention of any prior TB treatment or failure. The absence of such a significant history in the note implies the patient has not had a failed TB treatment.\",\n  \"2\": [2, 6],\n  \"3\": \"not excluded\"\n}\n\n{\n  \"7\": \"The patient note does not mention any known allergies to aspirin, mannitol, citric acid, or aspartame. The patient is described as 'previously healthy' (sentence 2). In the absence of documented allergies in a clinical note, it is standard to assume the patient does not have these specific known allergies.\",\n  \"2\": [2],\n  \"3\": \"not excluded\"\n}\n\n{\n  \"8\": \"The patient note describes a 30-year-old male with active TB, normal vital signs (sentence 4), and normal liver/kidney function (sentence 7). Sentence 8 explicitly states the patient 'will comply with the trial protocol without any practical issues'. There is no evidence of a medical disorder that would make participation unsafe.\",\n  \"2\": [4, 7, 8],\n  \"3\": \"not excluded\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 487,
+    "prompt_eval_count": 1813,
+    "prompt_eval_duration": 1414005000,
+    "total_duration": 26203320224
+  },
+  "request_id": "trec-202146__NCT01301144__exc"
+}

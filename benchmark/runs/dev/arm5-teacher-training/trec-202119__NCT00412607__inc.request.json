@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 65 yo man with history of CAD and prior MI, HLD, HTN, ventricular tachycardia, and syncope was admitted earlier today evaluation of syncope and ventricular arrhythmias.\n1. He was recently discharged after a negative work-up for syncope which included the implantation of a cardiac monitoring device.\n2. It was interrogated at the OSH and per report the monitor read from yesterday: 40 seconds of VT and then bradycardia with a rate of 39 shortly thereafter corresponding with his symptoms.\n3. Overnight, the patient went into monomorphic VT on telemetry.\n4. The patient was found to be unresponsive.\n5. CPR was initiated, unclear if the patient had a pulse.\n6. Within one minute the patient returned to sinus rhythm.\n7. The patient does not report any symptoms prior to this episode.\n8. Currently, the patient feels presyncope and nausea, but denies chest pain.\n9. Patient is to be transferred to the CCU for catheterization and EPS.\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Catheter Evaluation for Endocardial Ablation in Patients With Ventricular Tachycardia\nTarget diseases: Ventricular Tachycardia\nInterventions: NAVISTAR® THERMOCOOL® Catheter\nSummary: The primary objective is to provide additional corroborative safety and efficacy data for the Navistar ThermoCool catheter for the treatment of subjects with ischemic Ventricular Tachycardia.\nInclusion criteria:\n 0. Documented spontaneous episodes of sustained ventricular tachycardia (must satisfy one)\n1. For patients with ICDs: Documented episodes must be four (4) or greater for entry into the study.\n2. For patients without ICDs: Documented episodes must be two (2) or greater within two (2) months and the assessment will be performed by a review of ECGs and hospitalization records.\n3. Incessant VT due to prior myocardial infarction (defined as present for more than one (1) hour and refractory to or immediately recurrent after administration of antiarrhythmic medication and cardioversion).\n4. Spontaneous occurrence of symptomatic ventricular tachycardia despite antiarrhythmic drug therapy or ICD intervention.\n5. Left ventricular ejection fraction > 10% as estimated by echocardiography, contrast ventriculography or radionuclide imaging within the previous ninety (90) days.\n6. Age eighteen (18) years or older.\n7. Signed Patient Informed consent form.\n8. Able and willing to comply with all pre-, post-, and follow-up testing requirements.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "606d88c10e2723af99a4aced693636b3dcfb44d4ac8692ce1ccd1976b81484a9",
+  "criterion_count": 9,
+  "kind": "inclusion",
+  "nct_id": "NCT00412607",
+  "patient_id": "trec-202119",
+  "request_id": "trec-202119__NCT00412607__inc"
+}

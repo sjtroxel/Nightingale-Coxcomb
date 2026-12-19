@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1515116,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f74efbe02ad1cc48e4cb8b76c767b20c7b94d3d7b530a85da599dcf728fa03b6",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 12.45763240600354,
+    "started_utc": "2026-12-18T21:31:58Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:32:10.350763529Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 358,
+    "eval_duration": 11477056000,
+    "load_duration": 1515116,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is 24 years old (Sentence 0). This falls within the required age range of 10-60 years.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to be using Continuous Glucose Monitoring (CGM) for at least the last 3 months. The patient note mentions the patient lost his 'glucometer' and 'glucose testing supplies' (Sentence 2) and lists lab values including A1c (Sentence 9), but there is no mention of the patient currently using or having used a CGM device. Since CGM is a specific medical device distinct from standard glucometers, and the note does not mention it, we assume the patient does not meet this requirement.\",\n    [2, 9],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires less than 10% variation in prescribed long-acting dosages in the previous 3 months. The note states the patient has been using insulin glargine 55 units once daily (Sentence 6), but it also states he has been homeless and lost his insulin supply for 3 days (Sentence 2). The note does not provide a history of dosage changes over the previous 3 months, nor does it confirm if the 55 units dose has been stable. Without a record of the dosage history over the last 3 months, it is impossible to verify if the variation was less than 10%.\",\n    [2, 6],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 851,
+    "prompt_eval_count": 1206,
+    "prompt_eval_duration": 517076000,
+    "total_duration": 12003025303
+  },
+  "request_id": "trec-202129__NCT02634216__inc"
+}

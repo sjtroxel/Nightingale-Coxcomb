@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1469196,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0aafd4216f5b3ef1257b80695f1e9a90b44b8c74c80d1de9743e47a6148d6a0f",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 27.957481933990493,
+    "started_utc": "2026-12-18T23:55:34Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:56:02.608216539Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 821,
+    "eval_duration": 26582505000,
+    "load_duration": 1469196,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with watery diarrhea due to C. diff infection. The note does not mention any history of chronic diarrheal illnesses like ulcerative colitis or Crohn's disease, nor does it state she routinely passes loose stool outside of the acute infection. Assuming the absence of mention implies the absence of these chronic conditions.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes a hospital admission and treatment course but contains no mention of any planned surgery for CDI within the next 24 hours.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is a 55-year-old woman. While she is likely pre-menopausal, the note does not explicitly state her pregnancy status, sterilization status, or results of a pregnancy test. However, the note states she will provide informed consent and comply with the protocol, which typically includes pregnancy testing requirements. Without explicit evidence of a positive test or refusal, and given the instruction to assume facts not mentioned are not true if medically important, we assume she is not pregnant and will comply with testing.\",\n    [0, 9],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention that the patient is currently breastfeeding or planning to breastfeed. Based on the instruction to assume unmentioned medically important facts are not true, she is not excluded on this basis.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note details a history of C. diff infections and treatments with Vanco and Flagyl, but there is no mention of previous receipt of Bezlotoxumab (BEZLO).\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The note mentions antibiotic use and treatment for C. diff, but there is no record of the patient receiving immune globulin within the last 6 months or planning to receive it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient received Vanco and Flagyl for C. diff. The note states she was treated with Vanco for an extended course of 6 weeks (Sentence 7). The exclusion criterion refers to 'non-SOC CDI therapy'. Vancomycin is the standard of care (SOC) mentioned in the trial title. Flagyl (Metronidazole) is also a standard treatment, though often second-line or used in combination. The note does not mention any non-standard therapies (like fecal transplant or experimental drugs) within 14 days. The current treatment aligns with SOC.\",\n    [2, 3, 6, 7],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The note explicitly states the patient was treated with Vanco for an extended course of 6 weeks (Sentence 7). The exclusion criterion is for planned treatment with SOC therapy for *longer* than 6 weeks. A 6-week course does not exceed 6 weeks.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note lists treatments including Vanco, Flagyl, and probiotics. There is no mention of the patient taking medications specifically to control diarrhea such as loperamide or diphenoxylate/atropine.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note mentions a history of ESRD, sepsis, and C. diff, but does not mention a history of decompensated congestive heart failure. Assuming the absence of this specific diagnosis in the history means the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 482,
+    "prompt_eval_count": 1202,
+    "prompt_eval_duration": 812182000,
+    "total_duration": 27552026031
+  },
+  "request_id": "trec-20216__NCT03880539__exc"
+}

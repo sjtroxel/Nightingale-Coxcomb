@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 65 yo man with history of CAD and prior MI, HLD, HTN, ventricular tachycardia, and syncope was admitted earlier today evaluation of syncope and ventricular arrhythmias.\n1. He was recently discharged after a negative work-up for syncope which included the implantation of a cardiac monitoring device.\n2. It was interrogated at the OSH and per report the monitor read from yesterday: 40 seconds of VT and then bradycardia with a rate of 39 shortly thereafter corresponding with his symptoms.\n3. Overnight, the patient went into monomorphic VT on telemetry.\n4. The patient was found to be unresponsive.\n5. CPR was initiated, unclear if the patient had a pulse.\n6. Within one minute the patient returned to sinus rhythm.\n7. The patient does not report any symptoms prior to this episode.\n8. Currently, the patient feels presyncope and nausea, but denies chest pain.\n9. Patient is to be transferred to the CCU for catheterization and EPS.\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Remote Cardiac Monitoring of Higher-Risk Emergency Department Syncope Patients After Discharge - A Pilot Study\nTarget diseases: Syncope, Arrhythmia\nInterventions: Cardiophone\nSummary: 2-3% of emergency department (ED) syncope patients suffer arrhythmia/death within 30-days of disposition (either as inpatient or at home) and we have recently developed the Canadian Syncope Arrhythmia Risk Score (CSARS) to predict these outcomes. Currently, only holter monitoring is used and is applied a few days later. New and innovative remote (out-of-hospital) external cardiac monitoring technology has made prolonged monitoring possible .~The primary objective is to compare diagnostic yield (identification of arrhythmia that requires treatment) for the following two strategies among higher-risk syncope patients discharged home from ED: 15-day external cardiac monitoring (intervention arm) versus 48-hour Holter monitor (control arm) Methods: The study will be a double-blind RCT comparing two different approaches for detecting serious arrhythmias among high-risk ED syncope patients who are discharged home. Cardiophone (live monitor) will be used for the intervention arm and the Mobile Cardiac Telemetry (MCT) device will be used for the control arm and both devices applied prior to ED discharge. For patient safety purposes and to ensure that the patients are similar in both arms, all of the study patients will be monitored for 15-days. MCT will function as a holter for first 48-hours and this will be used to compare the diagnostic yield in the two study arms. After written informed consent, patients will be randomized 1:1 with allocation concealed by web-based randomization and stratified based on the total CSARS scores. Data collection: patient demographics, medical history, score predictors, device data (failure, false alarms, duration worn), patient symptoms and comfort. Primary outcome will be diagnostic yield at 15-days in the two study arms and primary analysis will compare the diagnostic yield by intention to treat principle controlling for the stratification factor. Sample Size: 300 patients per arm (600 total) to detect a 10% difference in diagnostic yield between the arms.~Impact: Our study will increase early identification of patients with serious underlying arrhythmia by combining the CSARS risk tool with innovative remote monitoring technology.\nInclusion criteria:\n 0. Adult (age ≥18 years) patients with syncope\n1. High-risk as per the Canadian Syncope Arrhythmia Risk Score (score > or =3)and being discharged home after ED physician or consultant assessment.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "7d52964698c524e20b544c6f4f7b739b33edf180ccf3d2091bea92881e02ec05",
+  "criterion_count": 2,
+  "kind": "inclusion",
+  "nct_id": "NCT02786940",
+  "patient_id": "trec-202119",
+  "request_id": "trec-202119__NCT02786940__inc"
+}

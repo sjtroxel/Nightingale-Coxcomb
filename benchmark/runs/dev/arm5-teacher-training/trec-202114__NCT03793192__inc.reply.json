@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 970652,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "37ea0e9e5d448a5db8b6be9fe28fca7cd1d8d9886228d3afe3a4fbc8bf3b8615",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 34.28537788300309,
+    "started_utc": "2026-12-18T22:08:10Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:08:43.925724741Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 694,
+    "eval_duration": 32436118000,
+    "load_duration": 970652,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is 70 years old (Sentence 0). This meets the criterion of being 18 years or older.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note explicitly lists COPD in the Past Medical History (Sentence 7) and mentions the patient has COPD in the first sentence (Sentence 0). This confirms a physician diagnosis.\",\n    [0, 7],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note states the patient was 'discharged' (Sentence 0) and presents with acute symptoms requiring hospitalization (agitation, altered mental status, hypoxia). The context of being discharged and now presenting implies a recent hospitalization or observation stay, which is the premise for this study targeting recently discharged patients. However, the specific duration (23-hour observation vs inpatient) is not explicitly detailed in the text, but the discharge status strongly implies an inpatient or observation stay occurred.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient presents with hypoxia, altered mental status, and COPD exacerbation symptoms (Sentence 0, 2). COPD exacerbation is a condition sensitive to the CMS Hospital Readmission Reduction Program. The patient meets the premise of having a respiratory condition listed.\",\n    [0, 2],\n    \"included\"\n  ],\n  \"4\": [\n    \"The patient presents with acute hypoxia (O2 sats 70s), agitation, and altered mental status in the context of known COPD (Sentence 0, 2). This clinical picture is consistent with a COPD exacerbation.\",\n    [0, 2],\n    \"included\"\n  ],\n  \"5\": [\n    \"The patient note lists COPD and OSA but does not mention a diagnosis of Asthma. While overlap is possible, there is no direct evidence of Asthma in the note. Based on the instruction to assume facts not mentioned are not true, the patient does not meet this specific criterion.\",\n    [],\n    \"not included\"\n  ],\n  \"6\": [\n    \"The patient has a history of CHF (dCHF mentioned in Sentence 0, CHF in Sentence 7) and presents with increased LE edema and weight gain (Sentence 3), which are signs of decompensated heart failure. This meets the criterion.\",\n    [0, 3, 7],\n    \"included\"\n  ],\n  \"7\": [\n    \"The patient note mentions a history of pneumonia treated in the past (Sentence 7), but the current presentation is described as agitation, altered mental status, and hypoxia without fever, cough, or sputum production (Sentence 5). There is no evidence of an active pneumonia admission.\",\n    [5, 7],\n    \"not included\"\n  ],\n  \"8\": [\n    \"The patient has COPD, which is a chronic airway disease. This criterion is met by the diagnosis of COPD.\",\n    [0, 7],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 399,
+    "prompt_eval_count": 1077,
+    "prompt_eval_duration": 1079612000,
+    "total_duration": 33757632256
+  },
+  "request_id": "trec-202114__NCT03793192__inc"
+}

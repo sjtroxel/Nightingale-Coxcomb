@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1483486,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4cc443a1193b727d630e66fd29eb7eea41a5ce99e12ee9d09ca0a2232e00dc69",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 33.6069697609928,
+    "started_utc": "2026-12-18T22:12:52Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:13:24.9444605Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 950,
+    "eval_duration": 31264923000,
+    "load_duration": 1483486,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is described as a 32-year-old woman in sentence 0. This falls within the required age range of 18-80.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient hit her head yesterday (sentence 1) and developed the headache the next morning (sentence 2), followed by a head CT (sentence 3). The time from symptom onset (headache) to the CT scan appears to be less than 24 hours, likely within a few hours.\",\n    [1, 2, 3],\n    \"included\"\n  ],\n  \"2\": [\n    \"Sentence 4 explicitly states the patient was evaluated for 'spontaneous intraventricular hemorrhage'. Sentence 5 confirms an AVM, but the hemorrhage itself is described as spontaneous in the context of the evaluation. The volume is not explicitly stated as <= 30cc, but the criterion allows for 'primary IVH' regardless of ICH volume if it is primary IVH. The note confirms IVH.\",\n    [3, 4],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 3 mentions 'significant amount of blood in her right ventricle'. However, it does not explicitly state that the 3rd or 4th ventricles are obstructed. While 'significant' implies a large volume, obstruction is a specific anatomical finding not confirmed in the text. Without explicit mention of obstruction, we cannot confirm this criterion.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"This criterion requires an IVC (Intraventricular Catheter) to be placed and stability to be assessed 6 hours later. The patient note describes a CT and angiogram but does not mention the placement of an EVD or IVC, nor any stability assessment post-placement.\",\n    [],\n    \"not included\"\n  ],\n  \"5\": [\n    \"Same as criterion 4. There is no mention of IVC placement or subsequent clot stability assessment in the patient note.\",\n    [],\n    \"not included\"\n  ],\n  \"6\": [\n    \"This criterion requires an IVC placement to assess catheter tract bleeding stability. The patient note does not mention the placement of an IVC or EVD.\",\n    [],\n    \"not included\"\n  ],\n  \"7\": [\n    \"The patient note mentions a CT and angiogram but does not state that an EVD (Extraventricular Drainage) was placed. The trial requires EVD placement per standard care.\",\n    [],\n    \"not included\"\n  ],\n  \"8\": [\n    \"The patient note does not contain any blood pressure readings, specifically Systolic Blood Pressure (SBP), nor does it mention a 6-hour sustained period prior to drug administration.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient presented with a headache and had a CT scan. The note does not specify the exact time elapsed between the diagnostic CT and the current moment or potential randomization. However, the patient was discharged on the same day or shortly after (sentence 8), and the trial requires randomization within 72 hours. While the window is likely open, the specific timing relative to the CT is not explicitly quantified in hours. However, given the acute presentation and discharge, it is highly probable, but strictly speaking, the exact time delta is missing. But more critically, since the patient was discharged and the trial involves EVD/IVC which were not placed, randomization is not currently happening. But focusing strictly on the time window: the note implies the event was recent (yesterday/today).\",\n    [1, 2, 3, 8],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"The patient note describes the patient as 'ambulating independently without difficulty' (sentence 7) prior to the event. This suggests a pre-stroke functional status of mRS 0 or 1. However, 'Historical Rankin' is a specific score not explicitly recorded in the text. While we can infer it was likely 0 or 1, the specific score is not documented.\",\n    [7],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 399,
+    "prompt_eval_count": 1175,
+    "prompt_eval_duration": 874545000,
+    "total_duration": 32431511666
+  },
+  "request_id": "trec-20213__NCT00784134__inc"
+}

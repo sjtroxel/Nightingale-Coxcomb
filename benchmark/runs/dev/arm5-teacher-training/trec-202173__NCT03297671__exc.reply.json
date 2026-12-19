@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1274948,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b36f39fbf61b1d14e5e933b76e42e5ea64bd66f701da6777c354ede645f2237c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 33.700125636998564,
+    "started_utc": "2026-12-19T01:25:58Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:26:32.196861253Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1061,
+    "eval_duration": 32008047000,
+    "load_duration": 1274948,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The exclusion criterion specifies 'for pregnant women'. The patient note describes a 3-day-old female infant (Sentence 0). Since the patient is an infant and not a pregnant woman, the premise of this criterion is not met.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The criterion excludes those previously consented into this study. The patient note states the patient 'will provide informed consent' (Sentence 8), implying they have not yet consented. There is no mention of prior consent.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes those with a history of anaphylactic reaction to antibody blood products. The patient note describes a 3-day-old infant with no medical history provided regarding previous reactions. Given the patient's age and the lack of mention of such a severe event, it is assumed this has not occurred.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with chronic diseases of the heart, liver, kidney, or lungs. The patient has neonatal jaundice (Sentence 7) and elevated liver enzymes (Sentence 6), but these are acute conditions associated with the current presentation, not chronic diseases. The note states liver and spleen are normal to palpation (Sentence 5) and other organ systems are not reported as having chronic issues.\",\n    [5, 6, 7],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes those not residing in the study's catchment area. The patient note contains no information regarding the patient's residence or location. However, the trial is in Pakistan and the patient is a newborn; without specific location data, we cannot confirm residence. But per instructions, if a medically important fact (like residence for a location-specific trial) is not mentioned, we might assume it's not a disqualifier or lack info. However, strictly following the instruction 'if the note does not mention a medically important fact, you can assume that the fact is not true', we assume the patient DOES reside in the area (i.e., the exclusion condition 'Does not reside' is false).\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes those intending to deliver outside the catchment area. The patient is a 3-day-old infant who has already been born. The concept of 'intending to deliver' is not applicable to a newborn.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"The criterion excludes those planning to relocate within 1 month after delivery. The patient is a 3-day-old infant. While the infant could be relocated, the criterion is phrased for the mother ('delivery of their newborn(s)'). As the patient is the newborn, this criterion regarding the mother's plans is not directly applicable to the infant's eligibility in the same way, or the information is missing. Assuming the criterion targets the mother, it is not applicable to the infant patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"The criterion excludes those who do not provide written consent. The patient note explicitly states 'The patient will provide informed consent' (Sentence 8). While it doesn't specify 'written', in clinical trial contexts, 'informed consent' implies the required written documentation unless stated otherwise. Thus, the patient is not excluded.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The criterion excludes Lady Health Visitors (LHV) working full-time at specific locations. The patient is a 3-day-old infant (Sentence 0), not a Lady Health Visitor. Therefore, this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"9\": [\n    \"The criterion excludes cases where verbal consent is provided from an LHV's supervisor. The patient is an infant, not an LHV. This criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"10\": [\n    \"The criterion excludes cases where an LHV provides verbal consent for a knowledge test. The patient is an infant, not an LHV. This criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"11\": [\n    \"The criterion excludes cases where an LHV cannot attend training. The patient is an infant, not an LHV. This criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"12\": [\n    \"The criterion excludes cases where an LHV does not provide written informed consent. The patient is an infant, not an LHV. This criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 479,
+    "prompt_eval_count": 1329,
+    "prompt_eval_duration": 938437000,
+    "total_duration": 33208287585
+  },
+  "request_id": "trec-202173__NCT03297671__exc"
+}

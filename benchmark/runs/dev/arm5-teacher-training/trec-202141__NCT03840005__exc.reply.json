@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1134349,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4631e4737419f2935bc342d546d4cb9ef3c9da06ee2bd3551e7f5c4be3d8e6a9",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 42.953891470009694,
+    "started_utc": "2026-12-19T02:31:52Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:32:35.191716802Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1271,
+    "eval_duration": 39922638000,
+    "load_duration": 1134349,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient was diagnosed with Parkinson's disease (Sentence 0) and describes symptoms consistent with PD (Sentences 1, 6, 7, 8, 11). There is no mention of other causes of parkinsonism such as MSA, PSP, drug-induced parkinsonism, dystonic tremor, or essential tremor. Since the note does not mention these alternative diagnoses, we assume they are not present.\",\n    [0, 1, 6, 7, 8, 11],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion requires known abnormalities on CT or MRI brain imaging. The patient note does not mention any brain imaging results or abnormalities. As this is a specific medical finding that would likely be documented if present, we assume no such abnormality exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with known claustrophobia or inability to tolerate 31P-MRS. The note states the patient is 'alert and cooperative' (Sentence 12) and will 'comply with the trial protocol without any practical issues' (Sentence 14). There is no mention of claustrophobia. We assume the patient can tolerate the procedure.\",\n    [12, 14],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes current or previous exposure to UDCA. The patient's medication list includes Levodopa and Trihexyphenidyl (Sentence 9). There is no mention of UDCA use. We assume the patient has not been exposed to UDCA.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes significant liver disease, particularly Primary Biliary Cholangitis. The patient's past medical history lists hypertension and hypercholesterolemia (Sentence 2). There is no mention of liver disease. We assume the patient does not have significant liver disease.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes prior intracerebral surgical intervention for PD (e.g., deep-brain stimulation). The note mentions the patient's diagnosis and medication but does not mention any past surgeries or DBS. We assume no such intervention has occurred.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients already actively participating in another PD trial. The note states the patient will provide informed consent and comply with the trial protocol (Sentence 14), implying they are not currently in another trial. No other trial participation is mentioned.\",\n    [14],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes a history of alcoholism. The note states the patient 'doesn't smoke or use any illicit drugs' (Sentence 13). While alcohol is not explicitly mentioned, the absence of a history of alcoholism in a medical summary usually implies it is not a significant issue, and no evidence suggests otherwise.\",\n    [13],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The criterion excludes women of child-bearing potential. The patient is a 57-year-old male (Sentence 0). This criterion is not applicable to a male patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"9\": [\n    \"The criterion excludes participants who lack the capacity to give informed consent. The note explicitly states the patient is 'alert and cooperative' (Sentence 12) and 'will provide informed consent' (Sentence 14).\",\n    [12, 14],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The criterion excludes any medical or psychiatric condition compromising participation. The patient is described as 'alert and cooperative' (Sentence 12) and will 'comply with the trial protocol without any practical issues' (Sentence 14). His comorbidities (hypertension, hypercholesterolemia) are common and not stated to compromise participation.\",\n    [2, 12, 14],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The criterion excludes concurrent dementia defined by MoCA <25. The note states the patient 'doesn't have any signs of dementia' (Sentence 12). While a specific MoCA score is not provided, the explicit statement of no signs of dementia suggests the patient does not meet the exclusion criteria for dementia.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The criterion excludes severe depression defined by MADRS >16. The patient note does not mention depression or any psychiatric evaluation scores. Assuming no mention implies no severe depression.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The criterion excludes serum transaminases >2 times upper limit of normal. The patient note does not contain any laboratory results regarding liver enzymes. Assuming no mention implies normal levels.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The criterion excludes patients on ciclosporin, nitrendipine, or dapsone. The patient is on Levodopa and Trihexyphenidyl (Sentence 9). None of the excluded medications are listed.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The criterion excludes previous or current inflammatory bowel disease (ulcerative colitis or Crohn's). The patient's medical history lists hypertension and hypercholesterolemia (Sentence 2). There is no mention of IBD.\",\n    [2],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 514,
+    "prompt_eval_count": 1515,
+    "prompt_eval_duration": 1114952000,
+    "total_duration": 41214576498
+  },
+  "request_id": "trec-202141__NCT03840005__exc"
+}

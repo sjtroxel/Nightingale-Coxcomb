@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1547926,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "43abfdea4c4a2ccf05fd0a026b856163a8b2111a4892e084cd18a6cd594ccee5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 37.149990998004796,
+    "started_utc": "2026-12-19T02:28:20Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:28:56.919799842Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1027,
+    "eval_duration": 34932499000,
+    "load_duration": 1547926,
+    "message": {
+      "content": "{\n  \"0\": \"The criterion 'Imaging' is a category header, not a specific exclusion rule itself. It is not applicable as a standalone criterion.\",\n  \"1\": \"The patient note mentions a head CT showing blood but does not explicitly state the hemorrhage is 'expanding' on a stability scan. While the patient had a recent trauma and subsequent headache, there is no direct evidence of expansion on a follow-up scan. Assuming no expansion is mentioned means it did not occur.\",\n  \"2\": \"The patient note mentions a cerebral angiogram was done, but does not explicitly mention a 'spot sign' on a CTA. Since the note does not report this specific finding, and it is a critical positive finding that would likely be documented if present, we assume it is not present.\",\n  \"3\": \"The patient note explicitly states in sentence 5 that the cerebral angiogram showed 'abnormal vasculature... consistent with AVM'. An AVM is a vascular malformation, which is explicitly listed in this exclusion criterion.\",\n  \"4\": \"The patient note describes a hemorrhage caused by trauma and an underlying AVM, but there is no mention of an underlying ischemic stroke or its hemorrhagic conversion.\",\n  \"5\": \"The patient note states the blood is in the 'right ventricle' (sentence 3) and the AVM is in the 'L temporal lobe' (sentence 5). These are supratentorial locations. There is no mention of infratentorial hemorrhage.\",\n  \"6\": \"The patient note describes blood in the ventricle and an AVM in the temporal lobe. There is no mention of midbrain extension or involvement.\",\n  \"7\": \"The patient note does not mention any coagulation issues, lab values (INR, platelets), or history of bleeding disorders. Assuming no such issues exist as they are not reported.\",\n  \"8\": \"The patient note does not mention any requirement for long-term, full-dose anti-coagulation or conditions like mechanical valve replacement or high-risk atrial fibrillation.\",\n  \"9\": \"The patient note does not mention any known hereditary or acquired hemorrhagic diathesis or coagulation factor deficiency.\",\n  \"10\": \"The patient note does not provide platelet counts or mention platelet dysfunction. Assuming normal platelet function as no abnormality is reported.\",\n  \"11\": \"The patient note does not provide INR, prothrombin time, or aPTT values. Assuming these are within normal limits as no abnormality is reported.\",\n  \"12\": \"The criterion 'Patient Factors' is a category header, not a specific exclusion rule itself. It is not applicable as a standalone criterion.\",\n  \"13\": \"The patient note does not mention high-risk conditions for ischemic stroke such as high-risk Afib or symptomatic carotid stenosis.\",\n  \"14\": \"The patient note states the patient was 'ambulating independently' (sentence 7) and discharged home (sentence 8). There is no mention of a requirement for emergent surgical decompression or uncontrolled ICP.\",\n  \"15\": \"Sentence 9 explicitly states: 'The patient will provide informed consent'. This indicates consent can be obtained.\",\n  \"16\": \"The patient is a 32-year-old woman (sentence 0), so she is of child-bearing potential. However, the note does not mention pregnancy, breastfeeding, or a pregnancy test result. While sentence 9 implies compliance, it does not explicitly confirm a negative pregnancy test. However, in the absence of a stated positive test or pregnancy, and given the instruction to assume facts not mentioned are not true if medically important, we assume she is not pregnant. But strictly, a negative test is a specific requirement. Given the note says she will comply with the protocol, it is reasonable to infer the necessary pre-procedure checks (like pregnancy test) will be done or are negative. However, without explicit mention of a negative test, there is a slight ambiguity. But following the instruction 'if the note does not mention a medically important fact, you can assume that the fact is not true', we assume she is not pregnant.\",\n  \"17\": \"The patient note does not mention fever or open draining wounds. Assuming no active infection.\",\n  \"18\": \"The patient note does not mention any comorbid disease expected to compromise survival or follow-up. The patient was discharged home and is ambulating.\",\n  \"19\": \"Sentence 9 states the patient 'will comply with the trial protocol without any practical issues', implying she has the mental capacity and willingness.\",\n  \"20\": \"The patient note does not mention active drug or alcohol use or dependence.\",\n  \"21\": \"The patient note does not mention participation in any other interventional research projects.\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1395,
+    "prompt_eval_duration": 1280011000,
+    "total_duration": 36363436784
+  },
+  "request_id": "trec-20213__NCT02661672__exc"
+}

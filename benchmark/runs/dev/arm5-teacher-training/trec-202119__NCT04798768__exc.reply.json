@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1755474,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7822b7dad14ee297cd3eadf2e1998e7887c8694abb088b827fb17622a8fdb778",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 75.16041873799986,
+    "started_utc": "2026-12-19T00:57:58Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:59:13.037759012Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1848,
+    "eval_duration": 73247731000,
+    "load_duration": 1755474,
+    "message": {
+      "content": "{\n  \"0\": \"The patient note mentions a cardiac monitoring device was implanted (Sentence 1), but there is no mention of any infection or explant complication. As no infection is reported, we assume the patient does not have this condition.\", \"0\": [1], \"0\": \"not excluded\"\n}\n{\n  \"1\": \"The patient has a cardiac monitoring device (Sentence 1), but the note does not specify if it is a transvenous lead or if there are remnants from a previously implanted CIED. However, the device is described as a 'monitoring device' interrogated for VT, which often implies an insertable loop recorder (subcutaneous) rather than a transvenous lead system. Without explicit mention of transvenous lead remnants, and given the instruction to assume facts not mentioned are not true if medically important, we assume no transvenous lead remnants exist.\", \"1\": [1], \"1\": \"not excluded\"\n}\n{\n  \"2\": \"The patient note details a history of CAD, MI, and arrhythmias, but there is no mention of a Left Atrial (LA) thrombus. In the absence of this specific finding in the work-up, we assume the patient does not have an LA thrombus.\", \"2\": [], \"2\": \"not excluded\"\n}\n{\n  \"3\": \"The patient has a history of CAD and prior MI (Sentence 0), and the current episode involves VT. The note states the patient was admitted for evaluation of syncope and arrhythmias, and a negative work-up for syncope was done previously. The current VT is being investigated with catheterization and EPS (Sentence 9). There is no explicit statement that the VT is due to a reversible cause (e.g., electrolyte imbalance, acute ischemia resolving). While the patient has CAD, the VT is likely structural/chronic given the history of prior MI and the plan for EPS. Without evidence of a reversible cause, we assume the criterion is not met.\", \"3\": [0, 9], \"3\": \"not excluded\"\n}\n{\n  \"4\": \"The patient is being transferred for catheterization and EPS (Sentence 9). There is no mention of an indication for a dual chamber pacemaker or CRT. The patient has a history of VT and syncope, but no mention of heart failure symptoms requiring CRT or bradycardia requiring a dual chamber pacemaker. We assume no such indication exists.\", \"4\": [9], \"4\": \"not excluded\"\n}\n{\n  \"5\": \"The patient has a cardiac monitoring device (Sentence 1). The note does not mention an inferior vena cava filter or a mechanical tricuspid heart valve. We assume these interfering devices are not present.\", \"5\": [1], \"5\": \"not excluded\"\n}\n{\n  \"6\": \"The patient has a history of bradycardia (rate 39) following VT (Sentence 2), but the note does not state that the patient *requires* rate-responsive pacing therapy. The patient is being evaluated for VT, and the plan is EPS. There is no indication of chronotropic incompetence requiring rate-responsive pacing. We assume this is not required.\", \"6\": [2], \"6\": \"not excluded\"\n}\n{\n  \"7\": \"The patient experienced bradycardia with a rate of 39 bpm (Sentence 2). The exclusion criterion defines pacemaker dependence as an escape rhythm ≤ 30 bpm. The patient's rate was 39, which is greater than 30. Therefore, the patient does not meet the definition of being entirely pacemaker-dependent based on the provided data.\", \"7\": [2], \"7\": \"not excluded\"\n}\n{\n  \"8\": \"The patient has a history of CAD and prior MI (Sentence 0). The current admission is for syncope and VT. There is no mention of Acute Coronary Syndrome (AMI or Unstable Angina) within the last 40 days. The prior MI is historical. We assume no recent ACS.\", \"8\": [0], \"8\": \"not excluded\"\n}\n{\n  \"9\": \"The patient is scheduled for catheterization (Sentence 9), which typically involves femoral access. There is no mention of any anatomical condition, recent surgery, or other condition preventing femoral vein access with a 21-French sheath. We assume access is possible.\", \"9\": [9], \"9\": \"not excluded\"\n}\n{\n  \"10\": \"The patient has a cardiac monitoring device (Sentence 1). The note does not mention an LVAD or other active implanted electronic medical device intended for chronic use. We assume no such device is present.\", \"10\": [1], \"10\": \"not excluded\"\n}\n{\n  \"11\": \"There is no mention of sensitivity to Dexamethasone Acetate in the patient note. We assume the patient does not have this sensitivity.\", \"11\": [], \"11\": \"not excluded\"\n}\n{\n  \"12\": \"The patient has a history of CAD and prior MI, but there is no mention of specific cardiovascular anatomy that would preclude implant in the right ventricle. We assume the anatomy is suitable.\", \"12\": [], \"12\": \"not excluded\"\n}\n{\n  \"13\": \"There is no mention of allergies to system components in the patient note. We assume the patient has no such allergies.\", \"13\": [], \"13\": \"not excluded\"\n}\n{\n  \"14\": \"The patient is being evaluated for VT and syncope. There is no mention of intolerance to S-ICD conversion testing. We assume the patient can tolerate it.\", \"14\": [], \"14\": \"not excluded\"\n}\n{\n  \"15\": \"The patient is 65 years old with a history of CAD and prior MI. While there are comorbidities, there is no documentation or statement suggesting the patient is unlikely to have meaningful survival for at least 12 months. The patient is being actively treated and transferred for further intervention. We assume the patient has meaningful survival.\", \"15\": [0], \"15\": \"not excluded\"\n}\n{\n  \"16\": \"The patient note does not mention enrollment in any other concurrent study. We assume the patient is not enrolled in another study.\", \"16\": [], \"16\": \"not excluded\"\n}\n{\n  \"17\": \"The patient is a 65-year-old man (Sentence 0). This criterion applies to women of childbearing potential. Therefore, this criterion is not applicable to this patient.\", \"17\": [0], \"17\": \"not applicable\"\n}\n{\n  \"18\": \"This is a reference to a guideline, not a specific exclusion criterion based on patient characteristics. It is not applicable as a direct exclusion check.\", \"18\": [], \"18\": \"not applicable\"\n}\n{\n  \"19\": \"This is a reference to a guideline, not a specific exclusion criterion based on patient characteristics. It is not applicable as a direct exclusion check.\", \"19\": [], \"19\": \"not applicable\"\n}\n{\n  \"20\": \"This criterion refers to the explantation of a TV-ICD system. The patient has a 'cardiac monitoring device' (Sentence 1), which is likely an insertable loop recorder, not a TV-ICD. There is no mention of a TV-ICD. Therefore, this criterion is not applicable.\", \"20\": [1], \"20\": \"not applicable\"\n}\n{\n  \"21\": \"This criterion refers to specific S-ICD Pulse Generator models (Model 1010, etc.). The patient has a 'cardiac monitoring device' (Sentence 1), not an S-ICD. Therefore, this criterion is not applicable.\", \"21\": [1], \"21\": \"not applicable\"\n}\n{\n  \"22\": \"This is a definition of 'significant cardiac scar', not an exclusion criterion itself. It is likely a reference for another criterion. As a standalone item, it is not applicable.\", \"22\": [], \"22\": \"not applicable\"\n}\n{\n  \"23\": \"This is a definition of 'meaningful survival', not an exclusion criterion itself. It is likely a reference for criterion 15. As a standalone item, it is not applicable.\", \"23\": [], \"23\": \"not applicable\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 1761,
+    "prompt_eval_duration": 1154249000,
+    "total_duration": 74610836222
+  },
+  "request_id": "trec-202119__NCT04798768__exc"
+}

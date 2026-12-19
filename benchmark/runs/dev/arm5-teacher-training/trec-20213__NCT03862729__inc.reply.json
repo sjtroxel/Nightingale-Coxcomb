@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1051141,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a0602e84ae62f15276dd072315925b344dd1ef25d8747d0275eec26297f52f35",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 29.966362414998002,
+    "started_utc": "2026-12-18T21:50:43Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:51:12.858889514Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 808,
+    "eval_duration": 28381502000,
+    "load_duration": 1051141,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion specifies the 'Retrospective part' of the study. The patient note describes a specific clinical encounter with a diagnosis of intraventricular hemorrhage and AVM, but does not explicitly state whether this patient's data is part of a retrospective dataset or if the patient is being recruited for a prospective study. However, the note mentions the patient 'will provide informed consent' (Sentence 9), which implies a prospective enrollment rather than a retrospective chart review. Therefore, the patient does not meet the premise of being a subject in the retrospective part.\",\n    [9],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires a spontaneous supratentorial intracerebral hemorrhage (ICH) with allowance for small intraventricular hemorrhage. The patient note states the patient had a 'significant amount of blood in her right ventricle' (Sentence 3) and was evaluated for 'spontaneous intraventricular hemorrhage' (Sentence 4). However, the angiogram confirmed an 'AVM' (Arteriovenous Malformation) (Sentence 5). Hemorrhage caused by an AVM is generally considered secondary to a vascular malformation, not 'spontaneous' in the context of primary ICH trials which typically exclude secondary causes like AVMs, aneurysms, or tumors. Furthermore, the hemorrhage is described as intraventricular, not supratentorial parenchymal ICH, though the criterion allows small IVH. The primary issue is the etiology (AVM) which likely excludes it from 'spontaneous' ICH criteria, and the location is primarily ventricular.\",\n    [3, 4, 5],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires a baseline CT within 48 hours of onset and a repeat CT within 48 hours of the baseline. The note mentions a head CT was done (Sentence 3) and an angiogram (Sentence 5), but it does not specify the exact timing of the CT relative to the headache onset (yesterday vs next morning) nor does it mention a 'repeated' CT scan. While the timeline suggests the CT was likely within 48 hours, the requirement for a 'repeated' CT is not mentioned in the note. Without explicit mention of a second CT, we cannot confirm this criterion is met.\",\n    [3, 5],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires patients without herniation. The patient note describes the patient as 'ambulating independently without difficulty' (Sentence 7) and having headaches that were 'improving' (Sentence 6). There is no mention of herniation, and the patient's ability to ambulate independently strongly suggests the absence of herniation. In the absence of evidence to the contrary, and given the patient's functional status, it is reasonable to infer the patient does not have herniation.\",\n    [6, 7],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion requires patients to be treated by observation before hemorrhage growth. The note states the patient was 'discharged to home' (Sentence 8) and had headaches 'improving with pain medication' (Sentence 6). There is no mention of surgical intervention or hemorrhage growth. The patient appears to have been managed conservatively (observation) during the hospital stay. However, the note does not explicitly state 'treated by observation' as a formal protocol, but the discharge without surgery implies conservative management. Given the lack of mention of surgery or growth, we can infer observation was the treatment.\",\n    [6, 8],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 469,
+    "prompt_eval_count": 1005,
+    "prompt_eval_duration": 631500000,
+    "total_duration": 29176411879
+  },
+  "request_id": "trec-20213__NCT03862729__inc"
+}

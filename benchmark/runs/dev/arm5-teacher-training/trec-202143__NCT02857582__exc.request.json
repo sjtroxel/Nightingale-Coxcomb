@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 60-year-old woman admitted to the stroke department with a recent history of a second course of intravenous antibiotics for aspiration pneumonia.\n1. She is febrile and complained of abdominal pain and diarrhea (bowel movements eight times in 3 hours, large volumes of greenish, liquid stool each time).\n2. The patient's abdomen is generally tender and distend with hyperactive bowel sounds.\n3. She is febrile (38.4°C), tachycardic (113/min) and hypotensive (80/40 mmHg).\n4. The stool samples must were positive for Clostridium difficile toxin.\n5. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Transplantation of Cultured Gut Microflora to Repeat Antibiotic-induced Diarrhea Due to Clostridium Difficile\nTarget diseases: Clostridium Difficile\nInterventions: Cultured human intestinal microbiota, Vancomycin, Metronidazole\nSummary: Patients who have received antibiotics and thereafter developed diarrhea are investigated for presence of Clostridium difficile toxin. Primary treatment is given with oral metronidazole/vancomycin. In case of relapse, secondary treatment is given with either cultured gut microbiota rectally or oral vancomycin in sequence. In those cases where secondary treatment with vancomycin fails cultured gut microbiota is given as final treatment. As an extension treatment, all failures were treated with cluttered gut microbiota through the upper route. In both cases As an alternative cultured gut microbiota may be given via the duodenal route. Follow-up is carried out after 7, 30 and 90 days with interview and stool collection for analysis of Clostridium difficile.\nExclusion criteria:\n 0. Antibiotic treatment\n1. Probiotic treatment\n2. Intestinal infection other than Clostridium difficile\n3. Inflammatory bowel disease (Ulcerative colitis, Crohn's disease\n4. Immunodeficiency (drug- och disease-related)\n5. Pregnancy\n6. Unable to accept endoscopic procedures\n7. Unable to give informed consent\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "1d3806cf191ff78ff15d7f0cedb59c469dbe439a406247ae2f6fcec8dca7a19d",
+  "criterion_count": 8,
+  "kind": "exclusion",
+  "nct_id": "NCT02857582",
+  "patient_id": "trec-202143",
+  "request_id": "trec-202143__NCT02857582__exc"
+}

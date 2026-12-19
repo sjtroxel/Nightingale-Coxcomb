@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 60-year-old Spanish man presenting with shortness of breath about a day before.\n1. The symptoms began acutely and progressively worsened.\n2. He is a known case of COPD since 2 years ago.\n3. The spirometry revealed post-bronchodilator FEV1/FVC = 60% of predicted values.\n4. He smokes 20 cigarette per day.\n5. His past medical history is remarkable for BPH and he is using Flomax for that.\n6. His family history is positive for HTN in his brother.\n7. His medication includes Duo-Neb inhaled q4 hr PRN, Vit D3 1000 units per day and Flomax for his PBH.\n8. He is an obese man who is acutely ill but oriented and conscious.\n9. The vital signs are as bellow:\nBP: 135/80\nRR: 25/min\nHR: 75 bpm\nBMI: 40\nO2sat: 90%\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Telemedical Training for Chronically Ill COPD Patients: a Cross Sectoral Study\nTarget diseases: Pulmonary Disease, Chronic Obstructive\nInterventions: Telemedical training\nSummary: Problem:~Training is an important part of the treatment and rehabilitation of patients with chronic obstructive pulmonary disease (COPD) because training can increase the patient's muscle mass, lead to higher physical performance, reduce difficulties in breathing and hereby increase the patients' capacity to make use of the medical treatment.~Rehabilitation is provided by hospitals training centres/outpatient clinics. However, the transport is too tiring for the patients, which is why they decline taking part in it. This can mean a worsening of their condition and an increase in readmissions.~Solution:~To develop a better treatment for patients with severe COPD: Telemedical training of patients with COPD in teams.~To develop a cross-sectoral practice for the telemedical training patients will use, thus decreasing the readmissions of OUH's patients with severe COPD~To optimize the patient's journey in and across sector borders by using Lean methods.~Perspective:~The study is expected to contribute to improving treatment of severely ill patients with COPD cross-sectorally. The results are expected to contribute to reducing readmissions and raising the level of evidence in telemedical research on training patients with severe COPD. The study's findings may be of use in relation to other patient groups who have difficulties coming to training.~Background:~This research project has its starting point in a pilot project. Its goal was to determine whether severely ill COPD patients could train at home and earlier than normal. Evaluation showed patients found it reassuring to train with the help of the COPD briefcase. They found it increased their physical and mental well-being.~Method:~To gain knowledge of the effect of telemedical training. The patient's strength, daily activity level and quality of life will be measured by conducting a randomized controlled trial including 125 patients - 62 in the intervention group and 62 in the control group.~Qualitative research methods will be used to explore the user perspective concerning patients, family and health professionals. The method is critical psychological practice research.~A Lean method consultant from University Hospital Odense (OUH) will be involved in developing the best clinical pathway for the patients and the professionals.\nExclusion criteria:\n 0. patients with lacking ability to communicate via telephone and/or computer screen, severe kidney insufficiency or cardiac insufficiency, saturation less than 88 % and possibly malignant changes in lung(s).\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "82b9696624d12d75149a3a2a628d3e777f2fe2cf566a90503450f4961bbb99b2",
+  "criterion_count": 1,
+  "kind": "exclusion",
+  "nct_id": "NCT02754232",
+  "patient_id": "trec-202128",
+  "request_id": "trec-202128__NCT02754232__exc"
+}

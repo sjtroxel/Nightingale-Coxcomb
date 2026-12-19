@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1058560,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "eb68e799d3569e6857ae1d2690c157e3e1ae09b90e07623554d8f30009ffcdd9",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 45.4270463649882,
+    "started_utc": "2026-12-18T22:02:44Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:03:29.600158449Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1321,
+    "eval_duration": 43814351000,
+    "load_duration": 1058560,
+    "message": {
+      "content": "{\n  \"0\": \"The patient note states the patient denies chest pain, shortness of breath, dyspnea on exertion, paroxysmal nocturnal dyspnea, and orthopnea (Sentence 5), and has an EF of 60% (Sentence 0). These findings suggest the patient does not have severe congestive heart failure (NYHA class III or IV).\", [0, 5], \"not excluded\"},\n  \"1\": \"The patient note explicitly states the patient's ejection fraction (EF) is 60% (Sentence 0), which is greater than the exclusion threshold of 20%.\", [0], \"not excluded\"},\n  \"2\": \"The patient note explicitly states the patient has a history of CAD status post CABG (Sentence 0 and Sentence 9). This meets the exclusion criterion of prior CABG surgery.\", [0, 9], \"excluded\"},\n  \"3\": \"The patient note lists past medical history including CAD, CVA, PVD, etc., but does not mention any prior heart valve surgery. Assuming the absence of mention implies the absence of the condition.\", [9], \"not excluded\"},\n  \"4\": \"The patient note does not mention any prior Percutaneous Coronary Intervention (PCI). Assuming the absence of mention implies the patient has not had a PCI within the last 6 months.\", [], \"not excluded\"},\n  \"5\": \"The patient note mentions a prior right elbow fracture (Sentence 9) but does not mention tuberculosis or chest trauma that could cause adhesions or LITA damage. Assuming the absence of mention implies the condition is not present.\", [9], \"not excluded\"},\n  \"6\": \"The patient had a prior CVA (stroke) 10-15 years ago (Sentence 3) with no residual deficits (Sentence 0, 2, 3). This is more than 6 months ago and without significant residual neurologic involvement (Rankin Score likely <= 1).\", [0, 2, 3], \"not excluded\"},\n  \"7\": \"The patient note does not mention a history of significant bleeding. Assuming the absence of mention implies the patient does not have this history.\", [], \"not excluded\"},\n  \"8\": \"The patient note states the patient denies chest pain (Sentence 1, 5) and there is no mention of a recent STEMI or Q-wave MI. The context is evaluation for PVD, not acute MI.\", [1, 5], \"not excluded\"},\n  \"9\": \"The patient has significant carotid stenosis (Sentence 6, 7) and was referred for evaluation of PVD. While carotid endarterectomy or stenting might be considered, the note does not state that such a procedure is 'planned simultaneous' with the trial enrollment. However, the presence of significant bilateral carotid stenosis often necessitates intervention. Without explicit confirmation of a *planned simultaneous* procedure, we cannot definitively exclude based on this criterion alone, but the note does not confirm it is planned. We assume not planned based on lack of evidence.\", [6, 7], \"not excluded\"},\n  \"10\": \"The patient has multiple comorbidities (CAD, DMII, PVD, CVA, Anemia), but the note does not specify a coexisting condition that is a specific contraindication to cCABG, MICS CABG, or PCI/DES. The patient is being referred for evaluation, implying potential eligibility for revascularization.\", [0, 9], \"not excluded\"},\n  \"11\": \"The patient note lists 'Anemia' in the past medical history (Sentence 9). The exclusion criterion is 'Significant... anemia'. The note does not quantify the severity of the anemia. However, the criterion requires 'significant' anemia. Without a specific value or description of severity (e.g., symptomatic, requiring transfusion), it is difficult to definitively classify as 'significant'. However, in clinical trial screening, unquantified anemia in a history list often warrants further investigation. Given the instruction to minimize 'not enough information' and assume facts not mentioned are not true, we might assume it is not 'significant' if not highlighted as a current active issue. But 'Anemia' is explicitly listed. Let's look closer. Is it 'significant'? The note doesn't say. But usually, if it were significant enough to exclude, it would be described. Let's assume 'not excluded' based on lack of 'significant' descriptor, or 'not enough information'. Given the strict instruction to minimize 'not enough information', and the fact that 'Anemia' is listed as a past history item without current severity, we will lean towards 'not excluded' assuming it is not currently significant.\", [9], \"not excluded\"},\n  \"12\": \"The patient note does not mention any intolerance or contraindication to aspirin, clopidogrel, or ticagrelor. Assuming the absence of mention implies the patient can tolerate these medications.\", [], \"not excluded\"},\n  \"13\": \"The patient note does not mention dementia or an MMSE score. The patient is able to provide informed consent (Sentence 10) and has no residual deficits from a prior stroke. Assuming the absence of mention implies no dementia.\", [10], \"not excluded\"},\n  \"14\": \"The patient has multiple chronic conditions (CAD, DMII, PVD, CVA), but the note does not state that any extra-cardiac illness is expected to limit survival to less than 5 years. The patient is being evaluated for revascularization, suggesting a reasonable life expectancy.\", [0, 9], \"not excluded\"},\n  \"15\": \"The patient is a 74-year-old male (Sentence 0). Pregnancy is not applicable to males.\", [0], \"not applicable\"},\n  \"16\": \"The patient note does not mention concurrent enrollment in another clinical trial. Assuming the absence of mention implies the patient is not enrolled elsewhere.\", [], \"not excluded\"},\n  \"17\": \"The patient note does not mention any geographic inaccessibility. Assuming the absence of mention implies the patient can attend follow-up visits.\", [], \"not excluded\"}\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 732,
+    "prompt_eval_count": 1410,
+    "prompt_eval_duration": 813235000,
+    "total_duration": 44907409616
+  },
+  "request_id": "trec-20215__NCT02504762__exc"
+}

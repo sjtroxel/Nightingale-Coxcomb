@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1067840,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ed46fb62904da8b58002582181bf4600963e300d869b3956e84b1909de87e6d8",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 41.7890822509944,
+    "started_utc": "2026-12-19T01:08:32Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:09:14.005311661Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1072,
+    "eval_duration": 40009950000,
+    "load_duration": 1067840,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states she is under treatment for migraine (sentence 5) but does not list specific medications. The exclusion criterion lists specific vasoactive drugs (epinephrine, norepinephrine, etc.) which are typically used for acute cardiac or hemodynamic support, not routine migraine management. There is no mention of these specific drugs. Assuming a good patient note would list such significant concurrent medications if present, we infer she is not taking them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note mentions a physical exam with 'nothing remarkable' (sentence 11) and normal blood pressure (sentence 10). There is no mention of cardiac pathology, coronary artery disease, heart attacks, or atherosclerosis. Given the patient is a 15-year-old with a normal exam, it is reasonable to infer the absence of these severe conditions.\",\n    [10, 11],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any pulmonary disease or the use of supplemental oxygen. The patient is described as a high-school student with normal physical exam findings. It is reasonable to infer she does not have severe pulmonary disease requiring oxygen.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note states she is under treatment for migraine (sentence 5) but does not specify the medication. Phosphodiesterase inhibitors (e.g., sildenafil) are not standard migraine treatments. Without explicit mention, and assuming the note would list such specific drug classes if taken, we infer she is not taking them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The note does not mention any specific contraindications to nitroglycerin or calcium channel blockers. The patient has normal blood pressure (100/60) and no remarkable physical exam findings. There is no evidence of conditions like hypotension or specific allergies that would constitute a contraindication.\",\n    [10, 11],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note describes her history, symptoms, and lifestyle but does not mention her intake of coffee, tea, or alcohol in the 12 hours prior to the procedure. Since this is a time-specific condition regarding the procedure start time which is not documented in the general history note, there is insufficient information to determine compliance.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The patient is diagnosed with migraine headache (sentence 5). The note describes symptoms consistent with migraine (pulsating pain, nausea, photophobia) and does not mention any other headache conditions (like tension-type headache, cluster headache) or pain syndromes. We infer she has only the target condition.\",\n    [0, 2, 3, 5],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention any history of intracranial therapies, craniotomies, or intracranial lesions. The physical exam is unremarkable. It is reasonable to infer she has not undergone such procedures.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"This criterion depends on the results of the angiography, which has not been performed yet as the patient is being screened for the trial. The note does not contain angiography results. However, since the criterion is about findings *during* the study or *in the past*, and there is no history of such findings mentioned, we cannot confirm exclusion based on past history. But strictly speaking, the angiography result is unknown. However, usually, screening criteria refer to known history. Assuming no known history of severe vessel tortuosity or stenosis based on the 'nothing remarkable' exam and lack of history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient is a 15-year-old high school student who writes stories (sentence 8) and the note states she will comply with the protocol (sentence 12). There is no indication of cognitive impairment or inability to report symptoms. She appears capable of reliable reporting.\",\n    [6, 8, 12],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"Sentence 12 explicitly states: 'The patient will provide informed consent'. Therefore, she does not meet the exclusion criterion of not consenting.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient is explicitly identified as a '15 year old girl' in sentence 0. The exclusion criterion explicitly lists 'children' as excluded. A 15-year-old is a child/minor. Therefore, the patient meets this exclusion criterion.\",\n    [0],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 478,
+    "prompt_eval_count": 1579,
+    "prompt_eval_duration": 1024839000,
+    "total_duration": 41191470262
+  },
+  "request_id": "trec-202135__NCT03026101__exc"
+}

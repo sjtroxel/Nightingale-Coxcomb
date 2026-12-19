@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15-year-old boy with asthma diagnosed a year ago.\n1. He presents with shortness of breath, chest tightening and cough.\n2. According to his mother, he didn't respond to the usual corticosteroid inhaler.\n3. He was admitted to the emergency department with diagnosis of severe asthma exacerbation.\n4. He is a candidate for general corticosteroid therapy.\n5. Spirometry revealed a forced expiratory volume in the first second (FEV1) of 60% of the predicted.\n6. His past medical history is non-significant.\n7. His family history is significant for asthma in his mother and his uncle.\n8. He used to be treated with combination of inhaled corticosteroids and Zafirlukast.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: AIM2ACT: A Mobile Health Tool to Help Adolescents Self-Manage Asthma\nTarget diseases: Asthma\nInterventions: AIM2ACT, mHealth Attention Control Condition\nSummary: The aim is to test the efficacy of AIM2ACT and long-term maintenance of treatment effects in a fully-powered randomized controlled trial with 160 early adolescents with poorly controlled persistent asthma, ages 12-15 years, and a caregiver\nInclusion criteria:\n 0. Adolescent is 12-15 years old\n1. Caregiver is between 18-70 years-old\n2. Adolescent lives in the residence of caregiver\n3. Adolescent and caregiver can speak and read English\n4. (a) Adolescent has been diagnosed as having asthma, OR (b) Doctor has stated the adolescent has asthma, OR (c) Adolescent has had breathing problems in the past 12 months\n5. Adolescent has had an active inhaled corticosteroid prescription for ≥ 4 weeks\n6. (a) During the past 14 days (that is, during the past fourteen 24-hour periods that include daytime and nighttime), the adolescent has experienced one or more of the following: (i) Asthma symptoms such as wheezing, shortness of breath, or tightness in the chest, or cough on more than 4 separate days; (ii) Woken up because of asthma symptoms such as wheezing, shortness of breath, or tightness in the chest, or cough on 1 or more separate nights; (iii) Had to slow down or stop play or usual activities or missed school because of asthma, wheezing, or tightness in the chest, or cough on more than 4 separate days; (iv) Used any asthma rescue medicine (sometimes called a quick relief medicine) on more than 4 separate days\n7. (b) In the past year, adolescent has had one or more of the following: (i) 2 or more exacerbations requiring oral systemic corticosteroids; (ii) 2 or more emergency department visits; (iii) 1 hospitalization; (iv) 2 or more urgent medical care visits due to asthma\n8. (c) Adolescent scores 19 or lower on the Asthma Control Test\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f89dec821d6e740d3c8a8f95cd9a8e2a1457ba8f33ffb2071a8ecee34978f852",
+  "criterion_count": 9,
+  "kind": "inclusion",
+  "nct_id": "NCT04448002",
+  "patient_id": "trec-202159",
+  "request_id": "trec-202159__NCT04448002__inc"
+}

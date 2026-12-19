@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 843923,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2a0d34d32f7f45224ec3a06477dfa9b7209afa20ea83c223fba4ff199d407861",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 10.307468752987916,
+    "started_utc": "2026-12-19T00:16:12Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:16:22.810012246Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 298,
+    "eval_duration": 9209053000,
+    "load_duration": 843923,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with fever, chills, nausea, vomiting, dysuria, urgency, frequency, and flank pain, indicating symptomatic infection rather than asymptomatic bacteriuria. Therefore, the patient does not meet the exclusion criterion of being asymptomatic.\",\n    [0, 1, 2, 3, 4, 6],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention any specific legal or ethical status regarding 'protected people' (e.g., prisoners, minors without guardian consent, etc.). As this is a specific legal status not mentioned, and assuming a standard adult patient note would mention such restrictions if applicable, we assume the patient is not a protected person.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is explicitly identified as a pregnant woman (24W3D gestational age) in sentence 0. The criterion excludes pregnant women who have 2 bacteria in the urinalysis without a catheter. Sentence 6 confirms the presence of Gram-negative rod-shaped bacterial cells (bacteria) in the urine culture, and sentence 5 implies no catheter history. Thus, the patient meets the premise and the condition of this exclusion criterion.\",\n    [0, 5, 6],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 484,
+    "prompt_eval_count": 928,
+    "prompt_eval_duration": 577934000,
+    "total_duration": 9940042915
+  },
+  "request_id": "trec-202151__NCT03211026__exc"
+}

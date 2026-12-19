@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1541506,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9ae4df40330820ed08c7595e0a773092ea55f9a0060ace223ff7041e36f89d0f",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 23.671287941018818,
+    "started_utc": "2026-12-18T21:19:53Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:20:16.769191255Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 676,
+    "eval_duration": 22425152000,
+    "load_duration": 1541506,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions scoliosis and shoulder imbalance but does not mention a history of shoulder adhesive capsulitis. Since adhesive capsulitis is a specific condition that would likely be documented if present, its absence implies the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes shoulder imbalance and scoliosis but contains no mention of a rotator cuff tendon tear or rupture, specifically stage 3. Without evidence of this specific injury, we assume it is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note details scoliosis and shoulder issues but does not mention any history of shoulder dislocation, subluxation, or fractures. The absence of these acute traumatic events in the history suggests they are not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note states the patient is a candidate for scoliosis surgery (sentence 9), but this refers to a future planned procedure, not a history of completed surgery on the cervical, shoulder, or upper back. There is no mention of past surgeries in these areas.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note explicitly states the patient has scoliosis (sentence 0) and a measured scoliotic curve of 45 degrees (sentence 8). The exclusion criterion specifically lists 'scoliosis' as a disqualifying spinal deformity.\",\n    [0, 8],\n    \"excluded\"\n  ],\n  \"5\": [\n    \"The patient note states the patient has 'no other medical condition' (sentence 1) and does not mention diabetes mellitus. This implies the patient does not have diabetes.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note describes pain in the leg and back aggravated by activity, but does not mention radiculopathy (nerve root compression symptoms like radiating pain, numbness, or weakness specific to a nerve root). Without specific evidence of radiculopathy, we assume it is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note states the patient has 'no other medical condition' (sentence 1) and does not mention a history of breast cancer. This implies the patient does not have this history.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention a history of stroke or shoulder-hand syndrome. Given the patient is a 14-year-old with no other medical conditions, these conditions are unlikely and not documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note mentions shoulder imbalance and scoliosis but does not provide any assessment or diagnosis of ligamentous laxity. Without specific evidence of hypermobility or laxity, we assume the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 466,
+    "prompt_eval_count": 971,
+    "prompt_eval_duration": 605087000,
+    "total_duration": 23260907255
+  },
+  "request_id": "trec-202144__NCT04801732__exc"
+}

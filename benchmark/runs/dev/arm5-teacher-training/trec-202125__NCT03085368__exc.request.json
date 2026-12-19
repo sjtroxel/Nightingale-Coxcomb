@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 42 year-old postmenopausal woman who had a screening sonogram which revealed an abnormality in the right breast.\n1. She had no palpable masses on breast exam.\n2. Core biopsy was done and revealed a 1.8 cm infiltrating ductal breast carcinoma in the left upper outer quadrant.\n3. Lumpectomy was done and the surgical margins were clear.\n4. The tumor was HER2-positive and ER/PR negative.\n5. Axillary sampling revealed 1 positive lymph node out of 12 sampled.\n6. CXR was unremarkable.\n7. She is using “well women” multivitamins daily and no other medication.\n8. She smokes frequently and consumes alcohol occasionally.\n9. She is in a relation with only one partner and has a history of 3 pregnancies and live births.\n10. She breastfed all three children.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: A Randomized Controlled Trial of HER-2 Positive Breast Cancer Patients Treated With Lapatinib vs Herceptin\nTarget diseases: HER2-positive Breast Cancer\nInterventions: lapatinib/herceptin\nSummary: This is a randomized controlled trial of HER-2 positive breast cancer patients treated with lapatinib and paclitaxel vs herceptin and paclitaxel with sequential and synchronous anthracycline\nExclusion criteria:\n 0. the subjects in pregnancy or lactation;\n1. pregnant women may be within the first 7 days before pregnancy test positive (urine or serum).\n2. received chemotherapy, endocrine or anti HER2 anti-tumor therapy;\n3. congestive heart failure, unstable angina, heart failure or myocardial infarction and other diseases;\n4. other invasive tumors (including the second primary breast cancer), may affect the outcome of the evaluation and program compliance; but the treatment of patients with disease free survival at least more than 5 years can be selected;\n5. with chronic liver disease in patients with liver dysfunction and / or with clinical manifestations: the serum total bilirubin > 2.5 * ULN; or INR = 1.5 but no bilirubin. serum ALT or AST> * 3 * ULN; alkaline phosphatase >2.5 * ULN; ALT or AST can be gradually increased, but with gradually increasing fatigue, nausea and vomiting, fever, right upper quadrant pain or tenderness\n6. hematopoietic dysfunction, defined as follows: neutrophil count (ANC) <1.5 * 109/L; platelet <100 * 109/L; hemoglobin <9 g/dL;\n7. other serious diseases, including: congestive heart failure (heart function NYHA grade II, III, IV) or occurred within 6 months of congestive heart failure, unstable angina, arrhythmia, myocardial infarction patients can't control or other severe cardiovascular disease; breathing at rest or need oxygen therapy; serious infection; uncontrolled diabetes;\n8. there is a serious psychological or mental abnormalities, estimated that the participants to participate in this study is not strong;\n9. known to study drug allergy;\n10. the past 30 days participated in the study of other drug clinical trials.\n11. 1, failed to complete the clinical trial of at least 1 cycles according to the program, can not carry out safety and efficacy evaluation 2, a serious violation of this research program, not in accordance with the prescribed dose, method and course of medication.\n12. Patients will receive lapatinib treatment, until a predetermined end end point, or development of unacceptable toxicity, or withdrawal of consent, or illness or death, to appear before the subject.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "bea7c31d105aa2a9eb9a530636492e99bed540d8a191c04b4273b4e635f4d8e4",
+  "criterion_count": 13,
+  "kind": "exclusion",
+  "nct_id": "NCT03085368",
+  "patient_id": "trec-202125",
+  "request_id": "trec-202125__NCT03085368__exc"
+}

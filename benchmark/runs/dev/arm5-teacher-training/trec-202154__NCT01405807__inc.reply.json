@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1139369,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8750e4ea1a50f9674d8b6aee627ceec7cd3e98dcdc02155bb192621c51c05175",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 10.45909498698893,
+    "started_utc": "2026-12-19T00:28:25Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:28:35.919426676Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 294,
+    "eval_duration": 9121419000,
+    "load_duration": 1139369,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 3 that 'Wegener's granulomatosis was diagnosed for him'. Sentence 2 confirms positive MPO-ANCA. Wegener's granulomatosis is a form of ANCA-associated vasculitis (AAV), satisfying the diagnosis requirement.\",\n    [2, 3],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note in sentence 5 states 'His Birmingham Vasculitis Activity Score (BVAS) is above 4 since the beginning of his disease'. The criterion requires a BVAS/WG score greater than 3. Since the patient's score is above 4, they meet the threshold for active vasculitis.\",\n    [5],\n    \"included\"\n  ],\n  \"2\": [\n    \"Sentence 4 states the patient has been 'treating with corticosteroid and cyclophosphamides since 4 months ago'. The criterion requires previous therapy with cyclophosphamide or methotrexate combined with prednisolone for at least 3 months. The patient has received cyclophosphamide and corticosteroids (prednisolone is a corticosteroid) for 4 months, which exceeds the 3-month requirement.\",\n    [4],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 421,
+    "prompt_eval_count": 1103,
+    "prompt_eval_duration": 724329000,
+    "total_duration": 10023460038
+  },
+  "request_id": "trec-202154__NCT01405807__inc"
+}

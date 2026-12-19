@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1018691,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "46243b40f3094c1c6e839cacf12c56a59f3e773226461258f4b3fa468f8d9035",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 25.821042150986614,
+    "started_utc": "2026-12-18T22:06:05Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:06:30.491663801Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 754,
+    "eval_duration": 24342789000,
+    "load_duration": 1018691,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The exclusion criterion targets patients with dementia or progressive mental illness. Sentence 11 explicitly states the patient 'does not have any signs of dementia'. There is no mention of other progressive mental illnesses. Therefore, the patient does not meet this exclusion criterion.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with 'severe tremor'. The patient note mentions 'tremors' (Sentence 1) and 'shaking' (Sentence 7), and the disease is classified as 'mild, Hoehn-Yahr Stage I' (Sentence 2). Mild Parkinson's disease typically does not present with severe tremors that would preclude participation, and the note does not describe the tremor as severe. Thus, the patient is likely not excluded.\",\n    [1, 2, 7],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with 'incapacity to walk over ten minutes'. Sentence 8 mentions the patient had difficulty entering a door due to freezing, which is a common symptom in Parkinson's, but it does not state an inability to walk for a duration of ten minutes. Sentence 6 mentions he used to be active with gardening. Without explicit evidence of incapacity to walk for ten minutes, and assuming the absence of such a severe limitation in a mild case, the patient is not excluded.\",\n    [6, 8],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients on 'treatment influencing bone metabolism'. Sentence 10 states the patient is offered Levodopa and Trihexyphenidyl. These are standard treatments for Parkinson's motor symptoms and are not primarily known to influence bone metabolism (unlike corticosteroids or anticonvulsants). Sentence 3 lists hypertension and hypercholesterolemia, but does not specify medications for them. Assuming standard care for these conditions does not involve bone-metabolism-altering drugs, and no such drugs are mentioned, the patient is not excluded.\",\n    [3, 10],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with 'disease influencing phosphocalcic metabolism'. The patient's history includes hypertension and hypercholesterolemia (Sentence 3) and Parkinson's disease (Sentence 0). None of these are diseases that directly influence phosphocalcic metabolism (e.g., hyperparathyroidism, renal failure). Therefore, the patient does not meet this criterion.\",\n    [0, 3],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with 'severe comorbidities'. The patient has hypertension and hypercholesterolemia (Sentence 3), which are common and generally manageable conditions, not typically classified as 'severe comorbidities' in the context of excluding a patient from a bone density study unless specified as uncontrolled or causing organ failure. The Parkinson's disease is 'mild' (Sentence 2). There is no evidence of severe comorbidities.\",\n    [2, 3],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes 'pregnant woman'. Sentence 0 identifies the patient as a '55-year-old man'. Therefore, this criterion is not applicable to the patient.\",\n    [0],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 1108,
+    "prompt_eval_duration": 721018000,
+    "total_duration": 25330103955
+  },
+  "request_id": "trec-202175__NCT02930512__exc"
+}

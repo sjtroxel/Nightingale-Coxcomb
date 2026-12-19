@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1512037,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7c67a1862e07dda62721e4f2ba91a6a1984eb9eedd11659386f8655582e1163f",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 32.96427161298925,
+    "started_utc": "2026-12-18T21:51:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:51:45.858733293Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 976,
+    "eval_duration": 31264300000,
+    "load_duration": 1512037,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention any smoking history. Since smoking history is a significant medical fact that would typically be documented if present, we assume the patient does not have a smoking history >10 pack-years.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient is diagnosed with asthma (Sentence 0, 3). There is no mention of a diagnosis of COPD. In the absence of evidence for COPD, we assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note mentions asthma and family history of asthma, but does not specify if the patient has seasonal allergies or if their asthma is likely to deteriorate due to them. However, without explicit mention of seasonal allergy as a complicating factor, and assuming a complete note would mention such a specific exclusion risk, we assume this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"Sentence 3 states the patient was admitted to the emergency department with a diagnosis of severe asthma exacerbation. However, the note does not specify the date of this admission relative to the screening date. It is unclear if this occurred within the 6 months prior to screening. Since the timing is critical and missing, we cannot definitively exclude or include based on this specific timeframe.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient note describes an emergency department admission for severe asthma exacerbation (Sentence 3) but does not mention intubation. Intubation is a critical event that would likely be explicitly documented. We assume the patient has not been intubated.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"Sentence 3 confirms an emergency room visit for an asthma exacerbation. However, the note does not provide the date of this visit to determine if it was within 6 weeks prior to screening. Without the specific timing, we cannot confirm if this exclusion criterion is met.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The patient note mentions asthma and a family history of asthma, but does not mention any respiratory tract infection within the last 6 weeks. Assuming a complete medical history would note a recent infection, we assume the patient does not have one.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient has asthma, but Sentence 6 states 'His past medical history is non-significant' aside from the asthma context. There is no mention of other concomitant pulmonary diseases. We assume no other pulmonary diseases are present.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention a diagnosis of diabetes Type I or Type II. Assuming a complete history, we assume the patient does not have diabetes.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention lung cancer or a history of lung cancer. We assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention any cardiovascular comorbid conditions. We assume the patient does not have a history of these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"Sentence 8 mentions the patient used to be treated with inhaled corticosteroids and Zafirlukast. Sentence 4 mentions the patient is a candidate for 'general corticosteroid therapy' (likely systemic/oral) for the current exacerbation, but does not state they are currently receiving 'chronic' oral corticosteroid therapy. Omalizumab is not mentioned. The distinction between acute treatment for an exacerbation and 'chronic' therapy is key; the note does not confirm chronic use. We assume the patient does not meet the exclusion for chronic oral corticosteroids or omalizumab.\",\n    [4, 8],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"This criterion refers to other protocol-defined inclusion/exclusion criteria not listed here. The note does not provide information on other specific protocol definitions. However, based on the provided text, we cannot evaluate this specific placeholder criterion.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 441,
+    "prompt_eval_count": 1011,
+    "prompt_eval_duration": 694313000,
+    "total_duration": 32171791183
+  },
+  "request_id": "trec-202159__NCT01079130__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1038160,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d489587fbc14973bbb4ad8e8412ea1c76bbe0961eba4b9de6e984cfc49e27339",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 21.073841036006343,
+    "started_utc": "2026-12-19T01:16:31Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:16:52.627628874Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 541,
+    "eval_duration": 19331036000,
+    "load_duration": 1038160,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions 'uncomplicated neonatal jaundice' and 'family history is unremarkable'. There is no mention of any inherited metabolic diseases. While G6PD deficiency is an inherited metabolic disease, the diagnosis in the note is 'uncomplicated neonatal jaundice', and G6PD status is not confirmed. However, the criterion excludes 'inherited metabolic diseases' generally. Since the note does not state the patient has one, and 'uncomplicated' suggests absence of complex underlying causes, we assume the patient does not have an inherited metabolic disease other than potentially the target condition (which is the inclusion criteria, not exclusion). Without explicit evidence of an inherited metabolic disease, we assume the criterion is not met.\",\n    [2, 10],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The note explicitly states 'Her liver and spleen are normal on palpation' (Sentence 8). This provides direct evidence that there are no congenital malformations of the liver detectable on physical exam. While imaging might be needed for definitive exclusion of all malformations, the absence of abnormalities on palpation in an 'uncomplicated' case allows us to infer no such malformation is present.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The note states 'uncomplicated pregnancy' (Sentence 1), 'No murmurs or any other abnormalities are detected' (Sentence 7), and 'CRP: 3 mg/L' (Sentence 9, normal range). Vital signs show normal temperature (36.3°C) and no signs of sepsis or asphyxia. The diagnosis is 'uncomplicated neonatal jaundice'. There is no evidence of asphyxia, hypoxia, acidosis, sepsis, high fever, low temperature, low protein, or low blood sugar.\",\n    [1, 4, 7, 9, 10],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any history of exposure to oxidation drugs (e.g., honeysuckle bath). The pregnancy was 'uncomplicated' and the baby is 'breastfed'. There is no record of medication or specific exposures. In the absence of evidence for such exposure, and given the 'uncomplicated' nature of the case, we assume no such exposure occurred.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 478,
+    "prompt_eval_count": 1337,
+    "prompt_eval_duration": 925518000,
+    "total_duration": 20656403086
+  },
+  "request_id": "trec-202139__NCT02594904__exc"
+}

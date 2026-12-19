@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1628555,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0062cca099878246e864b07cf1d6fd6a8d11c3afa90e8ce932c57e55471731bb",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 7.365518261009129,
+    "started_utc": "2026-12-18T23:15:05Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:15:12.603549977Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 164,
+    "eval_duration": 5726552000,
+    "load_duration": 1628555,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires coronary artery stenosis >50% AND carotid/brain artery stenosis >50%. The patient note explicitly states severe stenosis in the left internal carotid artery (LICA) and moderate stenosis (40-50%) in the right, satisfying the carotid condition. However, the note explicitly states the patient has 'no other cardiovascular risk factors' and mentions a family history of CAD but provides no evidence of the patient having coronary artery stenosis or CAD themselves. Since coronary stenosis is a specific medical finding that would be documented if present, its absence in the note implies the patient does not meet this condition.\",\n    [1, 7],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 447,
+    "prompt_eval_count": 1382,
+    "prompt_eval_duration": 893908000,
+    "total_duration": 6814459239
+  },
+  "request_id": "trec-202162__NCT00247533__inc"
+}

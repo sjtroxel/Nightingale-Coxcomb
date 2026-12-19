@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1209589,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "178f1115c686f354ce3e902a58d36297fa8836d22d2d0b3074cfe1f1e6fe2fcf",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 28.444837488990743,
+    "started_utc": "2026-12-19T02:14:51Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:15:19.610284518Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 740,
+    "eval_duration": 26468200000,
+    "load_duration": 1209589,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient had a 20-year seizure-free period while on medication (Sentence 5) and only recently had a seizure after tapering off Dilantin (Sentence 6). Drug-resistant epilepsy is typically defined as failure of two adequate antiepileptic drug trials. The patient was seizure-free for 20 years on Dilantin and phenobarbital, suggesting the epilepsy was controlled, not drug-resistant. Therefore, the patient does not meet the criterion of having drug-resistant epilepsy.\",\n    [0, 4, 5, 6],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient has focal epilepsy with secondary generalization (Sentence 1) and is being evaluated for seizure etiology. However, the note does not explicitly state that the patient is a candidate for pre-surgical evaluation including FDG PET, MRI, MEG, and SEEG. While the trial title suggests this is the purpose, the patient note itself does not confirm the patient has been selected or deemed a candidate for this specific invasive workup. Without explicit confirmation of candidacy for these specific procedures, there is not enough information.\",\n    [1],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient is a 41-year-old man (Sentence 0). This falls within the required age range of 18-65 years.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient developed seizures at age 13 (Sentence 2) and is currently 41 years old (Sentence 0), meaning the duration is well over 2 years. The note states the patient was felt to have focal epilepsy (Sentence 1). However, the note explicitly states 'Full EEG reports are pending' (Sentence 8). While the diagnosis is mentioned, the specific requirement for 'EEG-confirmed' cannot be fully verified as the reports are pending. However, the clinical impression in Sentence 1 is strong. Given the instruction to assume facts not mentioned are not true if medically important, the pending status of the EEG report creates ambiguity regarding the 'confirmed' status at the time of this note. But the diagnosis is already established by outside medical opinion. Let's re-evaluate: The criterion requires EEG confirmation. The note says reports are pending. This implies the confirmation might not be in the current file or is not yet finalized. However, the diagnosis 'focal epilepsy' is stated as a fact based on outside medical opinion. Is it possible a good note misses the EEG confirmation if the diagnosis is already established? Yes, if the diagnosis is accepted. But strictly, 'EEG-confirmed' usually requires the report. Given the explicit 'pending' status, we cannot confirm the EEG confirmation is complete in this note. However, the patient has had seizures for 28 years. The diagnosis is established. The 'pending' likely refers to the current hospitalization's EEG, not the historical confirmation. The historical diagnosis (Sentence 1) implies prior confirmation. Thus, it is reasonable to infer the criterion is met based on the established diagnosis of focal epilepsy over 28 years.\",\n    [0, 1, 2, 8],\n    \"included\"\n  ],\n  \"4\": [\n    \"Sentence 10 explicitly states: 'The patient will provide informed consent'. This meets the criterion.\",\n    [10],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 522,
+    "prompt_eval_count": 1153,
+    "prompt_eval_duration": 717149000,
+    "total_duration": 27371295804
+  },
+  "request_id": "trec-20219__NCT01735032__inc"
+}

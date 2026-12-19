@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 37-year-old woman who came to the clinic for a routine Pap smear.\n1. The test revealed stage 1B of cervical cancer.\n2. The patient tested positive for HPV 16.\n3. She has three sexual partners and   four children.\n4. She underwent tubal ligation.\n5. She smokes 30 packs/year and drinks alcohol frequently.\n6. She is otherwise healthy.\n7. She was offered a radical hysterectomy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Self-sampling and Human Papillomavirus (HPV)-Testing for Unscreened Women in Cervical Cancer Prevention\nTarget diseases: Uterine Cervical Neoplasms, Uterine Cervical Dysplasia\nInterventions: Screening test\nSummary: Scientific Context~High-risk types of human papillomavirus (HPV) are the causative agents for cervical cancer. Cervical cancer screening strategies rely on periodic Papanicolaou (Pap) testing. It's well-known that this test has significantly contributed to the reduction of mortality and morbidity due to cervical cancer. In France, it now seems that the screening strategy could be optimized. The two main ways are to reach the 7 million underscreened women (mass screening, self-sampling for HPV DNA testing) and to improve the screening test (HPV DNA testing, computer-assisted cytology). Self-collected vaginal samples (SCVS) for HPV DNA testing could be a relevant screening option: this technique appears reliable and it could allow to reach women who are never or seldom screened. Currently, there is no French data on the SCVS for HPV DNA testing.~The goal of this study is to determine the performance and acceptability of a population-based strategy using self-collected vaginal samples for HPV DNA testing to reach women who are not participating in cervical cancer screening.~Description of the project~This project (APACHE-1) is a part of a project called APACHE. APACHE-1 will be dedicated to the SCVS technical validation and to the comparison between different transports medium. Nine hundred women will be recruited from the 20 to 65 years consultants in the Tours University Hospital (CHRU of Tours) and in the IRSA (health centre for routine medical checkup).~Each woman will collect 2 SCVS with a nylon flocked swab (Copan® microRheologics™). The first SCVS will be put in a vial which contains a liquid medium. The second SCVS will be put in a dry vial. Then during the speculum examination the physician will collect a cervical sample with a Rovers® Cervex-Brush™ and then rinse it into a vial containing PréservCyt ™. A blind HPV DNA testing and genotyping (Inno-LIPA HPV Genotyping ™ Extra) will be performed in the virology laboratory of the CHRU of Tours on all samples (SCVSs and cervical samples performed by a physician). The performance of the SCVS to detect cervical HPV infection will be assessed (gold standard test = HPV DNA testing on cervical samples collected by the physician).~In a second time (APACHE-2), the researchers will investigate to what extent offering home obtained SCVS leads to participation of unscreened women. APACHE-2 will be registered on Clinicaltrials as another project.\nInclusion criteria:\n 0. Women between 20 and 65\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "5a20837d6dca138875bcbcbf0b0ad85f591d08f7f21a3ccb2e67f02bc8afa2d4",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT01014026",
+  "patient_id": "trec-202131",
+  "request_id": "trec-202131__NCT01014026__inc"
+}

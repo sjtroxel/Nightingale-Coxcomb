@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1544286,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c24ba6b1a3950a7d79bea97d38b1e0d3e12f02c8486a827d433ee5313c93651c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 21.68264132301556,
+    "started_utc": "2026-12-19T02:49:40Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:50:02.033486372Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 651,
+    "eval_duration": 19752133000,
+    "load_duration": 1544286,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a confirmed diagnosis of severe/critical aortic stenosis (aortic valve defect) as stated in sentences 1, 4, and 6. However, the note describes the patient's presentation, workup, and planned consent for a trial, but does not explicitly state that the patient has *already received* one of the specified therapies (surgical replacement, Ross/David, TAVI, or valvuloplasty). The note mentions 'preop workup for valvular replacement' (sentence 7), implying the procedure is pending. Since the criterion requires the therapy to have been received, and the note does not confirm completion of any therapy, there is insufficient evidence to classify as included. It is possible the note is a pre-procedure summary, so we cannot assume the therapy was not done, but we also cannot confirm it was done.\",\n    [1, 4, 6, 7],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"This criterion specifies 'surgical aortic valve replacement'. The patient note mentions a 'preop workup for valvular replacement' (sentence 7), indicating the surgery is planned but not yet performed. There is no evidence in the note that the patient has already undergone this specific surgery.\",\n    [7],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"This criterion specifies 'aortic valve surgery (Ross procedure, David procedure)'. The patient note mentions a 'preop workup for valvular replacement' (sentence 7) but does not specify the type of surgery, nor does it state that any surgery has been performed. There is no evidence of a Ross or David procedure.\",\n    [7],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"This criterion specifies 'percutaneous transvascular (retrograde) aortic valve implantation'. The patient note describes a workup for valvular replacement but does not mention that a TAVI procedure has been performed. The patient is currently undergoing evaluation and workup.\",\n    [7],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"This criterion specifies 'percutaneous transapical aortic valve implantation'. The patient note describes a workup for valvular replacement but does not mention that a transapical TAVI procedure has been performed. The patient is currently undergoing evaluation and workup.\",\n    [7],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"This criterion specifies 'aortic valve valvuloplasty as principal indication'. The patient note mentions 'percutaneous balloon valvuloplasty' in the trial summary context but does not state that the patient has received this procedure. The patient is undergoing workup for replacement, not valvuloplasty. There is no evidence the patient received valvuloplasty.\",\n    [7],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 481,
+    "prompt_eval_count": 1628,
+    "prompt_eval_duration": 1084682000,
+    "total_duration": 21052546987
+  },
+  "request_id": "trec-20212__NCT01165827__inc"
+}

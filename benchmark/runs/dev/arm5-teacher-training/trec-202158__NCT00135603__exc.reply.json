@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1111110,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5064eba53e2869dec206e2211efc8fd1312c2f38b059c09b6ab65912f51b3ebf",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 24.35130557298544,
+    "started_utc": "2026-12-18T22:29:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:29:25.730632422Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 767,
+    "eval_duration": 22897864000,
+    "load_duration": 1111110,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a perforated appendicitis with free fluid (Sentence 4) and signs of peritonitis such as rebound tenderness and guarding (Sentence 2). Generalized peritonitis is a likely consequence of perforation with free fluid, and the clinical signs (rebound, guarding) strongly suggest peritoneal inflammation. While 'generalized' is not explicitly stated, the presence of free fluid and peritoneal signs in a perforated case typically meets the exclusion threshold for safety reasons in non-complicated trials.\",\n    [2, 4],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention any antibiotic administration in the 5 days prior to presentation. Since the note describes the onset of symptoms 4 days ago and the immediate progression to surgery without mentioning prior treatment, we assume no antibiotics were taken.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note contains no information regarding allergies to lactamases or clavulanate potassium. In the absence of such a report, we assume the patient does not have this allergy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention the use of corticosteroids or anticoagulants. We assume the patient is not on these therapies as no such history is provided.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention a history of inflammatory bowel disease (Crohn's or ulcerative colitis). We assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient is a 17-year-old boy (Sentence 0), so the criterion regarding pregnant women is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"The patient note does not mention an allergy to iodine. We assume the patient does not have this allergy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not provide creatinine levels or mention renal insufficiency. We assume the patient has normal renal function as no abnormality is noted.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"This criterion appears to be a header for the following specific CT finding (criterion 9) rather than a standalone exclusion condition itself. It is not applicable as a distinct exclusion rule.\",\n    [],\n    \"not applicable\"\n  ],\n  \"9\": [\n    \"The patient has a perforated appendicitis (Sentence 4). Perforated appendicitis is a form of complicated appendicitis, which is excluded by the trial's primary focus on 'non complicated appendicitis' (Summary). While the specific diameter is not given, the presence of perforation and free fluid implies the appendix is significantly abnormal and the condition is complicated, thus meeting the spirit of exclusion for non-complicated cases. However, strictly looking at the text 'Appendix diameter > 6 mm', the note does not explicitly state the diameter. But given the perforation, the appendix is certainly pathological. More importantly, the trial summary explicitly targets 'non complicated appendicitis', and perforation is the definition of complicated. Therefore, the patient is excluded based on the disease state which implies the anatomical criteria for exclusion in this context.\",\n    [4],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 934,
+    "prompt_eval_duration": 566599000,
+    "total_duration": 23739890518
+  },
+  "request_id": "trec-202158__NCT00135603__exc"
+}

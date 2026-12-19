@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1599726,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "323d1bebb5e1ec6bacd917fd3eb9be20c1032569f36f5be5582bde7a76d9c86b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 15.30860114900861,
+    "started_utc": "2026-12-18T23:55:19Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:55:34.655878099Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 487,
+    "eval_duration": 13513117000,
+    "load_duration": 1599726,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with a Montreal Cognitive Assessment (MoCA) score <= 22. The patient note states the patient 'doesn't have any signs of dementia' (Sentence 12), which suggests cognitive function is likely preserved, but it does not provide a specific MoCA score. Since the MoCA score is a specific numerical value required for this criterion and is not mentioned, we cannot definitively confirm the score is above 22, though the absence of dementia signs makes exclusion unlikely. However, without the explicit score, there is not enough information to rule out a score between 19-22 (mild impairment) or lower.\",\n    [12],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with a diagnosis of other severe comorbidities. The patient note lists hypertension and hypercholesterolemia (Sentence 2). These are common chronic conditions but are generally not classified as 'severe comorbidities' that would preclude participation in a dance intervention unless specified as uncontrolled or causing severe complications, which is not mentioned. The note also explicitly states the patient has no signs of dementia (Sentence 12) and no illicit drug use (Sentence 13). Based on the provided information, the patient does not appear to have severe comorbidities.\",\n    [2, 12, 13],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with contraindications to physical activity. The patient note describes the patient as having Parkinson's disease with motor symptoms like freezing and slowness (Sentences 1, 6, 7, 11), but also notes he is 'alert and cooperative' (Sentence 12) and 'will comply with the trial protocol without any practical issues' (Sentence 14). There is no mention of cardiac issues, severe orthopedic problems, or other conditions that would contraindicate physical activity. The patient's history of farming (Sentence 5) suggests a baseline of physical capability. Therefore, there is no evidence of contraindications.\",\n    [5, 12, 14],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 482,
+    "prompt_eval_count": 1559,
+    "prompt_eval_duration": 1124362000,
+    "total_duration": 14921791134
+  },
+  "request_id": "trec-202141__NCT04354298__exc"
+}

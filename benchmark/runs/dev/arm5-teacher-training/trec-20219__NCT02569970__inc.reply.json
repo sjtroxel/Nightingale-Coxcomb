@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1534317,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "19ae8342e132bd8b24c119eac044b155a615b720d275f17e78c98dbf1435de39",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 34.33465489197988,
+    "started_utc": "2026-12-19T02:32:51Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:33:25.671780561Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 920,
+    "eval_duration": 31232443000,
+    "load_duration": 1534317,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires 'drug-resistant' focal epilepsy. The patient note states the patient had focal epilepsy (sentence 1) and was seizure-free for 20 years on Dilantin and phenobarbital (sentences 4, 5). The recent seizure occurred after tapering off Dilantin (sentence 6), suggesting the seizures were controlled by medication, not drug-resistant. Drug resistance typically implies failure of adequate trials of two tolerated, appropriately chosen antiepileptic drug schedules. The patient's history of long-term control suggests they do not meet the 'drug-resistant' definition.\",\n    [1, 4, 5, 6],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires age ≥ 18 years. The patient note explicitly states the patient is a '41 year old man' (sentence 0). This directly meets the age requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires video-EEG monitoring scheduled as part of a pre-surgical assessment. The note mentions 'Full EEG reports are pending' (sentence 8) and the patient is undergoing evaluation, but it does not explicitly state that video-EEG is scheduled for pre-surgical assessment. The patient has a history of seizures controlled by medication for 20 years, which makes pre-surgical evaluation less likely than in refractory cases, but the note does not confirm or deny the specific scheduling of video-EEG for surgery. However, given the strict requirement for 'pre-surgical assessment' and the lack of explicit mention of surgery planning or video-EEG scheduling in the note, there is insufficient evidence to confirm this specific procedural step.\",\n    [8],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion applies to 'women of childbearing age'. The patient is identified as a 'man' (sentence 0). Therefore, this criterion is not applicable to the patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"4\": [\n    \"The criterion requires written informed consent. Sentence 10 explicitly states: 'The patient will provide informed consent'. This indicates the patient meets the criterion.\",\n    [10],\n    \"included\"\n  ],\n  \"5\": [\n    \"The criterion requires acceptance of a psychologist interview and potential psychiatric referral. The patient has a history of depression (sentence 9) and intellectual disability (sentence 0). While sentence 10 states the patient 'will comply with the trial protocol without any practical issues', it does not explicitly confirm acceptance of the specific psychological interview and psychiatric referral condition. However, general compliance with the protocol often implies acceptance of standard protocol components. Yet, without explicit mention of the psychological interview acceptance, and considering the patient's intellectual disability might complicate this specific interaction, it is safer to assume there is not enough direct evidence of this specific acceptance.\",\n    [9, 10],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The criterion requires a social security number. The patient note contains no information regarding the patient's social security number. In clinical trial screening, if a document does not mention a required administrative identifier like an SSN, it is often assumed the information is not available or the patient does not meet the administrative requirement in the context of the provided text. However, strictly speaking, the absence of mention means we cannot confirm. But following the instruction to minimize 'not enough information' by assuming unmentioned medically/administratively important facts are not true if the note is comprehensive, we might lean towards not included. However, SSN is an administrative fact often omitted in clinical summaries. Given the instruction 'if the note does not mention a medically important fact, you can assume that the fact is not true', an SSN is not a medical fact but an administrative one. Let's re-evaluate: The note is a clinical summary. It does not list SSN. Is it possible a good note misses this? Yes, clinical notes often omit SSN. Therefore, we cannot assume the patient doesn't have one. Thus, 'not enough information' is the most accurate label for an administrative ID not listed in a clinical narrative.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 1290,
+    "prompt_eval_duration": 1759737000,
+    "total_duration": 33434457586
+  },
+  "request_id": "trec-20219__NCT02569970__inc"
+}

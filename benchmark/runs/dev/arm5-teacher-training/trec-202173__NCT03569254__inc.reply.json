@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1415367,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b2058b1a7c66769ca24fb3beca7021f270474ff85fe42af8078d171164d3a613",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 18.5155221419991,
+    "started_utc": "2026-12-18T23:25:19Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:25:37.895875088Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 549,
+    "eval_duration": 16297210000,
+    "load_duration": 1415367,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 34-week preterm infant with a total bilirubin of 21.02 mg/dL. The criterion requires 'Low Risk Hyperbilirubinemia' according to AAP guidelines. A bilirubin level of 21.02 mg/dL in a 3-day-old (72-hour) 34-week infant typically falls into the 'High Risk' or 'Moderate Risk' category requiring intensive phototherapy or exchange transfusion, rather than 'Low Risk' which is the specific target for this ambulatory study. Therefore, the patient likely does not meet the 'Low Risk' premise.\",\n    [0, 1, 6, 7],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient note states the patient is 3 days old (72 hours) and jaundice started one day ago (at 48 hours). The criterion requires the start of jaundice at a chronological age *greater than* 48 hours. Since the jaundice started exactly at 48 hours, it does not strictly meet the 'greater than' condition, or it is borderline. However, given the strict phrasing 'greater than 48 hours', starting at exactly 48 hours is not included.\",\n    [0],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The patient's serum total bilirubin is reported as 21.02 mg/dL in sentence 6. The inclusion criterion requires a bilirubin level ≤18 mg/dL. Since 21.02 is greater than 18, the patient does not meet this criterion.\",\n    [6],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The patient note provides detailed laboratory results and clinical history but does not mention the blood groups of the mother or the child. There is no direct evidence to confirm this information. In clinical trial screening, if blood type is not documented, it is assumed the requirement is not met or information is missing. Since this is a critical safety criterion for hemolytic disease, and it is absent, we cannot assume it is known.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"Sentence 8 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly confirms that the parents agree to participate and sign informed consent.\",\n    [8],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 309,
+    "prompt_eval_count": 1365,
+    "prompt_eval_duration": 1104168000,
+    "total_duration": 17661673885
+  },
+  "request_id": "trec-202173__NCT03569254__inc"
+}

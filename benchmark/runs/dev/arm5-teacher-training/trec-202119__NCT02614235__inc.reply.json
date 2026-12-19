@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1552566,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c9f4a65634792a5d063db7b8989f447a031f281fb60a46bc0077cf70b8dfe0d7",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 21.728625935997115,
+    "started_utc": "2026-12-19T02:28:46Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:29:07.344367311Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 575,
+    "eval_duration": 19501512000,
+    "load_duration": 1552566,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a history of syncope and ventricular arrhythmias (VT), which are strong indicators of a cardiac-arrhythmic aetiology. The note mentions the patient was admitted for evaluation of syncope and had a cardiac monitoring device implanted, implying a work-up for syncope. However, the note does not explicitly state that the patient is currently being referred to perform a '24-hours conventional Holter' as the primary condition for this criterion. While the patient meets the clinical conditions (syncope with suspicion of cardiac arrhythmia), the specific referral action to a conventional Holter is not documented in the text. Given the instruction to assume facts not mentioned are not true if medically important, and the referral is a specific procedural step, there is insufficient direct evidence of the referral itself.\",\n    [0, 1, 2, 3, 8],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient note states the patient was admitted for 'evaluation of syncope' and had a 'negative work-up for syncope' recently, but does not explicitly quantify the number of syncope episodes in the last year. However, the patient has a history of 'ventricular tachycardia' and 'syncope' with documented VT episodes (40 seconds of VT) and a recent episode of unresponsiveness. The presence of VT and the need for a cardiac monitor strongly suggests the syncope is not 'typical vasovagal syncope'. While the exact count of '≥2 episodes' is not explicitly stated as a number, the clinical picture of recurrent arrhythmias and syncope evaluation implies multiple events or at least one significant event. However, without an explicit count of episodes in the last year, we cannot definitively confirm '≥2 episodes'.\",\n    [0, 1, 2, 3, 4],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient has a documented history of syncope and ventricular tachycardia (VT). Sentence 2 explicitly states the monitor read '40 seconds of VT and then bradycardia... corresponding with his symptoms'. Sentence 3 mentions 'monomorphic VT on telemetry'. Sentence 4 states the patient was 'unresponsive'. These findings (VT, bradycardia, unresponsiveness) are clear criteria for suspicion of a cardiac-arrhythmic aetiology according to European Guidelines. Therefore, the patient meets the condition of having at least one episode of syncope with suspicion of cardiac-arrhythmic aetiology.\",\n    [0, 2, 3, 4, 8],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 923,
+    "prompt_eval_duration": 609977000,
+    "total_duration": 20340471877
+  },
+  "request_id": "trec-202119__NCT02614235__inc"
+}

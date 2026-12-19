@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1044660,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "64e6f44125390fa2e84a474ba94e6b671487e9321040e0b3e43e2e0dc63dfe00",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 19.62473158899229,
+    "started_utc": "2026-12-19T00:31:12Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:31:31.869252164Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 367,
+    "eval_duration": 17811522000,
+    "load_duration": 1044660,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient had a bladder scan showing 360cc residual (Sentence 1) and that post-void bladder scans were performed to ensure he did not have high residual volume (Sentence 5), indicating a history of elevated PVR. Additionally, the patient is male, while the study targets women, but focusing strictly on the criterion of elevated PVR, the patient meets the exclusion condition.\",\n    [1, 5],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes a 78-year-old male with urological issues but does not mention any mobility problems, gait disturbances, or inability to ambulate. In the absence of documented mobility issues, we assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note details a history of BPH, prostatectomy, and urethral stricture, but does not mention any specific neurological conditions (e.g., spinal cord injury, stroke, neuropathy) that would cause urinary retention. While the stricture is anatomical, not neurological, there is no evidence of a neurological condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note describes a flexible cystoscopy performed in the ICU to diagnose a stricture and pass a catheter (Sentence 3), but it does not mention any intra-operative cystotomy or urinary tract injury occurring during a surgical procedure. The stricture is a pre-existing condition, not an iatrogenic injury from the current context.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 333,
+    "prompt_eval_count": 1286,
+    "prompt_eval_duration": 1217251000,
+    "total_duration": 19276562862
+  },
+  "request_id": "trec-202118__NCT02189291__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1449017,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "49452b923cc008ab6118010db21d8ba84a65f11bb32bfbd7bc159a48ca0a754c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 32.84954240699881,
+    "started_utc": "2026-12-18T23:06:04Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:06:37.033281555Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 872,
+    "eval_duration": 31136776000,
+    "load_duration": 1449017,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a 64-year-old woman with multiple myeloma, amyloidosis, and ESRD on hemodialysis. There is no mention of diabetes mellitus (DM) or blood glucose control issues. Since diabetes is a significant comorbidity that would typically be documented if present, and it is absent from the note, we assume the patient does not have poorly controlled DM.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has systemic amyloidosis involving the heart (Sentence 0). While cardiac involvement is noted, the note does not specify the severity of heart failure (e.g., NYHA class, ejection fraction, or symptoms of severe failure like orthopnea or acute decompensation). However, the criterion is 'Severe heart failure'. Without explicit evidence of 'severe' heart failure, and given the instruction to assume facts not mentioned are not true if they are medically important, we cannot confirm severe heart failure. However, amyloidosis often causes restrictive cardiomyopathy which can lead to heart failure. But strictly based on the text, 'severe heart failure' is not explicitly stated. We must decide if the absence of the word 'severe' allows us to assume it's not present. Given the instruction to minimize 'not enough information' for medically important facts, and the note lists specific symptoms (malaise, weakness) but not severe HF symptoms, we lean towards not excluded, though the risk is high. Let's re-evaluate: The note mentions 'involvement of... heart' but not 'severe heart failure'. Is it possible a good note misses 'severe heart failure' if the patient has it? Unlikely, as it would be a primary reason for admission or a major finding. Thus, we assume it is not present.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has multiple myeloma and is on hemodialysis. There is no mention of bleeding tendency, coagulopathy, or abnormal bleeding history in the note. Multiple myeloma can sometimes cause bleeding issues, but without explicit mention, we assume the patient does not have a bleeding tendency.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has systemic amyloidosis involving the lungs (Sentence 0). However, the note does not describe 'severe lung disease with respiratory distress'. The patient presents with malaise and weakness, not respiratory distress. While lung involvement exists, the specific criterion of 'severe lung disease with respiratory distress' is not met based on the provided text. We assume the absence of 'respiratory distress' means the criterion is not met.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note mentions malaise, weakness, and body aching, and a recent admission for hypercalcemia. There is no mention of an active or severe infection (e.g., fever, positive cultures, sepsis). We assume the patient does not have a severe infection.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"There is no mention of alcohol use, alcoholism, or substance abuse in the patient note. We assume the patient does not have alcoholism.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note explicitly states in Sentence 0 that the patient has 'systemic amyloidosis'. This directly matches the exclusion criterion 'Amyloidosis'. Therefore, the patient is excluded.\",\n    [0],\n    \"excluded\"\n  ],\n  \"7\": [\n    \"The patient has a history of multiple myeloma, transplant, and amyloidosis, but there is no specific mention of a 'poor wound healing history'. While amyloidosis can affect wound healing, the note does not document a history of poor healing. We assume this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 410,
+    "prompt_eval_count": 1300,
+    "prompt_eval_duration": 911994000,
+    "total_duration": 32276336616
+  },
+  "request_id": "trec-202117__NCT01078857__exc"
+}

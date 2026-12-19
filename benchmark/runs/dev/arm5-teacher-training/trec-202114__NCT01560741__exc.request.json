@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 70 y/o with COPD on 2.5-3.5L O2 at baseline, OSA and obesity hypoventilation syndrome, dCHF, discharged [**2132-8-24**] now presents with agitation and altered mental status with hypoxia and O2 sats 70s on BipAp with 5L.\n1. Pt agitated then somnolent at initial presentation.\n2. Daughter reported increased agitation and altered mental status x 2-3 days with O2 sats 60s-70s at home.\n3. Daughter has also noted increased LE edema and weight gain which prompted a phone call to her PCP and increased lasix dose from 80daily to 100mg daily with some mild improvement in edema.\n4. She has had decreased appetite, PO intake, energy level at home with difficulty with ADLs.\n5. No recent history of fever, cough, chills, sputum production, CP, abd pain, or other complaints other than chronic right thigh pain last 1-2 months.\n6. Daughter also reports med compliance and compliance with BiPap at night.\n7. Past Medical History:\n- CAD; s/p 4 vessel CABG in [**2119**]\n- CHF; EF 55%, mild AS\n- obesity hypoventilation syndrome\n- obstructive sleep apnea\n- DM2\n- ventricular tachycardia; s/p ICD in [**2127**]\n- hypothyroidism\n- schizophrenia\n- COPD\n- Pneumona treated in [**4-7**] at [**Hospital1 **]\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Telemedicine and Ventilator Titration in Chronic Respiratory Patients Initiating Non-invasive Ventilation\nTarget diseases: Chronic Obstructive Pulmonary Disease, Neuromuscular Disease, Chest Wall Disorders, Obesity Hypoventilation Syndrome\nInterventions: Telemonitoring tools, Usual Care\nSummary: The critical nature of respiratory diseases, the continuously increasing prevalence of these conditions, and the subjective perception of patients vis-à-vis their pulmonary function and health status underscore the importance of home telemonitoring. These conditions are critical and necessitate close and regular monitoring that may be achieved at distance using telemonitoring. This study will assess a number of measures both at baseline and post-intervention from a number of domains, including Arterial Blood Gases (ABG), BiPAP-related data, chronic respiratory failure symptoms, health-related quality of life, patients satisfaction and utilization of healthcare resources.\nExclusion criteria:\n 0. COPD:\n1. 15% increase in FEV1 after inhaled Salbutamol (200 µg);\n2. Active smoking;\n3. History of OSA (with AHI > 15 episodes.h-1)\n4. NMD and CWD:\n5. COPD;\n6. PCF < 270;\n7. Severe bulbar weakness (ALSFRS bulbar subscore 0-3)\n8. MIC/VC=1\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "41cc182b1648799f2352405fb5c4673d2eb2369680caa624956895819bf8a815",
+  "criterion_count": 9,
+  "kind": "exclusion",
+  "nct_id": "NCT01560741",
+  "patient_id": "trec-202114",
+  "request_id": "trec-202114__NCT01560741__exc"
+}

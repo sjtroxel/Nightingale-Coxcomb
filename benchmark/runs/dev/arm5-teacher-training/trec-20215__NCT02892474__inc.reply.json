@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1045141,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9e26232c83a80c88f72a15ad7ea05c4a16431b990b1b689de98b4df71b0af70a",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 16.731837425992126,
+    "started_utc": "2026-12-18T23:36:51Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:37:08.31980582Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 515,
+    "eval_duration": 15104563000,
+    "load_duration": 1045141,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 10 that the patient will provide informed consent and comply with the protocol.\",\n    [10],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient has a history of CAD and prior CABG, but the note does not specify the current anatomy of the coronary arteries, specifically whether there is multi-vessel disease involving the Left Anterior Descending (LAD) artery. While the patient has CAD, the specific requirement of multi-vessel disease involving the LAD is not documented in the provided text.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient has a history of CAD and was referred for evaluation, but the note does not explicitly state a current clinical indication for revascularization (e.g., refractory angina, ischemia on stress test). The patient denies chest pain and SOB. Without explicit evidence of current ischemia or symptoms requiring intervention, we cannot confirm this criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The note mentions the patient is a candidate for evaluation but does not provide specific anatomical or clinical details confirming candidacy for HCR or CABG at this time. The patient has had a prior CABG, which complicates candidacy for repeat CABG, and HCR candidacy depends on specific anatomy not described.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"This criterion is a sub-condition for anatomy suitable for HCR. Since the specific coronary anatomy (involvement of LAD and other vessels) is not described in the note, we cannot determine if the anatomy is suitable.\",\n    [],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"Similar to criterion 1, the note does not contain information regarding the specific involvement of the LAD and/or other vessels required for this criterion. The patient has CAD, but the extent and specific vessel involvement are not detailed.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The note does not provide details on LAD disease or involvement of a major diagonal artery requiring revascularization. The patient's coronary anatomy is not described beyond the history of CAD and prior CABG.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 461,
+    "prompt_eval_count": 1132,
+    "prompt_eval_duration": 806623000,
+    "total_duration": 16353553967
+  },
+  "request_id": "trec-20215__NCT02892474__inc"
+}

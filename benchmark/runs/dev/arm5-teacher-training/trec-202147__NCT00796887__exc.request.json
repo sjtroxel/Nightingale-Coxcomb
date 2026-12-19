@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 62-year-old African-American man presented with left upper and lower extremity weakness, associated with dark visual spot in right eye, right facial numbness, facial drop and slurred speech.\n1. He denied dyspnea, headache, palpitations, chest pain, fever, dizziness, bowel or urinary incontinence, loss of consciousness.\n2. His medical history was significant for hypertension, hyperlipidemia and hypothyroidism.\n3. He smokes cigarette 1 pack per day for 40 years and alcohol consumption of 5 to 6 beers per week.\n4. He is not aware about his family history.\n5. He is using Levothyroxine, Atorvastatin and HTCZ.\n6. His vital signs were stable in the primary evaluation.\n7. Left-sided facial droop, dysarthria, and left-sided hemiplegia were seen in the physical exam.\n8. His National Institutes of Health Stroke Scale (NIHSS) score was calculated as 7.\n9. Initial CT angiogram of head and neck reported no acute intracranial findings.\n10. Intravenous recombinant tissue plasminogen activator (t-PA) was administered as well as high-dose statin therapy.\n11. The patient was admitted to the intensive care unit to be monitored for 24 hours.\n12. MRI of the head revealed an acute 1.7-cm infarct of the right periventricular white matter and posterior right basal ganglia.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Randomized, Controlled Trial of Extended-Release Niacin (Niaspan®) to Augment Subacute Ischemic Stroke Recovery\nTarget diseases: Ischemic Stroke\nInterventions: Extended-Release Niacin, Extended-Release Niacin, Placebo\nSummary: The purpose of this study is to determine the safety, tolerability, and to explore the possible benefit of extended-release niacin (Niaspan®) in attempting to improve the recovery of patients after ischemic stroke.\nExclusion criteria:\n 0. General\n1. Participation in another study with an investigational drug or device.\n2. Women known to be pregnant, lactating, or of childbearing potential with a positive urine beta-HCG.\n3. Patients using niacin within the 7 days previous to their stroke.\n4. Safety Related\n5. Unstable angina.\n6. Acute Myocardial infarction.\n7. Concurrent arterial bleeding.\n8. Active peptic ulcer disease.\n9. Platelet count less than 100,000 per microliter.\n10. Internationally Normalized Ratio (INR) greater than 1.3 without use of warfarin.\n11. Concurrent use of bile acid sequestrants (colestipol and cholestyramine)\n12. Baseline systolic blood pressure less than 100 mmHg.\n13. History of significant hepatic dysfunction.\n14. Allergy or hypersensitivity to aspirin.\n15. Concurrent use of amiodarone, gemfibrozil, fibrate or other bile acid resin, cyclosporine, itraconazole, ketaconazole, telithromycin, erythromycin, clarithromycin, HIV protease inhibitors, nefazodone, danazol.\n16. Allergy or hypersensitivity to extended-release niacin.\n17. Allergy or hypersensitivity to statin agents.\n18. Potentially Interfering with Outcomes Assessment\n19. Prior history of dementia.\n20. Patients without fixed address or those deemed unlikely to present for follow-up by the investigator.\n21. Patients whose life expectancy is less than 24 weeks.\n22. Pre-stroke modified Rankin score>2.\n23. Glucose less than 50 mg/dl.\n24. Other serious illness (e.g., severe hepatic, cardiac, or renal failure; or a complex disease that may confound treatment assessment).\n25. Imaging Related\n26. Evidence of primary intra-parenchymal hemorrhage on initial neuroimaging study.\n27. Neuroimaging evidence of a nonvascular cause for the neurological symptoms.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "ab396aa7dce0c6c171f3d46a0e792b131f8b60c728f49eb362e3689b2db7c58b",
+  "criterion_count": 28,
+  "kind": "exclusion",
+  "nct_id": "NCT00796887",
+  "patient_id": "trec-202147",
+  "request_id": "trec-202147__NCT00796887__exc"
+}

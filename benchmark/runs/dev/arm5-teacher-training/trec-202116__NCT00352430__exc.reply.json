@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 917791,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "203ab0c0db35e824d73fca4852c02ba94ed7f696b00c81cf96f756220af80bf4",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 23.841748072998598,
+    "started_utc": "2026-12-19T01:33:24Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:33:48.063293545Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 638,
+    "eval_duration": 21771711000,
+    "load_duration": 917791,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion specifies 'For Stage I', which is a structural header rather than a medical exclusion condition itself. It does not define a disqualifying state for the patient.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient is a 79-year-old female. While pregnancy is biologically unlikely at this age, the note does not explicitly state the patient is not pregnant or lactating. However, given the patient's age (79) and the context of chronic conditions, pregnancy is medically implausible. We assume the criterion is not met based on age.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has multiple chronic conditions (CHF, COPD, Pulmonary HTN, OSA). The note mentions the patient tolerated an inpatient sildenafil trial without hypotension and will comply with the protocol. There is no specific mention of a condition that the investigators would deem to adversely affect safety or outcome. The patient's refusal of a right heart cath (sentence 1) might be a concern for a study requiring catheterization, but the note explicitly states in sentence 7 that the patient 'will comply with the trial protocol without any practical issues', suggesting the refusal was specific to the initial consult or resolved. Without explicit evidence of a disqualifying condition, we assume the patient is not excluded.\",\n    [0, 1, 2, 7],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"This is a structural header for Stages II and III, not a medical exclusion criterion itself.\",\n    [],\n    \"not applicable\"\n  ],\n  \"4\": [\n    \"Same reasoning as criterion 1. The patient is a 79-year-old female, making pregnancy or lactation medically implausible. No evidence suggests otherwise.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"This is a header introducing specific medical conditions (criteria 6 and 7), not an exclusion criterion itself.\",\n    [],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"The patient note lists a detailed past medical history including ASD repair, CHF, COPD, OSA, anemia, hypothyroidism, and gallstone pancreatitis. There is no mention of a stroke within the last six weeks or any history of stroke. Based on the principle that unmentioned medically important acute events are assumed not to have occurred, the patient does not meet this exclusion criterion.\",\n    [4, 5, 6],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion concerns 'sustained priapism', a condition affecting males. The patient is a 79-year-old female (sentence 0). Therefore, this criterion is not applicable to the patient.\",\n    [0],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1785,
+    "prompt_eval_duration": 1414655000,
+    "total_duration": 23380767008
+  },
+  "request_id": "trec-202116__NCT00352430__exc"
+}

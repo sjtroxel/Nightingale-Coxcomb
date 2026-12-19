@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1676805,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1afad2733e848445972ac70e01774ebc5f4bb59de09d49482f64b55cc361b841",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 12.419221823016414,
+    "started_utc": "2026-12-18T23:50:53Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:51:05.312932306Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 304,
+    "eval_duration": 9519800000,
+    "load_duration": 1676805,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 17-year-old boy. The criterion requires age between 2 and 20 years. 17 falls within this range.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient complains of severe migratory pain in the right lower quadrant (RLQ) and has nausea and vomiting. The criterion requires RLQ pain or tenderness including RLQ, and/or features like nausea/vomiting requiring appendicitis in the differential. The patient's symptoms match these requirements.\",\n    [0, 1],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note states the pain started four days ago. The criterion requires onset of abdominal pain within 72 hours (3 days) or less. Four days exceeds the 72-hour limit.\",\n    [0],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion states patients of either gender may participate. The patient is a boy (male), which is allowed.\",\n    [0],\n    \"included\"\n  ],\n  \"4\": [\n    \"The patient note explicitly states that the patient will provide informed consent. The criterion requires the patient or guardian to be able to provide informed consent.\",\n    [7],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 485,
+    "prompt_eval_count": 1007,
+    "prompt_eval_duration": 1177869000,
+    "total_duration": 11366733424
+  },
+  "request_id": "trec-202158__NCT01652170__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1485467,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4131ba2355350bf3f8243cc212c5c4c60be441092297bc73821c77637dfef362",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 49.66088328501792,
+    "started_utc": "2026-12-18T22:08:15Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:09:04.206461377Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1000,
+    "eval_duration": 48074315000,
+    "load_duration": 1485467,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient has Parkinson's disease with tremors (sentence 1, 7) and slowness of movement (sentence 1, 7), satisfying the requirement of at least two cardinal manifestations. The note does not explicitly state 'idiopathic', but this is the standard assumption for a new diagnosis unless secondary causes are mentioned. Therefore, the patient meets the criterion.\",\n    [0, 1, 7],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is 55 years old (sentence 0), which is greater than the required 30 years at the time of diagnosis.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient's disease is ranked as Hoehn-Yahr Stage I (sentence 2), which is less than or equal to 2.\",\n    [2],\n    \"included\"\n  ],\n  \"3\": [\n    \"The note states the patient was 'recently diagnosed' (sentence 0) but does not provide a specific date or duration. While 'recently' implies a short time, it is not definitive proof that the diagnosis is less than 3 years. However, given the context of 'early' disease and Stage I, it is highly probable, but strictly speaking, the exact duration is missing. Yet, in clinical trial screening logic, if a specific duration isn't mentioned for a 'recent' diagnosis in an early stage context, we often assume it fits, but to be rigorous, the exact number of years is not in the text. However, looking at the instruction to minimize 'not enough information' if a fact is not mentioned, we might assume it's not true? No, 'recently' is a direct indicator. Let's infer: 'recently diagnosed' + 'Stage I' strongly implies <3 years. But without a date, it's an inference. Let's look closer: Is it possible a good note misses the exact years? Yes, if it just says 'recently'. But is it possible the diagnosis was 4 years ago and they still call it recent? Unlikely for Stage I. I will classify as 'included' based on the strong inference from 'recently' and 'Stage I', but acknowledge the lack of specific date.\",\n    [0, 2],\n    \"included\"\n  ],\n  \"4\": [\n    \"The patient is offered Levodopa (sentence 10). Levodopa is a dopaminergic therapy. The criterion requires the patient to NOT be receiving dopaminergic therapy. Being 'offered' implies a prescription or initiation is imminent or happening, which violates the 'not receiving' clause. Even if not yet taken, the plan to start violates the 'not projected to require' clause if the offer is for immediate symptomatic relief. The note says 'offered', which usually means prescribed. Thus, the patient does not meet the criterion of not receiving/not projected to require.\",\n    [10],\n    \"not included\"\n  ],\n  \"5\": [\n    \"The patient is offered Trihexyphenidyl (sentence 10), which is an anticholinergic. The criterion allows anticholinergics if the dose is stable for 8 weeks. Since the patient is 'recently diagnosed' (sentence 0) and just being 'offered' the medication, it is impossible for the dose to have been stable for 8 weeks prior to the baseline visit. Therefore, the patient does not meet the stability requirement.\",\n    [0, 10],\n    \"not included\"\n  ],\n  \"6\": [\n    \"The note mentions the patient does not smoke or use illicit drugs (sentence 12) and lists hypertension/hypercholesterolemia (sentence 3), but does not explicitly list any CNS acting medications like benzodiazepines or antidepressants. However, the patient is being offered Trihexyphenidyl (an anticholinergic with CNS effects) and Levodopa. The criterion applies to 'any' CNS acting medications. Since the patient is starting new CNS medications (Levodopa/Trihexyphenidyl) as per sentence 10, the regimen is not stable for 30 days. Therefore, the patient does not meet the stability requirement.\",\n    [10],\n    \"not included\"\n  ],\n  \"7\": [\n    \"The patient is a 55-year-old man (sentence 0). The criterion regarding women of childbearing potential is not applicable to a male patient.\",\n    [0],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 399,
+    "prompt_eval_count": 1034,
+    "prompt_eval_duration": 885568000,
+    "total_duration": 49122635691
+  },
+  "request_id": "trec-202175__NCT02168842__inc"
+}

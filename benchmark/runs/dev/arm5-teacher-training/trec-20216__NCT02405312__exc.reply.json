@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1249149,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a0e292352ba81c02092f55ed8a0993c263f9db919b5371d438feb05a9a49496c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 32.05788818298606,
+    "started_utc": "2026-12-18T23:47:47Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:48:18.772836819Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 969,
+    "eval_duration": 29892652000,
+    "load_duration": 1249149,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 55-year-old woman, which is well above the age threshold of 18 years mentioned in the criterion. Therefore, the criterion regarding children is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient note describes the patient's medical history (ESRD, C. diff) but does not contain any data regarding the specific 'prognostic instrument' mentioned in the criterion to determine if she falls into the high-mortality risk quintile. There is no direct evidence or inferable data to assess this specific risk score.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient note mentions sepsis and ICU admission but does not mention any history of severe psychiatric disorders such as schizophrenia or bipolar disorder, nor does it mention psychiatric hospitalization in the past month or active suicidality. Based on the absence of these specific medical facts in the note, we assume they are not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note details antibiotic use and C. diff treatment but contains no mention of alcohol or recreational drug use in the past 30 days or any interference with daily life due to substance abuse. Assuming the absence of mention implies the absence of the condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has a history of ESRD on hemodialysis and peritoneal dialysis. There is no mention of any expectation for native kidney recovery. Given the chronic nature of ESRD described, it is reasonable to assume recovery is not expected.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note describes the patient's treatment course and hospitalization but does not provide specific data on the number of hemodialysis treatments missed in the past month. While the patient was in the ICU, we cannot definitively count missed treatments without explicit data. However, the note does not state she has a history of poor adherence. Given the instruction to assume facts not mentioned are not true if they are medically important, we assume she has not missed 4 treatments.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note is written in English and does not mention any language barriers. There is no evidence suggesting the patient is unable to communicate in English or Spanish.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note mentions the patient is on hemodialysis and peritoneal dialysis, but does not state she is scheduled for a living donor kidney transplant, plans to convert to peritoneal dialysis (she is already on it, but the criterion implies a future plan to switch as a primary modality change or relocation), or plans to relocate. Sentence 0 mentions she is on both, but does not indicate a scheduled conversion or relocation. We assume no such plans exist as they are not mentioned.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient is a 55-year-old woman. The note does not mention current pregnancy or active plans to become pregnant. Given her age and the context of ESRD, and the absence of any mention of pregnancy, we assume she is not pregnant.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention the patient being a prisoner. There is no evidence to suggest this status.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"Sentence 9 explicitly states that the patient 'will comply with the trial protocol without any practical issues.' This directly contradicts the exclusion criterion of being unable or unwilling to follow the protocol.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"Sentence 9 explicitly states that 'The patient will provide informed consent.' This directly contradicts the exclusion criterion of being unable or unwilling to provide informed consent.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not contain any information regarding an exclusion decision by a primary nephrologist or social worker due to risk of harm. There is no evidence of such a decision.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 423,
+    "prompt_eval_count": 1481,
+    "prompt_eval_duration": 1083135000,
+    "total_duration": 31204722414
+  },
+  "request_id": "trec-20216__NCT02405312__exc"
+}

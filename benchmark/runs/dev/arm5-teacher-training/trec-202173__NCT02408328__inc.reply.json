@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1719065,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b064e6212ddefdb40cc85ebce397e3c5f54551647d56d1e573ceea7118c707d7",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.42619960400043,
+    "started_utc": "2026-12-19T02:31:18Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:31:32.521255121Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 283,
+    "eval_duration": 11571520000,
+    "load_duration": 1719065,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"Criterion 0 has three sub-parts. (1) Gestational age: The patient was born at 34 weeks (Sentence 1), which meets the '>= 34 0/7 weeks' requirement. (2) Diagnosis: The patient is diagnosed with neonatal jaundice (Sentence 7) and presents with jaundice symptoms (Sentences 0, 4). There is no mention of apnea, bradycardia, or oxygen desaturations. Since the note details the primary diagnosis and symptoms without mentioning apnea, we infer the patient does not have this diagnosis. (3) Discharge criteria: Not applicable as the primary diagnosis criterion is not met. Overall, the patient does not meet the diagnosis requirement.\",\n    [1, 7],\n    \"not included\"\n  ],\n  \"1\": [\n    \"This criterion requires the hospital stay to be prolonged due to presumed apnea of prematurity. The patient's current diagnosis is neonatal jaundice (Sentence 7), and there is no evidence of apnea or prolonged stay due to apnea in the note. Since the patient does not have the target condition (apnea), this criterion is not applicable to the patient's current clinical picture.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 427,
+    "prompt_eval_count": 1863,
+    "prompt_eval_duration": 1206887000,
+    "total_duration": 12937359818
+  },
+  "request_id": "trec-202173__NCT02408328__inc"
+}

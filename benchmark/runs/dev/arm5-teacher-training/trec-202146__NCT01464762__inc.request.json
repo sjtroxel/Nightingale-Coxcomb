@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Patient A is a 30-year-old male who was admitted to the hospital after 10 days of cough, profuse nocturnal sweating and loss of appetite.\n1. He had traveled to India 1 months ago and has not any positive history of TB vaccination.\n2. He is a previously healthy man, working as an engineer in a high tech company.\n3. He doesn't smoke o use any illicit drugs.\n4. He was febrile (38 c) with heart rate of 115 b/min, respiratory rate of 22, BP of 125/75 mmHg and O2 sat of 97%.\n5. Chest X-ray showed infiltrate in the middle of left lung with diameter of 1.8 cm with signs of cavitation.\n6. The sputum smear revealed positive sputum culture for Mycobacterium tuberculosis which are sensitive of the first-line TB drugs (isoniazid, streptomycin, rifampicin and ethambutol).\n7. Lab study is reported bellow:\nHgb: 13 g/dl\nWBC: 14000 /mm3\nPlt: 300000 /ml\nAST: 13 U/L\nALT: 15 U/L\nAlk P: 53 U/L\nBill total: 0.6 mg/dl\nNa: 137 mEq/l\nK: 4 mEq/l\nCreatinine: 0.5 mg/dl\nBUN: 10 mg/dl\nESR: 120 mm/hr\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Early Access of TMC207 in Patients With Extensively Drug Resistant or Pre-XDR Pulmonary Tuberculosis\nTarget diseases: Tuberculosis\nInterventions: TMC207\nSummary: The purpose of this is a study to provide early access of TMC207 to patients with pulmonary infection due to strains of Mycobacterium tuberculosis (M. tuberculosis) with resistance to isoniazid (INH), rifampin (RMP), and to a fluoroquinolone (FQ) and/or injectable second line tuberculosis (TB) drug (kanamycin, amikacin, or capreomycin) and who are unable/ineligible to participate in any other TMC207 study. In addition, information on safety and tolerability of TMC207 in combination with anti-TB drugs will be assessed and the results of microbiology assessments which are recommended to be performed during the early access study will be collected.\nInclusion criteria:\n 0. Confirmed pulmonary XDR or pre-XDR-TB infection with resistance to INH, RMP, and to a FQ and/or injectable second line TB drug (kanamycin, amikacin, or capreomycin). Confirmation should include previous (within the preceding 6 months) smear or culture and drug susceptibility testing (DST) results demonstrating pulmonary TB with an XDR or pre-XDR resistance pattern\n1. Patient has limited or no treatment options and is unable/ineligible to participate in any other TMC207 study\n2. Patient will be managed at a medical center that has been certified by the Green Light Committee of the World Health Organization (WHO) Stop TB Partnership, OR, following an assessment of the site confirms that the site meets equivalent standards. Patients must be able to receive at least 3 anti-TB drugs to which the patient's infection is known to be susceptible from recent DST results (within the previous 6 months) or likely to be susceptible, based on known treatment history, per availability in the country\n3. Patient is medically stable in the opinion of the investigator on the basis of physical examination, and safety examinations performed at screening\n4. Patients must have signed an informed consent document indicating that they understand the purpose of and procedures required for the study and are willing to participate in the early access study\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "e85f2f7030a64e0e0f787b65b4c15a83d9cc0291754be0ab62fa2ebed314a09b",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT01464762",
+  "patient_id": "trec-202146",
+  "request_id": "trec-202146__NCT01464762__inc"
+}

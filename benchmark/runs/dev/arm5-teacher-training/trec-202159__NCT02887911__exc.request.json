@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15-year-old boy with asthma diagnosed a year ago.\n1. He presents with shortness of breath, chest tightening and cough.\n2. According to his mother, he didn't respond to the usual corticosteroid inhaler.\n3. He was admitted to the emergency department with diagnosis of severe asthma exacerbation.\n4. He is a candidate for general corticosteroid therapy.\n5. Spirometry revealed a forced expiratory volume in the first second (FEV1) of 60% of the predicted.\n6. His past medical history is non-significant.\n7. His family history is significant for asthma in his mother and his uncle.\n8. He used to be treated with combination of inhaled corticosteroids and Zafirlukast.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Characterization of Adults for Asthma Microbiome Research Studies\nTarget diseases: Asthma, Healthy\nInterventions: \nSummary: The purpose of this study is to characterize adult subjects regarding their history of allergy and asthma, clinical manifestations of asthma, and exposures and conditions that may influence asthma severity and control. Assessments include baseline medical history, lung function tests, questionnaires, and collection of specimens for phenotypic characterization.\nExclusion criteria:\n 0. Cigarette smoking history of >30 total pack-years\n1. Current use of other smoked products or recreational drugs (e.g. pipes, cigars, e-cigarettes, other illicit drugs)\n2. History of lung disease other than asthma\n3. Recent upper respiratory tract infection treated with antibiotics within 8 weeks of visit 1\n4. Recent antibiotic use (except topical or ocular) within 8 weeks of visit 1 (chronic antibiotic use for asthma management allowed)\n5. Currently pregnant or breast-feeding\n6. Other medical conditions or treatments that may increase subject risk or affect study results, based on study physician judgment. These include the following: significant cardiovascular disease(+/- active symptoms), arrhythmia, or stroke, active cancer, post-organ transplant\n7. Any other condition for which subject is taking immunosuppressive therapies (except steroids for asthma)\n8. History of allergy to albuterol or methacholine\n9. For asthma subjects only:\n10. Note: Enrollment target is for 90 asthmatics already taking inhaled corticosteroids prescribed by their physician (any formulation and dose) and 60 subjects who are not currently using inhaled corticosteroid.\n11. History of asthma symptoms within the last 2 years (e.g. wheeze, shortness of breath, etc.)\n12. Evidence of stable asthma as assessed by initial screening\n13. No changes in asthma medications within 30 days of visit 1\n14. Methacholine PC20 (dose at which there is a 20 percent change) ≤ 8 mg/ml (for those asthmatics on inhaled steroids, PC20 ≤ 16 mg/ml), or change in FEV1 (forced expiratory volume in first second of spirometry effort)≥ 12% after 4 puffs of albuterol on reversibility testing (or PI discretion)\n15. If negative methacholine challenge or no evidence of bronchodilator reversibility, a strong history of physician-diagnosed/physician-managed asthma may allow for study inclusion, based on PI's judgement or discretion.\n16. Individuals with a history of physician-diagnosed asthma who have had bronchodilator reversibility testing or methacholine challenge performed within 60 days of screening may be enrolled and these existing test results used in lieu of repeating the same test at visit 1 or visit 2.\n17. Additional\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "a8ff47bc07c3471d66da6e60b2a843030b890c567d4a0be70d9ab0d2f7844a82",
+  "criterion_count": 18,
+  "kind": "exclusion",
+  "nct_id": "NCT02887911",
+  "patient_id": "trec-202159",
+  "request_id": "trec-202159__NCT02887911__exc"
+}

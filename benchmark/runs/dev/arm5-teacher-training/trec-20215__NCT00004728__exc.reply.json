@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1462866,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "71299ce5e80da82386c61ff06b0bf58c3c1a8c9834d3242442e1ce6511f1ea5d",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 57.1913662259758,
+    "started_utc": "2026-12-19T00:17:20Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:18:17.207207282Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1112,
+    "eval_duration": 55210467000,
+    "load_duration": 1462866,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has significant bilateral extracranial carotid stenosis (80% R ICA, 90% L ICA) as per sentences 6 and 7. However, the patient note explicitly states in sentence 8 that the intracranial arteries (ACA and MCA) are patent, meaning there is no intracranial stenosis. Since the criterion requires extracranial stenosis ipsilateral to intracranial stenosis (tandem stenoses), and the patient lacks intracranial stenosis, the premise of the criterion is not met.\",\n    [6, 7, 8],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient note states in sentence 8 that the right and left ACA and MCA are patent. This directly contradicts the presence of isolated stenosis in these vessels. Therefore, the patient does not meet this exclusion criterion.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes atherosclerotic disease (CAD, PVD, carotid stenosis) but does not mention arterial dissection, Moya Moya disease, vasculitis, radiation induced vasculopathy, or fibromuscular dysplasia. In the absence of evidence for these specific conditions, and given the clear diagnosis of atherosclerosis, we assume these are not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note mentions a history of CAD and CABG but does not list atrial fibrillation, mitral stenosis, mechanical valve, endocarditis, intracardiac clot, recent MI, dilated cardiomyopathy, or left atrial spontaneous echo contrast. Sentence 5 explicitly denies palpitations. While a full cardiac workup isn't detailed, the absence of these specific high-risk conditions in the history and review of systems suggests the patient does not meet this criterion.\",\n    [0, 5, 9],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention active peptic ulcer disease, active bleeding, low platelets, low hematocrit, clotting factor abnormalities, substance abuse, severe gait instability, recent hemorrhage, severe liver impairment, allergies to aspirin/warfarin, uncontrolled hypertension, positive stool guaiac, or elevated creatinine. The patient has HTN and DM, but no specific values indicating 'uncontrolled severe hypertension' (>180/115) or renal failure (Cr > 3.0) are provided. We assume these contraindications are absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"There is no mention in the patient note of an indication for intravenous heparin beyond randomization. The patient is being evaluated for carotid disease and stroke prevention, not acute thrombosis requiring heparin.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note explicitly states in sentence 0 and sentence 3 that the patient had a prior CVA with 'no residual deficits'. Sentence 2 confirms 'No sensory or motor defects'. This indicates the patient does not have a severe neurological deficit rendering them incapable of living independently.\",\n    [0, 2, 3],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention dementia or psychiatric problems. Sentence 10 states the patient 'will provide informed consent, and will comply with the trial protocol without any practical issues', which implies the patient is capable of following an outpatient program.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient has multiple comorbidities (CAD, DM, PVD, HTN), but there is no specific information suggesting a life expectancy of less than five years. These conditions are chronic and manageable. Without explicit evidence of terminal illness or severe organ failure limiting survival, we cannot assume this criterion is met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient is identified as a 74-year-old male in sentence 0. This criterion applies to pregnancy or females of childbearing potential. Therefore, it is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"10\": [\n    \"The patient note does not mention enrollment in any other clinical studies. We assume the patient is not enrolled in a conflicting study.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"This criterion refers to small arteries where stenosis is difficult to measure. The patient's stenosis is in the large extracranial carotid arteries (ICA), which are well-defined and measurable (80% and 90%). The intracranial vessels are patent. This criterion is not applicable to the patient's specific lesion type.\",\n    [6, 7, 8],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 484,
+    "prompt_eval_count": 1504,
+    "prompt_eval_duration": 1321524000,
+    "total_duration": 56715715697
+  },
+  "request_id": "trec-20215__NCT00004728__exc"
+}

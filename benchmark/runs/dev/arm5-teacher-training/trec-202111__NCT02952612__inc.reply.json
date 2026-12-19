@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2260310,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4a20fd4337a00062f3da810a2c308eeb4f59db1f45b2f632bab29dc3bbfb008d",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 25.76982313900953,
+    "started_utc": "2026-12-19T01:07:02Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:07:28.533832538Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 752,
+    "eval_duration": 23277099000,
+    "load_duration": 2260310,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a solitary nodule < 1 cm. The patient note describes 'metastatic papillary thyroid cancer' with a 'large tumor size' and metastasis to lymph nodes and adrenal glands. This directly contradicts the requirement for a small, solitary microcarcinoma.\",\n    [0, 1],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires the tumor to be surrounded by ≥ 2 mm normal thyroid parenchyma. The patient has a large tumor with metastasis and proximity to critical structures, making it impossible to satisfy the condition of being a small microcarcinoma surrounded by normal tissue.\",\n    [1],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires the tumor to be subcapsular and not adjacent to surrounding structures like the recurrent laryngeal nerve or trachea. The patient note explicitly states the tumor has 'proximity to trachea and recurrent laryngeal nerve'.\",\n    [1],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires no evidence of invasion to surrounding structures. The patient has metastatic disease to lymph nodes and adrenal glands, and the tumor is described as large and close to critical structures, implying invasion or at least advanced disease incompatible with this criterion.\",\n    [0, 1],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion requires no extrathyroidal extension. The patient has metastatic disease to lymph nodes and adrenal glands, which constitutes extrathyroidal spread.\",\n    [0, 1],\n    \"not included\"\n  ],\n  \"5\": [\n    \"The criterion requires Clinically N0 (no lymph node metastasis) and M0 (no distant metastasis). The patient note explicitly states 'Metastatic to lymph nodes and adrenal glands', indicating N+ and M+ status.\",\n    [0, 1],\n    \"not included\"\n  ],\n  \"6\": [\n    \"The criterion requires the patient to be ≥ 18 years old. The patient is a '75 yo M', which meets this age requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"7\": [\n    \"The criterion allows for combined severe comorbidities or inoperable conditions. The patient has 'high bleed risk', 'large tumor size', and 'unable to perform thyroidectomy', indicating an inoperable condition.\",\n    [1],\n    \"included\"\n  ],\n  \"8\": [\n    \"The criterion requires no wish for surgery and willingness to accept active surveillance. While the patient is unable to undergo surgery, the note does not explicitly state the patient's willingness to accept active surveillance or their specific wishes regarding treatment options beyond the inability to operate.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The criterion requires no history of radiotherapy on the head and neck area. The patient note explicitly states 's/p XRT 19 sessions' and 's/p XRT to neck'.\",\n    [0, 1],\n    \"not included\"\n  ],\n  \"10\": [\n    \"The criterion requires acceptance by the Board of Thyroid Cancer Meeting. The patient note contains no information regarding a board review or acceptance.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 460,
+    "prompt_eval_count": 975,
+    "prompt_eval_duration": 1678883000,
+    "total_duration": 25365327578
+  },
+  "request_id": "trec-202111__NCT02952612__inc"
+}

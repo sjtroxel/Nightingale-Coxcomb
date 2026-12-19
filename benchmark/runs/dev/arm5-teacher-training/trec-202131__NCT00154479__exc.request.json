@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 37-year-old woman who came to the clinic for a routine Pap smear.\n1. The test revealed stage 1B of cervical cancer.\n2. The patient tested positive for HPV 16.\n3. She has three sexual partners and   four children.\n4. She underwent tubal ligation.\n5. She smokes 30 packs/year and drinks alcohol frequently.\n6. She is otherwise healthy.\n7. She was offered a radical hysterectomy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: The Correlation Between the Haplotype of Human Leukocyte Antigen (HLA) and Human Papillomavirus\nTarget diseases: Cancer of Cervix\nInterventions: \nSummary: Cervical cancer is the most frequent neoplasm of women in Taiwan and in the world. It influences about 2,700 women with about 1,000 women dying of cervical cancer each year and in Taiwan. Human papillomaviruses (HPV) have been consistently implicated in causing cervical cancer especially those high-risk types which have been strongly associated with cervical cancer. In recent years, there has been compelling evidence that infection with human papillomavirus (HPV) is a major etiologic factor in the development of cervical intraepithelial neoplasia (CIN) and cervical carcinoma.~As in most virus-induced diseases, an adequate immune response is likely to play a key role in the clearance of HPV infections and HPV-related lesions. This assumption is born out by both epidemiological studies and animal models. Immune-compromised patients such as HIV-infected women, organ transplant recipients, and patients suffering from other forms of malignancies, are at a higher risk of developing CIN lesions and invasive cervical cancer. Moreover, several studies establish the existence of natural HPV E7-specific cytotoxic T lymphocyte (CTL) immunity in humans. Only a minority of women infected with oncogenic HPV types develop CIN or cervical cancer. Indeed, the majority of CIN lesions do not progress or even regress to normal cytology, indicating that other factors such as an inadequate immune function are necessary for the development of progressive CIN lesions and cervical carcinoma.~Consequently, the HLA class I and II phenotypes may be correlated with an effective immune response against HPV-associated cervical lesions. Differences in the recognition of foreign antigens, such as those contributed by alleles at the HLA class I or II loci, might be proposed to affect the risk of developing cervical cancer.~In the present proposal, the investigators would like to examine the HLA class I and II associations among Taiwanese women with cervical neoplasia. The purposes of this proposal are:~to address the relationships between the HLA class I and II haplotype, HPV infection, and cervical cancer; and~to elucidate the immunologic responses to HPV type 16 in different HLA class I and II haplotypes. It will help the investigators to identify which population of HLA genotypes is more susceptible to HPV infection and progresses to invasive cervical cancer. The results of this research will be very useful for the prevention and screening of cervical cancer in the future.\nExclusion criteria:\n \n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "0553ab542896d0cb91a394c976c39918110cda7009681459eeb0f6b9b997c3ce",
+  "criterion_count": 0,
+  "kind": "exclusion",
+  "nct_id": "NCT00154479",
+  "patient_id": "trec-202131",
+  "request_id": "trec-202131__NCT00154479__exc"
+}

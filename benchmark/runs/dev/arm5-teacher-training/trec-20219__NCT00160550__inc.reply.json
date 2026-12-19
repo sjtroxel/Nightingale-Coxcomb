@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1934972,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4dbbfbcb0c87f0d946b62cfb5521cda8e3865b0e08d3dded9e50845c8f4c6718",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 28.7968338339997,
+    "started_utc": "2026-12-18T22:37:10Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:37:37.854368422Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 560,
+    "eval_duration": 25371352000,
+    "load_duration": 1934972,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the epilepsy is 'likely due to anoxic brain injury at birth' and 'related to atrophic changes seen on MRI' (Sentence 1). Idiopathic generalized epilepsy implies no identifiable structural cause. The presence of a structural cause (anoxic injury, atrophy) and the classification as 'focal epilepsy with secondary generalization' directly contradicts the requirement for idiopathic generalized epilepsy.\",\n    [1],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient note mentions a seizure at age 13, a second two years later, and then '20 years without another seizure' (Sentences 2, 3, 5). The current presentation is a single recent event requiring hospitalization. There is no evidence of at least 3 PGTC seizures occurring within a specific 8-week baseline period prior to the study.\",\n    [2, 3, 5, 0],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The inclusion criterion requires the absence of brain lesions on CT or MRI. The patient note explicitly states there are 'atrophic changes seen on MRI, particularly in the left temporal lobe' (Sentence 1). This constitutes a documented brain lesion.\",\n    [1],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires an EEG performed within 1 year with specific features. The patient note states 'Full EEG reports are pending at the time of dictation' (Sentence 8). There is no information confirming an EEG was performed within the last year or what its features were.\",\n    [8],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient is described as a '41 year old man' (Sentence 0). This falls within the required age range of 4 to 65 years.\",\n    [0],\n    \"included\"\n  ],\n  \"5\": [\n    \"The criterion requires a stable dose of one or two AEDs during baseline. The note states the patient was 'recently tapered off Dilantin' (Sentence 6) and was previously on Dilantin and phenobarbital (Sentence 4). A recent taper indicates the dose was not stable. Additionally, the patient had been seizure-free for 20 years, suggesting the current regimen might not be for active control of frequent seizures as implied by the trial context, but the instability of the dose is the primary disqualifier.\",\n    [4, 6],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1067,
+    "prompt_eval_duration": 1506255000,
+    "total_duration": 27086252382
+  },
+  "request_id": "trec-20219__NCT00160550__inc"
+}

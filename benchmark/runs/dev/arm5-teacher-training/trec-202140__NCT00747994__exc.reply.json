@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1085150,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e72df2a8db5d7c6e0853eaa3d2e9854a6dfef391e896c9d091666bdced2db7cb",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 29.684971115988446,
+    "started_utc": "2026-12-18T23:51:12Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:51:40.597658981Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 885,
+    "eval_duration": 26893771000,
+    "load_duration": 1085150,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes index cases without confirmed Paget's disease. The patient note explicitly states in sentence 8 that the diagnosis of Paget's Disease of Bone was confirmed, and sentence 5 and 6 provide biological evidence (increased urinary pyridinoline and serum alkaline phosphatase). Therefore, the patient does not meet this exclusion criterion.\",\n    [5, 6, 8],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"This criterion excludes index cases with confirmed disease who lack a family history, have onset >55, have <4 affected bones, and have no deformity. The patient is 60 (onset >55) and has no family history of Paget's (sentence 7). However, the patient has 'bilateral swellings around the molars' (sentence 1) and 'several extraoral lesions' (sentence 3), which constitute bone deformities. Since the patient has bone deformities, they do not meet the full set of conditions required for exclusion under this criterion.\",\n    [1, 3, 7, 8],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"This criterion applies to healthy relatives refusing specific tests. The patient is the index case with confirmed Paget's disease, not a healthy relative. Therefore, this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The criterion excludes individuals under 18 years old. The patient note states in sentence 0 that the patient is a 60-year-old man. Therefore, the patient does not meet this exclusion criterion.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes pregnant or breastfeeding women. The patient is identified as a man in sentence 0. Therefore, this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The criterion excludes individuals living in a sanitary or social establishment. The patient note does not mention the patient's living situation. However, the note mentions the patient will comply with the protocol without practical issues (sentence 9), and there is no indication of institutionalization. In the absence of evidence suggesting the patient lives in such an establishment, we assume they do not.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes individuals under guardianship. The patient note states in sentence 9 that the patient will provide informed consent and comply with the protocol, implying legal capacity and no guardianship. There is no mention of guardianship. We assume the patient is not under guardianship.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes individuals in an emergency situation. The patient note describes a chronic condition worsening over 6 years (sentence 0) and a planned treatment start (sentence 8). There is no mention of an acute emergency. We assume the patient is not in an emergency situation.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The criterion excludes individuals unable to give consent. Sentence 9 explicitly states that 'The patient will provide informed consent'. Therefore, the patient does not meet this exclusion criterion.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The criterion excludes incarcerated individuals. The patient note does not mention incarceration. Given the context of a routine clinical evaluation and planned treatment, and the lack of any mention of legal status issues, we assume the patient is not incarcerated.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The criterion excludes patients not covered by healthcare institutions. The patient note does not mention insurance or healthcare coverage status. However, the patient is receiving a diagnosis and planned treatment (sentence 8), which typically implies access to healthcare. Without specific evidence of lack of coverage, we assume the patient is covered.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 1228,
+    "prompt_eval_duration": 766181000,
+    "total_duration": 27819851082
+  },
+  "request_id": "trec-202140__NCT00747994__exc"
+}

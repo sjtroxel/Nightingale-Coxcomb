@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1952002,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "09c7dd7b8b140c65ff0c86d10bc12eee3929499a719618bf55914e5584a6884d",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 17.53667130001122,
+    "started_utc": "2026-12-18T21:25:47Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:26:04.850564909Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 438,
+    "eval_duration": 16088412000,
+    "load_duration": 1952002,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The exclusion criterion defines Type 1 diabetes as a history of ketosis at diagnosis or continuous insulin requirement within one year of diagnosis. The patient note explicitly states the patient has Type 1 diabetes (Sentence 0), was hospitalized with glucose >1000 mg/dL at diagnosis (Sentence 3), and has been on insulin since the time of diagnosis (Sentence 5). This confirms the patient meets the definition of Type 1 diabetes provided in the criterion, thus triggering the exclusion.\",\n    [0, 3, 5],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with reduced life expectancy due to advanced cancers or other life-threatening conditions. The patient note mentions homelessness and diabetes complications but does not mention any diagnosis of advanced cancer or other conditions reducing life expectancy to less than 6 months. Assuming the absence of such a mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with mental conditions preventing understanding of the study. Sentence 10 explicitly states the patient will provide informed consent and comply with the protocol, implying they understand the nature and scope of the study. There is no mention of any mental condition.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients actively enrolled in another intervention study. The patient note does not mention any current enrollment in other studies. Assuming the absence of this information means the patient is not enrolled elsewhere.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients unwilling to return for regular follow-up. Sentence 10 states the patient will comply with the trial protocol without practical issues, which implies willingness to return for follow-up. Additionally, while the patient is homeless (Sentence 2), the note explicitly states there are no practical issues with compliance.\",\n    [2, 10],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 458,
+    "prompt_eval_count": 1197,
+    "prompt_eval_duration": 887064000,
+    "total_duration": 17198338127
+  },
+  "request_id": "trec-202129__NCT01274364__exc"
+}

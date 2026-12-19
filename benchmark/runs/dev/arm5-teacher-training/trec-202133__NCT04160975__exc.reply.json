@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1474866,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "fdd9d78fc652180d0b07c600200d64d6669bdb200040525696076bc09aa888de",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 15.048397206992377,
+    "started_utc": "2026-12-19T01:40:02Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:40:17.209521046Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 331,
+    "eval_duration": 12905826000,
+    "load_duration": 1474866,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes subjects based on survey-taking speed (fastest 5%). The patient note describes a clinical visit for a flu shot and provides demographic/health history but contains no information regarding survey completion time or performance metrics. Since survey speed is a behavioral metric not recorded in a standard clinical note, and the absence of such data implies the criterion cannot be evaluated from this text, there is not enough information.\",\n    [],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion excludes subjects providing nonsense answers in open text sections. The patient note is a clinical summary and does not contain any open text responses from the patient to a survey, nor does it mention the quality of such responses. Therefore, there is no evidence to determine if this criterion is met.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion excludes subjects with inconsistent responses to survey questions (e.g., willingness to pay). The patient note contains no survey data, willingness-to-pay metrics, or response consistency checks. Consequently, it is impossible to determine eligibility based on this note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion excludes repeat survey takers identified by duplicate emails or IP addresses. The patient note provides no digital identifiers, email addresses, or IP addresses, nor does it mention prior participation in this specific survey. Without this data, the criterion cannot be assessed.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 407,
+    "prompt_eval_count": 1188,
+    "prompt_eval_duration": 1426191000,
+    "total_duration": 14611826397
+  },
+  "request_id": "trec-202133__NCT04160975__exc"
+}

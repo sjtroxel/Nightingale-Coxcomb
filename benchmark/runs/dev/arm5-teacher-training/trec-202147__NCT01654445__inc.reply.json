@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1496417,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "93fc0ac0033dcf74635d64932318437923f63411ee4554623361d4746d402153",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 19.014901782997185,
+    "started_utc": "2026-12-18T23:31:06Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:31:24.634503118Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 569,
+    "eval_duration": 16908363000,
+    "load_duration": 1496417,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 62-year-old man (Sentence 0), meeting the age requirement of 18 or older. The patient has an acute ischemic stroke confirmed by MRI showing an acute infarct (Sentence 12) and clinical symptoms (Sentence 0, 7).\",\n    [0, 12],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note describes the presentation and treatment but does not explicitly state the time of symptom onset or the time of treatment administration. While the patient received t-PA (Sentence 10), the specific duration between onset and treatment is missing. Without this explicit timeline, we cannot confirm if it is under 12 hours.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The inclusion criterion requires a baseline NIHSS score of less than 6. The patient's NIHSS score is explicitly stated as 7 in Sentence 8. Since 7 is not less than 6, the patient does not meet the definition of a minor stroke for this trial.\",\n    [8],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires an acute intracranial occlusion defined by CT angiography. Sentence 9 states that the initial CT angiogram reported 'no acute intracranial findings,' which implies no occlusion was found. Therefore, the patient does not meet this criterion.\",\n    [9],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion requires pre-stroke functional status (mBI >= 90 and mRS 0-1). The patient note mentions medical history and current symptoms but provides no information regarding the patient's pre-stroke functional status, modified Barthel Index, or mRS score. While the patient was likely independent, there is no direct evidence in the note to confirm the specific scores required.\",\n    [],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"Sentence 13 explicitly states that 'The patient will provide informed consent,' satisfying the requirement for informed consent.\",\n    [13],\n    \"included\"\n  ],\n  \"6\": [\n    \"The criterion requires treatment within 90 minutes of CT/CTA completion. The note mentions the CT angiogram was done (Sentence 9) and t-PA was administered (Sentence 10), but it does not specify the time interval between the imaging completion and the treatment administration. This specific timing data is missing.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 461,
+    "prompt_eval_count": 1326,
+    "prompt_eval_duration": 870085000,
+    "total_duration": 18038120254
+  },
+  "request_id": "trec-202147__NCT01654445__inc"
+}

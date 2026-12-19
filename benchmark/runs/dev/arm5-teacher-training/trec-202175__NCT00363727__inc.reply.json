@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1441247,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ebc42e282ef98f7c94d9c629797662e821d547ed6dd07cc70ee2ee65aa409be0",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 8.1999962060072,
+    "started_utc": "2026-12-19T00:38:26Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:38:34.764436892Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 213,
+    "eval_duration": 7025741000,
+    "load_duration": 1441247,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient was 'recently diagnosed' and is 'offered' Levodopa (Sentence 0, 10), but does not confirm if the patient has actually started taking it, nor does it specify the dosage or the duration of therapy. Since the note lacks direct evidence of current usage, dosage, and duration, and these are critical medical facts that would typically be recorded if true, we cannot assume the patient meets the criteria.\",\n    [0, 10],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient note indicates the patient is 'offered' Levodopa (Sentence 10) but does not state that the patient is currently taking it, nor does it mention a stable dose or a duration of at least 4 weeks. Without confirmation of active treatment and stability, the criterion cannot be met.\",\n    [10],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 441,
+    "prompt_eval_count": 897,
+    "prompt_eval_duration": 617112000,
+    "total_duration": 7796847518
+  },
+  "request_id": "trec-202175__NCT00363727__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 12 year old girl came to the clinic with her mother, complaining of short stature, delayed in puberty and developmental delay.\n1. Her karyotype study revealed 45X and confirmed the diagnosis of Turner syndrome.\n2. She is treating with GH since 6 months ago without estrogen therapy to avoid menarche and reach the ideal height.\n3. She is an obese, mentally retarded girl in the physical exam.\n4. Her breast bulb were in stage 1 with no course hair in the pubic or axillary.\n5. Her TSH was 3 and FBS was 75 in the latest lab study.\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Fertility Assessment in Patients With Klinefelter Syndrome\nTarget diseases: Klinefelter Syndrome\nInterventions: Counseling\nSummary: Klinefelter syndrome is characterized by primary testicular failure and progressive infertility. The objective of this study is to determine if sperm are present and can be observed in semen samples of adolescent and young adult Klinefelter patients and to determine whether the presence of sperm correlates with physical and/or clinically obtained hormone measures of pubertal development.~This study was designed in order to answer the following questions:~Is it possible to retrieve sperm for cryopreservation from semen samples of adolescent and young adult Klinefelter patients?~Does the presence of sperm correlate with the physical and/or endocrine measures that are assessed during routine clinical evaluations of pubertal development in the KS patient population?~If sperm retrieval is possible, what is the optimal age at which sperm retrieval should be attempted?\nInclusion criteria:\n 0. males between the ages of 12 and 25\n1. diagnosed with mosaic or non-mosaic Klinefelter's Syndrome\n2. having bilaterally descended testes\n3. not having had a febrile illness within 3 months of enrollment.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "4bbd5d2d46243d88e1d80e5afe3a6434a3073ed361111e932a436de0fa94f99a",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT02461303",
+  "patient_id": "trec-202149",
+  "request_id": "trec-202149__NCT02461303__inc"
+}

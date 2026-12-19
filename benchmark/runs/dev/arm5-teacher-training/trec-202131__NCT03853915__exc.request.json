@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 37-year-old woman who came to the clinic for a routine Pap smear.\n1. The test revealed stage 1B of cervical cancer.\n2. The patient tested positive for HPV 16.\n3. She has three sexual partners and   four children.\n4. She underwent tubal ligation.\n5. She smokes 30 packs/year and drinks alcohol frequently.\n6. She is otherwise healthy.\n7. She was offered a radical hysterectomy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: FDG-PET and Circulating HPV in Patients With Cervical Cancer Treated With Definitive Chemoradiation (II)\nTarget diseases: Cervical Cancer\nInterventions: [18-F]- FDG - PET\nSummary: Nearly all cervical cancers are caused by the human papilloma virus (HPV), which can be detected in cancer tissue by laboratory tests. There is evidence that the virus can also be detected from a blood sample to monitor the effects of treatment. Previous studies have shown that a special test called 18F-Fluorodeoxyglucose (FDG) Positron Emission Tomography/Computed Tomography (PET-CT) at 3 months after treatment may predict survival in cervical cancer.~The purpose of this study is to see how well the FDG-PET Scan and blood tests for HPV can detect leftover cervical cancer cells after treatment. This study is not a particular form of treatment and patients will receive standard of care treatment.\nExclusion criteria:\n 0. Evidence of distant metastases (suspicious paraaortic nodes below the renal vessels allowed if they will be encompassed within the radiation field)\n1. Patients who have received any anticancer treatment for their cervical cancer.\n2. Other cervical cancer tumor histologies (e.g. small cell, serous)\n3. Contraindications to 18FDG PET-CT\n4. Contraindication to radiotherapy (e.g. severe Crohn's disease)\n5. Contraindication to chemotherapy (e.g. non-reversible renal failure)\n6. History of another invasive malignancy, except for non-melanoma skin cancer or tumors curatively treated with no evidence of disease for ≥ 5 years.\n7. Known pregnancy or lactating\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "db28b90ff28b7bed41ec7f54aec973e3a50450c3b8295e039fac07d3cb6afe3f",
+  "criterion_count": 8,
+  "kind": "exclusion",
+  "nct_id": "NCT03853915",
+  "patient_id": "trec-202131",
+  "request_id": "trec-202131__NCT03853915__exc"
+}

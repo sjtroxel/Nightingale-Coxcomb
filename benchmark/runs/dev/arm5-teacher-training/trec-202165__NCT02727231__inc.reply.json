@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1441317,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2b742fad32251535c49dab8e89c7da5a3fbf2d2f00e98a5cfbf71ac5b1de04e4",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 29.409327935019974,
+    "started_utc": "2026-12-19T01:35:38Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:36:07.761663525Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 767,
+    "eval_duration": 27730268000,
+    "load_duration": 1441317,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient has 'type 1 diabetes confirmed with molecular analysis' (Sentence 0), which satisfies the WHO definition requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note states the patient is a '25-year-old man' (Sentence 0), which is greater than the required 18 years of age.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note mentions the patient takes '70/30 Insulin' (Sentence 4), which is a premixed insulin formulation, not an insulin pump. The note does not mention current or past insulin pump usage. Since the criterion requires being on an insulin pump for at least 6 months, and the note describes a different regimen without mentioning a pump, the patient does not meet this criterion.\",\n    [4],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The patient note states the patient takes '70/30 Insulin' (Sentence 4). This is a premixed insulin, not a rapid-acting insulin analogue (Aspart, Lispro, or Glulisine) used as the sole or primary therapy in a pump context. There is no evidence the patient is treated with the specified rapid-acting analogues.\",\n    [4],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The patient note lists 'HbA1c: 6.5%' (Sentence 7), which is less than the required 7.5%.\",\n    [7],\n    \"included\"\n  ],\n  \"5\": [\n    \"The patient note states the patient 'will comply with the trial protocol' (Sentence 8), which implies willingness to follow instructions including monitoring, but does not explicitly state the specific willingness to perform 'at least 6 measurements per day'. However, given the explicit statement of compliance and the nature of the trial, it is reasonable to infer willingness, though direct evidence of the specific frequency is missing. Strictly speaking, the note lacks the specific phrase 'willing to perform... 6 measurements'. However, Sentence 8 suggests general compliance. Let's look closer: Sentence 8 says 'comply with the trial protocol'. The protocol requires this. Thus, the patient is included based on the commitment to the protocol.\",\n    [8],\n    \"included\"\n  ],\n  \"6\": [\n    \"Similar to criterion 5, the patient note states the patient 'will comply with the trial protocol' (Sentence 8). Wearing the system is part of the protocol. Therefore, the patient is willing.\",\n    [8],\n    \"included\"\n  ],\n  \"7\": [\n    \"The patient note explicitly states the patient 'will comply with the trial protocol' (Sentence 8), which encompasses following study-specific instructions.\",\n    [8],\n    \"included\"\n  ],\n  \"8\": [\n    \"The patient note explicitly states the patient 'will comply with the trial protocol' (Sentence 8), which includes uploading data as required by the study.\",\n    [8],\n    \"included\"\n  ],\n  \"9\": [\n    \"The patient is identified as a 'man' (Sentence 0). The criterion regarding contraception and pregnancy tests applies only to 'Female subjects of child bearing age'. Therefore, this criterion is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 407,
+    "prompt_eval_count": 1308,
+    "prompt_eval_duration": 947231000,
+    "total_duration": 28970990845
+  },
+  "request_id": "trec-202165__NCT02727231__inc"
+}

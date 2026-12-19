@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 41-year-old man and a known case of Acromegaly who underwent transsphenoidal surgery 4 months ago.\n1. He came to the clinic for the follow up lab studies after his primary resection surgery.\n2. His lab study shows the IGF-1 level of 4.5 ULN adjusted by sex and age.\n3. His random GH level is 4 ug/L.\n4. The recent brain MRI confirmed the residual pituitary tumor.\n5. His past medical history is only significant for acromegaly due to pituitary adenoma and the recent surgery.\n6. After his surgery he takes only vitamin D and multivitamins.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Calcium Homeostasis in Acromegaly: Effect of Surgical/Medical Treatment and Comparison With Nonfunctioning Pituitary Tumors\nTarget diseases: Acromegaly, Nonfunctioning Pituitary Tumor\nInterventions: \nSummary: The purpose of the study is to evaluate the Calcium homeostasis in adult patients with uncontrolled acromegaly. The measurements will be repeated 3-6 months after the treatment of acromegaly (surgical or medical). The control group consists of patients with nonfunctioning pituitary tumors who will undergo surgical removal.\nInclusion criteria:\n 0. Patients diagnosed with acromegaly or a nonfunctioning pituitary who will receive treatment for the pituitary condition.\n1. Study subjects must agree to participate in this study and provide written consent.\n2. Site- Emory Clinic/Emory University hospital.\n3. Stage of Disease: Patients with active acromegaly that is either newly diagnosed or uncontrolled on current therapy (as shown by GH/IGF-1 levels). Patients with nonfunctioning pituitary adenoma in whom surgical intervention planned based on current guidelines will serve as a control group.\n4. Age: Study subjects must be over 18 years of age.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "ee5293d31fa28acd71fd4f11f9f861de1929797b3a550d611094be88e7d73889",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT01568359",
+  "patient_id": "trec-202156",
+  "request_id": "trec-202156__NCT01568359__inc"
+}

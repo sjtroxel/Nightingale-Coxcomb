@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1517036,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "236812a101cbf68e750f4eb286ab344faf3117ef32adb6d1d2c79978a9f122e0",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 64.30183666199446,
+    "started_utc": "2026-12-19T01:26:17Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:27:21.319137629Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1522,
+    "eval_duration": 62060749000,
+    "load_duration": 1517036,
+    "message": {
+      "content": "{\n  \"0\": \"The criterion 'General' is a header and not a specific exclusion condition itself. It does not define a medical state to evaluate.\",\n  \"1\": \"The patient note does not mention any issues with the right extremity vasculature or inability to access radial/brachial sites. No evidence of preclusion is found.\",\n  \"2\": \"The patient note does not mention signs of artery occlusion, modified Allen's test results, or absence of radial/brachial pulse. Assuming no such issues exist as they are not reported.\",\n  \"3\": \"The patient note does not mention the presence of a hemodialysis shunt, graft, or arterio-venous fistula in the upper extremity.\",\n  \"4\": \"The patient note describes a history of worsening symptoms and recent admission but does not mention an acute myocardial infarction within the last month. The cardiac cath showed no flow-limiting CAD, suggesting no recent MI.\",\n  \"5\": \"The patient note explicitly states the patient has a 'bicuspid aortic valve' (Sentence 0 and 6). This directly meets the exclusion criterion for congenital bicuspid valves.\",\n  \"6\": \"The patient has severe aortic stenosis and '2+ aortic insufficiency' (Sentence 4). The exclusion criterion requires predominant aortic regurgitation >3+. Since the patient has only 2+ regurgitation and severe stenosis, they do not meet the exclusion threshold.\",\n  \"7\": \"The patient underwent a cardiac cath and preop workup, but there is no mention of a therapeutic invasive cardiac procedure resulting in a permanent implant within the last 30 days.\",\n  \"8\": \"The patient has a native bicuspid valve, not a prosthetic one. The note mentions 'mild MR' (mitral regurgitation), not severe (>3+) mitral insufficiency. Thus, the criterion is not met.\",\n  \"9\": \"The patient note does not mention leukopenia, acute anemia, thrombocytopenia, bleeding diathesis, or coagulopathy.\",\n  \"10\": \"The patient has worsening SOB and edema but is not described as requiring inotropic support or mechanical heart assistance. They were sent home with Lasix and BB previously, and are now admitted for evaluation, but no inotropes are mentioned.\",\n  \"11\": \"The patient is being evaluated for valvular replacement, but there is no indication of an emergency surgery requirement at this moment; the workup is planned.\",\n  \"12\": \"The patient has left ventricular hypertrophy and dilation, but there is no mention of hypertrophic cardiomyopathy (HCM). The dysfunction is attributed to aortic stenosis.\",\n  \"13\": \"The patient's EF is 25% (Sentence 2). The exclusion criterion is LVEF ≤20%. Since 25% is greater than 20%, the patient does not meet this exclusion criterion.\",\n  \"14\": \"The echocardiogram and CT scan results (Sentences 1, 6, 7) do not mention intracardiac or aortic mass, thrombus, or vegetation.\",\n  \"15\": \"The carotid US showed 'moderate heterogeneous plaque with bilateral 1-39% ICA stenosis' (Sentence 7). This is not 'severe occlusive carotid disease' (typically >70%) requiring concomitant CEA/stenting.\",\n  \"16\": \"The patient note does not mention any history of carotid stenting or endarterectomy within the previous 6 weeks.\",\n  \"17\": \"The patient note does not mention active peptic ulcer or upper GI bleeding within the prior 3 months.\",\n  \"18\": \"The patient note does not mention any known hypersensitivity or contraindication to aspirin, heparin, ticlopidine, clopidogrel, or contrast media.\",\n  \"19\": \"The patient note does not mention a recent CVA or TIA within the last 6 months.\",\n  \"20\": \"The patient note does not provide creatinine levels or GFR, nor does it mention renal replacement therapy. Assuming no renal insufficiency as it is not reported.\",\n  \"21\": \"The patient note does not mention non-cardiac co-morbid conditions that would limit life expectancy to less than 12 months.\",\n  \"22\": \"The patient note does not mention contraindications to anti-platelet/anticoagulant therapy or refusal of transfusion.\",\n  \"23\": \"The patient note does not mention active bacterial endocarditis or other active infections.\",\n  \"24\": \"The patient note does not mention participation in another investigational drug or device study.\",\n  \"25\": \"The patient note does not mention a planned treatment with another investigational device or procedure during the follow-up period.\",\n  \"26\": \"The patient note does not mention a planned concomitant surgical or transcatheter ablation for Atrial Fibrillation.\",\n  \"27\": \"The patient note does not mention a balloon valvuloplasty (BAV) within the last 30 days.\",\n  \"28\": \"The criterion 'Neurologic' is a header and not a specific exclusion condition itself.\",\n  \"29\": \"The patient note does not mention active major psychiatric disease.\",\n  \"30\": \"The patient note states the patient 'will provide informed consent' (Sentence 9), implying they can comprehend English and do not have severe impairments preventing consent.\",\n  \"31\": \"The patient note does not mention neurodegenerative disease, progressive neurological disease, significant head trauma, or structural brain abnormalities.\",\n  \"32\": \"The criterion 'Angiographic' is a header and not a specific exclusion condition itself.\",\n  \"33\": \"The patient note does not mention excessive tortuosity in the right radial/brachial/subclavian artery.\",\n  \"34\": \"The carotid US showed moderate plaque and 1-39% stenosis (Sentence 7), which does not constitute significant stenosis, calcification, ectasia, dissection, or aneurysm at the ostium or within 3 cm as described in the exclusion.\",\n  \"35\": \"The criterion 'Magnetic Resonance Imaging' is a header and not a specific exclusion condition itself.\",\n  \"36\": \"The patient note does not provide BMI or mention that it precludes imaging.\",\n  \"37\": \"The patient note does not mention any contraindications to MRI such as pacemakers, defibrillators, or metal implants in the brain/eye.\",\n  \"38\": \"The patient note does not mention a planned implantation of a pacemaker or defibrillator after TAVR.\",\n  \"39\": \"The patient note does not mention claustrophobia.\",\n  \"40\": \"The patient note does not mention a known allergy to gadolinium or contrast agent.\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 479,
+    "prompt_eval_count": 1897,
+    "prompt_eval_duration": 1495687000,
+    "total_duration": 63741112679
+  },
+  "request_id": "trec-20212__NCT02214277__exc"
+}

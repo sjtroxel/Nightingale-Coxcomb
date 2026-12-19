@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1098830,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ffa012b81ca6f3073573e3fd3945a36458f31c03dea10b1b4695d8781921b4b7",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 18.84379591801553,
+    "started_utc": "2026-12-19T00:18:21Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:18:40.159444351Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 482,
+    "eval_duration": 17302012000,
+    "load_duration": 1098830,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention any history of lactose or protein intolerance. As this is a specific medical condition that would typically be documented if present, and no evidence suggests it exists, we assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention a diagnosis of hypo- or hyperthyroidism. While the patient has PCO (Polycystic Ovary), this is distinct from thyroid disorders. Without explicit mention of thyroid dysfunction, we assume the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient's FBS is 98 mg/dl, which is within normal range, and there is no mention of a diabetes diagnosis or pharmacological treatment for diabetes. Therefore, the patient does not meet this criterion.\",\n    [\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not state that the patient is currently taking vitamins or mineral supplements. In the absence of such information, and assuming a complete note regarding current medication/supplement use, we infer the patient is not taking them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note states her cardiac assessment is normal and does not mention the use of anticoagulants. There is no evidence of anticoagulant therapy.\",\n    [\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note explicitly states her cardiac assessment is normal and does not mention the presence of a cardiac pacemaker. Therefore, the patient does not meet this exclusion criterion.\",\n    [\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note states her joints and ROM are within normal limits and she completed a four square step test, indicating she can perform physical activity. There is no mention of contraindications to exercise.\",\n    [\n      7,\n      10\n    ],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 484,
+    "prompt_eval_count": 1010,
+    "prompt_eval_duration": 887791000,
+    "total_duration": 18403532589
+  },
+  "request_id": "trec-202136__NCT03109834__exc"
+}

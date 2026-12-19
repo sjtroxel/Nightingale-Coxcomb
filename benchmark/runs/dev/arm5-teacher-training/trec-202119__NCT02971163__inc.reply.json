@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1691204,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "11f9020a3d993dec7973d0f7248d99b71679ea0a6e4b1a9fe43db917a2d06c73",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 17.138216877006926,
+    "started_utc": "2026-12-19T02:00:27Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:00:44.266316222Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 492,
+    "eval_duration": 15498393000,
+    "load_duration": 1691204,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient 'was admitted earlier today' (Sentence 0) and mentions a 'negative work-up for syncope' (Sentence 1), implying the patient presented to the Emergency Department for evaluation. Although the patient is now admitted, the initial presentation and work-up context satisfy the premise of being an ED patient for the purpose of the study's decision aid context.\",\n    [0, 1],\n    \"included\"\n  ],\n  \"1\": [\n    \"Sentence 0 explicitly states the patient is a '65 yo man'. Since 65 is greater than 30, the patient meets the age requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"Sentence 0 states the patient was admitted for 'evaluation of syncope'. Sentence 1 mentions a 'negative work-up for syncope'. This confirms syncope is the chief complaint.\",\n    [0, 1],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 10 explicitly states 'The patient will provide informed consent', which implies the patient has the capacity to make medical decisions. Additionally, the patient is described as providing consent and complying with the protocol.\",\n    [10],\n    \"included\"\n  ],\n  \"4\": [\n    \"The patient note does not explicitly state the patient's language proficiency. However, the note is written in English, and Sentence 10 states the patient will provide informed consent and comply with the protocol, which typically requires understanding the language of the consent form. In the absence of any mention of language barriers or need for an interpreter, and given the context of a standard medical note in English, it is reasonable to infer the patient speaks and reads English.\",\n    [10],\n    \"included\"\n  ],\n  \"5\": [\n    \"The patient note contains no information regarding the patient's phone number or address. While Sentence 10 mentions compliance, it does not confirm contact details. Without explicit evidence of a working phone number and fixed address, and assuming that if these were missing or problematic they might be noted as barriers to follow-up, there is insufficient information to confirm this criterion.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1058,
+    "prompt_eval_duration": 1048967000,
+    "total_duration": 16753778791
+  },
+  "request_id": "trec-202119__NCT02971163__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 25-year-old man with type 1 diabetes confirmed with molecular analysis 7 years ago.\n1. He presents to the clinic with shortness of breath and fatigue during activities.\n2. He claims mild dyspnea after climbing 3 floors, no dyspnea at rest and no angina (New York Heart Association class 2).\n3. He is diagnosed with cardiomyopathy that will be treated with ACE inhibitors and Beta blockers.\n4. His takes 70/30 Insulin and vitamin D supplements.\n5. His past medical history is not significant for any other medical issues.\n6. His family history is positive for DM type 1 in his uncle and his grandfather.\n7. His lab study is as bellow:\nFBS: 100 mg/dl\nHbA1c: 6.5%\nCholesterol: 190 mg/dl\nTG: 140 mg/dl\nLDL: 125 mg/dl\nHDL: 40 mg/dl\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Insulin Management for Exercise in Patients With Type 1 Diabetes\nTarget diseases: Type 1 Diabetes, Hypoglycemia, Physical Activity\nInterventions: Change in their basal insulin rate\nSummary: The purpose of this study is to compare the time spent in glucose target range (4.0-10.0 mmol/L) during exercise and in recovery using three different basal insulin management strategies for prolonged aerobic exercise: A) pump suspension for the duration of the activity, starting at the onset of exercise; B) A 50% basal rate reduction, performed 90-minutes in advance of exercise for the duration of the activity; and C) An 80% basal rate reduction, performed 90-minutes in advance of exercise for the duration of the activity.\nInclusion criteria:\n 0. Clinical diagnosis of presumed autoimmune type 1 diabetes, receiving daily insulin\n1. Last A1C ≤ 9.9%\n2. Age: 18-65 years\n3. Duration of T1D: ≥ 2 years\n4. Using CSII via OmniPod® for at least 1 month (\n5. 50:50 bolus basal insulin ratio and on at least .25 units of insulin per kilogram body mass per day)\n6. Body mass index (BMI) < 30 kg/m2\n7. In good general health with no conditions that could influence the outcome of the trial, and in the judgment of the investigator is a good candidate for the study based on review of available medical history, physical examination and clinical laboratory evaluations\n8. Willing to adhere to the protocol requirements for the duration of the study\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "9c17cd6702a164b257d4bc6f7256e860e443074076ff5b8e51541e459fd9b186",
+  "criterion_count": 9,
+  "kind": "inclusion",
+  "nct_id": "NCT03130101",
+  "patient_id": "trec-202165",
+  "request_id": "trec-202165__NCT03130101__inc"
+}

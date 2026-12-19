@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 32-year-old obese woman who came to the clinic with weight concerns.\n1. She is 165 cm tall and her weight is 113 kg.\n2. She is complaining of sleep apnea, PCO and dissatisfaction with her body shape.\n3. She is a high-school teacher married for 5 years.\n4. She doesn't use any contraceptive methods for the past 4 months and she had no prior pregnancies.\n5. She doesn't smoke or use any drugs.\n6. She likes to try diets and exercise to lose weight.\n7. She completed the four square step test in 14 seconds.\n8. Her BP: 130/80, HR: 195/min and her BMI is: 41.54.\n9. Her labs:\nFBS: 98 mg/dl\nTG: 150 mg/dl\nCholesterol: 180 mg/dl\nLDL: 90 mg/dl\nHDL: 35 mg/dl\nHer cardiac assessment is normal.\n10. Her joints and ROM are within  normal.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Attention Training and Its Effects on Body Image Disturbance\nTarget diseases: Body Dissatisfaction, Eating Disorder Symptoms\nInterventions: attention training, placebo training\nSummary: Research has consistently found attentional biases towards negative weight-related stimuli in individuals with eating disorders. It has been suggested that these biases may act as a vulnerability factor for the development and maintenance of body dissatisfaction and may therefore be an important target for intervention. Previous studies have demonstrated the capacity to modify the patterns of attention allocation to threatening stimuli in a variety of anxiety disorders, with a subsequent and sustained reduction in anxiety symptoms. Thus, the present study aimed at testing the efficacy of attention training in reducing attentional biases and eating disorder symptoms in individuals with elevated levels of body image disturbance and eating disorder symptomatology of clinical severity. Thirty-two participants were randomly allocated to receive eight sessions of a 10-minute computer task aimed at training their attention away from weight-related stimuli or a control placebo training condition. Results showed that participants in the attention training group had a significantly greater reduction in their attentional bias and body dissatisfaction from pre- to post-training relative to the placebo condition. At follow-up, both groups showed a significant decrease in body dissatisfaction from their pre-training levels. The only significant difference between groups in eating disorder symptoms at follow-up was in terms of the attention training group experiencing a greater reduction in weight and shape concerns.\nExclusion criteria:\n 0. attention bias score of <-10\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "3070908c855c684d3e7eadcda2dd0829a0b05a22153029559ba1fd08cb909124",
+  "criterion_count": 1,
+  "kind": "exclusion",
+  "nct_id": "NCT01110265",
+  "patient_id": "trec-202136",
+  "request_id": "trec-202136__NCT01110265__exc"
+}

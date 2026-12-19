@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 995911,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a77a3100cd658ae898adba16c9d8a53d776734d1c6438efd6229be539d084045",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 22.664655353990383,
+    "started_utc": "2026-12-18T22:02:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:02:23.90390039Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 656,
+    "eval_duration": 21298191000,
+    "load_duration": 995911,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 35 years old (meets age ≥ 18). She has generalized MG (Class IIa) with symptoms in upper limbs. However, the note does not state the date of onset of generalized symptoms or the date of neurophysiological detection. Without this specific timeline, we cannot confirm if the onset was within the last 12 months. Assuming the note would mention such a critical eligibility factor if it were true, the lack of mention suggests the criterion is not met or cannot be verified.\",\n    [0, 1, 2],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"This criterion is a preamble stating that the diagnosis must be determined by the following criteria (2, 3, etc.). It is not an independent eligibility check but a structural requirement for the subsequent criteria. It is not applicable as a standalone inclusion filter.\",\n    [],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The patient has motor symptoms consistent with MG (diplopia, fatigue, weakness in upper limbs). She also has a positive anti-AChR antibody test (sentence 2) and positive SFEMG (sentence 2). This satisfies the requirement of having motor symptoms plus at least two of the listed confirmatory tests (she has two: serology and SFEMG).\",\n    [1, 2],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient is classified as MGFA Class IIa (sentence 0). The criterion requires Class II to IV. Class IIa falls within this range.\",\n    [0],\n    \"included\"\n  ],\n  \"4\": [\n    \"The patient note mentions she has symptoms interfering with her job and lists her MGFA class, but it does not provide a specific 'Quantitative MG score' (QMG). While Class IIa implies some weakness, the QMG is a specific numerical score (0-30) that is not explicitly stated. Without the explicit score, we cannot confirm it is ≥ 6.\",\n    [0, 1, 4],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The patient is a 35-year-old woman, placing her in the category of women of childbearing potential. The note explicitly states 'Beta hcg: negative for pregnancy' (sentence 10), satisfying the requirement for a negative pregnancy test.\",\n    [0, 10],\n    \"included\"\n  ],\n  \"6\": [\n    \"Sentence 11 explicitly states: 'The patient will provide informed consent'. This meets the requirement for written informed consent.\",\n    [11],\n    \"included\"\n  ],\n  \"7\": [\n    \"Sentence 11 explicitly states the patient 'will comply with the trial protocol without any practical issues'. This meets the requirement for being able and willing to comply with all study procedures.\",\n    [11],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 442,
+    "prompt_eval_count": 1124,
+    "prompt_eval_duration": 885069000,
+    "total_duration": 22330702682
+  },
+  "request_id": "trec-202138__NCT02950155__inc"
+}

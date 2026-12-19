@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1582336,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "397fa2411fe40b97d0c5466ad03bfe20a81d8633cc51f9cb3c9f2cf030031651",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 21.969894797017332,
+    "started_utc": "2026-12-18T22:18:15Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:18:36.722230468Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 664,
+    "eval_duration": 20313724000,
+    "load_duration": 1582336,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a diagnosis of Type I Brugada syndrome. The patient note mentions a history of CAD, MI, HLD, HTN, and ventricular tachycardia, but there is no mention of Brugada syndrome or a Type I ECG pattern. Since Brugada syndrome is a specific diagnosis that would be explicitly stated if present, its absence implies the patient does not meet this criterion.\",\n    [],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to be symptomatic (history of resuscitated sudden death or syncope) AND have an ECG showing Type I Brugada syndrome. While the patient has a history of syncope (Sentence 0, 1, 2), the note does not mention a Type I Brugada ECG pattern. Without the specific ECG diagnosis, the patient cannot meet this combined criterion.\",\n    [0, 1, 2],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires the patient to be asymptomatic with a spontaneous Type I Brugada syndrome. The patient is explicitly described as having a history of syncope (Sentence 0, 1, 2), making them symptomatic, not asymptomatic. Furthermore, there is no mention of Type I Brugada syndrome.\",\n    [0, 1, 2],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires an indication for ICD replacement. The patient note mentions the implantation of a 'cardiac monitoring device' (Sentence 1), not an ICD. There is no mention of a previous ICD that needs replacement. Therefore, this criterion is not met.\",\n    [1],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion requires no contraindications for S-ICD implantation and at least 2 suitable vectors. The patient note does not contain any information regarding anatomic/physiologic contraindications or the results of an ECG prescreening for S-ICD vectors. While the patient has CAD and prior MI, these are not absolute contraindications without further context, but the specific requirement for 'at least 2 vectors' cannot be verified from the text. However, since the primary diagnosis (Brugada) is missing, this is secondary. Strictly regarding the vector info, it is missing.\",\n    [],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The criterion requires the patient to be 18 years or older. The patient note states the patient is a '65 yo man' (Sentence 0), which clearly meets the age requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"6\": [\n    \"The criterion requires the patient to be willing and capable of providing informed consent. Sentence 10 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.'\",\n    [10],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 446,
+    "prompt_eval_count": 1427,
+    "prompt_eval_duration": 963012000,
+    "total_duration": 21413518393
+  },
+  "request_id": "trec-202119__NCT02344277__inc"
+}

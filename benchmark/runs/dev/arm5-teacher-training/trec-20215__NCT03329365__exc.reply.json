@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1416967,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4084e8e27c90c68784ed26b1d969eaae5269b0450c50d3b0739b2df208b8695a",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.133684656000696,
+    "started_utc": "2026-12-19T02:00:39Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:01:05.917248584Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 783,
+    "eval_duration": 24005779000,
+    "load_duration": 1416967,
+    "message": {
+      "content": "{\n  \"1\": \"The patient note explicitly states in sentence 10 that 'The patient will provide informed consent', directly contradicting the exclusion criterion of inability to provide consent.\", [10], \"not excluded\"\n},\n  \"3\": \"The patient note contains direct evidence in sentences 6 and 7 showing 'significant bilateral carotid stenosis' with '80% stenosis of the R ICA and a 90% L ICA stenosis'. Since the patient has a history of CVA (stroke) and has >50% stenosis in the ICA, this criterion is met. Although the exact side of the qualifying stroke is not explicitly linked to the stenosis side in the text, the presence of severe bilateral stenosis in a stroke patient makes this a definitive exclusion based on the available evidence of high-grade stenosis.\", [6, 7, 9], \"excluded\"\n},\n  \"4\": \"The patient note mentions a prior CVA but does not provide details regarding the specific location (deep vs. cortical) or the size of the lesion on diffusion-weighted MRI. There is no mention of DWI MRI results or lesion dimensions. While the note mentions 'no residual deficits', this does not confirm the size or location required to rule out this criterion. However, given the instruction to assume facts not mentioned are not true if they are medically important and the note focuses on vascular stenosis rather than small deep infarcts, one might lean towards not excluded, but strictly speaking, the specific imaging data (DWI size/location) is missing. However, the patient has a known cause (severe stenosis) which is covered in criterion 5, making this specific size/location criterion less critical for the final decision, but for the specific criterion check: the note lacks the specific DWI data. But per instructions, if a medically important fact (like a small deep stroke) is not mentioned, we can assume it is not true. Thus, we assume the stroke was not a small deep stroke.\", [3, 9], \"not excluded\"\n},\n  \"5\": \"The patient note provides strong evidence of a cause explaining the stroke: 'significant bilateral carotid stenosis' with '80% stenosis of the R ICA and a 90% L ICA stenosis' (sentences 6, 7). This is a major source of embolism/stroke, which disqualifies the patient from an 'Embolic Stroke of Undetermined Source' (ESUS) trial.\", [6, 7, 9], \"excluded\"\n},\n  \"7\": \"The patient is identified as a stroke patient (prior CVA) rather than a TIA patient. The note mentions 'Prior CVA' and 'stroke 10-15 years ago'. There is no mention of a recent TIA event. Therefore, the specific criteria for TIA patients are not applicable to this patient's primary qualifying event.\", [3, 9], \"not applicable\"\n},\n  \"9\": \"The patient note describes a history of arterial stroke (CVA) and carotid stenosis. There is no mention of cerebral venous thrombosis (CVT) or involvement of the superior sagittal sinus. The patient does not appear to be a candidate for the CVT arm of the study.\", [0, 6, 7, 9], \"not applicable\"\n},\n  \"10\": \"The patient note does not mention cerebral venous thrombosis, so the criteria regarding causes of thrombosis (like thrombophilia) are not applicable to this patient's condition.\", [0, 6, 7, 9], \"not applicable\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 479,
+    "prompt_eval_count": 1317,
+    "prompt_eval_duration": 1511112000,
+    "total_duration": 25736745482
+  },
+  "request_id": "trec-20215__NCT03329365__exc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 5 months old male brought to the pediatrics surgery clinic with the complaint of empty scrotum at the right side.\n1. The baby boy is a first child who was born at the age of 38 weeks with NVD from a healthy mother.\n2. The mother had a normal pregnancy with no complication.\n3. The baby boy weighted 3200 gr with the height of 50 cm.\n4. He is breast feeding and now weighted as 6.5 kg with the height of 62 cm.\n5. He has no developmental delay in the physical assessment.\n6. There is a palpable testis is the left scrotum with non-palpable testis in the right scrotum.\n7. The penis is normal in shape and size and he is not circumcised.\n8. The diagnostic laparoscopy showed an abdominal undescended testis.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Rescue of Infants With MCT8 Deficiency\nTarget diseases: Mct8 (Slc16A2)-Specific Thyroid Hormone Cell Transporter Deficiency\nInterventions: Diiodothyropropionic acid\nSummary: MCT8 deficiency (that is also known as Allan-Herndon-Dudley syndrome) is a rare X-linked inherited disorder of brain development that causes severe intellectual disability and problems with movement.\nInclusion criteria:\n 0. After confirmation of MCT8 gene mutation of the male fetus\n1. A child or children previously born with severe, typical phenotype and MCT8 gene mutation identical to that of the fetus to be treated in the mother or a sister who has a relative with known MCT8 defect\n2. Parental refusal to terminate the pregnancy\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "0adae7e515055b0e1be5962fbe31586ccf8e131dda283a01c3a087c0f87ff79a",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT04143295",
+  "patient_id": "trec-202150",
+  "request_id": "trec-202150__NCT04143295__inc"
+}

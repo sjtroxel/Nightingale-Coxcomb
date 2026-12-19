@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. This is a 57-year-old gentleman with CLL and large cell transformation.\n1. He presented with his disease back in [**10/2119**] with an elevated white count and LDH.\n2. He was without any splenomegaly or any cytopenias at that time.\n3. He did have some bulky lymphadenopathy.\n4. He then completed four cycles of FCR therapy, which he completed back in 09/[**2119**].\n5. He had an excellent response to therapy and was monitored off treatment for approximately two years.\n6. He then presented in [**7-/2122**] with a rising white count, approximately 50% lymphocytes, and a mildly elevated LDH.\n7. He also had some mild worsening palpable lymphadenopathy.\n8. He then received four cycles of PCR, but did not have much in the way of response and his treatment regimen was switched to R-CVP of which he received two cycles.\n9. He did again not have a significant response, though continued to have an excellent performance status, and he was ultimately switched to Campath therapy.\n10. He did have resolution of his lymphocytosis, and his white count has come down nicely, but did not have much in the way of response in terms of reducing his bulky lymphadenopathy.\n11. He then eventually had developed an enlarging left cervical node which was biopsied and was found to have Richter's transformation.\n12. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Phase 2 Study of Duvelisib in Previously Treated Patients With Chronic Lymphocytic Leukemia /Small Lymphocytic Lymphoma\nTarget diseases: Chronic Lymphocytic Leukemia, Small Lymphocytic Lymphoma\nInterventions: Duvelisib\nSummary: This is a multi-center, single-arm, open-label, Phase 2 study of duvelisib, an orally bioavailable dual inhibitor of PI3K-δ,γ, in patients with CLL/SLL who have previously been treated with ibrutinib or another Bruton's Tyrosine Kinase Inhibitor (BTKi) and relapsed or were refractory to such therapy or discontinued such therapy due to toxicity.\nInclusion criteria:\n 0. ≥ 18 years of age.\n1. Diagnosis of CLL or SLL.\n2. Received at least one prior anti-cancer therapy for CLL or SLL.\n3. Previous exposure to BTKi and meet at least one of the criteria below:\n4. Progressive disease (PD) while receiving or within 6 months after completing BTKi therapy.\n5. Discontinued a BTKi therapy due to BTKi treatment- related intolerance.\n6. Measurable disease with a lymph node or tumor mass > 1.5 cm in at least one dimension.\n7. Eastern Cooperative Oncology Group (ECOG) performance status ≤ 2.\n8. Resolution of toxicities due to prior BTKi therapy to acceptable level.\n9. Willingness of male and female patients to use medically acceptable methods of birth control.\n10. Willing and able to participate in all required study evaluations and procedures.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "6ced9baeddf4539c3e6c9caeddd6f7ffc78b13d5d3573eb8c28c411d2527925c",
+  "criterion_count": 11,
+  "kind": "inclusion",
+  "nct_id": "NCT03370185",
+  "patient_id": "trec-20218",
+  "request_id": "trec-20218__NCT03370185__inc"
+}

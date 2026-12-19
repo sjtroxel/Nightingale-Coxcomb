@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1032831,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "50e456266bfd6c854403af501f041cd8d2d61ff03a977381dd2394e9a1ce086b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 17.231089142995188,
+    "started_utc": "2026-12-18T21:44:28Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:44:45.552969697Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 518,
+    "eval_duration": 15757650000,
+    "load_duration": 1032831,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is described as a postmenopausal woman with no children and not sexually active, which strongly implies she is not pregnant or nursing. There is no evidence of pregnancy or lactation.\",\n    [0, 7],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention any active or unresolved infections. In the absence of such a medically significant finding, it is assumed the patient does not have an active infection.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any recent receipt of intravenous antibiotics. Without evidence of this specific recent treatment, it is assumed the patient has not received them within the 7-day window.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention hypertension, stroke, myocardial infarction, unstable angina, congestive heart failure, or cardiac arrhythmia. Assuming no such conditions exist as they are not reported.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention symptoms of peripheral neuropathy. Without specific mention of Grade ≥ 2 symptoms, it is assumed the patient does not have significant neuropathy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note mentions metastatic lesions (sentence 4), but does not list other concurrent serious diseases like severe pulmonary conditions, uncontrolled infections, or uncontrolled diabetes. The metastatic status is a separate issue from these specific exclusions, and no other interfering diseases are noted.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note describes the current diagnosis via core biopsy and states the patient is a candidate for resection prior to chemotherapy. There is no mention of prior chemotherapy, hormonal therapy, radiation, or experimental therapy for this current cancer.\",\n    [1, 8],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note describes a current diagnosis of invasive ductal breast carcinoma. There is no mention of any prior history of invasive breast cancer within the past 5 years. Assuming this is the first occurrence based on the lack of prior history documentation.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 1103,
+    "prompt_eval_duration": 723262000,
+    "total_duration": 16687062762
+  },
+  "request_id": "trec-202161__NCT04425018__exc"
+}

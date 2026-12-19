@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1433557,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f59afaf1c1ca7acc998556c2d86f67e48914921e499d843db9aac1611d83bdbb",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 11.670111031009583,
+    "started_utc": "2026-12-18T21:57:41Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:57:52.993034755Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 284,
+    "eval_duration": 10010687000,
+    "load_duration": 1433557,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with usage of inhaled or oral corticosteroids. The patient note explicitly states in sentence 8 that the patient 'used to be treated with combination of inhaled corticosteroids' and sentence 2 mentions he 'didn't respond to the usual corticosteroid inhaler'. This indicates prior usage, which meets the exclusion criterion.\",\n    [2, 8],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with a recent febrile respiratory infection. The patient note describes symptoms of shortness of breath, chest tightening, and cough (sentence 1) and a diagnosis of severe asthma exacerbation (sentence 3), but there is no mention of fever or a specific respiratory infection. Since fever is a key indicator for 'febrile' infection and is not mentioned, we assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with severe, unstable asthma. Sentence 3 explicitly states the patient was admitted with a 'diagnosis of severe asthma exacerbation'. An exacerbation requiring admission typically indicates instability. Therefore, the patient meets this exclusion criterion.\",\n    [3],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 490,
+    "prompt_eval_count": 926,
+    "prompt_eval_duration": 753465000,
+    "total_duration": 11364637191
+  },
+  "request_id": "trec-202159__NCT00859274__exc"
+}

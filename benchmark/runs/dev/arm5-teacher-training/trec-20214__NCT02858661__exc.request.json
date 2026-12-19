@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. This is a 44 year old female with PMH of PCOS, Obesity, HTN who presented with symptoms of cholecystitis and was found incidentally to have a large pericardial effusion.\n1. A pericardiocentesis was performed and the fluid analysis was consistent with Burkitt's lymphoma.\n2. Pericardial fluid was kappa light chain restricted CD10 positive monotypic B cells expressing FMC-7, CD19, CD20, and myc rearrangement consistent with Burkitt's Lymphoma.\n3. A subsequent lumbar puncture and bone marrow biopsy were negative for any involvement which made this a primary cardiac lymphoma.\n4. A cardiac MRI showed a mass that was 3cm x 1cm on the lateral wall of the right atrium adjacent to the AV junction.\n5. Past Medical History:\n1.\n6. Rare migraines\n2.\n7. HTN\n3.\n8. Obesity\n4.\n9. PCOS/infertility\n5.\n10. Viral encephalitis/meningitis-->ICH-->seizure/stroke ([**2137**]) =- from severe sinus infxn, caused mild non-focal residual deficits\n6.\n11. CSF leak w/ meningitis s/p lumbar drain placement\n7.\n12. R LE DVT s/p IVC filter placement\n8.\n13. Knee surgery\n14. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Improving the Diagnosis of Meningitis in Emergency Rooms\nTarget diseases: Meningitis\nInterventions: Nasopharyngeal swab\nSummary: A point-of-care laboratory (POC) was set at North Hospital, Marseille, France for the diagnosis in less than two hours of meningitis caused by known pathogens, close to the reception of Emergency service. In this instance 30% of patients have no etiological diagnosis after the POC diarrhoea tests . This lab has discovered over 200 new species of bacteria in humans, including vector bacteria and opened the field of large Deoxyribonucleic Acid (DNA ) viruses. Also, the laboratory of emerging viruses discovered many Ribonucleic Acid (RNA) viruses transmitted by arthropods. Based on this collection of new pathogens described in POC laboratory, this study proposes to expand the etiological diagnosis strategy of meningitis after POC test.\nExclusion criteria:\n 0. Pregnant woman, parturient or nursing\n1. Adult patient under guardianship\n2. Patient deprived of liberty under court order\n3. Patient refusing or unable to sign the informed consent form.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "128dd39e61b213cc69957e4eaddd300dd6c0b14996eb14c5762ac1b6b1b07add",
+  "criterion_count": 4,
+  "kind": "exclusion",
+  "nct_id": "NCT02858661",
+  "patient_id": "trec-20214",
+  "request_id": "trec-20214__NCT02858661__exc"
+}

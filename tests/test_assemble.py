@@ -286,6 +286,12 @@ def paths_for(root: Path, runs: Path) -> assemble.Paths:
         instrument_dir=assemble.INSTRUMENT_DIR,
         results=root / "results" / "eval-v1.json",
         extras=root / "results" / "eval-v1-extras.json",
+        # Part 2's results too: left at their defaults they are the repo's own files, which exist after the
+        # teacher's reveal (2026-12-18), and run_check would score them against this fixture's runs.
+        teacher_results=root / "results" / "eval-v1-teacher.json",
+        teacher_extras=root / "results" / "eval-v1-teacher-extras.json",
+        arm5_results=root / "results" / "eval-v1-arm5.json",
+        arm5_extras=root / "results" / "eval-v1-arm5-extras.json",
     )
 
 

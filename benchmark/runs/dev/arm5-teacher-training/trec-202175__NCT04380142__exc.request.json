@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 55-year-old man who was recently diagnosed with Parkinson's disease.\n1. He is complaining of slowness of movement and tremors.\n2. His disease is ranked as mild, Hoehn-Yahr Stage I.\n3. His past medical history is significant for hypertension and hypercholesterolemia.\n4. He lives with his wife.\n5. They have three children.\n6. He used to be active with gardening before his diagnosis.\n7. He complains of shaking and slow movement.\n8. He had difficulty entering through a door, as he was frozen and needed guidance to step in.\n9. His handwriting is getting smaller.\n10. He is offered Levodopa and Trihexyphenidyl.\n11. He is an alert and cooperative man who does not have any signs of dementia.\n12. He does not smoke or use any illicit drugs.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Study Comparing Continuous Subcutaneous Infusion Of ABBV-951 With Oral Carbidopa/Levodopa Tablets For Treatment Of Motor Fluctuations In Adult Participants With Advanced Parkinson's Disease\nTarget diseases: Parkinson's Disease (PD)\nInterventions: ABBV-951, Placebo for Levodopa/Carbidopa (LD/CD), Levodopa/Carbidopa (LD/CD), Placebo for ABBV-951\nSummary: Parkinson's disease (PD) is a neurological condition, which affects the brain. PD gets worse over time, but how quickly it progresses varies a lot from person to person. Some symptoms of PD are tremors, stiffness, and slowness of movement. This study measures the efficacy, safety, and tolerability of ABBV-951 versus oral Levodopa (LD)/Carbidopa (CD) [LD/CD] in advanced PD participants to achieve reduction in motor fluctuations.~ABBV-951 is an investigational (unapproved) drug containing Levodopa Phosphate/Carbidopa Phosphate (LDP/CDP) given subcutaneously (under the skin) for the treatment of Parkinson's Disease. Adult participants with advanced PD will be enrolled. Approximately 130 participants will be enrolled in the study in approximately 80 sites across the world.~In one arm, participants will receive ABBV-951 solution as a continuous infusion under the skin plus oral placebo capsules for LD/CD. In the second arm, participants will receive placebo solution for ABBV-951 as a continuous infusion under the skin plus oral capsules containing LD/CD tablets. The treatment duration is 12 weeks.~There may be higher treatment burden for participants in this trial compared to their standard of care. Participants will attend regular visits during the course of the study at a hospital or clinic. The effect of the treatment will be checked by medical assessments, blood tests, checking for side effects, and completing questionnaires.\nExclusion criteria:\n 0. Clinically significant, unstable medical conditions or any other reason that the investigator determines would interfere with the participant's participation in this study or would make the participant an unsuitable candidate to receive study drug.\n1. History of allergic reaction or significant sensitivity to LD or constituents of the study drug (and its excipients) and/or other products in the same class.\n2. Participant has not received deep brain stimulation, CD/LD enteral suspension, or any other PD medication as continuous daily infusion, whether commercially available or investigational. Previous exposure to ABBV-951 is not allowed.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "e3a6c81dcaeb90e444809d41f595096a2efeb860c42300ea55646c123eb3380c",
+  "criterion_count": 3,
+  "kind": "exclusion",
+  "nct_id": "NCT04380142",
+  "patient_id": "trec-202175",
+  "request_id": "trec-202175__NCT04380142__exc"
+}

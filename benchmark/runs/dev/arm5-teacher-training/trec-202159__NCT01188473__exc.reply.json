@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1093680,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f63df81acd4850dc0dd75420f4627b39eb08f4d025d12bc4879289a7d94e8c17",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 19.735008128976915,
+    "started_utc": "2026-12-18T23:29:54Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:30:14.302024068Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 583,
+    "eval_duration": 18471046000,
+    "load_duration": 1093680,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with no previous history of asthma. The patient note explicitly states in sentence 0 that the patient has asthma diagnosed a year ago, and sentence 8 mentions past treatment for asthma. Therefore, the patient has a history of asthma and does not meet this exclusion criterion.\",\n    [0, 8],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with absence of airway protective reflexes. The patient note describes symptoms like cough (sentence 1) and does not mention any loss of reflexes or coma. While not explicitly stated as 'present', the presence of cough and the ability to provide informed consent (sentence 9) strongly implies intact reflexes. In the absence of evidence suggesting absence, we assume the criterion is not met.\",\n    [1, 9],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with absence of respiratory drive. The patient is presenting with shortness of breath and cough (sentence 1) and is being considered for NPPV rather than immediate intubation, implying spontaneous respiratory effort. There is no mention of apnea or lack of drive. We assume the criterion is not met based on the clinical presentation described.\",\n    [1, 3],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with excessive oral secretions. The patient note mentions cough and shortness of breath but does not mention excessive secretions or drooling. Without specific evidence of this condition, and given the assumption that unmentioned medically significant negative findings are absent, we assume the patient does not have excessive secretions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients needing emergent intubation. The patient is admitted for severe asthma exacerbation (sentence 3) and is a candidate for general corticosteroid therapy (sentence 4) and the trial intervention (NPPV). The note does not state that the attending physician determined a need for emergent intubation; rather, the patient is being evaluated for NPPV. Thus, the patient does not meet this exclusion criterion.\",\n    [3, 4],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with facial or airway anomaly or injury precluding mask use. The patient note describes a 15-year-old boy with asthma and no mention of facial trauma, anomalies, or injuries. There is no evidence to suggest the patient cannot wear a tight-fitting mask. We assume the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 394,
+    "prompt_eval_count": 900,
+    "prompt_eval_duration": 625706000,
+    "total_duration": 19303927924
+  },
+  "request_id": "trec-202159__NCT01188473__exc"
+}

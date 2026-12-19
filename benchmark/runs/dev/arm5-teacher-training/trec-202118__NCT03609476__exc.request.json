@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. This is a 78 year-old male with h/o BPH s/p multiple urological procedures, including s/p Suprapubic prostatectomy.\n1. He was noted to have low urine output and bladder scan showed 360cc residual.\n2. It was impossible for staff to pass a foley.\n3. Urology was consulted, performed a flexible cystoscopy in the ICU and found severe 2cm bulbar urethral stricture.\n4. They were able to pass small catheter through and left in place.\n5. The patient leaked around the catheter, the catheter eventually came out but he continued to have good urine output and post-void bladder scans were performed q4h to ensure he did not have high residual volume.\n6. Urology suggested that when patient is stable he will have to be taken to the OR to have the stricture surgically fixed.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Trial of Void With Saline Bladder Instillation\nTarget diseases: Urethral Catheter Removal After Urologic Procedure\nInterventions: Room temperature saline instillation, Warmed saline instillation, No saline instillation\nSummary: This study is being done to see if there is a difference between the traditional method of removing a urethral catheter after surgery and waiting for the patient to urinate on their own to the saline instillation method which places either room temperature or warmed saline into the patient's bladder through the catheter before removing the catheter.\nExclusion criteria:\n 0. Patient incontinent at baseline.\n1. Patient has chronic indwelling urinary catheter or uses clean intermittent catheterization at home.\n2. Patient has documented neurogenic bladder.\n3. No trained person to administer the instillation or perform consent.\n4. Patient refusal to participate.\n5. Patient unable to give informed consent.\n6. Patient is a prisoner.\n7. Patient is pregnant.\n8. Patient unable to participate in notifying nursing of voids.\n9. Nursing is unable to measure post void residual with bladder scan machine secondary to body habitus or other anatomical abnormality.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "16f092360041ff976f0f5ba0ab33b7b7901a095d8745fd2d2ceb11aaa8d927be",
+  "criterion_count": 10,
+  "kind": "exclusion",
+  "nct_id": "NCT03609476",
+  "patient_id": "trec-202118",
+  "request_id": "trec-202118__NCT03609476__exc"
+}

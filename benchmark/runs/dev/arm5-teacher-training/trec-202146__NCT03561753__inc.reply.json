@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1020881,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "17b0bcc0a747f78d289fcd5c9f9e607aea7a8762287b747f0640fe21051966e4",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 34.964383087004535,
+    "started_utc": "2026-12-19T00:26:59Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:27:33.823086231Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1123,
+    "eval_duration": 33132860000,
+    "load_duration": 1020881,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient has a positive sputum culture for Mycobacterium tuberculosis (Sentence 6) and presents with symptoms of 10 days (Sentence 0), indicating a new diagnosis. There is no mention of prior TB treatment, and the patient is described as 'previously healthy' (Sentence 2), supporting the 'untreated' status.\",\n    [0, 2, 6],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states that the Chest X-ray showed an infiltrate with signs of cavitation (Sentence 5), which is consistent with a pulmonary lesion caused by TB.\",\n    [5],\n    \"included\"\n  ],\n  \"2\": [\n    \"Sentence 6 confirms positive sputum culture for Mycobacterium tuberculosis and states the bacteria are sensitive to first-line drugs (isoniazid, streptomycin, rifampicin, and ethambutol). This matches the criterion requirements.\",\n    [6],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 0 states the patient is a 30-year-old male, which falls within the required age range of 18-65 years.\",\n    [0],\n    \"included\"\n  ],\n  \"4\": [\n    \"Sentence 0 identifies the patient as a male. The criterion requires males or non-pregnant/non-nursing females. As a male, the patient meets this criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"5\": [\n    \"This criterion applies specifically to women of child-bearing potential. Since the patient is male (Sentence 0), this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"This criterion details birth control methods for women of child-bearing potential and their partners. Since the patient is male and the criterion specifically targets women of child-bearing potential (and their partners' specific methods in that context), and no female partner is mentioned, this is not applicable to the patient's direct eligibility status as a male subject.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"Sentence 7 lists laboratory parameters. While the exact date of the lab study relative to screening is not explicitly stated as 'within 14 days', the labs are presented as part of the current admission workup for the trial eligibility. In the absence of contradictory evidence, we assume these are the screening labs.\",\n    [7],\n    \"included\"\n  ],\n  \"8\": [\n    \"Sentence 7 reports AST as 13 U/L and ALT as 15 U/L. Standard upper limits of normal are typically around 40 U/L. These values are well below 3 times the upper limit (120 U/L).\",\n    [7],\n    \"included\"\n  ],\n  \"9\": [\n    \"Sentence 7 reports total bilirubin as 0.6 mg/dl. The standard upper limit is typically 1.2 mg/dl. 0.6 is less than 2.5 times the upper limit (3.0 mg/dl).\",\n    [7],\n    \"included\"\n  ],\n  \"10\": [\n    \"Sentence 7 reports creatinine as 0.5 mg/dl. The standard upper limit is typically around 1.2 mg/dl. 0.5 is less than 2 times the upper limit (2.4 mg/dl).\",\n    [7],\n    \"included\"\n  ],\n  \"11\": [\n    \"Sentence 7 reports potassium (K) as 4 mEq/l. This is greater than the required minimum of 3.5 mEq/L.\",\n    [7],\n    \"included\"\n  ],\n  \"12\": [\n    \"Sentence 7 reports Hemoglobin (Hgb) as 13 g/dl. This is greater than the required minimum of 7.0 g/dL.\",\n    [7],\n    \"included\"\n  ],\n  \"13\": [\n    \"Sentence 7 reports Platelet count (Plt) as 300,000 /ml (which is equivalent to 300,000/mm3). This is greater than the required minimum of 100,000/mm3.\",\n    [7],\n    \"included\"\n  ],\n  \"14\": [\n    \"This criterion requires a negative pregnancy test for women of childbearing potential. The patient is male (Sentence 0), so this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"15\": [\n    \"Sentence 8 explicitly states that the patient will provide informed consent.\",\n    [8],\n    \"included\"\n  ],\n  \"16\": [\n    \"Sentence 8 states the patient will comply with the trial protocol without any practical issues, implying willingness and ability to attend visits.\",\n    [8],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 423,
+    "prompt_eval_count": 1542,
+    "prompt_eval_duration": 1127627000,
+    "total_duration": 34486924069
+  },
+  "request_id": "trec-202146__NCT03561753__inc"
+}

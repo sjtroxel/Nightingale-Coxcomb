@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1044940,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "136d8d1d274a2560e875ac1ba5f40ead2fa38967d97b925da9fb4ee4f44a1400",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 15.938277250999818,
+    "started_utc": "2026-12-18T23:01:31Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:01:45.731211144Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 381,
+    "eval_duration": 12798071000,
+    "load_duration": 1044940,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is described as a 'healthy woman' (Sentence 0) and 'otherwise healthy' (Sentence 9), meeting the 'healthy' requirement. She is an adult (42 years old, Sentence 0). The criterion applies to both males and females, so she is eligible.\",\n    [0, 9],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is 42 years old (Sentence 0), which falls within the 18-60 range. She is female. Sentence 4 mentions 'irregular menstrual cycle' but does not explicitly state she is menopausal; given her age and the context of 'healthy' and 'non-pregnant' criteria later, she is likely pre-menopausal. Sentence 3 confirms she uses 'barrier methods of contraception', satisfying the 'effective contraception' requirement.\",\n    [0, 3, 4],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient is female. Sentence 3 states she uses barrier methods and is married, implying she is not currently pregnant. While the note does not explicitly state she is 'not wishing to be pregnant', Sentence 10 states she 'will comply with the trial protocol without any practical issues', which implies agreement to study constraints including pregnancy prevention. Sentence 3 confirms contraception use.\",\n    [3, 10],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient note contains no information regarding the patient's affiliation with a social security system or her agreement to be registered in a national file of volunteers. This is a specific administrative requirement not covered by the clinical history provided.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 448,
+    "prompt_eval_count": 901,
+    "prompt_eval_duration": 628241000,
+    "total_duration": 13715648858
+  },
+  "request_id": "trec-202133__NCT01652066__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 34 year old woman with Marfan's syndrome and known severe mitral valve prolapse with regurgitation, who was planned for a MV repair but was lost to follow-up.\n1. She remains symptomatic and is now prepared to undergo mitral valve repair/replacement surgery.\n2. EF of 65% on TTE.\n3. Past Medical History:\nMarfans Syndrome\nMVP with severe mitral regurgitation\nGastric reflux disease\nHistory of gestational diabetes mellitus\nHypertension with pregnancy\nObesity\nc-section x 2\nlaser eye surgery\ncataract surgery\nfoot surgery (shorten bone length)\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: GIse Registry Of Transcatheter Treatment of Mitral Valve regurgitaTiOn (GIOTTO)\nTarget diseases: Mitral Regurgitation\nInterventions: Mitraclip\nSummary: The current state of the art management of severe mitral regurgitation is surgical mitral valve repair, either with open chest surgery or mini-thoracotomy. However, standard surgical approaches requiring cardiopulmonary bypass are suitable for patients with low or moderate surgical risk, thus many patients are denied surgery because of unfavorable risk-benefit balance. The EuroHeart Surveyconducted by the ESC showed that one half of patients with severe mitral regurgitation were denied surgical treatment because they were felt to be at too high risk for surgery by the referring physician. Such patients are usually elderly and have co-morbidities. Thus, there is a need for novel devices enabling interventional cardiologists and cardiothoracic surgeons to perform mitral repair in a minimally-invasive fashion and possibly without cardiopulmonary bypass. The landmark EVEREST II trial randomized 279 patients with grade 3/4 MR in a 2:1 fashion to MitraClip® or surgical repair/replacement showing a lower major adverse event rate at 30-days in the MitraClip® group (15.0% vs. 48%; superiority p<0.001), mainly driven by the need for blood transfusion with surgery, and the primary efficacy endpoint of freedom from the combined outcome of death, new surgery for mitral valve dysfunction or the occurrence of >2+ MR was achieved in 55% vs. 73% (non-inferiority p=0.007). However, this study has included a highly selected patient cohort in which patients with significant surgical risk have been excluded. More recently, Multinational (ACCESS-EU, EVEREST-High Risk) and national registries (TRAMI, SWISS) have shown safety and efficacy in the real world experience. Patients currently treated are high risk, elderly, with comorbidities and mainly affected by FMR. There is need for an Italian registry, since Italy has produced the second largest volume of transcathetermitral procedures in the world after Germany. The present registry is designed to collect real world clinical data on early and long-term outcomes following percutaneous mitral regurgitation therapy in consecutive patients undergoing transcatheter procedures in Hospitals linked to the GISE database.\nExclusion criteria:\n 0. Valve anatomy is unsuitable for MitraClip therapy as per the indication in the Mitraclip IFU\n1. Currently participating in the study of an investigational drug or device\n2. The subject is unable or not willing to complete follow-up visits and examination for the duration of the study.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "c506ff1ca225e7b9497c461489752479f5cbf34532532c33ded68e4c8503fb13",
+  "criterion_count": 3,
+  "kind": "exclusion",
+  "nct_id": "NCT03521921",
+  "patient_id": "trec-202112",
+  "request_id": "trec-202112__NCT03521921__exc"
+}

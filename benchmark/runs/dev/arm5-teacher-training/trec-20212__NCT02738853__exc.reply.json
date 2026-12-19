@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 972482,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "474000751eb10e5a6bac095f0441f9e87d4815213b2fce8258295d110a0d5801",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 65.10559781099437,
+    "started_utc": "2026-12-19T01:56:04Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:57:08.986589139Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1603,
+    "eval_duration": 62943843000,
+    "load_duration": 972482,
+    "message": {
+      "content": "{\n  \"0\": \"The patient has a bicuspid aortic valve and is undergoing workup for valvular replacement. There is no mention of a contraindication for a bioprosthetic valve or an indication for a mechanical valve. The patient note does not suggest the patient is indicated for a mechanical valve.\", [], \"not excluded\"},\n  \"1\": \"The patient note does not mention any known hypersensitivity to aspirin, heparin, bivalirudin, ticlopidine, clopidogrel, nitinol, or contrast media. No evidence of contraindication is present.\", [], \"not excluded\"},\n  \"2\": \"No information regarding hypersensitivity to aspirin or heparin (HIT/HITTS) and bivalirudin is provided in the note. Assuming no such condition exists as it is not mentioned.\", [], \"not excluded\"},\n  \"3\": \"No information regarding hypersensitivity to ticlopidine and clopidogrel is provided in the note. Assuming no such condition exists as it is not mentioned.\", [], \"not excluded\"},\n  \"4\": \"No information regarding hypersensitivity to nitinol (titanium or nickel) is provided in the note. Assuming no such condition exists as it is not mentioned.\", [], \"not excluded\"},\n  \"5\": \"No information regarding hypersensitivity to contrast media is provided in the note. Assuming no such condition exists as it is not mentioned.\", [], \"not excluded\"},\n  \"6\": \"The patient note does not mention leukopenia, thrombocytopenia, bleeding diathesis, coagulopathy, or hypercoagulable states. No blood dyscrasias are reported.\", [], \"not excluded\"},\n  \"7\": \"Sentence 8 states the patient underwent cardiac cath which showed 'no angiographically apparent flow-limiting coronary artery disease'. This indicates the patient does not have untreated clinically significant CAD requiring revascularization.\", [8], \"not excluded\"},\n  \"8\": \"Sentence 2 states the EF was 25%. The exclusion criterion is LVEF <20%. Since 25% is not less than 20%, the patient does not meet this exclusion criterion.\", [2], \"not excluded\"},\n  \"9\": \"The patient note does not mention end-stage renal disease, chronic dialysis, or creatinine clearance levels. Assuming the patient does not have these conditions as they are not mentioned.\", [], \"not excluded\"},\n  \"10\": \"The patient note does not mention ongoing sepsis or active endocarditis. The patient presented with SOB and edema, but no signs of active infection are noted.\", [], \"not excluded\"},\n  \"11\": \"The patient note does not mention any recent percutaneous coronary or peripheral interventional procedures with stents within the last 30 days.\", [], \"not excluded\"},\n  \"12\": \"Sentence 7 mentions 'moderate heterogeneous plaque with bilateral 1-39% ICA stenosis'. The exclusion criterion requires 'symptomatic carotid or vertebral artery disease' or 'successful treatment of carotid stenosis within 10 weeks'. The stenosis is moderate (1-39%) and there is no mention of symptoms (e.g., TIA, stroke) related to the carotids or recent treatment. Therefore, the patient does not meet the exclusion criterion for symptomatic disease or recent treatment.\", [7], \"not excluded\"},\n  \"13\": \"The patient note describes worsening SOB and edema but does not mention cardiogenic shock, low cardiac output requiring vasopressors, or mechanical hemodynamic support.\", [], \"not excluded\"},\n  \"14\": \"The patient note does not mention a recent cerebrovascular accident (CVA) or transient ischemic attack (TIA) within the last 6 months.\", [], \"not excluded\"},\n  \"15\": \"The patient note does not mention any history of gastrointestinal bleeding that would preclude anticoagulation.\", [], \"not excluded\"},\n  \"16\": \"Sentence 9 states 'The patient will provide informed consent', implying no refusal of medical procedures, including blood transfusion. No mention of refusal.\", [9], \"not excluded\"},\n  \"17\": \"Sentence 9 states the patient 'will comply with the trial protocol without any practical issues', suggesting no severe dementia preventing consent or compliance.\", [9], \"not excluded\"},\n  \"18\": \"The patient note does not mention an estimated life expectancy of less than 12 months due to non-cardiac co-morbidities.\", [], \"not excluded\"},\n  \"19\": \"Sentence 9 states the patient 'will comply with the trial protocol without any practical issues', indicating no conditions precluding consent or adherence.\", [9], \"not excluded\"},\n  \"20\": \"The patient note does not mention participation in any other investigational drug or device study.\", [], \"not excluded\"},\n  \"21\": \"The patient note does not mention an acute myocardial infarction within the last 30 days.\", [], \"not excluded\"},\n  \"22\": \"The patient is undergoing a preop workup for valvular replacement, but there is no mention of a need for emergency surgery for any reason.\", [], \"not excluded\"},\n  \"23\": \"The patient note does not mention liver failure or Child-Pugh class C status.\", [], \"not excluded\"},\n  \"24\": \"The patient is a 48-year-old male (Sentence 0), so pregnancy and breastfeeding are not applicable.\", [0], \"not applicable\"},\n  \"25\": \"The patient has a native bicuspid aortic valve (Sentence 0, 6) and is being evaluated for replacement. There is no mention of a pre-existing prosthetic heart valve.\", [0, 6], \"not excluded\"},\n  \"26\": \"Sentence 4 notes '2+ aortic insufficiency'. The exclusion criterion is 'severe aortic regurgitation'. 2+ is generally considered moderate, not severe. Therefore, the patient does not meet the exclusion criterion for severe mixed disease.\", [4], \"not excluded\"},\n  \"27\": \"Sentence 4 notes 'mild MR' (mitral regurgitation). The exclusion criterion is 'severe mitral regurgitation'. Mild is not severe.\", [4], \"not excluded\"},\n  \"28\": \"The patient note does not mention tricuspid regurgitation.\", [], \"not excluded\"},\n  \"29\": \"The patient note does not mention mitral stenosis.\", [], \"not excluded\"},\n  \"30\": \"The patient note mentions left ventricular hypertrophy (Sentence 6) but does not diagnose hypertrophic obstructive cardiomyopathy (HOCM).\", [6], \"not excluded\"},\n  \"31\": \"The patient note does not mention evidence of intracardiac mass, thrombus, or vegetation on echo or CT.\", [], \"not excluded\"},\n  \"32\": \"Sentence 0 and Sentence 6 explicitly state the patient has a 'bicuspid aortic valve' and 'underlying bicuspid aortic valve' verified by echo. This matches the exclusion criterion 'Congenital bicuspid or unicuspid valve verified by echocardiography'.\", [0, 6], \"excluded\"},\n  \"33\": \"The patient note does not provide specific measurements of access vessel diameter or mention a patent left internal mammary artery (LIMA) with diameter <6.0 mm.\", [], \"not enough information\"}\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 1694,
+    "prompt_eval_duration": 1507291000,
+    "total_duration": 64643565546
+  },
+  "request_id": "trec-20212__NCT02738853__exc"
+}

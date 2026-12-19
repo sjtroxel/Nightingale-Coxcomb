@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1168519,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "acb9dbaa57aded96cbf134c9e53d820fce3dc7cdce39b89ef7ac6e6c64c8264f",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 53.36712857999373,
+    "started_utc": "2026-12-18T21:35:54Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:36:46.928598871Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1114,
+    "eval_duration": 50221311000,
+    "load_duration": 1168519,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions previous episodes of DKA (sentence 7) but does not specify if any resulted in seizure or loss of consciousness. It also does not specify the timing of these episodes relative to the 12-month window. However, the current episode (sentence 1) is described as 'concern for possible DKA' but labs show no DKA (normal bicarbonate, anion gap, beta-hydroxybutyrate in sentence 9). Since the note does not explicitly state a history of severe hypoglycemia with seizure/LOC, and such a significant event would likely be documented if present in the recent history, we assume it did not occur.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient reports previous episodes of DKA (sentence 7) and a history of DKA at diagnosis (sentence 3), but the note does not specify the date of the most recent DKA episode. The current presentation is 'concern for possible DKA' but lab results (sentence 9) rule out DKA (normal bicarbonate, anion gap, beta-hydroxybutyrate). Without a specific date for the last DKA episode, we cannot confirm if it occurred within the last 12 months. However, given the patient is homeless and lost insulin 3 days ago, and has a history of DKA, it is possible a recent episode occurred, but the note lacks the specific date required to confirm exclusion. Strictly following the instruction to assume facts not mentioned are not true if medically important: a DKA episode in the last 12 months is a major medical event that should be documented. Since no specific recent DKA is mentioned (only 'previous episodes' generally), we assume no DKA in the last 12 months.\",\n    [3, 7, 9],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note contains no information regarding cardiac history, myocardial infarction, or congestive heart failure. As this is a significant medical condition, its absence in the note suggests the patient does not have uncontrolled cardiac disease.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any history of cerebrovascular accident (stroke). Assuming the absence of this significant event in the note implies it has not occurred.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not provide blood pressure readings. However, the patient appears well (sentence 8) and there is no mention of hypertension. Without specific data, we cannot definitively rule out hypertension, but per the instruction to assume facts not mentioned are not true if medically important, we assume the patient does not have uncontrolled resting arterial hypertension.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention blindness, severe arthritis, or immobility. The patient is described as appearing well (sentence 8). There is no evidence of conditions that would make CGM use difficult.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note states the patient has never been prescribed oral agents (sentence 5) and lists current insulin usage (sentence 6). There is no mention of current use of oral/inhaled glucocorticoids or other contraindicated medications.\",\n    [5, 6],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note explicitly states the patient has never been prescribed oral agents for diabetes management (sentence 5) and is currently only using insulin (sentence 6). Therefore, the patient is not using any non-insulin glucose-lowering agents.\",\n    [5, 6],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention hemophilia or any bleeding disorder. Assuming the absence of this information implies the patient does not have such a condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note states the patient will comply with the trial protocol without practical issues (sentence 10). There is no mention of any condition that would put the participant or study at risk. The patient appears well (sentence 8).\",\n    [8, 10],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention participation in any other pharmaceutical or device trials. Assuming the absence of this information implies the patient is not currently in another trial.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention employment status or family employment with Tandem Diabetes Care, Inc. The patient is reported as homeless (sentence 2), which makes employment with a specific company highly unlikely, but strictly speaking, the note does not explicitly rule out family employment. However, given the instruction to assume facts not mentioned are not true, we assume no conflict of interest exists.\",\n    [2],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 1429,
+    "prompt_eval_duration": 1224419000,
+    "total_duration": 52304814836
+  },
+  "request_id": "trec-202129__NCT03674281__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1120180,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b3cd26d8cd51cb4a52b2e63bd038dafc04d57404fc01fcb6116a2ad89a01fa53",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 9.140384736994747,
+    "started_utc": "2026-12-18T21:17:38Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:17:46.802097932Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 272,
+    "eval_duration": 7636640000,
+    "load_duration": 1120180,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 24-year-old man (Sentence 0). This directly satisfies the criterion of being 18 years or older.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires admission to the ICU for 36 hours or longer. The patient note mentions the patient presents to the emergency room (Sentence 1) and has a history of hospitalizations for DKA (Sentence 7), but it does not state that the current admission or any past admission involved the ICU, nor does it specify the duration of any ICU stay. Since ICU admission is a specific medical event that would be explicitly documented if it occurred, the absence of this information implies the patient does not meet this criterion.\",\n    [],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires the patient to be alive 6 months after ICU discharge. Since there is no evidence in the note that the patient was ever admitted to the ICU (as determined in criterion 1), the premise of being discharged from the ICU is not met. Therefore, this criterion is not applicable to the patient's current status.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 468,
+    "prompt_eval_count": 1134,
+    "prompt_eval_duration": 931601000,
+    "total_duration": 8810250829
+  },
+  "request_id": "trec-202129__NCT02180555__inc"
+}

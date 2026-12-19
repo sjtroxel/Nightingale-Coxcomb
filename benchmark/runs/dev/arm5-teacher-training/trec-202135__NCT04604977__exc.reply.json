@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 959452,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e4a59a73c169e1e80df5f5362a116f52ff421359471b3955c12edddb16866e85",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 17.208470663026674,
+    "started_utc": "2026-12-18T21:43:26Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:43:43.828276268Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 408,
+    "eval_duration": 14548610000,
+    "load_duration": 959452,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions a diagnosis of migraine headache and describes her symptoms, but does not list any other severe medical or psychiatric illnesses. Sentence 11 states 'There is nothing remarkable in her physical exam,' which supports the absence of other severe medical conditions. While psychiatric history is not explicitly detailed beyond the migraine context, the absence of mention for severe conditions in a clinical note typically implies they are not present. Therefore, the patient does not meet this exclusion criterion.\",\n    [5, 11],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes the patient's headache symptoms (pulsating, severe, associated with nausea/photophobia) but makes no mention of seizures or a history of epilepsy. In clinical notes, the absence of a mention of seizures, especially when detailing neurological symptoms, allows us to infer the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note states she is 'under treatment' for migraine (Sentence 5) but does not specify the medication class. There is no mention of opioids. Since opioid use is a specific and significant medical fact that would likely be documented if present, its absence suggests the patient is not using them.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients participating in other behavioral projects in the last [timeframe]. The patient note mentions she is 'under treatment' for migraine but does not specify if this includes behavioral approaches or participation in other research projects. However, the note does not provide evidence of such participation. Given the instruction to assume facts not mentioned are not true if they are medically important, and no other behavioral project is listed, we assume she is not currently participating in another such project.\",\n    [5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 1141,
+    "prompt_eval_duration": 886590000,
+    "total_duration": 15888426219
+  },
+  "request_id": "trec-202135__NCT04604977__exc"
+}

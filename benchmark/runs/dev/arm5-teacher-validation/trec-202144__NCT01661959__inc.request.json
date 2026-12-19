@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 14-year-old boy complaining of scoliosis and back pain.\n1. He has no other medical condition.\n2. He used to be able to play routine activities such as basketball and soccer, however, he recently has problem doing them.\n3. The pain is in his leg and back and aggravated by physical activities.\n4. He prefer lying down most of the time.\n5. He is not happy with his body gesture and complaints of shoulder imbalance and shifting his head to right.\n6. Patient is a well-dressed and well-nourished adolescent who is alert and cooperative.\n7. The left shoulder is slightly higher than the right shoulder.\n8. The scoliotic curve is measured as 45 degree.\n9. The patients is candidate for scoliosis surgery according to perioperative MEP monitoring\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Adolescent Idiopathic Scoliosis Outcomes Database Registry\nTarget diseases: Adolescent Idiopathic Scoliosis\nInterventions: \nSummary: The purpose of this study is to analyze the long-term outcomes of surgical treatment of idiopathic scoliosis of all curve patterns treated by either anterior or posterior procedures. In addition, to analyze the long-term outcomes of non-operative idiopathic scoliosis.\nInclusion criteria:\n 0. Patients aged ≥ 10 and ≤ 21 years at time of enrollment,\n1. male or female,\n2. diagnosis of idiopathic scoliosis for which surgery is recommended to prevent progression of the curvature or to correct trunk disfigurement.\n3. Curve cobb of any magnitude - operative range\n4. Spina bifida Oculta is permitted\n5. Spondylolisthesis and Spondylolysis are permitted, as long as non-operative\n6. Non-operative idiopathic scoliosis patients:\n7. aged ≥ 10 and ≤ 21 years, male or female, curve cobb of ≥ 40º, for whom surgery has been offered and the patient has elected not to proceed with surgery.\n8. - OPTIONAL BY SITE: aged ≥ 10 and ≤ 21 years, male or female, Curve cobb ≥ 30º and skeletally mature (with maturity defined as Age: girls > 14 yrs; Boys > 16 yrs and Risser of ≥ 4 Plus one of the following: Girls 2+ yrs post menarchal, boys shaving regularly, no height change in at least 6 months.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "6d3b8ecfca14db133c2e1df0dbfe6f715e0843bb1af61792636d54c7b29ff788",
+  "criterion_count": 9,
+  "kind": "inclusion",
+  "nct_id": "NCT01661959",
+  "patient_id": "trec-202144",
+  "request_id": "trec-202144__NCT01661959__inc"
+}

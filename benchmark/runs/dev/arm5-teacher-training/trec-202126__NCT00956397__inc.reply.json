@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1566866,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f45af75e56db9ffe34f8f460058bcf470fbfbc676ca04be62259bda14c7ce517",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 17.05667963801534,
+    "started_utc": "2026-12-18T22:13:41Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:13:58.591828302Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 496,
+    "eval_duration": 13613831000,
+    "load_duration": 1566866,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with epigastric pain (criterion 0c), which is a symptom of Functional Dyspepsia (FD). However, the note states the pain has lasted about 4 days (Sentence 0) and occurred twice in the past year (Sentence 3). FD requires symptoms for >12 weeks within the preceding year. The duration of 4 days does not meet the chronicity requirement for an FD diagnosis. Therefore, the patient does not meet the inclusion criterion for having FD.\",\n    [0, 1, 3],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states that an ultrasound revealed several gallstones and biliary sludge (Sentence 12). Gallstones are an organic disease that explains the patient's symptoms (pain radiating to the right upper quadrant, worsening after fatty food). The inclusion criterion requires 'No evidence of organic disease'. Since organic disease is present, the patient does not meet this criterion.\",\n    [12],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires symptoms to be fulfilled for the last 3 months with onset at least 6 months prior. The patient note indicates the current episode of pain has lasted about 4 days (Sentence 0) and similar pain occurred twice in the past year (Sentence 3). There is no evidence of continuous or recurrent symptoms fulfilling the 3-month duration requirement. The acute nature of the current presentation contradicts the chronic requirement.\",\n    [0, 3],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires normal results for physical exam, routine blood tests, upper GI endoscopy, and 24h pH study. The patient note indicates abnormal findings: elevated ESR and leukocytosis (Sentence 11), and ultrasound findings of gallstones (Sentence 12). Furthermore, the note does not mention that an upper GI endoscopy or 24h pH study was performed or that they were normal. Given the presence of abnormal labs and imaging, and the lack of evidence for normal endoscopy/pH study, the patient does not meet this criterion.\",\n    [11, 12],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 399,
+    "prompt_eval_count": 1228,
+    "prompt_eval_duration": 1527684000,
+    "total_duration": 15630724473
+  },
+  "request_id": "trec-202126__NCT00956397__inc"
+}

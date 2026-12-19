@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1111971,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "308b2ac4c1bc5da04eedc46f39e44ff0e8d04fa53a00a8351c3826eeb8249188",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 23.666507946996717,
+    "started_utc": "2026-12-18T21:46:56Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:47:19.352523113Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 660,
+    "eval_duration": 22149039000,
+    "load_duration": 1111971,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion accepts both veterans and non-veterans. The patient note does not specify veteran status, but since the criterion is inclusive of all statuses, the patient meets the premise regardless of the missing information.\",\n    [],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires resting tremor, bradykinesia, and rigidity, with asymmetry. The note mentions 'tremors' (sentence 1, 6), 'slowness of movement' (bradykinesia) (sentence 1, 6, 11), and 'stiffness' (rigidity) (sentence 11). However, the note does not specify if the tremor is 'resting' or if the symptoms are 'asymmetrical'. While these are common in PD, the specific requirement for asymmetry and resting nature is not explicitly confirmed in the text. Given the instruction to assume facts not mentioned are not true if medically important, the lack of explicit 'asymmetry' and 'resting' descriptors makes this uncertain.\",\n    [1, 6, 11],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires Hoehn and Yahr Scale stage I-III. The patient note describes symptoms like freezing (sentence 7) and difficulty initiating movements, but does not provide a specific Hoehn and Yahr score. While the patient is alert and cooperative, the specific staging is missing.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires age 50-80 and capability to exercise. The patient is 57 years old (sentence 0), which fits the age range. The note states he was active before diagnosis (sentence 5) and is alert/cooperative (sentence 12), and sentence 14 explicitly states he will comply with the protocol without practical issues, implying capability.\",\n    [0, 5, 12, 14],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion requires intention to remain in the local area. The note mentions he lives with his wife and has children (sentences 3, 4) and used to farm (sentence 5), suggesting local ties, but it does not explicitly state his intention to remain in the area for the study duration.\",\n    [3, 4, 5],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The criterion requires a stable dopaminergic regimen for at least 4 weeks. The patient is on Levodopa (sentence 9) and was diagnosed a year ago (sentence 0), suggesting long-term treatment. However, the note does not explicitly state that the regimen has been 'stable' for the specific 4-week period prior to screening or that there is no clinical need for adjustment. While likely, the specific stability duration is not documented.\",\n    [0, 9],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 1225,
+    "prompt_eval_duration": 886316000,
+    "total_duration": 23247130202
+  },
+  "request_id": "trec-202141__NCT00784563__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1456767,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3ce34906fc740735b35eeb5d2f3dec21a925fe4384e85fc8f75a7a6193330dc1",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 38.321556959999725,
+    "started_utc": "2026-12-18T22:12:44Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:13:21.535861321Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1096,
+    "eval_duration": 36420710000,
+    "load_duration": 1456767,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 79-year-old female. Women of childbearing age are typically defined as those who have not reached menopause (usually up to age 50-55). At 79, the patient is post-menopausal and not of childbearing age, making this criterion not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient note mentions COPD and pulmonary hypertension but does not provide a specific DLCO value. There is no direct evidence of a DLCO <40% predicted. However, the note does not explicitly state the DLCO is normal or above the threshold. Since DLCO is a specific diagnostic test result that would be recorded if performed, and it is absent, we cannot confirm the exclusion. However, the instruction suggests assuming facts not mentioned are not true if they are medically important. But DLCO is a specific exclusion threshold; without the value, we cannot definitively say she is 'not excluded' based on the text alone, though often in these tasks, absence of a specific abnormal value implies it's not present. Let's look closer: The note lists many diagnoses but no specific pulmonary function test numbers other than saturation. Without the DLCO value, we cannot confirm exclusion. However, per the instruction 'if the note does not mention a medically important fact, you can assume that the fact is not true', we can assume the DLCO is not <40% because if it were, it would likely be noted as a reason for exclusion or severity. Thus, not excluded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has 'multifactorial chronic hypoxemia' and 'dyspnea thought due to diastolic CHF, pulmonary hypertension thought secondary to a chronic ASD and COPD'. The presence of Diastolic CHF and Pulmonary Hypertension (secondary to ASD) are active cardiopulmonary diseases other than COPD that contribute to dyspnea. The note explicitly states dyspnea is thought due to these conditions in addition to COPD.\",\n    [0, 5],\n    \"excluded\"\n  ],\n  \"3\": [\n    \"The patient note lists COPD, CHF, ASD, OSA, etc. There is no mention of a history of asthma, atopy, or nasal polyps. Based on the instruction to assume unmentioned medically important facts are not true, we assume the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note explicitly states 'OSA, not CPAP compliant' in the Past Medical History section. OSA (Obstructive Sleep Apnea) is a form of sleep disordered breathing. This meets the exclusion criterion.\",\n    [6],\n    \"excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any history of allergy or adverse response to fentanyl. The patient is being considered for a trial involving fentanyl, and no contraindication is listed. Assuming no allergy exists as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient has dyspnea and COPD, but the note does not mention any neuromuscular or musculoskeletal diseases that would prevent exercise. The patient tolerated an inpatient trial of sildenafil without hypotension, suggesting some functional capacity. No evidence of inability to exercise due to these specific causes is present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note states the patient is on '5L home oxygen' (Sentence 0 and 5). This meets the criterion of 'Use of daytime oxygen'.\",\n    [0, 5],\n    \"excluded\"\n  ],\n  \"8\": [\n    \"The patient's estimated dry weight is 94kg (Sentence 5). However, the patient's height is not provided in the note. Without height, BMI cannot be calculated. Therefore, there is not enough information to determine if the BMI is <18.5 or ≥35.0.\",\n    [5],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient note lists various medications and conditions (sildenafil, amiodarone, etc.) but does not mention the use of antidepressant drugs (MAOIs, SSRIs) in the previous 2 weeks. Assuming no use as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note mentions the use of sildenafil (a PDE5 inhibitor) and amiodarone, but does not mention the use of opioid drugs (morphine, fentanyl, oxycodone, codeine) in the previous 4 weeks. The trial involves fentanyl, and the patient is being screened for it, implying they are not currently on it. Assuming no recent opioid use.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 1269,
+    "prompt_eval_duration": 780441000,
+    "total_duration": 37369148159
+  },
+  "request_id": "trec-202116__NCT03405090__exc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 37-year-old woman who came to the clinic for a routine Pap smear.\n1. The test revealed stage 1B of cervical cancer.\n2. The patient tested positive for HPV 16.\n3. She has three sexual partners and   four children.\n4. She underwent tubal ligation.\n5. She smokes 30 packs/year and drinks alcohol frequently.\n6. She is otherwise healthy.\n7. She was offered a radical hysterectomy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Prime-boost Vaccine Study in Women With Low-grade Cervical HPV Lesions\nTarget diseases: HPV Infection, CIN1\nInterventions: ChAdOx1-HPV, MVA-HPV, Placebo\nSummary: A Phase 1b/2 multi-centre study evaluating the safety, efficacy and immunogenicity of prime-boost vaccines ChAdOx1-HPV and MVA-HPV in women with HPV related low grade cervical lesions.\nExclusion criteria:\n 0. Presence of any significant acute or chronic, uncontrolled medical (or psychiatric) illness, including blood dyscrasias.\n1. Immunosuppression as a result of underlying illness or treatment including:\n2. Use of high dose corticosteroids ( >10 mg/day prednisone or equivalent) for ≥7 days (inhaled, otic and ophthalmic corticosteroids are permitted)\n3. Primary immune deficiency disease\n4. Use of synthetic or biologic disease-modifying antirheumatic drugs\n5. History of bone marrow or solid organ transplant\n6. History of any other clinically significant autoimmune or immunosuppressive disease\n7. Positive diagnostic tests (for human immunodeficiency virus, hepatitis B or hepatitis C) indicating chronic infection.\n8. Evidence of high grade cervical lesions by colposcopy or by Papanicolaou (Pap) smear test in the 1 year prior to screening.\n9. Any history of anaphylaxis in reaction to vaccination or history of allergic reactions likely to be exacerbated by any component of the vaccine, e.g. severe allergy to eggs.\n10. Receipt of any investigational drug or investigational vaccine within 3 months prior to administration of ChAdOx1-HPV on Day 0, or prior participation in a clinical study of any HPV vaccine.\n11. Receipt of any adenoviral based vaccine within 3 months prior to administration of ChAdOx1 HPV on Day 0, or plan to receive an adenoviral-based vaccine within 3 months after Day 0.\n12. Receipt of any live vaccines within the 30 days or inactivated vaccine within the 14 days prior to administration of ChAdOx1-HPV on Day 0 or planned to occur in the 2 months after the Day 0 vaccination.\n13. Current or history of illicit drug use within the 6 months prior to screening.\n14. Current or history of severe alcohol abuse within the 6 months prior to screening.\n15. Any laboratory test which is abnormal and deemed by the Investigator to be clinically significant which will potentially affect the participation in the study.\n16. Current known infection with severe acute respiratory syndrome coronavirus 2 (SARS CoV-2)\n17. Any other finding that, in the opinion of the Investigator, deems the participant unsuitable for the study.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "35f4abb1b2d0c9b47b4cacdbfcc9af3d57cc32aec2d1a4c144b39f50524fe9f8",
+  "criterion_count": 18,
+  "kind": "exclusion",
+  "nct_id": "NCT04607850",
+  "patient_id": "trec-202131",
+  "request_id": "trec-202131__NCT04607850__exc"
+}

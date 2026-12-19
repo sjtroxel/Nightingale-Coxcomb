@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1519786,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "95ae2b7d11cbe4cc6fb58c5bf8cd9b989af7b70c6db13240494f58158b5ce52e",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 36.40189930802444,
+    "started_utc": "2026-12-19T02:27:07Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:27:43.07525426Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1014,
+    "eval_duration": 34496114000,
+    "load_duration": 1519786,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"This is a header for the exclusion criteria list, not a specific criterion itself. It is not applicable to the patient's medical status.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient has a known diagnosis of Acromegaly due to a pituitary adenoma (Sentence 0, 5). Acromegaly is a secondary cause of obesity (or at least a condition affecting body composition and metabolism distinct from primary obesity). Therefore, the patient meets the exclusion criterion of having obesity due to a known secondary cause.\",\n    [0, 5],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"The patient note states the patient takes only vitamin D and multivitamins after surgery (Sentence 6). There is no mention of weight lowering drugs. Assuming the note is complete regarding medications, the patient does not meet this criterion.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient underwent transsphenoidal surgery for a pituitary tumor (Sentence 0), which is a pituitary surgery, not bariatric surgery. There is no mention of bariatric surgery. Thus, the patient does not meet this criterion.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient takes only vitamin D and multivitamins (Sentence 6). The list of excluded compounds includes estrogen, progesterone, GH, GHRH, glucocorticoids, etc. None of these are mentioned. Assuming the medication list is complete, the patient does not meet this criterion.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any lipid lowering or antihypertensive medications, nor any changes to such regimens. Assuming the absence of mention implies no such medications or changes, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient is a 41-year-old man (Sentence 0). The note states he takes only vitamin D and multivitamins (Sentence 6). There is no mention of testosterone or hormone replacement therapy. Assuming the note is complete, the patient does not meet this criterion.\",\n    [0, 6],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient's past medical history is significant for acromegaly and pituitary adenoma (Sentence 5). While acromegaly is a severe chronic illness, the criterion specifically lists 'Previously known diabetes mellitus or other severe chronic illness'. Acromegaly is a severe chronic illness. However, the patient is being evaluated for GH deficiency in the context of obesity, and the study focuses on abdominal obesity. The presence of a known pituitary disease (acromegaly) is a severe chronic illness. Thus, the patient likely meets this criterion.\",\n    [5],\n    \"excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not provide values for Hemoglobin, creatinine, or SGOT. Without this data, we cannot determine if the patient meets the exclusion thresholds. However, per instructions, if a medically important fact is not mentioned, we can assume it is not true (i.e., values are within normal limits) unless the context suggests otherwise. Given the patient is a follow-up for acromegaly, these labs might be expected but are not listed. Strictly following the instruction to minimize 'not enough information' by assuming absence implies normality: the patient is not excluded based on available evidence.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The criterion specifies 'in women'. The patient is a 41-year-old man (Sentence 0). Therefore, this criterion is not applicable to the patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"10\": [\n    \"The criterion specifies 'urine pregnancy test'. The patient is a man (Sentence 0). Therefore, this criterion is not applicable to the patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"11\": [\n    \"The patient has a known history of pituitary disease (acromegaly due to pituitary adenoma) and has undergone pituitary surgery (transsphenoidal surgery) (Sentence 0, 5). This directly meets the exclusion criterion of 'Prior history of pituitary disease, pituitary surgery...'.\",\n    [0, 5],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 386,
+    "prompt_eval_count": 1064,
+    "prompt_eval_duration": 793781000,
+    "total_duration": 35467158112
+  },
+  "request_id": "trec-202156__NCT00562796__exc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 60 year old man complaining of frequent headaches, generalized bone pain and difficulty  chewing that started 6 years ago and is  worsening.\n1. Examination shows bilateral swellings around the molars.\n2. The swellings have increased since his last examination.\n3. Several extraoral lesions are detected in the head and face.\n4. The swellings are non-tender and attached to the underlying bone.\n5. Further evaluation shows increased uptake of radioactive substance as well as an increase in urinary pyridinoline.\n6. His serum alkaline phosphatase is 300 IU/L (the normal range is 44- 147 IU/L).\n7. His family history is only significant for hypertension in his mother and DM type 2 in his father.\n8. The diagnosis of Paget's Disease of Bone was confirmed and  Bisphosphonate will be started as first-line therapy.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Clinical and Molecular Correlates of Positron Emission Tomography (PET) With 89Zr-DFO-huJ591 in Metastatic Prostate Cancer\nTarget diseases: Prostate Cancer\nInterventions: 89Zr-DFO-huJ591\nSummary: The purpose of this study is to define the safety and accuracy of 89Zr-DFO-huJ591 PET scans. By improving our ability to find cancer cells, the investigators hope to be able to improve treatment for patients in the future.~The study doctors want to determine whether a new kind of scan, called a 89Zr-DFO-huJ591 PET scan, can specifically see prostate cancer that has spread to other parts of the body, especially the bones. The study doctors will also look at how the 89Zr-DFO-huJ591 reacts with the body and how long it stays in the body. The investigators will also ask the patient to have a biopsy performed. The study doctors will compare the findings the investigators see on the scans with findings on the optional tissue biopsy. Finally, the investigators will compare the pictures from a 89Zr-DFO-huJ591 PET scan with those of a standard PET scan (called FDG PET) and standard CT scans or magnetic resonance (MRI) scans or bone scans, depending on which standard scans the doctor has ordered.~PET scanning uses a small amount of radiation attached to a molecule that is taken up by the cancer. In this trial, the patient will undergo two types of PET scans. One uses FDG. FDG is a standard tracer for PET scans. The patient will also undergo another type of PET scan that is experimental. This experimental PET uses a radioactive protein called J591. The radiation source is a type of metal called zirconium-89 (89Zr). The whole tracer, J591 plus the 89Zr, is abbreviated as 89Zr-DFO-huJ591. This tracer is what is being studied. The tracer used in a scan should find where the cancer is in the body.\nExclusion criteria:\n 0. Patients meeting any of the following criteria will not be eligible for study entry (Metastatic and Rising PSA cohorts):\n1. Previous anaphylactic reaction to either J591 or FDG\n2. Hepatic laboratory values\n3. Bilirubin > 1.5 x ULN (institutional upper limits of normal) Exception: patient's with a history of Gilbert's disease\n4. AST/ALT > 2.5 x ULN\n5. Albumin < 2 g/dL\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "3321a622ba9f81db89ea7c715b9b28de1ec60973dcb39f39eb556fe7151cd185",
+  "criterion_count": 6,
+  "kind": "exclusion",
+  "nct_id": "NCT01543659",
+  "patient_id": "trec-202140",
+  "request_id": "trec-202140__NCT01543659__exc"
+}

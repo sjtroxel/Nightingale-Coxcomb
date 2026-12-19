@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1524767,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "76515fa88e5567337f087558ec1476e075752c9e63acef6c97b91d541cc37836",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 34.35475343599683,
+    "started_utc": "2026-12-19T00:31:05Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:31:39.532786539Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 615,
+    "eval_duration": 32814053000,
+    "load_duration": 1524767,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with positive pelvic lymph node metastasis. The patient note states the cancer is stage 1B (sentence 1), which by definition does not involve lymph node metastasis. There is no mention of positive nodes. Assuming a complete note, the patient does not have this condition.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with positive distant metastasis. The patient is diagnosed with stage 1B cervical cancer (sentence 1), which is localized and does not include distant metastasis. No evidence of distant spread is mentioned.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with positive tumor involvement on resection margins. The patient has been offered a radical hysterectomy (sentence 7) but has not yet undergone the surgery. Therefore, resection margins have not been established or evaluated yet. This criterion is not applicable at the current pre-operative stage.\",\n    [7],\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with positive parametrial invasion. The patient is diagnosed with stage 1B cervical cancer (sentence 1). Stage 1B implies the tumor is confined to the cervix and has not invaded the parametrium (which would be stage 2). Thus, the patient does not meet this exclusion criterion.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with a previous history of pelvic radiotherapy. The patient note states she is otherwise healthy (sentence 6) and mentions no prior radiation treatments. There is no evidence of previous radiotherapy.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients more than 3 months after radical surgery. The patient has been offered a radical hysterectomy (sentence 7) but has not yet had the surgery. Therefore, the time elapsed since surgery is zero, which is not more than 3 months.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients who have undergone neoadjuvant chemotherapy. The patient note describes her history and current status but does not mention any prior chemotherapy. Assuming the note is complete regarding significant treatments, she has not received neoadjuvant chemotherapy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes patients with a previous history of other carcinoma (except thyroid, skin, or in situ cervical). The patient is described as 'otherwise healthy' (sentence 6) with no mention of other cancers. There is no evidence of other malignancies.\",\n    [6],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 337,
+    "prompt_eval_count": 857,
+    "prompt_eval_duration": 935384000,
+    "total_duration": 33954381681
+  },
+  "request_id": "trec-202131__NCT03239626__exc"
+}

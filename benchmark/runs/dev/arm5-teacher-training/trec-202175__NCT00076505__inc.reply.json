@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1045840,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3b1d299b9cfaa38960c0b65930ed293386a0201246fdd471ee774545eefe4256",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 22.725489405012922,
+    "started_utc": "2026-12-19T01:48:06Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:48:28.552422285Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 580,
+    "eval_duration": 21128887000,
+    "load_duration": 1045840,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be from a family with an apparent inherited form of Parkinson's disease and already enrolled in a specific protocol. The patient note mentions the patient's diagnosis and family structure (wife, children) but provides no evidence of an inherited form of the disease or enrollment in protocol 97-HG-0173. Since family history of inherited disease is a specific medical fact that would likely be documented if present, its absence suggests the criterion is not met.\",\n    [],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires a diagnosis supported by tremor, bradykinesia, rigidity, and responsiveness to L-DOPA. The note confirms tremor (sentences 1, 7), bradykinesia/slow movement (sentences 1, 7, 8), and that the patient is offered Levodopa (sentence 10). However, the note does not explicitly state that the patient has demonstrated 'responsiveness' to L-DOPA (i.e., improvement of symptoms after taking it), nor does it mention 'rigidity'. While the patient is being offered the drug, the clinical evidence of responsiveness is missing. Therefore, there is not enough information to confirm all parts of the criterion.\",\n    [1, 7, 10],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion applies to unaffected family members at risk. The patient note describes a 55-year-old man who has been diagnosed with Parkinson's disease (sentence 0). Since the patient is affected, not unaffected, this criterion is not applicable to him.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The criterion describes the composition of the normal control group (anonymous donors or individuals with no neurological disorder). The patient has a confirmed diagnosis of Parkinson's disease (sentence 0) and is a patient, not a healthy control. Therefore, this criterion regarding the control group is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"4\": [\n    \"The criterion requires a diagnosis of Lewy Body disease (LBD) with specific symptoms like hallucinations, diurnal variation, and dementia. The patient note explicitly states the patient has Parkinson's disease (sentence 0) and 'does not have any signs of dementia' (sentence 11). There is no mention of hallucinations or diurnal variation. The explicit absence of dementia and the specific diagnosis of PD rather than LBD indicate the patient does not meet this criterion.\",\n    [0, 11],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 479,
+    "prompt_eval_count": 1157,
+    "prompt_eval_duration": 846158000,
+    "total_duration": 22288981114
+  },
+  "request_id": "trec-202175__NCT00076505__inc"
+}

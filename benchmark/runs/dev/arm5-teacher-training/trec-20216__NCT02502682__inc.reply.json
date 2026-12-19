@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1391217,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4c1918686476eb88cc3b1b4749ec18bf1d1a7a7140f3a9704a96f4b2588a08b2",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 12.097655997000402,
+    "started_utc": "2026-12-18T23:05:58Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:06:09.939696171Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 223,
+    "eval_duration": 9453792000,
+    "load_duration": 1391217,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a prescription of antibiotics for a suspected or confirmed infection. The patient note explicitly states the patient had recent antibiotic use (sentence 2) and was treated for a confirmed C. diff infection with Vanco and Flagyl (sentences 3, 6, 7). This confirms the patient meets the criterion.\",\n    [2, 3, 6, 7],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires admission to the specific '2600 General/Medical ward at Delnor Hospital'. The patient note mentions admission to the ICU (sentence 4) and discharge (sentence 8), but does not specify the hospital name or the specific ward number (2600). While the trial summary mentions Delnor Hospital, the patient note does not confirm the patient is at this specific facility or ward. Therefore, there is insufficient information to confirm eligibility.\",\n    [4, 8],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 1072,
+    "prompt_eval_duration": 1710081000,
+    "total_duration": 11611440267
+  },
+  "request_id": "trec-20216__NCT02502682__inc"
+}

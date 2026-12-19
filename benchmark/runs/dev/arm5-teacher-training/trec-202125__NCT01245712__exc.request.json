@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 42 year-old postmenopausal woman who had a screening sonogram which revealed an abnormality in the right breast.\n1. She had no palpable masses on breast exam.\n2. Core biopsy was done and revealed a 1.8 cm infiltrating ductal breast carcinoma in the left upper outer quadrant.\n3. Lumpectomy was done and the surgical margins were clear.\n4. The tumor was HER2-positive and ER/PR negative.\n5. Axillary sampling revealed 1 positive lymph node out of 12 sampled.\n6. CXR was unremarkable.\n7. She is using “well women” multivitamins daily and no other medication.\n8. She smokes frequently and consumes alcohol occasionally.\n9. She is in a relation with only one partner and has a history of 3 pregnancies and live births.\n10. She breastfed all three children.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Radiation Therapy in Treating Patients With Stage 0-II Breast Cancer\nTarget diseases: Breast Adenocarcinoma, Ductal Breast Carcinoma In Situ, Invasive Breast Carcinoma, Stage 0 Breast Cancer AJCC v6 and v7, Stage I Breast Cancer AJCC v7, Stage IA Breast Cancer AJCC v7, Stage IB Breast Cancer AJCC v7, Stage II Breast Cancer AJCC v6 and v7, Stage IIA Breast Cancer AJCC v6 and v7, Stage IIB Breast Cancer AJCC v6 and v7\nInterventions: Accelerated Partial Breast Irradiation, Proton Beam Radiation Therapy, Quality-of-Life Assessment\nSummary: This phase II trial studies the side effects and how well radiation therapy works in treating patients with stage 0-II breast cancer. Specialized radiation therapy that delivers a high dose of radiation directly to the tumor may kill more tumor cells and cause less damage to normal tissue.\nExclusion criteria:\n 0. Women with one or more of the following conditions also are ineligible for this study.\n1. Men are not eligible for this study.\n2. Individuals that are considered to be cognitively impaired.\n3. T2 (> 3.0 cm), T3, stage III, or stage IV breast cancer.\n4. More than 3 histologically positive axillary nodes.\n5. Axillary nodes with definite evidence of microscopic or macroscopic extracapsular extension.\n6. Palpable or radiographically suspicious ipsilateral or contralateral axillary, supraclavicular, infraclavicular, or internal mammary nodes at time of enrollment unless there is histologic confirmation that these nodes are negative for tumor.\n7. Suspicious microcalcifications, or densities (in the ipsilateral or contralateral breast as documented on mammogram or breast ultrasound) unless biopsied and found to be benign.\n8. Non-epithelial breast malignancies such as sarcoma or lymphoma.\n9. Proven multicentric carcinoma (invasive cancer or DCIS) in more than one quadrant or separated by 4 or more centimeters.\n10. Paget's disease of the nipple.\n11. Synchronous bilateral invasive or non-invasive breast cancer.\n12. Surgical margins that cannot be microscopically assessed or are positive at pathologic evaluation. (If surgical margins are rendered free of disease by re-excision, the patient is eligible.)\n13. Clear delineation of the extent of the target lumpectomy cavity not possible.\n14. Treatment plan that includes regional nodal irradiation.\n15. Prior radiation to the index breast\n16. Documented diagnosis of collagen vascular disease, specifically dermatomyositis with a CPK level above normal or with an active skin rash, systemic lupus erythematosis, or scleroderma.\n17. Pregnancy or lactation at enrollment.\n18. Women of reproductive potential must agree to use an effective non-hormonal method of contraception during therapy.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "7dda135f52df2f644aa7bac8f0bf1643aaf317452ca7d1b030530fa55445557c",
+  "criterion_count": 19,
+  "kind": "exclusion",
+  "nct_id": "NCT01245712",
+  "patient_id": "trec-202125",
+  "request_id": "trec-202125__NCT01245712__exc"
+}

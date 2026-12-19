@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 20 year old Caucasian female presents to the clinic with one-sided vision lost and facial weakness, dysarthria and numbness lasting for 1 day.\n1. She visited her PCP and underwent brain MRI which revealed a single plaque in the brainstem.\n2. After few months, she experienced lower extremities weakness led to balance problem.\n3. The second MRI revealed another lesion in the left cerebral hemisphere.\n4. The diagnosis of Relapsing Remitting Multiple Sclerosis (RRMS) is confirmed after the second MRI.\n5. Her past surgical history is significant for a C-section 2 years ago and she has a one child.\n6. She is divorced and is not currently in any sexual relationship.\n7. She smokes 10 cigarettes per day and drinks alcohol occasionally.\n8. She is working as an editor in a publisher company and she is happy that she can keep working from home most of the time.\n9. She is under the treatment of RRMS from 7 months ago.\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Safety and Efficacy Study of Daclizumab High Yield Process (DAC HYP) to Treat Relapsing-Remitting Multiple Sclerosis\nTarget diseases: Relapsing-Remitting Multiple Sclerosis\nInterventions: BIIB019 (Daclizumab High Yield Process), Placebo\nSummary: The primary objective of this study is to determine whether DAC HYP, when compared to placebo, is effective in reducing the rate of relapses between baseline and Week 52. The secondary objectives are to determine whether DAC HYP is effective in reducing the number of new gadolinium (Gd)-enhancing lesions, reducing the number of new or newly-enlarging T2 hyperintense lesions, reducing the proportion of participants with relapses, and improving quality of life.\nExclusion criteria:\n 0. Diagnosis of primary progressive, secondary progressive, or progressive relapsing MS\n1. History of malignancy\n2. History of severe allergic or anaphylactic reactions or known drug hypersensitivity\n3. History of abnormal laboratory results based on investigator judgment\n4. History of human immunodeficiency virus (HIV) or other immunodeficient conditions\n5. History of drug or alcohol abuse within the 2 years prior to randomization\n6. An MS relapse that has occurred within the 50 days prior to randomization AND/OR the subject has not stabilized from a previous relapse prior to randomization\n7. Positive screening for active infection with Hepatitis B virus or Hepatitis C virus\n8. Varicella or herpes zoster virus infection or any severe viral infection within 6 weeks before Screening\n9. Exposure to varicella zoster virus within 21 days before Screening.\n10. Abnormal blood tests at Screening: Hemoglobin ≤9.0 g/dL, Platelets ≤100 × 10^9/L, Lymphocytes ≤1.0 × 10^9/L, Neutrophils ≤1.5 × 10^9/L, alanine aminotransferase/serum glutamate pyruvate transaminase (ALT/SGPT), aspartate aminotransferase/serum glutamic oxaloacetic transaminase (AST/SGOT), or gamma-glutamyl-transferase >2 times the upper limit of normal (ULN) and serum creatinine >ULN.\n11. NOTE: Other protocol defined Inclusion/\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "194488e54a99b5a174d2b9e391e1a95fc3177d270ce957632b5c64e248b1daf9",
+  "criterion_count": 12,
+  "kind": "exclusion",
+  "nct_id": "NCT00390221",
+  "patient_id": "trec-202137",
+  "request_id": "trec-202137__NCT00390221__exc"
+}

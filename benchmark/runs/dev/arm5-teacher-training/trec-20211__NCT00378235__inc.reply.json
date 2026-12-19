@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1342428,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2181d832de58fd2914aa1131e14037c37faf62ec4447526c3315eabd2e304b47",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 33.37896635601646,
+    "started_utc": "2026-12-19T00:52:52Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:53:25.575631492Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1066,
+    "eval_duration": 31538017000,
+    "load_duration": 1342428,
+    "message": {
+      "content": "{\n  \"0\": [\"This is a section header, not a specific inclusion criterion to evaluate.\", [], \"not applicable\"],\n  \"1\": [\"The patient note states the patient is a 45-year-old man (Sentence 0). The criterion requires the patient to be between 3 and 21 years of age. The patient exceeds the maximum age limit.\", [0], \"not included\"],\n  \"2\": [\"The patient has a history of anaplastic astrocytoma (Sentence 0, 4) and underwent a biopsy (Sentence 4). However, the tumor is located in the T-L spine (Sentence 1), whereas the criterion specifically requires a 'supratentorial brain tumor'. Spinal tumors are not supratentorial brain tumors.\", [0, 1, 4], \"not included\"],\n  \"3\": [\"The criterion requires radiographic evidence of recurrent or progressive 'supratentorial malignant glioma'. The patient's tumor is in the spine (Sentence 1), not the supratentorial brain. Therefore, the specific disease location requirement is not met.\", [1], \"not included\"],\n  \"4\": [\"The criterion requires a solid component of at least 1.0 cm in a supratentorial tumor. Since the patient's tumor is spinal (Sentence 1), this criterion regarding supratentorial tumor dimensions is not applicable to the patient's condition.\", [1], \"not applicable\"],\n  \"5\": [\"The criterion requires a planned gross total resection of a supratentorial tumor. The patient's tumor is described as 'unresectable' (Sentence 1) and is located in the spine, not the supratentorial brain.\", [1], \"not included\"],\n  \"6\": [\"The patient received field radiation (Sentence 5), but the dose is not specified, and the timing relative to study entry is unknown. More importantly, the radiation was for a spinal tumor, not a supratentorial brain tumor as required by the context of the trial.\", [5], \"not enough information\"],\n  \"7\": [\"This is a section header, not a specific inclusion criterion to evaluate.\", [], \"not applicable\"],\n  \"8\": [\"The patient note does not provide a Karnofsky Performance Score or Lansky Performance Scale. While the patient has severe weakness and urinary retention, a specific score is not documented. Without this data, eligibility cannot be confirmed.\", [], \"not enough information\"],\n  \"9\": [\"The patient note does not contain any hematologic values (neutrophils, hemoglobin, platelets, PT, aPTT).\", [], \"not enough information\"],\n  \"10\": [\"The patient received temozolomide and CPT-11/Avastin (Sentences 5, 6). The note does not specify the date of the last dose to determine if the required washout periods (e.g., 4 weeks after cytotoxic chemotherapy) have been met.\", [5, 6], \"not enough information\"],\n  \"11\": [\"Sentence 7 states the patient will provide informed consent and comply with the protocol. This implies the legal guardian (or patient if adult) understands the study and consents.\", [7], \"included\"],\n  \"12\": [\"The patient is a 45-year-old man. There is no mention of pregnancy or breastfeeding. As a male, pregnancy is not applicable, and there is no evidence of breastfeeding.\", [0], \"included\"],\n  \"13\": [\"The criterion excludes multi-focal tumors or dissemination. The note describes a single mass in the T-L spine (Sentence 1, 4) and does not mention multi-focal disease or dissemination. However, the primary exclusion is the location (spine vs brain).\", [1, 4], \"not applicable\"],\n  \"14\": [\"The note mentions severe weakness and urinary retention but does not explicitly state the presence of increased intracranial pressure, uncontrolled seizures, or need for immediate palliative treatment. Given the spinal location, intracranial pressure is less likely the primary concern, but specific status is not documented.\", [], \"not enough information\"],\n  \"15\": [\"The patient received field radiation (Sentence 5). The criterion excludes focal radiation therapy (e.g., stereotactic radiosurgery). Field radiation is not focal radiation. However, the patient has a spinal tumor, making the specific exclusion for intracerebral/focal brain therapy contextually irrelevant.\", [5], \"not applicable\"],\n  \"16\": [\"The patient received chemotherapy (temozolomide, CPT-11, Avastin) in the past (Sentences 5, 6). The note does not state if the patient is currently receiving concurrent chemotherapy. Sentence 7 implies compliance, but current medication status is not explicitly listed.\", [5, 6], \"not enough information\"],\n  \"17\": [\"Sentence 7 explicitly states the patient will comply with the trial protocol without any practical issues.\", [7], \"included\"]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 1557,
+    "prompt_eval_duration": 1110980000,
+    "total_duration": 32872750215
+  },
+  "request_id": "trec-20211__NCT00378235__inc"
+}

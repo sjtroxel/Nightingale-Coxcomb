@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1512176,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5001ac86b86882454bcd58a7848311f9743c7170959460ad48aa594a8c5ce6cb",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 8.799198843014892,
+    "started_utc": "2026-12-19T00:12:40Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:12:48.60231569Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 220,
+    "eval_duration": 7510056000,
+    "load_duration": 1512176,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient is 'obese' in sentence 0 and confirms a BMI of 41.54 in sentence 8, which meets the definition of obesity.\",\n    [0, 8],\n    \"included\"\n  ],\n  \"1\": [\n    \"Sentence 8 explicitly states the patient's BMI is 41.54, which is greater than the required 30 kg/m².\",\n    [8],\n    \"included\"\n  ],\n  \"2\": [\n    \"Sentence 0 states the patient is 32 years old, which falls within the adult age range (typically 18+).\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 0 states the patient is 32 years old, which falls within the required range of 20-45 years.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 928,
+    "prompt_eval_duration": 626893000,
+    "total_duration": 8412125130
+  },
+  "request_id": "trec-202136__NCT04034472__inc"
+}

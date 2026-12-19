@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 60 yo M with Hep C cirrhosis, grade II esophageal varices, recent admission for UGIB [**2-9**] NSAID gastritis, referred for admission throught the ED by hepatology clinic for new slurred speech and tangential thought process.\n1. Patient also describes new imbalance leading to a fall during which he may have hit his head on.\n2. Per last liver clinic note has been off ETOH for a year (corroborated with pt), utox was negative for alocohol.\n3. CT was within normal limits, and neuro evaluation determined this was not ischemic infart.\n4. Patient was given a presumptive diagnosis of hepatic encephalopathy and started on lactulose.\n5. Liver function tests showed a striking increase in his total and direct bilirubin since last visit.\n6. Another worrisome feature was the increase in the patient's AFP.\n7. This could be progression of cirrhosis as he failed interferon twice.\n8. He is to follow-up as an outpatient to work this up.\n9. Past Medical History:\nHCV Cirrhosis (tx with interferon x2 with no response)\nPortal Gastropathy\nGrade II Esophageal varices\nHTN\nRecent admission [**4-/2150**]: UGIB [**2-9**] non-steroidal induced\ngastritis\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Antioxidants and Zinc Improving Minimal Hepatic Encephalopathy In Truck Drivers; a Pilot Study\nTarget diseases: Minimal Hepatic Encephalopathy\nInterventions: 175 mg zinc gluconate, 50000 IU vitamin A, 500 mg vitamin C and 100 mg vitamin E once daily plus lactulose; dose 30-60 ml/day for 3 months, Lactulose\nSummary: Minimal hepatic encephalopathy (MHE) can have a far-reaching impact on quality and ability to function in daily life and may progress to overt Hepatic Encephalopathy. Patients with MHE were missed in clinical follow up and are more exposure to work accident. The aim of the present study was to assess the effects of oral supplementation of antioxidant and zinc gluconate Versus Lactulose inTruck driver cirrhotic patients with MHE.\nInclusion criteria:\n 0. Truck drivers with liver cirrhosis and minimal hepatic encephalopathy.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f5142f8f848950d681d4870e05984f0848c440273e4db85c377243280e0ce66b",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT02520817",
+  "patient_id": "trec-20217",
+  "request_id": "trec-20217__NCT02520817__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 34 year old woman with Marfan's syndrome and known severe mitral valve prolapse with regurgitation, who was planned for a MV repair but was lost to follow-up.\n1. She remains symptomatic and is now prepared to undergo mitral valve repair/replacement surgery.\n2. EF of 65% on TTE.\n3. Past Medical History:\nMarfans Syndrome\nMVP with severe mitral regurgitation\nGastric reflux disease\nHistory of gestational diabetes mellitus\nHypertension with pregnancy\nObesity\nc-section x 2\nlaser eye surgery\ncataract surgery\nfoot surgery (shorten bone length)\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Mitral Valve Area Assessment: Comparison With Transthoracic Echocardiography and Magnetic Resonance Imaging\nTarget diseases: Mitral Valve Stenosis\nInterventions: \nSummary: To compare mitral valve area in rheumatic mitral valve stenosis with cardiac magnetic resonance imaging and conventional transthoracic echocardiography.\nExclusion criteria:\n 0. Degenerative mitral valve disease\n1. EF<50%\n2. atrial fibrillation\n3. inconclusive planimetric assessment\n4. moderate or severe mitral regurgitation\n5. moderate or severe aortic regurgitation\n6. history of previous mitral valve commissurotomy or balloon valvotomy\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "c8c3a4d7b83b9aea3e56b8f12058329b2e360e5ad82bffa1be06b8483caeedac",
+  "criterion_count": 7,
+  "kind": "exclusion",
+  "nct_id": "NCT00654472",
+  "patient_id": "trec-202112",
+  "request_id": "trec-202112__NCT00654472__exc"
+}

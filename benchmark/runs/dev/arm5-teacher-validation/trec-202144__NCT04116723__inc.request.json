@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 14-year-old boy complaining of scoliosis and back pain.\n1. He has no other medical condition.\n2. He used to be able to play routine activities such as basketball and soccer, however, he recently has problem doing them.\n3. The pain is in his leg and back and aggravated by physical activities.\n4. He prefer lying down most of the time.\n5. He is not happy with his body gesture and complaints of shoulder imbalance and shifting his head to right.\n6. Patient is a well-dressed and well-nourished adolescent who is alert and cooperative.\n7. The left shoulder is slightly higher than the right shoulder.\n8. The scoliotic curve is measured as 45 degree.\n9. The patients is candidate for scoliosis surgery according to perioperative MEP monitoring\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Trial of Flexible Bracing Treatment of Adolescents Idiopathic Scoliosis\nTarget diseases: Scoliosis\nInterventions: Flexible brace\nSummary: Scoliosis is the three-dimensional (3D) deformity of the spine and trunk. The majority or 80% of the scoliosis cases are idiopathic which means that the cause is unknown. The progression of scoliosis is much more frequently seen in females and severely scoliotic patients face a higher risk of different health problems in their adult life Bracing is the most commonly used non-invasive treatment for patients with smaller spinal curves which are usually between 21 and 40 degrees at Risser stage 0, 1 or 2. However, scoliosis braces are traditionally constructed based on the experience of orthotists. Since 3D spinal deformities are complex, the design and evaluation of braces are challenging with no consensus on an optimal brace design. AI and ML methods therefore constitute a new approach to address the difficulties in designing braces.\nInclusion criteria:\n 0. Teenagers diagnosed with adolescent idiopathic scoliosis\n1. Cobb's angle between 20 to 45 degrees\n2. Immature skeletons (Risser grade 0-2)\n3. Types of scoliosis are classified by the Lenke classification system\n4. Have received rigid brace treatment\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "5652eb5cfd4913791441f002117af4810b7dde84428b8fea9ff6eaed3e5ee011",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT04116723",
+  "patient_id": "trec-202144",
+  "request_id": "trec-202144__NCT04116723__inc"
+}

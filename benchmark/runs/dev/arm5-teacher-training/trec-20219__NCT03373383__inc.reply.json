@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1204489,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e0734b59b35b15e39568341b4aebd8afed1435f90df1dda909c5b5fa9f046897",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 20.366577256005257,
+    "started_utc": "2026-12-19T02:48:20Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:48:40.371836067Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 527,
+    "eval_duration": 18648597000,
+    "load_duration": 1204489,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient has 'focal epilepsy with secondary generalization' (Sentence 1) and first developed seizures at age 13 (Sentence 2). Given the patient is currently 41 years old (Sentence 0), the diagnosis has been present for 28 years, which satisfies the 'at least 3 years' requirement. The diagnosis type matches the criterion.\",\n    [0, 1, 2],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires failure of 4 tolerated and appropriately chosen AEDs. The patient note explicitly mentions treatment with 'Dilantin and phenobarbital' (Sentence 4) and implies a recent taper of Dilantin (Sentence 6). This accounts for only 2 distinct AEDs. There is no mention of any other past or ongoing AED treatments. Since the note does not list 4 failed drugs, and it is unlikely a patient note would omit a history of 2 additional failed drug trials if they existed (as this is critical for drug-resistant epilepsy definition), the patient does not meet the criterion based on available evidence.\",\n    [4, 6],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires an average of >= 4 spontaneous focal seizures per month. The patient note mentions a seizure at age 13, a second two years later, and then '20 years without another seizure' (Sentence 5) until the recent event described in Sentence 0. This indicates a very low seizure frequency (less than 1 per year on average), which is far below the required 4 per month. The recent event was a single episode requiring intervention, not a monthly average of 4.\",\n    [0, 2, 3, 5],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires current treatment with 1 to 3 AEDs at a stable dose for 8 weeks prior to screening. The patient note states he was 'recently tapered off Dilantin' (Sentence 6), indicating the dose was not stable for the required 8-week period. Additionally, the note only confirms one current medication (phenobarbital) or potentially none if Dilantin was fully stopped, but the instability of the regimen is the primary disqualifier.\",\n    [4, 6],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 481,
+    "prompt_eval_count": 1131,
+    "prompt_eval_duration": 784304000,
+    "total_duration": 19767216322
+  },
+  "request_id": "trec-20219__NCT03373383__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1348628,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "339992a566551f37a0b0f7d27d1d787064f24cc28fe30c71f29ad2ba2054ba96",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 13.024865817977116,
+    "started_utc": "2026-12-19T01:35:02Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:35:15.487469647Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 383,
+    "eval_duration": 11590898000,
+    "load_duration": 1348628,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a history of CHF (Congestive Heart Failure) mentioned in sentences 0 and 9. CHF is a structural cardiac disease. While the note does not explicitly state the severity or current clinical relevance, CHF is generally considered a clinically relevant structural cardiac condition in the context of cardiac rhythm studies. Therefore, the patient likely meets this exclusion criterion.\",\n    [0, 9],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The patient note details a history of seizures, medications, and cardiac history (CHF), but there is no mention of an implanted pacemaker, cardiac resynchronization device, or defibrillator. In clinical notes, the presence of such significant devices is typically explicitly documented. The absence of this information allows us to infer the patient does not have these devices.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient's medication history is listed in sentences 4 and 6, mentioning Dilantin (phenytoin) and phenobarbital. There is no mention of beta-blockers or other antiarrhythmic medications. Since these are specific drug classes that would be listed in a medication history if present, their absence suggests the patient is not taking them.\",\n    [4, 6],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note explicitly states the patient has 'focal epilepsy with secondary generalization' (sentence 1) and a history of seizures starting at age 13 (sentence 2). The diagnosis is clearly epileptic, not psychogenic non-epileptic seizures (PNES). There is no evidence suggesting PNES.\",\n    [1, 2],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 481,
+    "prompt_eval_count": 1016,
+    "prompt_eval_duration": 704797000,
+    "total_duration": 12559524278
+  },
+  "request_id": "trec-20219__NCT03376087__exc"
+}

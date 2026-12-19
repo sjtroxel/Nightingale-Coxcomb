@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1071210,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "604ba163d1b46b6345115caa7e3f9093e93c9bf91a05a156c7adc1626c814088",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 16.82368729999871,
+    "started_utc": "2026-12-18T23:19:59Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:20:16.433493018Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 463,
+    "eval_duration": 15076666000,
+    "load_duration": 1071210,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The exclusion criterion targets patients with obstructive sleep apnea (OSA). The patient note explicitly states in sentence 6 that the patient has 'OSA, not CPAP compliant'. This is direct evidence that the patient meets the exclusion criterion.\",\n    [6],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients using non-invasive ventilation. The patient note mentions the patient is on '5L home oxygen' (sentences 0, 5) and has a history of OSA but does not mention the use of non-invasive ventilation (e.g., BiPAP, CPAP) as a current treatment modality. Since the note details the respiratory support and does not list NIV, we assume the patient is not on it.\",\n    [0, 5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with evolutive (active/progressive) cancer. The patient note lists a history of 's/p APPY' (appendectomy) and 's/p CCY' (cholecystectomy) and 'Gallstone pancreatitis', but there is no mention of any current or past cancer diagnosis. In the absence of evidence for cancer, we assume the patient does not have evolutive cancer.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients unable to complete questionnaires. Sentence 7 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This implies the patient has the cognitive and physical ability to participate in trial requirements, including questionnaires.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients unable to attend outpatient clinic. Sentence 7 states the patient 'will comply with the trial protocol without any practical issues,' and sentence 3 mentions the plan for the patient to 'f/u with pulmonology... as outpatient'. This indicates the patient is able to attend outpatient visits.\",\n    [3, 7],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1039,
+    "prompt_eval_duration": 1046380000,
+    "total_duration": 16337148367
+  },
+  "request_id": "trec-202116__NCT00871962__exc"
+}

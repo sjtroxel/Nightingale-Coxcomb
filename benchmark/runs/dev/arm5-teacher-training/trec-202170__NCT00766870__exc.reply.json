@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1199159,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ca700215035ddee38148d6387f9650d67d23db7d9ddeb3d9b6ca08afadcc5de5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 12.08516331698047,
+    "started_utc": "2026-12-19T01:39:33Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:39:45.354274106Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 345,
+    "eval_duration": 10890098000,
+    "load_duration": 1199159,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is diagnosed with MDD (sentence 0). The note states her past medical history is unremarkable (sentence 10) and family history is negative for psychologic problems (sentence 11). There is no mention of any other current psychiatric disorder. Assuming the absence of mention implies absence of condition, the patient does not meet this exclusion criterion.\",\n    [0, 10, 11],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with a substance disorder within the previous 6 months. Sentence 4 explicitly states 'She does not drink alcohol or smoke.' No other substance use is mentioned. Therefore, the patient does not meet this exclusion criterion.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion applies to females of childbearing potential not using adequate contraception. Sentence 8 states 'She is menopausal.' Menopausal women are generally considered to have no childbearing potential. Therefore, this criterion is not applicable to the patient.\",\n    [8],\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The criterion excludes use of any psychoactive medication within 2 weeks before randomization. Sentence 3 states 'She is on anti-depressants for the past 6 months.' Anti-depressants are psychoactive medications. Since she is currently on them, she has used them within the last 2 weeks. Thus, she meets this exclusion criterion.\",\n    [3],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 644,
+    "prompt_eval_count": 921,
+    "prompt_eval_duration": 547866000,
+    "total_duration": 11646963417
+  },
+  "request_id": "trec-202170__NCT00766870__exc"
+}

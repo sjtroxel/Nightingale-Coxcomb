@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1408377,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5c7c33903c31e938bb9f7cf838c36056e219e25451ce7c0f2756a9b70981385f",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 20.97593417300959,
+    "started_utc": "2026-12-18T21:59:56Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:00:16.795293453Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 646,
+    "eval_duration": 19568655000,
+    "load_duration": 1408377,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a routine OB follow-up with symptoms of preeclampsia but does not mention any physical abnormalities of the eyelids. There is no evidence of fused eyelids, and such a condition would be a prominent physical finding unlikely to be omitted if present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note mentions 'no vision changes' in sentence 6, but does not explicitly state the status of the cornea or lens (e.g., no cataract or opacity). However, the study involves ophthalmoscopy, and if a cataract or opacity were present, it would likely be noted in the context of vision complaints or a general physical exam. Given the lack of mention and the assumption that significant ocular pathology would be recorded, we infer the patient does not have these conditions.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note states the patient is at 32+6 weeks gestation and had a previous visit where BP and U/A were normal (sentence 2), but it does not explicitly state whether an obstetrical ultrasound was performed before 20 weeks. While routine prenatal care usually includes an early ultrasound, the note does not provide direct evidence of its performance or availability. It is possible a good note might omit this specific detail if the focus is on current symptoms, making it impossible to definitively rule out the exclusion criterion based solely on the text.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient note explicitly states in sentence 10 that 'She has no specific past medical issues'. This implies no known genetic or congenital anomalies. Additionally, the pregnancy is described as having normal weight gain and no other complications mentioned that would suggest a congenital anomaly.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"Sentence 4 states that laboratory studies showed a 'normal hematocrit, platelet count, and liver transaminase levels'. Normal platelet count and hematocrit suggest no active coagulopathy. Sentence 10 also states 'no specific past medical issues', which would likely include known coagulopathies. Therefore, there is no evidence of known coagulopathies.\",\n    [4, 10],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient presents with elevated blood pressure (146/99, 150/100) and proteinuria, suggestive of preeclampsia. However, sentence 16 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This statement implies that the clinical study staff or attending physician has already assessed the patient and deemed her stable enough to participate safely, directly addressing the 'medically unstable' criterion.\",\n    [16],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 387,
+    "prompt_eval_count": 1161,
+    "prompt_eval_duration": 816524000,
+    "total_duration": 20589458968
+  },
+  "request_id": "trec-202142__NCT02346214__exc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 46-year-old man presents with dizziness and frequent headaches.\n1. He has a family history of CAD, but no other cardiovascular risk factors such as smoking, high blood pressure, and diabetes mellitus and is physically active.\n2. The patient's LDL-C and HDL-C levels were 545 and 53 mg/dL, respectively.\n3. His fasting glucose and triglyceride levels (85 and 158 mg/dL, resp.)\n4. were within normal limits.\n5. The patient reported no use of lipid-lowering medications.\n6. Neck auscultation revealed a systolic murmur 3+/6+ in the neck, radiating to the skull.\n7. Ultrasonography of the carotid arteries, revealed severe stenosis in the left internal carotid artery (LICA),  as well as moderate stenosis in the right internal carotid artery (RICA) estimated between 40% and 50%.\n8. For the LICA, the peak-systolic (PSV) and end-diastolic velocity (EDV) cutoff values were 208.5 cm/s and 54.5 cm/s, respectively; RICA PSV was 91.72 cm/s and RICA EDV was 37.37 cm/s.\n9. Plaque was observed in the anterior and posterior walls of the internal carotid artery and common carotid artery, which were characterized as bulky plates extending to the middle third of the internal coronary arteries (ICAs) and as predominantly echogenic and hyperechoic, with less than 50% of the area being echolucent with uneven surfaces.\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Genetical, Anthropometrical and Biochemical Factors Influencing High Risk Subclinical Atherosclerosis\nTarget diseases: Primary Prevention\nInterventions: \nSummary: Subclinical atherosclerosis is the atherosclerotic process identified before clinical symptoms and thus it can be a useful marker of future cardiovascular events. It can be evaluated by many methods. This study included the diagnosis of subclincal atherosclerosis by four different methods: coronary calcium score, carotid doppler ultrasound to quantify intima media thickness and carotid plaques, exercise stress test and ankle brachial index. Clinical data, anthropometric measures (body mass index, abdominal circumference), markers of inflammation (high sensitive - C reactive protein, TNF alfa and Lipoprotein Associated Phospholipase A2), fat tissue function (leptin, resistin and adiponectin), glucose metabolism (fasting plasma glucose, glycated hemoglobin and insulin) and genetics markers of atherosclerotic process were evaluated as biomarkers of subclinical atherosclerosis in a uneventful population.\nExclusion criteria:\n 0. Uncontrolled hypothyroidism\n1. Use of hypoglycemic medications\n2. Liver failure\n3. Chronic kidney disease stage IV or V\n4. Heart failure NYHA stage III or IV\n5. HIV positive patients\n6. Withdrawal of informed consent\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "75b9081901dbcbabe5866b2e9a510596f224386b0b1562c5703921428e9374ab",
+  "criterion_count": 7,
+  "kind": "exclusion",
+  "nct_id": "NCT02487615",
+  "patient_id": "trec-202162",
+  "request_id": "trec-202162__NCT02487615__exc"
+}

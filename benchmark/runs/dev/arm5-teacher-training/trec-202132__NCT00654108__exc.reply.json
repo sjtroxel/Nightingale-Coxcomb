@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1759004,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b0796090d3d3f27f906a6078adc7adbde290c8558c91f57e9ff485b0d0e31dcc",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 61.61558862199308,
+    "started_utc": "2026-12-18T21:57:09Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:58:11.011024206Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1765,
+    "eval_duration": 59503129000,
+    "load_duration": 1759004,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes pregnant or lactating women. The patient is a 17-year-old boy (Sentence 0), so the premise of being a woman is not met.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The criterion excludes immunocompromised subjects or those with prior malignancy. The patient has no underlying disease (Sentence 5) and no mention of immunodeficiency or cancer. While the patient has an acute infection (STEC), this is not a chronic immunodeficiency or malignancy.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes history of clinically significant chronic illness or conditions requiring chronic medication. The patient has no underlying disease and is not on any medications (Sentence 5). The current acute illness (STEC infection) is not a chronic condition.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes history of malabsorption, major GI surgery, or chronic GI disorders. The patient has no underlying disease (Sentence 5) and the current symptoms are acute, not chronic. No history of surgery is mentioned.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes use of immunosuppressive medications within 6 months. The patient is not on any medications (Sentence 5).\",\n    [5],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes recent travel to cholera/ETEC endemic areas. The patient ate at a restaurant (Sentence 1) but there is no mention of travel to an endemic area. Assuming no travel based on lack of mention.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes vaccination against or infection with cholera or E. coli. The patient has a confirmed active infection with Shiga-like toxin-producing E. coli (STEC) (Sentence 4). Although the trial targets ETEC, the criterion broadly mentions 'infection with... E. coli'. Furthermore, the patient is not a 'healthy volunteer' as required by the study summary due to this active infection.\",\n    [4],\n    \"excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes history of drug or alcohol abuse in the last 6 months. No such history is mentioned in the note. Assuming none exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The criterion excludes presence of HIV, Hep C, or Hep B surface antigen. No screening results for these are provided, but the patient is described as having no other underlying disease (Sentence 5). Assuming negative based on lack of mention.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The criterion excludes clinically abnormal ECG. No ECG results are provided in the note. Assuming normal based on lack of mention of cardiac issues.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The criterion excludes presence of bacterial or parasitic pathogens in stool culture. The patient has Shiga-like toxin-producing E. coli (STEC) found in stools (Sentence 4). This is a bacterial pathogen.\",\n    [4],\n    \"excluded\"\n  ],\n  \"11\": [\n    \"The criterion excludes IgA deficiency. No information regarding IgA levels is provided. Assuming normal based on lack of mention.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The criterion excludes a change in stool pattern within 3 months. The patient has had diarrhea for the past 3 days (Sentence 0), which is a change in stool pattern.\",\n    [0],\n    \"excluded\"\n  ],\n  \"13\": [\n    \"The criterion excludes known allergy to Ciprofloxacin. No allergies are mentioned (Sentence 5). Assuming no allergy.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The criterion excludes known allergy to vaccine components. No allergies are mentioned (Sentence 5). Assuming no allergy.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The criterion excludes medical illness requiring new prescription/hospitalization during screening or temperature >= 38.0C in 2 weeks prior. The patient has an acute illness (vomiting, fever, diarrhea) requiring evaluation (Sentence 0, 2, 3, 4). The patient has fever (Sentence 0), which likely exceeds 38.0C. This acute illness and fever disqualify the patient.\",\n    [0, 2, 3, 4],\n    \"excluded\"\n  ],\n  \"16\": [\n    \"The criterion excludes administration of any vaccine or investigational product within 30 days. No such history is mentioned. Assuming none.\",\n    [],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The criterion excludes use of antibiotics within 7 days of administration. The patient is not on any medications (Sentence 5). Assuming no recent antibiotic use.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The criterion excludes use of laxatives for hard/infrequent stools. The patient has diarrhea, not constipation, and no laxative use is mentioned. Assuming none.\",\n    [],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"The criterion excludes use of acid suppression medications within 72 hours. The patient is not on any medications (Sentence 5).\",\n    [5],\n    \"not excluded\"\n  ],\n  \"20\": [\n    \"The criterion excludes use of acetaminophen, aspirin, ibuprofen, etc. within 48 hours. The patient is not on any medications (Sentence 5).\",\n    [5],\n    \"not excluded\"\n  ],\n  \"21\": [\n    \"The criterion excludes employment as food handler, day care worker, or health care worker, or having young children/immunocompromised contacts. No employment or household details are provided. Assuming not applicable based on lack of mention.\",\n    [],\n    \"not excluded\"\n  ],\n  \"22\": [\n    \"The criterion excludes any other condition interfering with participation. The patient has an acute, severe illness (HUS-like presentation with high creatinine, schistocytes, fever) which would interfere with an inpatient study for healthy volunteers. Additionally, the patient is 17, and the study requires subjects 18-45 (Summary).\",\n    [0, 3],\n    \"excluded\"\n  ],\n  \"23\": [\n    \"The criterion excludes unwillingness to cease smoking. No smoking history is mentioned. Assuming not applicable or compliant.\",\n    [],\n    \"not excluded\"\n  ],\n  \"24\": [\n    \"The criterion excludes inability to pass a test on cholera/ETEC. No test results are provided. Assuming the patient can pass if tested, as no cognitive issues are noted.\",\n    [],\n    \"not excluded\"\n  ],\n  \"25\": [\n    \"The criterion excludes screening lab results outside normal limits (except low ALT/Cr). The patient has abnormal labs: Hemoglobin 9.7 (low), Platelet 110,000 (low), Creatinine 3.6 (high), BUN 73 (high), Bilirubin 2.4 (high), LDH 881 (high). These are clinically significant abnormalities.\",\n    [3],\n    \"excluded\"\n  ],\n  \"26\": [\n    \"The criterion excludes Phenylketonuria (PKU). No history of PKU is mentioned. Assuming not present.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 487,
+    "prompt_eval_count": 2086,
+    "prompt_eval_duration": 1385742000,
+    "total_duration": 61116745364
+  },
+  "request_id": "trec-202132__NCT00654108__exc"
+}

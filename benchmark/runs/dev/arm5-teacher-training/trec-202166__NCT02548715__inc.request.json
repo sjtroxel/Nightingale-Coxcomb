@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 16-year-old girl came to the clinic complaining of weight gain and abnormal menstrual cycles.\n1. Her BMI was 24, but she has gained 5 kg in the past few weeks.\n2. She gets tired more frequently and does not have energy to go dancing with her friends.\n3. Her lab results were remarkable for high TSH levels (15 mU/L) and low free T4 levels (0.18 ng/dl).\n4. Her anti-TPO levels were extremely high (136 IU/ml).\n5. She was diagnosed with Hashimoto disease.\n6. She does not smoke and she is not sexually active.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Levothyroxine Treatment for Subclinical Hypothyroidism After Head and Neck Surgery\nTarget diseases: Hypothyroidism, Neoplasms, Postoperative Complications\nInterventions: Levothyroxine, Placebo\nSummary: Patients that require treatment for cancers of the head and neck often require a combination of surgery and/or radiation and chemotherapy. Hypothyroidism is one of the most common complications, and has been associated with post-operative complications such as wound healing problems, fistula formation, and decreased quality of life and survival. Several studies have examined hypothyroidism after radiation to the head and neck, but few have examined this after non-thyroid head and neck surgery. Head and neck resection is theorized to devascularize the thyroid, thus resulting in post-operative hypothyroidism.~Synthroid is a synthetic thyroid hormone often used in cases of patients with proven hypothyroidism and after surgical thyroid removal. It's use has been in effect and studied for over fifty years.~Treatment algorithms for hypothyroidism are well published. However, treatment of subclinical hypothyroidism (elevated TSH with normal or near-normal T3/T4) is controversial. The rate of subclinical hypothyroidism after non-thyroid head and neck surgery is high (up to 20%), and is associated with post-operative complications as noted above.~Therefore the investigators propose a double blinded randomized controlled trial comparing outcomes of patients that develop subclinical hypothyroidism after head and neck surgery, who are given a standardized dose of synthroid treatment versus those treated with placebo. The main outcomes to be examined are post-operative complications (wound healing issues, fistula formation), survival, and quality of life measures.\nInclusion criteria:\n 0. Biopsy proven head and neck cancer, as defined by AJCC staging system\n1. Treated with surgery in Edmonton, Alberta\n2. Treated with curative intent\n3. Diagnosis of sub-clinical hypothyroidism after head and neck surgery (TSH 4-10mIU/L, and free T4 10-24pmol/L)\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "7db1d00ed137b7b3d6d30bbd742357d75b28af9b6863757a040f91cc20dde168",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT02548715",
+  "patient_id": "trec-202166",
+  "request_id": "trec-202166__NCT02548715__inc"
+}

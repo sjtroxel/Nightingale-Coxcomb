@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Patient is a 34-year-old woman from Jordan who comes to clinic with some general and non-specific bones and joints pain.\n1. She is married and has 3 children.\n2. Her past medical and drug history are unremarkable.\n3. Her BMI is 23, BP: 120/75, HR: 75/min.\n4. Her laboratory study is remarkable for Vit D: 14ng/ml and otherwise healthy.\n5. (Ca: 9.2mg/dl, Phosphorus: 3.2mg/dl, PTH: 28pg/ml)\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Is Kinesio Taping Treatment Effective in Sacroiliac Joint Dysfunction\nTarget diseases: Sacroiliac Joint Dysfunction\nInterventions: Kinesio-taping treatment group\nSummary: Low back pain is a common condition that affects 70% of people at least once. Sacroiliac joint Dysfunction (SIJD) is a skipped health problem that is ignored in patients with low back or hip pain. Fluoroscopy-guided SIJ injection showed that SIJD is a source of pain in 13-30% of patients with chronic low back pain. Inadequate function of SIJ leads to abnormal gait pattern, pain during walking, increase in load on discs, long-term interdisciplinary stability and causing to increase of the listhesis. The pain worsens with running, climbing stairs or standing up from the sitting position. Pharmacological, non-pharmacological and if required surgical treatment may be applied in the osteoarthritis treatment. Non-pharmacological treatment includes patient education, exercise, massaging, SIJ, manipulation-mobilization, chiropractic applications, physical therapy modalities, use of the assistive device.~Kinesio Taping is a treatment that has not been studied much and can be applied in SIJD. When investigators reviewed the literature, investigators found a study and a case report investigating the activity of Kinesio taping in sacroiliac joint dysfunction. Although the mechanism of Kinesio taping cannot be understood, it is claimed that it has four beneficial effects: normalizes muscular function, improves blood and lymphatic circulation, reduces pain, regulates possible disorders of joints. In studies showing the effectiveness of Kinesio banding in the reduction of pain in health problems related to the waist area with the highest number of publications, it was noted that the pain was reduced rapidly within three days, decreased the need for analgesics within two weeks and increased function in daily living activities.\nInclusion criteria:\n 0. Male and female patients aged 18-60\n1. Based on the diagnostic criteria proposed by the International Association for the Study of Pain (IASP):\n2. i.Pain in the SIE region (hip/groin or lower extremity) ii.The pain felt in SIS, revitalized by specific provocation tests\n3. Patients with sacroiliac joint dysfunction and validity-validity-tested provocation tests, at least 3 of 6 tests are positive\n4. 1.Distraction 2.Compression 3.Gaenslen 4.POSH Test ( Thigh Thrust) 5.Sacral Push 6.FABER 4. Patients excluded from the presence of sacroiliitis by previous examinations and examinations 5. The signing of the informed consent form\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "01b39c9f2de1a1472d6cf812f688b492bb250d4d03b140cc870414efea32cd17",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT03791528",
+  "patient_id": "trec-202153",
+  "request_id": "trec-202153__NCT03791528__inc"
+}

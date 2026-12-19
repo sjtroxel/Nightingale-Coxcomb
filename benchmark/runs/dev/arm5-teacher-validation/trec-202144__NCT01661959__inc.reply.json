@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1491927,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6d3b8ecfca14db133c2e1df0dbfe6f715e0843bb1af61792636d54c7b29ff788",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.578153276001103,
+    "started_utc": "2026-12-18T21:35:23Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:35:49.794645135Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 803,
+    "eval_duration": 25238146000,
+    "load_duration": 1491927,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 14-year-old boy (Sentence 0). This falls within the required age range of 10 to 21 years.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note identifies the patient as a boy (Sentence 0), which satisfies the 'male or female' requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient has a diagnosis of scoliosis (Sentence 0) with a 45-degree curve (Sentence 8). Sentence 9 explicitly states the patient is a candidate for scoliosis surgery. While the note does not explicitly use the word 'idiopathic', the absence of other medical conditions (Sentence 1) and the context of adolescent scoliosis surgery strongly imply idiopathic etiology, meeting the criterion for surgery recommendation.\",\n    [0, 1, 8, 9],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient has a scoliotic curve measured at 45 degrees (Sentence 8) and is a candidate for surgery (Sentence 9), placing them in the operative range.\",\n    [8, 9],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion permits Spina bifida Occulta. The patient note states the patient has 'no other medical condition' (Sentence 1), implying the absence of Spina bifida Occulta. Since the criterion is a permission rather than a requirement, the absence of the condition does not disqualify the patient.\",\n    [1],\n    \"included\"\n  ],\n  \"5\": [\n    \"The criterion permits Spondylolisthesis and Spondylolysis if non-operative. The patient note states 'no other medical condition' (Sentence 1), implying the absence of these conditions. As with the previous criterion, the absence does not disqualify the patient.\",\n    [1],\n    \"included\"\n  ],\n  \"6\": [\n    \"This criterion applies to non-operative patients who elected not to proceed with surgery. The patient note states the patient is a candidate for surgery (Sentence 9) and implies they are proceeding (Sentence 10 mentions complying with the trial protocol, and the context of the trial includes surgical outcomes). The patient does not fit the 'non-operative' profile described here.\",\n    [9, 10],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"This criterion is for non-operative patients with a curve ≥ 40º who elected not to have surgery. The patient is a candidate for surgery (Sentence 9) and appears to be proceeding, not electing to remain non-operative. Therefore, this specific non-operative pathway is not applicable.\",\n    [8, 9],\n    \"not applicable\"\n  ],\n  \"8\": [\n    \"This is an optional criterion for skeletally mature patients. The patient is a 14-year-old boy (Sentence 0). The criterion requires boys to be > 16 years old to be considered skeletally mature by age alone. The note does not provide information on Risser score, shaving, or height change to confirm maturity. However, since the patient is already included via the primary operative criteria (Criteria 2 and 3), and this is an optional site-specific criterion for a different maturity profile, it is not strictly necessary for inclusion, but based on the age alone, the patient does not meet the 'Boys > 16 yrs' definition provided in the text without further evidence of maturity.\",\n    [0],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 1035,
+    "prompt_eval_duration": 736865000,
+    "total_duration": 26193238383
+  },
+  "request_id": "trec-202144__NCT01661959__inc"
+}

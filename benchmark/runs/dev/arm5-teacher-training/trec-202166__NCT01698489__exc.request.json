@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 16-year-old girl came to the clinic complaining of weight gain and abnormal menstrual cycles.\n1. Her BMI was 24, but she has gained 5 kg in the past few weeks.\n2. She gets tired more frequently and does not have energy to go dancing with her friends.\n3. Her lab results were remarkable for high TSH levels (15 mU/L) and low free T4 levels (0.18 ng/dl).\n4. Her anti-TPO levels were extremely high (136 IU/ml).\n5. She was diagnosed with Hashimoto disease.\n6. She does not smoke and she is not sexually active.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: The Very Large Database of Lipids (VLDL)\nTarget diseases: Lipid Disorders and Lipid Measurement\nInterventions: \nSummary: Closer examination of granular lipid data in a large population offers numerous opportunities to generate new knowledge, ranging from studies examining concordance between commonly used lipid parameters to phenotypic characterization of rare or extreme disorders of lipid metabolism, opening possibilities to better personalize future treatment of abnormal blood lipids.~STUDY POPULATION:~The Very Large Database of Lipids (VLDL) includes adults and children who were clinically referred for a Vertical Auto Profile (VAP). Patient samples originated predominantly from outpatient primary care clinics in the U.S. (85%), along with specialty clinics and inpatient settings.~LIPID MEASUREMENTS:~The VAP test (VAP Diagnostics Lab, Birmingham, Alabama, USA) directly measures cholesterol concentrations of low density lipoprotein, very low density lipoprotein, intermediate density lipoprotein, high density lipoprotein, their subfractions, and lipoprotein(a). Triglycerides in the database are directly measured using the Abbott ARCHITECT C-8000 system (Abbott Park, Illinois, USA). Lipid distributions in the database closely match those from the population-representative National Health and Nutrition Examination Survey (NHANES).~STUDY PROCEDURES:~This database was investigator-initiated. Only de-identified data reach the investigational site. The master database is housed at The Johns Hopkins Hospital in Baltimore, Maryland, and maintained by Drs. Jones and Martin. The current database (2nd harvest) includes 5,051,467 patients whose laboratory samples were collected from October 1, 2015 and June 30, 2019. Only electronic data, and not blood samples, are sent to Hopkins. The academic investigators have unrestricted access to study data, take responsibility for the accuracy of analyses, and have authority over manuscript preparation and submission.~VARIABLES:~The variables currently in the VLDL database are testing date, age, sex, fasting/nonfasting, and components of the VAP test. From these primary variables, many additional variables were derived for inclusion in the master database. Other analytes measured by validated assays in subsets of the VLDL database include apolipoprotein B (apoB), apolipoprotein A1 (apoAI), high-sensitivity C-reactive protein (hsCRP), homocysteine, uric acid, insulin, hemoglobin A1c, 25-hydroxy vitamin D, cystatin C, lipoprotein-associated phosphatase (Lp-PLA2), thyroid stimulating hormone (TSH), free T3 and T4, pro-brain natriuretic peptide (pBNP), direct bilirubin, creatine phosphokinase (CPK), creatinine and other components of the comprehensive metabolic panel, magnesium, and phosphate.\nExclusion criteria:\n \n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "a48b92a3527b12bb1ef43a2bcaa3e238932a537e28e73b9d1cfd5dc7749ebe7c",
+  "criterion_count": 0,
+  "kind": "exclusion",
+  "nct_id": "NCT01698489",
+  "patient_id": "trec-202166",
+  "request_id": "trec-202166__NCT01698489__exc"
+}

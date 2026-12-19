@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1004891,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7bfbd21fde81c2459bafe2c99850c3e3c7fc0b3a728d947ad71b85bc7ac5f0ee",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 10.454141506983433,
+    "started_utc": "2026-12-18T23:29:44Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:29:54.568897776Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 303,
+    "eval_duration": 9141245000,
+    "load_duration": 1004891,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires tachypnea > 25/min, PaO2 < 70 mmHg, or SpO2 < 93%. The patient note states the patient has 'baseline saturation high 80's to low 90's' on home oxygen (Sentence 5). Since the patient is admitted with 'worsening shortness of breath' (Sentence 0) and is on 5L oxygen, it is highly probable their current SpO2 is below 93% or they are tachypneic. The explicit mention of baseline saturation in the 80s-90s range provides direct evidence that the SpO2 < 93% condition is met.\",\n    [0, 5],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires a suspected diagnosis of CAP, PE, EACOPD, or AHF. The patient note explicitly lists 'Diastolic CHF' (Sentence 5), which corresponds to Acute Heart Failure (AHF), and 'COPD' (Sentence 0, 5) with 'worsening shortness of breath' (Sentence 0), suggesting an acute exacerbation (EACOPD). The patient is admitted for worsening symptoms, fitting the acute nature of the criteria.\",\n    [0, 5],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 449,
+    "prompt_eval_count": 1038,
+    "prompt_eval_duration": 683612000,
+    "total_duration": 9967495849
+  },
+  "request_id": "trec-202116__NCT01227317__inc"
+}

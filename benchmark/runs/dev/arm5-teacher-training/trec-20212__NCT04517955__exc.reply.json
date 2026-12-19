@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1555696,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ecb979fe4f744905e8e647c1284ab83fa9d2dda976d4065508c6e18a960bbf44",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 52.41774922699551,
+    "started_utc": "2026-12-18T21:53:56Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:54:48.387690679Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1108,
+    "eval_duration": 50347149000,
+    "load_duration": 1555696,
+    "message": {
+      "content": "{\n  \"0\": \"The patient note does not mention any hypersensitivity or contraindication to aspirin, heparin, clopidogrel, coumadin, nitinol, or contrast media. As no such condition is documented, we assume the patient does not have these contraindications.\", [], \"not excluded\"\n},\n  \"1\": \"The patient note does not provide any laboratory values for WBC or platelet counts, nor does it mention a history of bleeding diathesis or coagulopathy. In the absence of documented blood dyscrasias, we assume the patient does not meet this exclusion criterion.\", [], \"not excluded\"\n},\n  \"2\": \"The patient note describes heart failure symptoms and valve disease but does not mention ongoing sepsis or active endocarditis. Without evidence of infection, we assume the patient does not have these conditions.\", [], \"not excluded\"\n},\n  \"3\": \"The patient note does not mention any condition that would be considered a contraindication to extracorporeal assistance. No relevant information is present to suggest exclusion.\", [], \"not excluded\"\n},\n  \"4\": \"The patient note mentions 'moderate heterogeneous plaque with bilateral 1-39% ICA stenosis' (Sentence 7). The exclusion criterion requires 'symptomatic' carotid disease or successful treatment within six weeks. The note does not state the carotid disease is symptomatic (e.g., TIA, stroke symptoms attributed to carotids) nor does it mention recent treatment. Therefore, the patient does not meet the specific exclusion criteria of being symptomatic or recently treated.\", [7], \"not excluded\"\n},\n  \"5\": \"The patient has severe aortic stenosis and low EF (25%), but the note does not mention cardiogenic shock, vasopressor dependence, or mechanical hemodynamic support. The patient was sent home previously and presented for evaluation, suggesting they are not currently in shock requiring such support.\", [], \"not excluded\"\n},\n  \"6\": \"The patient note does not mention a recent cerebrovascular accident (CVA) or transient ischemic attack (TIA) within the last 6 months. We assume no recent event occurred.\", [], \"not excluded\"\n},\n  \"7\": \"The patient note does not mention any active gastrointestinal bleeding within the past 3 months. We assume this condition is not present.\", [], \"not excluded\"\n},\n  \"8\": \"Sentence 9 states the patient 'will provide informed consent', implying they do not refuse blood transfusions or other standard procedures. There is no mention of refusal.\", [9], \"not excluded\"\n},\n  \"9\": \"Sentence 9 states the patient 'will provide informed consent' and 'comply with the trial protocol'. This indicates the patient does not have severe dementia preventing consent or compliance.\", [9], \"not excluded\"\n},\n  \"10\": \"Sentence 8 states the cardiac cath showed 'no angiographically apparent flow-limiting coronary artery disease'. This implies the patient does not have multivessel coronary artery disease with a high Syntax score.\", [8], \"not excluded\"\n},\n  \"11\": \"The patient note lists comorbidities (HTN, hyperlipidemia, tobacco abuse) but does not mention any non-cardiac condition that would limit life expectancy to less than 24 months. We assume life expectancy is adequate.\", [], \"not excluded\"\n},\n  \"12\": \"Sentence 9 explicitly states the patient 'will comply with the trial protocol without any practical issues', indicating no medical, social, or psychological conditions precluding adherence.\", [9], \"not excluded\"\n},\n  \"13\": \"The patient note does not mention participation in any other investigational drug or device trials. We assume the patient is not currently participating in another trial.\", [], \"not excluded\"\n},\n  \"14\": \"The patient note does not mention an acute myocardial infarction within the last 30 days. We assume no recent MI occurred.\", [], \"not excluded\"\n},\n  \"15\": \"The patient is undergoing a preop workup for valvular replacement, but the note does not indicate an 'emergency surgery' is needed for any reason. The presentation seems to be for evaluation and planned intervention rather than an emergency.\", [], \"not excluded\"\n},\n  \"16\": \"The patient note mentions 'biatrial enlargement' and 'mild MR' but does not explicitly state the patient has atrial fibrillation, let alone uncontrolled atrial fibrillation. We assume the patient does not have this condition.\", [], \"not excluded\"\n},\n  \"17\": \"The criterion 'Anatomical' is incomplete in the provided text. However, the note describes the anatomy (bicuspid valve, dilated ascending aorta, etc.) in detail. Without a specific anatomical exclusion defined (e.g., specific aortic dimensions or valve morphology that precludes TAVI), and given the trial targets TAVI in intermediate risk patients, we cannot definitively exclude based on an incomplete criterion. Assuming the anatomy is suitable for the trial's target population as implied by the workup.\", [6], \"not excluded\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 389,
+    "prompt_eval_count": 1394,
+    "prompt_eval_duration": 1383830000,
+    "total_duration": 51982867074
+  },
+  "request_id": "trec-20212__NCT04517955__exc"
+}

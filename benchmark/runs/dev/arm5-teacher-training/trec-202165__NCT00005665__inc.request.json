@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 25-year-old man with type 1 diabetes confirmed with molecular analysis 7 years ago.\n1. He presents to the clinic with shortness of breath and fatigue during activities.\n2. He claims mild dyspnea after climbing 3 floors, no dyspnea at rest and no angina (New York Heart Association class 2).\n3. He is diagnosed with cardiomyopathy that will be treated with ACE inhibitors and Beta blockers.\n4. His takes 70/30 Insulin and vitamin D supplements.\n5. His past medical history is not significant for any other medical issues.\n6. His family history is positive for DM type 1 in his uncle and his grandfather.\n7. His lab study is as bellow:\nFBS: 100 mg/dl\nHbA1c: 6.5%\nCholesterol: 190 mg/dl\nTG: 140 mg/dl\nLDL: 125 mg/dl\nHDL: 40 mg/dl\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Ingested Interferon Alpha: Prolongation or Permanence of the Honeymoon Phase in Newly Diagnosed Type 1 Diabetes Mellitus\nTarget diseases: Diabetes Mellitus, Type 1\nInterventions: interferon alpha\nSummary: We hypothesize that ingested human recombinant interferon-alpha (hrIFN-a) will prolong the honeymoon period and enhance B cell survival in type 1 diabetes in a phase II randomized, placebo-controlled, double-blind clinical trial. We have demonstrated that ingested IFN-a prevents type 1 diabetes in the NOD mouse, prolongs the honeymoon period in newly diagnosed type 1 diabetics, and delays murine islet allograft rejection. The natural history of type 1 diabetes is unique for a phase frequently referred as the honeymoon, a period in which the insulin need becomes minimal and glycemic control improves. The B cell (the insulin producing cell) partially recovers. However, as with all honeymoons, they end and the patient becomes completely insulin-deficient. The general consensus of the international diabetes community is to test potential preventive therapies for type 1 diabetes in newly diagnosed patients. Prolongation of the honeymoon as the reversal of the disease is considered a positive result.~In this phase II randomized, double-blind, parallel-design clinical trial we will determine whether ingested (oral) human recombinant IFN-a will prolong the honeymoon period and increase counterregulatory anti-inflammatory cytokine(s).~We will determine the safety and efficacy of 30,000 units ingested hrIFN-a vs placebo in eighty patients with newly diagnosed type 1 diabetes in a phase II trial for one year. Primary outcome measures will be a 30% increase in C-peptide levels released after Sustacal stimulation at 3, 6, 9, and 12 months after entry. Secondary outcome will be decreasing titers of islet cell antibodies (ICA). If successful, a larger and longer phase III trial of prevention of type 1 diabetes in high risk patients will be undertaken. We will also determine if ingested hrIFN-a increases IL-4, IL-10 or IFN-a production in peripheral blood mononuclear cells (PMNC) from patients with recent onset type 1 diabetes.\nInclusion criteria:\n 0. Newly diagnosed type 1 diabetes (within one month of diagnosis).\n1. IDDM patients: Prepubescent, adolescent, or early adult patients.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "a46f04919172219b537b0c505e7de00d7f0f854998b494121d5c91c1df9c23cd",
+  "criterion_count": 2,
+  "kind": "inclusion",
+  "nct_id": "NCT00005665",
+  "patient_id": "trec-202165",
+  "request_id": "trec-202165__NCT00005665__inc"
+}

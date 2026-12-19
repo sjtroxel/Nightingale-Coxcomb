@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1158149,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "db76eb0d9a10bfd8e97d1693b5b7c387619906d0ce02d9b13d2183fe76de7d78",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 20.582356170983985,
+    "started_utc": "2026-12-18T22:10:35Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:10:55.956905852Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 608,
+    "eval_duration": 19210566000,
+    "load_duration": 1158149,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient has 'focal epilepsy with secondary generalization' (Sentence 1) and a history of seizures starting at age 13 (Sentence 2). Focal epilepsy is synonymous with partial epilepsy. The seizures were witnessed by family (Sentence 2) and documented in medical history. Therefore, the patient meets the criterion of having a history of documented or witnessed partial epilepsy.\",\n    [1, 2],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires an EEG within the preceding 5 years consistent with partial epilepsy. Sentence 8 states 'Full EEG reports are pending at the time of dictation.' While the patient has a diagnosis of focal epilepsy, the note does not confirm if an EEG was performed in the last 5 years or if the results are consistent with the diagnosis, as the reports are pending. There is no direct evidence of a qualifying EEG result in the note.\",\n    [8],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires at least 8 partial seizures during an 8-week baseline phase. The patient note mentions a seizure at age 13, a second two years later, and then 20 years without seizures (Sentences 2-5). The current presentation involved a seizure requiring Valium (Sentence 0), but there is no data regarding the frequency of seizures over a recent 8-week period. The patient has been seizure-free for 20 years prior to the recent event, making it highly unlikely they meet the 'at least 8 seizures in 8 weeks' requirement, but the specific recent frequency is not explicitly quantified in the note.\",\n    [0, 2, 3, 5],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"This criterion requires no seizure-free interval longer than 3 weeks during the baseline. The patient note explicitly states 'The patient went 20 years without another seizure' (Sentence 5). A 20-year seizure-free interval is significantly longer than 3 weeks. Therefore, the patient does not meet this criterion.\",\n    [5],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion requires 'good physical health'. The patient note lists a history of 'severe intellectual disability, CHF, epilepsy' (Sentence 0) and 'depression' (Sentence 9). Congestive Heart Failure (CHF) and severe intellectual disability are significant comorbidities that generally preclude a classification of 'good physical health' in the context of clinical trials, which often require stable, uncomplicated health. The presence of CHF specifically suggests the patient does not meet the 'good physical health' standard.\",\n    [0, 9],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 399,
+    "prompt_eval_count": 1005,
+    "prompt_eval_duration": 783659000,
+    "total_duration": 20180560252
+  },
+  "request_id": "trec-20219__NCT00236860__inc"
+}

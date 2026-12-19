@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1118490,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9fb77edf075eedc64143dd92fa8c4168e2326b02e97181ebe5091384914dff47",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 25.23088030499639,
+    "started_utc": "2026-12-19T01:39:37Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:40:02.042467084Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 761,
+    "eval_duration": 23443913000,
+    "load_duration": 1118490,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has Hashimoto's thyroiditis, an autoimmune condition, but there is no mention of any central nervous system disorder or condition specifically impacting cognitive functioning. The symptoms of fatigue and weight gain are attributed to thyroid dysfunction which is now controlled. No evidence suggests a CNS disorder.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention any history of head trauma or loss of consciousness. In the absence of such a significant medical history in the note, it is assumed the patient does not have this history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"There is no mention of epilepsy, dementia, or learning disability in the patient's history or current diagnosis. The note focuses on thyroid issues and family history of thyroid disease.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not indicate any history of psychotic-spectrum disorders or current major affective disorders. The patient's mood is not explicitly discussed, but no psychiatric diagnosis is listed.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"There is no information in the note regarding current or past substance abuse or dependence. Assuming the absence of mention implies the absence of the condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention daily tobacco or alcohol use. Without specific evidence of use, the patient is assumed not to meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient has not undergone whole brain irradiation or brain surgery. The note mentions thyroid-related issues and treatment, but no neurosurgical history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient has a diagnosis of Hashimoto's thyroiditis, which is an autoimmune disease, not cancer. There is no mention of a prior cancer diagnosis or chemotherapy treatment. The trial targets thyroid carcinoma, but the patient has benign thyroiditis.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient has Hashimoto's thyroiditis, which is an active autoimmune disorder (evidenced by high anti-TPO levels of 75 IU/ml and a diagnosis of Hashimoto's). Although her TSH and T4 are controlled, the autoimmune nature of the disease persists. This criterion excludes patients with active autoimmune disorders.\",\n    [4, 5, 9],\n    \"excluded\"\n  ],\n  \"9\": [\n    \"There is no mention of diabetes, insulin dependence, or related symptoms in the patient note.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention any history of asthma or uncontrolled allergic conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient is taking Levothyroxine, which is a thyroid hormone replacement, not an oral steroid. There is no mention of chronic oral steroid use.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient is taking Levothyroxine (thyroid hormone), not estrogen or progestin compounds. There is no mention of hormone therapy involving estrogens or progestins.\",\n    [7],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 487,
+    "prompt_eval_count": 1177,
+    "prompt_eval_duration": 1022998000,
+    "total_duration": 24692942781
+  },
+  "request_id": "trec-202130__NCT02665325__exc"
+}

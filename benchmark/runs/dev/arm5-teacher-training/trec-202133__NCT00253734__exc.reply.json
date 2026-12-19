@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1492407,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9a7d174dd673d87522bbc47201053cbc94c57f4239337d4aa770fe04b408767e",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 52.85645638400456,
+    "started_utc": "2026-12-18T23:57:12Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:58:05.202024556Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1563,
+    "eval_duration": 51164080000,
+    "load_duration": 1492407,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 42-year-old woman using barrier methods of contraception (Sentence 3), which implies she is not currently pregnant or breastfeeding. There is no mention of pregnancy or breastfeeding in the note.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note states it is her first time getting the vaccine this year (Sentence 2). The exclusion criterion refers to specific past seasons (2003-2006). While the note doesn't explicitly list every vaccine received in 2003-2006, the context of a 'healthy woman' with 'no underlying disease' and the specific mention of 'first time this year' suggests no recent history of the specific excluded vaccines. However, without a full vaccination history, we cannot be 100% certain she didn't receive a vaccine in 2005. But per the instruction to assume facts not mentioned are not true if medically important, and given the specific focus on 'this year', we assume she does not meet the exclusion.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note explicitly states she has no history of allergies to any food or drugs (Sentence 8). This covers eggs and other vaccine components.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note states she has no history of allergies (Sentence 8) and is otherwise healthy (Sentence 9). There is no mention of severe reactions to previous influenza vaccinations.\",\n    [8, 9],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is described as healthy with no underlying disease (Sentence 1) and no history of allergies (Sentence 8). There is no mention of Guillain-Barre Syndrome.\",\n    [1, 8],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient is described as healthy with no underlying disease (Sentence 1) and is not on any medications (Sentence 6). This implies no immunosuppression.\",\n    [1, 6],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient is not on any medications (Sentence 6), which includes oral, parenteral, or inhaled steroids.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient is not on any medications (Sentence 6), which excludes the use of immunosuppressive or cytotoxic drugs.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient is described as healthy with no underlying disease (Sentence 1) and no history of malignancy is mentioned. Her surgical history is only significant for tonsillectomy (Sentence 9).\",\n    [1, 9],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient is described as healthy (Sentence 0, 1, 9) with no underlying disease. There is no mention of chronic liver, renal, lung, heart, neurologic, or diabetes conditions.\",\n    [0, 1, 9],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient is not on any medications (Sentence 6) and is healthy. There is no mention of experimental vaccines or medications.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention participation in any medical procedure trials or use of experimental devices. She is described as healthy and not on medications.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention receipt of immunoglobulin or blood products. She is described as healthy with no recent medical interventions other than the planned flu shot.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient is coming for her flu shot (Sentence 0) and it is her first time getting the vaccine this year (Sentence 2). There is no mention of receiving other licensed vaccines within the preceding 4 weeks. The note implies she is healthy and not receiving other vaccines.\",\n    [0, 2],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note does not mention enrollment in any other clinical trials. She is coming for a flu shot and is otherwise healthy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient is healthy with no underlying disease (Sentence 1) and no history of bleeding disorders is mentioned. She is not on any medications (Sentence 6).\",\n    [1, 6],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient uses barrier methods of contraception (Sentence 3), which suggests she is not actively planning to become pregnant immediately, though 'planning' is subjective. However, the use of contraception is a strong indicator against immediate pregnancy planning in the context of trial eligibility unless stated otherwise. Without explicit statement of planning pregnancy, and given the use of contraception, we assume she is not excluded.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The patient is described as healthy (Sentence 0, 1, 9) and came for a flu shot. There is no mention of acute illness, fever, or moderate/severe illness.\",\n    [0, 1, 9],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient is described as healthy (Sentence 0, 1, 9). There is no mention of fever or febrile illness within the last 72 hours.\",\n    [0, 1, 9],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"The patient has no history of allergies (Sentence 8) and is not on any medications (Sentence 6). There is no mention of receiving allergy shots.\",\n    [6, 8],\n    \"not excluded\"\n  ],\n  \"20\": [\n    \"The patient is described as healthy (Sentence 0, 1, 9) with no conditions that would pose a health risk. She exercises regularly and has no underlying disease.\",\n    [0, 1, 7, 9],\n    \"not excluded\"\n  ],\n  \"21\": [\n    \"The patient is described as healthy (Sentence 0, 1, 9). There is no mention of active skin disease at the injection site.\",\n    [0, 1, 9],\n    \"not excluded\"\n  ],\n  \"22\": [\n    \"The patient is described as healthy (Sentence 0, 1, 9) and does not smoke (Sentence 5). There is no mention of drug or alcohol abuse.\",\n    [0, 1, 5, 9],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 442,
+    "prompt_eval_count": 1571,
+    "prompt_eval_duration": 1018180000,
+    "total_duration": 52328961990
+  },
+  "request_id": "trec-202133__NCT00253734__exc"
+}

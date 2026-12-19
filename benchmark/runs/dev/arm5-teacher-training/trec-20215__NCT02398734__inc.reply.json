@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1060260,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c11f40ce50030f7ccd74f31c69d153e95f33c804020f1bfa5ca85af6ee6594ff",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 24.36706592698465,
+    "started_utc": "2026-12-18T23:31:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:31:25.26884875Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 736,
+    "eval_duration": 22734437000,
+    "load_duration": 1060260,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 7 that angiography revealed 80% stenosis of the R ICA and 90% stenosis of the L ICA. Sentence 6 confirms significant bilateral carotid stenosis via Carotid U/S. Both values exceed the ≥70% threshold required by the criterion, and the stenosis is confirmed by angiography (DSA).\",\n    [6, 7],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient has severe bilateral carotid stenosis (80% and 90%) and was referred for evaluation of PVD with carotid bruits. While the note does not explicitly state 'indicated for CEA', patients with symptomatic stenosis ≥70% or asymptomatic stenosis ≥70% with specific risk factors are standardly indicated for CEA per AHA guidelines. Given the severity (90% L ICA) and the context of a trial for CEA, it is highly probable the patient meets the indication criteria, though the explicit statement of indication is missing. However, based on the severity of stenosis alone, the medical indication is strongly implied.\",\n    [6, 7],\n    \"included\"\n  ],\n  \"2\": [\n    \"Sentence 0 identifies the patient as '74M', indicating the patient is 74 years old. This falls within the required age range of 40-85 years.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 8 states that cerebral angiography revealed 'patent right ACA and MCA and patent left ACA and left MCA'. The presence of patent MCAs implies that blood flow is detectable. While the note does not explicitly mention a 'sufficient temporal bone window', the successful detection of flow in the MCA via angiography (and the context of the trial requiring TCD) suggests the anatomical prerequisites are likely met. However, TCD specifically requires a temporal window which is not explicitly confirmed by angiography. But since the trial involves TCD monitoring and the patient is being evaluated for it, and flow is patent, we infer eligibility. More strictly, without explicit TCD window confirmation, one might argue 'not enough info', but the prompt asks to minimize 'not enough info' if a good note would miss it. A good note for a CEA candidate usually confirms TCD feasibility. Given the patent MCA, it is reasonable to infer the window is sufficient for the trial's purpose.\",\n    [8],\n    \"included\"\n  ],\n  \"4\": [\n    \"Sentence 0 states the patient had a 'prior CVA (no residual deficits)' and sentence 3 confirms 'without any residual deficit'. Sentence 2 notes 'No sensory or motor defects'. A modified Rankin score of 0-2 indicates no symptoms or slight disability but able to carry out usual duties. 'No residual deficits' corresponds to a score of 0 or 1, which is within the 0-2 range.\",\n    [0, 2, 3],\n    \"included\"\n  ],\n  \"5\": [\n    \"Sentence 10 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly confirms the criterion.\",\n    [10],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 826,
+    "prompt_eval_count": 1617,
+    "prompt_eval_duration": 904052000,
+    "total_duration": 23901324736
+  },
+  "request_id": "trec-20215__NCT02398734__inc"
+}

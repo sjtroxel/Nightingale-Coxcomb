@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1079780,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d5675d235c33053f8b701b691b9c2e563532db4ea71836631d2647a7559b8284",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 38.146056536003016,
+    "started_utc": "2026-12-19T00:09:02Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:09:40.475751779Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1104,
+    "eval_duration": 36810582000,
+    "load_duration": 1079780,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with hypertension. The patient note states her BP is 100/60 (sentence 10), which is within normal range and not hypertensive. Therefore, the patient does not meet this exclusion criterion.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with ischemic heart disease. The patient note mentions 'nothing remarkable in her physical exam' (sentence 11) and does not list any history of heart disease. Assuming the absence of mention implies absence of condition, the patient does not meet this criterion.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with basilar migraine. The patient is diagnosed with 'migraine headache' (sentence 5) but there is no mention of basilar migraine or its specific signs (diplopia, ataxia, etc.). Assuming the absence of specific symptoms implies the condition is not present, the patient does not meet this criterion.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with diplopia. The patient note lists symptoms like nausea and photophobia (sentence 3) but does not mention diplopia. Assuming the absence of mention implies the symptom is not present, the patient does not meet this criterion.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with ataxia. The patient note does not mention ataxia. Assuming the absence of mention implies the symptom is not present, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with dysarthria. The patient note does not mention dysarthria. Assuming the absence of mention implies the symptom is not present, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients with dysphagia. The patient note does not mention dysphagia. Assuming the absence of mention implies the symptom is not present, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes patients with weakness. The patient note does not mention weakness. Assuming the absence of mention implies the symptom is not present, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The criterion excludes patients with sensory disorder. The patient note does not mention sensory disorders. Assuming the absence of mention implies the symptom is not present, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The criterion excludes patients with drowsiness. The patient note does not mention drowsiness. Assuming the absence of mention implies the symptom is not present, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The criterion excludes patients with peripheral vascular disease. The patient note does not mention this condition. Assuming the absence of mention implies the condition is not present, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The criterion excludes patients with sepsis. The patient note does not mention sepsis. Assuming the absence of mention implies the condition is not present, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The criterion excludes patients aged more than 40 or less than 15. The patient is 15 years old (sentence 0). The criterion specifies 'less than 15', so a 15-year-old is not excluded by this specific phrasing.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The criterion excludes pregnant patients. The patient is a 15-year-old girl (sentence 0) and the note mentions menstrual periods (sentence 4), but there is no mention of pregnancy. Assuming the absence of mention implies she is not pregnant, the patient does not meet this criterion.\",\n    [0, 4],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The criterion excludes patients who used triptans and ergot derivatives in the past 24 hours. The patient is 'under treatment' (sentence 5) but the specific medication and timing are not mentioned. However, in clinical trial screening, if recent use of excluded medications is not documented, it is often assumed the patient is not currently using them or has washed out, unless stated otherwise. Given the instruction to minimize 'not enough information' and assume facts not mentioned are not true, we assume she has not used them in the past 24 hours.\",\n    [5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 484,
+    "prompt_eval_count": 964,
+    "prompt_eval_duration": 613908000,
+    "total_duration": 37657784000
+  },
+  "request_id": "trec-202135__NCT00733382__exc"
+}

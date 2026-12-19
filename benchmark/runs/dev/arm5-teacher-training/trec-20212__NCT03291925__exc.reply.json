@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1103890,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "655e849335b3ea763bf683c246451f3e5c5e35ded3a0acbe7e98f2433141fb60",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 24.518965697003296,
+    "started_utc": "2026-12-19T01:49:28Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:49:52.359569834Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 719,
+    "eval_duration": 23012341000,
+    "load_duration": 1103890,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention any renal function tests, GFR, or creatinine levels. Since renal dysfunction is a specific medical condition that would typically be documented in a preoperative workup if present, and no such mention exists, we assume the patient does not have severe renal dysfunction.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states in sentence 2 that the Ejection Fraction (EF) was 25%. The exclusion criterion is LVEF ≤ 30%. Since 25% is less than or equal to 30%, the patient meets this exclusion criterion.\",\n    [2],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"The patient note mentions in sentence 8 that the patient underwent a cardiac catheterization during the current admission to evaluate pulmonary artery pressures. However, the exact date of this procedure relative to the potential randomization date is not specified. While it occurred during the current admission, we cannot definitively confirm if it falls within the '≤ 6 months' window without knowing the randomization date or the specific date of the cath relative to the trial start. However, given the context of 'preop workup' for a procedure (TAVI) which is the subject of the trial, the cath was likely very recent. But strictly speaking, the note lacks the specific timeline required to confirm the '≤ 6 months' condition relative to randomization. Yet, in clinical trial screening, a cath performed as part of the immediate workup for the procedure being studied is typically considered 'recent'. However, to be precise based *only* on the text: the text says 'During this admission... underwent a cardiac cath'. If randomization happens now or soon, this is < 6 months. If the trial requires randomization *before* the cath, this might be different. Assuming the standard flow where workup precedes randomization, this cath is recent. But without explicit dates, it is borderline. Let's look closer: The note says 'During this admission...'. The trial is about comparing CT vs Angio *prior* to TAVI. If the patient already had an angio (cath) as part of the workup, they might be excluded if it was recent. Sentence 8 confirms a cath was done. Is it ≤ 6 months? Yes, it was during the current admission. Therefore, it is recent.\",\n    [8],\n    \"excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any history of Percutaneous Coronary Intervention (PCI). Sentence 8 states there was 'no angiographically apparent flow-limiting coronary artery disease', which implies no need for PCI, and no prior PCI is mentioned. We assume no recent PCI.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note describes symptoms of heart failure (SOB, edema) and severe aortic stenosis. Sentence 8 explicitly states 'no angiographically apparent flow-limiting coronary artery disease'. There is no mention of new or worsening angina, positive biomarkers, or ECG changes indicative of acute coronary syndrome. The symptoms are attributed to the valvular disease and heart failure, not ACS.\",\n    [8],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 1216,
+    "prompt_eval_duration": 845415000,
+    "total_duration": 24078241674
+  },
+  "request_id": "trec-20212__NCT03291925__exc"
+}

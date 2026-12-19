@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1360857,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8adde52265e0d0774cba3674462eda300fa61481b95c67c26c2311203c432ce5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 77.17401137200068,
+    "started_utc": "2026-12-19T01:27:21Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:28:38.440626682Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1630,
+    "eval_duration": 74535229000,
+    "load_duration": 1360857,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 25-year-old female (Sentence 0), which meets the age requirement of ≥ 18 years. The note describes an acute illness requiring hospitalization (implied by the severity of symptoms and the context of a clinical trial for hospitalized patients), satisfying the 'hospitalized' premise.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient presents with fever, chills, flank pain, and costovertebral angle tenderness (Sentences 0, 2, 4), which are classic signs of pyelonephritis. The urine culture confirms a Gram-negative infection (Sentence 6). This satisfies the criterion for a clinical diagnosis of complicated UTI or acute pyelonephritis.\",\n    [0, 2, 4, 6],\n    \"included\"\n  ],\n  \"2\": [\n    \"This criterion requires a history of specific complicating factors (catheter, retention, obstruction, azotemia, or pyelonephritis with normal anatomy). The patient has pyelonephritis (Sentence 2, 4) and the note explicitly states she has 'no history of recurrent UTI... or any other underlying disease' (Sentence 5), implying normal urinary tract anatomy. Therefore, she meets the 'Pyelonephritis and normal urinary tract anatomy' sub-condition.\",\n    [2, 4, 5],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient note explicitly states she has 'no history of recurrent UTI... or any other underlying disease' (Sentence 5) and does not mention an indwelling catheter or recent instrumentation. In the absence of evidence for these specific complications, and given the explicit denial of underlying disease, this criterion is not met.\",\n    [5],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The patient is female and the note mentions no history of benign prostatic hypertrophy or urinary retention (Sentence 5). This specific cause of retention is not applicable to her gender and condition.\",\n    [5],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"There is no mention of neurogenic bladder or measurement of residual urine volume in the patient note. The note states no underlying disease (Sentence 5). Without evidence of neurogenic bladder or measured retention, this criterion is not met.\",\n    [5],\n    \"not included\"\n  ],\n  \"6\": [\n    \"The patient note does not mention obstructive uropathy. It explicitly states 'no... underlying disease' (Sentence 5). Without evidence of obstruction, this criterion is not met.\",\n    [5],\n    \"not included\"\n  ],\n  \"7\": [\n    \"The patient note does not provide BUN or creatinine values to assess for azotemia. However, the patient meets the alternative condition: 'Pyelonephritis and normal urinary tract anatomy' (inferred from Sentence 5 and clinical presentation in Sentences 2, 4). Since the criterion is an 'OR' condition and the pyelonephritis part is met, the patient is included.\",\n    [2, 4, 5],\n    \"included\"\n  ],\n  \"8\": [\n    \"The criterion requires at least 2 signs/symptoms from the list. The patient has: 1) Chills/fever (Sentence 0, 3), 2) Flank pain (Sentence 2), 3) Nausea/vomiting (Sentence 0), 4) Dysuria/frequency/urgency (Sentence 1), and 5) CVA tenderness (Sentence 4). She meets at least 2.\",\n    [0, 1, 2, 3, 4],\n    \"included\"\n  ],\n  \"9\": [\n    \"The patient has chills (Sentence 0) and a temperature of 39.7ºC (Sentence 3), which is ≥ 38 degrees Celsius. This meets the criterion.\",\n    [0, 3],\n    \"included\"\n  ],\n  \"10\": [\n    \"The patient reports severe pain in the flank (Sentence 2), which corresponds to the 'Flank pain (pyelonephritis)' option.\",\n    [2],\n    \"included\"\n  ],\n  \"11\": [\n    \"The patient developed nausea and vomiting (Sentence 0). This meets the criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"12\": [\n    \"The patient complains of dysuria, urgency, and frequency (Sentence 1). This meets the criterion.\",\n    [1],\n    \"included\"\n  ],\n  \"13\": [\n    \"Physical examination reveals tenderness on palpation of both costovertebral angles (Sentence 4). This meets the criterion.\",\n    [4],\n    \"included\"\n  ],\n  \"14\": [\n    \"The criterion requires urinalysis evidence of pyuria. The note states the urine culture showed 'leukocytes' (Sentence 6). While 'leukocytes' in a culture report usually implies pyuria, the specific quantitative or dipstick criteria (Sentences 15, 16) are not explicitly detailed. However, the presence of leukocytes and leukocyte casts (Sentence 6) is strong evidence of pyuria. We will assume this satisfies the general requirement of pyuria evidence, though specific counts are missing.\",\n    [6],\n    \"included\"\n  ],\n  \"15\": [\n    \"The patient note does not mention a dipstick analysis result for leukocyte esterase. It only mentions urine culture findings (Sentence 6). Without explicit mention of the dipstick, we cannot confirm this specific sub-criterion, but the patient may meet the alternative in Sentence 16.\",\n    [],\n    \"not enough information\"\n  ],\n  \"16\": [\n    \"The patient note mentions 'leukocytes' in the urine culture (Sentence 6) but does not provide a specific count (e.g., ≥ 10 WBCs/μL or per high power field). While leukocyte casts suggest significant inflammation, the specific quantitative threshold required by this criterion is not explicitly stated in the text.\",\n    [6],\n    \"not enough information\"\n  ],\n  \"17\": [\n    \"The urine culture showed Gram-negative rod-shaped bacterial cells (Sentence 6). However, the note does not provide the colony forming unit (CFU) count (required to be ≥10^5) nor does it state the susceptibility to imipenem. Without the CFU count and susceptibility data, we cannot confirm this criterion is met.\",\n    [6],\n    \"not enough information\"\n  ],\n  \"18\": [\n    \"The patient note states she has 'no history of recurrent UTI' (Sentence 5) and does not mention any prior antibiotic treatment that failed. This criterion applies to patients who failed previous empiric treatment, which is not the case here.\",\n    [5],\n    \"not included\"\n  ],\n  \"19\": [\n    \"The patient note does not mention that the subject is receiving antibiotic prophylaxis. It describes an acute onset of symptoms without prior prophylaxis context. Therefore, this criterion is not met.\",\n    [],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1385,
+    "prompt_eval_duration": 1658825000,
+    "total_duration": 76578083967
+  },
+  "request_id": "trec-202151__NCT02321800__inc"
+}

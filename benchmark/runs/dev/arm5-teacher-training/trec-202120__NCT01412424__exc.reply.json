@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 984601,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "54e5ef79149416dead828c689d5fd9873a253604602f359e048eee210f09b7ba",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 23.074388816021383,
+    "started_utc": "2026-12-18T22:27:07Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:27:30.682950553Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 665,
+    "eval_duration": 20276062000,
+    "load_duration": 984601,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is on stable doses of octreotide LAR (a somatostatin analog). Octreotide LAR is typically administered monthly (every 4 weeks). The criterion excludes patients receiving injections less frequently than once a month (i.e., longer than every 4 weeks). Since the patient is on a standard monthly regimen, she does not meet the exclusion condition of receiving it less frequently.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention any history of gallstones or symptomatic cholelithiasis. In the absence of such a medically significant diagnosis in the note, it is assumed the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any history of pituitary radiotherapy. Assuming the absence of this specific treatment history as it is not documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any recent pituitary surgery. Assuming the patient has not undergone surgery within the prior 6 months as no such event is recorded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The note explicitly states in sentence 13 that the patient will comply with the trial protocol without any practical issues, indicating no condition jeopardizing participation.\",\n    [13],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any clinically significant gastrointestinal, renal, or hepatic disease. Assuming the absence of these conditions as they are not documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention bariatric surgery or any conditions affecting gastric acidity or emptying. Assuming the absence of these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention the use of proton pump inhibitors (PPIs) or H2-antagonists. Assuming the patient is not currently using these medications.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient is a 35-year-old woman. The note mentions she is married with 2 children and uses an IUD for contraception. There is no mention of pregnancy or lactation. Given the contraceptive use and lack of pregnancy symptoms, she is not excluded.\",\n    [0, 11, 12],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention current or recent therapy with pegvisomant. Assuming the patient has not received this therapy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention current or recent therapy with cabergoline. Assuming the patient has not received this therapy.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 1095,
+    "prompt_eval_duration": 804037000,
+    "total_duration": 21595813364
+  },
+  "request_id": "trec-202120__NCT01412424__exc"
+}

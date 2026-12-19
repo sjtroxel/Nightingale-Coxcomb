@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1458767,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "78b0f88095b24b480f8d4120ca834a34da3d74294025563f32ffac6823199088",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 15.40829270100221,
+    "started_utc": "2026-12-18T23:17:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:17:28.267892348Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 376,
+    "eval_duration": 13494114000,
+    "load_duration": 1458767,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with unclear consciousness. The patient note describes a 34-year-old woman who is a high-school teacher, married, and able to provide informed consent (Sentence 12). There is no mention of altered mental status, coma, or confusion. Since the patient is functioning normally and providing consent, we can infer she has clear consciousness.\",\n    [\n      4,\n      5,\n      12\n    ],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with unstable vital signs or neurologic signs. The patient's BP is 130/80 (Sentence 10), which is stable. However, the Heart Rate is listed as 195/min (Sentence 10), which is extremely high and indicates unstable vital signs (tachycardia). Additionally, the patient has difficulty with movement and cannot complete a step test (Sentence 7, 8), which could suggest neurologic issues, though the primary disqualifier here is the unstable heart rate.\",\n    [\n      7,\n      8,\n      10\n    ],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with unstable medical conditions. The patient has obesity, sleep apnea, and PCO, but these appear to be chronic conditions. The note does not mention any acute instability, recent hospitalizations for acute issues, or uncontrolled medical crises. The patient is considering surgery and is able to consent, suggesting her conditions are currently stable enough for evaluation.\",\n    [\n      0,\n      3,\n      12\n    ],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 453,
+    "prompt_eval_count": 1124,
+    "prompt_eval_duration": 708480000,
+    "total_duration": 14397242234
+  },
+  "request_id": "trec-202171__NCT01699139__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1009831,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "fd61251b2c199145feae6eb7edb099e385966d291771f111d98506da391d8ac0",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 62.296906507981475,
+    "started_utc": "2026-12-19T01:20:42Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:21:44.756942015Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1877,
+    "eval_duration": 60347557000,
+    "load_duration": 1009831,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states attacks occur '2 times or more per week' (Sentence 1). Assuming the minimum of 2 times per week, this equals approximately 8-9 attacks per month, which exceeds the exclusion threshold of 6 attacks/month. Therefore, the patient meets the exclusion criterion.\",\n    [1],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The patient has migraine attacks 2+ times per week (Sentence 1), totaling roughly 8-9 days/month. This is below the threshold of 15 days/month for non-migraine headache frequency. Additionally, the diagnosis is explicitly migraine (Sentence 5), not non-migraine headache. Thus, the patient does not meet this exclusion criterion.\",\n    [1, 5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is diagnosed with 'migraine headache' (Sentence 5) with symptoms of pulsating pain, nausea, and photophobia (Sentences 2, 3). There is no mention of specific variants like basilar migraine, aura without headache, or hemiplegic migraine. In the absence of evidence for these specific variants, we assume the patient does not have them.\",\n    [2, 3, 5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient is a 15-year-old female (Sentence 0), likely of childbearing potential. However, the note does not mention a urine pregnancy test result or contraception usage. While Sentence 12 states she will comply with the protocol, it does not explicitly confirm the specific medical requirements of a negative pregnancy test and active contraception use at Visit 0. However, given the instruction to assume facts not mentioned are not true if they are medically important and the note implies compliance, we might lean towards not excluded, but strictly speaking, the specific evidence of the test and contraception is missing. Re-evaluating based on 'not enough information' vs 'assume not true': The note says she 'will comply' (Sentence 12), which implies she will meet the requirements. However, the criterion requires a negative test *at* Visit 0. Since the note is a history/summary before the visit, the test hasn't happened yet. But usually, in these tasks, if a patient is described as compliant and no contraindication is listed, we assume eligibility. Let's look closer: The criterion is an exclusion if she *has* a negative test AND uses contraception. Wait, the phrasing 'If female... has a negative... and uses...'. This is actually an inclusion requirement phrased as an exclusion condition (i.e., you are excluded if you DON'T have a negative test or DON'T use contraception). The note says she 'will comply' (Sentence 12). This suggests she will meet the criteria. However, without explicit confirmation of the test result or contraception method, it is technically 'not enough information' to definitively say she is not excluded based *only* on the text provided, but the 'compliance' statement is strong evidence. Let's assume the 'compliance' covers the protocol requirements. Thus, not excluded.\",\n    [0, 12],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is a 15-year-old girl (Sentence 0). There is no mention of pregnancy or lactation. We assume she is not pregnant or lactating as no such condition is reported.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note describes a history of migraines and lifestyle factors but does not mention any history of epilepsy or psychiatric conditions. We assume these conditions are absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient is under treatment for migraine (Sentence 5), but there is no mention of acupuncture treatment. We assume she is not receiving acupuncture.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient's blood pressure is 100/60 (Sentence 10), and the physical exam is unremarkable (Sentence 11). There is no mention of cardiovascular disease, angina, or myocardial infarction. We assume she does not suffer from these conditions.\",\n    [10, 11],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"There is no mention of stroke, transient ischemic attacks, or other cerebrovascular pathology in the patient's history or physical exam (Sentence 11). We assume this criterion is not met.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention any history of allergic reactions to naproxen, aspirin, or other NSAIDs, nor does it mention asthma, rhinitis, nasal polyps, or urticaria induced by these drugs. We assume no such history exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The physical exam is unremarkable (Sentence 11) and there is no mention of renal or hepatic failure. We assume the patient does not have these diagnoses.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient is 15 years old (Sentence 0), female, with a BMI of 21 (Sentence 10) and BP of 100/60 (Sentence 10). She is not post-menopausal, not over 40, not obese, and has no mentioned history of diabetes, smoking, hypercholesterolemia, or family history of cardiovascular disease. She does not meet the significant cardiovascular risk factors listed.\",\n    [0, 10],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient is under treatment (Sentence 5), but the note does not specify if she has stopped or changed the dosage of preventive treatment in the last 2 weeks. However, the note states she 'will comply with the trial protocol' (Sentence 12), which typically implies adherence to washout periods if required. Without specific evidence of a recent change, and given the compliance statement, we assume she has not violated this criterion.\",\n    [5, 12],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The note does not list any specific medications the patient is currently taking other than general 'treatment' for migraine. There is no mention of prohibited medicines. We assume she is not using prohibited medicines.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient is a high-school student (Sentence 6) and writes stories (Sentence 8), suggesting cognitive ability. Sentence 12 explicitly states she 'will comply with the trial protocol without any practical issues,' which implies she can understand and report symptoms. Thus, she is not excluded.\",\n    [6, 8, 12],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"There is no mention of drug abuse (opioids, alcohol, etc.) or abuse of migraine drugs in the patient's history. We assume this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"There is no mention of hypersensitivity, intolerance, or contraindication to naratriptan or naproxen. We assume the patient can tolerate these drugs.\",\n    [],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"There is no mention of hypersensitivity or contraindication to sulfonamides. We assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"There is no mention of a history of malignancy in the patient note. We assume she has no history of cancer.\",\n    [],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"There is no mention of participation in other clinical protocols in the last year. We assume she has not participated recently.\",\n    [],\n    \"not excluded\"\n  ],\n  \"20\": [\n    \"The physical exam is unremarkable (Sentence 11), and there are no mentioned laboratory abnormalities or diseases that would endanger the patient. The patient is compliant (Sentence 12). We assume no such findings exist.\",\n    [11, 12],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 478,
+    "prompt_eval_count": 1625,
+    "prompt_eval_duration": 1158751000,
+    "total_duration": 61754364277
+  },
+  "request_id": "trec-202135__NCT01390324__exc"
+}

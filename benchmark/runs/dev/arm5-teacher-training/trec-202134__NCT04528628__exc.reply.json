@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1542386,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8622638160a0942ab00d566cfccb3e3a71c919d28fe7e8f7f6af0e247382ce63",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 29.88643287899322,
+    "started_utc": "2026-12-18T23:53:16Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:53:46.239126607Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 787,
+    "eval_duration": 27023267000,
+    "load_duration": 1542386,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions 'digestive issues' (sentence 9) but does not specify if they are 'serious and active physical diseases' or if there are 'abnormal indicators > 2 times the normal value'. The note explicitly states her drug history is only positive for Vit D3 (sentence 13), which is unlikely to have a pharmacological conflict with SSRIs/SNRIs. Since the note does not mention serious physical diseases or abnormal lab values, and typically such significant findings would be documented if present, we assume the criterion is not met.\",\n    [9, 13],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes symptoms of depression (sadness, loss of interest, etc.) but contains no mention of past mania or hypomania episodes. Sentence 14 states family history is negative for psychologic problems, but does not explicitly rule out the patient's personal history. However, in the absence of any mention of manic symptoms or bipolar disorder in the clinical history, it is reasonable to assume the patient has not had such episodes.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is a 47-year-old woman (sentence 0) and is explicitly stated to be 'menopausal' (sentence 11). Menopause typically indicates the cessation of menstruation and fertility, making pregnancy highly unlikely. There is no mention of her planning to be pregnant or breastfeeding. Therefore, she does not meet the exclusion criteria for pregnancy or breastfeeding.\",\n    [0, 11],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient's HAM-D score is 20 (sentence 15). The exclusion criterion requires the 3rd item of HAMD-24 (suicidality) to be scored ≥3. The note provides the total score but does not provide the breakdown of individual item scores. While a total score of 20 indicates moderate depression, it does not confirm or deny the specific suicidality item score. However, the note does not mention any suicidal ideation or attempts, and sentence 16 states she will comply without practical issues. Without explicit mention of high suicide risk or a specific item score, and assuming a 'good patient note' would flag high suicide risk, we infer she is not at high risk.\",\n    [15, 16],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note details her current symptoms and history but does not mention any history of Electroconvulsive Therapy (ECT), Modified ECT (MECT), or repetitive Transcranial Magnetic Stimulation (rTMS) in the past 6 months. Sentence 13 mentions her drug history is only Vit D3, and sentence 14 mentions negative family history. The absence of any mention of these specific procedures suggests she has not undergone them recently.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The note states 'nothing remarkable in her past medical history' (sentence 13) and 'family history is negative for any psychologic problems' (sentence 14). It explicitly states she is not using drugs (sentence 5) and does not smoke. There is no mention of dependence on psychoactive substances, organic mental disorders, personality disorders, mental retardation, neurodegenerative diseases, brain trauma, or cerebrovascular diseases. Based on the explicit negative statements and lack of contrary evidence, she does not meet this exclusion criterion.\",\n    [5, 13, 14],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 482,
+    "prompt_eval_count": 1640,
+    "prompt_eval_duration": 1049665999,
+    "total_duration": 28343055275
+  },
+  "request_id": "trec-202134__NCT04528628__exc"
+}

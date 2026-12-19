@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patients is a 25-year-old G1 P1 pregnant woman who is 24W3D gestational old who developed a sudden unset of fever and chills, accompany with nausea and vomiting.\n1. She also complains of dysuria, urgency and frequency.\n2. She also reports some severe pain in the flank.\n3. Her vital signs are: T = 39.7ºC, P = 117, R = 20, and BP = 113/74 mm Hg.\n4. Physical examination reveals tenderness on palpation of both costovertebral angles.\n5. She has no history of recurrent UTI prior to her pregnancy or any other underlying disease.\n6. The urine culture showed Gram-negative rod-shaped bacterial cells, leukocytes, and leukocyte casts.\n7. The blood culture is negative.\n8. A CBC shows Hb 12.9 g/dL, Hct 39%, MCV 76 fL, WBC count 14,120/µL.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Supporting the Improvement and Management of Prescribing for Urinary Tract Infections (SIMPle)\nTarget diseases: Uncomplicated Urinary Tract Infection\nInterventions: Improving GP antibiotics prescribing behaviour\nSummary: Background The over use of antimicrobials is recognised as the main selective pressure driving the emergence and spread of antimicrobial resistance in human bacterial pathogens. Urinary Tract Infections (UTIs) are one of the most common infections presented in primary care and empirical antimicrobial treatment is currently recommended. Previous research has identified that a substantial proportion of Irish GPs prescribe antimicrobials for UTI that are not in accordance with the Guidelines for Antimicrobial Prescribing in Primary Care in Ireland.~Aim To design, implement and evaluate the effectiveness of a complex intervention on GP antimicrobial prescribing and adult (18 years of age and over) patients' antimicrobial consumption when presenting with a suspected UTI.~Methods The SIMPLE study is a randomised three armed intervention with practice level randomisation. Adult patients presenting with suspected UTI in primary care will be included in the study.~The intervention integrates components for both GPs and patients. For GPs the intervention includes interactive workshops, audit and feedback reports and automated electronic prompts summarising recommended first line antimicrobial treatment and, for one intervention arm, a recommendation to consider delayed antimicrobial prescribing. For patients multimedia applications and information leaflets are included. A minimum of 920 patients will be recruited through 30 practices. The primary outcome is change in prescribing of first line antimicrobials in accordance with the Guidelines for Antimicrobial Prescribing in Primary Care in Ireland. The intervention will take place over 15 months. Data will be collected through a remote electronic anonymised data extraction system (iPCRN), a text messaging system and through GP and patient interviews and surveys. The intervention will be strengthened by the implementation of a social marketing framework and an economic evaluation.\nInclusion criteria:\n 0. All adult patients presenting with a suspected urinary tract infection to their general practitioner (GP)\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "17df87529d236480f954758100c1d0fcee1be2966b68ed48ca93a4817c8d6071",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT01913860",
+  "patient_id": "trec-202151",
+  "request_id": "trec-202151__NCT01913860__inc"
+}

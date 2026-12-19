@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 79 yo F with multifactorial chronic hypoxemia and dyspnea thought due to diastolic CHF, pulmonary hypertension thought secondary to a chronic ASD and COPD on 5L home oxygen admitted with complaints of worsening shortness of breath.\n1. Cardiology consult recommended a right heart cath for evaluation of response to sildenafil but the patient refused.\n2. Pulmonary consult recommended an empiric, compassionate sildenafil trial due to severe dyspneic symptomology preventing outpatient living, and the patient tolerated an inpatient trial without hypotension.\n3. Patient to f/u with pulmonology to start sildenifil chronically as outpatient as prior authorization is obtained.\n4. Past Medical History:\n- Atrial septal defect repair [**6-17**] complicated by sinus arrest with PPM placement.\n5. - Diastolic CHF, estimated dry weight of 94kg\n- Pulm HTN (RSVP 75 in [**11-24**]) thought secondary to longstanding ASD\n- COPD on home O2 (5L NC) with baseline saturation high 80's to low 90's on this therapy.\n6. - OSA, not CPAP compliant\n- Mild mitral regurgitation\n- Microcytic anemia\n- Hypothyroidism\n- S/p APPY, s/p CCY ('[**33**])\n- Gallstone pancreatitis s/p ERCP, sphincterotomy\n- Elevated alk phos secondary to amiodarone\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Sildenafil in US Heart Failure Patients (SilHF-US)\nTarget diseases: Heart Failure, Pulmonary Hypertension\nInterventions: Sildenafil, Placebo oral capsule\nSummary: This protocol describes a 2-arm randomized controlled pilot study assessing the tolerance, safety and efficacy of sildenafil compared to control. The hypothesis is that sildenafil will be well tolerated and efficacious in patients with chronic heart failure (NYHA class II and III) with evidence of systolic dysfunction (EF ≤40 %) and secondary pulmonary hypertension (SPAP >40mmHg).~Patients that satisfy the inclusion criteria will be randomized to sildenafil (40mg x 3) or placebo therapy for 6 months in a 2:1 blinded fashion. The placebo group will be compared to the active therapy group and analyzed for differences in the main study end-points Patient Global Assessment and 6-Minute Walk Test.~The study will also assess safety, tolerability, symptoms and quality of life.\nInclusion criteria:\n 0. Men and women\n1. 18 - 80 years of age.\n2. Outpatients with chronic HF. NYHA class II-III on optimal treatment in sinus rhythm or atrial fibrillation\n3. LVEF ≤ 40% measured during the past 12 months\n4. SPAP ≥ 40mmHg using echocardiography\n5. 6MWTD < 475 meters\n6. NT-pro BNP ≥ 400 pg/ml or BNP ≥100 pg/ml, measured during the past 12 months\n7. Receiving optimal therapy, including diuretic, ACE-inhibitor, ARB, beta-blocker and aldosterone antagonist. Doses of all medication should be unchanged during the last 30 days before inclusion.\n8. ICDs and CRTs (CRT-P, CRT-D) are permitted. Implantation should have been performed at > 3 months before inclusion to the trial.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "15a5c48c8ba738278e2930bb0c06a91fa8918d99c1ad706c51b435d002c95389",
+  "criterion_count": 9,
+  "kind": "inclusion",
+  "nct_id": "NCT03460470",
+  "patient_id": "trec-202116",
+  "request_id": "trec-202116__NCT03460470__inc"
+}

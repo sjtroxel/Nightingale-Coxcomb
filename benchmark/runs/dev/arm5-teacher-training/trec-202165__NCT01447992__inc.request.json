@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 25-year-old man with type 1 diabetes confirmed with molecular analysis 7 years ago.\n1. He presents to the clinic with shortness of breath and fatigue during activities.\n2. He claims mild dyspnea after climbing 3 floors, no dyspnea at rest and no angina (New York Heart Association class 2).\n3. He is diagnosed with cardiomyopathy that will be treated with ACE inhibitors and Beta blockers.\n4. His takes 70/30 Insulin and vitamin D supplements.\n5. His past medical history is not significant for any other medical issues.\n6. His family history is positive for DM type 1 in his uncle and his grandfather.\n7. His lab study is as bellow:\nFBS: 100 mg/dl\nHbA1c: 6.5%\nCholesterol: 190 mg/dl\nTG: 140 mg/dl\nLDL: 125 mg/dl\nHDL: 40 mg/dl\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Feasibility Study of a Portable Artificial Pancreas System in Type 1 Diabetes Mellitus (T1DM) - Padova\nTarget diseases: Type 1 Diabetes Mellitus\nInterventions: Portable artificial pancreas system with Control-To-Range\nSummary: A single arm, single treatment study is proposed to assess the feasibility of a portable artificial pancreas system outside of a hospital based clinical research center.~Adult T1DM patients will use a newly developed platform in conjunction with a subcutaneous insulin infusion pump and a continuous glucose monitor for 18 hours is quasi free conditions (hotel).\nInclusion criteria:\n 0. Patient must be aged between 21 (inclusive) and 65 years old. The age of 21 has been chosen because this trial is supported by a US Foundation.\n1. Patient must have been clinically diagnosed with Type 1 diabetes mellitus. For an individual to be enrolled at least one criterion from each list must be met:\n2. Criteria for documented hyperglycemia (at least 1 must be met):\n3. Fasting glucose ≥126 mg/dL - confirmed\n4. Two-hour Oral Glucose Tolerance Test (OGTT) glucose ≥200 mg/dL - confirmed\n5. HbA1c ≥6.5% documented - confirmed\n6. Random glucose ≥200 mg/dL with symptoms\n7. No data at diagnosis is available but the participant has a convincing history of hyperglycemia consistent with diabetes\n8. Criteria for requiring insulin at diagnosis (1 must be met):\n9. Participant required insulin at diagnosis and continually thereafter\n10. Participant did not start insulin at diagnosis but upon investigator review likely needed insulin (significant hyperglycemia that did not respond to oral agents) and did require insulin eventually and used continually\n11. Participant did not start insulin at diagnosis but continued to be hyperglycemic, had positive islet cell antibodies - consistent with latent autoimmune diabetes in adults (LADA) and did require insulin eventually and used continually\n12. Use of an insulin pump to treat his/her diabetes for at least 1 year\n13. Actively using a carbohydrate (CHO) / insulin ratio for insulin bolus adjustments in order to keep blood glucose in a predefined range\n14. Patient HbA1c is between 6.0% and 9% as measured with DCA2000 or equivalent device\n15. Patient must demonstrate proper mental status and cognition for the study\n16. Patient must be willing to avoid consumption of acetaminophen-containing products during the study interventions involving DexCom use\n17. Patient must be affiliated or beneficiary of a social medical insurance\n18. Patient has signed informed consent form prior to study entry\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "7469bb13babe66b85f64026ca3d4f9c70b94a44dbb2e52cefac1b7ab81d2eae9",
+  "criterion_count": 19,
+  "kind": "inclusion",
+  "nct_id": "NCT01447992",
+  "patient_id": "trec-202165",
+  "request_id": "trec-202165__NCT01447992__inc"
+}

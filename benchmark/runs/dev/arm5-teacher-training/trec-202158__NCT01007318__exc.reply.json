@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1397827,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "838176f930c778f7a8a1dbb4bd1cce1c054af74702894975564d26f2067a9727",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 23.116377533995546,
+    "started_utc": "2026-12-18T22:55:43Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:56:06.025611797Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 624,
+    "eval_duration": 21512944000,
+    "load_duration": 1397827,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 17 years old (Sentence 0). The exclusion criterion applies to ages less than 7 or more than 75. Since 17 is between 7 and 75, the patient does not meet the exclusion condition.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has acute perforated appendicitis (Sentence 4) and phlegmon (Sentence 5). While perforation is severe, the note does not explicitly state 'gangrenous appendicitis'. Phlegmon indicates inflammation and pus, but not necessarily tissue death (gangrene). Without explicit mention of gangrene, and assuming a good note would specify this critical distinction if present, we infer the patient does not have gangrenous appendicitis.\",\n    [4, 5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has free fluid in the pelvis (Sentence 4) and signs of peritonitis (tenderness, rebound, guarding in Sentence 2). However, the note specifies 'free fluid in the pelvis' and 'phlegmon' (localized), and explicitly states 'no other abdominal abnormalities' (Sentence 5). This suggests the infection is localized rather than 'generalized peritonitis'. Therefore, the patient likely does not meet the criterion for combined generalized peritonitis.\",\n    [2, 4, 5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note describes the patient's condition (febrile, elevated WBC, perforated appendicitis) but does not contain an explicit ASA score. However, the patient is a 17-year-old with a localized acute surgical condition and is deemed a candidate for surgery (Sentence 6). In the absence of documented severe systemic comorbidities or instability that would push the score above 3, and assuming a good note would mention significant comorbidities if they existed, we infer the ASA score is likely 3 or less.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is identified as a 'boy' (Sentence 0). The exclusion criterion applies to 'pregnant women'. Since the patient is male, this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient has free fluid in the pelvis (Sentence 4), but the note does not state that a draining tube is required. The plan is for 'emergent laparoscopic appendectomy' (Sentence 6) without mention of drainage. Assuming a good note would specify the need for a drain if it were a requirement for the case, we infer no draining tube is required.\",\n    [4, 6],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 453,
+    "prompt_eval_count": 819,
+    "prompt_eval_duration": 536851000,
+    "total_duration": 22315203597
+  },
+  "request_id": "trec-202158__NCT01007318__exc"
+}

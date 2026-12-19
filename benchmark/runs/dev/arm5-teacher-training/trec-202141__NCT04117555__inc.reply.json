@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1438227,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3c58442a0cd172ee9550ac3f1cd2a211cf9890d47089671ad4fa5c5f8f12fbbd",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 35.187291504000314,
+    "started_utc": "2026-12-19T02:04:43Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:05:17.983107381Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1038,
+    "eval_duration": 32998065000,
+    "load_duration": 1438227,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is 57 years old (Sentence 0). This falls within the required range of 30-75 years.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states that the patient will provide informed consent (Sentence 14).\",\n    [14],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient is identified as a 'man' in Sentence 12. The criterion accepts both males and females.\",\n    [12],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient note does not contain any information regarding the specific status of the patient's pupillary reflex to light. While the trial aims to assess this, the note does not confirm the reflex is present or functional. However, since the patient has Parkinson's and is being evaluated, and no absence is noted, we cannot definitively assume it is absent, but strictly speaking, there is no direct evidence in the text confirming the reflex exists.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient note does not mention the status of the ocular media (e.g., cataracts, corneal opacity). There is no direct evidence to confirm they are clear.\",\n    [],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The patient was diagnosed with Parkinson's disease (Sentence 0) and exhibits symptoms including slowness of movement (bradykinesia) (Sentence 1, 6, 11), tremors (Sentence 1, 6), and freezing of gait (Sentence 7). These match the clinical presentations of idiopathic Parkinson disease listed in the criterion.\",\n    [0, 1, 6, 7, 11],\n    \"included\"\n  ],\n  \"6\": [\n    \"The patient note does not contain any information regarding a general eye examination or its results. There is no mention of whether the exam was normal.\",\n    [],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The patient note does not provide any data on the patient's best-corrected visual acuity (BCVA). There is no mention of a 20/20 measurement.\",\n    [],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The patient note does not mention any color vision testing (Farnsworth/Lanthon D-15 Test) or the results thereof.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient note does not mention any present ocular diseases. In the absence of such a mention in a clinical note, it is reasonable to assume no present ocular disease is known, but strictly, the text does not explicitly rule it out. However, given the instruction to assume facts not mentioned are not true if medically important, we might lean towards included, but 'not enough information' is safer as ocular disease is a specific exclusion often requiring explicit clearance. Let's stick to the text: no mention of ocular disease.\",\n    [],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"The patient note does not mention any history of past ocular disease or surgery. There is no information to confirm or deny this within the last 6 months.\",\n    [],\n    \"not enough information\"\n  ],\n  \"11\": [\n    \"The patient is taking Levodopa and Trihexyphenidyl (Sentence 9). Trihexyphenidyl is an anticholinergic medication known to affect pupil movements (causing mydriasis and potentially affecting light reflex). The criterion excludes use of medications that could adversely influence efferent pupil movements. Since Trihexyphenidyl is a systemic medication with known effects on the pupil, the patient likely does not meet this criterion.\",\n    [9],\n    \"not included\"\n  ],\n  \"12\": [\n    \"The patient note does not contain any information regarding a Humphrey visual field test or its results.\",\n    [],\n    \"not enough information\"\n  ],\n  \"13\": [\n    \"The patient note does not mention the duration of any specific test or the patient's ability to complete a test within 10 minutes. This is a procedural criterion not addressed in the clinical history.\",\n    [],\n    \"not enough information\"\n  ],\n  \"14\": [\n    \"The patient note does not contain any data regarding fixation losses, false positive errors, or false negative errors from a visual field test.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 468,
+    "prompt_eval_count": 1158,
+    "prompt_eval_duration": 1220245000,
+    "total_duration": 34479881004
+  },
+  "request_id": "trec-202141__NCT04117555__inc"
+}

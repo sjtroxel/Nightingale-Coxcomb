@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patients is a 25-year-old G1 P1 pregnant woman who is 24W3D gestational old who developed a sudden unset of fever and chills, accompany with nausea and vomiting.\n1. She also complains of dysuria, urgency and frequency.\n2. She also reports some severe pain in the flank.\n3. Her vital signs are: T = 39.7ºC, P = 117, R = 20, and BP = 113/74 mm Hg.\n4. Physical examination reveals tenderness on palpation of both costovertebral angles.\n5. She has no history of recurrent UTI prior to her pregnancy or any other underlying disease.\n6. The urine culture showed Gram-negative rod-shaped bacterial cells, leukocytes, and leukocyte casts.\n7. The blood culture is negative.\n8. A CBC shows Hb 12.9 g/dL, Hct 39%, MCV 76 fL, WBC count 14,120/µL.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Northeast COVID-19 and Pregnancy Study Group\nTarget diseases: COVID19, Coronavirus Infection, Pregnancy Disease, Severe Acute Respiratory Syndrome\nInterventions: \nSummary: A prospective and retrospective cohort study. The objective will to determine the frequency of COVID-19 in pregnant and postpartum women hospitalized with flu syndrome, to evaluate clinical and laboratory predictors of COVID-19 progression and to determine the factors associated with adverse maternal and perinatal outcomes in healthcare centers in two states of Northeast Brazil.The study will be conducted including pregnant and postpartum women with clinical or laboratorial diagnosis of COVID-19, admitted in six healthcare centers in the Northeast of Brazil. All pregnant and postpartum women with clinical and/or diagnosis of COVID-19, attended in prenatal care, in emergency (maternity triage), high-risk pregnancy ward, obstetric intensive care unit and rooming-in ward will be included. The data will be collected in specific forms. The exams will be carried out by trained professionals within each institution.\nInclusion criteria:\n 0. Pregnant or puerperal women;\n1. Diagnosis of flu syndrome on admission;\n2. Testing for COVID-19 performed.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f62633b0c27d5367605d98cd6b66838cb3db62ea3700e8a60dac23820aa65f29",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT04462367",
+  "patient_id": "trec-202151",
+  "request_id": "trec-202151__NCT04462367__inc"
+}

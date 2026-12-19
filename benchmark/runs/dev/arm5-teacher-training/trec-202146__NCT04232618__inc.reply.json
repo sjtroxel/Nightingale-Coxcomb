@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1062390,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "55cfb3b2e794138331036a64767a7b123467ec7707fa206b20fa70a344e12c1e",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 23.203068446018733,
+    "started_utc": "2026-12-18T23:16:58Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:17:21.035877099Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 708,
+    "eval_duration": 21498713000,
+    "load_duration": 1062390,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 30 years old (Sentence 0), which falls within the required age range of 12 to 70 years.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient has had a cough for 10 days (Sentence 0). The criterion requires cough for ≥ two weeks (14 days). Since 10 days is less than 14 days, the patient does not meet the duration requirement for the primary symptom.\",\n    [0],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The patient is 30 years old (Sentence 0), which is ≥18 years. Sentence 8 explicitly states the patient will provide informed consent and comply with the protocol.\",\n    [0, 8],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient note states the patient will comply with the trial protocol (Sentence 8), but does not explicitly mention willingness to undergo HIV testing or disclose status. However, Sentence 8 implies general compliance with study procedures. Without explicit mention of HIV testing willingness, and assuming a good note would mention specific refusals or consents for sensitive tests if they were a barrier, we infer from the general compliance statement that the patient is willing. Alternatively, if strict evidence is required, it might be 'not enough information', but given the context of 'comply with trial protocol' which includes screening (HIV test is listed in screening), we assume inclusion.\",\n    [8],\n    \"included\"\n  ],\n  \"4\": [\n    \"The patient note states the patient will comply with the trial protocol (Sentence 8). Similar to criterion 3, specific mention of sample storage is absent, but general compliance with the protocol implies agreement to standard study procedures including sample storage.\",\n    [8],\n    \"included\"\n  ],\n  \"5\": [\n    \"This criterion applies to participants aged 12 and <18 years. The patient is 30 years old (Sentence 0), so this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"This criterion requires a parent or guardian for participants aged 12-17. Since the patient is 30 (Sentence 0), this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"This criterion requires assent from a child participant. Since the patient is 30 (Sentence 0), this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"8\": [\n    \"The criterion states that participants with previous TB, extra-pulmonary TB, drug resistance, or other diseases will NOT be excluded. The patient has active pulmonary TB (Sentence 6) and no mention of drug resistance (sensitive to first-line drugs, Sentence 6) or other concomitant diseases (Sentence 2 says previously healthy). Even if he had these, the criterion explicitly says they are not excluded. Therefore, the patient meets the eligibility condition of not being excluded by these factors.\",\n    [2, 6],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 1347,
+    "prompt_eval_duration": 929726000,
+    "total_duration": 22658726990
+  },
+  "request_id": "trec-202146__NCT04232618__inc"
+}

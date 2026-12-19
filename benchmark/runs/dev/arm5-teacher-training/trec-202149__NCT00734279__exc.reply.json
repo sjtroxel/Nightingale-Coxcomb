@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1447486,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5d73cdc339fe0113ab77c8e3831b2e38d914c0cac3aa4117fca6360f6e498f70",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 11.49417591499514,
+    "started_utc": "2026-12-18T23:22:00Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:22:11.539661118Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 232,
+    "eval_duration": 9313003000,
+    "load_duration": 1447486,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion applies to 'Early Puberty' children. The patient note explicitly states the patient has 'delayed in puberty' (sentence 0) and 'breast bulb were in stage 1' (sentence 4), indicating she is prepubertal/delayed, not experiencing early puberty. Therefore, the premise of this criterion is not met.\",\n    [0, 4],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The criterion applies to 'Delayed Puberty' children. The patient has delayed puberty (sentence 0). The criterion excludes children with 'known genetic disorders'. The patient note confirms a diagnosis of 'Turner syndrome' with a '45X' karyotype (sentence 1), which is a known genetic disorder. The exception for 'possible hypogonadotropic hypogonadism' does not apply as Turner syndrome is a distinct chromosomal disorder. Therefore, the patient meets the exclusion criterion.\",\n    [0, 1],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1032,
+    "prompt_eval_duration": 1491639000,
+    "total_duration": 11099142179
+  },
+  "request_id": "trec-202149__NCT00734279__exc"
+}

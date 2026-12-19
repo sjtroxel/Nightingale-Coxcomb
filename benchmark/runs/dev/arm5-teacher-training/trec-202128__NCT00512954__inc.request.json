@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 60-year-old Spanish man presenting with shortness of breath about a day before.\n1. The symptoms began acutely and progressively worsened.\n2. He is a known case of COPD since 2 years ago.\n3. The spirometry revealed post-bronchodilator FEV1/FVC = 60% of predicted values.\n4. He smokes 20 cigarette per day.\n5. His past medical history is remarkable for BPH and he is using Flomax for that.\n6. His family history is positive for HTN in his brother.\n7. His medication includes Duo-Neb inhaled q4 hr PRN, Vit D3 1000 units per day and Flomax for his PBH.\n8. He is an obese man who is acutely ill but oriented and conscious.\n9. The vital signs are as bellow:\nBP: 135/80\nRR: 25/min\nHR: 75 bpm\nBMI: 40\nO2sat: 90%\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Causes, Characteristics and Mechanisms of Infective Exacerbations in Subjects With Asthma and Chronic Obstructive Pulmonary Disease (COPD)\nTarget diseases: Asthma, COPD\nInterventions: \nSummary: Diseases of the airways (bronchi) of the lungs include asthma and chronic obstructive pulmonary disease (COPD), which are leading causes of reduced quality of life, loss of work, hospital admissions and deaths and result in a major economic burden to the patient and society. Worsening (exacerbation) of these conditions is common and is frequently due to viral or bacterial infection, which causes inflammation in the bronchi, i.e. bronchitis. Ways to objectively measure the inflammation are needed to improve diagnosis, cause and severity and to guide treatment. The investigators also need to understand changes in the body's defense (immune) mechanisms that make some patients have more frequent infective bronchitis.~At present, sputum cell counts are able to identify different types of bronchitis, their severity and may be able to differentiate viral from bacterial infection. Other measurements in sputum, exhaled breath, blood and urine are also available to measure this inflammation. Measurement of immune cells in the blood gives us an idea about the working capacity of the immune system of the body.~The investigators plan to study patients with asthma or COPD at the time of worsening of their condition to identify,~To what extent viral or bacterial bronchitis can be diagnosed from tests of inflammation?~How clearing of infection relates to clearing of inflammation?~What are the changes in the body's defense mechanisms that make a patient more prone to frequent infective bronchitis?~How do the measurements in sputum, exhaled breath, blood and urine relate to viral and bacterial bronchitis?~What are the differences in the measurements in sputum, exhaled breath, blood and urine in asthma and COPD?\nInclusion criteria:\n 0. Male or female (medically or surgically postmenopausal or practicing an accepted form of barrier or hormonal contraception) subjects between 18 - 80 years.\n1. Any severity of exacerbation of obstructive airway disease attending the outpatient clinic.\n2. History of at least two exacerbations in the past 12 months prior to recruitment that required a course of prednisone or antibiotic or long acting bronchodilator or inhaled corticosteroid, in addition to the daily maintenance therapy.\n3. Signed written informed consent to participate in the protocol and ability to return to the outpatient clinic for repeated clinic visits.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "d09aabf019fae58b6879882ca8f3c6ad4d0de697b1c4601227038bc9a6a4cabc",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT00512954",
+  "patient_id": "trec-202128",
+  "request_id": "trec-202128__NCT00512954__inc"
+}

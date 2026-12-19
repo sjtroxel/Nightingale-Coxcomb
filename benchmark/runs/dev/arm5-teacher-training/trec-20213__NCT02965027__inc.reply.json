@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1656455,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0d7c56905ca7498e67e8f22366290fb8c5083329383474feebcc56deb3d38581",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 36.55648402898805,
+    "started_utc": "2026-12-19T00:00:43Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:01:19.42870736Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1066,
+    "eval_duration": 34859072000,
+    "load_duration": 1656455,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be an Active-duty Servicemember or Veteran. The patient note describes a 32-year-old woman with a head injury from hitting a cabinet but contains no information regarding her military status. Since military status is a specific demographic fact that would be explicitly stated if true, and it is absent, the patient is assumed not to meet this criterion.\",\n    [],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires a history of blast or impact head trauma meeting mTBI criteria. The patient note states she 'hit her head on the corner of a cabinet' (sentence 1), which is an impact trauma. However, the note also reports a 'significant amount of blood in her right ventricle' (sentence 3) and an 'AVM' (sentence 5). The presence of significant intracranial hemorrhage and a vascular malformation suggests a severe injury or a non-mTBI etiology, conflicting with the 'mild' nature required by mTBI criteria which typically exclude significant structural damage on imaging.\",\n    [1, 3, 5],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion defines mTBI as having specific symptoms (LOC, amnesia, GCS 13-15) and explicitly requires that 'head imaging findings (if imaging was performed) must be negative'. The patient note explicitly states that the head CT showed a 'significant amount of blood in her right ventricle' (sentence 3) and an angiogram showed an AVM (sentence 5). These are positive, significant findings, directly violating the requirement for negative imaging.\",\n    [3, 5],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires frequent headaches starting within 3 months of injury. The patient developed a headache the morning after the injury (sentence 2) and continued to have headaches (sentence 6). However, the note describes an acute presentation and discharge (sentence 8), with no mention of the headaches persisting for a chronic duration or the specific timeline of 'within 3 months' leading to a chronic state. While the onset is correct, the chronicity and frequency required for the trial are not documented.\",\n    [2, 6],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion requires headaches to last 4+ hours with moderate/severe intensity OR the use of medication to treat them. The note mentions the patient had headaches 'improving with pain medication' (sentence 6), which satisfies the second condition (taking medication to treat a headache). However, the note does not specify the duration or intensity of the headaches, nor does it confirm the frequency required by the next criterion. Based strictly on the medication use mentioned, this specific condition is partially met, but without duration/intensity data, it is ambiguous. However, since she is taking medication, the 'OR' condition regarding medication use is technically triggered by the text.\",\n    [6],\n    \"included\"\n  ],\n  \"5\": [\n    \"The criterion requires headaches to be present on average at least 8 days per 4-week period and stable for at least 3 months prior to screening. The patient note describes an acute event (yesterday/next morning) and a recent hospitalization. There is absolutely no information regarding the frequency of headaches over a 4-week period or a 3-month stability period. This is a chronic condition trial, and the note only covers the acute phase.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The criterion requires participants of childbearing potential to agree to contraception. The patient is a 32-year-old woman (sentence 0), placing her in the childbearing potential category. The note states she 'will provide informed consent' (sentence 9) but does not explicitly state her agreement to the specific contraception requirements of the trial. While sentence 9 implies general compliance, it does not confirm the specific agreement to abstain or use birth control. However, in the context of 'will comply with the trial protocol', one might infer agreement, but strict evidence is missing. Given the instruction to assume facts not mentioned are not true if medically important, and this is a specific safety requirement, it is safer to say there is not enough explicit information confirming this specific agreement.\",\n    [0, 9],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The criterion requires English fluency. The patient note is written in English and describes the patient communicating with her husband and medical staff (sentences 1, 6, 7, 8). There is no indication of language barriers. It is reasonable to infer she is fluent enough to complete measures based on the context of the note and her ability to communicate.\",\n    [1, 6, 7, 8],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 452,
+    "prompt_eval_count": 1404,
+    "prompt_eval_duration": 962213000,
+    "total_duration": 36073135207
+  },
+  "request_id": "trec-20213__NCT02965027__inc"
+}

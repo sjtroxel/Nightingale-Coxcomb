@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1057801,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "46b9ec03e1b6df40d7481f6d43a950cec01ddc061f3efe8d890e6231f02d41d9",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 7.080450476001715,
+    "started_utc": "2026-12-19T00:35:08Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:35:14.979922232Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 145,
+    "eval_duration": 5250756000,
+    "load_duration": 1057801,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be an adult male diagnosed with BPH and prescribed Doxazosin mesylate GITS. The patient note confirms the patient is a 78-year-old male with a history of BPH (Sentence 0). However, the note describes a current acute issue (urethral stricture) and surgical planning, with no mention of the patient currently being prescribed Doxazosin mesylate GITS. Since the prescription of the specific study drug is a mandatory condition and is not mentioned, we assume the patient is not currently on this medication.\",\n    [0],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 439,
+    "prompt_eval_count": 878,
+    "prompt_eval_duration": 1116554000,
+    "total_duration": 6712091530
+  },
+  "request_id": "trec-202118__NCT01003886__inc"
+}

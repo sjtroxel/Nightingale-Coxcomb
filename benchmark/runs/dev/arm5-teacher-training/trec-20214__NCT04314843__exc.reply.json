@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1025051,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8e2418b7300f0ecc7f1977cf3f2bec114478516f779c667e73fb1dc72f09320a",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 21.760635623999406,
+    "started_utc": "2026-12-18T22:04:03Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:04:24.921442426Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 613,
+    "eval_duration": 20216527000,
+    "load_duration": 1025051,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has Burkitt's lymphoma, not chronic lymphocytic leukemia (CLL). Richter's transformation is a specific complication of CLL. Since the patient does not have CLL, this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient note does not mention any history of autologous stem cell transplant. Given the detailed medical history provided, the absence of this significant procedure allows us to assume it has not occurred.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any history of allogeneic stem cell transplantation. Based on the comprehensive history provided, we assume this has not occurred.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note describes the initial diagnosis and workup (pericardiocentesis, lumbar puncture, bone marrow biopsy) but does not mention any prior treatment with CD19 targeted therapy or CAR T cell therapy. As this is a primary presentation, we assume no prior such therapy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note lists various medical conditions (PCOS, Obesity, HTN, migraines, etc.) but does not mention pulmonary alveolar proteinosis (PAP). We assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any history of severe, immediate hypersensitivity reactions to aminoglycosides. We assume this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention HIV, Hepatitis B, or Hepatitis C infections. We assume the patient is negative for these infections.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note explicitly states that a lumbar puncture and bone marrow biopsy were negative for involvement (Sentence 3), ruling out detectable CSF malignant cells. While the patient has a primary cardiac lymphoma, there is no mention of brain metastases or a history of CNS lymphoma. The negative lumbar puncture directly addresses the CSF component.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note explicitly mentions a history of 'seizure/stroke' resulting from viral encephalitis/meningitis (Sentence 10). The exclusion criterion includes 'seizure disorder' and 'cerebrovascular ischemia/hemorrhage'. The patient's history of stroke and seizures meets the exclusion criteria for CNS disorders.\",\n    [10],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 1319,
+    "prompt_eval_duration": 919493000,
+    "total_duration": 21395359691
+  },
+  "request_id": "trec-20214__NCT04314843__exc"
+}

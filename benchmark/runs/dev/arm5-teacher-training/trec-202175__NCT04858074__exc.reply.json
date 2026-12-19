@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1481117,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5fc70d2af12a97ca66f67a80b7f5a9b976b1ffcc4a523ffdd48983fd807ee7fe",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 12.738502089021495,
+    "started_utc": "2026-12-18T21:52:08Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:52:21.022000282Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 386,
+    "eval_duration": 11396461000,
+    "load_duration": 1481117,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes subjects with advanced/severe disease, dementia, severe osteoarthritis, allergies, stroke, or visual impairment. The patient note explicitly states the patient has 'mild' disease (Hoehn-Yahr Stage I) and 'does not have any signs of dementia' (Sentence 11). There is no mention of severe osteoarthritis, allergies, stroke, or visual impairment. Given the instruction to assume medically important facts not mentioned are not true, the patient does not meet the exclusion conditions.\",\n    [2, 11],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes atypical PD syndromes due to drugs, metabolic disorders, encephalitis, or other degenerative diseases. The patient note confirms a diagnosis of Parkinson's disease (Sentence 0) and mentions no history of drug-induced parkinsonism, Wilson's disease, encephalitis, or other degenerative conditions. The absence of these specific conditions in the note allows us to assume they are not present.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with clinically significant medical conditions (e.g., active neoplasm, angina) or lab abnormalities that interfere with participation. The patient has hypertension and hypercholesterolemia (Sentence 3), which are common chronic conditions but are not explicitly listed as 'clinically significant' in the context of interfering with this specific study, nor are they described as active neoplasms or angina. The note explicitly states the patient will 'comply with the trial protocol without any practical issues' (Sentence 13), suggesting no interfering conditions exist.\",\n    [3, 13],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 441,
+    "prompt_eval_count": 1225,
+    "prompt_eval_duration": 789536000,
+    "total_duration": 12316291195
+  },
+  "request_id": "trec-202175__NCT04858074__exc"
+}

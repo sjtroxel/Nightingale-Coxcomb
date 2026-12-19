@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 46-year-old Asian woman  with MDD  complains of persistent feelings of sadness and loss of interest in daily activities.\n1. She states that her mood is still depressed most of the days.\n2. She complains of loss of energy and feelings of worthlessness nearly every day.\n3. She is on anti-depressants for the past 6 months, but the symptoms are still present.\n4. She does not drink alcohol or smoke.\n5. She used to exercise every day for at least 30 min., but she doesn't have enough energy to do so for the past 3 weeks.\n6. She also has some digestive issues recently.\n7. She is married and has 4 children.\n8. She is menopausal.\n9. Her husband was diagnosed with colon cancer a year ago and is undergoing chemotherapy.\n10. Her past medical history is unremarkable.\n11. Her family history is negative for any psychologic problems.\n12. Her HAM-D score is 20.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: European Comparative Effectiveness Research on Internet-based Depression Treatment in Poland\nTarget diseases: Depression\nInterventions: Blended Cognitive Behavioural Therapy (CBT), Treatment as usual\nSummary: Effective, accessible, and affordable depression treatment is of high importance considering the large individual and economic burden of depression. There is ample support for the effectiveness of Internet-based Cognitive Behavioral Therapy (CBT) for depression which is considered a promising alternative to routine depression treatment strategies. Most evidence comes from randomized controlled trials, however, and not from research in routine practice.~The European Comparative Effectiveness Research on Internet-based Depression Treatment (E-COMPARED) in Poland aims to compare the clinical and cost-effectiveness of blended CBT for adults with major depressive disorder (MDD) with treatment as usual (TAU). The trial will be conducted in routine mental health care in Poland, and is a part of the bigger project funded by European Commission (Grant Agreement No: 603098). In this randomized controlled trial, a total of 150 patients with MDD will be assigned to one of two conditions: 1) blended CBT, 2) TAU. Respondents in both conditions will be followed until 12 months after baseline (measures will be taken at baseline, 3 months, 6 months and 12 months).\nExclusion criteria:\n 0. Current high risk for suicide according to the MINI Interview section C\n1. Serious psychiatric co-morbidity: substance dependence, bipolar affective disorder, psychotic illness, obsessive compulsive disorder, as established at the MINI interview\n2. Currently receiving psychological treatment for depression in primary or specialised mental health care\n3. Being unable to comprehend the spoken and written Polish\n4. Not having access to a PC and fast Internet connection (i.e. broadband or comparable).\n5. Not having a Smart phone that is compatible with the mobile component of the intervention that is offered or not willing to carry a Smartphone if one is provided with one by the research team for the study duration.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "53b2578661e4f3d935e9758c8ab41dad6e28b546ece97f4e1d52eb32a047e519",
+  "criterion_count": 6,
+  "kind": "exclusion",
+  "nct_id": "NCT02389660",
+  "patient_id": "trec-202170",
+  "request_id": "trec-202170__NCT02389660__exc"
+}

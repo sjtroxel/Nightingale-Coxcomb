@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1328998,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "bf4018fbf02fa5b2d8072da2518885eca5300d0a0fd7be857d40c5ef2e69b8d1",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 20.62169356699451,
+    "started_utc": "2026-12-19T01:17:17Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:17:38.348624023Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 598,
+    "eval_duration": 19393090000,
+    "load_duration": 1328998,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note details a history of hypercholesterolemia and NVDs but does not mention any prior bile duct surgery. Since the note does not list this specific surgical history, and it is a significant medical event that would typically be recorded, we assume the patient has not had such surgery.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes gallstones and biliary sludge but contains no mention of a bile duct tumor. As a tumor is a major diagnosis that would be explicitly stated if present, we infer the patient does not have this history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The note mentions CBD stones and biliary sludge but does not report a history of bile duct stricture. Without explicit mention of a stricture, and given that this is a distinct pathological finding, we assume it is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has hypercholesterolemia and is obese, but the note does not describe any 'severe' comorbidities (e.g., severe heart failure, renal failure, or uncontrolled diabetes). The current presentation appears manageable, and no severe conditions are listed.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient's vital signs are BP 150/85, HR 115, RR 15, T 38.2. While the heart rate is elevated (tachycardia) and there is a fever, these are consistent with the acute presentation of biliary colic/inflammation described. The note states the patient has 'no acute distress' (Sentence 8), suggesting the vital signs are not considered 'unstable' in a way that precludes the procedure, though borderline. However, given the context of acute pain and inflammation, these signs are reactive rather than indicative of hemodynamic instability requiring exclusion.\",\n    [7, 8],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient is explicitly described as a 'menopausal' woman in Sentence 4. Menopause indicates the cessation of menstruation and the inability to become pregnant, thus the criterion of pregnancy is not applicable.\",\n    [4],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"The patient note does not mention any bleeding disorders, abnormal coagulation tests, or use of anticoagulants. In the absence of such information, and assuming a standard workup would have flagged coagulopathy if present, we assume the patient does not have coagulopathy.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 478,
+    "prompt_eval_count": 954,
+    "prompt_eval_duration": 632395000,
+    "total_duration": 20229607022
+  },
+  "request_id": "trec-202163__NCT02967926__exc"
+}

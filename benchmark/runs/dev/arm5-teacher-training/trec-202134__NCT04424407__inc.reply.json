@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1354667,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "662b3f4c94ef143d52493084d50246aa29ce753ed0c69d7386f3b9d9e34721f7",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 16.7722293480183,
+    "started_utc": "2026-12-18T22:58:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:58:30.276771173Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 463,
+    "eval_duration": 14881478000,
+    "load_duration": 1354667,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 47 years old (Sentence 0), which falls within the required age range of 25-60.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note mentions feelings of sadness, loss of interest, and weight loss, but does not explicitly state a subjective complaint of sleep disturbance or provide an ISI score. While sleep issues are implied by the trial context, the specific duration (≥3 months) and severity (ISI>15) are not documented in the note. Since sleep disturbance is a primary inclusion factor, its absence in the note suggests the patient does not meet this criterion based on available evidence.\",\n    [],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The patient has a HAM-D score of 20 (Sentence 15), indicating elevated depressive symptoms. However, the criterion specifically requires a BDI score ≥14, which is not mentioned. Additionally, the criterion requires confirmation that the patient is not at imminent risk for suicide via a CSSRS assessment, which is not present in the note. Without the specific BDI score and CSSRS assessment, we cannot confirm eligibility.\",\n    [15],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient note does not explicitly state the patient's language proficiency. However, the note is written in English and the patient is able to provide informed consent (Sentence 16), which implies fluency. In the absence of contradictory evidence, it is reasonable to infer the patient is fluent and literate in English.\",\n    [16],\n    \"included\"\n  ],\n  \"4\": [\n    \"Sentence 16 explicitly states that the patient will provide informed consent, directly meeting this criterion.\",\n    [16],\n    \"included\"\n  ],\n  \"5\": [\n    \"The patient note does not contain any information regarding the patient's residence or distance from Stanford University. This is a critical logistical criterion that cannot be inferred from medical history.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 448,
+    "prompt_eval_count": 1216,
+    "prompt_eval_duration": 865034000,
+    "total_duration": 15970900052
+  },
+  "request_id": "trec-202134__NCT04424407__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 14-year-old boy complaining of scoliosis and back pain.\n1. He has no other medical condition.\n2. He used to be able to play routine activities such as basketball and soccer, however, he recently has problem doing them.\n3. The pain is in his leg and back and aggravated by physical activities.\n4. He prefer lying down most of the time.\n5. He is not happy with his body gesture and complaints of shoulder imbalance and shifting his head to right.\n6. Patient is a well-dressed and well-nourished adolescent who is alert and cooperative.\n7. The left shoulder is slightly higher than the right shoulder.\n8. The scoliotic curve is measured as 45 degree.\n9. The patients is candidate for scoliosis surgery according to perioperative MEP monitoring\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: POSTOPERATIVE OPIOID-SPARING EFFECT OF INTRAOPERATIVE PAIN MONITORING USING THE ANALGESIA NOCICEPTIVE INDEX (ANI) DURING IDIOPATHIC SCOLIOSIS CORRECTION IN CHILDREN.\nTarget diseases: Scoliosis Idiopathic\nInterventions: THE ANALGESIA NOCICEPTIVE INDEX (ANI)\nSummary: Anaesthesia is often performed using a balanced technique by administering both opioids and anaesthetics agents. Intraoperative opioid administration is still relying on simple parameters such as heart rate and blood pressure variations. However, many studies in both adults and children have shown the poor accuracy of those parameters in predicting pain because of their sensibility to other intraoperative events such as depth of anaesthesia and volaemic variations. Consequently, intraoperative analgesia is still inadequately managed with periods of under dosage or over dosage of opioid agents. This has been hypothesized to cause postoperative hyperalgesia related to both intraoperative pain (in case of under dosage) or to opioid agents (in case of over dosage). The main resulting effect is an increase of postoperative opioid consumption and the inadequate postoperative rehabilitation because of adverse effects of opioids.~During the last decade, many pain-monitors have been investigated. Most of these devices are relying on the determination of the sympathetic-to the parasympathetic systems balance. Among those monitors, the Analgesia Nociceptive Index (ANI) quantifies the parasympathetic system. The ANI device can produce two parameters the instantaneous ANI (ANIi), derived from 60 seconds analysis and the mean ANI (ANIm) derived from 4 minutes analysis. Studies have shown the accuracy of ANIi to detect both experimental and clinical pain in various populations. Moreover, a recent randomized controlled trial during spine surgery in adults has found ANIi to decrease the intraoperative and postoperative opioid consumption when used intraoperatively for guiding the administration of opioid agents\nExclusion criteria:\n 0. Second time of a scoliosis correction in the preceding year (apart the use of halo-gravity traction or non-painful procedures such as digestive endoscopy);\n1. Chronic treatment (> 3 months) with: opioid agents, anti-epileptic agents or anti-depressant agents;\n2. Bad French language understanding;\n3. Expected difficulties in self-managing pain using the patient-controlled analgesia devices;\n4. ASA (American Society of Anesthesiologist) status IV or V;\n5. Any contraindication to one of the compound of the study: propofol, remifentanil, atracurium, paracetamol, Non-steroidal anti-inflammatory agents.\n6. Patients with a heart pace-maker device\n7. Patient under anti-arrythmic treatment\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "dde785080613dafa4d655e9882fd15e38e3586e4efbd67d2b3ab25a82085308c",
+  "criterion_count": 8,
+  "kind": "exclusion",
+  "nct_id": "NCT04047225",
+  "patient_id": "trec-202144",
+  "request_id": "trec-202144__NCT04047225__exc"
+}

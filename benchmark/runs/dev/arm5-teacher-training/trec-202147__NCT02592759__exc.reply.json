@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1559266,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d4862afeae452f40b0223f4c4e8962f043913366e7f2b13725b6a4a59e118638",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.863302162004402,
+    "started_utc": "2026-12-18T23:37:10Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:37:37.10871284Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 766,
+    "eval_duration": 25348357000,
+    "load_duration": 1559266,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions 'dark visual spot in right eye' and 'right facial numbness', but does not explicitly state the presence of hemineglect or hemianopia. While a visual spot could suggest visual field issues, it is not definitive evidence of hemianopia. However, the note does not mention severe hemineglect. Given the instruction to assume facts not mentioned are not true if they are medically important and likely to be documented if present, and considering the patient has a specific NIHSS score and MRI findings without mention of neglect, we infer the criterion is not met.\",\n    [0, 7, 8, 12],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes 'left-sided hemiplegia' and 'weakness', but does not mention 'contracture' or 'severe limitation of motion' specifically attributed to contracture. Contracture is a specific complication that would likely be noted in a physical exam if present. Without explicit mention, we assume it is not present.\",\n    [0, 7],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note details the physical exam findings (facial droop, dysarthria, hemiplegia) but does not provide a Modified Ashworth Scale (MAS) score for the wrist and fingers. Spasticity is a common stroke sequela, but the specific severity (MAS > 2) is not documented. Since this is a specific quantitative measure required for the criterion, and it is missing, we cannot definitively rule it out, but per the instruction to minimize 'not enough information' by assuming unmentioned medically important facts are false, we assume the patient does not have severe spasticity > 2.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not contain a Fugl-Meyer Assessment-Wrist & Hand score. This is a specific assessment tool result. Without this data, we cannot confirm if the score is >= 21. However, following the instruction to assume unmentioned facts are not true, we assume the patient does not meet this exclusion threshold.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note mentions 'slurred speech' and 'dysarthria', but does not mention 'moderate to severe cognitive dysfunction' or provide an MMSE score. Cognitive status is often assessed in stroke patients, and the absence of a mention of severe dysfunction or a low MMSE score suggests the patient does not meet this criterion.\",\n    [0, 7],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient has 'slurred speech' and 'dysarthria', which are motor speech disorders. The note does not mention 'aphasia' (a language processing disorder) or describe it as 'severe'. Dysarthria is distinct from aphasia. Without explicit mention of severe aphasia, we assume the patient does not meet this criterion.\",\n    [0, 7],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note lists medical history (hypertension, hyperlipidemia, hypothyroidism) and current medications, but makes no mention of a malignant tumor or cancer diagnosis. In the absence of such a significant diagnosis in the history, we assume the patient does not have a malignant tumor.\",\n    [2, 5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 1040,
+    "prompt_eval_duration": 756339000,
+    "total_duration": 26441863843
+  },
+  "request_id": "trec-202147__NCT02592759__exc"
+}

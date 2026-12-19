@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1450167,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "df6dc7b854d1f2d2e11c5e003feda8baaefd1524fe7effe7f66b0e38c8677a87",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 23.701838717999635,
+    "started_utc": "2026-12-18T23:23:56Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:24:19.627969249Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 585,
+    "eval_duration": 21973927000,
+    "load_duration": 1450167,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has Parkinson's disease. The note explicitly states he does not have signs of dementia (sentence 11) and lists other conditions as hypertension and hypercholesterolemia (sentence 3), which are not neurological conditions. There is no mention of other significant neurological disorders.\",\n    [0, 3, 11],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has Parkinson's disease which affects gait (frozen gait mentioned in sentence 8), but the exclusion criterion refers to 'Musculoskeletal conditions' (e.g., arthritis, fractures) affecting gait. The note mentions hypertension and hypercholesterolemia but no musculoskeletal issues. Since musculoskeletal conditions are medically significant, their absence in the note implies they are not present.\",\n    [3, 8],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any history of deep brain stimulation (DBS) surgery. DBS is a major surgical intervention that would typically be documented in the medical history. Its absence suggests the patient has not undergone this procedure.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The note states the patient is 'alert and cooperative' and 'does not have any signs of dementia' (sentence 11). However, it does not provide a specific Montreal Cognitive Assessment (MoCA) score. While the clinical description suggests normal cognition, the specific criterion requires a score <24. Without the actual score, we cannot definitively confirm the score is >=24, though it is highly likely. However, strictly following the rule that if a medically important fact (the score) is missing, we might lean towards 'not enough information', but the instruction says 'if the note does not mention a medically important fact, you can assume that the fact is not true'. The fact 'Cognitive impairment with MoCA <24' is not mentioned, so we assume it is not true.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is described as having 'mild' disease at 'Hoehn-Yahr Stage I' (sentence 2). On-off motor fluctuations are typically associated with advanced Parkinson's disease (Stage III or higher) and long-term levodopa use. The patient is recently diagnosed and offered Levodopa (sentence 10), suggesting early treatment. There is no mention of fluctuations. Given the early stage and lack of mention, it is reasonable to assume the patient does not present with on-off fluctuations.\",\n    [2, 10],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 450,
+    "prompt_eval_count": 1067,
+    "prompt_eval_duration": 787755000,
+    "total_duration": 22937830997
+  },
+  "request_id": "trec-202175__NCT04665869__exc"
+}

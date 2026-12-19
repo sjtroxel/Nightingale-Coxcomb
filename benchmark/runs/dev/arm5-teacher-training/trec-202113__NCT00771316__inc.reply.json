@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1138560,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2590f02377e33002ad14e369d3939f890e8598a0e61637dae09b729a2508559d",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 20.36307720700279,
+    "started_utc": "2026-12-18T21:46:53Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:47:13.076070605Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 531,
+    "eval_duration": 19003059000,
+    "load_duration": 1138560,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient presents with urosepsis (a serious condition) and has a history of recurrent UTIs with specific pathogens (Klebsiella, Pseudomonas, Enterococcus). Sentence 0 confirms the patient presented in urosepsis which is now resolved, and sentence 6 lists the specific infections. Urosepsis qualifies as a serious complicated UTI.\",\n    [0, 6],\n    \"included\"\n  ],\n  \"1\": [\n    \"The note mentions a history of recurrent UTIs and current resolution of urosepsis, but it does not explicitly state that a urine culture was performed within 48 hours of enrollment for this specific trial. While the patient has a history of positive cultures, the specific timing relative to trial enrollment is missing. However, since the patient is currently being treated for a resolved urosepsis and the note does not mention a recent negative culture or lack of culture, we cannot definitively confirm a positive culture within the 48-hour window. Given the instruction to assume facts not mentioned are not true if medically important, and a positive culture is a strict requirement for enrollment, this is likely not met or not enough info. However, looking at the context of 'resolved after treatment', the active infection might be cleared, making a positive culture unlikely at enrollment unless re-collected. Without explicit mention of a positive culture within 48h, we must assume it is not confirmed.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient note describes 'urosepsis' (sentence 0), 'significant leaking around suprapubic cath site' (sentence 2), and 'Recurrent UTIs' (sentence 5). Urosepsis and leaking catheters are clear signs/symptoms of a UTI. The patient meets the requirement of having signs or symptoms.\",\n    [0, 2, 5],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient is identified as a '62 yo male' in sentence 0. The criterion allows males with or without a bladder catheter or urologic abnormalities. The patient has a suprapubic catheter (sentence 0, 5) and urologic abnormalities (neurogenic bladder, stone, BPH). Therefore, the patient meets the male criteria.\",\n    [0, 5],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 1034,
+    "prompt_eval_duration": 678373000,
+    "total_duration": 19904890958
+  },
+  "request_id": "trec-202113__NCT00771316__inc"
+}

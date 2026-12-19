@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1095040,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9a6099eebcdce56b583f6aed75d09388d3b87e213a5d368739120592b50c8a1c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 22.06427353998879,
+    "started_utc": "2026-12-18T22:34:07Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:34:29.343998265Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 512,
+    "eval_duration": 20889491000,
+    "load_duration": 1095040,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with vertigo, diplopia, or disorder of consciousness. The patient note describes a headache and intraventricular hemorrhage but does not mention vertigo, diplopia, or any disorder of consciousness. Since these are specific neurological signs that would likely be documented if present, we assume they are absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with recent explanatory abnormalities on MRI such as cerebral hemorrhage or arteriovenous malformations (AVM). The patient note explicitly states a head CT showed 'significant amount of blood in her right ventricle' (cerebral hemorrhage) and a cerebral angiogram confirmed an 'AVM' (arteriovenous malformation). These findings directly meet the exclusion criteria.\",\n    [3, 5],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with a known strong cause of stroke, such as arterial stenosis or emboligenic heart disease. The patient has a confirmed AVM and hemorrhage, which are structural causes, but the specific mention of 'stenosis of a cervical or intracranial artery' or 'atrial fibrillation' is not present. However, the presence of the AVM and hemorrhage is already covered by criterion 1. Regarding this specific criterion, there is no mention of stenosis or atrial fibrillation. Assuming these specific conditions are absent as they are not noted.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes pregnant women and patients with MRI contraindications. The patient is a 32-year-old woman, but there is no mention of pregnancy. There is no mention of MRI contraindications (e.g., pacemaker, metal implants). Assuming the patient is not pregnant and has no contraindications as these are critical facts that would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients under legal protection (tutelage). The patient note mentions she was discharged with her husband and will provide informed consent, implying she has the capacity to consent and is not under legal protection. No mention of tutelage is made.\",\n    [8, 9],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 965,
+    "prompt_eval_duration": 607507000,
+    "total_duration": 21631773039
+  },
+  "request_id": "trec-20213__NCT03689361__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1048700,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "fc3e556ea84847f8a224928a573b331045efce674baf9ce606801a5f49ffdd85",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 11.833026502019493,
+    "started_utc": "2026-12-18T21:10:50Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:11:01.888528666Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 333,
+    "eval_duration": 9322129000,
+    "load_duration": 1048700,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 9 that the patient will provide informed consent, satisfying the requirement for capacity to understand and sign.\",\n    [9],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note states in sentence 0 that the patient is a 16-year-old girl. The criterion requires the patient to be 18 years or older. Since 16 is less than 18, the patient does not meet this criterion.\",\n    [0],\n    \"not included\"\n  ],\n  \"2\": [\n    \"Sentence 0 explicitly states the patient was 'recently diagnosed with myasthenia gravis', which satisfies the requirement for a diagnosis based on clinical features.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 2 states the patient had a 'positive anti-AChR antibody test', which confirms the presence of detectable serum autoantibodies to AChR.\",\n    [2],\n    \"included\"\n  ],\n  \"4\": [\n    \"Sentence 3 indicates the patient is on standard treatment (acetylcholinesterase inhibitor and immunosuppressants), and sentence 4 states 'she still has some symptoms'. In the context of Myasthenia Gravis, persistent symptoms despite standard therapy constitute a clinical indication for escalation to Therapeutic Plasma Exchange (TPE).\",\n    [3, 4],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 468,
+    "prompt_eval_count": 896,
+    "prompt_eval_duration": 1574331000,
+    "total_duration": 11381584529
+  },
+  "request_id": "trec-202172__NCT01927692__inc"
+}

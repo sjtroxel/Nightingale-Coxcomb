@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 45-year-old postmenopausal woman with cytologically confirmed breast cancer.\n1. A core biopsy revealed a 3 cm invasive ductal breast carcinoma in the left upper outer quadrant.\n2. The tumor is  HER2-positive and ER/PR negative.\n3. Axillary sampling revealed 5 positive lymph nodes.\n4. CXR was remarkable for metastatic lesions.\n5. The patient is using multivitamins and iron supplements.\n6. She does not smoke or consume alcohol.\n7. She is not sexually active and has no children.\n8. She is a candidate for tumor resection and agrees to do so prior to chemotherapy.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Epirubicin Versus Docetaxel Plus Cyclophosphamide in Lymph Node Negative, ER-positive, Her2-negative Breast Cancer\nTarget diseases: Breast Neoplasms\nInterventions: Epirubicin, Docetaxel, cyclophosphamide\nSummary: The purpose of this study is to compare the safety and efficacy of epirubicin plus cyclophosphamide versus docetaxel plus cyclophosphamide in lymph node negative, estrogen receptor (ER) positive, human epithelial growth factor receptor 2 (HER2) negative breast cancer patients as adjuvant chemotherapy.\nInclusion criteria:\n 0. Women aged ≥18 years and < 70 years with life expectancy > 12 months\n1. Have finished radical operation, pathologically verified no lymph node involvement\n2. Operation specimens are available for ER, progesterone receptor (PR) and Her2 detection, patients should be with ER positive, Her2 negative tumor.\n3. Adequate bone marrow function\n4. Adequate liver and renal function\n5. Has Eastern Cooperative Oncology Group (ECOG0 Performance Score 0-1;\n6. Women with potential child-bearing must have a negative pregnancy test (urine or serum) within 7 days of drug administration and agree to use an acceptable method of birth control to avoid pregnancy for the duration of the study;\n7. Written informed consent according to the local ethics committee requirements.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f31e0c72c9cf194c79706d028284e0ad2103a3baa206fcf46da52e8775cd2dc1",
+  "criterion_count": 8,
+  "kind": "inclusion",
+  "nct_id": "NCT02549677",
+  "patient_id": "trec-202161",
+  "request_id": "trec-202161__NCT02549677__inc"
+}

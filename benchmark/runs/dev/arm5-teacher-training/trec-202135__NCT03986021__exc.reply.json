@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1577116,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "efcf8d4c7c7b87bf75257929144481c746695d325a0cbfebae9ad095439881a2",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 47.83059797101305,
+    "started_utc": "2026-12-19T02:13:37Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:14:24.367113306Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1285,
+    "eval_duration": 45564608000,
+    "load_duration": 1577116,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is diagnosed with migraine and is 'under treatment' (Sentence 5), but the specific medication is not listed. Migraine treatments (e.g., triptans, NSAIDs) generally do not affect reproductive hormones. However, without knowing the exact drug, we cannot definitively rule out hormonal treatments (e.g., if she were on birth control for migraine prevention, though less common in 15yo without mention). Given the instruction to assume facts not mentioned are not true, and no hormonal medication is explicitly stated, we assume she is not taking such medications.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note states she lives with her parents (Sentence 6) and spends time in a library near her home (Sentence 7). There is no mention of any plans to move. Following the principle that unmentioned medically/socially important facts are assumed false, we assume she is not planning to move.\",\n    [6, 7],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has a history of recurrent bilateral headache diagnosed as migraine (Sentences 0, 5). While migraine is a chronic condition, the exclusion criterion lists specific examples (diabetes, CAH, CF, etc.) and uses 'including but not limited to'. Migraine is generally not considered a severe chronic medical condition that would disrupt the reproductive axis maturation study in the same way as the listed endocrine or autoimmune disorders. However, the 'not limited to' clause creates ambiguity. But typically, uncomplicated migraine is not an exclusion for this type of study. We will assume it does not meet the threshold of the listed severe conditions.\",\n    [0, 5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note mentions she lives with her parents (Sentence 6) but does not mention the medical history of her mother or sisters regarding PCOS or other disorders. Following the assumption that unmentioned negative findings are true, we assume no first-degree relative has these conditions.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note explicitly states 'She rarely does exercise' (Sentence 9). This directly contradicts the criterion of 'Excessive exercise (defined as running >20 miles per week or its equivalent)'.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient is a 15-year-old girl. There is no mention of pregnancy in the note. Following the assumption that unmentioned conditions are not present, we assume she is not pregnant.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"This criterion appears to be a section header ('Part 2 - Post-menarche cycle tracking') rather than a specific exclusion condition with a boolean value. It is not applicable as a standalone exclusion criterion.\",\n    [],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"The criterion specifies 'Age at menarche 10-14.5 years old'. The patient is 15 years old (Sentence 0) and has menstrual attacks associated with her period (Sentence 4), implying she has had menarche. However, the note does not state the specific age at which she had her first period. It is possible she started at 14.6 or 15. Without this specific data point, we cannot confirm if she falls within the 10-14.5 range. This is a critical piece of missing information for eligibility.\",\n    [0, 4],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The patient's BMI is 21 (Sentence 10). A BMI of 21 is well within the healthy range and certainly below the 99th percentile for a 15-year-old. The criterion requires BMI <99th percentile and weight >85% of expected. A BMI of 21 satisfies the BMI condition and implies a healthy weight.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The criterion requires the patient to be 'Approximately < 6 months post-menarchal'. The patient is 15 years old (Sentence 0) and has a history of 'recurrent' headaches associated with her menstrual period (Sentence 4), and attacks occur '2 times or more per week' (Sentence 1). This frequency and the association with menstruation strongly suggest she has been menstruating for significantly longer than 6 months (likely years). Therefore, she does not meet the '< 6 months' requirement.\",\n    [0, 1, 4],\n    \"excluded\"\n  ],\n  \"10\": [\n    \"The criterion requires normal thyroid hormone, prolactin, and testosterone levels. The patient note states 'There is nothing remarkable in her physical exam' (Sentence 11), but it does not provide results for blood tests (biochemical criteria). While the physical exam is normal, biochemical levels are not mentioned. However, the instruction says to assume facts not mentioned are not true if they are medically important. But here, the absence of lab results means we cannot confirm they are normal. Yet, in the context of a screening note, if abnormal labs were found, they would likely be noted. Assuming the 'nothing remarkable' extends to the screening context or that unmentioned labs are normal is a stretch, but given the instruction to minimize 'not enough information', we might infer normalcy. However, strictly speaking, biochemical data is missing. Let's re-evaluate: The note is a clinical summary. If she had abnormal labs, it would be a 'remarkable' finding. Sentence 11 says 'nothing remarkable'. This likely implies normal screening results. Thus, we assume normal levels.\",\n    [11],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 481,
+    "prompt_eval_count": 1539,
+    "prompt_eval_duration": 1008707000,
+    "total_duration": 46822182396
+  },
+  "request_id": "trec-202135__NCT03986021__exc"
+}

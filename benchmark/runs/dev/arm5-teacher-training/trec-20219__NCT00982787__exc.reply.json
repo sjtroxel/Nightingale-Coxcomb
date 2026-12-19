@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1057470,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a6294b3303250a0b5cf917c8346a31f1079d06edbef7c753f20d1710dd493dcb",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 34.76869430899387,
+    "started_utc": "2026-12-18T23:05:23Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:05:57.497524035Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 952,
+    "eval_duration": 32562761000,
+    "load_duration": 1057470,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient was felt to have focal epilepsy with secondary generalization due to anoxic brain injury, and the history of seizures is detailed from age 13. This suggests a reliable history of seizure semiology is available.\",\n    [0, 1, 2, 3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The note mentions the patient went 20 years without a seizure and had a recent event requiring hospitalization, but does not provide the specific seizure frequency count over the 9 weeks prior to enrollment. While the patient had a seizure recently, the exact number of complex partial seizures in the required timeframe is missing.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient was recently tapered off Dilantin, and the note suggests this medication was necessary to maintain seizure freedom. This implies that the standard of care might require a change (re-initiation or adjustment) during the study, or that the patient is currently unstable. However, the note also says the patient was back at baseline at discharge. It is unclear if the tapering was completed or if a change is mandated during the study period.\",\n    [6],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient had a 20-year seizure-free period followed by a recent seizure after tapering medication. This does not necessarily indicate 'widely fluctuating' frequency in the sense of good/bad months without cause, nor does it explicitly state a history of status epilepticus (though the current event required Valium, it is described as a seizure requiring cessation, not necessarily status epilepticus). The 20-year gap suggests stability rather than fluctuation.\",\n    [5, 6, 0],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is identified as a 41-year-old man. This criterion applies only to women who are pregnant or lactating.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient has a history of CHF (Congestive Heart Failure) and depression. The exclusion criterion lists 'significant heart disease' and 'major depression' as reasons for exclusion. CHF is a form of significant heart disease. The note lists depression in the PMH.\",\n    [0, 9],\n    \"excluded\"\n  ],\n  \"6\": [\n    \"The patient has epilepsy due to anoxic brain injury at birth and atrophic changes on MRI. There is no mention of a progressive epilepsy syndrome, neurodegenerative disorder, or dementia. The condition appears static (20 years seizure-free).\",\n    [1, 5],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not contain any laboratory results regarding renal or hepatic function (BUN, AST, ALT, alk phos). Routine blood tests are mentioned as part of the trial screening, but results are not in the note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The patient has a history of CHF (Congestive Heart Failure). The exclusion criterion explicitly states that patients with a history of heart failure are at increased risk for ventricular arrhythmias and should be excluded.\",\n    [0, 9],\n    \"excluded\"\n  ],\n  \"9\": [\n    \"The patient has a confirmed diagnosis of epilepsy with structural causes (anoxic brain injury, atrophic changes) and a clear history of seizures. There is no indication of psychogenic or non-epileptic seizures.\",\n    [1, 2],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The note does not mention alcohol or drug use, participation in other trials in the past 6 months, or compliance issues. It explicitly states the patient will comply with the protocol. There is no mention of current botanical use.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The note states that full EEG reports are pending at the time of dictation. Therefore, it is impossible to determine if the patient has generalized spike and wave discharges diagnostic of primary generalized epilepsy based on the provided text.\",\n    [8],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 410,
+    "prompt_eval_count": 1589,
+    "prompt_eval_duration": 1121141000,
+    "total_duration": 33945822138
+  },
+  "request_id": "trec-20219__NCT00982787__exc"
+}

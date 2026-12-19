@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 47-year-old Asian woman complaining of persistent feelings of sadness.\n1. She lost interest in activities she used to enjoy.\n2. She states that her mood is mostly depressed for the past 3 weeks.\n3. She also lost her appetite , which led to about 5kg weight loss.\n4. She complains of loss of energy and feelings of worthlessness nearly every day.\n5. She is not using any drugs and she does not smoke.\n6. She doesn't drink alcohol.\n7. She used to exercise every day for at least 30 min.\n8. But she doesn't have enough energy to do so for the past 3 weeks.\n9. She also has some digestive issues recently.\n10. She is married and has 4 children.\n11. She is menopausal.\n12. Her husband was recently diagnosed with colon cancer and he is starting his chemotherapy.\n13. There is nothing remarkable in her past medical history and her drug history is only positive for Vit D3 1000 units daily.\n14. Her family history is negative for any psychologic problems.\n15. Her HAM-D score is 20.\n16. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: A Study to Evaluate the Benefit of Opti-Me Application to Different Treatments of MDD\nTarget diseases: Depressive Disorder, Major\nInterventions: Opti-Me\nSummary: Major depressive disorder (MDD) is a debilitating disease characterized by depressed mood, diminished interests, impaired cognitive function and vegetative symptoms, such as disturbed sleep or appetite. MDD affects one in six adults in their lifetime. To date, decisions regarding specific treatment protocols for MDD are based on clinical experience and risk factors with limited data on outcome prediction. In addition, since it takes 8 weeks to assess if a treatment is successful, the long and often unsuccessful search for an effective antidepressant is accompanied by significant decrease in patients' quality of life, an increased risk of suicidal action, and decreased chance of response and remission with each attempt. This has led to examination of various markers (e.g., neuroimaging, electrophysiological, genetic and behavioral) in an attempt to predict the response to various forms of treatments, including pharmacotherapies and TMS (Transcranial Magnetic Stimulation) for depression.~Elminda had developed a novel, non-invasive imaging EEG-based technology, Brain Network Analytics (BNA), for visualization and quantification of specific brain functions. The rationale of the study is to develop a reliable marker for MDD treatment outcome based on the BNA.\nExclusion criteria:\n 0. History or presence of epilepsy or seizures or convulsions.\n1. History of any progressive neurological disorders in the past five ( 5 ) years.\n2. A suicidal attempt within the past year, score 5 on MADRS Item 10 (Suicidal Thoughts) according to investigator judgment based on interview or the C-SSRS questionnaire.\n3. Any clinically significant uncontrolled nervous system, gastrointestinal (GI), renal, pulmonary, cardiovascular, or hepatic concomitant disease that in the investigator's opinion would preclude patient participation.\n4. Diagnosis of a psychotic disorder.\n5. History of or current open head trauma.\n6. Metal, shrapnel or other similar objects in the head that could affect the EEG. History of craniotomy, cerebral metastases, cerebrovascular accident;\n7. Current diagnosis of schizophrenia, schizo affective disorder, dementia, mental retardation, or major depression with psychotic features;\n8. Chronic or acute pain requiring prescription pain medication(s) (narcotic or synthetic narcotic).\n9. Participation in any other therapeutic drug study within 60 days preceding inclusion.\n10. Deafness, and/or blindness.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "fb7845cc5776e4b8569051971d8707ee551dac9861d771543f391d54e84cc6bc",
+  "criterion_count": 11,
+  "kind": "exclusion",
+  "nct_id": "NCT04148612",
+  "patient_id": "trec-202134",
+  "request_id": "trec-202134__NCT04148612__exc"
+}

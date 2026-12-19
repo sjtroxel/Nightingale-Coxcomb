@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 65 yo man with history of CAD and prior MI, HLD, HTN, ventricular tachycardia, and syncope was admitted earlier today evaluation of syncope and ventricular arrhythmias.\n1. He was recently discharged after a negative work-up for syncope which included the implantation of a cardiac monitoring device.\n2. It was interrogated at the OSH and per report the monitor read from yesterday: 40 seconds of VT and then bradycardia with a rate of 39 shortly thereafter corresponding with his symptoms.\n3. Overnight, the patient went into monomorphic VT on telemetry.\n4. The patient was found to be unresponsive.\n5. CPR was initiated, unclear if the patient had a pulse.\n6. Within one minute the patient returned to sinus rhythm.\n7. The patient does not report any symptoms prior to this episode.\n8. Currently, the patient feels presyncope and nausea, but denies chest pain.\n9. Patient is to be transferred to the CCU for catheterization and EPS.\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Fast VT Episodes Are Terminated by ATP One Shot\nTarget diseases: Ventricular Tachycardia, Monomorphic\nInterventions: ATP One Shot ON, ATP One Shot OFF\nSummary: Many arrhythmias detected in the ventricular fibrillation (VF)-zone picture monomorphic ventricular tachycardia (VT) and, hence, could be terminated by antitachycardia pacing (ATP) treatment. Advantages of successful ATP are the painlessness termination and the shortened duration of arrhythmia. The ATP One Shot algorithm is integrated in the latest family of implantable cardioverter defibrillators (ICDs) from BIOTRONIK (Lumax). It allows a single delivery of ATP before charging capacitors to terminate lethal arrhythmia by painful shock.~The present study evaluates the efficacy of the ATP One Shot algorithm for the termination of fast VT episodes. 200 patients with secondary prophylactic ICD indication will be followed for 18 months. Spontaneous episodes detected in the VF-zone of the ICD will be evaluated with regard to cycle length, episode duration and course of device therapy.\nExclusion criteria:\n 0. ICD indication for reason of non-sustained VT post MI, positive family history for SCD (Brugada-, long/short QT-Syndrome), hypertrophic cardiomyopathy, primary prophylactic indication (e.g. SCD-HeFT, Madit II)\n1. Patients not capable of participating in the follow-ups\n2. Minors and pregnant women\n3. Patients who are already enrolled in another study\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "92841afde7b2d180e2e9eb5496343c30789d8fd01aff0381f5408bf9e5f5af62",
+  "criterion_count": 4,
+  "kind": "exclusion",
+  "nct_id": "NCT00617578",
+  "patient_id": "trec-202119",
+  "request_id": "trec-202119__NCT00617578__exc"
+}

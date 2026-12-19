@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1093551,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "039ae0555837ff2cb5395e25ba66cbfc87cd8d94d0a04285f3baede65918de02",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 10.212627590022748,
+    "started_utc": "2026-12-18T22:01:51Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:02:01.167335223Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 253,
+    "eval_duration": 8212383000,
+    "load_duration": 1093551,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a birth weight between 501 and 1000 grams. The patient note states the current weight is 2.1 kg (2100 grams) at 3 days of age. While birth weight is not explicitly stated, a weight of 2100g at day 3 for a 34-week gestation infant strongly implies a birth weight significantly higher than 1000g (as infants typically lose weight initially or gain slowly, not dropping from >1000g to 2100g is impossible, and 2100g is already double the upper limit). Therefore, the patient does not meet the weight requirement.\",\n    [3],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to be between 12 and 36 hours postnatal age. The patient note explicitly states the patient is a '3-day-old' infant. 3 days equals 72 hours, which is outside the 12-36 hour window.\",\n    [0],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 442,
+    "prompt_eval_count": 1074,
+    "prompt_eval_duration": 822770000,
+    "total_duration": 9727870332
+  },
+  "request_id": "trec-202173__NCT00114543__inc"
+}

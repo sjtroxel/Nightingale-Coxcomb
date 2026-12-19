@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 46-year-old Asian woman  with MDD  complains of persistent feelings of sadness and loss of interest in daily activities.\n1. She states that her mood is still depressed most of the days.\n2. She complains of loss of energy and feelings of worthlessness nearly every day.\n3. She is on anti-depressants for the past 6 months, but the symptoms are still present.\n4. She does not drink alcohol or smoke.\n5. She used to exercise every day for at least 30 min., but she doesn't have enough energy to do so for the past 3 weeks.\n6. She also has some digestive issues recently.\n7. She is married and has 4 children.\n8. She is menopausal.\n9. Her husband was diagnosed with colon cancer a year ago and is undergoing chemotherapy.\n10. Her past medical history is unremarkable.\n11. Her family history is negative for any psychologic problems.\n12. Her HAM-D score is 20.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Depression Symptoms Among Ever Married Females Attending Primary Health Care Units in Dairut City\nTarget diseases: Depressive Symptoms\nInterventions: \nSummary: Depression is defined as a cluster of specific symptoms with associated impairment. The clinical and diagnostic features of the disorder are broadly similar in adolescents and adults.~Nevertheless, depression in adolescents is more often missed than it is in adults, possibly because of the prominence of irritability, mood reactivity, and fluctuating symptoms in adolescents.~While depression is the leading cause of disability for both males and females, the burden of depression is 50% higher for females than males. In fact, depression is the leading cause of disease burden for women in both high-income and low- and middle-income countries.\nInclusion criteria:\n 0. Married\n1. Divorced\n2. Separated\n3. Widow\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "ef80066856de1cfdbe873f3dbdfdfe36a118199206ca0f9e33a97e647f16ef43",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT03846674",
+  "patient_id": "trec-202170",
+  "request_id": "trec-202170__NCT03846674__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 981991,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7f25d4d8c3cd539faaed9505feac6c156ad7059d5e5ee766c5594ad191f6d01a",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 29.008053876983467,
+    "started_utc": "2026-12-19T00:54:12Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:54:40.82590741Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 823,
+    "eval_duration": 27298736000,
+    "load_duration": 981991,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states it is her first time getting the vaccine this year (Sentence 2), implying no recent flu vaccine. There is no mention of blood products, live attenuated vaccines, or other inactivated vaccines within the specified windows. Assuming absence of mention implies absence of these events.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"Sentence 2 states it is her first time getting the vaccine this year, which excludes receiving the 2014-2015 flu vaccine. There is no mention of a confirmed case of influenza during that period. Assuming no mention means no history.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"Sentence 6 states she is not on any medications, and Sentence 1 states she has no underlying disease. There is no mention of antibiotic use in the past 6 months or expectation of future use. Assuming no mention implies no antibiotic use.\",\n    [1, 6],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention the use of probiotics or prebiotics. Sentence 6 states she is not on any medications. Assuming no mention implies she has not taken them.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"Sentence 6 states she is not on any medications, which covers proton pump inhibitors, H2 blockers, and antacids. No history of regular use is mentioned.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"Sentence 8 explicitly states she has no history of allergies to any food or drugs. While this doesn't explicitly say 'vaccines', the general statement of no allergies and the context of being healthy suggests no allergic response to past vaccinations. Assuming no specific mention of vaccine allergy means none exists.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"Sentence 1 states she has no underlying disease and is healthy. Sentence 6 states she is not on any medications (including steroids). Therefore, she does not have conditions or take drugs that weaken the immune system.\",\n    [1, 6],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"Sentence 1 states she has no underlying disease and is healthy. Sentence 9 confirms she is otherwise healthy. There is no mention of diabetes, heart disease, lung disease, autoimmune diseases, or hypertension.\",\n    [1, 9],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"Sentence 1 states she has no underlying disease. Sentence 9 mentions a tonsillectomy but states she is otherwise healthy. There is no mention of neurological conditions like seizures, Parkinson's, or meningitis.\",\n    [1, 9],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"Sentence 1 states she has no underlying disease. Sentence 9 states she is otherwise healthy. There is no mention of gastrointestinal, kidney, or liver diseases.\",\n    [1, 9],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"Sentence 10 states the patient will comply with the trial protocol without practical issues. Sentence 1 states she is healthy. There is no mention of alcohol/drug abuse or psychiatric conditions.\",\n    [1, 10],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"Sentence 3 states she uses barrier methods of contraception, implying she is not pregnant. There is no mention of breastfeeding. The use of contraception suggests pregnancy is being actively prevented.\",\n    [3],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 441,
+    "prompt_eval_count": 1261,
+    "prompt_eval_duration": 1058361000,
+    "total_duration": 28626480147
+  },
+  "request_id": "trec-202133__NCT02154061__exc"
+}

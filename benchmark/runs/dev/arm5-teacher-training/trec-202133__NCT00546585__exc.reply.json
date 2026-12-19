@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 993671,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e2c614aa03474202d98d8e3dc35ba58506cca70ccaa2ef8637382d43e6552df0",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 58.6804840049881,
+    "started_utc": "2026-12-18T22:03:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:03:59.806145176Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1775,
+    "eval_duration": 56907856000,
+    "load_duration": 993671,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states she has no history of allergies to any food or drugs (Sentence 8). While egg allergy is a specific food allergy, the general statement of no food allergies strongly implies she does not have an egg allergy. There is no evidence of allergy to other vaccine components.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient is a 42-year-old woman. The criterion applies to females of childbearing potential. While she uses barrier contraception (Sentence 3), her menstrual cycle is irregular (Sentence 4), which might suggest perimenopause, but at 42, she is generally considered of childbearing potential unless proven otherwise. However, the note does not mention a pregnancy test result or breastfeeding status. Since the note does not explicitly state she is pregnant or breastfeeding, and she is described as 'healthy' with no underlying disease, we assume she is not currently pregnant or breastfeeding based on the absence of such critical medical facts in a 'healthy' patient note.\",\n    [3, 4],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is described as 'healthy' with 'no underlying disease' (Sentence 1) and is 'not on any medications' (Sentence 6). There is no mention of immunosuppression, cytotoxic drugs, chemotherapy, or radiation. The absence of these conditions in a healthy patient note allows us to assume she does not meet this exclusion criterion.\",\n    [1, 6],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient is described as 'healthy' with 'no underlying disease' (Sentence 1) and her past surgical history is only significant for a tonsillectomy (Sentence 9). There is no mention of neoplastic disease or hematologic malignancy. We assume she does not have these conditions.\",\n    [1, 9],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is 'not on any medications' (Sentence 6). There is no mention of steroid use. We assume she has not used long-term oral, parenteral, or high-dose inhaled steroids.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention receiving immunoglobulin or blood products. Given the description of her as 'healthy' and 'not on any medications', and the lack of recent hospitalization or specific procedures mentioned, we assume she has not received these products within the last 3 months.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient is getting her flu shot for the first time this year (Sentence 2). The note does not mention receiving any other licensed vaccines within the last 2 or 4 weeks. As she is coming in for a flu shot and is otherwise healthy, we assume no recent conflicting vaccinations.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient is described as 'healthy' with 'no underlying disease' (Sentence 1). There is no mention of chronic liver disease, renal disease, neurological disorders, diabetes, or transplant history. We assume she does not have these conditions.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient has no history of allergies to drugs (Sentence 8) and is getting her first flu vaccine this year (Sentence 2). There is no mention of severe reactions to previous influenza vaccines. We assume she has no such history.\",\n    [2, 8],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient is described as 'healthy' (Sentence 0, 1, 9) and is coming for a routine flu shot. There is no mention of acute illness or fever. We assume she does not have an acute illness or temperature >100.4 F.\",\n    [0, 1, 9],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient is 'not on any medications' (Sentence 6) and is described as 'healthy'. There is no mention of receiving experimental agents. We assume she has not received any experimental agents recently.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note states she will comply with the trial protocol (Sentence 10) and does not mention plans to enroll in other trials. We assume she does not plan to enroll in another trial.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient is described as 'healthy' (Sentence 0, 1, 9) and will comply with the protocol (Sentence 10). There is no indication of conditions placing her at risk or preventing protocol compliance.\",\n    [0, 1, 9, 10],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient is described as 'healthy' with 'no underlying disease' (Sentence 1). There is no mention of psychiatric diagnoses like schizophrenia or bipolar disease. We assume she does not have these conditions.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient is described as 'healthy' (Sentence 1) with no history of psychiatric illness mentioned. We assume she has not been hospitalized for psychiatric illness or had suicide attempts.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient is 'not on any medications' (Sentence 6). Therefore, she is not receiving psychiatric drugs.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"This criterion lists specific psychiatric drugs. Since the patient is 'not on any medications' (Sentence 6), she is not taking any of these drugs.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The patient is described as 'healthy' with 'no underlying disease' (Sentence 1). There is no mention of HIV, Hepatitis B, or Hepatitis C. We assume she does not have these infections.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient is described as 'healthy' (Sentence 1) and 'not on any medications' (Sentence 6). There is no mention of alcohol or drug abuse. We assume she does not have a history of abuse in the last 5 years.\",\n    [1, 6],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"The patient note does not mention travel plans. However, the absence of travel plans in a note describing a healthy patient coming for a flu shot does not confirm she won't travel. But typically, if a patient plans to travel internationally, it might be noted as a potential conflict or risk. Without explicit mention, and given the instruction to assume facts not mentioned are not true if they are medically important, we assume she does not plan to travel. However, travel plans are often not recorded in a general health note unless relevant to the current visit. This is a borderline case, but given the 'healthy' status and lack of mention, we lean towards 'not excluded' assuming no travel is planned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"20\": [\n    \"The patient is described as 'healthy' with 'no underlying disease' (Sentence 1). There is no mention of Guillain-Barre syndrome. We assume she does not have this history.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"21\": [\n    \"The patient is described as 'healthy' (Sentence 0, 1, 9) and will comply with the protocol (Sentence 10). There is no condition mentioned that would interfere with study completion.\",\n    [0, 1, 9, 10],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 441,
+    "prompt_eval_count": 1675,
+    "prompt_eval_duration": 1116604000,
+    "total_duration": 58221554427
+  },
+  "request_id": "trec-202133__NCT00546585__exc"
+}

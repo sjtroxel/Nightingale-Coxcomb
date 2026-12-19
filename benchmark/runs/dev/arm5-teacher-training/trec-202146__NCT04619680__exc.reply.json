@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1408717,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6ad85a157057dce3bca36ec071bd3231f504e6c5729bec77e68ff5b1a2ae5f85",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 7.8160693630052265,
+    "started_utc": "2026-12-18T23:22:29Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:22:36.728290951Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 136,
+    "eval_duration": 6190180000,
+    "load_duration": 1408717,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a case of active pulmonary tuberculosis (positive sputum culture for Mycobacterium tuberculosis) with no mention of a SARS-CoV-2 (COVID-19) diagnosis. The trial specifically targets patients with lung disease related to COVID-19. Since the patient does not have the target disease (COVID-19 related lung injury), the exclusion criteria for this specific trial are not applicable to him as he is ineligible based on the inclusion criteria (target disease) rather than a specific exclusion criterion listed under item 0.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 450,
+    "prompt_eval_count": 1101,
+    "prompt_eval_duration": 924131000,
+    "total_duration": 7298204037
+  },
+  "request_id": "trec-202146__NCT04619680__exc"
+}

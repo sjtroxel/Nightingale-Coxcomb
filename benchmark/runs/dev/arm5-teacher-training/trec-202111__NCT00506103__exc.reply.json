@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2074741,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ec86fdd9c22692139b59b1be11ecf100f701ca1e16aa24759c7f88e9db65cce5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 25.086937689979095,
+    "started_utc": "2026-12-18T22:26:55Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:27:20.252148707Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 728,
+    "eval_duration": 23028173000,
+    "load_duration": 2074741,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients requiring lateral compartment neck dissection or mediastinal dissection. The patient note states the cancer is metastatic to lymph nodes and adrenal glands, but does not specify the location of the lymph node metastasis (e.g., lateral vs. central) or state that a lateral compartment or mediastinal dissection is required. The note mentions 's/p neck mass resection' and 'unable to perform thyroidectomy' due to proximity to nerves, but does not explicitly mandate the excluded procedures. Since the note does not confirm the requirement for these specific dissections, and it is possible a good note would omit the specific surgical plan if not yet determined or if central dissection is the only plan, we cannot confirm exclusion. However, given the metastatic nature to lymph nodes, there is a risk, but without explicit mention of 'lateral' or 'mediastinal' dissection requirement, we assume the criterion is not met based on available text.\",\n    [0, 1],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with clinical or laboratory indicators of coagulation disorders. The patient note mentions a 'high bleed risk' due to tumor proximity and size, but this is a surgical risk factor, not necessarily a systemic coagulation disorder (like hemophilia or thrombocytopenia). There is no mention of abnormal lab values (INR, platelets) or a diagnosis of a coagulation disorder. The 'high bleed risk' is attributed to anatomical factors ('proximity to trachea... and large tumor size'), not a coagulopathy. Therefore, the patient does not meet the criterion for a coagulation disorder.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with preexisting vocal cord palsy or fixation of the tumor to the recurrent larynge nerve requiring transection. The note states the patient has a 'high bleed risk, proximity to trachea and recurrent laryngeal nerve', but does not state that the vocal cord is palsied or that the tumor is fixed to the nerve requiring transection. The inability to perform thyroidectomy is attributed to these risks, but not explicitly to preexisting palsy or required nerve transection. Without direct evidence of palsy or required transection, we assume the patient does not meet this exclusion.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with massive extracapsular extension to surrounding soft tissues. The note mentions 'large tumor size' and 'proximity to trachea and recurrent laryngeal nerve', which suggests local invasion or close proximity, but does not explicitly use the term 'massive extracapsular extension'. While the tumor is large and close to vital structures, 'massive extracapsular extension' is a specific pathological or radiological finding not explicitly confirmed in the text. However, the inability to perform thyroidectomy due to proximity might imply significant extension, but without the specific terminology or confirmation of 'massive' extension, we cannot definitively exclude. Given the instruction to assume facts not mentioned are not true if medically important, and 'massive extracapsular extension' is a specific exclusion trigger, we classify as not excluded based on lack of explicit confirmation.\",\n    [1],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 444,
+    "prompt_eval_count": 929,
+    "prompt_eval_duration": 689954000,
+    "total_duration": 24117077372
+  },
+  "request_id": "trec-202111__NCT00506103__exc"
+}

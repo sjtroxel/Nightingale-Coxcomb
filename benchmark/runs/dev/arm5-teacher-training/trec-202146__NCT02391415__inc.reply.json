@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2496187,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "bd248c9474d33dc538eb533d83a86dc5788eddcac1b9472b2c4799e55899186e",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 37.46459897200111,
+    "started_utc": "2026-12-18T23:36:37Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:37:15.050529883Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1082,
+    "eval_duration": 35565916000,
+    "load_duration": 2496187,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion refers to the infant's mother, but the patient note describes a 30-year-old male patient with active tuberculosis. The patient is not an infant's mother, making this criterion not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The criterion requires the infant's mother to be aged 18 or older. The patient note describes a 30-year-old male, not an infant's mother. This criterion is not applicable to the patient.\",\n    [],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The criterion requires the infant's mother to comply with the protocol and sign consent. The patient note describes a male patient, not an infant's mother. This criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The criterion requires the infant's mother to have no symptoms of active TB. The patient note describes a male patient with active TB symptoms (cough, fever, night sweats). Since the patient is not an infant's mother, this criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"4\": [\n    \"The criterion requires the infant's mother to remain reachable and not relocate. The patient note describes a male patient, not an infant's mother. This criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The criterion requires the infant's mother to test negative for HIV. The patient note describes a male patient, not an infant's mother. This criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"The criterion requires the infant's mother to test positive for HIV and meet specific ART criteria. The patient note describes a male patient, not an infant's mother. This criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"The criterion requires the infant's mother to test negative for Hepatitis B and syphilis. The patient note describes a male patient, not an infant's mother. This criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"8\": [\n    \"The criterion requires the infant's mother to have no history of diabetes. The patient note describes a male patient, not an infant's mother. This criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"9\": [\n    \"The criterion restricts the infant's mother's participation in other clinical trials. The patient note describes a male patient, not an infant's mother. This criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"10\": [\n    \"The criterion requires the infant's mother to have no known history of immunodeficiency. The patient note describes a male patient, not an infant's mother. This criterion is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"11\": [\n    \"The criterion refers to the infant, but the patient note describes a 30-year-old male. The patient is not an infant, making this criterion not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"12\": [\n    \"The criterion requires the patient to be a healthy newborn infant aged 0 to 12 days. The patient note describes a 30-year-old male with active tuberculosis. The patient does not meet the age or health status requirements, and is not an infant.\",\n    [0, 5, 6],\n    \"not included\"\n  ],\n  \"13\": [\n    \"The criterion requires birth weight and Apgar score data for a newborn. The patient is a 30-year-old adult, so these metrics are not applicable to the current patient status.\",\n    [],\n    \"not applicable\"\n  ],\n  \"14\": [\n    \"The criterion requires no skin lesions at the injection site for an infant. The patient is a 30-year-old adult, not an infant, making this criterion not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"15\": [\n    \"The criterion requires no routine BCG vaccination for an infant. The patient is a 30-year-old adult, not an infant, making this criterion not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"16\": [\n    \"The criterion requires adherence to the South African EPI schedule for an infant. The patient is a 30-year-old adult, not an infant, making this criterion not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"17\": [\n    \"The criterion restricts the infant's participation in other clinical trials. The patient is a 30-year-old adult, not an infant, making this criterion not applicable.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 461,
+    "prompt_eval_count": 1822,
+    "prompt_eval_duration": 1217060000,
+    "total_duration": 36975677382
+  },
+  "request_id": "trec-202146__NCT02391415__inc"
+}

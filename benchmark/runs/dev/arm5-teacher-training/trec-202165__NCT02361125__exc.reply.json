@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1099700,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a1a9d18b0246266e5e4e1e0018aaa5787269811a9b71b01add938d7ffa249137",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.38417558200308,
+    "started_utc": "2026-12-18T22:14:40Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:15:06.643033006Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 795,
+    "eval_duration": 22247535000,
+    "load_duration": 1099700,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with hypersensitivity to methylphenidate. The patient note does not mention any history of hypersensitivity or allergies to methylphenidate. Since no such adverse reaction is recorded, we assume the patient does not have this contraindication.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients currently on methylphenidate or within the last 10 days. The patient's medication list includes insulin and vitamin D, with no mention of methylphenidate. We assume the patient is not taking this medication.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients unable to complete assessments or understand recommendations. Sentence 8 explicitly states the patient will provide informed consent and comply with the protocol without practical issues, indicating cognitive ability to participate.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes pregnant/lactating women or women of childbearing age not on birth control. The patient is identified as a 25-year-old man in sentence 0, making pregnancy and lactation criteria not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients taking MAO inhibitors, tricyclic antidepressants, clonidine, psychostimulants, steroids, or other fatigue medications. The patient is taking insulin and vitamin D (sentence 4). There is no mention of the excluded drug classes. We assume the patient is not taking them.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with glaucoma, marked anxiety disorder, or substance abuse history. The patient note states past medical history is not significant for other issues (sentence 5) and does not mention these specific conditions. We assume the patient does not have them.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients with a CAGE questionnaire score of 2 or above. The patient note does not contain a CAGE score or any mention of alcohol screening results. While sentence 5 mentions no significant history, it does not explicitly rule out alcohol issues or provide the score. However, in the absence of a specific screening result in a clinical note, and given the instruction to assume facts not mentioned are not true if they are medically important and would likely be recorded if present, we infer the patient does not meet the exclusion threshold. Alternatively, if strict adherence to 'no direct evidence' is required, it could be 'not enough information', but the instruction says to minimize 'not enough information' by assuming unmentioned medically important facts are false. Given the context of a recruitment check, the absence of a positive CAGE score implies eligibility.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes patients with history of seizures, uncontrolled CNS disease, or significant hepatic/renal dysfunction. The patient has type 1 diabetes and cardiomyopathy (sentences 0, 3), but no mention of seizures, CNS disease, or liver/kidney failure. Lab values (sentence 7) show normal glucose and lipids, but do not explicitly list liver or kidney function tests (e.g., Creatinine, BUN, ALT, AST). However, sentence 5 states 'past medical history is not significant for any other medical issues', which implies no history of seizures or significant organ dysfunction. We assume the patient does not meet this exclusion.\",\n    [5, 7],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 1069,
+    "prompt_eval_duration": 728669000,
+    "total_duration": 23183436439
+  },
+  "request_id": "trec-202165__NCT02361125__exc"
+}

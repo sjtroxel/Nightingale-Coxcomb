@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 46-year-old Asian woman  with MDD  complains of persistent feelings of sadness and loss of interest in daily activities.\n1. She states that her mood is still depressed most of the days.\n2. She complains of loss of energy and feelings of worthlessness nearly every day.\n3. She is on anti-depressants for the past 6 months, but the symptoms are still present.\n4. She does not drink alcohol or smoke.\n5. She used to exercise every day for at least 30 min., but she doesn't have enough energy to do so for the past 3 weeks.\n6. She also has some digestive issues recently.\n7. She is married and has 4 children.\n8. She is menopausal.\n9. Her husband was diagnosed with colon cancer a year ago and is undergoing chemotherapy.\n10. Her past medical history is unremarkable.\n11. Her family history is negative for any psychologic problems.\n12. Her HAM-D score is 20.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Adapted Cognitive Behavioral Treatment for Depression in Patients With Moderate to Severe Traumatic Brain Injury\nTarget diseases: Major Depressive Disorder, Traumatic Brain Injury\nInterventions: Cognitive Behavioral Therapy for individuals with TBI, Waitlist Control\nSummary: Cognitive behavioral therapy for major depressive disorder (MDD) was adapted for individuals with moderate to severe traumatic brain injury (TBI) (CBT-TBI). A structured, treatment manual was developed.~The primary aim is to evaluate the acceptability and tolerability of, and adherence to, CBT-TBI in a randomized waitlist-controlled, 12-week pilot trial (N=40).~The exploratory aim is to evaluate the potential efficacy of CBT-TBI for MDD in the randomized pilot trial (N=40) and possible moderators and mediators of outcome.\nExclusion criteria:\n 0. Uncontrolled medical illness\n1. Behavioral dyscontrol, defined as the presence of verbally or physically aggressive behavior in the past month, as evidenced in medical records, pre-screening interviews, or observed by any study staff\n2. Presents with PTSD as the primary diagnosis, as determined by a clinician\n3. Substance use disorder, moderate or severe, within the past 6 months\n4. Has bipolar disorder, a primary psychotic disorder or current psychotic symptoms, or acute suicidality or homicidality\n5. Currently receiving regular (≥ 2 times/ mo.) psychosocial treatment for depression\n6. Has participated in CBT for depression within the past 6 months\n7. Individuals with history of dementia or severe cognitive impairment that is not related to TBI (e.g., cognitive impairment requiring assistance with basic activities of daily living, such as getting ready in the morning)\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "6814c499b70a79c2ca7948e9e02b97c9474ac1df40d70595ce3f0d763e8f14bc",
+  "criterion_count": 8,
+  "kind": "exclusion",
+  "nct_id": "NCT03307070",
+  "patient_id": "trec-202170",
+  "request_id": "trec-202170__NCT03307070__exc"
+}

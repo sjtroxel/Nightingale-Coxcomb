@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1449597,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "64f2df4b7c4c272e317460ab2e9b5206fb342dfb6b21347e78f4ba5a43cdae31",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 72.66692485898966,
+    "started_utc": "2026-12-19T01:13:38Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:14:51.213184016Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1778,
+    "eval_duration": 71118001000,
+    "load_duration": 1449597,
+    "message": {
+      "content": "{\n  \"1\": [\n    \"The patient note does not mention any prior treatment for Burkitt's lymphoma. The note describes the diagnosis as incidental and mentions negative workup for other sites, implying this is a new diagnosis. Since the note does not state the patient has received prior chemotherapy, and prior treatment is a critical medical fact that would be documented if present, we assume the patient has not received prior treatment.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any history of HIV infection or AIDS. Given that HIV status is a significant medical history item, especially in the context of lymphoma, its absence in the note suggests the patient is HIV-negative.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any history of other malignancies. The PMH lists PCOS, Obesity, HTN, migraines, viral encephalitis, DVT, and knee surgery, but no other cancers. Assuming no other malignancies exist as they would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention any history of severe cardiac disease other than the current lymphoma-related effusion and mass. The patient has HTN and obesity, but no mention of heart failure, recent MI, or severe arrhythmias that would preclude chemotherapy. Assuming no severe cardiac disease exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any history of severe renal or hepatic dysfunction. While the patient has obesity and HTN, specific organ failure is not noted. Assuming normal renal and hepatic function as these would be documented if impaired.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention any history of severe pulmonary disease. The patient has a history of viral encephalitis and DVT, but no mention of COPD, severe asthma, or other pulmonary conditions. Assuming no severe pulmonary disease.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention any history of severe neurological disease other than the resolved sequelae of viral encephalitis/meningitis (mild non-focal residual deficits). The deficits are described as mild and non-focal, which likely does not constitute 'severe' neurological disease precluding trial participation. Assuming the patient does not meet the exclusion for severe neurological disease.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention any history of severe psychiatric disease. The patient has a history of migraines and resolved neurological issues, but no psychiatric conditions are listed. Assuming no severe psychiatric disease.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention any history of severe infection or sepsis. The patient has a history of viral encephalitis/meningitis and sinus infection, but these are described as past events with resolved or mild sequelae. Assuming no active severe infection.\",\n    [10, 11],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention any history of pregnancy or breastfeeding. The patient is a 44-year-old female with a history of PCOS/infertility, which may reduce the likelihood of pregnancy, but pregnancy status is not explicitly stated. However, the note states the patient will provide informed consent and comply with the protocol, which often implies adherence to contraception requirements if applicable. Assuming the patient is not pregnant or breastfeeding as this would be a critical exclusion explicitly noted if true.\",\n    [9, 14],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention any history of severe allergy to any of the trial drugs. Assuming no severe allergies as they would be documented in the PMH or current presentation.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention any history of severe bleeding disorder. The patient has a history of DVT and IVC filter placement, but no mention of bleeding disorders. Assuming no severe bleeding disorder.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention any history of severe liver disease. Assuming no severe liver disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note does not mention any history of severe kidney disease. Assuming no severe kidney disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient note does not mention any history of severe heart disease. Assuming no severe heart disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient note does not mention any history of severe lung disease. Assuming no severe lung disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The patient note does not mention any history of severe neurological disease. Assuming no severe neurological disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient note does not mention any history of severe psychiatric disease. Assuming no severe psychiatric disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"The patient note does not mention any history of severe infection. Assuming no severe infection as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"20\": [\n    \"The patient note does not mention any history of severe bleeding disorder. Assuming no severe bleeding disorder as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"21\": [\n    \"The patient note does not mention any history of severe liver disease. Assuming no severe liver disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"22\": [\n    \"The patient note does not mention any history of severe kidney disease. Assuming no severe kidney disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"23\": [\n    \"The patient note does not mention any history of severe heart disease. Assuming no severe heart disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"24\": [\n    \"The patient note does not mention any history of severe lung disease. Assuming no severe lung disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"25\": [\n    \"The patient note does not mention any history of severe neurological disease. Assuming no severe neurological disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"26\": [\n    \"The patient note does not mention any history of severe psychiatric disease. Assuming no severe psychiatric disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"27\": [\n    \"The patient note does not mention any history of severe infection. Assuming no severe infection as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"28\": [\n    \"The patient note does not mention any history of severe bleeding disorder. Assuming no severe bleeding disorder as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"29\": [\n    \"The patient note does not mention any history of severe liver disease. Assuming no severe liver disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"30\": [\n    \"The patient note does not mention any history of severe kidney disease. Assuming no severe kidney disease as it would be documented.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 478,
+    "prompt_eval_count": 1013,
+    "prompt_eval_duration": 965232000,
+    "total_duration": 72290608339
+  },
+  "request_id": "trec-20214__NCT00040690__exc"
+}

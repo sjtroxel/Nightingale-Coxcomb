@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Patient is a 55yo woman with h/o ESRD on HD and peritoneal dialysis who presented with watery, non bloody diarrhea and weakness.\n1. She has a history of 2 prior C diff infections, the most recent just 1 month ago.\n2. Recent antibx use in the last month on prior admission.\n3. Was also txd for Cdiff at that time for 14 d. course with po vanco.\n4. Pt was initially admitted to the ICU and was septic on pressors (levophed) until the morning of [**8-26**] with leukocytosis but no fever.\n5. C diff assay positive on admission, and pt had leukocytosis consistent with C diff.\n6. Patient was placed on Vanco po, Flagyl IV and Flagyl po initially, and when patient improved she was transitioned to Vanco oral and Flagyl oral on [**8-29**].\n7. Patient was treated with Vanco for an extended course of 6 weeks given her recurrent C diff.\n8. Pt was also encouraged to take probiotics and to bleach her home when she was discharged.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Effect of Different Hemodialysis Modality on Adiponectin,Vascular Function and Clinical Prognosis\nTarget diseases: End-Stage Renal Disease\nInterventions: conventional artificial kidney (AK) vs. high flux AK\nSummary: Adiponectin, an adipose tissue derived protein, with anti-inflammatory properties that is secreted from adipose tissue, is associated with insulin resistance. It has been shown to be a predictor of cardiovascular events in both the general population and patients undergoing hemodialysis. Adiponectin levels were inversely related to body mass index values, plasma leptin levels, insulin levels, serum triglyceride levels, and homeostatic model assessment index values. In addition to it's ability in increasing insulin sensitivity, adiponectin was demonstrated to have anti-inflammatory and anti-atherogenic properties. In patients with ESRD, renal replacement method was either peritoneal dialysis or HD. High efficient dialysis methods such as high flux HD and HDF had been used more and more popularly. High flux HD and HDF have the advantages in middle to large molecule removal, and better hemodynamic stability. Better clinical prognosis has been shown in patients undergoing high flux HD or HDF. Although studies have demonstrated that the plasma adiponectin levels were elevated in patients receiving HD, whether different dialysis modality will interfere the plasma adiponectin levels and patients' prognosis remain unknown. The current project is planned to investigate the effects of different HD modality on the plasma adiponectin levels and its correlation other serum inflammatory markers and vascular function. Patients' long term prognosis will also be assessed in the present study.\nExclusion criteria:\n 0. Not ESRD, temporary HD, active infection, during admission, allergy to chosen AK, without informed consent\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "e5cd5153cd71b4f191e61e68ab96feb66426315c41258c54fe6c8e368751418b",
+  "criterion_count": 1,
+  "kind": "exclusion",
+  "nct_id": "NCT00155363",
+  "patient_id": "trec-20216",
+  "request_id": "trec-20216__NCT00155363__exc"
+}

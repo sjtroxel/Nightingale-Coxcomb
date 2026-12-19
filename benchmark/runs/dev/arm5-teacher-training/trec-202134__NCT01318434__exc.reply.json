@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1613785,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c301c08c73fe7a6aaeb573aa518fc646d142da666bf76b74e9e0af4e123e4496",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 84.03099931500037,
+    "started_utc": "2026-12-18T23:52:53Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:54:17.617098075Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 2200,
+    "eval_duration": 81399992000,
+    "load_duration": 1613785,
+    "message": {
+      "content": "{\n  \"0\": \"The patient is a 47-year-old woman (Sentence 0) and is menopausal (Sentence 11). Menopausal women are generally not considered Women of Childbearing Potential (WOCBP) as they are no longer fertile. Therefore, the criterion regarding pregnancy prevention for WOCBP is not applicable.\",\n  \"1\": \"The patient is menopausal (Sentence 11), meaning she is not a WOCBP. Consequently, criteria regarding contraceptive methods for WOCBP are not applicable.\",\n  \"2\": \"The patient is menopausal (Sentence 11), indicating she is not pregnant or breastfeeding. There is no evidence of pregnancy or breastfeeding.\",\n  \"3\": \"The patient is menopausal (Sentence 11), so she is not at risk of pregnancy. A pregnancy test is not applicable to her status as a non-fertile woman.\",\n  \"4\": \"The patient is female (Sentence 0), so the criterion regarding sexually active fertile men is not applicable.\",\n  \"5\": \"The patient note states her drug history is only positive for Vit D3 (Sentence 13) and she has no prior antidepressant treatment history mentioned. The criterion requires an inadequate response to more than 1 prior adequate trial of antidepressants. Since she has no history of such trials, she does not meet the premise of having had these trials. However, the criterion is phrased as 'Patients who do not report any prior inadequate response... or report an inadequate response... to more than 1 prior adequate trials'. If she has had 0 trials, she does not meet the 'more than 1' condition. But the first part says 'do not report any prior inadequate response'. This is ambiguous. Usually, this criterion excludes patients who have NOT failed prior treatments (i.e., treatment-naive patients are excluded because the study is for inadequate responders). Since she has no history of antidepressant use, she has not demonstrated an inadequate response to >1 trials. Thus, she is excluded because she does not meet the inclusion requirement of being an inadequate responder to prior SSRIs/SNRIs. The exclusion criterion effectively filters out those who haven't failed prior treatments. She has not failed prior treatments because she hasn't taken them. Therefore, she is excluded.\",\n  \"6\": \"The patient's drug history is only positive for Vit D3 (Sentence 13). There is no mention of adjunctive medications like buspirone, atypical antipsychotics, or lithium. Assuming no such medications are used.\",\n  \"7\": \"The patient note does not mention any involuntary commitment or hospitalization within the last 4 weeks. Sentence 13 states 'nothing remarkable in her past medical history'. Assuming no recent hospitalization.\",\n  \"8\": \"The patient note mentions sadness, loss of interest, etc., consistent with MDD. It does not mention other Axis I disorders like GAD, Social Anxiety, or Specific Phobia. Sentence 14 says family history is negative for psychologic problems. No evidence of other unstable Axis I disorders.\",\n  \"9\": \"The patient note describes depressive symptoms (sadness, worthlessness) but does not mention hallucinations, delusions, or psychotic symptoms. Assuming none are present.\",\n  \"10\": \"The patient states she is not using any drugs (Sentence 5) and does not smoke or drink alcohol (Sentence 5, 6). No evidence of substance use disorder in the past 6 months.\",\n  \"11\": \"The patient note does not mention any new psychotherapy or somatic therapy (light therapy, TMS) within the last 6 weeks. Assuming none.\",\n  \"12\": \"The patient note does not mention active suicidality or significant risk. Sentence 16 states she will comply with the protocol. No evidence of active suicidality.\",\n  \"13\": \"The patient note does not mention participation in any clinical trial with an investigational drug in the past month. Assuming none.\",\n  \"14\": \"The patient note does not mention shift work or frequent changes in sleep-wake cycle due to work. Assuming she does not perform shift work.\",\n  \"15\": \"The patient note does not mention a history of ECT, Vagal Nerve, or Deep Brain Stimulation. Sentence 13 says 'nothing remarkable in her past medical history'. Assuming none.\",\n  \"16\": \"The patient note mentions 'nothing remarkable in her past medical history' (Sentence 13) and 'digestive issues' (Sentence 9). Digestive issues are not listed as unstable medical illnesses (cardiovascular, hepatic, etc.). Assuming no unstable medical illness.\",\n  \"17\": \"The patient note does not mention neurological disorders, head trauma, stroke, epilepsy, or seizure history. Sentence 13 states 'nothing remarkable'. Assuming no significant neurological disorder.\",\n  \"18\": \"The patient note does not mention AIDS or HIV status. Assuming negative based on 'nothing remarkable' in medical history.\",\n  \"19\": \"The patient note does not mention a history of significant drug or food allergies, asthma, or specific hypersensitivity reactions. Assuming none.\",\n  \"20\": \"The patient note does not mention significant hostility, aggressive acts, or a history suggesting a significant risk of suicide or violence. Sentence 16 implies compliance. Assuming not a significant risk.\",\n  \"21\": \"The patient note does not mention any medical condition that would expose her to undue risk or interfere with assessments. Assuming none.\",\n  \"22\": \"The patient note does not mention thyroid pathology. Sentence 13 says 'nothing remarkable'. Assuming no thyroid pathology.\",\n  \"23\": \"The patient note does not mention a history of serotonin syndrome. Assuming none.\",\n  \"24\": \"The patient note does not mention a history of seizure disorder. Assuming none.\",\n  \"25\": \"The patient note does not mention receiving a vaccination in the past three months. Assuming none.\",\n  \"26\": \"The patient note mentions 'digestive issues' (Sentence 9) but does not specify a viral or systemic illness within the last two weeks. Assuming no recent viral/systemic illness.\",\n  \"27\": \"The patient note does not mention current skin rashes. Assuming none.\",\n  \"28\": \"The patient note states her drug history is only positive for Vit D3 (Sentence 13) and she has been taking it daily. It does not mention starting any new medications within the last two weeks. Assuming none.\",\n  \"29\": \"The patient note states she is not using any drugs (Sentence 5). Assuming a negative urine drug screen.\",\n  \"30\": \"The patient note does not provide laboratory results for AST or ALT. However, Sentence 13 states 'nothing remarkable in her past medical history'. In the absence of specific lab data, we assume normal values based on the 'nothing remarkable' statement, or classify as not enough information. Given the instruction to minimize 'not enough information' and assume facts not mentioned are not true if medically important, we assume labs are normal.\",\n  \"31\": \"The patient note does not provide TSH or hepatitis test results. Sentence 13 states 'nothing remarkable'. Assuming normal TSH and negative hepatitis tests.\",\n  \"32\": \"The patient note does not provide specific lab values for hematology, chemistry, or urinalysis. Sentence 13 states 'nothing remarkable'. Assuming no clinically significant abnormalities.\",\n  \"33\": \"The patient note does not provide blood pressure readings. Sentence 13 states 'nothing remarkable'. Assuming diastolic BP is not > 105 mmHg.\",\n  \"34\": \"The patient note does not mention any signs or symptoms judged medically significant by the investigator. Sentence 16 states she will comply. Assuming no significant signs.\",\n  \"35\": \"The patient note does not provide a QTc value. Sentence 13 states 'nothing remarkable'. Assuming QTc is < 460 ms.\",\n  \"36\": \"The patient note does not mention allergies to paroxetine or EB-1010. Assuming no allergy.\",\n  \"37\": \"The patient note does not mention prior treatment with paroxetine. Sentence 13 states drug history is only Vit D3. Assuming she has not been treated with paroxetine.\",\n  \"38\": \"The patient note does not mention MAOI treatment in the past 2 weeks. Sentence 13 states drug history is only Vit D3. Assuming no MAOI use.\",\n  \"39\": \"The patient note does not mention a need for prohibited concomitant medications. Assuming she does not require them.\",\n  \"40\": \"The patient note does not mention the patient being a prisoner or involuntarily incarcerated. Assuming she is not.\",\n  \"41\": \"The patient note does not mention compulsory detention for treatment. Assuming she is not.\",\n  \"42\": \"The patient note provides a HAM-D score of 20 (Sentence 15) but does not provide a QIDS-SR19 score or a comparison between screen and baseline visits. However, the criterion requires a 25% decrease in QIDS-SR19. Without QIDS data, we cannot confirm this. But the instruction says if a medically important fact is not mentioned, assume it is not true. A 25% decrease is a specific event. If not mentioned, assume it did not happen. Thus, she is not excluded based on this specific drop.\",\n  \"43\": \"The patient note does not mention plans for elective surgeries. Assuming none.\",\n  \"44\": \"The patient note does not mention a history of antidepressant-induced hypomania or dysphoria. Assuming none.\",\n  \"45\": \"The patient note does not mention compliance rates with antidepressant medication during a screening phase. Since she has no prior antidepressant history (Sentence 13), she likely did not take antidepressants during a screening phase for this trial, or the criterion is not applicable to her current status. However, if she is entering the trial, she might be on a current antidepressant? The note says 'drug history is only positive for Vit D3'. This implies she is not currently on antidepressants. If she is not on antidepressants, she cannot have <80% compliance. Thus, not excluded.\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 482,
+    "prompt_eval_count": 2632,
+    "prompt_eval_duration": 1711834000,
+    "total_duration": 83244174870
+  },
+  "request_id": "trec-202134__NCT01318434__exc"
+}

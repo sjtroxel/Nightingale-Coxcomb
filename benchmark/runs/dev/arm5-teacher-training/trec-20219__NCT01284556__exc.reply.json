@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1106870,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "381f5ed43e038380d944c8e1b1431511c637b6eb68a59f4835f324b8aeef668e",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 55.16058148199227,
+    "started_utc": "2026-12-19T00:57:30Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:58:25.635240164Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1608,
+    "eval_duration": 53611227000,
+    "load_duration": 1106870,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states in sentence 4 that the patient 'was maintained on Dilantin and phenobarbital' and in sentence 6 that he was 'recently tapered off Dilantin', implying he is still on phenobarbital. This meets the exclusion criterion of currently taking phenobarbital.\",\n    [4, 6],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The patient note lists medications as Dilantin and phenobarbital (sentences 4, 6). There is no mention of felbamate or vigabatrin. Assuming the note is complete regarding current medications, the patient is not taking these drugs.\",\n    [4, 6],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note details the history of epilepsy and medications but does not mention any prior allergic reaction to phenobarbital. Assuming no unmentioned allergies, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note describes the seizures as 'focal epilepsy with secondary generalization' likely due to 'anoxic brain injury' (sentence 1). There is no mention of psychogenic seizures. Assuming the diagnosis is organic, the patient does not meet this criterion.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note mentions a seizure requiring 20 mg valium to cease activity (sentence 0), but does not explicitly state a history or presence of status epilepticus. While the seizure was significant, without a specific diagnosis of status epilepticus in the text, we cannot confirm this criterion is met. However, given the severity described ('generalized shaking', 'required 20 mg valium'), it is ambiguous. But strictly based on the text, 'status epilepticus' is not mentioned. We assume the criterion is not met if not explicitly stated or strongly implied as a specific diagnosis.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note describes a history of seizures at age 13, a second two years later, then 20 years seizure-free, and a recent recurrence. It does not describe seizures occurring 'only in clusters'. The pattern described is sporadic with a long remission, not exclusively clustered.\",\n    [2, 3, 5, 6],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient is taking phenobarbital (sentence 4), which has CNS effects. The note states he was 'recently tapered off Dilantin' (sentence 6), implying a recent change in medication regimen. The criterion requires stability for 1 month prior. Since the regimen was recently changed (tapering off one drug while maintaining another), it is unclear if the current regimen is stable for 1 month. However, the note says he was 'maintained on' phenobarbital, suggesting that specific drug is stable. But the overall regimen changed. Without a specific date of the taper relative to the screening, it is hard to be certain. However, sentence 10 says he will 'comply with the trial protocol without any practical issues', which might imply stability. But strictly, 'recently tapered' suggests instability. Let's look closer: 'recently tapered off Dilantin'. If the taper happened within the last month, he is excluded. The text doesn't give a date. However, usually 'recently' in a discharge note implies very recent. This leans towards exclusion or not enough info. But sentence 10 suggests he is a good candidate. Let's assume 'recently' implies within the exclusion window or that the change makes him unstable. Actually, the criterion says 'except if stable from 1 month prior'. If he was tapered recently, he is likely not stable. Thus, excluded.\",\n    [4, 6],\n    \"excluded\"\n  ],\n  \"7\": [\n    \"The patient note mentions 'anoxic brain injury at birth' and 'atrophic changes' (sentence 1), but does not mention a history of cerebrovascular accident (CVA) or transient ischemic attack (TIA). Anoxic injury is distinct from CVA/TIA. Assuming no CVA/TIA history.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note mentions 'atrophic changes' on MRI (sentence 1) but does not mention signs of a rapidly progressing brain disorder or brain tumor. Atrophy is typically chronic. Assuming no rapidly progressing disorder.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention unstable arteriovenous malformations, meningiomas, or other benign tumors. Assuming these are not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention a history of porphyria. Assuming the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note mentions CHF (sentence 0, 9) but does not specify 'clinically significant findings' on physical exam, vital signs, ECG, or labs including renal/hepatic insufficiency. While CHF is a condition, the criterion requires 'clinically significant findings' on specific assessments. Without explicit mention of failure or insufficiency in the context of the trial's safety labs, we assume the patient is stable enough or the note implies no such disqualifying findings were found (sentence 7: 'back at his baseline').\",\n    [0, 7, 9],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention a history of alcohol or drug abuse within the year prior to screening. Assuming no such history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"Sentence 10 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly contradicts the criterion of being non-compliant.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient is a 41-year-old man (sentence 0). The criterion regarding contraception refusal applies to males and females, but typically implies the need for contraception in females or specific male requirements. However, the criterion says 'participant who is male or female who refuses...'. Since the patient is male, this criterion is applicable. The note does not mention refusal of contraception. Assuming he does not refuse (or if the trial requires it for males, he complies per sentence 10).\",\n    [0, 10],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient is a 41-year-old man (sentence 0). This criterion applies to females who are pregnant, lactating, or intend to become pregnant. Therefore, it is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"16\": [\n    \"The patient note does not mention participation in any investigational device or product within 2 months prior to screening. Assuming no such recent participation.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 441,
+    "prompt_eval_count": 1185,
+    "prompt_eval_duration": 867522000,
+    "total_duration": 54660959222
+  },
+  "request_id": "trec-20219__NCT01284556__exc"
+}

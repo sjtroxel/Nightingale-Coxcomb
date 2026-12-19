@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 993202,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "dcd47b7e36c8aaf19827e78b1da8a370ca68b5b255c7b266c6114a9ed855cac5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 38.06672070399509,
+    "started_utc": "2026-12-18T21:43:33Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:44:11.229196175Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 997,
+    "eval_duration": 35212496000,
+    "load_duration": 993202,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a confirmed diagnosis of Clostridium difficile infection (CDI) based on positive toxin tests and clinical symptoms. This criterion specifically applies to 'Healthy Subjects'. Since the patient is not a healthy subject, the criterion is not applicable.\",\n    [0, 4],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient note describes a recent acute illness (aspiration pneumonia, CDI) and hospitalization but contains no mention of prior gastrointestinal surgeries such as appendectomy or cholecystectomy. In the absence of documented surgical history, it is assumed the patient has not undergone such procedures.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is currently on a 'second course of intravenous antibiotics' for pneumonia. While this is acute use, the criterion excludes 'chronic daily use' of medications altering GI function. The note does not mention chronic use of such medications (e.g., chronic PPIs, chronic anticholinergics). The acute antibiotic use is addressed in criterion 7. Assuming no chronic use of other GI-altering meds based on lack of evidence.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has acute conditions (pneumonia, CDI, sepsis) but the note does not mention any chronic diseases like uncontrolled diabetes, chronic renal disease, or chronic cardiovascular disease that would affect GI motility. Acute infections are not listed as exclusion criteria under this specific point regarding chronic disease.\",\n    [0, 1, 3],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is a 60-year-old woman. At this age, she is generally considered post-menopausal and not of childbearing age. Therefore, the requirement for birth control or pregnancy testing for females of childbearing age is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient note mentions the patient will provide informed consent and comply with the protocol, implying cognitive capacity. There is no mention of significant untreated psychiatric disease. Assuming absence of such condition due to lack of documentation.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"This criterion refers to a 'Table 4' of prohibited medications which is not provided in the text. However, the note mentions the patient is on antibiotics. Antibiotics are explicitly covered in criterion 7. Without the specific list from Table 4, we cannot definitively exclude based on this specific header, but we must check the specific medication lists in subsequent criteria. Since the note does not list other specific prohibited drugs (like specific probiotics or fiber supplements) other than antibiotics, and antibiotics are handled in criterion 7, we assume no other prohibited meds from an unknown table are present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note explicitly states the patient has a 'recent history of a second course of intravenous antibiotics' for aspiration pneumonia. This indicates antibiotic use within the last 2 months. This meets the exclusion criterion.\",\n    [0],\n    \"excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention the use of any probiotics (e.g., Florastor, Align, lactobacillus). Assuming the patient has not taken probiotics within the last 2 weeks due to lack of evidence.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention the use of fiber supplements (e.g., Metamucil, Citrucel). Assuming the patient has not taken these supplements due to lack of evidence.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention chronic use of proton pump inhibitors (PPIs) or histamine2 receptor antagonists. The patient is currently being treated for CDI and pneumonia, but no chronic acid-suppression therapy is documented. Assuming no chronic use.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note mentions diarrhea and abdominal pain but does not list the use of chronic medications affecting GI motility such as prokinetics, narcotics, laxatives, anticholinergics, or antidiarrheal agents. The patient is currently symptomatic, but there is no evidence of chronic use of these specific drug classes. Assuming no chronic use.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1286,
+    "prompt_eval_duration": 1207378000,
+    "total_duration": 36575481073
+  },
+  "request_id": "trec-202143__NCT01822977__exc"
+}

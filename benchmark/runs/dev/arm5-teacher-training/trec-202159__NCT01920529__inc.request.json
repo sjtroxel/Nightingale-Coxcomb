@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15-year-old boy with asthma diagnosed a year ago.\n1. He presents with shortness of breath, chest tightening and cough.\n2. According to his mother, he didn't respond to the usual corticosteroid inhaler.\n3. He was admitted to the emergency department with diagnosis of severe asthma exacerbation.\n4. He is a candidate for general corticosteroid therapy.\n5. Spirometry revealed a forced expiratory volume in the first second (FEV1) of 60% of the predicted.\n6. His past medical history is non-significant.\n7. His family history is significant for asthma in his mother and his uncle.\n8. He used to be treated with combination of inhaled corticosteroids and Zafirlukast.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Aerobic Exercise in Children With Moderate and Severe Asthma\nTarget diseases: Asthma\nInterventions: aerobic exercise\nSummary: Regular aerobic physical activity in short-term moderate asthma and severe:~Reduce the levels of inflammatory mediators~Improves functional capacity~Improves Quality of Life~Improved lung function~Reduces the sensation of dyspnea~Improves symptoms scores and medication use\nInclusion criteria:\n 0. Age greater than eight and less than nineteen years\n1. Diagnosis of moderate to severe persistent asthma according to criteria of GINA\n2. forced expiratory volume in one minute (FEV1) below 80% of predicts\n3. Initiation of treatment with inhaled corticosteroids for at least eight weeks before the start of collection.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "4887ccd1f9609aa0e4f289574bec126fdd98e5fa3278b9ac21245c98c70df16f",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT01920529",
+  "patient_id": "trec-202159",
+  "request_id": "trec-202159__NCT01920529__inc"
+}

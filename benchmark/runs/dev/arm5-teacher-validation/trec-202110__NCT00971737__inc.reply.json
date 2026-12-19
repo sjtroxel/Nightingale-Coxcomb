@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1544736,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c5a02909028d291da804533cf8a3701334957a0ac503dcc9f0555344060b4f70",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 85.01310044998536,
+    "started_utc": "2026-12-18T21:36:03Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:37:28.264313333Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1800,
+    "eval_duration": 82128160000,
+    "load_duration": 1544736,
+    "message": {
+      "content": "{\n  \"0\": [\"The patient has a diagnosis of systemic mastocytosis, not breast cancer. The criterion requires histologically confirmed adenocarcinoma of the breast. There is no evidence of breast cancer in the note.\", [], \"not included\"],\n  \"1\": [\"The patient does not have breast cancer, so HER-2/neu status is not applicable to her condition. However, since the primary disease criterion is not met, this is effectively not applicable in the context of eligibility for a breast cancer trial.\", [], \"not applicable\"],\n  \"2\": [\"The patient has systemic mastocytosis, not metastatic breast cancer. Stage IV disease refers to the cancer stage, which is not present.\", [], \"not applicable\"],\n  \"3\": [\"The patient does not have metastatic breast cancer, so eligibility for curative therapy for that specific disease is not applicable.\", [], \"not applicable\"],\n  \"4\": [\"The patient does not have breast cancer, so there is no measurable or evaluable disease of the target type.\", [], \"not applicable\"],\n  \"5\": [\"The patient does not have breast cancer, so CNS disease status regarding breast cancer is not applicable.\", [], \"not applicable\"],\n  \"6\": [\"The patient does not have breast cancer, so hormone receptor status is not applicable.\", [], \"not applicable\"],\n  \"7\": [\"The patient does not have breast cancer, so menopausal status is not applicable.\", [], \"not applicable\"],\n  \"8\": [\"The note states the patient is 'otherwise healthy' and was discharged, implying good functional status, but ECOG is specific to cancer patients. Without a cancer diagnosis, this is not applicable.\", [], \"not applicable\"],\n  \"9\": [\"Sentence 3 states 'CBC was at her baseline, w/normal differential'. While 'normal' implies ANC > 1,000/mm^3, the patient lacks the primary disease (breast cancer) making this criterion not applicable to the trial context.\", [3], \"not applicable\"],\n  \"10\": [\"Sentence 3 states 'CBC was at her baseline, w/normal differential'. While 'normal' implies platelets > 100,000/mm^3, the patient lacks the primary disease (breast cancer) making this criterion not applicable to the trial context.\", [3], \"not applicable\"],\n  \"11\": [\"The note does not provide serum bilirubin levels. However, the patient lacks the primary disease (breast cancer), making this criterion not applicable.\", [], \"not applicable\"],\n  \"12\": [\"The note does not provide AST/ALT levels. However, the patient lacks the primary disease (breast cancer), making this criterion not applicable.\", [], \"not applicable\"],\n  \"13\": [\"The note does not provide alkaline phosphatase levels. However, the patient lacks the primary disease (breast cancer), making this criterion not applicable.\", [], \"not applicable\"],\n  \"14\": [\"The note does not provide serum creatinine levels. However, the patient lacks the primary disease (breast cancer), making this criterion not applicable.\", [], \"not applicable\"],\n  \"15\": [\"The note does not provide ejection fraction data. However, the patient lacks the primary disease (breast cancer), making this criterion not applicable.\", [], \"not applicable\"],\n  \"16\": [\"The patient is a 22-year-old female. While pregnancy status is not explicitly stated, she is not described as pregnant or nursing. However, without the primary disease, this is not applicable.\", [], \"not applicable\"],\n  \"17\": [\"The patient is a 22-year-old female, likely fertile. However, without the primary disease, this is not applicable.\", [], \"not applicable\"],\n  \"18\": [\"The note does not mention HIV status. However, the patient lacks the primary disease (breast cancer), making this criterion not applicable.\", [], \"not applicable\"],\n  \"19\": [\"The patient has systemic mastocytosis and is on steroids, but does not have asthma or COPD. The criterion allows asthma/COPD if not on daily systemic steroids. Since she doesn't have the condition, this is not applicable.\", [], \"not applicable\"],\n  \"20\": [\"The patient has systemic mastocytosis, which is an autoimmune-like disorder involving mast cells. She is on systemic steroids (sentences 1, 2, 6, 7) for management. This likely violates the exclusion of autoimmune diseases requiring systemic immunosuppression. However, since she lacks breast cancer, the criterion is not applicable to the trial.\", [], \"not applicable\"],\n  \"21\": [\"The patient does not have inflammatory bowel disease. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"22\": [\"The patient does not have systemic vasculitis. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"23\": [\"The patient does not have scleroderma. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"24\": [\"The patient does not have psoriasis. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"25\": [\"The patient does not have multiple sclerosis. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"26\": [\"The patient does not have hemolytic anemia or immune-mediated thrombocytopenia. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"27\": [\"The patient does not have rheumatoid arthritis. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"28\": [\"The patient does not have systemic lupus erythematosus. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"29\": [\"The patient does not have Sjogren syndrome. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"30\": [\"The patient does not have sarcoidosis. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"31\": [\"The patient does not have other rheumatologic disease. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"32\": [\"The patient has systemic mastocytosis, not another malignancy. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"33\": [\"The patient has systemic mastocytosis with flares, which is a medical problem. However, without breast cancer, this is not applicable.\", [], \"not applicable\"],\n  \"34\": [\"The patient has systemic mastocytosis, not intrinsic lung disease. Not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"35\": [\"The patient has systemic mastocytosis, which is a chronic condition. However, without breast cancer, this is not applicable.\", [], \"not applicable\"],\n  \"36\": [\"The note does not mention active infection. However, without breast cancer, this is not applicable.\", [], \"not applicable\"],\n  \"37\": [\"The patient has systemic mastocytosis, not breast cancer. Hypersensitivity to trastuzumab is not mentioned, but the criterion is not applicable due to lack of primary disease.\", [], \"not applicable\"],\n  \"38\": [\"The note does not mention corn allergy. However, without breast cancer, this is not applicable.\", [], \"not applicable\"],\n  \"39\": [\"The patient does not have breast cancer, so prior chemotherapy history for breast cancer is not applicable.\", [], \"not applicable\"],\n  \"40\": [\"The patient does not have breast cancer, so concurrent endocrine therapy is not applicable.\", [], \"not applicable\"],\n  \"41\": [\"The patient does not have breast cancer, so prior investigational drug trials are not applicable.\", [], \"not applicable\"],\n  \"42\": [\"The patient is on a steroid taper (sentences 1, 7). The criterion requires >28 days since prior systemic oral steroids. She is currently on them. However, without breast cancer, this is not applicable.\", [1, 7], \"not applicable\"],\n  \"43\": [\"The patient does not have breast cancer, so topical steroids are not applicable.\", [], \"not applicable\"],\n  \"44\": [\"The patient does not have breast cancer, so prior vaccination with the breast tumor vaccine is not applicable.\", [], \"not applicable\"]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 1726,
+    "prompt_eval_duration": 1557517000,
+    "total_duration": 83961741228
+  },
+  "request_id": "trec-202110__NCT00971737__inc"
+}

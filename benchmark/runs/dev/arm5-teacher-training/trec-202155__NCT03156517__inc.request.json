@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 22-year-old Caucasian man came to the Clinic with a history of tremors since a year ago.\n1. The tremor was first in his right hand while holding something.\n2. Later the tremor became continuous and extended to both hands and legs and even at rest.\n3. The Kayser-Fleischer' ring was detected in the ophthalmologic exam.\n4. The physical exam revealed jaundice, hepatosplenomegaly and hypotonia of the upper limbs.\n5. He had a constant smile on his face, however, he has aggressive behavior according to his parents' explanation.\n6. His laboratory study was significant for a low serum caeruloplasmin (0.05 g/l), and a raised 24 hour urine copper excretion (120 μg/24 h).\n7. Wilson disease was confirmed by high liver copper concentration (305 μg/g dry weight of liver).\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: A Controlled Comparison of Two DBS Targets for Upper Extremity Action Tremor\nTarget diseases: Action Tremor\nInterventions: Deep Brain Stimulation\nSummary: Action tremor of the arms can be an invalidizing symptom of diseases such as Essential Tremor, Dystonic Tremor, Parkinson's disease and Multiple Sclerosis. In this study we compare the efficacy and safety of two different brain targets for deep brain stimulation (DBS) that both are known to reduce action tremor of the arms. These two targets are called the VIM nucleus of the thalamus (VIM) and the posterior subthalamic area (PSA), which includes the Zona Incerta. Both targets can be reached by one lead (wirh four electrode contact).~Patients that are found eligible for DBS because of severe action tremor of the arms are invited to participate. After randomization, half of them are stimulated first in the VIM for 3 months and then in the PSA for 3 months, and the other half first in the PSA and then VIM for 3 months each. Tremor severity is scored on a clinical quantitative scale at baseline and at the end of each of these two 3-month periods, and eventual side-effects are registered. The best target is then selected and after another 6 months scoring is repeated. We intend to provide robust data about whether one of the two targets is superior to the other both regarding ability to reduce tremor efficiently and to avoid or minimize side-effects, or if there is no significant difference between the two targets. We also carefully check the exact position of the active electrode contact in the brain and compare this with efficacy and safety evaluations. Long-term follow-up is planned after 3, 5, 7 and 10 years.\nInclusion criteria:\n 0. Min 5-yr duration chronic action tremor of upper limb(s), w/ or w/out tremor of head/neck, trunk, lower limbs, who have insufficient relief from adequate trials of recommended medications. The arm tremor must be so severe that it interferes with the patient's work performance or activities of daily living, such as drinking/eating, dressing/hygiene, and/or writing. Clinical diagnosis (according to criteria defined by the Consensus Statement of the Movement Disorders Society) include Essential Tremor, Dystonic Tremor, Cerebellar Tremor- idiopathic or secondary (to e.g.MS or SCA), or severe PD tremor (who are not eligible for DBS of the subthalamic nucleus).\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "fdab9249f7fbcc86b9923f0b95db8363a1ee604fb930410f46a80cad5b95a68d",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT03156517",
+  "patient_id": "trec-202155",
+  "request_id": "trec-202155__NCT03156517__inc"
+}

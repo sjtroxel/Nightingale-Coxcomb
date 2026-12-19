@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 57-year old farmer was diagnosed with Parkinson's disease a year ago.\n1. He experiences slowness of movement and tremors.\n2. His past medical history is significant for hypertension and hypercholesterolemia.\n3. He lives with his wife.\n4. They have three children.\n5. He used to be active with planting and taking care of their farm animals before his diagnosis.\n6. The patient complains of shaking and slow movement.\n7. He had difficulty entering through a door, as he was frozen and needed guidance to step in.\n8. His handwriting is getting smaller.\n9. He is on Levodopa and Trihexyphenidyl.\n10. He stated his medications help with shaking and slow movement.\n11. But he still has difficulty initiating movements, stiffness and slowness in general.\n12. He is an alert and cooperative man who doesn't have any signs of dementia.\n13. He doesn't smoke or use any illicit drugs.\n14. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: European Compliance Study in Parkinson's Disease\nTarget diseases: Parkinson's Disease\nInterventions: \nSummary: In both symptomatic and asymptomatic disease, only about half of medicines are taken as prescribed1. Relatively little is known about how patients with Parkinson's disease take their medication. One of the challenges in the management of Parkinson's disease is the prevention and treatment of involuntary movements2,3 and wild fluctuations between being mobile and able to function against being slow, stiff and unable to move which recurs as a delayed (several years) effect of taking antiparkinson medication. One theory of why this occurs is that it is due to pulsatile rather than continuous delivery of medication to the brain4. If patients take their medicines erratically and irregularly, this causes more fluctuations in blood and therefore brain drug levels may prime patients for complications in the future. This project will define the extent of irregular medication taking in Parkinson's disease, examine associated clinical and demographic characteristics and examine the ease of adherence to different drug regimes. Knowledge of therapy adherence will help support patients in using their medicines to best effect. In the present document the terms compliance and adherence are used with equal meaning.\nExclusion criteria:\n 0. Patient is taking anti-Parkinson's disease therapy intermittently or on as required basis (such as rescue therapy for off periods). Intermittent Domperidone is allowed.\n1. Severe co-morbid condition such as severe heart, liver, or kidney disease or cancer diagnosis where the co-morbid condition is of greater health significance than the Parkinson's disease in terms of life expectancy and levels of care required.\n2. Patient is expected to undergo hospital admission during the study period (such as elective surgery).\n3. Patient is on non standard drug treatment / combination therapy. This would include e.g. a combination of 2 different oral dopamine agonists, doses of dopamine agonist taken at higher than recommended for routine practice.\n4. New antiparkinson treatment is being introduced at the time of recruitment or during the one month monitoring period.\n5. Patient is taking only adjunct therapy (eg. Selegiline, Amantadine, anticholinergic therapy).\n6. Patient is taking part in a clinical trial.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "96a642c13602b964ecd92eef34fab606d7fb679813f6daa8568848b1da04ab89",
+  "criterion_count": 7,
+  "kind": "exclusion",
+  "nct_id": "NCT00466739",
+  "patient_id": "trec-202141",
+  "request_id": "trec-202141__NCT00466739__exc"
+}

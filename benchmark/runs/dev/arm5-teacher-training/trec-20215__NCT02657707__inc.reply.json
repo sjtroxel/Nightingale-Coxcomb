@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1324127,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "470eb57af32fc48fa691786f8507996e3541b08a08dba57bb92ae337e1cd4192",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 74.67728547699517,
+    "started_utc": "2026-12-18T23:13:32Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:14:46.514350638Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 2216,
+    "eval_duration": 72259549000,
+    "load_duration": 1324127,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 74-year-old male (Sentence 0). The criterion requires age >21 and ≤80. 74 falls within this range.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"Sentence 10 explicitly states the patient will comply with the trial protocol without practical issues. This satisfies the requirement for willingness and capability to comply.\",\n    [10],\n    \"included\"\n  ],\n  \"2\": [\n    \"Sentence 10 states the patient will provide informed consent. This meets the requirement for written informed consent.\",\n    [10],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 6 and 7 confirm the diagnosis of carotid artery stenosis (80% R ICA, 90% L ICA). The patient has multiple comorbidities (CAD s/p CABG, DMII, PVD, HTN) and is 74 years old (Sentence 0, 22), which generally classifies them as high operative risk for carotid endarterectomy, though the specific 'high risk' designation is often inferred from age and comorbidities in this context. Given the age (74) and significant comorbidities, the patient is considered high risk.\",\n    [0, 6, 7, 9],\n    \"included\"\n  ],\n  \"4\": [\n    \"This is a header criterion introducing the symptomatic/asymptomatic options. It is not a standalone condition to be met but a structural element of the criteria list.\",\n    [],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient reports occasional dizziness and headache (Sentence 1) but denies syncope. Sentence 3 mentions a stroke 10-15 years ago, which is outside the 180-day window. There is no mention of amaurosis fugax or TIA within 180 days. Therefore, the patient does not meet the 'symptomatic' definition within the required timeframe.\",\n    [1, 3, 5],\n    \"not included\"\n  ],\n  \"6\": [\n    \"The patient is asymptomatic regarding recent events (as determined in criterion 5). Angiography (Sentence 7) shows 80% stenosis of the R ICA and 90% of the L ICA. Both are ≥80%. This meets the asymptomatic criterion.\",\n    [1, 3, 5, 7],\n    \"included\"\n  ],\n  \"7\": [\n    \"The stenosis is located in the Internal Carotid Artery (ICA) (Sentence 7). The criterion requires the lesion to be at the carotid bifurcation and/or proximal ICA. While 'proximal' is not explicitly defined in the text, ICA stenosis is generally treated in this region. However, without explicit confirmation of 'proximal' vs 'distal', we infer from standard carotid stenting indications that ICA stenosis usually qualifies. Given the high percentage and the context of carotid stenting trials, it is highly likely the lesion is in the target zone. However, strictly speaking, the note says 'R ICA' and 'L ICA' without specifying 'proximal'. But given the nature of the disease (carotid stenosis) and the procedure (stenting), it is standard to assume the target lesion is in the treatable proximal segment unless stated otherwise. Let's assume included based on standard interpretation of 'ICA stenosis' in this context.\",\n    [7],\n    \"included\"\n  ],\n  \"8\": [\n    \"The patient has bilateral stenosis (Sentence 6, 7). The criterion allows for a 'single de novo or restenotic target lesion'. The patient has two lesions (L and R). The criterion also mentions 'severe tandem lesions close enough that can be covered by a single stent'. Tandem lesions usually refer to multiple lesions in the *same* vessel. Here we have bilateral disease. The trial likely enrolls one side at a time. If the patient is enrolled for one side, that side has a single lesion. The note does not specify if the lesions on one side are tandem or single. Sentence 7 says '80% stenosis of the R ICA' and '90% L ICA'. It implies single lesions per side. Therefore, for the target vessel (whichever is chosen), there is a single lesion.\",\n    [6, 7],\n    \"included\"\n  ],\n  \"9\": [\n    \"The patient note provides stenosis percentages (80%, 90%) but does not provide the reference vessel diameter in millimeters. There is no information to determine if the diameter is between 3.0 mm and 9.0 mm.\",\n    [],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"This is a header criterion introducing the high-risk conditions. It is not a standalone condition.\",\n    [],\n    \"not applicable\"\n  ],\n  \"11\": [\n    \"This is a header for Anatomic High Risk Conditions.\",\n    [],\n    \"not applicable\"\n  ],\n  \"12\": [\n    \"The note does not specify the anatomical level of the lesion relative to the vertebral bodies or clavicle.\",\n    [],\n    \"not enough information\"\n  ],\n  \"13\": [\n    \"The patient has a history of arthritis (Sentence 9), but it is not specified as cervical arthritis causing inability to extend the head.\",\n    [9],\n    \"not enough information\"\n  ],\n  \"14\": [\n    \"There is no mention of prior radiation therapy to the neck in the patient note.\",\n    [],\n    \"not included\"\n  ],\n  \"15\": [\n    \"The patient has a history of CABG and elbow fracture, but no mention of prior head and neck surgery in the region of the carotid artery.\",\n    [0, 9],\n    \"not included\"\n  ],\n  \"16\": [\n    \"No mention of spinal immobility of the neck.\",\n    [],\n    \"not included\"\n  ],\n  \"17\": [\n    \"No mention of a tracheostomy stoma.\",\n    [],\n    \"not included\"\n  ],\n  \"18\": [\n    \"No mention of laryngeal palsy or laryngectomy.\",\n    [],\n    \"not included\"\n  ],\n  \"19\": [\n    \"No mention of a hostile neck or surgically inaccessible lesion.\",\n    [],\n    \"not included\"\n  ],\n  \"20\": [\n    \"The patient has bilateral stenosis, but 'severe tandem lesions' typically refers to multiple lesions in the same vessel. The note describes single lesions on each side (R ICA and L ICA). There is no evidence of tandem lesions in a single vessel.\",\n    [6, 7],\n    \"not included\"\n  ],\n  \"21\": [\n    \"This is a header for Co-morbid High Risk Conditions.\",\n    [],\n    \"not applicable\"\n  ],\n  \"22\": [\n    \"The patient is 74 years old (Sentence 0). The criterion requires age ≥70 and ≤80. The patient meets this.\",\n    [0],\n    \"included\"\n  ],\n  \"23\": [\n    \"The patient has CAD and EF 60% (Sentence 0). The criterion requires NYHA Class III/IV CHF with LVEF <35%. The patient's EF is 60%, so they do not meet this.\",\n    [0],\n    \"not included\"\n  ],\n  \"24\": [\n    \"No mention of COPD or FEV1 values in the patient note.\",\n    [],\n    \"not included\"\n  ],\n  \"25\": [\n    \"The patient denies chest pain (Sentence 1, 5) and has a history of CAD s/p CABG. There is no evidence of unstable angina.\",\n    [1, 5, 9],\n    \"not included\"\n  ],\n  \"26\": [\n    \"No mention of a recent myocardial infarction (within 30 days). The patient had CABG in the past (Sentence 9), but no recent MI is noted.\",\n    [9],\n    \"not included\"\n  ],\n  \"27\": [\n    \"The patient has CAD s/p CABG (Sentence 0, 9). However, the note does not specify the number of vessels with ≥70% stenosis currently. CABG implies significant disease, but without current angiographic data on vessel count and stenosis percentage, we cannot confirm this specific criterion.\",\n    [0, 9],\n    \"not enough information\"\n  ],\n  \"28\": [\n    \"No mention of planned CABG or valve replacement surgery in the near future.\",\n    [],\n    \"not included\"\n  ],\n  \"29\": [\n    \"No mention of planned peripheral vascular surgery or AAA repair.\",\n    [],\n    \"not included\"\n  ],\n  \"30\": [\n    \"No mention of contralateral laryngeal nerve paralysis.\",\n    [],\n    \"not included\"\n  ],\n  \"31\": [\n    \"The patient has a history of CVA and carotid disease, but no mention of a previous Carotid Endarterectomy (CEA) or restenosis after CEA.\",\n    [0, 9],\n    \"not included\"\n  ],\n  \"32\": [\n    \"The patient has bilateral stenosis (80% R, 90% L). Neither is described as 'occlusion'. Therefore, there is no contralateral occlusion.\",\n    [6, 7],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 467,
+    "prompt_eval_count": 1812,
+    "prompt_eval_duration": 1281167000,
+    "total_duration": 73815808119
+  },
+  "request_id": "trec-20215__NCT02657707__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 971522,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1492cb867becec294a801b7fe00be21123e938a07e298301a583f618d356fcfb",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 16.71320742100943,
+    "started_utc": "2026-12-18T23:11:08Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:11:24.674500355Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 410,
+    "eval_duration": 15424070000,
+    "load_duration": 971522,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states a diagnosis of Parkinson's disease (Sentence 0) but does not explicitly mention that it is 'idiopathic' or that it meets the 'UK Queen Square Brain Bank Criteria'. While the clinical presentation is consistent, the specific diagnostic criteria required by the trial are not documented in the note. Therefore, there is not enough information to confirm this specific criterion.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states in Sentence 2 that the disease is 'Hoehn-Yahr Stage I'. This falls within the required range of Stage I-II.\",\n    [2],\n    \"included\"\n  ],\n  \"2\": [\n    \"Sentence 0 states the patient is a '55-year-old man'. This age falls within the required range of 30 to 75 years.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 6 states the patient 'used to be active with gardening before his diagnosis', implying he was previously active. However, the note does not provide current data on his physical activity levels to determine if he currently has 'insufficient physical activity' according to ACSM guidelines. Without current activity data, we cannot confirm he meets this criterion.\",\n    [6],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"Sentence 10 states the patient 'is offered Levodopa and Trihexyphenidyl'. This indicates he is receiving anti-parkinsonian medication. However, the note does not specify the duration of this treatment (whether it is less than two years) nor does it confirm if he is 'medication-responsive without fluctuations'. Since the duration and response status are missing, we cannot determine eligibility.\",\n    [10],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 467,
+    "prompt_eval_count": 934,
+    "prompt_eval_duration": 702157000,
+    "total_duration": 16359087904
+  },
+  "request_id": "trec-202175__NCT01562496__inc"
+}

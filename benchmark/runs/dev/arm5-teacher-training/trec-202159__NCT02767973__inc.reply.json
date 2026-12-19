@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1048071,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "32b72e29d6ede5fd244df86a25ec2db90a0a1c7b5b960e40209ff8f306b3edd9",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 31.610485799988965,
+    "started_utc": "2026-12-19T00:01:46Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:02:17.445587619Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 889,
+    "eval_duration": 30186741000,
+    "load_duration": 1048071,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 15 years old (Sentence 0), which is below the required age range of 18-45 years.\",\n    [0],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient is male (Sentence 0), so the pregnancy test criterion for females is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The patient note does not contain any information regarding the patient's cardiovascular risk factors or Framingham risk score calculation.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient note does not mention the patient's vaccination status or proof of Covid vaccination.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient has a diagnosed asthma (Sentence 0, 3) and symptoms of wheezing/shortness of breath (Sentence 1), making the 'Healthy Volunteers' criterion not applicable as the patient is not healthy in this context.\",\n    [0, 1, 3],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient has a physician diagnosis of asthma (Sentence 0, 3) and symptoms consistent with asthma (Sentence 1), which directly contradicts the requirement of having no history of asthma.\",\n    [0, 1, 3],\n    \"not included\"\n  ],\n  \"6\": [\n    \"The patient's FEV1 is 60% of predicted (Sentence 5), which is below the required minimum of 80%.\",\n    [5],\n    \"not included\"\n  ],\n  \"7\": [\n    \"The patient has a physician diagnosis of asthma (Sentence 0, 3) and symptoms consistent with asthma (Sentence 1), making the 'Allergic Asthmatic Volunteers' criterion applicable.\",\n    [0, 1, 3],\n    \"included\"\n  ],\n  \"8\": [\n    \"The patient has a physician diagnosis of asthma (Sentence 0, 3) and symptoms consistent with asthma (Sentence 1), meeting the requirement for history of asthma.\",\n    [0, 1, 3],\n    \"included\"\n  ],\n  \"9\": [\n    \"The patient has a clinical history of asthma diagnosed a year ago (Sentence 0), and since he is 15, the diagnosis occurred after age 6. This meets the 'clinical history of asthma after the age of 6' condition.\",\n    [0],\n    \"included\"\n  ],\n  \"10\": [\n    \"The patient's FEV1 is 60% of predicted (Sentence 5), which is below the required minimum of 75%.\",\n    [5],\n    \"not included\"\n  ],\n  \"11\": [\n    \"The patient is currently using inhaled corticosteroids (Sentence 8) and was admitted for severe exacerbation (Sentence 3), suggesting the asthma is not 'well controlled'. Additionally, there is no information confirming willingness to discontinue medications for 2 weeks.\",\n    [3, 8],\n    \"not enough information\"\n  ],\n  \"12\": [\n    \"The patient note mentions asthma and family history but does not provide specific evidence of allergic sensitization via skin test or a clinical history of seasonal/perennial allergy symptoms (e.g., hay fever, specific allergen reactions).\",\n    [],\n    \"not enough information\"\n  ],\n  \"13\": [\n    \"The patient note does not contain information regarding the patient's willingness to avoid caffeine for 12 hours prior to visits.\",\n    [],\n    \"not enough information\"\n  ],\n  \"14\": [\n    \"The patient note does not mention whether the subject has completed or is willing to complete the specific allergy skin testing protocol (IRB98-0799).\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 479,
+    "prompt_eval_count": 1333,
+    "prompt_eval_duration": 845438000,
+    "total_duration": 31235307440
+  },
+  "request_id": "trec-202159__NCT02767973__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1538367,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8c0c6b008bfd4550da7b38d869ff94df8d40b0a2f06543d0344d5bcf4a0e8155",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 10.323117583000567,
+    "started_utc": "2026-12-19T00:44:56Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:45:06.32838847Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 222,
+    "eval_duration": 8649708000,
+    "load_duration": 1538367,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 3 that she has no history of allergies. Since contrast allergy is a specific type of allergy, and the note denies any allergy history, we can infer she does not have a contrast allergy. There is no indication that a patient note would omit a known contrast allergy if it existed, so we assume the criterion is not met.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states in sentence 11 that her pregnancy test is negative. This directly contradicts the exclusion criterion of being a pregnant woman.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note explicitly states in sentence 12 that the patient will provide informed consent. This directly confirms she is able to sign informed consent, meaning she does not meet the exclusion criterion of being unable to do so.\",\n    [12],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 414,
+    "prompt_eval_count": 1121,
+    "prompt_eval_duration": 1110735000,
+    "total_duration": 9934833283
+  },
+  "request_id": "trec-202157__NCT02497872__exc"
+}

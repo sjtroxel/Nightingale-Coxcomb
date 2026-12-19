@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1590856,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9fc2bb91c30569b8297263c7e7b60d6d2435e183be150a13eda9d9cef214baf3",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 32.78183421702124,
+    "started_utc": "2026-12-19T00:15:34Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:16:06.567837969Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 968,
+    "eval_duration": 31219262000,
+    "load_duration": 1590856,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states there is nothing remarkable in her past medical history (Sentence 13) and does not mention liver disease. Assuming the absence of mention implies the absence of the condition.\",\n    [13],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has 'some digestive issues' (Sentence 9), but the note does not specify if these are 'significant' or place her at 'unacceptable risk'. However, the note explicitly states 'nothing remarkable in her past medical history' (Sentence 13), suggesting the digestive issues are minor. Without evidence of significant risk, she is not excluded.\",\n    [9, 13],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note states her past medical history is unremarkable (Sentence 13) and does not mention any autoimmune diseases. Assuming the absence of mention implies the absence of the condition.\",\n    [13],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any active infectious diseases or history of tuberculosis. The 'digestive issues' (Sentence 9) are not specified as infectious. Assuming the absence of mention implies the absence of the condition.\",\n    [9, 13],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note states her past medical history is unremarkable (Sentence 13). While her husband has colon cancer (Sentence 12), the patient herself has no history of malignancy mentioned. Assuming the absence of mention implies the absence of the condition.\",\n    [12, 13],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention a history of HIV or immunosuppressive diseases. The note states her past medical history is unremarkable (Sentence 13). Assuming the absence of mention implies the absence of the condition.\",\n    [13],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention diabetes. The note states her past medical history is unremarkable (Sentence 13). Assuming the absence of mention implies the absence of the condition.\",\n    [13],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient is a 47-year-old woman (Sentence 0) who is menopausal (Sentence 11). Menopause typically indicates the cessation of menstruation and inability to conceive, making pregnancy highly unlikely. There is no mention of nursing. Assuming the absence of mention implies she is not pregnant or nursing.\",\n    [0, 11],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient is married (Sentence 10) and her husband is starting chemotherapy (Sentence 12), implying he is present. Living with a spouse satisfies the requirement of having contact with an adult on a daily basis.\",\n    [10, 12],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention any history of psychotherapy within the last three months or plans to initiate it. The note focuses on her current symptoms and lack of drug use (Sentence 5). Assuming the absence of mention implies she has not initiated psychotherapy recently.\",\n    [5, 13],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention receiving electroconvulsive therapy, transcranial magnetic stimulation, or vagal nerve stimulation. The note states her past medical history is unremarkable (Sentence 13). Assuming the absence of mention implies the absence of the condition.\",\n    [13],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient's drug history is only positive for Vit D3 (Sentence 13). She is not using any drugs (Sentence 5). There is no mention of chronic biological or pharmacologic anti-inflammatory therapy or interferon. Assuming the absence of mention implies the absence of the condition.\",\n    [5, 13],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention donating blood recently or intending to do so. Assuming the absence of mention implies the absence of the condition.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 484,
+    "prompt_eval_count": 1339,
+    "prompt_eval_duration": 841505000,
+    "total_duration": 32267484777
+  },
+  "request_id": "trec-202134__NCT00569062__exc"
+}

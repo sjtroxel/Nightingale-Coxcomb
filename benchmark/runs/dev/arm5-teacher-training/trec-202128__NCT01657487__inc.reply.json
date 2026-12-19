@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1072751,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0d2c9d6ed14029bc23f14adc53ed92810b7eadf7647c422d2b05a9123f2c4641",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.079554630996427,
+    "started_utc": "2026-12-18T23:09:43Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:09:57.34978386Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 386,
+    "eval_duration": 12842619000,
+    "load_duration": 1072751,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 60-year-old man (Sentence 0), which satisfies the age requirement of being 40 years or older. The note describes an acute presentation, but does not explicitly state 'outpatient' status; however, the patient is oriented, conscious, and able to provide informed consent (Sentence 10), making the outpatient status plausible or not a disqualifying factor in this context. The age and gender criteria are clearly met.\",\n    [0, 10],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is a current smoker with a history of 20 cigarettes per day (Sentence 4). However, the duration of smoking is not mentioned in the note. To calculate pack-years, we need the number of years smoked. Without the duration, we cannot confirm if the smoking history is >= 10 pack-years. Since smoking duration is a critical medical history fact that would typically be recorded if relevant, its absence suggests we cannot confirm the criterion.\",\n    [4],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient has COPD with a post-bronchodilator FEV1/FVC of 60% (Sentence 3), which meets the < 70% requirement. However, the criterion also requires post-bronchodilator FEV1 to be >= 70% of predicted value and no bronchial reversibility (<= 10% increase). The note provides the FEV1/FVC ratio but does not provide the absolute FEV1 % predicted value or the reversibility test results. These are specific spirometry metrics that are missing from the note.\",\n    [3],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 448,
+    "prompt_eval_count": 954,
+    "prompt_eval_duration": 639726000,
+    "total_duration": 13696581562
+  },
+  "request_id": "trec-202128__NCT01657487__inc"
+}

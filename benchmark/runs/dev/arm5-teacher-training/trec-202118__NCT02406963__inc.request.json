@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. This is a 78 year-old male with h/o BPH s/p multiple urological procedures, including s/p Suprapubic prostatectomy.\n1. He was noted to have low urine output and bladder scan showed 360cc residual.\n2. It was impossible for staff to pass a foley.\n3. Urology was consulted, performed a flexible cystoscopy in the ICU and found severe 2cm bulbar urethral stricture.\n4. They were able to pass small catheter through and left in place.\n5. The patient leaked around the catheter, the catheter eventually came out but he continued to have good urine output and post-void bladder scans were performed q4h to ensure he did not have high residual volume.\n6. Urology suggested that when patient is stable he will have to be taken to the OR to have the stricture surgically fixed.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Photographic Email Correspondence for Pediatric Urology Post-Operative Patients\nTarget diseases: Post-Operative Complication, Pediatric Urology\nInterventions: Digital Photograph, Telephone Call\nSummary: A pilot research study is planned to occur within the pediatric urology service the spring of 2015. All pediatric urology patients in the immediate post-operative period of 0-14 days will be eligible for this study. This study will compare the current standard of care for managing post-operative complications (a telephone conversation with the NP) versus an experimental intervention (telephone call and an electronic photograph of the surgical site). Before the surgical patient is discharged from the hospital, consent will be obtained for participation. Once a family initiates contact with the NP with a post-operative concern they will be randomized to either the control or the experimental group. Those in the control group will receive the current standard of care, which is telephone advice only. Those in the experimental group will speak to the NP on the telephone and will be requested to send an electronic photograph of their child's surgical site to the NP for assessment and advice. Photographs will be assessed using a standardized tool by both NPs and this information will be entered into a database. The investigators will be measuring the number of emergency department (ED) and/or unplanned clinic visits in both groups. An unplanned clinic visit is defined as a visit that is required due to an unexpected complication or concern before the original scheduled post-operative follow-up as determined by the surgeon. The investigators will be tracking the number of follow-up phone calls for both groups, as well as requiring participants to complete a family/patient experience survey after speaking to the NP.\nInclusion criteria:\n 0. Children aged 0-17 years who have undergone urological surgery.\n1. Children within the immediate post-operative period (0-14 days).\n2. Children with concerns directly related to operative site including, but not limited to catheters, stents, rashes and urine output.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "3a06b2e01440eb925c84310a035e978a1225f50dd851cee21c84c39ed849e775",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT02406963",
+  "patient_id": "trec-202118",
+  "request_id": "trec-202118__NCT02406963__inc"
+}

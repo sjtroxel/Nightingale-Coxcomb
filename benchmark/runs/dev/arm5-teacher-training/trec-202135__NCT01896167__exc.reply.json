@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1509487,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e7183f1ae2b9ec3ed990dccf39ac34b320d096b492713f1a54a5949dc8e93bad",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 33.12908546300605,
+    "started_utc": "2026-12-19T01:28:32Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:29:05.436297477Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 988,
+    "eval_duration": 31254752000,
+    "load_duration": 1509487,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has recurrent bilateral headaches diagnosed as migraine (Sentence 5), not tension type headache. There is no mention of tension type headache frequency. Assuming the diagnosis of migraine excludes tension type headache as the primary condition, and no evidence suggests >5 days/month of tension headache.\",\n    [0, 5],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient is diagnosed with migraine headache (Sentence 5). There is no mention of other primary headache disorders (e.g., cluster headache, hemicrania continua). Assuming no other primary headaches are present as they are not mentioned.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is under treatment for migraine (Sentence 5), but the note does not specify the medication or frequency. However, the note does not mention daily medication use. Without specific evidence of daily medication (other than contraceptives), and assuming standard episodic treatment or no daily prophylaxis is mentioned, we cannot confirm exclusion. However, 'under treatment' is vague. But typically, if daily meds were a major exclusion, they would be listed. Given the instruction to assume facts not mentioned are not true, we assume no daily medication.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The note does not specify any recent drug intake or the specific drugs taken. There is no information about the timing of the last dose relative to the trial start. Without specific drug names and timing, we cannot confirm if a drug was taken within 4 times its half-life. Assuming no such recent intake as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is a 15-year-old girl (Sentence 0). There is no mention of pregnancy or lactation. Assuming she is not pregnant or lactating as these are significant conditions that would likely be documented if present.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The note describes the patient's history and current status but does not explicitly state the time elapsed since the last headache attack. Sentence 1 says attacks come 2+ times per week, but does not confirm an attack occurred within the last 48 hours. Without a specific timestamp of the last attack, we cannot definitively exclude, but we also cannot confirm eligibility. However, per instructions, if a medically important fact (recent attack) is not mentioned, we might assume it is not true. But 'recently noticed' (Sentence 4) implies current activity. This is ambiguous. However, usually, if a patient is being screened, the absence of a 'current attack' note implies they are in a pain-free window. Let's assume not excluded due to lack of evidence of a recent attack.\",\n    [1, 4],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient's blood pressure is recorded as 100/60 (Sentence 10). This is within the normal range and does not indicate hypertension (typically >140/90).\",\n    [10],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient's blood pressure is 100/60 (Sentence 10). While the systolic is on the lower side, 100/60 is generally considered normal for a 15-year-old girl and not clinically hypotensive (which usually requires symptoms or significantly lower values like <90/60). No symptoms of hypotension are mentioned.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The physical exam is described as having 'nothing remarkable' (Sentence 11), and there is no mention of respiratory or cardiac disease in the history. Assuming no such diseases are present.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The note mentions the patient is a 'book worm' and 'rarely does exercise' (Sentence 7, 9), but there is no mention of smoking. Assuming the patient does not smoke as it is not stated.\",\n    [7, 9],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The criterion 'Extra' is undefined in the provided text. It is not applicable as it lacks specific medical criteria to evaluate against the patient note.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 479,
+    "prompt_eval_count": 990,
+    "prompt_eval_duration": 615085000,
+    "total_duration": 32006176169
+  },
+  "request_id": "trec-202135__NCT01896167__exc"
+}

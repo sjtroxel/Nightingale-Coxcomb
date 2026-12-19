@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 57-year old farmer was diagnosed with Parkinson's disease a year ago.\n1. He experiences slowness of movement and tremors.\n2. His past medical history is significant for hypertension and hypercholesterolemia.\n3. He lives with his wife.\n4. They have three children.\n5. He used to be active with planting and taking care of their farm animals before his diagnosis.\n6. The patient complains of shaking and slow movement.\n7. He had difficulty entering through a door, as he was frozen and needed guidance to step in.\n8. His handwriting is getting smaller.\n9. He is on Levodopa and Trihexyphenidyl.\n10. He stated his medications help with shaking and slow movement.\n11. But he still has difficulty initiating movements, stiffness and slowness in general.\n12. He is an alert and cooperative man who doesn't have any signs of dementia.\n13. He doesn't smoke or use any illicit drugs.\n14. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Effects of Aerobic Exercise in Parkinson's Disease\nTarget diseases: Parkinson Disease\nInterventions: Continuous training, Interval training\nSummary: Motivated by reported improvements in aerobic fitness and executive functions after a 6-month aerobic walking intervention in normal sedentary elderly, we conducted a Phase I/II study to investigate effects of aerobic exercise on motor function, cognition, and quality of life in mild-moderate patients with Parkinson's disease (PD). To identify the best method to deliver fitness training, we also aimed to compare safety, tolerability, and fitness benefits between different training methods (continuous/moderate intensity vs. interval/alternating between low and vigorous intensity) and exercise settings (individual vs. group). Interval training reportedly facilitates higher fitness gains than continuous training. Group training may promote success through social interaction, whereas individual training offers greater flexibility.~Details of the study can be found in the publication below:~Phase I/II randomized trial of aerobic exercise in Parkinson disease in a community setting.~Uc EY, Doerschug KC, Magnotta V, Dawson JD, Thomsen TR, Kline JN, Rizzo M, Newman SR, Mehta S, Grabowski TJ, Bruss J, Blanchette DR, Anderson SW, Voss MW, Kramer AF, Darling WG.~Neurology. 2014 Jul 29;83(5):413-25. doi: 10.1212/WNL.0000000000000644. Epub 2014 Jul 2.~PMID: 24991037\nExclusion criteria:\n 0. Secondary parkinsonism;\n1. Parkinson-plus syndromes;\n2. MMSE score <24;\n3. Participating in a aerobic exercise program;\n4. An unstable dosage of drugs active in the central nervous system (e.g., anxiolytics, antidepressants) during the 60 days before the baseline visit;\n5. Participation in drug studies or the use of investigational drugs within 30 days before screening; structural brain disease;\n6. Active epilepsy;\n7. Acute illness or active, confounding medical, neurological, or musculoskeletal conditions; alcoholism or other forms of drug addiction;\n8. Inability to complete the graded exercise test;\n9. Lack of medical clearance from our pulmonologist;\n10. Intention to move or take a >1 month vacation during the study period;\n11. Contraindications to MRI or claustrophobia requiring sedation\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "791edc525998818d057a94d1c59c1eecfcadb0470c66d7692064cf289dd83d4f",
+  "criterion_count": 12,
+  "kind": "exclusion",
+  "nct_id": "NCT00784563",
+  "patient_id": "trec-202141",
+  "request_id": "trec-202141__NCT00784563__exc"
+}

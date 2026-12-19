@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 60 year old man complaining of frequent headaches, generalized bone pain and difficulty  chewing that started 6 years ago and is  worsening.\n1. Examination shows bilateral swellings around the molars.\n2. The swellings have increased since his last examination.\n3. Several extraoral lesions are detected in the head and face.\n4. The swellings are non-tender and attached to the underlying bone.\n5. Further evaluation shows increased uptake of radioactive substance as well as an increase in urinary pyridinoline.\n6. His serum alkaline phosphatase is 300 IU/L (the normal range is 44- 147 IU/L).\n7. His family history is only significant for hypertension in his mother and DM type 2 in his father.\n8. The diagnosis of Paget's Disease of Bone was confirmed and  Bisphosphonate will be started as first-line therapy.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Postoperative Pain and Antibacterial Efficacy After Root Canal Irrigation With Curcumin or Sodium Hypochlorite\nTarget diseases: Necrotic Pulp\nInterventions: curcumin solution, sodium hypochlorite\nSummary: This study aims to compare the effect of 2% curcumin solution versus 2.5% sodium hypochlorite as irrigating solutions in necrotic mandibular molars in terms of postoperative pain and antibacterial effect.\nInclusion criteria:\n 0. Patient's age between 18-50 years.\n1. Male and female.\n2. Systemically healthy patients (ASA I or II).\n3. Mature mandibular molar teeth with: Necrotic pulps, normal periapical radiographic appearance and no intra-canal calcifications or internal resorptive lesions\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "d268a934228aa236b6b8a4d50c061104222065058dc13df9eafd8ef001298e02",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT04728386",
+  "patient_id": "trec-202140",
+  "request_id": "trec-202140__NCT04728386__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2114571,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "dccede4779bd89752583c5095f90b7e60649dd858f1321ffa6ad64b944a436dd",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 55.18764448000002,
+    "started_utc": "2026-12-18T23:28:06Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:29:01.20544656Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1658,
+    "eval_duration": 52414365000,
+    "load_duration": 2114571,
+    "message": {
+      "content": "{\n  \"0\": \"The patient note does not mention any familial history of Parkinson's disease. Since familial history is a specific medical fact that would typically be documented if present, its absence suggests the patient does not have this history.\",\n  \"1\": [],\n  \"2\": \"not excluded\"\n}\n{\n  \"1\": \"The patient note mentions 'tremors' (sentence 1) and 'shaking' (sentence 6), but does not specify if it is a 'marked resting tremor' or provide a UPDRS score. Without a specific score or description of severity (marked) and location (right upper limb), we cannot confirm the exclusion criterion is met. However, the note does not explicitly rule out a marked tremor, but given the instruction to assume facts not mentioned are not true if medically important, and the lack of specific severity scoring, we lean towards not excluded, though 'not enough information' is technically more precise. Following the instruction to minimize 'not enough information' by assuming unmentioned negative findings: The note describes tremors but does not characterize them as 'marked' or provide the specific UPDRS score required for exclusion.\",\n  \"2\": [1, 6],\n  \"3\": \"not excluded\"\n}\n{\n  \"2\": \"The patient note describes symptoms like 'difficulty entering through a door' due to being 'frozen' (sentence 7) and 'difficulty initiating movements' (sentence 11), which suggests some motor impairment. However, the Hoehn & Yahr scale score is not provided. Without the specific score, we cannot determine if it is equal to or above 3. Following the instruction to assume unmentioned facts are not true if they are critical for exclusion: The note does not state the patient has a Hoehn & Yahr score >= 3.\",\n  \"3\": [7, 11],\n  \"4\": \"not excluded\"\n}\n{\n  \"3\": \"The patient note explicitly states the patient 'doesn't have any signs of dementia' (sentence 12). While this is not a direct score on the Mattis scale, it strongly suggests the absence of cognitive impairment. No other progressive neurological disorders are mentioned.\",\n  \"4\": [12],\n  \"5\": \"not excluded\"\n}\n{\n  \"4\": \"The patient note mentions 'hypertension' and 'hypercholesterolemia' (sentence 2). It does not mention any other progressive neurological disorders. The patient has Parkinson's, which is the target disease, not an 'other' disorder.\",\n  \"5\": [2],\n  \"6\": \"not excluded\"\n}\n{\n  \"5\": \"The patient note states the patient 'doesn't have any signs of dementia' (sentence 12) and is 'alert and cooperative'. There is no mention of mood disturbances or a BDI score. Assuming no significant mood disturbances as none are reported.\",\n  \"6\": [12],\n  \"7\": \"not excluded\"\n}\n{\n  \"6\": \"The patient note does not mention any MRI findings. The study requires an MRI, but the note is a clinical history. We cannot know the MRI results from this text. However, the instruction says if a medically important fact is not mentioned, assume it is not true. Abnormal MRI findings are a specific exclusion. Since none are mentioned, we assume the patient does not have them.\",\n  \"7\": [],\n  \"8\": \"not excluded\"\n}\n{\n  \"7\": \"The patient has hypertension and hypercholesterolemia (sentence 2). Criterion 8 excludes subjects with 'significant medical disorders' or 'chronic treatment with other drugs that cannot be stopped'. The patient is on Levodopa and Trihexyphenidyl (sentence 9), which are antiparkinsonian drugs, not 'other drugs' in the context of the exclusion (which usually refers to non-study drugs). Hypertension is mentioned, but criterion 10 specifically addresses hypertension. If criterion 10 is not met, criterion 8 might not apply to hypertension. The note does not mention other significant disorders or drugs that cannot be stopped.\",\n  \"8\": [2, 9],\n  \"9\": \"not excluded\"\n}\n{\n  \"8\": \"The patient note states 'He doesn't smoke or use any illicit drugs' (sentence 13). There is no mention of prior exposure to neuroleptic agents. Assuming no history of neuroleptic use or drug abuse as none is mentioned.\",\n  \"9\": [13],\n  \"10\": \"not excluded\"\n}\n{\n  \"9\": \"The patient note explicitly states 'His past medical history is significant for hypertension' (sentence 2). Criterion 10 excludes subjects with a 'significant past and present history of hypertension'. The note confirms the presence of hypertension. Therefore, the patient meets this exclusion criterion.\",\n  \"10\": [2],\n  \"11\": \"excluded\"\n}\n{\n  \"10\": \"The patient note does not mention any orthopedic or rheumatologic pathology of the right upper limb. Assuming no such pathology exists as it is not mentioned.\",\n  \"11\": [],\n  \"12\": \"not excluded\"\n}\n{\n  \"11\": \"The patient note states the patient 'doesn't smoke or use any illicit drugs' (sentence 13) and 'doesn't have any signs of dementia' (sentence 12). There is no mention of head trauma, epilepsy, cerebro-vascular disease, or alcohol/substance abuse. Assuming these conditions are absent.\",\n  \"12\": [12, 13],\n  \"13\": \"not excluded\"\n}\n{\n  \"12\": \"The patient note does not mention a history of cancer. Assuming no history of cancer as it is not mentioned.\",\n  \"13\": [],\n  \"14\": \"not excluded\"\n}\n{\n  \"13\": \"The patient note does not mention pacemakers, aneurysm clips, metallic prostheses, or shrapnel. Assuming the patient does not have these devices.\",\n  \"14\": [],\n  \"15\": \"not excluded\"\n}\n{\n  \"14\": \"The patient note explicitly states 'The patient will provide informed consent' (sentence 14). This directly contradicts the exclusion criterion of being incapable of giving informed consent.\",\n  \"15\": [14],\n  \"16\": \"not excluded\"\n}\n{\n  \"15\": \"The patient is a 57-year-old male (sentence 0). Pregnancy tests are not applicable to males.\",\n  \"16\": [0],\n  \"17\": \"not applicable\"\n}\n{\n  \"16\": \"The patient note does not mention any pre-existing eye conditions. Assuming no such conditions exist.\",\n  \"17\": [],\n  \"18\": \"not excluded\"\n}\n{\n  \"17\": \"The patient note does not mention any inability to tolerate being off antiparkinsonian medications. The patient is currently on them (sentence 9), but there is no evidence of intolerance to withdrawal. Assuming the patient can tolerate it.\",\n  \"18\": [9],\n  \"19\": \"not excluded\"\n}\n{\n  \"18\": \"The patient is 57 years old (sentence 0). The exclusion criterion for children (age < 30) does not apply to a 57-year-old.\",\n  \"19\": [0],\n  \"20\": \"not applicable\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 327,
+    "prompt_eval_count": 1906,
+    "prompt_eval_duration": 1358350000,
+    "total_duration": 54000395666
+  },
+  "request_id": "trec-202141__NCT00040196__exc"
+}

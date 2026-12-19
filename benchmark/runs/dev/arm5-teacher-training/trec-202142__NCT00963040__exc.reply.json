@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1590926,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "960b4f51532742ba30b0db2856dd7abfd28d441eeaed9837647f00bddf69cf11",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 46.085427225974854,
+    "started_utc": "2026-12-19T00:43:35Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:44:20.846423446Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1310,
+    "eval_duration": 44469583000,
+    "load_duration": 1590926,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient complains of headaches (Sentence 0, 6), but the note does not specify the location of the pain (e.g., occipital vs. frontal). Without specific localization, we cannot confirm the headache is 'predominately occipital'. However, the note also does not explicitly rule it out. Given the instruction to assume facts not mentioned are not true if medically important, and location is a specific detail often recorded if present, we might lean towards not excluded, but strictly speaking, the location is missing. However, the patient is pregnant (Sentence 0), which is a stronger exclusion. For this specific criterion, the location is not defined. Assuming the note would mention 'occipital' if it were the case, we classify as not excluded.\",\n    [0, 6],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention any allergies, specifically to oxytocin. Sentence 10 states she has no specific past medical issues. Assuming no allergy is present as it is not reported.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"Sentence 12 states the patient is a 'social alcohol consumer' with a 'negative history of smoking or drug use'. 'Social alcohol consumption' is distinct from 'alcoholism' or 'addictive behavior'. There is no evidence of drug abuse.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note mentions no psychiatric history. Sentence 10 states 'no specific past medical issues'. No evidence of significant psychiatric disorder is found.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has elevated blood pressure (146/99, 150/100) and proteinuria, suggestive of preeclampsia, but the note does not mention a history of 'clinically-significant, functionally-impairing cardiovascular or pulmonary disease' as a chronic condition. The current presentation is acute (preeclampsia), not necessarily a chronic history of impairment, though the BP is high. However, the exclusion is for 'History of... disease'. The current acute condition might fall under other criteria. Without explicit history of chronic impairment, we assume not excluded based on the text provided, though the pregnancy status is the primary disqualifier.\",\n    [1, 3, 7],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"Sentence 7 explicitly states 'No shortness of breath, cough...'. Sentence 5 states 'no fever or chills'. There is no evidence of an upper-respiratory tract infection.\",\n    [5, 7],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient is pregnant (Sentence 0) and has preeclampsia symptoms (high BP, proteinuria). Pregnancy and preeclampsia are conditions that would hinder study procedures (intranasal administration in a pregnant woman with preeclampsia is unsafe) and confuse data interpretation (headache is a symptom of preeclampsia, not necessarily chronic daily headache). This criterion is met.\",\n    [0, 1, 3],\n    \"excluded\"\n  ],\n  \"7\": [\n    \"The note does not mention nasal obstruction. Sentence 7 mentions no cough or shortness of breath, but not specifically nasal obstruction. Assuming no obstruction as it is not reported.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention any major surgery or trauma within the last 4 weeks. Sentence 10 states no specific past medical issues.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"Sentence 0 explicitly states the patient is a '19 yo Hispanic female... at 32+ 6 weeks of gestational age'. This confirms she is pregnant. This meets the exclusion criterion 'Women who are pregnant'.\",\n    [0],\n    \"excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention the use of any intranasal medications. Sentence 10 states she 'only uses prenatal vitamins'.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention the use of any investigational medication or device. Sentence 10 states she only uses prenatal vitamins.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"Sentence 16 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This indicates she is able and willing to adhere.\",\n    [16],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient is pregnant with preeclampsia (high BP, proteinuria). This condition compromises the safety of the subject (risk of stroke, eclampsia) and the quality of data (headache etiology is confounded). This criterion is met.\",\n    [0, 1, 3],\n    \"excluded\"\n  ],\n  \"14\": [\n    \"Sentence 4 states 'laboratory studies showed... normal... liver transaminase levels'. This implies ALT and AST are not greater than 3 times the upper limit of normal.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"Sentence 3 states 'Repeat BP a few hours later is 150/100 mmHg'. The diastolic blood pressure is 100 mmHg. The criterion excludes patients with 'diastolic blood pressure equal or greater than 100 mmHg'. Since 100 >= 100, the patient meets this exclusion criterion.\",\n    [3],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 466,
+    "prompt_eval_count": 1411,
+    "prompt_eval_duration": 888955000,
+    "total_duration": 45617694547
+  },
+  "request_id": "trec-202142__NCT00963040__exc"
+}

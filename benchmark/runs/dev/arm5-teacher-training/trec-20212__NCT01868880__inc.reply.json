@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1353698,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b134e06508b23c12f1a092fb4e7354275bb14c4ac4859e53bb7adcaa60df1f25",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 22.286139250994893,
+    "started_utc": "2026-12-18T22:18:24Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:18:46.952200007Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 697,
+    "eval_duration": 20886667000,
+    "load_duration": 1353698,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 48-year-old male (Sentence 0). This meets the criterion of being 18 years or older.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to have an implanted ICD (mono-cameral or bicameral) with home monitoring. The patient note mentions aortic stenosis, heart failure symptoms, and a pre-op workup for valvular replacement, but there is no mention of an ICD being implanted. Since an ICD is a major medical device, its absence in the note implies the patient does not have one.\",\n    [],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires moderate to severe left ventricular dysfunction (EF ≤ 40%). The patient note explicitly states 'EF was 25%' (Sentence 2) and mentions 'severe global hypokinesis' (Sentence 6). 25% is less than 40%, so the patient meets this criterion.\",\n    [2, 6],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion excludes congenital heart disease. The patient note explicitly states the patient has a 'bicuspid aortic valve' (Sentence 0 and 6), which is a congenital heart defect. Therefore, the patient does not meet the exclusion condition implied by the inclusion criterion.\",\n    [0, 6],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion requires a bicameral ICD programmed in specific modes. As established in criterion 1, there is no evidence of an ICD implantation in the patient note. Without an ICD, this programming criterion cannot be met.\",\n    [],\n    \"not included\"\n  ],\n  \"5\": [\n    \"The criterion requires a resting ECG heart rate ≥ 70 bpm. The patient note describes symptoms and echo results but does not provide a specific resting heart rate value or ECG findings regarding heart rate. While the patient has heart failure, the specific heart rate is not documented.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The criterion requires the patient to be in sinus rhythm. The patient note mentions 'sinus rhythm' is not explicitly stated, nor are there ECG results provided to confirm the rhythm. Although the patient has heart failure, the specific rhythm status is missing from the text.\",\n    [],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The criterion requires the patient to be on a low-dose beta-blocker (bisoprolol 1.25-2.5 mg). The patient note states the patient was prescribed a beta-blocker (BB) but 'did not tolerate' it (Sentence 5). It does not specify the drug name (bisoprolol) or the dose, and the intolerance suggests they may not be currently on the required therapy. There is insufficient information to confirm they are currently on the specific low-dose bisoprolol regimen required.\",\n    [5],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 446,
+    "prompt_eval_count": 1281,
+    "prompt_eval_duration": 888274000,
+    "total_duration": 21812599415
+  },
+  "request_id": "trec-20212__NCT01868880__inc"
+}

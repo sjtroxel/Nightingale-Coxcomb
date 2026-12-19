@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1654555,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8c44a5ed09b354067b26ab9a3eda242bb49734dc903bc378a762c90e81b83f94",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 16.043036116985604,
+    "started_utc": "2026-12-18T22:03:06Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:03:22.251385327Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 520,
+    "eval_duration": 14487044000,
+    "load_duration": 1654555,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 62 years old with an acute stroke (NIHSS 7) and no mention of advanced dementia or imminent death. The note states the patient will provide informed consent and comply with the protocol, implying they are capable and likely to benefit. There is no evidence of a very high likelihood of death within 24 hours.\",\n    [0, 8, 13],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes the current acute presentation but does not explicitly state the pre-stroke modified Rankin Scale (mRS) score or mention significant pre-stroke disability. However, the patient is described as presenting with new symptoms and is able to provide informed consent. In the absence of documented pre-stroke disability (mRS 2-5), and given the instruction to assume facts not mentioned are not true if medically important, we assume the patient does not have significant pre-stroke disability.\",\n    [0, 13],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient received IV t-PA (sentence 10). The note lists medications: Levothyroxine, Atorvastatin, and HTCZ (sentence 5). There is no mention of specific contraindications to rtPA (such as recent surgery, active bleeding, or specific drug interactions) or contraindications to the blood pressure agents. The CT angiogram showed no acute intracranial findings (sentence 9), which is a positive sign for rtPA eligibility. No evidence suggests specific contraindications exist.\",\n    [5, 9, 10],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention participation in any other clinical trials. Based on the principle that if a medically important fact (like concurrent trial participation) is not mentioned, it is assumed not to be true, the patient is not participating in another trial.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient's current medications are Levothyroxine, Atorvastatin, and HTCZ (sentence 5). None of these are phosphodiesterase inhibitors or monoamine oxidase inhibitors. There is no mention of the need for such concomitant medications.\",\n    [5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 1365,
+    "prompt_eval_duration": 925678000,
+    "total_duration": 15654137183
+  },
+  "request_id": "trec-202147__NCT01422616__exc"
+}

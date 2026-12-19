@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Pt is a 22yo F otherwise healthy with a 5 yr history of the systemic mastocytosis, with flares normally 3/year, presenting with flushing and tachycardia concerning for another flare.\n1. This is patient's 3rd flare in 2 months, while still on steroid taper which is new for her.\n2. She responded well to 125 mg IV steroids q 8 hrs and IV diphenydramine in addition to her continuing home regimen.\n3. CBC was at her baseline, w/normal differential.\n4. Serum tryptase revealed a high value at 84.\n5. The patient failed aspirin challenge due to adverse reaction.\n6. She was stabilized on IV steroids and IV benadryl and transferred back to the medical floor.\n7. She continued on her home histamine receptor blockers and was transitioned from IV to PO steroids and benadryl and observed overnight and was discharged on her home meds, prednisone taper, GI prophylaxis with PPI, Calcium and vitamin D, and SS bactrim for PCP.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Midostaurin in Indolent Systemic Mastocytosis\nTarget diseases: Indolent Systemic Mastocytosis\nInterventions: Midostaurin,\nSummary: Rationale: Patients with indolent or smoldering systemic mastocytosis can have severe disabling symptoms. Almost all patients have fatigue, a compromised quality of life, hampering normal functioning. Because this form of mastocytosis is not considered life-threatening, mast cell eradication has never been applied and patients receive only symptomatic therapy with histamine blockers. Midostaurin, a c-KIT inhibitor has shown activity regarding symptom control and decrease of malignant mast cells in patients with aggressive systemic mastocytosis (ASM) or mast cell leukemia\nInclusion criteria:\n 0. Patients with Indolent Systemic Mastocytosis (ISM) or Smouldering Systemic Mastocytosis (SSM) according to the WHO criteria\n1. Presence of the D816V c-KIT mutation\n2. Serum tryptase > 20 mg/l\n3. Serious mediator-related symptoms that cannot be controlled by H1 and H2 blocking drugs. Symptoms will be scored by an adapted MSAF (mastocytosis symptom assessment form) with at least:\n4. a pre-study score of 4 or more on 3 non-related items,\n5. or a pre-study score of 5 or more on 2 non-related items.\n6. one item from the scoring list can be replaced by flushes 7 or more per week or anaphylactic attacks 1 or more per week.\n7. Age >18 years\n8. Willingness to apply optimal contraceptive measures (double barrier method, both men and women) for women below the age of 55, men at all ages; for both: if sexually active.\n9. Written informed consent\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "d7ca1c1870b85f3e7b8a0cd41402ff956ca77e5a52d8297ba91db8d3483845fd",
+  "criterion_count": 10,
+  "kind": "inclusion",
+  "nct_id": "NCT01920204",
+  "patient_id": "trec-202110",
+  "request_id": "trec-202110__NCT01920204__inc"
+}

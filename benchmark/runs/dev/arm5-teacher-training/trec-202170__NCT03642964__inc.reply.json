@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1591085,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "fb8770a463db38735251431534040a78a829c0815329a3d402367671db65c96a",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 23.14032621399383,
+    "started_utc": "2026-12-18T22:11:50Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:12:12.795994854Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 615,
+    "eval_duration": 21760373000,
+    "load_duration": 1591085,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient is a woman with a diagnosis of MDD (sentence 0). This directly satisfies the requirement for males and females with MDD.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"Sentence 13 explicitly states that the patient will provide informed consent and comply with the trial protocol. This meets the requirement for signed consent and willingness to participate.\",\n    [13],\n    \"included\"\n  ],\n  \"2\": [\n    \"Sentence 0 identifies the patient as a 46-year-old woman. This age falls within the inclusive range of 18 to 65 years required by the criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient has a diagnosis of MDD (sentence 0) and symptoms consistent with depression (sentences 1, 2). However, the note does not explicitly state that the patient meets DSM-V R criteria, nor does it specify the episode type (single vs. recurrent) or confirm the absence of psychotic features. While MDD is mentioned, the specific DSM-V R classification details are missing.\",\n    [0, 1, 2],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"Sentence 12 states the patient's HAM-D score is 20, which is greater than 18. However, the note does not provide the specific score for the 'depressed mood item' of the HAM-D, which is required to be > 2. Without this specific item score, the criterion cannot be fully verified.\",\n    [12],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"Sentence 3 states the patient is currently on antidepressants. The criterion allows patients on antidepressants if they agree to a washout period. Sentence 13 mentions the patient will comply with the trial protocol, which implies agreement to necessary procedures like washout, but it does not explicitly state the patient has agreed to the specific washout period required for their current medication. However, given the explicit statement of compliance in sentence 13, it is reasonable to infer eligibility pending the washout agreement, but strictly speaking, the explicit agreement to the washout is not documented.\",\n    [3, 13],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The patient note does not mention whether the patient is currently undergoing psychotherapy or behavior therapy, nor does it state their agreement to not start such therapy. While sentence 13 mentions compliance with the protocol, it does not explicitly address the specific restriction on psychotherapy. Without explicit mention of current therapy status or specific agreement to this restriction, we cannot confirm eligibility.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 634,
+    "prompt_eval_count": 1155,
+    "prompt_eval_duration": 623409000,
+    "total_duration": 22663352462
+  },
+  "request_id": "trec-202170__NCT03642964__inc"
+}

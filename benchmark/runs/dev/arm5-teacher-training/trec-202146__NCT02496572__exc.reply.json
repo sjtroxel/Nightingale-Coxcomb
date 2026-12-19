@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1493166,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "260bb45fa379362cb5e60d0beffe88226b973785f89962cd72ec65301945f291",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 34.008419329009484,
+    "started_utc": "2026-12-18T23:19:37Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:20:10.904244549Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 964,
+    "eval_duration": 30653614000,
+    "load_duration": 1493166,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention any specific contraindications to the study medications. The patient has normal liver and kidney function (AST 13, ALT 15, Creatinine 0.5), and no history of drug allergies is stated. Since no contraindications are mentioned, we assume the criterion is not met.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient's creatinine level is 0.5 mg/dl. Using the Cockcroft-Gault formula for a 30-year-old male (assuming average weight), the estimated creatinine clearance would be well above 30 ml/min. There is no evidence of severe renal insufficiency.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note explicitly states that the Chest X-ray showed an infiltrate in the left lung with cavitation (Sentence 5), confirming pulmonary involvement. Therefore, the patient does not have extrapulmonary TB only.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note states the sputum culture is sensitive to first-line drugs (Sentence 6) but does not provide any information regarding susceptibility to ofloxacin or other second-line drugs. While the trial targets MDR-TB, the specific resistance profile to ofloxacin is not documented in the note. However, since the note does not mention ofloxacin resistance, and the patient is being considered for an MDR-TB trial, we must determine if the absence of evidence implies no resistance. In clinical notes, specific resistance to second-line drugs is usually explicitly stated if known. Without explicit mention of ofloxacin resistance, we cannot confirm the exclusion criterion is met, but we also lack definitive proof of sensitivity. However, the instruction says to assume facts not mentioned are not true if medically important. Resistance to ofloxacin is a critical exclusion factor. If the patient had it, it would likely be noted. Thus, we assume no documented resistance.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention resistance to kanamycin, capreomycin, or ofloxacin simultaneously. XDR-TB requires resistance to at least one fluoroquinolone (like ofloxacin) AND at least one second-line injectable (kanamycin or capreomycin). Since no resistance to these specific drugs is documented, the patient does not meet the definition of XDR-TB based on the available text.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"Similar to criterion 4, there is no mention of resistance to both Kanamycin (Km) and Capreomycin (Cm). The note only confirms sensitivity to first-line drugs. Without evidence of resistance to these specific second-line injectables, the criterion is not met.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient is febrile with a heart rate of 115 and respiratory rate of 22, but the O2 saturation is 97% and blood pressure is stable (125/75). The patient is conscious enough to provide informed consent (Sentence 8). There is no indication that the patient is critically ill or unlikely to survive more than 1 week.\",\n    [4, 8],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not contain an ECG report or mention of risk factors for QTc prolongation (such as electrolyte imbalances like hypokalemia or hypomagnesemia, or use of other QT-prolonging drugs). The electrolyte panel shows normal Potassium (4 mEq/l) and Sodium (137 mEq/l). No other risk factors are listed. We assume no risk factors are present as they are not mentioned.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not include an ECG result or a QTc interval measurement. There is no mention of a prolonged QTc interval. Since the note does not report a QTc > 500 ms, and such a critical finding would be explicitly documented if present, we assume the patient does not have a confirmed prolongation.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 450,
+    "prompt_eval_count": 1436,
+    "prompt_eval_duration": 1689700000,
+    "total_duration": 32967046884
+  },
+  "request_id": "trec-202146__NCT02496572__exc"
+}

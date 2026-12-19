@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 34 year old man comes to the clinic complaining of dizziness and severe diarrhea since yesterday.\n1. He has returned from an international trip few days ago and was living in a camp in Sudan for a month.\n2. He developed abdominal pain followed by bloating and nausea as well as loose bowel movements.\n3. Soon he was having profuse watery diarrhea without odor.\n4. The stool is watery and white but the patient has no fever.\n5. Blood pressure is 95/62 lying down and drops to 75/40 standing.\n6. The skin turgor has reduced.\n7. HR is 110 and he looks ill with dry mucosa.\n8. V. cholerae was seen in dark-field microscopy of a fresh stool specimen.\n9. The lab study is as bellow:\nSodium                           137 meq/L\nPotassium                      2 meq/L\nChloride                         94meq/L\nCO2                                 15 meq/L\nFecal leukocytes           None seen\nFecal occult blood        Negative\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Efficacy of iOWH032 in Dehydrating Cholera\nTarget diseases: Secretory Diarrhea\nInterventions: iOWH032\nSummary: The primary hypothesis is that administration of iOWH032 to adult and pediatric males and females with acute cholera due to V. cholerae O1 reduces stool output in the first 24 hours significantly more than does the current standard of care.\nExclusion criteria:\n 0. A patient with any of the following criteria at screening for study enrollment will not qualify for the study:\n1. Received antidiarrheal medication (eg, loperamide, diphenoxylate) within 7 days before screening\n2. Abnormal ECG findings, with the exception of sinus tachycardia, premature atrial contractions, or ECG intervals within normal limits for sinus rate\n3. Use of drugs metabolized predominantly via CYP2C9 within 7 days before screening (see Section 5.7)\n4. Concomitant infection requiring antimicrobial therapy other than the study drug that may interfere with the evaluation of either the efficacy or safety of the study drug\n5. Patients unwilling or unable to take part in this study or refusing to sign informed consent (patients who participate on the basis of proxy consent will be re-consented at the end of the screening/observation period; those refusing consent at that time will be excluded from further study participation)\n6. Patients previously enrolled in this or any other investigational study within the past 30 days\n7. PART B - PEDIATRIC\n8. Pediatric population aged ≥ 5 years to < 18 years of age\n9. Duration of illness: History of acute watery diarrhea of less than 24 hours' duration without fever or visible blood in feces\n10. Clinical signs and symptoms of severe dehydration (>10% loss of body weight based on rehydration weight)\n11. Stool RDT and/or stool DF microscopy demonstrating presence of V. cholerae\n12. Must have a purging rate ≥5 mL/kg/h average during the initial 4- to 6-hour screening/observation period and signs of clinical dehydration must be corrected\n13. Parental consent for all pediatric patients participating in the study and written informed assent for children aged 11-17 years (see Section 6.1.2 for details of the consent process)\n14. Negative urine pregnancy test for female postmenarchal patients\n15. Nonpregnant and nonlactating females of childbearing potential agree to either abstain from sex or use double-barrier contraception (2 contraceptive methods at a time) during the study and until 1 month after the last dose of study drug\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "0a5f2f3b384ae6b20fb7dec88a682e56413e04ee00c9f034aba03070d004d74f",
+  "criterion_count": 16,
+  "kind": "exclusion",
+  "nct_id": "NCT02111304",
+  "patient_id": "trec-202152",
+  "request_id": "trec-202152__NCT02111304__exc"
+}

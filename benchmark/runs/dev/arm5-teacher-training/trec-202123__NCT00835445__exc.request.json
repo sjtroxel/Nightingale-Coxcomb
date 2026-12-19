@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 39-year-old man came to the clinic with cough and shortness of breath that was not relieved by  his inhaler.\n1. He had these symptoms for 5 days during the past 2 weeks.\n2. He doubled his oral corticosteroids in the past week.\n3. He is a chef with a  history of asthma for 3 years, suffering from frequent cough, wheezing, and shortness of breath and chest tightness.\n4. The symptoms become more bothersome within 1-2 hours of starting work every day and worsen throughout the work week.\n5. His symptoms improve within 1-2 hours outside the workplace.\n6. Spirometry was performed revealing a forced expiratory volume in the first second (FEV1) of 63% of the predicted.\n7. His past medical history is significant for seasonal allergic rhinitis in the summer.\n8. He doesn't smoke or use illicit drugs.\n9. His family history is significant for asthma in his father and sister.\n10. He currently uses inhaled corticosteroid (ICS) and fluticasone 500 mcg/salmeterol 50 mcg, one puff twice daily.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Biopsies and Polyps\nTarget diseases: Nasal Polyps, Asthma\nInterventions: \nSummary: Background: Nasal polyps are found in about 5% of asthmatic patients.A close link exists between the upper and lower airways and the concept of the United Airways has emerged mainly from studies on allergic rhinitis and asthma. However, other upper airway diseases, such as chronic sinusitis and nasal polyposis may influence lower airway diseases. As for nasal polyposis, eosinophils are the major effector cells in asthma and have been associated with a worsening of this condition.~Aim: To compare normal nasal mucosa and nasal polyp biopsies from subjects with nasal polyposis with or without asthma.~Hypothesis: Nasal polyps from asthmatic subjects show a more aggressive pro-inflammatory pattern of cytokine expression compared to nasal polyps from non asthmatic subjects, and therefore contribute to the development and severity of asthma.\nExclusion criteria:\n 0. For all subjects:\n1. Smoking (current smoking) or ex-smoking (les than 6 months or history of more than 10 pack-year of smoking).\n2. Use of anti-leukotriene medication within the last 3 months.\n3. Use of systemic corticosteroids within the last 3 months.\n4. Use of anti-coagulant therapy.\n5. Recent (less than 1 month) upper or lower respiratory tract infection, any other condition that may interfere with the evaluations.\n6. Pregnancy, breast-feeding or planned pregnancy during the study. Fertile woman not using acceptable contraceptive measures, as judged by the investigator.\n7. Subjects unable to perform or with contraindications to the tests proposed.\n8. Subjects who are, in the opinion of the investigator, mentally or legally incapacitated thus preventing informed consent from being obtained.\n9. For asthmatic subjects:\n10. Unstable asthma shown by respiratory symptoms and B2-agonists need more than 3 times/week and nocturnal asthma symptoms.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "bdf82f91942ce597527f0bd17836c341f383415aa0c624ff6cda41c3847cf38b",
+  "criterion_count": 11,
+  "kind": "exclusion",
+  "nct_id": "NCT00835445",
+  "patient_id": "trec-202123",
+  "request_id": "trec-202123__NCT00835445__exc"
+}

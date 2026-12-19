@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 75 yo M w/ metastatic papillary thyroid cancer s/p XRT 19 sessions who presented with 2 days of worsening dysphagia for solids, poor oral intake, weight loss 20 pounds over last several weeks and some lethargy.\n1. Papillary thyroid cancer dx w/ right neck mass\n--s/p neck mass resection; unable to perform thyroidectomy\n--high bleed risk, proximity to trachea and recurrent laryngeal nerve and large tumor size\n--s/p XRT to neck \n--s/p RAI ablation\n--Metastatic to lymph nodes and adrenal glands\n* s/p hernia repair\n* s/p tonsillectomy\n2. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Dose De-escalation and Sentinel LN Mapping Driven Radiotherapy of Contralateral Neck in Ipsilateral Node Positive HNSCC\nTarget diseases: Squamous Cell Carcinoma of Head and Neck\nInterventions: Dose de-escalation and / or Volume de-escalation\nSummary: The study involves head and neck squamous cell carcinomas (HNSCC) of the oral cavity, oropharynx, larynx or hypopharynx with positive nodes on only one side of the neck and no distant metastasis treated by primary (chemo)radiotherapy.~The elective node irradiation on the contralateral side is not always mandatory and the dose may be too high. In this study, we evaluate two strategies: the impact of sentinel lymph node mapping to tailor the volumes to irradiate and the dose reduction.\nInclusion criteria:\n 0. Written informed consent given according to ICH/GCP and national/local regulations must be obtained prior to any screening procedures.\n1. World Health Organization (WHO) performance status 0-1.\n2. Age ≥ 18 years.\n3. Patients with a pathologically proven invasive HNSCC, including oral cavity, oropharynx (independently of HPV status), larynx or hypopharynx.\n4. Decision by Multidisciplinary Tumor Board of primary treatment with radical radiotherapy with or without concurrent chemotherapy (according to the local guidelines).\n5. Baseline imaging of the neck:\n6. a. ≤ 2.5 mm slices CT with iodine injection (independently or during the FDG-PET/CT examination IF acquired in normal diagnostic conditions, i.e. arms along the thorax with diagnostic quality);\n7. b. MRI not mandatory but allowed, performed according to centres guidelines;\n8. c. FDG-PET/CT.\n9. Tumor characteristics:\n10. cT-classification (8th TNM staging): T1(except T1 of glottis)-T3.\n11. cN-classification (8th TNM staging), as assessed by iodine contrasted CT (or MRI) and FDG-PET:\n12. i. mandatorily cN0 contralaterally to the primary tumor (or on one side of the neck for midline primary tumors):\n13. 1. smallest diameter < 5 mm in retropharyngeal level (VIIa); 2. smallest diameter of Küttner node (level IIa) < 12 mm; 3. smallest diameter < 10 mm or sum of smallest and largest diameters < 17 mm in any other level; 4. no central necrosis ; 5. maximal standardized uptake value (SUVmax) ≤ 2.2; 6. in dubious cases (typically 2.2 < SUVmax < 4.5 and inconclusive CT or MRI), US-guided FNAC may be required to exclude positive node contralaterally.\n14. ii. ipsilaterally positive (if any of the above mentioned criteria is met). c. No distant metastasis.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "c33a1f5e5505ab812fa319ff97459ade9d7d4f44aad9f8cf689ae6d950a812e5",
+  "criterion_count": 15,
+  "kind": "inclusion",
+  "nct_id": "NCT04688528",
+  "patient_id": "trec-202111",
+  "request_id": "trec-202111__NCT04688528__inc"
+}

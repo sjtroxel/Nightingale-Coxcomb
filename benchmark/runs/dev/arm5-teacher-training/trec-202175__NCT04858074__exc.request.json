@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 55-year-old man who was recently diagnosed with Parkinson's disease.\n1. He is complaining of slowness of movement and tremors.\n2. His disease is ranked as mild, Hoehn-Yahr Stage I.\n3. His past medical history is significant for hypertension and hypercholesterolemia.\n4. He lives with his wife.\n5. They have three children.\n6. He used to be active with gardening before his diagnosis.\n7. He complains of shaking and slow movement.\n8. He had difficulty entering through a door, as he was frozen and needed guidance to step in.\n9. His handwriting is getting smaller.\n10. He is offered Levodopa and Trihexyphenidyl.\n11. He is an alert and cooperative man who does not have any signs of dementia.\n12. He does not smoke or use any illicit drugs.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Study to Investigate the Effect of Hypoestes Rosea Powder in Parkinson's Disease\nTarget diseases: Parkinson Disease\nInterventions: Hypoestoxide\nSummary: Parkinson's disease (PD) is a progressive neurological disease characterized by resting tremors, limb stiffness, impaired balance, and slow movement. There is no known cure for PD although levo-3,4 dihydroxyphenylalanine (L-DOPA) and dopamine agonists are effective for improving PD symptoms in the early years following diagnosis. Hypoestes rosea is an evergreen shrub which has anti-inflammatory, anticancer and antimalarial properties. Recent studies showed that the active pharmaceutical ingredient (API) of Hypoestes rosea, Hypoestoxide, was effective in modifying disease progression in a transgenic mouse model of PD.~The aim of this study is to determine the efficacy of Hypoestoxide, as contained in Hypoestes rosea dry leaf powder, in improving motor symptoms in consenting PD patients. The study design is a double-blind, placebo-controlled cross-over trial involving 30 patients with mild to moderate disease (Stages 1-3 of Hoehn and Yahr scale over an 8-week period. The symptoms of the participants will be monitored using mobile phones with an established quantitative assessment tool, mPower2.0, which was previously developed for monitoring symptoms and disease progression in PD patients. In addition, the motor examination component of the International Movement Disorders Society scale will be administered and correlated with the finding on the mobile phone. The outcome measure is an improvement in the motor variables of the study participants with a 10% change from baseline over the 8 weeks of using Hypoestes.\nExclusion criteria:\n 0. • Subjects with advanced, severe disease, including those with dementia, severe osteoarthritis, allergies, stroke, and visual impairment.\n1. Presence of atypical PD syndromes due to drugs (e.g., metoclopramide, flunarizine), metabolic identified neurogenetic disorders (e.g., Wilson's disease), encephalitis, or other degenerative diseases (e.g., progressive supranuclear palsy).\n2. Any clinically significant medical condition (e.g., active neoplasm, angina) or laboratory abnormality, which would in the judgement of the investigator interfere with the subjects' ability to participate in the study or be followed\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "5fc70d2af12a97ca66f67a80b7f5a9b976b1ffcc4a523ffdd48983fd807ee7fe",
+  "criterion_count": 3,
+  "kind": "exclusion",
+  "nct_id": "NCT04858074",
+  "patient_id": "trec-202175",
+  "request_id": "trec-202175__NCT04858074__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1489556,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e44735016f5ae72d0f9b50d6ee14cb64144163f10f796596d6c3cec2d9256c1b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 24.69221493101213,
+    "started_utc": "2026-12-19T00:00:24Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:00:49.329297746Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 743,
+    "eval_duration": 23041331000,
+    "load_duration": 1489556,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 30 years old (Sentence 0), which is greater than the exclusion threshold of 18 years. Therefore, the patient does not meet this exclusion criterion.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient's hemoglobin (Hgb) level is reported as 13 g/dl (Sentence 7), which is well above the exclusion threshold of 7.5 g/dL. Therefore, the patient does not meet this exclusion criterion.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has an active, confirmed case of Mycobacterium tuberculosis (positive sputum culture, Sentence 6) with lung infiltrates (Sentence 5). The exclusion criterion specifically targets 'Latent MTB infection' defined by TST results. Active disease is distinct from latent infection. While the patient has not had a TST mentioned, the presence of active disease makes the 'latent' classification inapplicable or the patient is clearly not in the latent-only category intended for exclusion here. Furthermore, the patient is HIV status unknown but has active TB, not latent. The criterion is for latent infection, which this patient does not have (they have active).\",\n    [5, 6],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note states he is a 'previously healthy man' (Sentence 2) and describes a current active infection. There is no mention of a 'past history of treated MTB infection'. The current infection is untreated (sensitive to first-line drugs, but no prior treatment mentioned). Assuming no prior treated history based on the 'previously healthy' description and lack of contrary evidence.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention any known or underlying bleeding disorder. The platelet count is normal (300,000 /ml, Sentence 7). In the absence of evidence suggesting a bleeding disorder, and given the normal platelet count, we assume the patient does not have this condition.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note states the patient 'will comply with the trial protocol without any practical issues' (Sentence 8) and is 'previously healthy' (Sentence 2). There is no mention of any psychiatric illness. We assume no psychiatric illness exists.\",\n    [2, 8],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention the use of immunomodulators, corticosteroids, IL-2, or cytotoxic agents. The patient is described as 'previously healthy' (Sentence 2) and 'doesn't smoke or use any illicit drugs' (Sentence 3). There is no evidence of recent use of these specific medications. We assume the patient has not used them.\",\n    [2, 3],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention any issues with venous access or small/difficult veins. The patient is scheduled to provide blood samples (Sentence 8 implies compliance with protocol which includes blood draws). Without specific mention of difficult veins, we assume access is adequate.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 442,
+    "prompt_eval_count": 1538,
+    "prompt_eval_duration": 1095528000,
+    "total_duration": 24313415616
+  },
+  "request_id": "trec-202146__NCT00340990__exc"
+}

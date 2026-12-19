@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1484837,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "026fdff5b55fc3c00c20309d7444b4ad191484bb5434fea9252f29b01ffec215",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 63.74316821398679,
+    "started_utc": "2026-12-18T22:22:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:23:16.123458465Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1304,
+    "eval_duration": 61452598000,
+    "load_duration": 1484837,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 41-year-old man (Sentence 0). This falls within the required age range of 5 to 60 years.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note indicates the patient first developed seizures at age 13 (Sentence 2) and is currently 41 years old (Sentence 0), meaning the history spans approximately 28 years, which exceeds the 2-year requirement. The diagnosis is described as 'focal epilepsy' (Sentence 1), which is synonymous with partial epilepsy.\",\n    [0, 1, 2],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note states the patient was 'recently tapered off Dilantin' (Sentence 6). This indicates a change in medication regimen within the last month, violating the requirement for a stable anti-convulsant regimen with no dose modifications greater than 20%.\",\n    [4, 6],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The patient note states the patient 'went 20 years without another seizure' (Sentence 5) and had 'no further events during the hospital course' (Sentence 7). This contradicts the criterion requiring 1 or more seizures per week for at least 6 months. Additionally, the patient has only been on two regimens (Dilantin/phenobarbital and then tapering), and the note does not confirm failure of two distinct regimens in the context of recent uncontrolled seizures.\",\n    [2, 3, 4, 5, 7],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The patient note mentions 'atrophic changes seen on MRI, particularly in the left temporal lobe' (Sentence 1) and describes the condition as 'focal epilepsy' (Sentence 1). This suggests a localized seizure focus in the left temporal lobe.\",\n    [1],\n    \"included\"\n  ],\n  \"5\": [\n    \"The criterion requires epilepsy refractory to medical treatments. However, the patient note states the patient 'went 20 years without another seizure' (Sentence 5) while on medication, and the recent seizure was likely due to tapering off medication (Sentence 6). This suggests the epilepsy is not currently refractory in the sense of being uncontrolled despite stable treatment, but rather controlled until medication was withdrawn. Given the lack of recent uncontrolled seizures (Criterion 3 failure), this criterion is likely not met.\",\n    [5, 6],\n    \"not included\"\n  ],\n  \"6\": [\n    \"The patient is identified as a 'man' (Sentence 0). Therefore, the exclusion criterion regarding pregnant women is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"The patient has a history of 'CHF' (Congestive Heart Failure) (Sentence 0, 9). While CHF is a heart condition, the note does not explicitly state 'severe coronary disease'. However, CHF often implies significant cardiac pathology. Without specific mention of coronary artery disease, we cannot definitively confirm 'severe coronary disease', but the presence of CHF makes the status uncertain. However, strictly following the instruction to assume facts not mentioned are not true: the note does not mention 'coronary disease'.\",\n    [0, 9],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The patient note does not mention the presence of any metal in the cranium. Following the instruction to assume medically important facts not mentioned are not true, we assume there is no metal in the cranium.\",\n    [],\n    \"included\"\n  ],\n  \"9\": [\n    \"The patient note does not mention the presence of intracardiac lines. Following the instruction to assume medically important facts not mentioned are not true, we assume the patient does not have intracardiac lines.\",\n    [],\n    \"included\"\n  ],\n  \"10\": [\n    \"The patient note does not mention papilledema or increased intracranial pressure. Following the instruction to assume medically important facts not mentioned are not true, we assume the patient does not have this condition.\",\n    [],\n    \"included\"\n  ],\n  \"11\": [\n    \"The patient note does not mention a cardiac pacemaker. Following the instruction to assume medically important facts not mentioned are not true, we assume the patient does not have a pacemaker.\",\n    [],\n    \"included\"\n  ],\n  \"12\": [\n    \"The patient note lists 'depression' in the Past Medical History (Sentence 9). While it does not explicitly state the patient is currently taking antidepressants, the presence of a depression diagnosis makes it highly probable the patient is on medication, or at least the information is missing. However, the note does not explicitly list current medications other than the antiepileptics. Strictly, there is no direct evidence of current neuroleptic or antidepressant use. But given the diagnosis of depression, it is a significant gap. However, per instructions: 'if the note does not mention a medically important fact, you can assume that the fact is not true'. The fact 'taking antidepressants' is not mentioned. Thus, we assume they are not taking them.\",\n    [9],\n    \"included\"\n  ],\n  \"13\": [\n    \"The patient has 'severe intellectual disability' and 'atrophic changes' (Sentence 0, 1). The note attributes the epilepsy to 'anoxic brain injury at birth' (Sentence 1). This suggests a static, non-progressive condition rather than a progressive neurologic disease. The atrophy is likely a result of the past injury, not a current progressive process. Therefore, the patient likely does not have a progressive neurologic disease.\",\n    [0, 1],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 383,
+    "prompt_eval_count": 1285,
+    "prompt_eval_duration": 1309021000,
+    "total_duration": 62988251164
+  },
+  "request_id": "trec-20219__NCT00001666__inc"
+}

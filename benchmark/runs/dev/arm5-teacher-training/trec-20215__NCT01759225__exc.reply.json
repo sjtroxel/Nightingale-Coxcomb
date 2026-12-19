@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1374198,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f8192300bdb722da942e1b26df852ab0e90367a9509a250fcadfc1e90734d761",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 11.590977398009272,
+    "started_utc": "2026-12-18T23:41:28Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:41:39.16671096Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 321,
+    "eval_duration": 9118897000,
+    "load_duration": 1374198,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients diagnosed with CHD prior to 2000 with no further indication. The patient note states the patient has a history of CAD (CHD) and underwent CABG in 1954 (sentence 9, inferred from [**2154**] which likely represents a year in a specific format or is a placeholder, but the context of 's/p CABG' and '74M' suggests a long history). However, the note explicitly lists 'CAD s/p CABG' in the Past Medical History (sentence 9) and mentions 'Prior CVA' and 'Bilateral carotid artery disease', indicating ongoing management and further indications beyond a single diagnosis. The phrase 'no further indication' in the criterion implies a lack of subsequent medical activity or diagnosis, which contradicts the patient's active history of multiple cardiovascular conditions and procedures. Therefore, the patient does not meet the specific condition of having 'no further indication'.\",\n    [0, 9],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients whose primary physician reported them as CHD-free. The patient note clearly documents a history of CAD (Coronary Artery Disease), which is synonymous with CHD (Coronary Heart Disease), and a prior CABG (sentence 0 and 9). The patient is explicitly not CHD-free.\",\n    [0, 9],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 407,
+    "prompt_eval_count": 1066,
+    "prompt_eval_duration": 1124971000,
+    "total_duration": 10522601102
+  },
+  "request_id": "trec-20215__NCT01759225__exc"
+}

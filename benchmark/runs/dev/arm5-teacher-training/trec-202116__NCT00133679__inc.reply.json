@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1038050,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "54670e441057ce4d0d7429554a6ebf9ce38b98ca1a19ae255748d2e80679249f",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 34.944056357984664,
+    "started_utc": "2026-12-18T23:49:07Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:49:42.582247316Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 718,
+    "eval_duration": 33122248000,
+    "load_duration": 1038050,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a 79-year-old female with pulmonary hypertension secondary to ASD and COPD. There is no mention of a congenital diaphragmatic hernia. Since the note details the patient's extensive medical history without listing this condition, and it is a major congenital defect that would be explicitly documented, it is inferred the patient does not have this condition.\",\n    [],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient is explicitly stated to be 79 years old in sentence 0. The criterion requires the patient to be between 10 and 42 days of age. The patient's age is far outside this range.\",\n    [0],\n    \"not included\"\n  ],\n  \"2\": [\n    \"This criterion requires significant illness severity demonstrated by specific respiratory support metrics (assisted ventilation and FiO2 levels) or extracorporeal support. The patient is on home oxygen (5L) but is not on mechanical ventilation or extracorporeal support. Furthermore, the specific age-dependent FiO2 thresholds are not applicable to a 79-year-old, and the patient does not meet the premise of being an infant on a ventilator.\",\n    [0, 5],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The patient is not receiving assisted ventilation (mechanical ventilation) as described in the note; she is on home oxygen via nasal cannula. Therefore, she does not meet this criterion.\",\n    [0, 5],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion specifies FiO2 requirements at 10-14 days of age. The patient is 79 years old, making this age-specific criterion not applicable. Additionally, the patient is not on mechanical ventilation where FiO2 is typically titrated in this context.\",\n    [],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The criterion specifies FiO2 requirements at 15-27 days of age. The patient is 79 years old, making this age-specific criterion not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"The criterion specifies FiO2 requirements at 28-42 days of age. The patient is 79 years old, making this age-specific criterion not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"The criterion requires a need for extracorporeal support at >=10 days of age. The patient is 79 years old and there is no mention of extracorporeal support (ECMO) in the note. The age premise is not met.\",\n    [],\n    \"not applicable\"\n  ],\n  \"8\": [\n    \"The criterion requires an estimated pulmonary arterial or right ventricular systolic pressure of >= 2/3 systemic pressure at 14-42 days of age. While the patient has pulmonary hypertension (RSVP 75), the criterion is strictly bound to the age range of 14-42 days. The patient is 79 years old, so this specific age-gated criterion is not applicable.\",\n    [5],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 1132,
+    "prompt_eval_duration": 1053739000,
+    "total_duration": 34487676342
+  },
+  "request_id": "trec-202116__NCT00133679__inc"
+}

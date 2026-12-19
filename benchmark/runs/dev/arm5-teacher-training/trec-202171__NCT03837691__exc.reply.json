@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1071730,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "58e24011d354c9aab5e5c168f2bddaf0acb2cf68ffc327165f212ed89d505721",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 64.68715804201202,
+    "started_utc": "2026-12-19T01:21:04Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:22:08.457868678Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1928,
+    "eval_duration": 62110473000,
+    "load_duration": 1071730,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states she is considering a laparoscopic gastric bypass (sentence 11), but does not state she has undergone prior bariatric, gastric, or esophageal surgery. Considering a procedure is not the same as having a history of it. No evidence of prior surgery is found.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note mentions sleep apnea, PCO, and obesity, but contains no information regarding esophageal stricture or anatomical conditions preventing endoluminal instrument passage. Assuming no such condition exists as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention symptoms of GERD, severe discomfort, or the use of drug therapy for reflux. No evidence suggests moderate GERD.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"There is no mention of a hiatal hernia in the patient note, nor any history or endoscopy results indicating one. Assuming no large hiatal hernia exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note lists lab results and symptoms but does not mention pancreatic insufficiency or disease. Assuming the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention a history of gastroparesis or symptoms suggestive of it (e.g., motility issues). Assuming the patient does not have these symptoms.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note states she has no prior pregnancies (sentence 6) and does not use contraceptives. However, it does not explicitly state her current pregnancy status or her plans for pregnancy in the next 12 months. While she is not currently pregnant (implied by 'no prior pregnancies' and context), the 'plans of pregnancy' part is not addressed. However, given the instruction to assume facts not mentioned are not true if medically important, and she is not currently pregnant, we must check if 'plans' are mentioned. They are not. But usually, 'no plans' is not explicitly stated. However, looking at the strict instruction: 'if the note does not mention a medically important fact, you can assume that the fact is not true'. Is 'plans to get pregnant' a fact that is assumed false if not mentioned? Yes, in the context of screening, if a patient does not state they plan to get pregnant, they are often considered not to have such plans for the sake of eligibility unless stated otherwise. However, the lack of contraception (sentence 6) might imply a risk, but not a 'plan'. Let's assume 'not excluded' based on the absence of explicit plans.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention a history of rheumatoid arthritis, scleroderma, lupus, or other autoimmune connective tissue disorders. Assuming the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention the use of immunosuppressive medications or systemic steroids. Assuming the patient is not taking them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note states she does not smoke or use drugs (sentence 9), but does not explicitly mention aspirin, NSAIDs, or gastric irritants. Assuming she is able and willing to avoid them as no contraindication is listed.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention inflammatory disease of the GI tract, coagulation disorders, hepatic insufficiency, or cirrhosis. Assuming the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention active gastric erosion, lesions, or ulcers. Assuming the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention a history of platelet or coagulation dysfunction such as hemophilia. Assuming the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note provides lab results including FBS (98 mg/dl) but does not mention a history of diabetes or use of insulin/insulin derivatives. Assuming the patient does not use insulin.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note does not mention a diagnosis of Type II Diabetes Mellitus or HgbA1c levels. Assuming the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient note explicitly states 'She does not smoke' (sentence 9). Therefore, the criterion regarding smokers planning to quit is not applicable to her.\",\n    [9],\n    \"not applicable\"\n  ],\n  \"16\": [\n    \"The patient note does not mention portal hypertension or varices. Assuming the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The patient note states 'She does not smoke or use any drugs' (sentence 9). This implies no history of drug abuse. Assuming no alcohol abuse history as it is not mentioned.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient note does not mention a history of psychosis, bipolar disease, or obsessive-compulsive disorder. Assuming the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"The patient note does not provide a Beck Depression Inventory score or mention uncontrolled depression. Assuming the patient does not meet the exclusion threshold.\",\n    [],\n    \"not excluded\"\n  ],\n  \"20\": [\n    \"The patient note does not provide a Gastroparesis Cardinal Symptom Index (GCSI) score. Assuming the patient does not have a score >2 in any symptom.\",\n    [],\n    \"not excluded\"\n  ],\n  \"21\": [\n    \"The patient note does not provide a 13C-Spirulina Gastric Emptying Breath Test (GEBT) result. Assuming the patient does not meet the exclusion criteria based on missing data (assuming normal).\",\n    [],\n    \"not excluded\"\n  ],\n  \"22\": [\n    \"The patient note states she 'rarely exercises and movement seems to be hard for her' (sentence 7) and 'is not able to complete the four-square step test in less than 15 seconds' (sentence 8). However, the exclusion criterion requires being 'non-ambulatory' or unable to 'ambulate for 30 minutes'. Difficulty with a specific balance test (four-square) and general movement difficulty does not definitively prove she cannot walk for 30 minutes. She is described as 'obese' and 'movement seems hard', but not 'non-ambulatory'. Without explicit confirmation that she cannot walk for 30 minutes, we cannot assume she is excluded. However, the note says 'movement seems to be hard', which is vague. But 'non-ambulatory' is a strong term. We assume she is ambulatory enough unless stated otherwise.\",\n    [7, 8],\n    \"not excluded\"\n  ],\n  \"23\": [\n    \"The patient note does not mention a known hormonal or genetic cause for obesity, nor does it mention untreated hypothyroidism or TSH levels. Assuming the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"24\": [\n    \"The patient note does not mention participation in another clinical study. Assuming the patient is not participating in another study.\",\n    [],\n    \"not excluded\"\n  ],\n  \"25\": [\n    \"The patient note does not mention a history of allergic or anaphylactic reactions to drugs or materials used in the study. Assuming the patient does not have such a history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"26\": [\n    \"The patient note states she 'will provide informed consent, and will comply with the trial protocol without any practical issues' (sentence 12). This suggests the physician/assessor deems her an appropriate candidate. No significant findings for depression or suicidal ideation are mentioned.\",\n    [12],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 478,
+    "prompt_eval_count": 1676,
+    "prompt_eval_duration": 1168871000,
+    "total_duration": 63430601747
+  },
+  "request_id": "trec-202171__NCT03837691__exc"
+}

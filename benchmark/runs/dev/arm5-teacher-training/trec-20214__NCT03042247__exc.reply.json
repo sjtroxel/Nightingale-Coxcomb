@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1238669,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ee2164c836af5dd0697200c9f09d144a776b7250c81c20f13d17fb2ad6668c72",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 22.76799562299857,
+    "started_utc": "2026-12-19T00:53:21Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:53:43.640561316Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 616,
+    "eval_duration": 21183873000,
+    "load_duration": 1238669,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention the presence of a cardiac pacemaker. Given the detailed history of cardiac issues (pericardial effusion, cardiac mass) and other implants (IVC filter), the absence of a pacemaker mention suggests the patient does not have one.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note lists various medical history items including surgeries and implants (IVC filter), but does not mention metal mesh implants or tissue expanders (breast).\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has an IVC filter (sentence 12), which is a vascular filter. However, the exclusion criterion specifically targets filters where the characteristics (manufacturer, type, date) are unknown or magnetic compatibility is not secure. The note does not state that the characteristics are unknown or that compatibility is an issue. In clinical trial screening, if a device is known and compatible, it is not an exclusion. Without evidence of incompatibility or unknown status, we assume the patient is not excluded based on this specific phrasing.\",\n    [\n      12\n    ],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note mentions a history of viral encephalitis/meningitis and stroke, but does not mention any metal fragments in the eye, visceral organs, or intracranial space.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention any tattoos or the date of their execution.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any history of claustrophobia. Sentence 14 states the patient will comply with the protocol without practical issues, which implies no significant barriers like claustrophobia.\",\n    [\n      14\n    ],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient is a 44-year-old female with a history of PCOS/infertility. There is no mention of current pregnancy. Given the context of a lymphoma diagnosis and recent procedures, pregnancy is not indicated.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient's past medical history includes PCOS, Obesity, and HTN, but there is no mention of diabetes mellitus, controlled or uncontrolled.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"Sentence 14 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly contradicts the exclusion criterion.\",\n    [\n      14\n    ],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 441,
+    "prompt_eval_count": 1300,
+    "prompt_eval_duration": 1007763000,
+    "total_duration": 22381353170
+  },
+  "request_id": "trec-20214__NCT03042247__exc"
+}

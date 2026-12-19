@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1531766,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2baeab7e43117dbaef058ae712458349eeb0a48040d78356cc17862503aebdb5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 33.77064082500874,
+    "started_utc": "2026-12-19T02:48:30Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:49:03.648880924Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 984,
+    "eval_duration": 31869288000,
+    "load_duration": 1531766,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states she has no specific past medical issues (sentence 10) and laboratory studies showed normal hematocrit, platelet count, and liver transaminase levels (sentence 4). There is no mention of any clinically significant disease contraindicating folic acid. Assuming the absence of mention implies absence of condition.\",\n    [4, 10],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes a routine follow-up for a pregnancy at 32+6 weeks with no mention of fetal anomalies or demise. The absence of such critical findings in the note allows us to assume they are not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"This is a header criterion introducing a list of specific conditions (renal disease, epilepsy, cancer, etc.). It is not a standalone exclusion criterion to be evaluated independently of its sub-points.\",\n    [],\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The patient note mentions normal laboratory studies including hematocrit, platelets, and liver enzymes (sentence 4), but does not explicitly mention renal function tests (e.g., creatinine, BUN). However, the note states 'no specific past medical issues' (sentence 10) and no symptoms of renal disease (e.g., hematuria, frothy urine) were observed (sentence 8). Given the instruction to assume facts not mentioned are not true if medically important, we infer no renal disease with altered function.\",\n    [4, 8, 10],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention a history of epilepsy. The patient reports headaches (sentence 6) but no seizures or neurological history suggestive of epilepsy. Assuming absence of mention implies absence of condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note states she has 'no specific past medical issues' (sentence 10) and does not mention a history of cancer. Assuming absence of mention implies absence of condition.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note states she 'only uses prenatal vitamins' (sentence 10) and does not mention the use of folic acid antagonists like valproic acid. Assuming absence of mention implies absence of condition.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention participation in any other clinical trials or receipt of investigational drugs. Sentence 16 states she will comply with the trial protocol, implying no conflicting commitments. Assuming absence of mention implies absence of condition.\",\n    [16],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"This is a header criterion introducing a list of specific conditions (alcohol abuse, drug use, hypersensitivity). It is not a standalone exclusion criterion to be evaluated independently.\",\n    [],\n    \"not applicable\"\n  ],\n  \"9\": [\n    \"The patient note explicitly states she is a 'social alcohol consumer' (sentence 12). This implies consumption below the threshold of abuse (≥ 2 drinks per day) or dependence. Therefore, she does not meet the exclusion criterion.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note explicitly states a 'negative history of smoking or drug use' (sentence 12). Therefore, she does not meet the exclusion criterion for illicit drug use.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention any known hypersensitivity to folic acid. Assuming absence of mention implies absence of condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note identifies the patient as G1P1 (sentence 0), indicating a singleton pregnancy. There is no mention of twins or triplets. Therefore, she does not meet the exclusion criterion for triplets or more.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note states she is G1P1 (sentence 0), meaning this is her first pregnancy. Therefore, she could not have participated in this study in a previous pregnancy.\",\n    [0],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 438,
+    "prompt_eval_count": 1263,
+    "prompt_eval_duration": 813434000,
+    "total_duration": 32825646237
+  },
+  "request_id": "trec-202142__NCT01355159__exc"
+}

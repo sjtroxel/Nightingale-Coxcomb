@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1548427,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9d9fd9c398550d50b2d8d3eac0a4e272d66b9f955b11c5d92648f85150bad19f",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 65.92584310201346,
+    "started_utc": "2026-12-18T21:35:18Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:36:23.544972716Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1570,
+    "eval_duration": 63936662000,
+    "load_duration": 1548427,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with more than one stroke. The patient note describes a diagnosis of Relapsing Remitting Multiple Sclerosis (RRMS) with lesions appearing over time (brainstem and left cerebral hemisphere). RRMS is an autoimmune demyelinating disease, not a cerebrovascular accident (stroke). Therefore, the patient does not have a history of stroke, making the premise of 'more than one stroke' not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with bilateral motor impairment. The patient note mentions 'one-sided vision lost', 'facial weakness', 'dysarthria', 'numbness', and 'lower extremities weakness'. While 'lower extremities weakness' could imply bilateral involvement, the context of RRMS and the specific mention of 'one-sided' symptoms for the initial presentation suggests the deficits may not be strictly bilateral motor impairment in the context of a stroke. However, without explicit confirmation of unilateral vs bilateral motor function in the limbs, there is ambiguity. But given the primary diagnosis is MS, not stroke, and the trial targets stroke recovery, the specific exclusion for 'bilateral motor impairment' post-stroke is likely not applicable to an MS patient. If we strictly evaluate the symptom description, 'lower extremities weakness' is plural, potentially bilateral, but the note does not explicitly state 'bilateral motor impairment' as a defining feature of a stroke event. Given the disease mismatch, this is not applicable.\",\n    [2],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with cerebellar or brainstem lesions. The patient note explicitly states in sentence 1 that the first MRI revealed a 'single plaque in the brainstem'. This is a direct match for the exclusion criterion regarding brainstem lesions.\",\n    [1],\n    \"excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients unable to perform the task (wrist or elbow flexion at least MRC grade 2). The patient note mentions 'lower extremities weakness' and 'balance problem' but provides no specific information regarding upper extremity motor function (wrist or elbow) or MRC grading. Since the note does not mention inability to perform these specific movements, and assuming a patient note would mention severe upper limb paralysis if present, we assume the patient is not excluded based on this specific lack of evidence.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with history of severe alcohol or drug abuse, psychiatric illness, or severe language disturbances. The patient note states she 'drinks alcohol occasionally' (sentence 7), which does not constitute severe abuse. There is no mention of drug abuse, severe depression, poor motivation, or severe language disturbances (dysarthria is mentioned, but this is a motor speech disorder, not necessarily a receptive language disturbance or severe cognitive deficit). No evidence suggests exclusion.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with severe uncontrolled medical problems (e.g., cardiovascular disease, cancer, etc.). The patient has RRMS, which is a chronic condition, but the note does not describe it as 'severe uncontrolled' in the context of the listed examples (cardiovascular, cancer, renal, etc.). She is under treatment for RRMS. No other severe uncontrolled conditions are mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients with metal in the cranium except mouth. The patient note mentions a C-section (sentence 5) but does not mention any cranial surgery, metal implants, or foreign bodies in the cranium. No evidence of metal in the cranium is present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes patients with dental braces, metal fragments, or surgical clips in or near the brain. The patient note does not mention dental braces, occupational metal exposure, or surgical clips. No evidence supports this exclusion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The criterion excludes patients with eye, blood vessel, cochlear, or eye implants. The patient note does not mention any implants of this nature. No evidence supports this exclusion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The criterion excludes patients with increased intracranial pressure. The patient note does not mention symptoms or diagnoses related to increased intracranial pressure (e.g., papilledema, severe headache, vomiting). No evidence supports this exclusion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The criterion excludes patients with cardiac or neural pacemakers, intracardiac lines, or implanted medication pumps. The patient note does not mention any such devices. No evidence supports this exclusion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The criterion excludes patients with history of loss of consciousness or epilepsy. The patient note describes vision loss, weakness, and numbness but does not mention loss of consciousness or a diagnosis of epilepsy. No evidence supports this exclusion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The criterion excludes patients with unstable cardiac dysrhythmia. The patient note does not mention any cardiac history or dysrhythmia. No evidence supports this exclusion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The criterion excludes patients with history of hyperthyroidism or individuals receiving drugs acting primarily on the central nervous system. The patient is being treated for RRMS (sentence 9). RRMS treatments (e.g., interferons, glatiramer acetate, or newer agents) act on the immune system or CNS. However, the criterion specifically mentions 'drugs acting primarily on the central nervous system' which often refers to psychotropics or anticonvulsants in this context, but RRMS drugs do affect the CNS. Without knowing the specific medication, it is ambiguous. However, the patient note does not mention hyperthyroidism. Regarding the drugs, since the specific drug is not named, we cannot definitively say she is excluded, but RRMS drugs are CNS-active. Given the instruction to assume facts not mentioned are not true, and the specific drug class isn't detailed as 'primarily CNS acting' in the note (though medically they are), we lean towards 'not enough information' or 'not excluded' based on lack of explicit mention of the specific exclusionary drug class. However, strictly speaking, RRMS drugs act on the CNS. But usually, this criterion targets sedatives/psychotropics. Let's assume 'not enough information' due to lack of specific drug name, or 'not excluded' if we assume the note would list the specific drug if it were a disqualifying one. Given the strict instruction to minimize 'not enough information', and the note doesn't explicitly state she is on a drug that fits the exclusionary definition (which is often interpreted as psychotropics), we will mark as not excluded based on lack of direct evidence of the specific exclusionary condition.\",\n    [9],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 1487,
+    "prompt_eval_duration": 964011000,
+    "total_duration": 65071413785
+  },
+  "request_id": "trec-202137__NCT00028184__exc"
+}

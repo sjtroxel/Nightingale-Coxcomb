@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 60 year old man complaining of frequent headaches, generalized bone pain and difficulty  chewing that started 6 years ago and is  worsening.\n1. Examination shows bilateral swellings around the molars.\n2. The swellings have increased since his last examination.\n3. Several extraoral lesions are detected in the head and face.\n4. The swellings are non-tender and attached to the underlying bone.\n5. Further evaluation shows increased uptake of radioactive substance as well as an increase in urinary pyridinoline.\n6. His serum alkaline phosphatase is 300 IU/L (the normal range is 44- 147 IU/L).\n7. His family history is only significant for hypertension in his mother and DM type 2 in his father.\n8. The diagnosis of Paget's Disease of Bone was confirmed and  Bisphosphonate will be started as first-line therapy.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Quantitative Ultrasound for the Evaluation of Simple Bone Cyst Healing\nTarget diseases: Simple Bone Cyst\nInterventions: Sunlight Omnisense Quantitative Ultrasound\nSummary: Simple bone cysts (SBCs), also known as unicameral bone cysts (UBCs), are benign bone lesions. Literature to date describes little agreement between clinicians on specific prognostic criteria for the prediction of cyst healing, recurrence or fracture. Evidence has shown that bone mineral density (BMD) is a reliable indicator of risk to SBC patients given its association with the mechanical properties of bone. There has been further exploration into the use of quantitative ultrasound to assess bone density by measuring the velocity of the ultrasound transmission over the bone. To determine whether the QUS can provide prognostic information with respect to cyst healing, recurrence or fracture with a SBC, further study is needed.\nExclusion criteria:\n 0. Patients with implants to stabilize the bone where the cyst is located.\n1. Patients with bone disease (i.e. osteogenesis imperfecta, cancer, osteoporosis, Paget's disease)\n2. Patients who are pregnant or breastfeeding\n3. Patients with a simple bone cyst crossing the growth plate\n4. Arm 2 - Healthy Controls\n5. Patients ≥ 2 and ≤ 21 years\n6. All patients and/or their parents or legally authorized representatives must sign a written informed consent. Assent, when appropriate, will be obtained according to institutional guidelines.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "805da13c006b01aa73eeb82e18910608d772f1b2c2262c69ca211503721f43af",
+  "criterion_count": 7,
+  "kind": "exclusion",
+  "nct_id": "NCT02616757",
+  "patient_id": "trec-202140",
+  "request_id": "trec-202140__NCT02616757__exc"
+}

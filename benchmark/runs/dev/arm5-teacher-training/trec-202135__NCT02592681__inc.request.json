@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15 year old girl with the history of recurrent bilateral headache.\n1. The attacks come 2 times or more per week and each episode lasts around a day or a half.\n2. The pain is pulsating in quality and severe in intensity, causing trouble in her routine physical activity.\n3. The attacks are associated with nausea and photophobia.\n4. She recently noticed that that there are more attacks around her menstrual period.\n5. She is diagnosed with the migraine headache and is under treatment.\n6. She is a high-school student and living with her both parents.\n7. She is a book worm and spend her free time in a public library near her home.\n8. She is also interested in writing stories and has several short stories in English.\n9. She rarely does exercise.\n10. Her BMI is 21 with the BP of 100/60.\n11. There is nothing remarkable in her physical exam.\n12. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Comparison of the Prophylactic Effect Between Acupuncture and Acupressure on Menstrual Migraine\nTarget diseases: Menstrual Migraine\nInterventions: verum acupuncture, acupressure, control acupuncture\nSummary: This study is designed to make comparisons between acupuncture and acupressure for preventing menstrual migraine (MM). Whether acupuncture is superior to acupressure is the most interesting point of this study. First of all, females will be screened for eligibility. Then, all participants who meet the inclusion criteria will be asked to keep a headache migraine diary for three months as baseline data. The diaries will then be collected before the first treatment. Then, all the participants will receive the corresponding interventions on the eighth, fifth and second days before the estimated first day of menstruation (determined individually from the diaries) in each month for three months (menstrual cycle), making a total of nine treatment sessions. After the whole treatments, there will be a three-month follow-up period. All the participants will be asked to complete the headache diaries every month from baseline to the end of the study. The diaries recording data from the fourth to the ninth month will then be collected at the end of the ninth month for the second time indicating the end of the study for the participants. In case of an acute migraine attack, participants will not be restricted from using normal medications.\nInclusion criteria:\n 0. females aged from 18 to 40;\n1. a diagnosis of pure menstrual migraine or menstrually related migraine according to the criteria of the International Classification of Headache Disorders III beta version;\n2. regular menstrual periods;\n3. repeated self-considered MM attacks of at least half a year;\n4. no plan to become pregnant or change hormonal treatment during the study; and\n5. voluntarily joining this study and providing informed consent.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "78f38c963ac24a6e0e168df077e837e493403fc99e966c0b0aa1678c23b63bdf",
+  "criterion_count": 6,
+  "kind": "inclusion",
+  "nct_id": "NCT02592681",
+  "patient_id": "trec-202135",
+  "request_id": "trec-202135__NCT02592681__inc"
+}

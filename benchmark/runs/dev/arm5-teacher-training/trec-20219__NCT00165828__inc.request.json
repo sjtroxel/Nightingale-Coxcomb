@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 41 year old man with history of severe intellectual disability, CHF, epilepsy presenting with facial twitching on the right and generalized shaking in at his NH which required 20 mg valium to cease seizure activity.\n1. Per outside medical patient was felt to have focal epilepsy with secondary generalization, likely due to anoxic brain injury at birth, and probably related to the atrophic changes seen on MRI, particularly in the left temporal lobe.\n2. The patient first developed seizures at age 13 found by family to have a generalized convulsion.\n3. He had a second seizure two years after his first episode.\n4. He was maintained on Dilantin and phenobarbital.\n5. The patient went 20 years without another seizure.\n6. He was recently tapered off Dilantin, and it was felt that perhaps this medication was necessary to maintain him seizure free.\n7. The patient had no further events during the hospital course and was back at his baseline at the time of discharge.\n8. Full EEG reports are pending at the time of dictation.\n9. Past Medical History:\nEpilepsy as above, CHF, depression\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Efficacy and Safety of an add-on Treatment With Zonisamide in Adults With Focal Epileptic Seizures With or Without Secondary Generalization\nTarget diseases: Epilepsy\nInterventions: Zonegran\nSummary: Patients with focal epileptic seizures with or without generalization who are at present treated with one or two antiepileptic drugs are eligible for this study, provided that they fulfill all inclusion criteria and none of the exclusion criteria. Following a baseline phase of 8 weeks duration, the patients are randomised and they receive an initial daily dose of 50 mg zonisamide during the first week. The daily dose is then increased to 200 mg zonisamide in group A or 400 mg zonisamide in group B, respectively. After eight weeks of treatment, the daily dose in group A can be increased to 300 mg in case of insufficient efficacy. Control assessments are performed at the beginning of the study and at the end of the prospective baseline phase, if applicable and after 4, 8, 12, and 16 weeks. At the end of the first, second, and third treatment week, and at the end of week six, the patient is additionally contacted by telephone. Efficacy and safety parameters are assessed at baseline, during all control visits, and at the end of the study.\nInclusion criteria:\n 0. Adult aged between 18 years and 74 years\n1. Focal epileptic seizures with or without secondary generalization\n2. Present treatment with one or two antiepileptic drugs (constant dosage during 8 weeks baseline phase prior to initiation of treatment with zonisamide). Stimulation of the vagus nerve is permitted and will not be counted as antiepileptic drug.\n3. For women of childbearing potential (postmenopausal for more than 1 year): possible pregnancy during the study can be excluded (by hysterectomy, sterilization or simultaneous application of two recognized methods of contraception (no oral contraceptives only)\n4. For male patients with partners of childbearing potential: a safe method of contraception is practiced during their study participation\n5. Written consent to participate in the study\n6. At least 6 focal or clonicotonic seizures documented completely in a seizure diary or the patient chart during the 8 prospective or retrospective weeks baseline phase.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "8753bacd803fbc0efcafc8b4deeab22e608bdb3cb4a79764fbd2f1e6604b0fe7",
+  "criterion_count": 7,
+  "kind": "inclusion",
+  "nct_id": "NCT00165828",
+  "patient_id": "trec-20219",
+  "request_id": "trec-20219__NCT00165828__inc"
+}

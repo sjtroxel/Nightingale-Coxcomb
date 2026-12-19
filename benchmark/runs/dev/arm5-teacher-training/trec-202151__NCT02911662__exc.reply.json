@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1497126,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "cccc739dc95bab2f5849299e85329ebf05f0406d32d7240f7a135f19c725236f",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 19.84234949699021,
+    "started_utc": "2026-12-18T22:56:52Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:57:12.470190755Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 589,
+    "eval_duration": 18129504000,
+    "load_duration": 1497126,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with symptomatic bacteriuria (cystitis or pyelonephritis). The patient note explicitly states the patient has fever, chills, nausea, vomiting, dysuria, urgency, frequency, and severe flank pain (Sentences 0, 1, 2), along with physical exam findings of costovertebral angle tenderness (Sentence 4) and leukocyte casts (Sentence 6). These are classic signs of pyelonephritis, a form of symptomatic bacteriuria. Therefore, the patient meets the exclusion criterion.\",\n    [0, 1, 2, 4, 6],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with previously treated bacteriuria in the current pregnancy. Sentence 5 states the patient has 'no history of recurrent UTI prior to her pregnancy or any other underlying disease.' While this explicitly denies prior history before pregnancy, it does not explicitly state whether she has been treated for bacteriuria *during* this specific pregnancy prior to this episode. However, the note describes a 'sudden onset' of symptoms and no mention of prior treatment in this pregnancy. Given the instruction to assume facts not mentioned are not true if they are medically important, and the explicit denial of history, we infer she has not been treated in this pregnancy.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with a history of congenital or acquired urinary tract anomalies. Sentence 5 explicitly states the patient has 'no history of recurrent UTI prior to her pregnancy or any other underlying disease.' This implies no known urinary tract anomalies. There is no evidence of anomalies like pelvic kidney or renal transplant.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients who have used antibiotics within the week prior to urine sampling. The patient note describes a 'sudden onset' of symptoms and does not mention any antibiotic use prior to the current presentation or urine collection. Following the principle that unmentioned medically important facts (like recent antibiotic use) are assumed false, we conclude she has not taken antibiotics recently.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes urine cultures showing Lactobacillus or coagulase-negative staphylococcus. Sentence 6 states the urine culture showed 'Gram-negative rod-shaped bacterial cells.' This is inconsistent with Lactobacillus (Gram-positive rods) or coagulase-negative staphylococcus (Gram-positive cocci). Therefore, the patient does not meet this exclusion criterion.\",\n    [6],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 481,
+    "prompt_eval_count": 981,
+    "prompt_eval_duration": 666102000,
+    "total_duration": 19195024096
+  },
+  "request_id": "trec-202151__NCT02911662__exc"
+}

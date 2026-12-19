@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1102310,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "cda35f092c3650e66dfc0310d8fbdd59ee32818728b23d20fa8c9422bf823fa5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 36.19252737300121,
+    "started_utc": "2026-12-19T00:36:11Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:36:47.434772384Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1030,
+    "eval_duration": 33866749000,
+    "load_duration": 1102310,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention any known allergies to vaccine components (aluminum, yeast, or BENZONASE). As no allergic history is recorded, we assume the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note states she is 'otherwise healthy' and does not mention any history of severe allergic reactions requiring medical intervention. We assume no such history exists.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention thrombocytopenia or coagulation disorders. Given the statement that she is 'otherwise healthy', we assume she does not have these conditions.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention a fever within 24 hours prior to vaccination. As this is an acute condition not mentioned, we assume she does not currently have a fever.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note explicitly states she has 'stage 1B of cervical cancer' (Sentence 1). This directly meets the exclusion criterion regarding a history of biopsy showing cervical cancer.\",\n    [1],\n    \"excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention a history of external genital warts, VIN, VaIN, vulvar cancer, or vaginal cancer. We assume these conditions are absent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note explicitly states 'The patient tested positive for HPV 16' (Sentence 2). This directly meets the exclusion criterion for a history of a positive test for HPV.\",\n    [2],\n    \"excluded\"\n  ],\n  \"7\": [\n    \"The patient note states she is 'otherwise healthy' (Sentence 6) and does not list any immunocompromising conditions like HIV, lymphoma, or autoimmune diseases. We assume she is not immunocompromised.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention a history of splenectomy. We assume this has not occurred.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention recent blood donation or intent to donate. We assume this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention plans to donate eggs. We assume this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not state the patient is pregnant. While she has children, there is no indication of current pregnancy. We assume she is not pregnant.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note mentions she was offered a radical hysterectomy but does not state she received chemotherapy, radiation, or immunosuppressive therapies in the past year. We assume she has not received these therapies.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention receiving immune globulin products or blood-derived products recently. We assume this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note does not mention prior receipt of a marketed HPV vaccine or participation in an HPV vaccine trial. We assume she has not received these.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient note does not mention receiving any other vaccines recently. We assume she has not received inactivated/recombinant vaccines within 14 days or live vaccines within 21 days.\",\n    [],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient note states she will comply with the trial protocol but does not mention concurrent enrollment in other clinical studies. We assume she is not concurrently enrolled.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The patient note states she 'drinks alcohol frequently' (Sentence 5). However, the exclusion criterion defines alcohol abusers as those who drink 'despite recurrent social, interpersonal, and/or legal problems'. The note does not provide evidence of these specific problems. Therefore, we cannot confirm she meets the definition of an alcohol abuser based on the provided text.\",\n    [5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 345,
+    "prompt_eval_count": 1893,
+    "prompt_eval_duration": 1400255000,
+    "total_duration": 35686580327
+  },
+  "request_id": "trec-202131__NCT03903562__exc"
+}

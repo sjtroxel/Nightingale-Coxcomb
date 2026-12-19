@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1475427,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "90239ab82435e317ef834d7758dddff819ce9b17b6b18d70e68d988f9664dd95",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 13.334936567989644,
+    "started_utc": "2026-12-19T02:42:17Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:42:30.347244577Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 372,
+    "eval_duration": 12046647000,
+    "load_duration": 1475427,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with a history of long-term use of analgesics, sedatives, or NSAIDs. The patient note mentions the patient is taking pain medication for improving headaches (Sentence 6), but this describes acute, short-term use following a recent injury, not long-term use. There is no mention of chronic medication history. Assuming the absence of mention for a significant medical history implies it is not present.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with known allergies to dexmedetomidine or other study drugs. The patient note contains no information regarding drug allergies or previous adverse reactions to these specific medications. In clinical trial screening, if an allergy is not documented in the note, it is generally assumed the patient does not have a known allergy to proceed with eligibility assessment.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients who cannot communicate. The note states the patient 'will provide informed consent' (Sentence 9) and reports her own symptoms and history (implied by the narrative flow and consent capability). Providing informed consent requires the ability to communicate effectively.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with preoperative systolic blood pressure <90 mmHg or heart rate <50/min. The patient note describes the patient's presentation, diagnosis, and discharge but does not contain any specific vital sign measurements (blood pressure or heart rate) recorded prior to the potential surgery. Without this data, we cannot confirm the patient meets the safety thresholds.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 431,
+    "prompt_eval_count": 920,
+    "prompt_eval_duration": 603189000,
+    "total_duration": 12804113555
+  },
+  "request_id": "trec-20213__NCT02552459__exc"
+}

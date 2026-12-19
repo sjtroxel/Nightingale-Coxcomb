@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 37-year-old woman who came to the clinic for a routine Pap smear.\n1. The test revealed stage 1B of cervical cancer.\n2. The patient tested positive for HPV 16.\n3. She has three sexual partners and   four children.\n4. She underwent tubal ligation.\n5. She smokes 30 packs/year and drinks alcohol frequently.\n6. She is otherwise healthy.\n7. She was offered a radical hysterectomy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Immunotherapy of Recurrent Cervical Cancers Using Dendritic Cells (DCs)\nTarget diseases: Cervical Cancer\nInterventions: HPV16 E7 peptide-pulsed autologous DCs\nSummary: Chemotherapy is the current standard treatment for unresectable recurrent cervical carcinoma after radiotherapy or distant metastasis of cervical carcinoma. The most effective regimens are cisplatin-based chemotherapy. After failure of the cisplatin-based chemotherapy, there is still no treatment that has been proved to be effective.~Human papilloma viruses (HPV) have been consistently implicated in causing cervical cancer especially those high-risk types (HPV 16,18,31,45) have been strongly associated with cervical cancer. HPV 16 was found in more than 50% of cervical cancer tissues. Results from many animal tumor models have indicated that immunization with tumor antigen-pulsed dendritic cells can trigger a long-lasting anti-tumor immune response and significantly inhibit the growth of implanted tumor cells. Recently, many clinical trials have been conducted to evaluate the feasibility and safety of immunizing cancer patients with tumor antigen-pulsed dendritic cells. No severe toxicity has been reported and some patients were shown to respond to the treatment. Based on previous animal and clinical studies by other investigators, we propose to evaluate the potential of immunizing cancer patients with antigen-pulsed autologous dendritic cells as a cancer vaccine to treat for recurrent cervical cancers after failure of cisplatin-based chemotherapy treatment or refusing chemotherapy. In this study, we will generate dendritic cells by culturing patient's autologous PBMC with GM-CSF and IL-4 in vitro. These dendritic cells will be pulsed with synthetic peptides representing the CTL epitopes on HPV Type 16 E7. Antigen-pulsed dendritic cells will be injected into inguinal lymph nodes under the guidance of real-time sonography. Each patient will receive four injections and 12 patients in total will be recruited for this study.\nInclusion criteria:\n 0. recurrent cervical cancer\n1. HPV 16 infection\n2. Previously received cisplatin ot 5-FU based chemotherapy or refused to receive chemotherapy\n3. HLA-A2 haplotype\n4. Older than 20 years old\n5. ECOG I or II\n6. Life expectancy longer than 3 months\n7. Adequate bone marrow reserve\n8. pregnancy test: negative\n9. Informed consent obtained\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "6ff2cf11f803bd4d9613b065f37c05bc8cbc34381acca7ee3167f1302dce9be6",
+  "criterion_count": 10,
+  "kind": "inclusion",
+  "nct_id": "NCT00155766",
+  "patient_id": "trec-202131",
+  "request_id": "trec-202131__NCT00155766__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 913572,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1bfa34a673ebe0b90961ce2a1e45d07265ca5c5bf4652e71130a72dbeb755991",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 29.04083083200385,
+    "started_utc": "2026-12-18T22:07:41Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:08:09.739344532Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 487,
+    "eval_duration": 26432422000,
+    "load_duration": 913572,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients whose only seizure type is 'IA non-motor'. The patient note explicitly states the patient has 'focal epilepsy with secondary generalization' (Sentence 1) and a history of 'generalized convulsion' (Sentence 2) and 'generalized shaking' (Sentence 0). Since the patient has motor seizures (convulsions/shaking) and generalized seizures, the premise that 'IA non-motor' is the *only* seizure type is false. Therefore, the patient does not meet this exclusion criterion.\",\n    [0, 1, 2],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with seizures occurring too frequently or indistinctly separated in the 6 months prior to Visit 1. The note states the patient had a seizure requiring Valium (Sentence 0) and had 'no further events during the hospital course' (Sentence 7). While the exact frequency over the preceding 6 months is not explicitly detailed as a count, the description of a specific recent event followed by a seizure-free hospital course suggests the seizures are distinct and countable, not 'too frequent' or 'indistinctly separated'. Without evidence of uncontrolled, rapid-fire seizures, we assume the patient does not meet this exclusion.\",\n    [0, 7],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with 'other serious uncontrolled disease'. The patient has a history of CHF (Congestive Heart Failure) and severe intellectual disability (Sentence 0, 9). However, the note states the patient was 'back at his baseline at the time of discharge' (Sentence 7) and had 'no further events' (Sentence 7), implying the current acute issues are resolved. There is no explicit statement that the CHF is 'uncontrolled' or that the intellectual disability is considered a 'serious uncontrolled disease' in the context of the trial. Given the patient is stable at discharge and able to provide informed consent (Sentence 10), we infer the diseases are not currently uncontrolled to a degree that would exclude the patient.\",\n    [0, 7, 9, 10],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 973,
+    "prompt_eval_duration": 1545581000,
+    "total_duration": 28612195662
+  },
+  "request_id": "trec-20219__NCT00699283__exc"
+}

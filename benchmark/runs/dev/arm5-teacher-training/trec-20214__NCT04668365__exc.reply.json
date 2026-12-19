@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1418108,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "18dc26b4274cf12d73a56c076e604939ba803745d0a41aef56082d93cd6da6a9",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 48.765122051001526,
+    "started_utc": "2026-12-18T21:44:45Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:45:33.573323585Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1393,
+    "eval_duration": 46481557000,
+    "load_duration": 1418108,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is diagnosed with Burkitt's lymphoma (Sentence 1, 2), which is a distinct entity from high-grade B-cell lymphoma (HGBL) with MYC and BCL2 and/or BCL6 rearrangements (double-hit) or unspecified HGBL. While Burkitt's has MYC rearrangement, it is not classified as HGBL in standard WHO classification unless it has additional rearrangements not mentioned. The note explicitly states 'consistent with Burkitt's Lymphoma' and does not mention double-hit or triple-hit status. Therefore, the patient does not meet the exclusion criterion for HGBL.\",\n    [1, 2],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has a diagnosis of primary cardiac Burkitt's lymphoma. There is no mention of grey-zone lymphoma (a category between DLBCL and Burkitt's or DLBCL and primary mediastinal B-cell lymphoma). The diagnosis is clear and specific to Burkitt's.\",\n    [1, 2, 3],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has primary cardiac lymphoma, not primary mediastinal large B-cell lymphoma. The location is the right atrium (Sentence 4), not the mediastinum. Additionally, the histology is Burkitt's, not DLBCL.\",\n    [3, 4],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient's tumor cells are CD20 positive (Sentence 2: 'expressing ... CD20'). The exclusion criterion is for CD20 negative DLBCL. Since the patient is CD20 positive, they do not meet this exclusion criterion.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has a single malignancy (Burkitt's lymphoma). There is no mention of any other active malignant tumor requiring treatment simultaneously.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient's history includes PCOS, obesity, HTN, migraines, viral encephalitis, CSF leak, DVT, and knee surgery. There is no mention of a history of other malignant tumors (cancers) prior to the current lymphoma diagnosis.\",\n    [5, 6, 7, 8, 9, 10, 11, 12, 13],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient had a lumbar puncture and bone marrow biopsy (Sentence 3) and a pericardiocentesis (Sentence 1). These are diagnostic procedures, not 'serious surgery' in the context of major organ resection or trauma. The note does not mention any serious surgery or trauma within the last two weeks. The knee surgery (Sentence 13) is listed in past history without a date, but given the context of 'past medical history' and the acute presentation of lymphoma, it is assumed to be remote. Without evidence of recent serious surgery, the criterion is not met.\",\n    [1, 3, 13],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient has a history of viral encephalitis/meningitis and sinus infection (Sentence 10), but there is no mention of current systemic therapy for a serious acute or chronic infection. The infections appear to be historical.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient has a large pericardial effusion and a cardiac mass (Sentence 0, 4), but there is no mention of congestive heart failure, uncontrolled coronary heart disease, arrhythmia, or heart infarction in the last 6 months. The pericardial effusion was treated with pericardiocentesis. Without explicit mention of these specific cardiac conditions, we assume they are not present.\",\n    [0, 4],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"There is no information in the patient note regarding recent vaccination with live attenuated vaccines. In the absence of such information, we assume the patient has not received one in the last 4 weeks.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"There is no mention of HIV, AIDS, or active hepatitis in the patient's history or current status. The note mentions viral encephalitis/meningitis from a sinus infection, but not HIV or hepatitis.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient has a history of R LE DVT (Sentence 12) with an IVC filter placement. However, the date of this event is not provided. It is listed under 'Past Medical History' alongside other chronic or remote conditions. Without a specific date indicating it occurred within the last 12 months, and given the standard assumption that un-dated past history in this context implies remote events unless specified as recent, we cannot confirm it is less than 12 months. However, to be safe, if the DVT is recent, it would exclude. But typically, if a DVT is recent and relevant to exclusion, it is highlighted. Given the ambiguity, but leaning towards 'not excluded' based on the lack of 'recent' qualifier in the PMH list compared to the acute presentation of lymphoma, we assume it is not within 12 months or the note would specify 'recent'.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient has a history of viral encephalitis/meningitis causing mild non-focal residual deficits (Sentence 10) and rare migraines (Sentence 6). There is no mention of a history of mental illness (e.g., depression, schizophrenia, bipolar disorder). The neurological deficits are physical, not psychiatric.\",\n    [6, 10],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The note states the patient will provide informed consent and comply with the protocol (Sentence 14). There is no indication that researchers have determined the patient unsuited.\",\n    [14],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 1214,
+    "prompt_eval_duration": 1070756000,
+    "total_duration": 47869799698
+  },
+  "request_id": "trec-20214__NCT04668365__exc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 32 yo woman who presents following a severe 'exploding' headache.\n1. She and her husband report that yesterday she was in the kitchen and stood up and hit her head on the corner of a cabinet.\n2. The next morning she developed a sudden 'exploding' headache.\n3. She came to the hospital where head CT showed a significant amount of blood in her right ventricle.\n4. NSGY evaluated her for spontaneous intraventricular hemorrhage with a concern for an underlying vascular malformation.\n5. Cerebral angiogram was done which showed abnormal vasculature with a draining vein from L temporal lobe penetrating deep white matter consistent with AVM.\n6. The patient did continue to have a headaches but they were improving with pain medication.\n7. The patient refused PT evaluation but was ambulating independently without difficulty.\n8. She was discharged to home with her husband on [**2155-12-6**].\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Multicenter Validation of the AVICH Score\nTarget diseases: Intracerebral Hemorrhage, Arterio-venous Malformation\nInterventions: AVM-related ICH\nSummary: The primary objective of this multicenter study is to validate the AVICH score in terms of patient outcome prediction in AVM patients with associated ICH.~Secondary objectives are the impact of pretreatment of the AVICH score. Patients outcome is measured using the modified Rankin Scale (mRS) and are grouped in favorable (mRS score, 0-2) and unfavourable (mRS score, 3-6) outcome at last follow-up (LFU). The following parameters, which are part of the AVICH score, will be compared between the 2 groups: ICH score including age, Glasgow Coma Scale (GCS) score, haemorrhage volume, presence of intraventricular hemorrhage (IVH), and localization of the ICH. Spetzler-Martin grade including AVM size, eloquent location, and venous drainage, as well as the Lawton-Young grade, including age, presence of ruptured AVM, and the nidus structure. In addition pre-/postruptured treatment modalities, including embolization, radiotherapy, surgery or no treatment will be analysed. Outcome (mRS) at 3 months, at 1 year, and at LFU will be compared.~Multicentre validation study~Key inclusion criteria:~All patients with ICH associated AVMs and a modified Rankin Scale <2 (so 0-1) before hemorrhage~Pretreatment (embolization, radiosurgery, surgery) before ICH is not an exclusion criteria.~Key exclusion criteria:~incomplete data set~AVM Patients with only subarachnoid hemorrhage (SAH) or IVH and no ICH\nInclusion criteria:\n 0. All patients with ICH associated AVMs and a modified Rankin Scale <2 (so 0-1) before hemorrhage\n1. Pretreatment (embolization, radiosurgery, surgery) before ICH is not an\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "cac315fe1ad9f60173274da3ad951657d2eed00b1bc4d60cc0c929cda294601e",
+  "criterion_count": 2,
+  "kind": "inclusion",
+  "nct_id": "NCT02920645",
+  "patient_id": "trec-20213",
+  "request_id": "trec-20213__NCT02920645__inc"
+}

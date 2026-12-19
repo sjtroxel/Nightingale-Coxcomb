@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1508977,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4a041f6cd90b20ea39a3405ed64f4485d2cdb35f19705173271ed3451061b671",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.306549770000856,
+    "started_utc": "2026-12-19T01:28:09Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:28:35.983404876Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 561,
+    "eval_duration": 23499764000,
+    "load_duration": 1508977,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 16-year-old girl (Sentence 0). This falls within the required age range of 10-17 years.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The inclusion criterion requires the patient to be currently prescribed specific psychotropic medications. The patient note mentions a diagnosis of Hashimoto disease and symptoms of weight gain, but there is no mention of the patient taking any psychotropic medications. Since the note does not list any such medications, and the absence of this information in a clinical summary regarding medication history implies the patient is not on them, the criterion is not met.\",\n    [],\n    \"not included\"\n  ],\n  \"2\": [\n    \"This criterion requires documented weight gain specifically while on prescribed psychotropic medications. While the patient has gained 5 kg (Sentence 1), there is no evidence linking this weight gain to psychotropic medication use because the patient is not documented as taking such medications (as determined in criterion 1). Therefore, the specific condition of 'weight gain while on prescribed medications' cannot be met.\",\n    [1],\n    \"not included\"\n  ],\n  \"3\": [\n    \"This criterion requires either >5% weight increase from the start of medication, crossing into the 95th percentile for BMI, or crossing into the 85-95th percentile plus a complication. The patient's BMI is 24 (Sentence 1), which is not above the 95th percentile for a 16-year-old girl (typically >27-28). The weight gain of 5 kg is mentioned, but without a baseline weight or duration relative to medication start, the >5% increase cannot be confirmed. Furthermore, the weight gain is not linked to medication. Thus, the patient does not meet the specific conditions tied to medication-induced weight gain or the BMI threshold.\",\n    [1],\n    \"not included\"\n  ],\n  \"4\": [\n    \"This criterion applies to children aged 10-17 with BMI >95th percentile and fasting insulin >21.7 U/L who are NOT on psychotropic medications. The patient is 16 and not on psychotropic medications. However, the patient's BMI is 24 (Sentence 1), which is not above the 95th percentile. Additionally, there is no mention of fasting insulin levels in the note. Since the BMI requirement is not met, the patient does not qualify under this criterion.\",\n    [1],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1037,
+    "prompt_eval_duration": 1495729000,
+    "total_duration": 25261450839
+  },
+  "request_id": "trec-202166__NCT01231074__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1154240,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "52f16ec90b62af3b0c2dc0d35cdb88ac7762e9f1bf1d9bc30b2fbbdc3c1dd140",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 40.11099515200476,
+    "started_utc": "2026-12-19T01:52:21Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:53:01.578972758Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1189,
+    "eval_duration": 38225637000,
+    "load_duration": 1154240,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is described as healthy with no underlying disease (Sentence 1) and no history of allergies (Sentence 8). There is no mention of disorders contraindicating steroid hormonal therapy. Assuming the absence of mention implies absence of condition.\",\n    [1, 8],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note states it is her first time getting the vaccine this year (Sentence 2) and she is not on any medications (Sentence 6). There is no mention of previous use or discontinuation of ORTHO TRI-CYCLEN LO or YAZ. Assuming no prior use.\",\n    [2, 6],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is a 42-year-old woman using barrier methods of contraception (Sentence 3). There is no mention of pregnancy or lactation. Assuming she is not pregnant or lactating based on the lack of evidence.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not provide height, weight, or BMI. However, the patient is described as 'healthy' (Sentence 0, 1, 9) and exercises regularly (Sentence 7). While BMI is not explicitly stated, the description of being healthy and active makes a BMI >40 unlikely, but strictly speaking, the data is missing. However, per instructions to minimize 'not enough information' if a medically important fact is not mentioned, we assume the patient does not meet the exclusion criteria of obesity unless stated.\",\n    [0, 1, 7, 9],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is described as 'otherwise healthy' (Sentence 9) with no underlying disease (Sentence 1). There is no mention of carcinoma or malignancy. Assuming no history of cancer.\",\n    [1, 9],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient is described as healthy with no underlying disease (Sentence 1) and no mention of substance abuse. Assuming no history of alcohol or drug abuse.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient is described as healthy (Sentence 0, 1, 9) and the note states she will comply with the protocol without practical issues (Sentence 10). There is no mention of depression or psychiatric disease. Assuming no significant psychiatric issues.\",\n    [0, 1, 9, 10],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"Sentence 10 explicitly states the patient will comply with the trial protocol without any practical issues. This directly contradicts the criterion of questionable reliability.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient is described as healthy with no underlying disease (Sentence 1) and no planned surgical procedures mentioned. She is not on any medications (Sentence 6). Assuming no conditions exacerbated by treatment.\",\n    [1, 6],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient is not on any medications (Sentence 6) and uses barrier methods of contraception (Sentence 3). There is no mention of anticoagulants, bleeding disorders, DepoProvera, Norplant, or steroid IUDs. Assuming none of these disallowed therapies are present.\",\n    [3, 6],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient uses barrier methods of contraception (Sentence 3) and is not on any medications (Sentence 6). There is no mention of current IUD use. Assuming no IUD is in place.\",\n    [3, 6],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not contain blood pressure readings. However, the patient is described as 'healthy' (Sentence 0, 1, 9) and exercises regularly (Sentence 7). Per instructions, if a medically important fact (hypertension) is not mentioned, we assume it is not true.\",\n    [0, 1, 7, 9],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient is described as healthy with no underlying disease (Sentence 1). There is no mention of thyroid disorders. Assuming no untreated thyroid disorder.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention any difficulty swallowing. The patient is healthy and will comply with the protocol (Sentence 10). Assuming she can swallow solid oral dosage forms.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient is healthy, not on medications (Sentence 6), and has no allergies (Sentence 8). There is no evidence of drug-drug interactions or labeling contraindications. Assuming she is eligible based on product labeling.\",\n    [6, 8],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient is not on any medications (Sentence 6) and has no history of experimental drug use mentioned. Assuming no experimental drug/device use within 30 days.\",\n    [6],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 1285,
+    "prompt_eval_duration": 902716000,
+    "total_duration": 39611741680
+  },
+  "request_id": "trec-202133__NCT00745901__exc"
+}

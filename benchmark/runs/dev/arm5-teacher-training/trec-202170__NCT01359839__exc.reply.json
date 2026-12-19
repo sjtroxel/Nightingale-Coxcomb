@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1485737,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b8fe08a82ec63ace7e162acb78a4273cad7037ac25a7921dc41f943f303cf36d",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 33.54874762901454,
+    "started_utc": "2026-12-19T00:16:37Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:17:10.876994654Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 762,
+    "eval_duration": 31860594000,
+    "load_duration": 1485737,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient has MDD (sentence 0) and is currently depressed. The criterion excludes patients without a primary diagnosis of MDD or history of MDD. Since the patient has MDD, she does not meet the exclusion condition.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note mentions MDD and family history negative for psychologic problems (sentence 11), but does not explicitly state the absence of psychosis, mania, or cluster B personality disorder. However, in clinical notes, the absence of a mention of such severe psychiatric comorbidities, especially when the primary diagnosis is clearly MDD and family history is negative, allows us to infer these conditions are not present. It is unlikely a good note would miss a history of psychosis or mania if present.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note states she does not drink alcohol or smoke (sentence 4), ruling out substance abuse. Sentence 10 states her past medical history is unremarkable, which implies no epilepsy, abnormal EEG, severe head trauma, or stroke. Sentence 6 mentions digestive issues, but these are not listed as conditions that mimic MDD in the criterion. Therefore, there is no evidence of conditions that would confound the diagnosis.\",\n    [4, 6, 10],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note states her past medical history is unremarkable (sentence 10) and mentions only minor digestive issues (sentence 6). There is no mention of serious uncontrolled medical conditions like poorly controlled diabetes or severe heart failure. The digestive issues are recent but not described as severe or unstable for 3 months in a way that precludes trial entry. We assume no serious uncontrolled conditions exist as they are not mentioned.\",\n    [6, 10],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is on antidepressants (sentence 3), but the trial summary explicitly includes 'patients who continue to be depressed despite taking antidepressants'. The criterion excludes 'current ongoing treatment other than what is provided by South Cove'. Since the trial is testing a therapy for depressed patients (including those on meds), and the note does not mention other specific confounding treatments like Qigong, mindfulness, or plans for endocrinopathy treatment, she is not excluded. The antidepressant use is permitted by the study scope.\",\n    [3, 13],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any history of Electroconvulsive therapy (ECT). Given that ECT is a significant medical intervention, its absence in the medical history (sentence 10) and lack of specific mention allows us to infer it has not occurred in the last year.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note describes symptoms of depression (sadness, loss of interest, worthlessness) but does not mention active suicidal ideation, self-injurious behavior, or potential necessitating immediate treatment. Sentence 13 states she will comply with the protocol without practical issues, implying stability. The absence of explicit mention of suicidality in a detailed note allows us to assume she is not currently at active risk.\",\n    [0, 1, 2, 13],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 484,
+    "prompt_eval_count": 1179,
+    "prompt_eval_duration": 1081044000,
+    "total_duration": 33154584799
+  },
+  "request_id": "trec-202170__NCT01359839__exc"
+}

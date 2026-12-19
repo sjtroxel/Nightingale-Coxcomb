@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1195819,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ef80066856de1cfdbe873f3dbdfdfe36a118199206ca0f9e33a97e647f16ef43",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 16.579813454998657,
+    "started_utc": "2026-12-19T02:22:59Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:23:15.40223996Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 262,
+    "eval_duration": 14728964000,
+    "load_duration": 1195819,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be married. Sentence 7 explicitly states 'She is married'. This is direct evidence that the patient meets the criterion.\",\n    [7],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to be divorced. Sentence 7 states the patient is married. Being currently married is mutually exclusive with being divorced. Therefore, the patient does not meet this criterion.\",\n    [7],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires the patient to be separated. Sentence 7 states the patient is married. While separation can occur within a marriage, the note does not mention separation, and the explicit statement of being married without qualification implies the marital status is intact. Thus, the patient does not meet the criterion.\",\n    [7],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires the patient to be a widow. Sentence 7 states the patient is married. Being currently married is mutually exclusive with being a widow. Therefore, the patient does not meet this criterion.\",\n    [7],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 453,
+    "prompt_eval_count": 926,
+    "prompt_eval_duration": 742402000,
+    "total_duration": 16183424164
+  },
+  "request_id": "trec-202170__NCT03846674__inc"
+}

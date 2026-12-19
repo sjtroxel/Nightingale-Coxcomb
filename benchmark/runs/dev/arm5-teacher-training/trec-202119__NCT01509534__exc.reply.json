@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1348848,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4630002e0ae8497a715f9e3fd431c4797d80bb3d538c0fd524860e78b6fe611b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 16.879605939000612,
+    "started_utc": "2026-12-19T00:54:20Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:54:37.187449141Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 525,
+    "eval_duration": 15668252000,
+    "load_duration": 1348848,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes reflex syncope due to reversible causes like concomitant diseases. The patient has a history of CAD, prior MI, HLD, HTN, and ventricular tachycardia (sentences 0, 2, 3). The patient's syncope is directly linked to documented ventricular tachycardia and bradycardia (sentences 2, 3), which are cardiac arrhythmias, not reflex syncope. Therefore, the premise of 'reflex syncope' is not met, making this criterion not applicable to the patient's specific diagnosis of arrhythmic syncope.\",\n    [0, 2, 3],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients suspected of cardiac syncope. The patient note explicitly states the patient has a history of ventricular tachycardia (sentence 0), the monitor recorded 40 seconds of VT followed by bradycardia corresponding to symptoms (sentence 2), and the patient went into monomorphic VT on telemetry (sentence 3). This provides direct evidence that the syncope is of cardiac origin (arrhythmic), thus the patient is suspected/confirmed to have cardiac syncope.\",\n    [0, 2, 3],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes syncope caused by orthostatic hypotension. The patient note mentions a negative work-up for syncope (sentence 1) and attributes the current episode to ventricular tachycardia and bradycardia (sentences 2, 3). There is no mention of orthostatic hypotension or positive tilt table testing results indicating this cause. Since the note attributes the cause to arrhythmia and does not mention orthostatic hypotension, we assume this cause is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes non-syncopal causes of transient loss of consciousness. The patient's loss of consciousness is described as syncope (sentence 0) and is directly correlated with documented ventricular tachycardia and bradycardia (sentences 2, 3). This confirms the event is syncopal in nature (cardiac syncope), not a non-syncopal cause like seizure or psychogenic pseudosyncope.\",\n    [0, 2, 3],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 441,
+    "prompt_eval_count": 928,
+    "prompt_eval_duration": 592995000,
+    "total_duration": 16479903700
+  },
+  "request_id": "trec-202119__NCT01509534__exc"
+}

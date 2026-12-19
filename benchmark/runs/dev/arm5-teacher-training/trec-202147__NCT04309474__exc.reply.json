@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1042520,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9401997f4fdef2ff1e80008d3f5d7d834a79f6da7af225a4a58171c1a39a5da8",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 34.856504729017615,
+    "started_utc": "2026-12-19T01:39:54Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:40:29.179347332Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 878,
+    "eval_duration": 33179303000,
+    "load_duration": 1042520,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with evidence of severe stroke on imaging. The patient note (Sentence 12) describes an acute 1.7-cm infarct, and Sentence 8 notes an NIHSS score of 7. A 1.7-cm infarct is generally not considered 'severe' in the context of stroke trials (which often exclude large core infarcts or very high NIHSS scores), and the note does not explicitly state the stroke is severe. Therefore, the patient does not meet the exclusion criterion.\",\n    [12, 8],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with acute seizure at onset without conclusive imaging of ischemic stroke. The patient note (Sentence 0) describes symptoms of weakness, visual spots, numbness, and slurred speech, with no mention of seizures. Furthermore, Sentence 12 confirms conclusive imaging of an acute ischemic stroke. Thus, the patient does not meet this exclusion criterion.\",\n    [0, 12],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with evidence of acute myocardial infarction. The patient note (Sentence 1) explicitly states the patient denied chest pain, and Sentence 6 notes stable vital signs. There is no mention of ECG changes, troponin levels, or diagnosis of MI. Based on the absence of symptoms and the assumption that a medically important fact like an acute MI would be documented if present, the patient does not meet this criterion.\",\n    [1, 6],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients whose symptoms are likely to resolve within a few hours (TIA). The patient note (Sentence 12) confirms an acute infarct on MRI, and Sentence 8 shows an NIHSS score of 7, indicating persistent neurological deficits. The presence of an infarct on imaging rules out a TIA. Therefore, the patient does not meet this exclusion criterion.\",\n    [12, 8],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with known history of clinically significant medical conditions that would compromise safety or participation. The patient has hypertension, hyperlipidemia, and hypothyroidism (Sentence 2), which are common and managed (Sentence 5). Sentence 13 explicitly states the patient will comply with the protocol without practical issues. There is no evidence of conditions that would compromise safety or participation. Therefore, the patient does not meet this exclusion criterion.\",\n    [2, 5, 13],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with a known history of repeated episodes of complex migraine. The patient note (Sentence 1) states the patient denied headache, and there is no mention of a history of migraines in the medical history (Sentence 2). Assuming the absence of mention implies the absence of this specific history, the patient does not meet this exclusion criterion.\",\n    [1, 2],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes females who are pregnant, breastfeeding, or considering pregnancy. The patient note (Sentence 0) identifies the patient as a 62-year-old man. Therefore, this criterion is not applicable to the patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"The criterion excludes patients who received investigational products within 30 days or are currently enrolled in another interventional study. The patient note (Sentence 10) mentions receiving t-PA and statins, which are standard of care, not investigational products. Sentence 13 mentions compliance with 'the trial protocol,' implying this is the first or only trial. There is no evidence of recent investigational drug use or concurrent trial enrollment. Therefore, the patient does not meet this exclusion criterion.\",\n    [10, 13],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 481,
+    "prompt_eval_count": 1526,
+    "prompt_eval_duration": 1015422000,
+    "total_duration": 34430492992
+  },
+  "request_id": "trec-202147__NCT04309474__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1465856,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "78c4ef8c521dc3114f2446998a4b4a9dab88a025631211ef7cd20580100c5d2f",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.302831392007647,
+    "started_utc": "2026-12-19T01:03:52Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:04:06.85699476Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 385,
+    "eval_duration": 12913042000,
+    "load_duration": 1465856,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient is 15 years old (Sentence 0). The criterion requires age between 4 and 17 inclusive. 15 falls within this range.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note states the patient is diagnosed with migraine headache (Sentence 5) and describes symptoms consistent with migraine (pulsating pain, nausea, photophobia, duration, frequency in Sentences 1-3). While the specific ICHD-3 criteria text is not quoted, the clinical description and diagnosis provided strongly support meeting the criteria for migraine.\",\n    [1, 2, 3, 5],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note states the patient is a 15-year-old girl living with both parents (Sentences 0, 6), implying a guardian is available. Sentence 12 explicitly states 'The patient will provide informed consent', which in the context of a minor implies the guardian's consent is being addressed or the note is summarizing the consent process. Given the explicit statement about consent compliance, we assume the guardian consent requirement is met.\",\n    [6, 12],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient is 15 years old, which is developmentally appropriate for providing assent. Sentence 12 states the patient 'will provide informed consent' and 'comply with the trial protocol'. In pediatric trials, the patient's agreement is often referred to as assent. The explicit statement of willingness to participate and comply indicates the patient will provide the necessary assent.\",\n    [0, 12],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 432,
+    "prompt_eval_count": 891,
+    "prompt_eval_duration": 604912000,
+    "total_duration": 13840164890
+  },
+  "request_id": "trec-202135__NCT03742024__inc"
+}

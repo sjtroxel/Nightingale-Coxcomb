@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 37-year-old woman who came to the clinic for a routine Pap smear.\n1. The test revealed stage 1B of cervical cancer.\n2. The patient tested positive for HPV 16.\n3. She has three sexual partners and   four children.\n4. She underwent tubal ligation.\n5. She smokes 30 packs/year and drinks alcohol frequently.\n6. She is otherwise healthy.\n7. She was offered a radical hysterectomy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Low-Cost Imaging for Cervical Cancer Prevention in the Texas Lower Rio Grande Valley\nTarget diseases: Malignant Neoplasms of Female Genital Organs\nInterventions: Proflavine, High-Resolution Microendoscopy (HRME)\nSummary: The purpose of this study is to evaluate a different type of medical equipment called High-Resolution Microendoscope (HRME) for the diagnosis of cervical pre-cancerous lesions and cervical cancer. The investigators want to compare patients' clinical findings using the current equipment used in clinic with the clinical findings using new equipment we are testing on this research project. If the new equipment is proven to give comparable findings with current equipment being used, doctors might be able to offer a diagnosis and treat cervical lesions in one visit. It might not be necessary to wait for cervical biopsies to come back before women would receive the indicated treatment. Study subjects are being asked to participate because they have been diagnosed with an abnormal Papanicolaou (Pap) PAP smear, positive human papillomavirus (HPV) test or history of cervical dysplasia and need to have a colposcopic examination to determine the reason for abnormal results and receive treatment.\nInclusion criteria:\n 0. Women with an abnormal Pap test, positive HPV test or any history of cervical dysplasia\n1. Women with an intact cervix (patients who have undergone previous LEEP, cone and/or cryotherapy are eligible)\n2. Women of childbearing potential must have a negative urine or serum pregnancy test\n3. Women who are at least 21 years of age or older\n4. Ability to understand and the willingness to provide informed consent and sign a written Informed Consent Document (ICD)\n5. For patients that present to clinic to have a cervical excisional procedure (LEEP) for an already confirmed diagnosis of high grade cervical dysplasia, HRME imaging study will be performed and cervical biopsies might be taken for research purposes only. Since these patients have already the confirmed diagnosis of high-grade cervical dysplasia, any extra biopsies taken will be for research purposes only and our research fund will pay them\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "3b3f529bab8c71e1c3058f06f6e782eac7e52e26d9c1d0698e9dbb08571f81ec",
+  "criterion_count": 6,
+  "kind": "inclusion",
+  "nct_id": "NCT02714439",
+  "patient_id": "trec-202131",
+  "request_id": "trec-202131__NCT02714439__inc"
+}

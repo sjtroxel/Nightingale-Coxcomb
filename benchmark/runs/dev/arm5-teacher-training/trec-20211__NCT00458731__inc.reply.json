@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1638686,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "57b55013a9fac89d923a4eb548314bc32b9a070f6e7f91c01867bcc3c2ae65fe",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 30.624179595004534,
+    "started_utc": "2026-12-19T01:00:46Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:01:16.481647278Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 789,
+    "eval_duration": 27728239000,
+    "load_duration": 1638686,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient has an 'unresectable anaplastic astrocytoma' (Sentence 1) and that the mass was 'biopsied and found to be anaplastic astrocytoma' (Sentence 4), providing histological confirmation of an unresectable solid tumor.\",\n    [1, 4],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient received CPT-11 (irinotecan) and Avastin (bevacizumab) as prior therapy (Sentence 6). However, the note does not specify the date of the last chemotherapy administration. Without the date, it is impossible to determine if the required 4-week washout period has passed.\",\n    [6],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient note describes severe symptoms like 'severe lower extremity weakness' and 'difficulty walking' (Sentences 0, 3), but does not provide a specific ECOG performance status score or Karnofsky score. While the symptoms suggest potential impairment, the exact numerical value required for the criterion is missing.\",\n    [0, 3],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient note contains no laboratory values regarding leukocyte counts.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient note contains no laboratory values regarding absolute neutrophil counts.\",\n    [],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The patient note contains no laboratory values regarding platelet counts.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The patient note contains no laboratory values regarding total bilirubin levels.\",\n    [],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The patient note contains no laboratory values regarding AST/ALT levels.\",\n    [],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The patient note contains no laboratory values regarding serum creatinine levels.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient note mentions a history of treatment but does not explicitly state the current status of recovery from treatment-related toxicities or provide NCI CTC grading for any residual side effects.\",\n    [],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"Sentence 7 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.'\",\n    [7],\n    \"included\"\n  ],\n  \"11\": [\n    \"The patient has a spinal tumor (anaplastic astrocytoma of the spine), not brain metastasis. This criterion specifically addresses patients with stable brain metastasis. Therefore, this criterion is not applicable to this patient's primary condition.\",\n    [1, 4],\n    \"not applicable\"\n  ],\n  \"12\": [\n    \"The patient has a histologically proven anaplastic astrocytoma (Sentence 4). However, the note does not mention a recent MRI scan performed within 14 days prior to registration showing unequivocal radiographic evidence of tumor progression, nor does it mention the stability of the steroid dose for at least 5 days. While the patient has a history of steroids (Sentence 0), the specific requirements for the baseline scan and steroid stability are not documented.\",\n    [0, 4],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 2148,
+    "prompt_eval_duration": 1533330000,
+    "total_duration": 29573804883
+  },
+  "request_id": "trec-20211__NCT00458731__inc"
+}

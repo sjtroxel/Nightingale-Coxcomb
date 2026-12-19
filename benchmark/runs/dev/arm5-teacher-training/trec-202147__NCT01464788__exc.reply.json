@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1467627,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "60b6cdaf04bd5c628fd93f9c8b9c075ae22ac2ee5bb34389ea8f9c53639cdbd3",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 61.908101806999184,
+    "started_utc": "2026-12-19T01:31:17Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:32:19.423316908Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1979,
+    "eval_duration": 59897352000,
+    "load_duration": 1467627,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions t-PA administration and CT angiogram but does not mention any plan for intra-arterial thrombolysis or mechanical clot retrieval. Since the note does not state such a plan, and it is a specific procedural decision that would likely be documented if planned, we assume it is not planned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"Sentence 9 states the CT angiogram reported 'no acute intracranial findings', which rules out intracranial hemorrhage. Sentence 12 confirms an acute infarct, indicating a vascular cause, not a non-vascular one.\",\n    [9, 12],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note provides the total NIHSS score (7) in sentence 8 but does not provide the specific breakdown for the Level of Consciousness (item 1a). While a score of 7 often implies some consciousness deficit, it is possible to have a score of 7 with a consciousness score of 0 or 1 (e.g., severe motor deficits). Without the specific sub-score, we cannot definitively determine if the criterion is met.\",\n    [8],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient note describes the current acute stroke symptoms but does not mention any pre-existing disability or a prior mRS score. In the context of an acute stroke presentation, if a pre-existing disability (mRS >= 2) existed, it would typically be noted in the history. Assuming no mention implies no significant pre-existing disability.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"Sentence 9 states the CT angiogram showed 'no acute intracranial findings', and sentence 12 describes a specific 1.7-cm infarct. There is no mention of hypoattenuation involving >= 1/3 of the MCA territory. The specific finding of a small infarct suggests the large area of hypodensity is not present.\",\n    [9, 12],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any evidence of clinically significant bleeding or known coagulopathy. The patient is being treated for a stroke, and bleeding would be a critical finding to document. Absence of mention suggests no such condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not contain any laboratory values regarding INR. While this is a critical value, the note does not explicitly state it is normal or abnormal. However, in clinical trial screening, if a value is not reported as abnormal, it is often assumed to be within acceptable limits unless the context suggests otherwise. But strictly speaking, the value is missing. Given the instruction to minimize 'not enough information' by assuming unmentioned medically important facts are not true (i.e., not >1.5), we assume the INR is not >1.5.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not contain any laboratory values regarding aPTT. Similar to INR, there is no direct evidence of an elevated aPTT. Assuming the absence of mention implies the value is within normal limits.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"Sentence 5 lists the patient's medications: Levothyroxine, Atorvastatin, and HTCZ. None of these are oral direct thrombin inhibitors (like dabigatran). There is no mention of such medication use.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention the method used for IV line flushes. However, standard practice is saline unless specified otherwise, and the note does not indicate a requirement for heparin flush. Assuming standard saline flushes were used.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"Sentence 9 states 'no acute intracranial findings' on CT, and sentence 12 confirms an infarct. There is no mention of a history of ICH, AVM, or unsecured aneurysms. The absence of these findings in the history and imaging suggests the patient does not meet this criterion.\",\n    [9, 12],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention any history of significant bleeding episodes (GI or urinary) in the last 3 weeks. Sentence 1 notes the patient denied bowel or urinary incontinence, but not bleeding. Assuming no such history exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention any major surgery or serious trauma in the last 2 weeks. The history focuses on chronic conditions and the current stroke event.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention any arterial puncture at a non-compressible site, biopsy, or lumbar puncture within the last 2 weeks. Assuming these procedures were not performed.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note describes the current acute stroke but does not mention a previous stroke, MI, intracranial surgery, or significant head trauma within the last 3 months. The history lists hypertension, hyperlipidemia, and hypothyroidism, but no prior stroke. Assuming no such history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"Sentence 6 states 'vital signs were stable'. Sentence 2 mentions hypertension as a history, but 'stable' vital signs in the context of acute stroke management usually implies blood pressure is controlled and not in the uncontrolled range (>185/110) requiring intervention. Therefore, the patient does not meet the exclusion criterion for uncontrolled hypertension.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient note does not mention any anticipated surgical intervention within the next 48 hours. The patient is admitted to ICU for monitoring.\",\n    [],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"Sentence 3 mentions alcohol consumption of 5 to 6 beers per week. This is generally not considered 'alcohol abuse' in a clinical context (which typically implies heavy daily use or dependence). There is no mention of hepatic dysfunction or liver disease. Therefore, the patient does not meet the criterion for clinically significant liver disease or alcohol abuse.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient note does not provide blood glucose levels. However, there is no mention of hypoglycemia or abnormal glucose. Assuming normal blood glucose levels.\",\n    [],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"Sentence 12 describes an acute infarct, not a tumor. There is no mention of a history of primary or metastatic brain tumor.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"20\": [\n    \"The patient note does not provide a platelet count. Assuming the count is normal (>= 100,000/mm3) as no thrombocytopenia is mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"21\": [\n    \"The patient note does not mention a limited life expectancy. The patient is being treated for an acute stroke with standard care, implying a life expectancy > 3 months.\",\n    [],\n    \"not excluded\"\n  ],\n  \"22\": [\n    \"Sentence 5 lists current medications (Levothyroxine, Atorvastatin, HTCZ). None are anticoagulants like heparin, warfarin, or other direct thrombin inhibitors. Sentence 10 mentions t-PA was administered, but the criterion refers to concomitant anticoagulants *during* the Argatroban infusion. The patient is not currently on other anticoagulants.\",\n    [5, 10],\n    \"not excluded\"\n  ],\n  \"23\": [\n    \"The patient note does not mention participation in any investigational study within the last 30 days. Sentence 13 mentions the patient will provide informed consent for *this* trial, implying no recent conflicting trial participation.\",\n    [],\n    \"not excluded\"\n  ],\n  \"24\": [\n    \"The patient note does not mention any known hypersensitivity to Argatroban or its agents.\",\n    [],\n    \"not excluded\"\n  ],\n  \"25\": [\n    \"This criterion is listed as 'Additional' with no specific text provided in the prompt. It is not applicable as there is no defined condition to evaluate.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1707,
+    "prompt_eval_duration": 1400377000,
+    "total_duration": 61497118305
+  },
+  "request_id": "trec-202147__NCT01464788__exc"
+}

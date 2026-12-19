@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1043240,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1d986ee1e3fdb48de01a5ab981d3140b96ea4cbb455796295a4b1e738ec07bb2",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 76.5444315970235,
+    "started_utc": "2026-12-19T02:10:55Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:12:11.040596164Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 2215,
+    "eval_duration": 72934021000,
+    "load_duration": 1043240,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions a prior CVA 10-15 years ago and current symptoms of dizziness, but there is no mention of receiving thrombolytic therapy (rtPA) within 24 hours prior to inclusion. Given the chronic nature of the history and the absence of acute stroke treatment details, it is reasonable to assume this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient reports occasional dizziness and headache but no syncope. There is no evidence of progressive neurological deterioration within 24 hours; the symptoms appear stable or chronic. The note explicitly states 'No sensory or motor defects' and 'no residual deficits' from the old stroke.\",\n    [\n      1,\n      2,\n      5\n    ],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has a history of CAD, HTN, and DMII, which are risk factors for atherosclerosis. The angiography shows significant stenosis (80% R ICA, 90% L ICA) consistent with atherosclerosis. There is no mention of non-atherosclerotic etiologies like moyamoya, dissection, vasculitis, or genetic disorders.\",\n    [\n      0,\n      6,\n      7,\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The note describes carotid stenosis and patent intracranial arteries (ACA, MCA). There is no mention of intracranial tumors, abscesses, vascular malformations, or venous sinus thrombosis.\",\n    [\n      8\n    ],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient had a CVA 10-15 years ago with no residual deficits. There is no mention of recent hemorrhagic transformation or a large area of cerebral infarction (>1/3 MCA territory) in the current presentation.\",\n    [\n      0,\n      3\n    ],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient's last stroke was 10-15 years ago. There is no record of any intracranial hemorrhage within the last 90 days.\",\n    [\n      0,\n      3\n    ],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient has a history of CAD and CABG, but the note does not mention specific cardiac sources of embolism such as atrial fibrillation, flutter, prosthetic valves, or left ventricular thrombus. The EF is 60%, and the patient denies palpitations or syncope. While 'congestive heart failure' is listed as an exclusion, the patient has no symptoms of heart failure (no SOB, orthopnea, PND) and a normal EF, suggesting no current CHF.\",\n    [\n      0,\n      1,\n      5,\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient has significant carotid stenosis but the note does not mention any previous stent, angioplasty, or mechanical device in the target lesion. It also does not state a plan for such procedures within 12 months.\",\n    [\n      6,\n      7\n    ],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient has a history of hypertension (HTN), but the note does not provide specific blood pressure readings. There is no mention of refractory hypertension (SBP >180 or DBP >110) or inability to control it with medication. Without specific high readings, we assume the condition is controlled.\",\n    [\n      0,\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note explicitly states 'significant bilateral carotid stenosis' with angiography revealing '80% stenosis of the R ICA and a 90% L ICA stenosis'. This exceeds the 50% threshold for extracranial artery stenosis specified in the exclusion criterion.\",\n    [\n      6,\n      7\n    ],\n    \"excluded\"\n  ],\n  \"10\": [\n    \"The note mentions PVD and carotid disease but does not provide specific data on subclavian artery stenosis or subclavian steal syndrome. There is no evidence to suggest this condition exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient has a history of diabetes with retinopathy, but there is no mention of recent retinal hemorrhage or visceral bleeding within the last 30 days.\",\n    [\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient has a history of CAD and CABG, but the note does not mention a myocardial infarction within the previous 30 days. The CABG was in the past (year [**2154**] implies a past date relative to the note context, and no recent MI is listed).\",\n    [\n      0,\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient had a CABG in the past and a colon polyp resection, but there is no mention of major surgery within the last 30 days or planned procedures within 12 months.\",\n    [\n      0,\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient has a history of anemia, but no specific hemoglobin or platelet counts are provided. Without evidence of severe hemostatic disorders (Hb <10 or platelets <100), we assume the patient does not meet this exclusion.\",\n    [\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient has proteinuria and a history of diabetes, but no specific liver or renal function tests (AST, ALT, creatinine clearance, serum creatinine) are provided. Without evidence of dysfunction exceeding the thresholds, we assume the patient is not excluded.\",\n    [\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient has multiple chronic physical diseases (CAD, DMII, HTN, PVD, etc.). The criterion excludes patients with 'Current or having a history of chronic physical diseases or mental disorders'. This is a very broad criterion that technically applies to almost any patient with a medical history. However, in clinical trial contexts, this often refers to uncontrolled or severe conditions that preclude participation. Given the patient has 'Moderate to Severe PVD' and multiple comorbidities, this criterion is likely applicable and met. However, if interpreted strictly as 'any history', the patient is excluded. If interpreted as 'severe/uncontrolled', the patient might still be excluded due to the severity of PVD and vascular disease. Given the explicit listing of 'chronic physical diseases' as an exclusion, and the patient having a long list of them, this is a potential exclusion. But often this criterion is a catch-all for 'uncontrolled' or 'severe' conditions. Let's look at the wording: 'Current or having a history of chronic physical diseases'. This is extremely broad. If taken literally, the patient is excluded. If taken as 'severe/uncontrolled', the patient has severe PVD. Let's assume the literal interpretation or that the severity of the comorbidities (Severe PVD, CAD, DMII) makes this applicable.\",\n    [\n      0,\n      9\n    ],\n    \"excluded\"\n  ],\n  \"17\": [\n    \"The patient is 74 years old with multiple comorbidities (CAD, DMII, PVD, prior CVA). While life expectancy is not explicitly stated, the presence of severe PVD and significant carotid stenosis in a 74-year-old with a history of stroke and CAD suggests a potentially reduced life expectancy. However, without a specific prognosis of <3 years, we cannot definitively exclude based on this alone. But given the severity of the vascular disease, it is a risk. However, the instruction says to assume facts not mentioned are not true. There is no statement of life expectancy <3 years.\",\n    [\n      0,\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient has 'Moderate to Severe PVD' (Peripheral Vascular Disease). The exclusion criterion lists 'significant peripheral arterial disease' as a contraindication for remote ischemic conditioning. The patient's PVD is explicitly described as moderate to severe, which likely qualifies as 'significant'.\",\n    [\n      0,\n      9\n    ],\n    \"excluded\"\n  ],\n  \"19\": [\n    \"The patient is a 74-year-old male. The criterion excludes pregnant or lactating women. This is not applicable to a male patient.\",\n    [\n      0\n    ],\n    \"not applicable\"\n  ],\n  \"20\": [\n    \"The note explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly contradicts the exclusion criterion.\",\n    [\n      10\n    ],\n    \"not excluded\"\n  ],\n  \"21\": [\n    \"The note states the patient will provide informed consent. This directly addresses the requirement for consent.\",\n    [\n      10\n    ],\n    \"not excluded\"\n  ],\n  \"22\": [\n    \"There is no mention of the patient being recruited into another clinical investigation with medication or device that would impact the outcome.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 349,
+    "prompt_eval_count": 1911,
+    "prompt_eval_duration": 1443878000,
+    "total_duration": 74718372274
+  },
+  "request_id": "trec-20215__NCT03105141__exc"
+}

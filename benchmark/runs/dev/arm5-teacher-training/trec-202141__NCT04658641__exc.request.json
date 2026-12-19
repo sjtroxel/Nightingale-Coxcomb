@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 57-year old farmer was diagnosed with Parkinson's disease a year ago.\n1. He experiences slowness of movement and tremors.\n2. His past medical history is significant for hypertension and hypercholesterolemia.\n3. He lives with his wife.\n4. They have three children.\n5. He used to be active with planting and taking care of their farm animals before his diagnosis.\n6. The patient complains of shaking and slow movement.\n7. He had difficulty entering through a door, as he was frozen and needed guidance to step in.\n8. His handwriting is getting smaller.\n9. He is on Levodopa and Trihexyphenidyl.\n10. He stated his medications help with shaking and slow movement.\n11. But he still has difficulty initiating movements, stiffness and slowness in general.\n12. He is an alert and cooperative man who doesn't have any signs of dementia.\n13. He doesn't smoke or use any illicit drugs.\n14. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Characterization of Complex Pulse Shapes in Deep Brain Stimulation for Movement Disorders Using EEG and Local Field Potential Recordings\nTarget diseases: Parkinson Disease, Essential Tremor\nInterventions: Boston Scientific: Study tool computer\nSummary: Parkinson's disease and essential tremor are chronic movement disorders for which there is no cure. When medication is no longer effective, deep brain stimulation (DBS) is recommended. Standard DBS is a neuromodulation method that uses a simple monophasic pulse, delivered from an electrode to stimulate neurons in a target brain area. This monophasic pulse spreads out from the electrode creating a broad, electric field that stimulates a large neural population. This can often effectively reduce motor symptoms. However, many DBS patients experience side effects - caused by stimulation of non-target neurons - and suboptimal symptom control - caused by inadequate stimulation of the correct neural target. The ability to carefully manipulate the stimulating electric field to target specific neural subpopulations could solve these problems and improve patient outcomes. The use of complex pulse shapes, specifically biphasic pulses and asymmetric pre-pulses, can control the temporal properties of the stimulation field. Evidence suggests that temporal manipulations of the stimulation field can exploit biophysical differences in neurons to target specific subpopulations. Therefore, our aim is to evaluate the direct neurophysiological effects of complex pulse shapes in DBS movement disorder patients. This will be achieved using a two-stage investigation: stage one will study the neural response to different pulse shapes using electroencephalography (EEG) recordings. Stage two will study the neural responses to different pulse shapes using intra-operative local field potential (LFP) recordings. This study only relates only to the collection of EEG and LFP recordings in DBS patients. The protocol does not cover any surgical procedures, which already take place as part of the patient's normal clinical care.\nExclusion criteria:\n 0. Any significant psychiatric problems, including unrelated clinically significant depression.\n1. Any current drug or alcohol abuse.\n2. Any history of recurrent or unprovoked seizures.\n3. Have any significant medical condition that is likely to interfere with study procedures or likely to confound evaluation of study endpoints, including any terminal illness with survival <12 months.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "fca375e29389c6c8caf1bee7427f2fa346787ff0b0657423a462b8c769dc1a5a",
+  "criterion_count": 4,
+  "kind": "exclusion",
+  "nct_id": "NCT04658641",
+  "patient_id": "trec-202141",
+  "request_id": "trec-202141__NCT04658641__exc"
+}

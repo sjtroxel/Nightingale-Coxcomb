@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1512176,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "cb40a098169e40f317597ec4bdb84d26ecdedb0aaec748e09bafe17948c9031c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 18.314968991006026,
+    "started_utc": "2026-12-18T23:38:05Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:38:23.419576801Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 551,
+    "eval_duration": 16991296999,
+    "load_duration": 1512176,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions 'foot surgery' and 'laser eye surgery' but does not mention any previous right chest surgery or severe right intrapleural adhesions. As chest surgery is a significant medical event, its absence in the history implies it did not occur.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not contain any information regarding the diameter of the patient's femoral arteries. While this is a specific anatomical measurement, it is not mentioned in the provided text, and we cannot assume the value without direct evidence or a specific screening result.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The exclusion criterion is LVEF <60%. The patient note explicitly states 'EF of 65% on TTE' (Sentence 2). Since 65% is greater than 60%, the patient does not meet the exclusion criterion.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any assessment of right ventricular function or any diagnosis of severe right ventricular dysfunction. Given the focus on mitral valve issues and the explicit mention of normal left ventricular function, the absence of this specific severe condition suggests it is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note details mitral valve prolapse and regurgitation but does not mention any aortic valve regurgitation. In the absence of a reported aortic valve issue, it is assumed the patient does not have severe aortic regurgitation.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not provide any data on pulmonary artery systolic pressure (PASP) or a diagnosis of pulmonary artery hypertension. Without specific echocardiographic data regarding PASP, we cannot confirm if the patient exceeds the 50 mmHg threshold.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The patient has Marfan's syndrome and a history of 'foot surgery (shorten bone length)', but there is no mention of chest deformities (such as pectus excavatum or carinatum) that would prevent robotic or minimally invasive surgery. Marfan's can cause chest deformities, but the note does not state that such a deformity exists or that it prevents surgery.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 1035,
+    "prompt_eval_duration": 722972000,
+    "total_duration": 17929794217
+  },
+  "request_id": "trec-202112__NCT04415138__exc"
+}

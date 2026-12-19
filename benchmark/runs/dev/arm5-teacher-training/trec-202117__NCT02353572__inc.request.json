@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 64yo woman with multiple myeloma, s/p allogeneic transplant with recurrent disease and with systemic amyloidosis (involvement of lungs, tongue, bladder, heart), on hemodialysis for ESRD who represents for malaise, weakness, and generalized body aching x 2 days.\n1. She was admitted last week with hypercalcemia and treated with pamidronate 30mg, calcitonin, and dialysis.\n2. Patient was Initially treated with melphalan and prednisone, followed by VAD regimen, and autologous stem cell transplant.\n3. With relapse of her myeloma, she received thalidomide velcade and thalidomide, which were eventually also held due to worsening edema and kidney function.\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Melphalan and Bortezomib Prior to Autologous Stem Cell Transplant in Treating Patients With Multiple Myeloma\nTarget diseases: Plasma Cell Myeloma, Plasmacytosis, Recurrent Plasma Cell Myeloma, Smoldering Plasma Cell Myeloma\nInterventions: Melphalan, Bortezomib, Dexamethasone, Autologous Transplant\nSummary: This phase I/II trial studies the safety and best dose of melphalan and bortezomib when given prior to an autologous stem cell transplant and to see how well they work in treating patients with multiple myeloma. Drugs used in chemotherapy, such as melphalan, work in different ways to stop the growth of cancer cells, either by killing the cells, by stopping them from dividing, or by stopping them from spreading. Bortezomib may help melphalan work better by making cancer cells more sensitive to the drug. Giving chemotherapy before an autologous hematopoietic stem cell transplant helps kill any cancer cells that are in the body and helps make room in the patient's bone marrow for new blood-forming cells (stem cells) to grow. After treatment, stem cells are collected from the patient's blood and stored. More chemotherapy is then given to prepare the bone marrow for the stem cell transplant. The stem cells are then returned to the patient to replace the blood-forming cells that were destroyed by the chemotherapy. Giving melphalan together with bortezomib prior to autologous hematopoietic stem cell transplant may be a better treatment for multiple myeloma.\nInclusion criteria:\n 0. Patients with symptomatic active multiple myeloma requiring treatment, including those whose prior smoldering myeloma progressed to symptomatic disease requiring chemotherapy; both newly diagnosed and previously treated patients are eligible for the study\n1. Presence of quantifiable M-component of immunoglobulin G (IgG), IgA, IgD, or IgE and/or urinary kappa or lambda light chain or Bence Jones protein, in order to evaluate response; non-secretory patients are eligible provided the patient has > 20% plasmacytosis or multiple (> 3) focal plasmacytomas on magnetic resonance imaging (MRI) or diffuse hyperintense signal on short tau inversion recovery (STIR) weighted images\n2. Performance status of 0-2 based on Southwest Oncology Group (SWOG) criteria; patients with a poor performance status (3-4) are also eligible after having improved their performance to 0-2\n3. No significant co-morbid medical conditions; no uncontrolled life threatening infection\n4. Patient evaluation should be done within 35 days prior to registration; signed informed consent should be obtained from all patients in accordance with institutional and federal guidelines\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "0b3dc83aeb0afe3640c85c8bbe551e18e0e65ef3ddc315401090e27b02990a01",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT02353572",
+  "patient_id": "trec-202117",
+  "request_id": "trec-202117__NCT02353572__inc"
+}

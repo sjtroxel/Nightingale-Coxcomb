@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1198599,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "69d8399b19414d0c9e451e920edcbd5603864c520cbb81c07e555537d3c933f3",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 39.26141502498649,
+    "started_utc": "2026-12-19T00:30:29Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:31:08.300996988Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 865,
+    "eval_duration": 37379437000,
+    "load_duration": 1198599,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention any history of hypersensitivity reactions to vaccines. As this is a medically significant history that would typically be recorded, its absence suggests the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes an acute infection (cholera) but does not mention any chronic immune function disorders, immunodeficiency, or use of immunosuppressants. Absence of such history implies the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has an acute cholera infection, but the note does not describe any 'severe chronic diseases'. The current illness is acute, not chronic. Therefore, this criterion is not met based on available information.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The note explicitly states in sentence 4 that 'the patient has no fever'. This directly contradicts the criterion of having a temperature of 38℃ or higher.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note states in sentence 2 that he 'developed abdominal pain followed by bloating and nausea'. Sentence 0 mentions symptoms started 'since yesterday', which is within 24 hours of the current presentation (study initiation). This meets the exclusion criterion.\",\n    [0, 2],\n    \"excluded\"\n  ],\n  \"5\": [\n    \"The patient has 'severe diarrhea since yesterday' (sentence 0) and 'profuse watery diarrhea' (sentence 3). This falls within the 1-week window prior to study initiation, meeting the exclusion criterion.\",\n    [0, 3],\n    \"excluded\"\n  ],\n  \"6\": [\n    \"The patient's diarrhea started 'since yesterday' (sentence 0), which is less than 2 weeks. Therefore, the condition of diarrhea lasting 2 weeks or longer is not met.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention any recent vaccinations or planned vaccinations. Assuming no unrecorded vaccinations, the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"There is no mention of the patient participating in another clinical trial within the last month. Absence of this information suggests the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient is identified as a '34 year old man' in sentence 0. This criterion applies to pregnant or lactating women, which is not applicable to a male patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"10\": [\n    \"Sentence 10 explicitly states the patient 'will comply with the trial protocol without any practical issues', indicating no difficulty in participation.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient has an active cholera infection confirmed by microscopy (sentence 8). While the criterion mentions 'history of cholera', an active infection is a definitive form of having cholera. Furthermore, vaccination during active infection is contraindicated. The patient meets the condition of having cholera.\",\n    [8],\n    \"excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention any history of alcohol or substance abuse. Assuming this significant history is absent if not noted, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention any plans to move from the study area. Absence of this information suggests the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 455,
+    "prompt_eval_count": 1490,
+    "prompt_eval_duration": 1067958000,
+    "total_duration": 38686683564
+  },
+  "request_id": "trec-202152__NCT02502331__exc"
+}

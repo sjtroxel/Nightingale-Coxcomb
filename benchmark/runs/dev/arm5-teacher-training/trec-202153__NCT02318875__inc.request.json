@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Patient is a 34-year-old woman from Jordan who comes to clinic with some general and non-specific bones and joints pain.\n1. She is married and has 3 children.\n2. Her past medical and drug history are unremarkable.\n3. Her BMI is 23, BP: 120/75, HR: 75/min.\n4. Her laboratory study is remarkable for Vit D: 14ng/ml and otherwise healthy.\n5. (Ca: 9.2mg/dl, Phosphorus: 3.2mg/dl, PTH: 28pg/ml)\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Investigation of Kritech Efficacy on Subjects Having Functional Discomfort Associated to Joints and Muscles Disorders\nTarget diseases: Pain\nInterventions: Kritech administration, Placebo adminstration\nSummary: Joints and muscles disorders are common symptoms in the population. They are characterized by swelling, pain, functional impairment and morning stiffness. These disorders can be really disabling and painful, affecting the person's quality life. The purpose of this clinical trial is to test Kritech (Krill oil) efficacy in reducing these symptoms in 154 subjects complaining functional discomfort associated to joints and muscles disorders.\nInclusion criteria:\n 0. Male and female subjects;\n1. >18 years old;\n2. Complaining functional discomfort associated to joints and/or muscles disorders, motility disorders and/or initial SMFA score higher or equal to 15 ;\n3. Able to give a written or verbal informed consent,\n4. Affiliated or beneficiary of social security\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "c16040cd34c857f2cce963296b96861fe210900346bbb2514d5e6ee66917426c",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT02318875",
+  "patient_id": "trec-202153",
+  "request_id": "trec-202153__NCT02318875__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1574036,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3ad7325a0ddf1c43645bf36da85727d48a6a44f8e3895357a51edf78b2ac004b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 42.97475613700226,
+    "started_utc": "2026-12-18T23:13:34Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:14:17.266802079Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1330,
+    "eval_duration": 40097217000,
+    "load_duration": 1574036,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 65 years old (Sentence 0), which is greater than the exclusion threshold of 14 years.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient was admitted for syncope and ventricular arrhythmias, underwent CPR, and is being transferred to CCU (Sentences 0, 4, 5, 9). While the patient is currently unstable due to the acute event, the note does not explicitly state a life expectancy of <12 months or a chronic unstable condition that would permanently disqualify them. However, the acute nature of the admission (CPR, unresponsiveness) suggests an unstable medical condition at the time of evaluation. Without explicit confirmation of stability or life expectancy, this is borderline, but the acute instability (CPR, transfer to CCU) likely triggers this exclusion until stabilized.\",\n    [0, 4, 5, 9],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"Sentence 10 explicitly states the patient will provide informed consent and comply with the protocol.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has a history of CAD, prior MI, and ventricular tachycardia (Sentence 0). The syncope is associated with VT and bradycardia (Sentence 2), suggesting a cardiac cause (arrhythmic) rather than neurally mediated syncope (NMS) or non-cardiac disease. The trial targets NMS. If the syncope is due to VT (cardiac arrhythmia), it is not NMS. However, the criterion specifically excludes 'Syncope due to a non-cardiac disease or due to an advanced neuropathy'. The patient's syncope appears cardiac (VT), so it is not 'non-cardiac'. The note does not mention advanced neuropathy. Therefore, the patient does not meet the specific exclusion of non-cardiac/neuropathy causes, though the etiology might be wrong for the trial's inclusion (NMS).\",\n    [0, 2],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note mentions CAD, MI, HTN, HLD, and VT, but does not mention any valvular or subvalvular aortic stenosis or mitral stenosis. In the absence of evidence for these conditions, we assume they are not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient has a history of CAD and prior MI, but the note does not mention overt heart failure or provide a Left Ventricular Ejection Fraction (LVEF) value. Without specific mention of heart failure or LVEF <45%, we assume the patient does not meet this exclusion criterion based on the available text.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient is a 65-year-old man (Sentence 0), so pregnancy is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"The patient note does not list any current medications, specifically chronotropic negative medications. Without evidence of such medication use, we assume the patient is not taking them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention amiodarone intake or any specific antiarrhythmic medication history in the last 2 months. We assume no such intake occurred.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The note mentions ventricular tachycardia and bradycardia but does not provide specific ECG findings regarding RBBB, LBBB, or HV interval measurements. Without this data, we cannot confirm the exclusion, so we assume it is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The note does not mention LBBB or bifascicular block. We assume these conditions are not present based on the lack of mention.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The note does not mention PR interval measurements. We assume the PR interval is not permanently >240 ms.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"Sentence 1 states the patient had a 'cardiac monitoring device' implanted. Sentence 2 mentions it was interrogated. This device is likely an implantable loop recorder (ILR) or similar monitor, not necessarily a pacemaker or ICD. However, the patient has a history of VT and syncope, and the device was implanted for monitoring. The criterion excludes 'Pacemaker or automated implantable cardioverter defibrillator device'. A monitoring device (ILR) is distinct from a pacemaker/ICD. Unless the note specifies it is a pacemaker or ICD, we assume it is a monitor. However, given the history of VT and the context of 'implantation' for syncope workup, it is most likely an ILR. Therefore, the patient does not meet the exclusion for Pacemaker/ICD.\",\n    [1, 2],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The note mentions VT and bradycardia, but does not mention Permanent Atrial Fibrillation (AF), Paroxysmal AF (PAF), or electrical cardioversion in the last 6 months. We assume these are not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The note does not mention any channelopathy (e.g., Long QT syndrome, Brugada syndrome). We assume this is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The note does not mention a Tilt Table Test or VASIS response. We assume this test was not performed or did not show the excluded response.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 395,
+    "prompt_eval_count": 1493,
+    "prompt_eval_duration": 1882278000,
+    "total_duration": 42334656159
+  },
+  "request_id": "trec-202119__NCT04755101__exc"
+}

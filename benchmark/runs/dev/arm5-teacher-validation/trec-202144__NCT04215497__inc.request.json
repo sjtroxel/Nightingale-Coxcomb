@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 14-year-old boy complaining of scoliosis and back pain.\n1. He has no other medical condition.\n2. He used to be able to play routine activities such as basketball and soccer, however, he recently has problem doing them.\n3. The pain is in his leg and back and aggravated by physical activities.\n4. He prefer lying down most of the time.\n5. He is not happy with his body gesture and complaints of shoulder imbalance and shifting his head to right.\n6. Patient is a well-dressed and well-nourished adolescent who is alert and cooperative.\n7. The left shoulder is slightly higher than the right shoulder.\n8. The scoliotic curve is measured as 45 degree.\n9. The patients is candidate for scoliosis surgery according to perioperative MEP monitoring\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Effect of PSSE on Spine Reposition Sensation in Scoliosis\nTarget diseases: Scoliosis; Adolescence, Spinal Curvatures, Proprioception, Physiotherapy, Exercise\nInterventions: PSSE\nSummary: The main aim of the investigator's study is to investigate the effect of Physiotherapeutic Scoliosis-Specific Exercises (PSSE) on spine joint reposition sense and also to investigate the effect of PSSE on vertebral rotation, pain, posture, body image and quality of life in Adolescent Idiopathic Scoliosis (AIS).~Twenty-six patients with AIS will randomly allocated to two groups. 'Schroth' exercises will apply to the PSSE group for 8 weeks (16 sessions). The control group wiil teach basic elements. Patients' spinal pain (Visual Analogue Scale), posture parameters (PostureScreen Mobile, Posterior Trunk Asymmetry Index (POTSI) and Anterior Trunk Asymmetry Index (ATSI)), cosmetic perception (Walter Reed Visual Evaluation Scale (WRVAS)), joint reposition sensations (dual-inclinometer), quality of life (Pediatric Quality of Life Scale and SRS-22) will assess at the first session and at the end of 8 weeks.\nInclusion criteria:\n 0. To have diagnosis of Adolescence Idiopathic Scoliosis\n1. To be in between 10-17 years\n2. To be the Cobb angle which determined in Anteroposterior graphy as between 10-45 degree\n3. To not having any other exercise attitude about scoliosis before.\n4. To attend the programme regularly\n5. To be volunteer about being participant to the study\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "83e81a30490205d11d37a5256a3e30ccf0270d474f10d676aa2e8a6dddee3168",
+  "criterion_count": 6,
+  "kind": "inclusion",
+  "nct_id": "NCT04215497",
+  "patient_id": "trec-202144",
+  "request_id": "trec-202144__NCT04215497__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 34 year old woman with Marfan's syndrome and known severe mitral valve prolapse with regurgitation, who was planned for a MV repair but was lost to follow-up.\n1. She remains symptomatic and is now prepared to undergo mitral valve repair/replacement surgery.\n2. EF of 65% on TTE.\n3. Past Medical History:\nMarfans Syndrome\nMVP with severe mitral regurgitation\nGastric reflux disease\nHistory of gestational diabetes mellitus\nHypertension with pregnancy\nObesity\nc-section x 2\nlaser eye surgery\ncataract surgery\nfoot surgery (shorten bone length)\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Moderate Mitral Regurgitation in CABG Patients\nTarget diseases: Moderate Mitral Regurgitation\nInterventions: CABG alone, CABG + Mitral repair\nSummary: Background:~The presence of a mild to moderate ischemic mitral regurgitation (IMR) results in a significantly reduced long-term survival and increased hospitalizations for heart-failure. The benefit of adding mitral valve surgery to coronary artery by-pass surgery (CABG) is well documented in the combination of coronary artery disease and severe MR. On the other hand, it is clinical practice to refrain from repairing the mitral valve in those CABG cases where the IMR is mild to moderate. However, there are no conclusive data available to support this principle. The existing studies are small, retrospective, and the results contradictive. The need for a prospective randomized trial has frequently been proposed and discussed, however, to the best of our knowledge, such a study has not yet commenced.~Study design:~The Moderate Mitral Regurgitation In Patients Undergoing CABG (MoMIC) Trial is the first international multi-center, large-scale study to clarify whether moderate IMR in CABG patients should be corrected. A total of 550 CABG patients with moderate IMR are to be randomized to either CABG alone or CABG plus mitral valve correction.~Implication:~If correction of moderate MR in CABG patients is the superior strategy, this should be offered to all patients in this entity.\nInclusion criteria:\n 0. Age ≥ 18 yrs.\n1. The inclusion is independent of the left ventricular function.\n2. The inclusion is independent of the left atrial size.\n3. It is mandatory that the patient is able to fully understand the written information, the purpose of the study, and able to give an informed consent.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "b2f3144d5d823e4cf495a5c202b1ee9408deea261625591266aed96d26b00c62",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT00613548",
+  "patient_id": "trec-202112",
+  "request_id": "trec-202112__NCT00613548__inc"
+}

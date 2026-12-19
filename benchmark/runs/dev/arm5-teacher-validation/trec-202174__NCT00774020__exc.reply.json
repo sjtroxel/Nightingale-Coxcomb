@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1412948,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "339c8f6879438fd1f7471f657817757a94871964d833681a53ea466c5b1566fb",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 18.885959014005493,
+    "started_utc": "2026-12-18T21:34:59Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:35:18.050870349Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 597,
+    "eval_duration": 17611779000,
+    "load_duration": 1412948,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions the patient will start Bisphosphonate therapy but does not explicitly state a history of hypersensitivity to bisphosphonates or excipients. Since hypersensitivity is a specific adverse reaction that would likely be documented if present, and there is no mention of it, we assume the patient does not have this history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes symptoms of Paget's Disease (bone pain, swellings, family history) but contains no mention of any history of malignancy or cancer in any organ system. In the absence of such a critical medical history in the note, it is assumed the patient does not have malignancy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note details bone and dental issues but does not mention any history of severe liver or bladder disease. Without specific evidence of these conditions, we assume the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note provides serum alkaline phosphatase levels and urinary pyridinoline but does not contain any data regarding creatinine levels or calculated creatinine clearance. While renal function is important, the specific value required to judge this criterion (< 35 mL/min) is missing from the text.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient note does not mention serum calcium levels or a diagnosis of hypocalcaemia. As hypocalcaemia is a specific metabolic state that would typically be noted if present (especially before starting bisphosphonates), its absence suggests the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note explicitly states the patient has 'bilateral swellings around the molars' (Sentence 1) and 'difficulty chewing' (Sentence 0), which indicates pre-existing dental disease. This directly meets the exclusion criterion regarding pre-existing dental diseases.\",\n    [0, 1],\n    \"excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention vitamin D levels or a diagnosis of vitamin D deficiency. Since this is a specific laboratory finding that would be documented if present, we assume the patient does not have vitamin D deficiency based on the lack of evidence.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"This criterion refers to other protocol-defined inclusion/exclusion criteria not listed in the provided text. As the specific criteria are not provided, this cannot be evaluated against the patient note.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 954,
+    "prompt_eval_duration": 636814000,
+    "total_duration": 18471173292
+  },
+  "request_id": "trec-202174__NCT00774020__exc"
+}

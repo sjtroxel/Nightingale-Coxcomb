@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1354877,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d2c5b7b218a06f2ddfdb5b452d41b826965c44af811d418a73aaa3cfaaf5bf45",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.062628029991174,
+    "started_utc": "2026-12-19T00:41:19Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:41:45.555833105Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 695,
+    "eval_duration": 24690887000,
+    "load_duration": 1354877,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is explicitly stated to be 15 years old in sentence 0. The criterion requires subjects to be between 18 and 65 years old. Since 15 is less than 18, the patient does not meet the age requirement.\",\n    [0],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient is diagnosed with migraine (sentence 5), but the note does not specify if it is 'episodic' or 'chronic' according to IHS criteria, nor does it state the duration of the diagnosis (at least one year). While the frequency suggests episodic, the specific duration and classification are missing.\",\n    [5],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"Sentence 1 states attacks occur '2 times or more per week'. This translates to at least 8 attacks per month (2 * 4), which exceeds the upper limit of 10 attacks per month specified in the criterion. Additionally, if attacks last 'a day or a half' (1.5 days) and occur 2+ times a week, the total headache days would likely exceed 15 days per month (2 * 1.5 * 4 = 12 days minimum, but '2 or more' implies potentially higher). The frequency is borderline or likely exceeds the limit, and the total headache days likely exceed the 15-day limit.\",\n    [1],\n    \"not included\"\n  ],\n  \"3\": [\n    \"Sentence 2 explicitly states 'The pain is pulsating in quality', which directly matches the criterion requiring pulsating/throbbing pain.\",\n    [2],\n    \"included\"\n  ],\n  \"4\": [\n    \"The patient is a 15-year-old female (sentence 0). While she is female, the criterion specifies 'female of child-bearing potential'. At 15, she is likely of child-bearing potential, but the note does not explicitly confirm her reproductive status or her agreement to use contraception. However, given the strict age exclusion in criterion 0, this is secondary. Strictly evaluating this criterion: there is no mention of contraception use or agreement.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"Sentence 12 states the patient 'will comply with the trial protocol without any practical issues', which implies the ability to come for treatment. However, the specific requirement of coming for '2-hour in-clinic treatment' is not explicitly confirmed, though compliance suggests capability. Without explicit confirmation of the 2-hour duration feasibility, we rely on the general compliance statement.\",\n    [12],\n    \"included\"\n  ],\n  \"6\": [\n    \"Sentence 12 states the patient 'will provide informed consent, and will comply with the trial protocol', indicating the ability to understand and comply with procedures.\",\n    [12],\n    \"included\"\n  ],\n  \"7\": [\n    \"Sentence 12 explicitly states 'The patient will provide informed consent', which satisfies the requirement for written informed consent prior to screening.\",\n    [12],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 442,
+    "prompt_eval_count": 1226,
+    "prompt_eval_duration": 793274000,
+    "total_duration": 25690007835
+  },
+  "request_id": "trec-202135__NCT00203268__inc"
+}

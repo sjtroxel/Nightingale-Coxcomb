@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 62-year-old African-American man presented with left upper and lower extremity weakness, associated with dark visual spot in right eye, right facial numbness, facial drop and slurred speech.\n1. He denied dyspnea, headache, palpitations, chest pain, fever, dizziness, bowel or urinary incontinence, loss of consciousness.\n2. His medical history was significant for hypertension, hyperlipidemia and hypothyroidism.\n3. He smokes cigarette 1 pack per day for 40 years and alcohol consumption of 5 to 6 beers per week.\n4. He is not aware about his family history.\n5. He is using Levothyroxine, Atorvastatin and HTCZ.\n6. His vital signs were stable in the primary evaluation.\n7. Left-sided facial droop, dysarthria, and left-sided hemiplegia were seen in the physical exam.\n8. His National Institutes of Health Stroke Scale (NIHSS) score was calculated as 7.\n9. Initial CT angiogram of head and neck reported no acute intracranial findings.\n10. Intravenous recombinant tissue plasminogen activator (t-PA) was administered as well as high-dose statin therapy.\n11. The patient was admitted to the intensive care unit to be monitored for 24 hours.\n12. MRI of the head revealed an acute 1.7-cm infarct of the right periventricular white matter and posterior right basal ganglia.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Head Position in Stroke Trial\nTarget diseases: Ischemic Stroke\nInterventions: Head Position\nSummary: A simplest manner to augment cerebral blood flow to irrigate the ischemic penumbra in acute ischemic stroke could be to place the patient in a 'lying flat' rather than upright head position. Given uncertainty over the balance of potential modest benefits and risks, and variability regarding the ideal head position policy for patients with acute ischemic stroke around the world, reliable randomized evidence is required to standardize clinical practice.~The main objectives of this pilot phase clinical trial are to determine the feasibility, safety and potential efficacy of a large-scale cluster randomized clinical trial to assess whether a simple nursing care policy - 'lying flat head position' - provides beneficial effects as compared to the standard upright head position in patients with acute ischemic stroke. The main efficacy outcome of the pilot phase is demonstration of increased mean cerebral blood flow velocity in the flat down compared to the upright head position, as assessed by transcranial Doppler to the medial cerebral arteries of patients with anterior circulation infarction. Secondary efficacy objectives are to demonstrate that the flat down head position improves neurological status at 7 days and disability at 90 days.\nInclusion criteria:\n 0. Age 18 or more years old\n1. Patients with an acute stroke corresponding to anterior circulation, a CT scan ruling out intracranial hemorrhage, presenting within 12 hours from symptom onset\n2. NIHSS ≥1\n3. Susceptible to be tilted down to the flat position or to 30º of the head\n4. There is uncertainty about the benefit/harm of head position during a minimum of 24 hours.\n5. Informed consent given\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f5840a327b90965f7ae1e50a4d066656a1ca592310624d6d78eafd8479fa2120",
+  "criterion_count": 6,
+  "kind": "inclusion",
+  "nct_id": "NCT01706094",
+  "patient_id": "trec-202147",
+  "request_id": "trec-202147__NCT01706094__inc"
+}

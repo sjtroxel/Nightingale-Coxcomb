@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2162710,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "dabfdbf225ccc901ddf50478ec91345b5f84f2b0586da5feb8f4bd73fa569e5d",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.876356888998998,
+    "started_utc": "2026-12-19T02:49:00Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:49:15.253194146Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 376,
+    "eval_duration": 12626151000,
+    "load_duration": 2162710,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient denied fever (sentence 1) and the CT angiogram showed no acute intracranial findings (sentence 9). There is no mention of sepsis or other infections. Since fever is a primary indicator of infection and it was denied, and no other signs are present, we can infer the patient does not have sepsis or infection.\",\n    [1, 9],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"Sentence 13 explicitly states that 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly contradicts the exclusion criterion of refusing consent or the specific devices.\",\n    [13],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"Sentence 1 states the patient denied 'loss of consciousness'. Sentence 7 describes physical exam findings (facial droop, dysarthria, hemiplegia) which imply the patient is conscious enough to be examined. Therefore, the patient is not unconscious.\",\n    [1, 7],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note lists medical history (hypertension, hyperlipidemia, hypothyroidism) and medications (Levothyroxine, Atorvastatin, HTCZ) in sentences 2 and 5. There is no mention of a pacemaker. The patient is male (sentence 0), so pregnancy is not applicable. Since a pacemaker is a significant medical device usually documented in history, its absence implies the patient does not have one.\",\n    [0, 2, 5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 438,
+    "prompt_eval_count": 1155,
+    "prompt_eval_duration": 891187000,
+    "total_duration": 13730236469
+  },
+  "request_id": "trec-202147__NCT02454166__exc"
+}

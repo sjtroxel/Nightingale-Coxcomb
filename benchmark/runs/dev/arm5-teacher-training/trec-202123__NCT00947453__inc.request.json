@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 39-year-old man came to the clinic with cough and shortness of breath that was not relieved by  his inhaler.\n1. He had these symptoms for 5 days during the past 2 weeks.\n2. He doubled his oral corticosteroids in the past week.\n3. He is a chef with a  history of asthma for 3 years, suffering from frequent cough, wheezing, and shortness of breath and chest tightness.\n4. The symptoms become more bothersome within 1-2 hours of starting work every day and worsen throughout the work week.\n5. His symptoms improve within 1-2 hours outside the workplace.\n6. Spirometry was performed revealing a forced expiratory volume in the first second (FEV1) of 63% of the predicted.\n7. His past medical history is significant for seasonal allergic rhinitis in the summer.\n8. He doesn't smoke or use illicit drugs.\n9. His family history is significant for asthma in his father and sister.\n10. He currently uses inhaled corticosteroid (ICS) and fluticasone 500 mcg/salmeterol 50 mcg, one puff twice daily.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Sputum Matrix Metalloproteinases (MMP) mRNA and Montelukast\nTarget diseases: Asthma\nInterventions: montelukast\nSummary: Matrix metalloproteinases (MMPs) are a group of 24 zinc containing enzymes in man. These enzymes were originally described as cleaving extracellular matrix (ECM) substrates with a predominant role in ECM homeostasis, but it is now clear that they have much wider functionality. An imbalance between MMP activity and that of their inhibitors (tissue inhibitors of metalloproteinases, TIMPs) is considered to play a critical role in the synthesis or degradation of the extracellular matrix of the airway architecture which results in fixed airflow obstruction in both asthma and chronic obstructive pulmonary disease (COPD). Using quantitative real time polymerase chain reaction (RT-PCR) the investigators have identified a difference between the level of steady state mRNA for MMP-9, MMP-14 and MMP-2 in 2 patients with asthma compared to 4 healthy controls using our method. However the investigators require further refinement of the process in order to optimise RNA quality and to evaluate the effect of montelukast across the entire family of MMPs and their inhibitors (TIMPs).\nInclusion criteria:\n 0. Male or female, aged 18 to 60 years.\n1. Diagnosed with asthma, defined as episodic chest tightness, wheezing and dyspnoea, cough.\n2. Non-Smoker or Ex-Smoker for at least 10 years and a smoking history of less than 5 pack years.\n3. History of asthma symptoms for more than 10years.\n4. Receiving as required short acting bronchodilators.\n5. Post bronchodilator FEV1 50 to 100 % predicted\n6. Evidence of airway calibre reversibility within the previous 12 months: reversibility to salbutamol of 12% following 400mcg inhaled salbutamol, histamine PC20 < 8mg/ml, diurnal variation in peak expiratory flow of 20%.\n7. Able to produce sputum after induction with saline.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "b9b52f902788309215a826d14b2235cc77eba9ea9f8e735d51e3d284741b68b7",
+  "criterion_count": 8,
+  "kind": "inclusion",
+  "nct_id": "NCT00947453",
+  "patient_id": "trec-202123",
+  "request_id": "trec-202123__NCT00947453__inc"
+}

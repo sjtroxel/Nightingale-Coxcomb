@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 62 yo male with hx of CVA, neurogenic bladder with indwelling suprapubic catheter with multiple prior admissions for UTIs, altered mental status, and urosepsis presents to the hospital in urosepsis now resolved after treatment with vanc/meropenem.\n1. Per CT there is a non-obstructing stone in the L ureter, no evidence of urethral strictures.\n2. Significant leaking around suprapubic cath site.\n3. Started on ditropan changed over to detrol.\n4. Urologist not concerned with leaking and will f/u with pt next week.\n5. s/p CVA\nNeurogenic bladder s/p suprapubic cath\nRecurrent UTIs with Klebsiella/Pseudomonas\nNon-hodgkins Marginal Zone Lymphoma of the left orbit Dx in 03\n(s/p R-CHOP x 6 cycles)\nBells Palsy\nBPH\nHypertension\nPartial Bowel obstruction s/p colostomy\nHepatitis C\nCryoglobulinemia\nSLE with transverse myelitis, anti-dsDNA Ab+\nInsulin Dependant Diabetic\nFungal Esophagitis Stage IV?\n6. Urinary Tract Infections-pseudomonas & enterococcus\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Re-establishing Flow Via Drug Coated Balloon For The Treatment Of Urethral Stricture Disease\nTarget diseases: Urethral Stricture\nInterventions: Urotronic Drug Coated Balloon (DCB)\nSummary: The study described below is designed to assess the safety and device performance for the drug coated balloon (DCB) for the treatment of urethral stricture.\nInclusion criteria:\n 0. Male subjects ≥ 18 years' old\n1. Visual confirmation of stricture via cystoscopy or urethrogram\n2. Single lesion anterior urethral stricture less than or equal to 3 cm\n3. Two (2) or more prior diagnosis and treatment of stricture treatments (including self-catheterization) including DVIU (direct visual internal urethrotomy), but no prior urethroplasty\n4. Significant symptoms of stricture such as frequency of urination, dysuria, urgency, hematuria, slow flow, feeling of incomplete emptying, recurrent UTI's (urinary tract infections).\n5. IPSS (International Prostate Symptom Score) score of 13 or higher\n6. Lumen diameter <12F by urethrogram\n7. Able to complete validated questionnaire independently\n8. Qmax <12 ml/sec\n9. Guidewire must be able to cross the lesion\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "3845d5f913bb3326bb2f197663af710812cbf4c51636ec43ae4fe220ba7e7017",
+  "criterion_count": 10,
+  "kind": "inclusion",
+  "nct_id": "NCT03270384",
+  "patient_id": "trec-202113",
+  "request_id": "trec-202113__NCT03270384__inc"
+}

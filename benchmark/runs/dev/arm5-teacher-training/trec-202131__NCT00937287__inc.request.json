@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 37-year-old woman who came to the clinic for a routine Pap smear.\n1. The test revealed stage 1B of cervical cancer.\n2. The patient tested positive for HPV 16.\n3. She has three sexual partners and   four children.\n4. She underwent tubal ligation.\n5. She smokes 30 packs/year and drinks alcohol frequently.\n6. She is otherwise healthy.\n7. She was offered a radical hysterectomy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Human Papilloma Virus (HPV) Vaccination Among Rural African American Primary Caregivers and Daughters\nTarget diseases: Human Papillomavirus\nInterventions: There is no intervention in this study.\nSummary: African American women living in the rural South are twice as likely as Caucasian women to develop cervical cancer and die of invasive cervical cancer at a higher rate than any other racial/ethnic group in the US (1). Reasons for low HPV vaccination rates among rural African Americans are not well understood. HPV vaccination compliance is likely influenced by barriers to health care access, misinformation regarding vaccinations, religious beliefs related to sexual health and behaviors, and mistrust of the medical community (2, 3). Because the vaccination of minors requires primary caregiver consent, vaccination commitment and compliance is strongly influenced by family beliefs and communication regarding health and sexuality. To date, little research has examined the cultural, familial, and intrapersonal influences on HPV vaccination compliance among rural African American women. This study will address these gaps in the literature and provide data needed to develop effective interventions and health promotion materials to encourage HPV vaccination among rural African American women.~From a pool of approximately 800 families who are participating in ongoing longitudinal research through the Center for Family Research at the University of Georgia, the investigators will recruit 200 rural female African American youth aged 13-17 who have not received the HPV vaccine and their primary caregivers (n=200) into an observational, prospective study on vaccination commitment and compliance. The investigators hypotheses are as follows:~Sociocultural factors that rural African Americans experience, including discrimination, previous health care experience, religious beliefs, and community norms regarding HPV vaccination and adolescent sexual behavior, will forecast primary caregivers' HPV vaccination commitment and compliance for their daughters. The investigators also predict that primary caregivers' HPV-related knowledge and attitudes will mediate this association.~Sociocultural factors will influence sexual health-related family communication and interaction, primary caregivers' and youths' HPV-related attitudes, and HPV vaccination commitment and compliance.~Primary caregivers' attitudes, youths' attitudes, and family health communication will contribute to youths' and caregivers' vaccination commitment and compliance.~Youths' sexual behavior will influence their attitudes, family health communication, and vaccination commitment and compliance.\nInclusion criteria:\n 0. Rural African American girls aged 13-17\n1. Female parent or primary caregiver of participating daughter\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "07237e6b0ea8ccd46662fd67cda1060b73263515085e2944042031d450737d70",
+  "criterion_count": 2,
+  "kind": "inclusion",
+  "nct_id": "NCT00937287",
+  "patient_id": "trec-202131",
+  "request_id": "trec-202131__NCT00937287__inc"
+}

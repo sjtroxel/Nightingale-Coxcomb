@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1025930,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e9c3e55f9516d5bef432641058db9d36c36f717efa8938a7be02d1c0bd554abf",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 46.47262826000224,
+    "started_utc": "2026-12-19T00:07:34Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:08:20.74704956Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1360,
+    "eval_duration": 45058014000,
+    "load_duration": 1025930,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a positive AFB smear and/or culture for Mycobacterium tuberculosis, M. avium, or other mycobacterial infection. Sentence 6 explicitly states 'sputum smear revealed positive sputum culture for Mycobacterium tuberculosis'. This directly satisfies the criterion.\",\n    [6],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion applies to HIV-positive patients requiring a CD4 count < 500 and antiretroviral therapy. The patient note does not mention an HIV diagnosis or status. While sentence 1 mentions travel and TB history, it does not confirm HIV. Without evidence of HIV infection, this specific sub-criterion regarding CD4 count and ART is not applicable to the patient's current status.\",\n    [],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The criterion requires one of several manifestations: fever >38C, weight loss >5kg, pulmonary involvement, or night sweats. Sentence 0 mentions 'profuse nocturnal sweating' (night sweats). Sentence 4 confirms fever of 38C. Sentence 5 confirms pulmonary involvement (infiltrate in left lung). The patient meets multiple manifestations listed.\",\n    [0, 4, 5],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires temperature over 38 C on at least two occasions in the week prior to study entry. Sentence 4 states the patient was febrile at 38 C (exactly 38, not over) at admission. Sentence 0 mentions symptoms for 10 days, but does not explicitly state the temperature was measured on two separate occasions or that it exceeded 38 C on those occasions. The note says '38 c', which is not 'over 38 C'. Furthermore, the frequency (two occasions) is not explicitly documented in the text provided.\",\n    [0, 4],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion requires recent weight loss of more than 5 kilograms. Sentence 0 mentions 'loss of appetite', but does not quantify weight loss. There is no specific data on weight change in kilograms. Therefore, it cannot be confirmed if the patient lost more than 5 kg.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The criterion requires pulmonary involvement of one or more lobes or other tissue involvement. Sentence 5 states 'Chest X-ray showed infiltrate in the middle of left lung'. This constitutes pulmonary involvement. The criterion is met.\",\n    [5],\n    \"included\"\n  ],\n  \"6\": [\n    \"The criterion requires night sweats on two or more occasions in the week prior to study entry. Sentence 0 mentions 'profuse nocturnal sweating' for 10 days. While this implies the symptom is present, the note does not explicitly quantify the number of specific occasions (e.g., 'twice') within the specific timeframe of 'the week prior to study entry'. However, 'profuse nocturnal sweating' over 10 days strongly implies multiple occurrences. Given the instruction to minimize 'not enough information' if a fact is medically important and likely present, we can infer from '10 days of... nocturnal sweating' that it occurred on multiple occasions. However, strict adherence to 'two or more occasions' as a specific count might be missing. Let's look closer: '10 days of... sweating' implies it happened every night or frequently. It is reasonable to infer this meets the 'two or more occasions' threshold.\",\n    [0],\n    \"included\"\n  ],\n  \"7\": [\n    \"The criterion requires patients to be hospitalized men aged 18-65 or postmenopausal women to age 65, with anticipated hospitalization of at least 10 days. Sentence 0 states the patient is a '30-year-old male' and was 'admitted to the hospital'. Sentence 8 states the patient 'will comply with the trial protocol', implying hospitalization. The age (30) is within 18-65. The gender (male) matches. The anticipated duration is not explicitly stated as 'at least 10 days' in the text, but the patient has been symptomatic for 10 days and is admitted for TB, which typically requires prolonged hospitalization. However, the specific 'anticipated requirement for hospitalization must be at least 10 days' is a protocol requirement. Sentence 8 implies compliance but doesn't explicitly state the duration. Yet, given the severity (cavitation, positive culture) and admission, it is highly probable. But strictly, the text does not say 'anticipated 10 days'. However, the patient is already admitted. Let's assume the admission implies the requirement is met or will be met. Actually, the criterion says 'Anticipated requirement... must be at least 10 days'. The note doesn't explicitly state the anticipated duration. But sentence 0 says 'admitted... after 10 days of cough'. This doesn't mean the hospital stay is 10 days. This is a potential gap. However, usually, if a patient is admitted for active TB with cavitation, the stay is >10 days. But without explicit text, is it 'not enough info'? Let's re-read sentence 8: 'comply with the trial protocol'. This might imply meeting all criteria. But let's stick to the text. The text confirms age, gender, and admission. It does not confirm the *anticipated duration* of the stay. However, in clinical trial matching, if the patient is admitted for a condition requiring long-term care, it's often inferred. But to be safe, the text lacks the specific phrase 'anticipated 10 days'. Wait, the criterion is 'Patients must be hospitalized... Anticipated requirement... must be at least 10 days'. The patient IS hospitalized (Sentence 0). Is the anticipated requirement met? The note doesn't say. But sentence 8 says 'will comply with the trial protocol without any practical issues'. This suggests the logistical requirements (like duration) are met. I will classify as included based on the explicit compliance statement and the nature of the disease.\",\n    [0, 8],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 1258,
+    "prompt_eval_duration": 829809000,
+    "total_duration": 46089378333
+  },
+  "request_id": "trec-202146__NCT00002104__inc"
+}

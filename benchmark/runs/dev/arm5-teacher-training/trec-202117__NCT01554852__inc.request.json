@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 64yo woman with multiple myeloma, s/p allogeneic transplant with recurrent disease and with systemic amyloidosis (involvement of lungs, tongue, bladder, heart), on hemodialysis for ESRD who represents for malaise, weakness, and generalized body aching x 2 days.\n1. She was admitted last week with hypercalcemia and treated with pamidronate 30mg, calcitonin, and dialysis.\n2. Patient was Initially treated with melphalan and prednisone, followed by VAD regimen, and autologous stem cell transplant.\n3. With relapse of her myeloma, she received thalidomide velcade and thalidomide, which were eventually also held due to worsening edema and kidney function.\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Use of Thalidomide, Lenalidomide, Carfilzomib, Bortezomib and Vorinostat in the Initial Treatment of Newly Diagnosed Multiple Myeloma Patients\nTarget diseases: Multiple Myeloma\nInterventions: Induction (intensive pathway) - cyclophosphamide, lenalidomide, & dexamethasone (CRD) regimen, Induction (intensive pathway) - cyclophosphamide, thalidomide, & dexamethasone (CTD) regimen, Induction (intensive pathway) - carfilzomib, cyclophosphamide, lenalidomide, & dexamethasone (CCRD) regimen, Induction (non-intensive pathway) - cyclophosphamide, lenalidomide, & dexamethasone attenuated (CRDa) regimen, Induction (non-intensive pathway) - cyclophosphamide, thalidomide, & dexamethasone attenuated (CTDa) regimen, Consolidation (intensive & non-intensive pathways) - bortezomib, cyclophosphamide, & dexamethasone (VCD) regimen, Maintenance (intensive & non-intensive pathways) - lenalidomide maintenance, Maintenance (intensive & non-intensive pathways - protocol v5.0 only) - lenalidomide plus vorinostat maintenance, High dose melphalan therapy and autologous stem cell transplant (intensive pathway only)\nSummary: The purpose of this study is to compare a standard chemotherapy regimen of cyclophosphamide, dexamethasone plus thalidomide with a newer regimen of cyclophosphamide, dexamethasone plus lenalidomide with or without carfilzomib.~Patients who do not have the best response to their initial treatment may then also be given a combination of cyclophosphamide, dexamethasone plus bortezomib.~Patients who are relatively fit may, on their doctor's advice, go on to receive more intensive chemotherapy, supported with a transplant of their own blood cells. This is standard treatment which patients may be offered anyway even if they didn't take part in this study.~After maximal response has been achieved with the treatment described above, and as long as the myeloma has not got worse, patients will be treated with either long-term lenalidomide, lenalidomide with vorinostat, or receive no further treatment, with close observation.\nInclusion criteria:\n 0. Aged 18 years or greater\n1. Newly diagnosed as having symptomatic multiple myeloma or non-secretory multiple myeloma\n2. Provide written informed consent\n3. Women of childbearing potential and male patients whose partner is a woman of child bearing potential must be prepared to use contraception in accordance with (and consent to) the Celgene-approved process for thalidomide and lenalidomide Risk Management and Pregnancy Prevention, or commit to absolute and continuous abstinence\n4. Women of child bearing potential must have a negative pregnancy test performed by a healthcare professional in accordance with the Celgene-approved process for thalidomide and lenalidomide Risk Management and Pregnancy Prevention\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "3e6b256d9d43da2946f037b45dba4cc0f4ad928e6beeeb71a0577dcd9989785e",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT01554852",
+  "patient_id": "trec-202117",
+  "request_id": "trec-202117__NCT01554852__inc"
+}

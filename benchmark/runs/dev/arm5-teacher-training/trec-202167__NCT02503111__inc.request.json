@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A Pap smear in a 54-year-old woman revealed abnormal cervical squamous intraepithelial/glandular lesion.\n1. She tested positive for HPV 16.\n2. She is sexually active with her husband and has 4 children.\n3. She is menopausal and uses no contraception.\n4. She smokes and drinks alcohol frequently.\n5. She is otherwise healthy.\n6. She was offered conization.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: The HPV-SAVE Study Team: HPV Screening and Vaccine Evaluation in Men Who Have Sex With Men\nTarget diseases: Anal Cancer, Anal Dysplasia, Human Papillomavirus\nInterventions: The Hyfrecator ® 2000 Electrosurgical System, Observation Alone\nSummary: Human papillomavirus (HPV) is the most common sexually transmitted infection worldwide. Infection by certain high-risk oncogenic types of HPV (HR-HPV) is the major cause of several cancers in men, notably squamous cell carcinoma (SCC) of the anal canal. Rates of anal infection with these HR-HPV strains and the resultant high-grade anal dysplasia and anal cancer are much higher in men who have sex with men (MSM) than in the general population. Co-infection with human immunodeficiency virus (HIV) further amplifies this burden, making the rates of anal SCC in HIV-positive MSM higher than the historic rates of cervical cancer prior to the adoption of routine cervical cytology screening. Despite these alarming statistics, there are no established protocols for optimal screening and treatment of anal HPV and cancer precursors, nor has there been any widespread rollout of organized screening programs anywhere in Canada. Further, not only does HPV directly cause significant disease in these men, but there is growing epidemiologic evidence that HPV infection may enhance sexual transmission of HIV. These significant knowledge gaps translate into fundamental deficiencies in care for HIV-positive MSM.~The HPV Screening and Vaccine Evaluation in MSM (HPV-SAVE) study team will recruit a large group of MSM from various Ontario and Vancouver clinics, in order to carry out a number of different studies. The HPV-SAVE team brings together community and internationally-recognized experts in HPV and HIV disease and mucosal immunology, to better define the optimal approaches for primary and secondary prevention and treatment of HPV-associated anal disease among HIV-positive MSM, and to explore biological mechanistic evidence regarding the potential role of HPV as a co-factor for HIV transmission. This will yield critical information which can lead to improvement in the health of MSM, and will provide a foundation on which to build further, large-scale screening and treatment trials on a national level. The primary aim of the current study is to systematically compare ablative therapy versus intensive observation alone (also known as 'watchful waiting') in outcomes relating to high-grade anal dysplasia.\nInclusion criteria:\n 0. Males, aged ≥18 years at baseline;\n1. Identify as a man who has sex with a men (MSM);\n2. HIV-positive; laboratory documentation of HIV-1 infection;\n3. For those on combination antiretroviral therapy (cART), the participant must be on a stable regimen;\n4. An ability to give informed consent;\n5. An ability to attend clinic for follow-up, including possible HRA and biopsy;\n6. AIN-2 or -3 found on biopsy of anal canal lesion(s);\n7. Willingness to be randomized to undergo ablative therapy or active surveillance.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "09133f7b78b6677c83b81daed5a893740022546af3faee753980d6ff7fa411d9",
+  "criterion_count": 8,
+  "kind": "inclusion",
+  "nct_id": "NCT02503111",
+  "patient_id": "trec-202167",
+  "request_id": "trec-202167__NCT02503111__inc"
+}

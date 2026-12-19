@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1129319,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f292e7876145f00ed2602ccfd88c1976ceced28b898ed643ec807a55ccbc40f3",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 38.572137743001804,
+    "started_utc": "2026-12-18T22:31:45Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:32:23.91083299Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1037,
+    "eval_duration": 36666396000,
+    "load_duration": 1129319,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a history of viral encephalitis/meningitis, but the current diagnosis is primary cardiac Burkitt's lymphoma. There is no mention of current or suspected autoimmune encephalitis. Given the specific diagnosis of lymphoma and the absence of any mention of autoimmune etiology, we assume this criterion is not met.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has a cardiac mass (lymphoma) but no evidence of a brain abscess. The note mentions a past stroke and seizure but no current clinical presentation consistent with a brain abscess (e.g., headache, focal deficit, mass lesion on cranial imaging). The current pathology is cardiac, not cerebral abscess.\",\n    [4, 10],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient's diagnosis is Burkitt's lymphoma confirmed by fluid analysis, not a bacterial or viral infection with a proven microbiological aetiology from pus, blood, or CSF related to a CNS infection. The note does not mention any positive cultures for CNS pathogens.\",\n    [1, 2],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient underwent pericardiocentesis for a cardiac effusion, not aspiration of pus from a brain abscess. There is no record of brain abscess aspiration.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has a confirmed malignancy (Burkitt's lymphoma), not an infection. Therefore, there is no response to antimicrobial treatment for a CNS infection to evaluate. The criterion is not applicable as the patient does not have the target condition (CNS infection).\",\n    [],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient has a confirmed tumour (primary cardiac lymphoma). The criterion requires a tumour to be ruled out for a brain abscess diagnosis. Since the patient has a tumour, this criterion for excluding a tumour in the context of a brain abscess is not met (i.e., a tumour is present, but it is cardiac, not a brain abscess mimic). However, strictly speaking, the patient does not have a brain abscess where a tumour needs to be ruled out. The criterion is not applicable to this patient's current presentation of cardiac lymphoma.\",\n    [1, 2, 3, 4],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"The patient has a cardiac mass, not a brain lesion. There is no MRI of the brain mentioned showing a lesion where a tumour vs. abscess differentiation is needed. The criterion is not applicable.\",\n    [4],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"The patient has no clinical presentation consistent with neuroborreliosis (e.g., radiculopathy). The history includes viral encephalitis and stroke, but no signs of Lyme disease or neuroborreliosis.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not contain current CSF analysis results showing pleocytosis >10 leukocytes/mL. The past lumbar puncture was negative for lymphoma involvement, but specific cell counts are not provided. However, the patient does not have a current CNS infection, so this criterion is likely not applicable or not met. Assuming no current CNS infection, CSF pleocytosis is not a current finding.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"There is no mention of positive intrathecal B. burgdorferi antibody production index in the patient note. The patient has no current diagnosis of neuroborreliosis.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"This is a connector criterion ('and either'). It depends on criteria 11 and 12. Since the patient does not have syphilis or neuroborreliosis, this is not applicable.\",\n    [],\n    \"not applicable\"\n  ],\n  \"11\": [\n    \"The patient note does not mention positive syphilis serology or current CSF leukocytes >10/mL. The patient has a history of viral encephalitis, not syphilis. No evidence suggests this criterion is met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"There is no mention of CSF syphilis antibodies in the patient note. The patient's history is of viral etiology, not syphilis.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 1262,
+    "prompt_eval_duration": 887518000,
+    "total_duration": 37753749505
+  },
+  "request_id": "trec-20214__NCT03418441__exc"
+}

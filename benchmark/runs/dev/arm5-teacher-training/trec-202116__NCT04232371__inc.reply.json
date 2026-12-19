@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1612765,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b18791999e482288be78be55d28f1595e8853543731b5225dab6572fb7522525",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 46.78158084000461,
+    "started_utc": "2026-12-18T23:07:00Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:07:46.958773267Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 901,
+    "eval_duration": 44455576000,
+    "load_duration": 1612765,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient's estimated dry weight is 94kg (Sentence 5), which is greater than 15kg.\",\n    [5],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is 79 years old (Sentence 0), which exceeds the age limit of 21 years.\",\n    [0],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The patient has a history of an atrial septal defect repair (Sentence 4), which falls under the category of 'Repaired conditions' (Criterion 10) and specifically 'Repaired secundum or sinus venosus atrial septal defect' (Criterion 12). However, the note mentions 'complicated by sinus arrest' and 'Pulm HTN thought secondary to longstanding ASD', which suggests potential residua or complex sequelae. Without explicit confirmation of 'without residua' or the specific type of ASD (secundum vs sinus venosus), it is difficult to definitively confirm the 'Simple CHD' status required by the table, though the repair itself is a strong indicator. Given the strict requirement for 'without residua' in criterion 12 and the mention of complications, there is not enough information to confirm the 'simple' nature without residua.\",\n    [4, 5],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient has mild mitral regurgitation (Sentence 6), but there is no mention of it being congenital or isolated congenital mitral valve disease. The note does not provide evidence for this specific congenital diagnosis.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient has mild mitral regurgitation (Sentence 6), but there is no evidence that this is an isolated congenital mitral valve disease. The note does not specify the etiology as congenital.\",\n    [6],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The patient has a history of an ASD repair (Sentence 4), not a small unrepaired atrial septal defect. Therefore, this specific criterion for an unrepaired small ASD is not applicable to the current state of the patient's defect.\",\n    [4],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"There is no mention of a ventricular septal defect (VSD) in the patient's history. The patient has an ASD, not a VSD.\",\n    [],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"There is no mention of pulmonary stenosis in the patient's history. The patient has pulmonary hypertension, but not stenosis.\",\n    [],\n    \"not applicable\"\n  ],\n  \"8\": [\n    \"There is no mention of a patent ductus arteriosus (PDA) in the patient's history.\",\n    [],\n    \"not applicable\"\n  ],\n  \"9\": [\n    \"The patient has a repaired atrial septal defect (Sentence 4), which qualifies as a 'Repaired condition'.\",\n    [4],\n    \"included\"\n  ],\n  \"10\": [\n    \"There is no mention of a ligated or occluded ductus arteriosus in the patient's history.\",\n    [],\n    \"not applicable\"\n  ],\n  \"11\": [\n    \"The patient has a repaired ASD (Sentence 4). However, the note mentions complications ('sinus arrest') and secondary pulmonary hypertension, which raises the possibility of residua. The criterion requires 'without residua'. Without explicit confirmation that there are no residua, we cannot definitively include the patient based on this specific criterion, although the repair type matches.\",\n    [4, 5],\n    \"not enough information\"\n  ],\n  \"12\": [\n    \"There is no mention of a ventricular septal defect (VSD) in the patient's history, so a repaired VSD is not applicable.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 448,
+    "prompt_eval_count": 1137,
+    "prompt_eval_duration": 998410000,
+    "total_duration": 45667123946
+  },
+  "request_id": "trec-202116__NCT04232371__inc"
+}

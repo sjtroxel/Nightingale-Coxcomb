@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1382347,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1890c9cc56fc3a98453e50507b315a78638e1bfac5dbfedf5c83f151fc011586",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 62.484524298022734,
+    "started_utc": "2026-12-19T01:54:50Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:55:52.325772069Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1298,
+    "eval_duration": 60053033000,
+    "load_duration": 1382347,
+    "message": {
+      "content": "{\n  \"0\": \"The patient is on octreotide LAR, a first-generation somatostatin analogue that reduces GH and IGF-1. The criterion excludes patients on such medications unless discontinued 3 months prior. The note states she is on 'stable doses' since diagnosis, implying continuous use without a 3-month discontinuation period. Therefore, she meets the exclusion criterion.\", [10], \"excluded\"},\n  \"1\": \"The patient note states 'Visual fields are normal by confrontation' (Sentence 6) and MRI shows 'no invasion' (Sentence 9). There is no mention of optic chiasm compression requiring surgery. Thus, the patient does not meet this exclusion criterion.\", [6, 9], \"not excluded\"},\n  \"2\": \"The patient note does not mention a diagnosis of diabetes or any HbA1c values. Based on the instruction to assume medically important facts not mentioned are not true, we assume the patient is not diabetic or has HbA1c <= 8%.\", [], \"not excluded\"},\n  \"3\": \"There is no mention of hypothyroidism or thyroid replacement therapy in the patient note. Assuming the condition is not present as it is not documented.\", [], \"not excluded\"},\n  \"4\": \"The patient note does not mention cholelithiasis (gallstones) or pancreatitis. Assuming these conditions are absent.\", [], \"not excluded\"},\n  \"5\": \"There is no mention of valvular disease in the patient note. Assuming the condition is absent.\", [], \"not excluded\"},\n  \"6\": \"The note does not mention specific risk factors for Torsade de Pointes (TdP) such as electrolyte imbalances, family history, or specific medications other than octreotide (which is not typically a high-risk TdP drug in this context without other factors). Assuming no risk factors are present.\", [], \"not excluded\"},\n  \"7\": \"The note does not mention hypokalaemia, hypomagnesaemia, uncontrolled hypothyroidism, family history of long QT, or other concomitant medications with TdP risk. Assuming these are not present.\", [], \"not excluded\"},\n  \"8\": \"The note does not mention congestive heart failure, unstable angina, ventricular tachycardia, bradycardia, heart block, or recent MI. Assuming the patient has no significant cardiovascular impairment.\", [], \"not excluded\"},\n  \"9\": \"The note does not mention autonomic neuropathy, HIV, cirrhosis, uncontrolled hypothyroidism, or cardiac failure. Assuming these conditions are absent.\", [], \"not excluded\"},\n  \"10\": \"The note does not mention liver disease, elevated ALT/AST, elevated bilirubin, or Hepatitis B/C status. Assuming liver function is normal and viral markers are negative.\", [], \"not excluded\"},\n  \"11\": \"The note does not mention serum creatinine levels. Assuming renal function is within normal limits.\", [], \"not excluded\"},\n  \"12\": \"The note does not mention WBC, Hb, or PLT counts. Assuming blood counts are within normal limits.\", [], \"not excluded\"},\n  \"13\": \"The note does not mention any active or suspected infection. Assuming the patient is free of infection.\", [], \"not excluded\"},\n  \"14\": \"The note does not mention any recent major surgery. Assuming no surgery within the last 4 weeks.\", [], \"not excluded\"},\n  \"15\": \"The note does not mention any history of malignant disease. Assuming no active or recent malignancy.\", [], \"not excluded\"},\n  \"16\": \"The note does not mention coagulation abnormalities (PT/APTT) or use of anticoagulants. Assuming coagulation is normal.\", [], \"not excluded\"},\n  \"17\": \"The note does not mention a history of syncope or family history of idiopathic sudden death. Assuming these are not present.\", [], \"not excluded\"},\n  \"18\": \"The note does not mention immunocompromise or a positive HIV test. Assuming the patient is not immunocompromised.\", [], \"not excluded\"},\n  \"19\": \"The patient is currently on octreotide (a somatostatin analogue) without mention of hypersensitivity. The criterion excludes known hypersensitivity. There is no evidence of hypersensitivity.\", [10], \"not excluded\"},\n  \"20\": \"The note does not mention a history of alcohol or drug abuse. Assuming no such history.\", [], \"not excluded\"},\n  \"21\": \"The note does not mention recent blood donation. Assuming no donation within the last 2 months.\", [], \"not excluded\"},\n  \"22\": \"The note does not mention participation in other clinical trials. Assuming no recent investigational drug use.\", [], \"not excluded\"},\n  \"23\": \"The patient has acromegaly which is the target disease. Sentence 13 states she will comply with the protocol without practical issues. No other interfering conditions are mentioned.\", [13], \"not excluded\"},\n  \"24\": \"Sentence 13 explicitly states the patient 'will comply with the trial protocol without any practical issues'. This indicates she is not non-compliant or unreliable.\", [13], \"not excluded\"},\n  \"25\": \"The patient is a woman (Sentence 0). This criterion applies to 'Sexually active males'. Therefore, it is not applicable.\", [0], \"not applicable\"},\n  \"26\": \"The patient is a 35-year-old woman. There is no mention of pregnancy or nursing. Sentence 12 mentions she uses an IUD. Assuming she is not pregnant or nursing.\", [0, 12], \"not excluded\"},\n  \"27\": \"The patient is a 35-year-old woman (Sentence 0), likely of child-bearing potential. Sentence 12 states she is using an IUD. IUDs are generally considered highly effective methods of contraception. Therefore, she meets the requirement to use highly effective contraception and is not excluded.\", [0, 12], \"not excluded\"}\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 1818,
+    "prompt_eval_duration": 1664015000,
+    "total_duration": 61924800376
+  },
+  "request_id": "trec-202120__NCT02354508__exc"
+}

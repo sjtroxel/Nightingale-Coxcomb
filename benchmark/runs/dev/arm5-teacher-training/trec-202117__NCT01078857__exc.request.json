@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 64yo woman with multiple myeloma, s/p allogeneic transplant with recurrent disease and with systemic amyloidosis (involvement of lungs, tongue, bladder, heart), on hemodialysis for ESRD who represents for malaise, weakness, and generalized body aching x 2 days.\n1. She was admitted last week with hypercalcemia and treated with pamidronate 30mg, calcitonin, and dialysis.\n2. Patient was Initially treated with melphalan and prednisone, followed by VAD regimen, and autologous stem cell transplant.\n3. With relapse of her myeloma, she received thalidomide velcade and thalidomide, which were eventually also held due to worsening edema and kidney function.\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Small-fiber Neuropathy in Chronic Kidney Disease\nTarget diseases: Small-Fiber Neuropathy, Chronic Kidney Disease\nInterventions: Skin biopsy\nSummary: Neurological dysfunction is a common complication of late stage chronic kidney disease (CKD) and peripheral nerve system is often involved in such complication. Sensory disturbances such as paresthesia and hypoesthesia are the predominant symptoms in uremic polyneuropathy and it is traditionally thought the uremic polyneuropathy mainly involve large-diameter sensory nerves. However in uremic patients the abnormal thermal thresholds, the sensory symptoms like numbness, burning, paradoxical heat, cold or freezing, and pain, and the frequent symptoms of autonomic dysfunction suggest that small-fiber neuropathy should be a clinical entity in patients of CKD. But there are still few investigations with emphasis on the changes of small-fiber nerves in CKD, and little is known about the characteristics and mechanism of small-fiber neuropathy in CKD. Skin biopsy with evaluation of epidermal nerve density and the morphology of epidermal nerves and the subepidermal nerve plexus is an effective and minimally invasive test for assessment of small-fiber neuropathy. Contact heat evoked potential (CHEP) recording the brain responses evoked by contact heat stimuli on the skin is a non-invasive technique to investigate the thermo-nociceptive pathways mediated by small-fiber nerves. In the current study, we will use an integrated approach by combining the skin biopsy, quantitative sensory testing, autonomic function tests, and CHEP to investigate the pathological, psychophysical and physiological aspects of small-fiber neuropathy in patients of CKD. The aims of the current study is to address the following issues: (1) the changes of small fiber nerves in uremia and CKD of different stage; (2) the correlation of skin innervation with clinical manifestations, thermal thresholds, and autonomic function; (3) the influence of dialysis therapy, the type of dialysis therapy, or renal transplantation on the small fiber neuropathy in uremia; (4) the roles of blood chemical substances, metals, and endocrine profiles on the development of small-fiber neuropathy; (5) the relationship between the small-fiber neuropathy and pruritus or restless leg syndrome; and (6) the pathological and physiological correlates of painful symptoms by skin biopsy and CHEP in CKD related neuropathy. The results of the study will provide important insights in the understanding of the pathogenesis, and the prevention and new treatments of small-fiber neuropathy in CKD.\nExclusion criteria:\n 0. Poor control DM,\n1. Severe heart failure,\n2. Bleeding tendency,\n3. Severe lung disease with respiratory distress,\n4. Severe infection,\n5. Alcoholism,\n6. Amyloidosis,\n7. Poor wound healing history.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "49452b923cc008ab6118010db21d8ba84a65f11bb32bfbd7bc159a48ca0a754c",
+  "criterion_count": 8,
+  "kind": "exclusion",
+  "nct_id": "NCT01078857",
+  "patient_id": "trec-202117",
+  "request_id": "trec-202117__NCT01078857__exc"
+}

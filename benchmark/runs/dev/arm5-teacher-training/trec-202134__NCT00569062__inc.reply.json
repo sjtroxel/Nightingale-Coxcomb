@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1449027,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "87b1d72295933f59457cf6fd5da97afd2203497f08bd48312cbd818a62a5bfe1",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 20.321495504002087,
+    "started_utc": "2026-12-18T23:07:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:07:33.471670255Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 431,
+    "eval_duration": 18314190000,
+    "load_duration": 1449027,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 47-year-old woman (Sentence 0). This falls within the required age range of 18 to less than 60 years.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note mentions 'nothing remarkable in her past medical history' (Sentence 13) but does not provide specific routine laboratory results (e.g., blood counts, liver function, renal function). Without explicit lab values, we cannot confirm they are within normal ranges.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient note mentions a 5kg weight loss (Sentence 3) but does not provide the patient's height or current weight, which are necessary to calculate Body Mass Index (BMI). Therefore, it is impossible to determine if the BMI is within 18.5-35.0 kg/m2.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient is currently experiencing symptoms of depression (Sentences 0-4) and is un-medicated for depression (Sentence 13 mentions only Vit D3). However, the note explicitly states her family history is negative for psychologic problems (Sentence 14) and does not mention any *previous* major depressive episode or a history of successful pharmacological treatment for a prior episode. The current episode appears to be the first mentioned, failing the requirement for a previous episode with successful treatment.\",\n    [0, 1, 2, 3, 4, 13, 14],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The patient states her mood has been depressed for the past 3 weeks (Sentence 2). This duration falls within the required window of the past 12 weeks but not greater than 24 months.\",\n    [2],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 1137,
+    "prompt_eval_duration": 1080059000,
+    "total_duration": 19675277299
+  },
+  "request_id": "trec-202134__NCT00569062__inc"
+}

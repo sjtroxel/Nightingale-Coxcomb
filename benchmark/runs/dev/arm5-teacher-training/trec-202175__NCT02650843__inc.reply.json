@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1504316,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1f5d8f0947a09b9b5ae48c72796cf79919f34aae51d5c0fb5964df926524dfe3",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 8.470609959011199,
+    "started_utc": "2026-12-18T22:12:10Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:12:18.417451204Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 199,
+    "eval_duration": 7052320000,
+    "load_duration": 1504316,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient is a 'man' in sentence 0, which satisfies the requirement for being Male or Female.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note states the patient is '55-year-old' in sentence 0, which falls within the required age range of 18-100 years.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note mentions the patient has Parkinson's disease and is being offered medication, but it does not contain any information regarding the specific location of referral (Turku or Helsinki) or the intent to undergo DAT SPECT in those specific cities. Since location is a critical logistical factor not mentioned, we cannot assume the patient meets this criterion.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 399,
+    "prompt_eval_count": 866,
+    "prompt_eval_duration": 817728000,
+    "total_duration": 8090671332
+  },
+  "request_id": "trec-202175__NCT02650843__inc"
+}

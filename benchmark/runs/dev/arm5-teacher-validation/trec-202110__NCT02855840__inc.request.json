@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Pt is a 22yo F otherwise healthy with a 5 yr history of the systemic mastocytosis, with flares normally 3/year, presenting with flushing and tachycardia concerning for another flare.\n1. This is patient's 3rd flare in 2 months, while still on steroid taper which is new for her.\n2. She responded well to 125 mg IV steroids q 8 hrs and IV diphenydramine in addition to her continuing home regimen.\n3. CBC was at her baseline, w/normal differential.\n4. Serum tryptase revealed a high value at 84.\n5. The patient failed aspirin challenge due to adverse reaction.\n6. She was stabilized on IV steroids and IV benadryl and transferred back to the medical floor.\n7. She continued on her home histamine receptor blockers and was transitioned from IV to PO steroids and benadryl and observed overnight and was discharged on her home meds, prednisone taper, GI prophylaxis with PPI, Calcium and vitamin D, and SS bactrim for PCP.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Auto-immune Diseases and Quality of Life\nTarget diseases: Systemic Auto-immune Diseases, Quality of Life\nInterventions: completion of the quality of life questionnaire\nSummary: Systemic lupus erythematous (SLE), systemic sclerosis (Ssc) and inflammatory myopathy (IM) are rare diseases, whose prevalence is estimated at 43, 15 and 10 cases, respectively, for 100 000 inhabitants in France. These diseases belong to the group of auto-immune diseases and require specialized follow-up in an expert centre. The repercussions of SLE, Ssc and IM on the everyday life of patients are heavy, and notably linked to skin involvement, to diminished functional capacities and psychological problems. The vast majority of these diseases concern middle-aged, professionally-active individuals, for whom the socio-professional repercussions are major and too often neglected. The aim of this study is to analyse the consequences of auto-immune diseases on quality of life. Current quality of life questionnaires are not suitable, and do not reveal the reality of the situation and its different nuances. In this research, the quality of life of patients will be envisaged through their everyday lives. How do these patients construct the social reality of the disease? How do they perceive their health status and their social situation? How do they organize their everyday lives around the disease: work, leisure, relationships with their entourage... ?\nInclusion criteria:\n 0. For all patients:\n1. Patients aged 18 to 75 years\n2. Patients able to understand written and spoken French\n3. Patients who have been given oral and written information about the research\n4. For patients with SLE:\n5. - SLE defined by American College of Rheumatology (ACR) 1997 criteria\n6. For patients with systemic sclerosis:\n7. - SSc according to the Leroy or American Rheumatism Association (ARA) criteria\n8. For patients with IM:\n9. - IM according to the Trojanov criteria\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "51f290d4569dad926a3eb5d74d864ff0b58fd53ae2311c63d163e60c97c9087a",
+  "criterion_count": 10,
+  "kind": "inclusion",
+  "nct_id": "NCT02855840",
+  "patient_id": "trec-202110",
+  "request_id": "trec-202110__NCT02855840__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1136910,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "097fa88f183f4e1aad7e3eeb08146c283ffe135ea9a3bc75cf8abfb653551294",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 25.291653182997834,
+    "started_utc": "2026-12-18T23:45:18Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:45:43.586242546Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 692,
+    "eval_duration": 23078414000,
+    "load_duration": 1136910,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes aortic stenosis, aortic insufficiency, and mitral regurgitation, but makes no mention of atrial fibrillation. The note mentions 'biatrial enlargement' which is a risk factor, but does not confirm the arrhythmia. Since atrial fibrillation is a specific, critical finding that would be explicitly documented if present in a cardiac workup, its absence in the note implies the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note details cardiac history (HTN, hyperlipidemia, bicuspid aortic valve) and current cardiac status but contains no mention of any neuromuscular disorders. As this is a significant medical condition, its absence in the note suggests the patient does not have one.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes the patient's presentation with SOB and edema and cardiac findings, but does not mention any severe neurological events, trauma, or a Glasgow Coma Scale (GCS) score. There is no evidence of neurological compromise requiring exclusion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The note describes the patient's history and current admission for worsening heart failure symptoms but does not mention any history of home ventilation. The absence of this specific history implies the patient does not use home ventilation.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note describes the patient's clinical course and upcoming procedures but does not mention palliative care goals or palliative intubation. The patient is undergoing workup for valvular replacement, suggesting a curative or life-prolonging intent rather than palliative.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The note mentions the patient underwent a preop workup including a chest CT and carotid US, and a cardiac cath, but does not mention an intubation for the specific indication of tracheostomy. The patient is being evaluated for valve replacement, not tracheostomy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note mentions multiple echocardiograms (TTE, repeat echo) were performed and provided detailed results (severe aortic stenosis, LV function, etc.). This implies that the acoustic windows were sufficient to obtain these images. There is no mention of poor acoustic windows preventing assessment.\",\n    [1, 6],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note explicitly states in sentence 1 that TTE revealed 'severe aortic stenosis' and in sentence 6 that repeat echo confirmed 'severe aortic valve stenosis'. Additionally, sentence 4 notes '2+ aortic insufficiency' and 'mild MR'. The criterion excludes patients with severe mitral and/or aortic valve stenosis or regurgitation. The patient has severe aortic stenosis, which meets the exclusion criterion.\",\n    [1, 4, 6],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 470,
+    "prompt_eval_count": 1113,
+    "prompt_eval_duration": 1205652000,
+    "total_duration": 24406470322
+  },
+  "request_id": "trec-20212__NCT04584203__exc"
+}

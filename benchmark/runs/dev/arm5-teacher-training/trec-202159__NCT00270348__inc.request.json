@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15-year-old boy with asthma diagnosed a year ago.\n1. He presents with shortness of breath, chest tightening and cough.\n2. According to his mother, he didn't respond to the usual corticosteroid inhaler.\n3. He was admitted to the emergency department with diagnosis of severe asthma exacerbation.\n4. He is a candidate for general corticosteroid therapy.\n5. Spirometry revealed a forced expiratory volume in the first second (FEV1) of 60% of the predicted.\n6. His past medical history is non-significant.\n7. His family history is significant for asthma in his mother and his uncle.\n8. He used to be treated with combination of inhaled corticosteroids and Zafirlukast.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Effects of Ciclesonide MDI 50mg/Day and 200mg/Day (Ex-Valve) Once-Daily on Growth in Children With Mild Persistent Asthma\nTarget diseases: Asthma\nInterventions: ciclesonide\nSummary: The primary objective is to determine if CIC 50 mg/day or 200 mg/day (ex-valve) administered once daily in the morning is non-inferior to placebo with respect to growth velocity in children with mild persistent asthma following a 12-month treatment period~The secondary objective is to investigate changes in growth in terms of bone age (wrist X-ray), and maintenance of asthma control and safety with ciclesonide\nInclusion criteria:\n 0. Females between 5 and 7.5 years and male between 5 and 8.5 years of age with normal heights, a history of mild persistent asthma for at least 3 months prior to visit 1, a forced expiratory volume in one second (FEV1) of ³80% of predicted following at least a 4-hour albuterol withhold, and treated with non-corticosteroid asthma medications on an as-needed or daily basis, or with low doses of inhaled corticosteroids (ICSs) for at least one month prior to Visit 1. Subjects were to be no greater than Stage 1 in the Tanner classification of sexual maturity, and they had to be able to demonstrate effective use of the MDI devices and perform reproducible pulmonary function test.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "5b8fe3437b049a98e539338c7483a84c5f5843e8db58e1e81aa720ce5ecf8c99",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT00270348",
+  "patient_id": "trec-202159",
+  "request_id": "trec-202159__NCT00270348__inc"
+}

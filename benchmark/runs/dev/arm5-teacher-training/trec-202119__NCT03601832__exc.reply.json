@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1435107,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "8edcb09b376aa5827406ba8947be99c16edf668cc96365e770912276ccd8611b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.0354906420107,
+    "started_utc": "2026-12-18T23:04:59Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:05:24.80318249Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 769,
+    "eval_duration": 24525564000,
+    "load_duration": 1435107,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a history of prior MI (sentence 0), but the current admission is for syncope and VT evaluation. Sentence 8 explicitly states the patient 'denies chest pain', and there is no mention of acute ischemic changes or elevated troponins suggesting an acute event. The absence of acute symptoms and the context of a work-up for chronic arrhythmia suggest the patient does not have an acute MI.\",\n    [0, 8],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note mentions a history of CAD, prior MI, and VT, but does not provide a specific NYHA functional class. However, the patient was admitted for evaluation and is currently being transferred to CCU for procedures, implying they are not in a state of end-stage heart failure (NYHA IV) where they would be bedbound or unable to perform any physical activity without discomfort. Without explicit mention of NYHA IV, and given the patient is undergoing active intervention planning, it is reasonable to assume they do not meet this specific severe criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note lists CAD, prior MI, HLD, HTN, and VT. There is no mention of a specific genetic channelopathy (e.g., Long QT, Brugada, CPVT). While the patient has structural heart disease (CAD/MI), this does not equate to a channelopathy. The absence of this diagnosis in the history suggests it is not present.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The note describes a work-up for syncope and VT. There is no mention of electrolyte imbalances (ionic dysbalance) or drug intoxications. The patient is being evaluated for structural causes (CAD/MI) and is scheduled for EPS/catheterization, which implies the VT is not considered reversible by simple correction of metabolic or toxic causes. No evidence of reversible causes is present.\",\n    [0, 1, 9],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is identified as a '65 yo man' in sentence 0. Therefore, the criteria regarding pregnancy or breastfeeding are not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient note details a history of CAD, MI, and VT, but contains no mention of prior chest radiotherapy. In clinical notes, a history of radiotherapy is a significant and usually documented event. Its absence suggests the patient has not received it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The exclusion criterion requires an arrhythmic substrate larger than 100 ccm. The patient note describes the clinical history and events (VT, syncope) but does not provide any imaging data (such as MRI or CT volumes) or specific measurements of the arrhythmic substrate size. While the patient has a prior MI which creates a substrate, the specific volume is unknown. However, in the context of eligibility screening where specific measurements are required to exclude, and none are provided, we must determine if the note implies the condition is not met. Since the note does not state the size is >100ccm, and such a large substrate would likely be a prominent finding mentioned in a summary for a trial focused on ablation, we assume the criterion is not met based on the lack of evidence for the exclusion.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 907,
+    "prompt_eval_duration": 856730000,
+    "total_duration": 25568942560
+  },
+  "request_id": "trec-202119__NCT03601832__exc"
+}

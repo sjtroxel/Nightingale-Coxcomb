@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1687355,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "581d06085e2de701f9930fdd969480d79caebc514bd59043b30652472f3f1b50",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 60.89230262700585,
+    "started_utc": "2026-12-19T02:31:44Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:32:45.069479965Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1823,
+    "eval_duration": 58303880000,
+    "load_duration": 1687355,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states a history of CAD (Coronary Artery Disease), prior MI (Myocardial Infarction), and ventricular tachycardia. These are definitive forms of known heart disease. Therefore, the patient meets the exclusion criterion.\",\n    [0],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The patient has documented ventricular tachycardia (VT) and bradycardia on monitoring (Sentence 2, 3). While the specific ECG abnormalities listed in Table 1 are not all explicitly detailed in the text, the presence of VT and the history of MI (which often leads to Q waves or conduction blocks) strongly suggests ECG abnormalities. However, without the specific ECG report details (e.g., QRS duration, specific block types), we cannot definitively confirm if the specific abnormalities in Table 1 are present. But given the explicit history of VT and MI, it is highly probable the patient has ECG abnormalities. However, strictly following the instruction to infer: The note mentions VT and bradycardia. It does not explicitly list the specific ECG findings from Table 1 (like Bifascicular block, QRS >= 0.12s, etc.). Is it possible a good note misses this? Yes, the specific ECG measurements might be in a separate report not fully transcribed here. However, the patient has 'known heart disease' (Criterion 0) which is a broader exclusion. For this specific criterion, the evidence is suggestive but not definitive for the specific list items. Yet, the presence of VT and prior MI makes 'ECG abnormalities suspected of arrhythmic syncope' highly likely. Let's look closer: The patient has VT. Is VT listed in Table 1? No, Table 1 lists conduction blocks and specific patterns. The patient has 'ventricular tachycardia' which is an arrhythmia, but the criterion specifies 'ECG abnormalities... listed in Table 1'. The note does not confirm the specific Table 1 items. However, the patient has a history of MI (Sentence 0), which often causes Q waves (Criterion 15). Sentence 0 says 'prior MI'. This implies Q waves are likely. Is it possible a good note misses Q waves? No, if a patient has a prior MI, Q waves are a standard finding. Thus, we can infer Criterion 15 is met, which falls under Criterion 1. Therefore, the patient is excluded based on the inference of Q waves from prior MI.\",\n    [0, 2, 3],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes syncope and arrhythmias but does not mention the syncope occurring during exercise. The events described (monitoring at home, overnight telemetry) do not suggest exercise. It is unlikely a good note would miss the context of exercise if it were the cause, as it is a key differentiator. Thus, we assume this did not happen.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note mentions the patient was 'unresponsive' and required CPR, but does not state that the syncope caused 'severe injury' (e.g., fractures, head trauma). While the event was serious, 'severe injury' is a specific outcome not mentioned. It is possible a good note would mention severe injury if it occurred. Since it is not mentioned, we assume no severe injury occurred.\",\n    [4, 5],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note provides a history of CAD, MI, HLD, HTN, etc., but does not mention a family history of sudden death. It is unlikely a good note would omit a family history of sudden death if it were present, as it is a critical risk factor. Thus, we assume this is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note states the patient 'does not report any symptoms prior to this episode' (Sentence 7) and the monitor showed VT followed by bradycardia. There is no mention of 'sudden onset palpitations' prior to the syncope. The absence of reported symptoms suggests this criterion is not met.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"This is a header for Table 1, not a specific exclusion criterion itself. It is not applicable as a standalone condition.\",\n    [],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"The note mentions ventricular tachycardia and bradycardia but does not explicitly state the presence of a bifascicular block (LBBB/RBBB + fascicular block). While possible given the history, there is no direct evidence. However, without specific ECG data, we cannot confirm. But given the 'prior MI' and 'VT', conduction abnormalities are likely. Yet, strictly, the note does not confirm this specific block. Is it possible a good note misses this? Yes, if the ECG report isn't detailed. However, we must be careful. Let's look at the broader context. The patient has 'known heart disease' (Criterion 0) which already excludes them. For this specific criterion, we lack direct evidence of the specific block. But we cannot assume it's absent. However, the instruction says 'try to use as less not enough information as possible'. If the note doesn't mention it, and it's a specific ECG finding, we might assume it's not the primary finding or not present if not listed. But 'prior MI' often leads to blocks. Let's stick to the text: No mention of Bifascicular block. We cannot confirm. But since the patient is already excluded by Criterion 0, the status here is less critical, but for the sake of the task: No direct evidence. Is it possible a good note misses it? Yes. So 'not enough information' is technically correct, but often in these tasks, if not mentioned, we assume negative. Let's assume negative for now as it's not explicitly stated.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The note does not mention QRS duration. It mentions VT and bradycardia. Without specific ECG measurements, we cannot confirm QRS >= 0.12s. However, VT often has wide QRS. But 'Other intraventricular abnormalities' usually refers to baseline conduction delays. The note does not provide this data. Assuming not present as not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The note mentions bradycardia with a rate of 39 (Sentence 2). However, this occurred 'shortly thereafter' corresponding with symptoms (syncope/unresponsiveness). Criterion 10 specifies 'Asymptomatic sinus bradycardia'. The patient's bradycardia was symptomatic (associated with syncope/unresponsiveness). Therefore, this specific criterion (asymptomatic) is not met.\",\n    [2, 4],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The note does not mention a short PR interval or pre-excited QRS (WPW). No evidence of this condition. Assuming not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The note does not mention a prolonged QT interval. No evidence. Assuming not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The note does not mention RBBB pattern with ST elevation in V1-V3 (Brugada). No evidence. Assuming not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The note does not mention negative T waves with ST elevation in right precordial leads (ARVD). No evidence. Assuming not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient has a 'prior MI' (Sentence 0). Significant Q waves (>= 0.02s) are a hallmark of prior MI. It is highly improbable that a patient with a documented prior MI would not have significant Q waves on ECG. Therefore, we can infer this criterion is met.\",\n    [0],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 469,
+    "prompt_eval_count": 1382,
+    "prompt_eval_duration": 1586663000,
+    "total_duration": 60004613010
+  },
+  "request_id": "trec-202119__NCT00517023__exc"
+}

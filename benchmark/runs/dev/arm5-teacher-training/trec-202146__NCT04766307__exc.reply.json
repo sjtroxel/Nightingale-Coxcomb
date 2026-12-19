@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1546446,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c720639b369a8c884c7c81c7125dccf39c96e4a4632676f603df94ef9f87b207",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 40.1849889740115,
+    "started_utc": "2026-12-18T22:20:55Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:21:35.105293256Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1061,
+    "eval_duration": 37716444000,
+    "load_duration": 1546446,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention any known allergies to the treatment drugs (isoniazid, streptomycin, rifampicin, ethambutol). Since allergies are significant medical facts, their absence in the note implies the patient does not have them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient's lab results show Creatinine 0.5 mg/dl (normal), AST 13 U/L, ALT 15 U/L (both normal), Hgb 13 g/dl (>7.0), and Platelets 300,000/ml (>50x10^9/L). None of these values meet the thresholds for exclusion (renal impairment, liver impairment, anemia, or thrombocytopenia).\",\n    [7],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes the patient as 'previously healthy' and lists symptoms of TB, but does not mention a diagnosis of diabetes. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"Sentence 6 explicitly states the sputum culture is sensitive to first-line TB drugs, including isoniazid and rifampicin. This directly contradicts the exclusion criterion of resistance.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has a heart rate of 115 b/min (tachycardia) and fever, but the note does not mention heart failure, hypertension (BP is 125/75), arrhythmia, or post-myocardial infarction state. Tachycardia in the context of active TB infection is a symptom, not necessarily a 'serious cardiovascular disease' like heart failure or chronic hypertension.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient is a 30-year-old male. Pregnancy and breast-feeding are not applicable to male patients.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"The patient note does not provide a Karnofsky score. However, the patient is described as 'previously healthy', working as an engineer, and able to provide informed consent and comply with the protocol (Sentence 8). While the specific score is missing, the clinical picture suggests he is functional. However, strictly speaking, the score is not recorded. Given the instruction to minimize 'not enough information' if the note doesn't mention a medically important fact, we might assume he is fit, but the score is a specific metric. Let's look closer: Sentence 8 says he will comply without practical issues. This implies functional status is adequate. However, without the explicit score, it is technically 'not enough information' to be 100% certain, but in recruitment logic, if a patient is working and compliant, they are likely >50%. Let's assume 'not excluded' based on the functional description in sentence 2 and 8.\",\n    [2, 8],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention participation in any other clinical trials in the past 3 months. Assuming the absence of this information means the patient has not participated.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient is febrile and tachycardic but has stable BP and O2 sat of 97%. Sentence 8 explicitly states the patient will comply with the protocol without practical issues, implying the investigator deems him fit for the study. There is no mention of being 'critically ill' in a way that precludes study completion.\",\n    [4, 8],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention HIV status or AIDS. However, the patient traveled to India and has TB. In many contexts, HIV status is a standard test. Since it is not mentioned, we must assume based on the instruction that if a medically important fact is not mentioned, it is not true. Therefore, we assume HIV negative.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"Sentence 6 confirms the diagnosis is Mycobacterium tuberculosis (tuberculous), not Non-tuberculous mycobacterial lung disease.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient's symptoms (cough, lung infiltrate) and diagnosis (pulmonary tuberculosis) are confined to the lungs. There is no mention of extra-pulmonary involvement (e.g., bone, CNS, lymph nodes).\",\n    [0, 5, 6],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1223,
+    "prompt_eval_duration": 1140499000,
+    "total_duration": 39028902941
+  },
+  "request_id": "trec-202146__NCT04766307__exc"
+}

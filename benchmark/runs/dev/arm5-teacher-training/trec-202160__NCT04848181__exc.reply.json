@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1010751,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "56a484a8a3aa10e084ed1214bd54397a940433eea3782137163cdc11e68480fd",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 18.33855544301332,
+    "started_utc": "2026-12-19T00:29:48Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:30:06.587474777Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 460,
+    "eval_duration": 15663934000,
+    "load_duration": 1010751,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient's coagulation profile (PT: 12s, PTT: 34s, INR: 0.9, Plt: 370000/ml) is within normal limits, indicating no coagulation disorder.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note states he is a candidate for TURP and describes acute urinary retention, with no mention of prior prostatic surgeries.\",\n    [0, 2],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any history of finasteride administration. In the absence of such a record, it is assumed the patient has not taken it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The CT scan revealed a large prostate and a bladder filled with urine, but explicitly did not mention bladder stones or masses. The urinalysis was also negative for significant pathology suggesting stones or masses.\",\n    [1, 3],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient's PSA level is 3.5 ng/mL, which is generally within normal limits for a 63-year-old, and there is no mention of suspected or proved prostate cancer in the note.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient's recent blood chemistry shows normal Creatinine (0.5 mg/dl) and BUN (10 mg/dl), indicating no renal impairment. No liver function tests are explicitly listed, but the note states 'blood chemistry... was normal', implying no hepatic impairment.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient is described as a candidate for TURP and will comply with the protocol without practical issues. There is no mention of decompensated heart failure or poor chest condition.\",\n    [2, 4],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 337,
+    "prompt_eval_count": 1016,
+    "prompt_eval_duration": 1595746000,
+    "total_duration": 17915719093
+  },
+  "request_id": "trec-202160__NCT04848181__exc"
+}

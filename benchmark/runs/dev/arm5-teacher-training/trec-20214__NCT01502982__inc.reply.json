@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1614285,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2b94ea3f636d4a4a1a54c45c2d9bfde77d2895ec8719d33ec356bcbd49e56ebf",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 38.62861754000187,
+    "started_utc": "2026-12-19T00:43:52Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:44:31.024187834Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1089,
+    "eval_duration": 36857643000,
+    "load_duration": 1614285,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 44 years old as stated in sentence 0. This falls within the required range of 18 to less than 65 years.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note in sentences 1 and 2 confirms the diagnosis of Burkitt's lymphoma with CD20 positivity. However, the trial specifically targets Diffuse Large B-Cell Lymphoma (DLBCL) and explicitly excludes Burkitt-like lymphomas in criterion 2. While the CD20 positivity is met, the histology is the wrong type for this specific trial.\",\n    [1, 2],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The patient has a confirmed diagnosis of Burkitt's lymphoma (sentences 1, 2) and primary cardiac lymphoma (sentence 3). Criterion 2 explicitly excludes 'Burkitt-like' lymphomas and 'primary CNS lymphomas'. Although this is a primary cardiac lymphoma, the histology is Burkitt's, which is explicitly excluded by the 'Burkitt-like' clause. Therefore, the patient does not meet the inclusion criteria for DLBCL subgroups.\",\n    [1, 2, 3],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The patient has Burkitt's lymphoma, not Follicular lymphoma grade III. This criterion is not applicable to the patient's diagnosis.\",\n    [],\n    \"not applicable\"\n  ],\n  \"4\": [\n    \"The patient has a primary cardiac lymphoma with a mass in the right atrium (sentence 4). While the stage is likely advanced (Stage IV due to extranodal involvement or Stage III depending on classification), the patient has already been diagnosed with Burkitt's lymphoma, which is excluded by criterion 2. Furthermore, there is no information regarding the IPI score or LDH levels in the note. However, since the patient is already excluded by histology, the stage/IPI assessment is secondary. Strictly evaluating this criterion: Stage is likely met (extranodal), but IPI score and LDH are missing. Given the exclusion by histology, this is effectively not met for the trial, but based strictly on missing data for IPI/LDH, it is 'not enough information' if we ignore the histology exclusion. However, since the patient is not a DLBCL patient, they cannot be 'included' here. Let's assume the question asks if they meet the *conditions* of this specific line. We lack IPI and LDH data.\",\n    [3, 4],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"Similar to criterion 4, the patient likely has Stage III/IV disease due to the cardiac mass and effusion. However, the note does not mention LDH levels or WHO performance status. Without these specific values, we cannot confirm if the patient meets the 'elevated LDH and/or WHO performance status 2-3' requirement. Additionally, the patient is excluded by histology (Burkitt's).\",\n    [3, 4],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The patient note does not explicitly state the patient is 'previously untreated' for lymphoma. However, the narrative describes the initial presentation, incidental finding, and diagnostic workup (pericardiocentesis, biopsy) without mentioning any prior chemotherapy or radiation for lymphoma. In clinical trial screening, if prior treatment is not mentioned in the history of the current disease, it is often assumed the patient is treatment-naive for that specific condition. However, strictly speaking, the note does not contain the phrase 'previously untreated'. But given the context of 'presented with symptoms... found incidentally', it implies a new diagnosis. We can infer 'included' based on the absence of prior treatment history in the PMH section which lists other conditions but no prior lymphoma treatment.\",\n    [0, 1, 2, 3],\n    \"included\"\n  ],\n  \"7\": [\n    \"The note mentions the patient has 'mild non-focal residual deficits' from a past stroke (sentence 10) and will 'comply with the trial protocol without any practical issues' (sentence 14). It does not provide a specific ECOG or WHO performance status score. However, the statement about complying without practical issues suggests the patient is functional enough (likely PS 0-2). A PS of 4 is bedridden. The patient is ambulatory enough to have had surgeries and procedures. We can infer the patient is not PS 4. Thus, PS < 4 is likely met.\",\n    [10, 14],\n    \"included\"\n  ],\n  \"8\": [\n    \"Sentence 14 explicitly states: 'The patient will provide informed consent'. This directly meets the criterion for written informed consent.\",\n    [14],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1303,
+    "prompt_eval_duration": 1101719000,
+    "total_duration": 38146986579
+  },
+  "request_id": "trec-20214__NCT01502982__inc"
+}

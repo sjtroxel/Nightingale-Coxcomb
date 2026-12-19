@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1483457,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6018178bcdfcc1ce4e38b80e2d7a3221fb5e1e0d8d0fd581a49ce56973dc0205",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 16.98327948700171,
+    "started_utc": "2026-12-19T02:30:51Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:31:07.783770035Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 515,
+    "eval_duration": 15267747000,
+    "load_duration": 1483457,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with unstable conditions impairing compliance. Sentence 14 explicitly states the patient will comply with the trial protocol without practical issues, and sentence 12 notes he is alert and cooperative. There is no evidence of instability.\",\n    [12, 14],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with significant psychiatric symptoms or history. Sentence 12 states the patient has no signs of dementia, and there is no mention of other psychiatric conditions. Assuming the absence of mention implies absence of significant symptoms.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients treated with neuroleptics. Sentence 9 lists the patient's medications as Levodopa and Trihexyphenidyl. Neither of these are neuroleptics (antipsychotics).\",\n    [9],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with lice or open wounds on the scalp. The patient note contains no information regarding the condition of the patient's scalp. However, as this is a specific physical finding that would likely be noted if present in a clinical exam context, and no such finding is reported, we assume the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with significant sensory deficits like deafness or blindness. The note mentions motor symptoms (slowness, tremors, freezing) but does not mention any sensory deficits. Assuming no mention implies no significant deficits.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with current drug abuse or alcoholism. Sentence 13 explicitly states the patient does not smoke or use any illicit drugs. There is no mention of alcoholism, and the explicit denial of illicit drugs suggests a clean history regarding substance abuse.\",\n    [13],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes pregnancy or lack of birth control. The patient is a 57-year-old male (Sentence 0). Pregnancy is biologically impossible for a male, and birth control is not applicable in this context.\",\n    [0],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 465,
+    "prompt_eval_count": 1026,
+    "prompt_eval_duration": 851766000,
+    "total_duration": 16372917967
+  },
+  "request_id": "trec-202141__NCT02692183__exc"
+}

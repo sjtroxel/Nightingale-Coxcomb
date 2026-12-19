@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1436347,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "9f258caa0f36be6afaed08845f332b704f49053a629a903aa6a53782b67b700e",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.87854342898936,
+    "started_utc": "2026-12-18T23:45:22Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:45:36.587715879Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 434,
+    "eval_duration": 12360094000,
+    "load_duration": 1436347,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a history of Upper Gastrointestinal Bleeding (UGIB) attributed to NSAID gastritis (Sentence 0, 9). The exclusion criterion specifically requires a history of 'esophageal variceal bleeding'. While the patient has esophageal varices, the documented bleeding event is explicitly linked to gastritis, not the varices. Therefore, there is no evidence of variceal bleeding.\",\n    [0, 9],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note details the diagnosis of esophageal varices and recent bleeding from gastritis, but makes no mention of the patient having undergone endoscopic variceal ligation (EVL) or endoscopic injection sclerotherapy (EIS). In clinical notes, prior major procedures like EVL are typically documented if they have occurred. The absence of this information suggests the patient has not received these treatments.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is a 60-year-old male, ruling out pregnancy. The note mentions Hep C cirrhosis and potential HCC (elevated AFP), but does not list other terminal illnesses such as heart failure, renal failure, or other terminal cancers. The patient is being worked up for HCC, but the trial targets HCC patients, so HCC itself is not an exclusion. No evidence of other terminal conditions is present.\",\n    [0, 2, 6],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has a history of HTN (Sentence 9) but no mention of atrioventricular block, heart failure, COPD, asthma, poorly controlled diabetes, or severe peripheral arterial disease. The note does not list any conditions that would contraindicate propranolol. Assuming the absence of these specific contraindications in the note implies they are not present.\",\n    [9],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 427,
+    "prompt_eval_count": 1048,
+    "prompt_eval_duration": 1304171000,
+    "total_duration": 13891869678
+  },
+  "request_id": "trec-20217__NCT01970748__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1741484,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "53bc690bc917d24b55819183c00ffb45ab28ae69765df0180967f18ff8ab4807",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 33.90397928102175,
+    "started_utc": "2026-12-18T23:05:09Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:05:42.368181183Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 967,
+    "eval_duration": 30646935000,
+    "load_duration": 1741484,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a new admission with symptoms for 10 days and a positive culture, but does not mention any prior treatment for this specific TB episode. The absence of treatment history in a note detailing the diagnosis suggests the patient has not received treatment yet.\",\n    [0, 1, 5, 6],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient is explicitly identified as a 30-year-old male in sentence 0. Pregnancy and breastfeeding are conditions applicable only to females.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any difficulty swallowing or inability to take oral medications. The patient is described as compliant with the protocol in sentence 8, implying the ability to take oral meds.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any current or past use of clofazimine or bedaquiline. The patient is being treated for drug-susceptible TB with first-line drugs, and no prior exposure to these specific second-line drugs is recorded.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note provides vital signs (heart rate, BP, etc.) but does not include an ECG result or a QTcF interval measurement. While the heart rate is elevated, this does not confirm the QTc interval. However, in the absence of a reported abnormality in a clinical note for a trial screening, and given the instruction to assume facts not mentioned are not true if medically important, we assume no prolonged QTc was found or is present.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not state the patient's weight. However, the patient is a 30-year-old male working as an engineer, and there is no mention of severe malnutrition or low weight. Without specific evidence of weight <30kg, and following the instruction to assume negative for unmentioned medically important facts, we assume the patient meets the weight requirement.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not list any current medications other than the planned trial drugs or mention HIV status (though TB is the target). There is no mention of the specific contraindicated drugs (protease inhibitors, etc.). The absence of these drugs in the history suggests the patient is not taking them.\",\n    [3, 6],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The chest X-ray in sentence 5 shows an infiltrate in the left lung with cavitation, which is consistent with pulmonary TB. There is no mention of extrapulmonary involvement (e.g., bone, CNS, lymph nodes).\",\n    [5],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention a personal or family history of long QT syndrome. The patient is described as previously healthy (sentence 2).\",\n    [2],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention any known allergies or sensitivities to TB drugs. The patient is noted to be compliant and previously healthy.\",\n    [2, 8],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"Sentence 3 explicitly states the patient does not smoke or use illicit drugs. Sentence 2 states he is previously healthy, and sentence 8 states he will comply with the protocol without practical issues, implying no interfering mental illness.\",\n    [2, 3, 8],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention a history of acute intermittent porphyria. The patient is described as previously healthy.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"Lab results in sentence 7 show normal liver enzymes (AST 13, ALT 15), normal kidney function (Creatinine 0.5, BUN 10), and normal blood counts. There is no mention of uncontrolled diabetes, blood disorders, peripheral neuritis, or chronic diarrhea. The patient is described as previously healthy.\",\n    [2, 7],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 472,
+    "prompt_eval_count": 1411,
+    "prompt_eval_duration": 952553000,
+    "total_duration": 31818785376
+  },
+  "request_id": "trec-202146__NCT04311502__exc"
+}

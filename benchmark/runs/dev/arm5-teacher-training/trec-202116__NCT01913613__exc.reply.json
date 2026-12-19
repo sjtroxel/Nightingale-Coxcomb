@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2121381,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2fd8b3c01c5a2156e07b7af5678e60164bdf190cd356ea5e9d219889b9a57b50",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 25.988232439005515,
+    "started_utc": "2026-12-19T00:35:45Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:36:11.357365256Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 844,
+    "eval_duration": 24165045000,
+    "load_duration": 2121381,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with ACC/AHA/ESC Stage D heart failure or non-ambulatory NYHA Class IV HF. The patient note mentions 'Diastolic CHF' and 'severe dyspneic symptomology preventing outpatient living', but does not explicitly state the NYHA class or ACC/AHA stage. While the severity is high, without a specific classification of Stage D or Class IV, we cannot definitively exclude based on this text alone, though the severity suggests it might be relevant. However, the note does not confirm the specific exclusion definition.\",\n    [0, 2, 5],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with a Fick Cardiac Index < 2.0 L/min/m2. The patient note mentions a recommendation for a right heart cath but states the patient refused it. Therefore, no cardiac index value is available in the note. Since this is a specific hemodynamic measurement not mentioned, we cannot confirm if the patient meets this exclusion.\",\n    [1],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients requiring inotropic infusion within the past 6 months. The patient note lists medications and conditions (sildenafil, amiodarone, home oxygen) but does not mention any use of inotropic infusions. In the absence of evidence for inotropic use, we assume the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients on the cardiac transplant waiting list. The patient note does not mention any transplant evaluation or listing. Assuming the absence of this information implies the patient is not on the list.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with an inability to perform a 6 Minute Walk Test. The note mentions 'severe dyspneic symptomology preventing outpatient living' and 'worsening shortness of breath', but does not explicitly state the patient is unable to perform the 6MWT. While likely difficult, there is no direct evidence of inability to perform the test.\",\n    [0, 2],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with known significant coronary artery disease (stenosis >70%). The patient note lists 'Mild mitral regurgitation' and other cardiac history but does not mention coronary artery disease or stenosis. Assuming no CAD is present as it is not listed.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients with a history of stroke, TIA, DVT, or pulmonary emboli within the past 6 months. The patient note lists past medical history including ASD repair, CHF, COPD, OSA, etc., but does not mention any recent stroke, TIA, DVT, or PE. Assuming no such events occurred in the past 6 months.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes patients with known severe carotid artery stenosis (>70%). The patient note does not mention carotid artery disease or stenosis. Assuming no such condition exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The criterion excludes patients with significant valve disease: a) MR >2+, b) TR ≥2+, c) AR ≥2+ or moderate AS. The patient note explicitly states 'Mild mitral regurgitation' (Sentence 6). 'Mild' corresponds to grade 1+, which is not >2+. No other valve disease (TR, AR, AS) is mentioned. Therefore, the patient does not meet the exclusion criteria for significant valve disease.\",\n    [6],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 1155,
+    "prompt_eval_duration": 1122663000,
+    "total_duration": 25599850442
+  },
+  "request_id": "trec-202116__NCT01913613__exc"
+}

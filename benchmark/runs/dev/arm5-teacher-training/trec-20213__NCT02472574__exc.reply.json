@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1345367,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6e832b7af642d9b4aa252ba721b08899f3ff683cd85c4f134cbf3c0d99491a68",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 30.43882520799525,
+    "started_utc": "2026-12-19T02:40:16Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:40:46.606082662Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 880,
+    "eval_duration": 28812795000,
+    "load_duration": 1345367,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes infratentorial hemorrhage involving the midbrain or lower brainstem. The patient note describes a hemorrhage in the right ventricle (supratentorial) caused by an AVM in the left temporal lobe. There is no mention of midbrain or brainstem involvement or third nerve palsy. Thus, the patient does not meet the exclusion condition.\",\n    [3, 5],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with irreversible impaired brain stem function (fixed dilated pupils, extensor posturing) or GCS ≤ 4. The patient note states the patient was ambulating independently without difficulty and had improving headaches, indicating preserved brain stem function and a GCS well above 4.\",\n    [6, 7],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes intraventricular hemorrhage requiring extraventricular drainage due to obstruction. While the patient has intraventricular hemorrhage (sentence 3), the note does not mention obstruction of the third or fourth ventricles or the requirement for extraventricular drainage. The patient was discharged home, suggesting no such intervention was needed.\",\n    [3, 8],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with ruptured aneurysm, AVM, vascular anomaly, or Moyamoya disease diagnosed with imaging. The patient note explicitly states that a cerebral angiogram showed abnormal vasculature consistent with an AVM (sentence 5). This directly meets the exclusion criterion.\",\n    [5],\n    \"excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes irreversible coagulopathy, known clotting disorders, or experience with anticoagulant drugs. The patient note does not mention any history of coagulopathy, clotting disorders, or use of anticoagulant medications. Assuming the absence of mention implies the absence of these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes specific lab values: Platelet count < 100,000, INR > 1.7, or elevated PT/aPTT. The patient note does not contain any laboratory results regarding platelets, INR, PT, or aPTT. However, the patient was discharged home and ambulating, which implies no severe coagulopathy was present. In the absence of explicit lab data, we assume the patient does not meet the exclusion threshold based on the lack of reported abnormalities.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes pre-menopausal females with a positive pregnancy test without surgical sterilization. The patient is a 32-year-old woman (pre-menopausal). The note does not mention a pregnancy test result or a history of sterilization. However, the note does not indicate pregnancy as a concern, and the patient was discharged. Without explicit evidence of a positive test, and given the instruction to assume facts not mentioned are not true if medically important, we assume she is not pregnant or has been sterilized.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes concurrent serious illnesses (hepatic, renal, etc.) interfering with safety. The patient note describes a specific neurological event (AVM/ICH) but does not mention any other concurrent serious systemic illnesses. The patient was ambulating and discharged, suggesting no such interfering conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The criterion excludes a historical Rankin score ≥ 2. The patient note states the patient was ambulating independently without difficulty (sentence 7) prior to the acute event (implied by the context of the injury and discharge). Independent ambulation typically corresponds to a Rankin score of 0 or 1. There is no evidence of a pre-existing disability score ≥ 2.\",\n    [7],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 415,
+    "prompt_eval_count": 1125,
+    "prompt_eval_duration": 761497000,
+    "total_duration": 29774417359
+  },
+  "request_id": "trec-20213__NCT02472574__exc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 75 yo M w/ metastatic papillary thyroid cancer s/p XRT 19 sessions who presented with 2 days of worsening dysphagia for solids, poor oral intake, weight loss 20 pounds over last several weeks and some lethargy.\n1. Papillary thyroid cancer dx w/ right neck mass\n--s/p neck mass resection; unable to perform thyroidectomy\n--high bleed risk, proximity to trachea and recurrent laryngeal nerve and large tumor size\n--s/p XRT to neck \n--s/p RAI ablation\n--Metastatic to lymph nodes and adrenal glands\n* s/p hernia repair\n* s/p tonsillectomy\n2. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Efficacy and Safety of Vandetanib (ZD6474) in Patients With Metastatic Papillary or Follicular Thyroid Cancer\nTarget diseases: Thyroid Neoplasms\nInterventions: Vandetanib, Placebo\nSummary: This is a parallel group, randomized, double blind, placebo controlled, multicentre study designed to assess whether vandetanib (ZD6474) confers an improvement in PFS as compared to placebo in subject with locally advanced or metastatic papillary or follicular thyroid carcinoma failing or unsuitable for radioiodine therapy. The trial should be of a sufficient size so that if vandetanib (ZD6474) is truly active there is a high probability that it will demonstrate an effect sufficiently promising to warrant a follow-up assessment.~Subjects will be seen weekly for the first 2 weeks, then again at Week 4, Week 8, and Week 12 after randomization, and every 12 weeks thereafter. Upon disease progression, all subjects (both active and placebo) will be unblinded and given the option to discontinue blinded study treatment and enter follow up and survival, or begin open label vandetanib (ZD6474) 300 mg treatment. All subjects will be followed to collect survival data until ≥50% of subjects have died. Subjects who are taking vandetanib (ZD6474) at the time of study closure and wish to remain on therapy will be allowed to continue for as long as the Investigator feels that they are obtaining clinical benefit, or until they are given another anti-cancer therapy. The safety data from all subjects will be assessed on an ongoing basis, including discontinuation and follow up.~Radiologic evaluation using RECIST criteria will be performed every 12 weeks (± 2 weeks). All medical images will be centralized assessed at the site and centrally reviewed. Subjects will be evaluated until progression, and will then be followed up for survival, regardless of whether they continue randomized treatment, unless they withdraw consent. Post progression open-label vandetanib (ZD6474) will be offered at the investigators discretion.~All subjects must submit a suitable archived tumor sample prior to randomization. In the event that a suitable archived sample is not available within 2 weeks prior to randomization, a fresh tumor sample must be obtained in its place prior to randomization. If a subject undergoes the fresh tumor biopsy procedure, this specimen will satisfy the first optional tumor biopsy submission should they consent to the exploratory part of the study.\nInclusion criteria:\n 0. Previously confirmed histological diagnosis of locally advanced or metastatic papillary or follicular thyroid carcinoma, without anaplastic component. Tumor sample available for centralized exploratory analysis.\n1. Presence of one or more measurable lesions at least 1 cm in the longest diameter by spiral CT scan or 2 cm with conventional techniques.\n2. Progressive disease following RAI131 or patient unsuitable for RAI131 after surgery.\n3. Serum TSH<0.5mU/L.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "5724c0580a7528a491b2b8aec0dd25bae5b982edbd3c7be3f1bae750546205df",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT00537095",
+  "patient_id": "trec-202111",
+  "request_id": "trec-202111__NCT00537095__inc"
+}

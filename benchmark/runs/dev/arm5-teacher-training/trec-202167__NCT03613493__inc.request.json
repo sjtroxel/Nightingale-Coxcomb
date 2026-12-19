@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A Pap smear in a 54-year-old woman revealed abnormal cervical squamous intraepithelial/glandular lesion.\n1. She tested positive for HPV 16.\n2. She is sexually active with her husband and has 4 children.\n3. She is menopausal and uses no contraception.\n4. She smokes and drinks alcohol frequently.\n5. She is otherwise healthy.\n6. She was offered conization.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Acceptability of Human Papillomavirus (HPV) Self-sampling Tools for Cervical Cancer Prevention\nTarget diseases: Cervical Cancer\nInterventions: HPV self-sampling kit, Culturally-targeted Fear Appeal Message, Fear Appeal Message, Interview\nSummary: The proposed study aims to increase HPV screening behaviors in Jamaican women by examining the acceptability of HPV Deoxyribonucleic Acid (DNA) self-sampling tools, and to determine the most culturally appropriate and effective message design for promoting such a tool in this context.\nInclusion criteria:\n 0. Jamaican women, aged 30 to 65.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "afec07f8eb73d36c8bac56f29df2571c572f990389656ea9aaa2d765c9ba37fd",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT03613493",
+  "patient_id": "trec-202167",
+  "request_id": "trec-202167__NCT03613493__inc"
+}

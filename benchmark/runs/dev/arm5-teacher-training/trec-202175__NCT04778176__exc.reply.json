@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 973831,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "33364f7fa2ec7f5dff8f96b411ca681dc2bf03c7b5d1927cadc23ad323507483",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 53.198101715999655,
+    "started_utc": "2026-12-19T02:38:52Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:39:45.072268854Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1529,
+    "eval_duration": 51375538000,
+    "load_duration": 973831,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient was diagnosed with Parkinson's disease and is Hoehn-Yahr Stage I. There is no mention of atypical features or secondary causes (e.g., drug-induced, vascular). Since atypical or secondary PD is a specific diagnosis not mentioned, and the note describes a standard presentation, we assume the patient does not have this condition.\",\n    [0, 2],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient is described as having mild disease (Hoehn-Yahr Stage I) with symptoms of slowness and tremors. There is no mention of severe dyskinesia. Given the mild stage and lack of reported dyskinesia, the patient does not meet this exclusion criterion.\",\n    [1, 2, 7],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes motor symptoms (slowness, tremors, freezing, micrographia) but does not mention dysphagia (difficulty swallowing) or sialorrhea (drooling). As these are significant clinical findings that would likely be documented if present, their absence suggests the patient does not have clinically significant dysphagia or sialorrhea.\",\n    [1, 7, 8, 9],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient is offered Levodopa and Trihexyphenidyl, but there is no mention of using extended-release levodopa formulations. The note does not specify the formulation, but without evidence of extended-release use, we assume the patient has not used it within the last 28 days.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has a history of hypertension and hypercholesterolemia, which are common and often manageable. The note states the patient is alert, cooperative, and will comply with the protocol. There is no mention of other significant medical, surgical, or psychiatric conditions that would make the patient unsuitable. The existing conditions do not appear to preclude study entry based on the provided text.\",\n    [3, 11, 13],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention orthostatic hypotension. While the patient has hypertension, this does not equate to orthostatic hypotension. Without specific mention of this condition, we assume it is not present.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note states the patient is alert, cooperative, and has no signs of dementia. There is no mention of suicidal ideation or suicide attempts. In the absence of such critical psychiatric history, we assume the patient does not meet this exclusion criterion.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note explicitly states the patient does not have any signs of dementia and is alert and cooperative. There is no mention of psychosis or hallucinations. We assume the patient has no history of these conditions in the past six months.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient's past medical history lists hypertension and hypercholesterolemia. There is no mention of any malignancy in the past 5 years. We assume the patient has no history of malignancy.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention a diagnosis of malignant melanoma or any suspicious skin lesions. We assume the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient is described as alert and cooperative, and the note states they will comply with the trial protocol. There is no indication of an inability to give blood. We assume the patient can provide blood samples.\",\n    [11, 13],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention any history of allergic reactions to plastics. We assume the patient does not have this history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient is offered standard oral Levodopa and Trihexyphenidyl. There is no mention of LD infusion therapy (Duodopa) or continuous apomorphine infusion. We assume the patient has not received these treatments.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention participation in any other clinical trials. We assume the patient has not participated in another trial within the last 30 days.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note does not contain any information regarding the patient's dental status or the presence of wisdom teeth. This is a specific physical exam finding not covered in the general history. However, since the note does not mention it, and it is a specific exclusion, we must consider if it's 'not enough information'. But per instructions, if a medically important fact is not mentioned, we can assume it is not true. However, dental status is often not in a general neurology note. Let's re-evaluate: Is it possible a good note misses this? Yes, unless a dental exam was done. But the instruction says 'Try to use as less not enough information as possible because if the note does not mention a medically important fact, you can assume that the fact is not true'. Wisdom teeth are not a 'medically important fact' in the context of a Parkinson's note unless relevant. I will assume not excluded based on the lack of mention.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient is described as alert, cooperative, and able to provide informed consent and comply with the protocol. There is no mention of inability to communicate or significant illness compromising safety. The patient appears appropriate for the study.\",\n    [11, 13],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient is offered Levodopa and Trihexyphenidyl. There is no mention of taking non-selective MAO inhibitors. We assume the patient is not taking these medications.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The patient is being offered Levodopa and Trihexyphenidyl, implying no known hypersensitivity to these ingredients. There is no mention of allergies to the specific excipients listed. We assume the patient does not have these hypersensitivities.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient note does not mention a diagnosis of narrow-angle glaucoma. We assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 415,
+    "prompt_eval_count": 1385,
+    "prompt_eval_duration": 975252000,
+    "total_duration": 52619595597
+  },
+  "request_id": "trec-202175__NCT04778176__exc"
+}

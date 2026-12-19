@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2090821,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "871caf859d51218098e8ad6aedf058c07eb8cd4126c87b42ca8174a60e91414b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 24.231911498005502,
+    "started_utc": "2026-12-19T02:19:51Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:20:15.538012942Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 756,
+    "eval_duration": 22674612000,
+    "load_duration": 2090821,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is 74 years old (Sentence 0). The criterion requires age between 18-75. Since 74 is within this range, the patient meets the criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires a 'first-ever acute ischemic stroke'. The patient note indicates a history of a prior CVA/stroke 10-15 years ago (Sentences 0, 3, 9). Additionally, the current presentation describes carotid stenosis and dizziness, but does not explicitly document a new acute ischemic stroke event. The history of a prior stroke disqualifies the patient from having a 'first-ever' stroke.\",\n    [0, 3, 9],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires stroke onset between 2-10 days. The patient note mentions a prior stroke 10-15 years ago (Sentences 0, 3) and current symptoms of dizziness and carotid stenosis, but there is no mention of a new acute stroke event or its onset time. Without evidence of an acute stroke, the onset time cannot be determined to be within the 2-10 day window.\",\n    [0, 3],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires a stable medical condition. The patient has multiple chronic conditions (CAD, DMII, HTN, PVD) but the note describes them as managed (e.g., 'no residual deficits', 'EF 60%'). There is no mention of acute instability or decompensation. The patient is being evaluated for PVD and carotid stenosis, which are chronic issues. Based on the absence of acute instability indicators, the patient is assumed to be stable.\",\n    [0, 5, 9],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion requires the patient to be alert. The note states the patient has 'no sensory or motor defects' (Sentence 2), can 'recall' past events (Sentence 3), and 'reports' symptoms (Sentence 1). Furthermore, the patient is able to provide informed consent (Sentence 10). These actions imply the patient is alert and conscious.\",\n    [1, 2, 3, 10],\n    \"included\"\n  ],\n  \"5\": [\n    \"The criterion requires the ability to follow commands. The patient is described as having 'no sensory or motor defects' (Sentence 2) and is able to provide informed consent and comply with the protocol (Sentence 10). The ability to consent and report symptoms implies the capacity to follow commands.\",\n    [2, 10],\n    \"included\"\n  ],\n  \"6\": [\n    \"The criterion requires a Modified Rankin Scale (mRS) ≤ 4. The note states the patient has 'no residual deficits' from the prior stroke (Sentences 0, 3) and 'no sensory or motor defects' currently (Sentence 2). An mRS of 0 indicates no symptoms, and 1-4 indicate varying degrees of disability but not severe bedridden states. Since the patient has no deficits, their mRS is likely 0, which is ≤ 4.\",\n    [0, 2, 3],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 456,
+    "prompt_eval_count": 1077,
+    "prompt_eval_duration": 711411000,
+    "total_duration": 23698081893
+  },
+  "request_id": "trec-20215__NCT04578080__inc"
+}

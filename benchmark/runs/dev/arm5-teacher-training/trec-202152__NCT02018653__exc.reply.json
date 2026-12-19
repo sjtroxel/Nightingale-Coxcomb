@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1025491,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b07b73330a3ec409798a5cfafbc663caba173d85f7ea50ca1452c8d968962482",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 31.44335979700554,
+    "started_utc": "2026-12-19T00:41:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:41:32.730631173Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 936,
+    "eval_duration": 29619233000,
+    "load_duration": 1025491,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states 'the patient has no fever' (Sentence 4), ruling out fever. The patient has 'abdominal pain' (Sentence 2), but the note does not describe it as 'severe' (the complaint is dizziness and diarrhea, pain is a secondary symptom). Fecal occult blood is 'Negative' (Sentence 9), ruling out overt blood/melena. There is no mention of peritonitis or bowel perforation. There is no mention of stem cell transplant. Based on the absence of direct evidence for severe pain, blood, or perforation, and the explicit denial of fever, the patient does not meet the exclusion criteria.\",\n    [4, 9, 2],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient's diarrhea is caused by V. cholerae (Sentence 8), which is an infectious etiology. There is no mention of Crohn's disease, ulcerative colitis, Celiac disease, or other listed malabsorption syndromes. The clinical presentation (travel to Sudan, watery diarrhea) is consistent with cholera, not the chronic conditions listed in this criterion.\",\n    [8, 1],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note contains no history of stem cell transplantation (autologous or allogenic). The patient is a 34-year-old male with an acute infectious illness, and no prior transplant history is mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"There is no mention in the patient note of the patient receiving or having received immunotherapy, including ipilimumab. The patient's history is limited to a recent trip and acute illness.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention participation in any other clinical trials. Sentence 10 states the patient will comply with 'the trial protocol', implying this is the primary or only trial context.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any known allergies to the components of the CASAD formulation. No allergy history is provided.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not list any current medications, so it is impossible to determine if a 2-hour window is required. However, the note does not state that the patient is on a medication schedule that would conflict. Given the instruction to assume facts not mentioned are not true if they are medically important, and no conflicting meds are listed, we assume no conflict exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"Sentence 10 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly contradicts the exclusion criterion of being unable to comply.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention the patient taking any clay products. There is no evidence of this behavior.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention any radiological studies or findings such as megacolon, intraperitoneal free air, pneumatosis intestinalis, or fecal impaction. The diagnosis is cholera based on microscopy, and no imaging results are provided to suggest these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"Sentence 10 states the patient 'will provide informed consent', implying no significant neurological or psychiatric disorders impeding this process. The patient is alert enough to complain and consent.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient is identified as a '34 year old man' (Sentence 0). Men cannot be pregnant.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"12\": [\n    \"The patient is 34 years old (Sentence 0), which is greater than 18 years of age.\",\n    [0],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 414,
+    "prompt_eval_count": 1247,
+    "prompt_eval_duration": 1083500000,
+    "total_duration": 30959507766
+  },
+  "request_id": "trec-202152__NCT02018653__exc"
+}

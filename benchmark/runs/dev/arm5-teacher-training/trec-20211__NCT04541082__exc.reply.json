@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1026140,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1f58cfbee07e945d3f673940aa305f4b9e4667a884a8e72a80a885cffd0d1dd4",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 25.70483968599001,
+    "started_utc": "2026-12-19T01:50:36Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:51:01.841221533Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 694,
+    "eval_duration": 23441023000,
+    "load_duration": 1026140,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention HIV status or antiretroviral therapy. Since HIV status is a critical medical fact that would be documented if positive, and it is absent, we assume the patient is not HIV-positive on combination antiretroviral therapy.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note lists hypertension and chronic pain but does not mention any active cardiac disease (e.g., heart failure, recent MI, unstable angina). In the absence of such documentation, we assume the patient does not have active cardiac disease.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes a history of anaplastic astrocytoma and neurological symptoms (weakness, urinary retention) but does not mention any history of ischemic or hemorrhagic stroke. Assuming no stroke occurred in the last 3 months as it is not documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note details neurological deficits (weakness, numbness, urinary retention) but does not mention a history of epilepsy, seizures, or the use of seizure medications. Without evidence of seizures in the last 28 days or refractory epilepsy, the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note mentions urinary retention and lower extremity weakness but does not describe any impairment of gastrointestinal function (e.g., malabsorption, severe nausea/vomiting, bowel obstruction). We assume GI function is not impaired.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note lists treatments including radiation, temozolomide, CPT-11, and Avastin, but does not mention the use of hematopoietic colony-stimulating growth factors (CSFs). We assume the patient has not received CSFs within the last 2 weeks.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not list any current medications, specifically warfarin or Coumadin-derivatives. In the absence of this information, we assume the patient is not using these anticoagulants.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not list any concurrent medications that are strong inhibitors or inducers of CYP3A4, 2D6, 1A2, 2C9, or 2C19. Without evidence of such drug use, we assume the patient is not excluded based on this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient is identified as a 45-year-old man (Sentence 0). The criterion regarding 'women of childbearing potential' is not applicable to a male patient. The second part of the criterion requires men to agree to use contraception; Sentence 7 states the patient will comply with the trial protocol without practical issues, implying agreement to necessary conditions including contraception.\",\n    [0, 7],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 380,
+    "prompt_eval_count": 1318,
+    "prompt_eval_duration": 1217092000,
+    "total_duration": 25097420214
+  },
+  "request_id": "trec-20211__NCT04541082__exc"
+}

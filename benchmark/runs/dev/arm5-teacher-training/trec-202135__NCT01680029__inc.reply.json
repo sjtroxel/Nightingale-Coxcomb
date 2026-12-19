@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1576586,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "72ef0193faa2cb47f8a9ef6dd827af692c9237b64342260e199b1198e6af53b7",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 44.0654386979877,
+    "started_utc": "2026-12-18T22:55:35Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:56:18.855583498Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1195,
+    "eval_duration": 39823608000,
+    "load_duration": 1576586,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 12 that the patient will provide informed consent and comply with the protocol.\",\n    [12],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is described as a 15-year-old girl in sentence 0. The criterion requires the patient to be between 18 and 65 years old. Since 15 is less than 18, the patient does not meet the age requirement.\",\n    [0],\n    \"not included\"\n  ],\n  \"2\": [\n    \"Sentence 5 states the patient is diagnosed with migraine headache. While the specific IHS classification (ICHD-II) is not explicitly named, the diagnosis of migraine is confirmed. However, given the patient is 15, the diagnosis might be pediatric migraine, but the core condition 'migraine' is present. Without explicit exclusion of the specific classification, we assume the diagnosis aligns with the general requirement, though the age issue is the primary disqualifier.\",\n    [5],\n    \"included\"\n  ],\n  \"3\": [\n    \"Sentence 1 states attacks come '2 times or more per week'. This equates to at least 8 attacks per month (2 * 4). The criterion requires 2 to 6 episodes per month. The patient's frequency exceeds the maximum limit of 6.\",\n    [1],\n    \"not included\"\n  ],\n  \"4\": [\n    \"Sentence 2 describes the pain as 'severe in intensity'. Sentence 1 indicates high frequency. While the note confirms severe pain, it does not explicitly state the percentage of episodes that are moderate or severe, nor does it mention a prospective baseline period. However, given the description of 'severe' pain causing trouble in routine activity, it is highly likely the majority are moderate/severe. But without the specific '50%' confirmation or baseline data, we rely on the explicit 'severe' descriptor. Assuming the 'severe' description applies to the typical attack, this is likely met, but the lack of '50%' quantification makes it slightly ambiguous. However, 'severe' implies >50% if it's the standard description. Let's assume included based on 'severe' descriptor.\",\n    [2],\n    \"included\"\n  ],\n  \"5\": [\n    \"The note mentions attacks occur '2 times or more per week' and last 'around a day or a half' (24-36 hours). If attacks are 2+ times a week, the gap between them is likely less than 48 hours (e.g., if 2 attacks in 3 days, gap is <48h). The criterion requires at least 48 hours of freedom between attacks. With high frequency (2+/week) and long duration (24-36h), it is mathematically impossible to have 48 hours of freedom between every attack.\",\n    [1],\n    \"not included\"\n  ],\n  \"6\": [\n    \"Sentence 1 states each episode lasts 'around a day or a half' (24 to 36 hours). The criterion requires the majority of untreated attacks to last 8 hours or more. 24-36 hours is greater than 8 hours.\",\n    [1],\n    \"included\"\n  ],\n  \"7\": [\n    \"The patient is 15 years old (sentence 0). The criterion requires onset before age 50. Since the patient is currently 15 and has a history of recurrent headaches, the onset must have been before age 50.\",\n    [0],\n    \"included\"\n  ],\n  \"8\": [\n    \"The note mentions a 'history of recurrent bilateral headache' but does not specify the duration of this history (e.g., how many years). There is no direct evidence that the history is more than one year.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"Sentence 5 states the patient is 'under treatment'. However, the note does not specify the type, frequency, or dose of the medication, nor does it state the patient's ability or willingness to maintain the current regimen without changes. While sentence 12 mentions compliance with the trial protocol, it does not explicitly address the specific constraint of maintaining the *current* preventive medication regimen unchanged.\",\n    [5, 12],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"The patient is a high-school student (sentence 6) and a 'book worm' interested in writing (sentence 8), suggesting literacy and cognitive ability. However, there is no explicit statement confirming the patient is 'able and willing to complete the electronic diary'. While likely, it is not explicitly documented.\",\n    [6, 8],\n    \"not enough information\"\n  ],\n  \"11\": [\n    \"The note describes the patient's history and general status but does not state that the patient is currently experiencing an acute migraine attack at the time of the note or treatment. The note describes the history of attacks, not the current state.\",\n    [],\n    \"not enough information\"\n  ],\n  \"12\": [\n    \"The note does not provide information about the timing of the current or potential treatment relative to the onset of a migraine attack. There is no mention of 'within 5 hours of onset'.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 448,
+    "prompt_eval_count": 1102,
+    "prompt_eval_duration": 1161305000,
+    "total_duration": 41420319573
+  },
+  "request_id": "trec-202135__NCT01680029__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1476706,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "09243a60fb56af640e005995304c844eabeff2d02464258f05ba5802c3702d9e",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 19.147662761999527,
+    "started_utc": "2026-12-18T23:42:53Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:43:12.639433804Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 417,
+    "eval_duration": 17755968000,
+    "load_duration": 1476706,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is on Levodopa and that the medications help with shaking and slow movement (Sentence 9 and 10), indicating a positive response to L-DOPA.\",\n    [9, 10],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note describes symptoms like freezing, difficulty initiating movements, and slowness, but does not explicitly state the Hoehn & Yahr stage. While the symptoms suggest a moderate stage, the specific staging score is missing, and we cannot definitively infer the exact stage without the clinical assessment.\",\n    [1, 6, 7, 11],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient note mentions difficulty initiating movements and stiffness despite medication (Sentence 11), which suggests motor fluctuations or 'off' periods, but it does not explicitly use the term 'motor fluctuations' or describe the specific pattern of wearing off or dyskinesia required to confirm this criterion.\",\n    [11],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient note confirms the patient is on Levodopa (Sentence 9), but does not specify the daily dosage in milligrams. Without the specific dosage amount, we cannot verify if it meets the threshold of at least 300 mg.\",\n    [9],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient is identified as a male (Sentence 0, 1, 3, 5, 12). The criterion requires females to be of non-childbearing potential and includes male subjects. Since the patient is male, the female-specific restriction does not apply, and he meets the inclusion for male subjects.\",\n    [0, 1, 3, 5, 12],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 474,
+    "prompt_eval_count": 973,
+    "prompt_eval_duration": 605510000,
+    "total_duration": 18585595796
+  },
+  "request_id": "trec-202141__NCT02373072__inc"
+}

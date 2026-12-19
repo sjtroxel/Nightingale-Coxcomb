@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1197159,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "21f18a0c684170c407221ced1add7bb7e30eb8f9817408441f3a09fdc97e4d6b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 22.69514101499226,
+    "started_utc": "2026-12-18T23:46:49Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:47:03.919675634Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 490,
+    "eval_duration": 13752904000,
+    "load_duration": 1197159,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient was diagnosed with Parkinson's disease a year ago (Sentence 0) and describes classic symptoms like tremors and slowness (Sentences 1, 6, 11). While the note does not explicitly use the word 'idiopathic', in clinical trial contexts, a diagnosis of Parkinson's disease without mention of secondary causes (like drug-induced or vascular) is typically treated as idiopathic. There is no evidence of secondary causes.\",\n    [0, 1, 6, 11],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires a stable condition for the last 6 months. The note mentions the patient was diagnosed a year ago (Sentence 0) and is currently on medication (Sentence 9) with some residual symptoms (Sentence 11). However, the note does not explicitly state whether the patient's condition has been stable for the specific 6-month period required, nor does it mention any recent fluctuations or changes in medication dosage that would indicate instability. While the patient is on a regimen, 'stability' is a specific clinical judgment not explicitly documented in the text.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires a Hoehn and Yahr stage of 2-3. The patient note describes symptoms such as freezing (Sentence 7), difficulty initiating movements, and stiffness (Sentence 11), which are consistent with moderate Parkinson's disease. However, the specific Hoehn and Yahr staging score is not mentioned in the text. Without the explicit staging or a detailed functional assessment mapping to the scale, we cannot definitively confirm the stage is 2 or 3.\",\n    [7, 11],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires patients to be referred to Deep Brain Stimulation (DBS). The note mentions the patient has Parkinson's disease and is on medication, but there is no mention of a referral to DBS, a consultation with a neurosurgeon, or any discussion regarding DBS candidacy. The absence of this specific referral information in the note suggests the patient has not been referred yet.\",\n    [],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 887,
+    "prompt_eval_duration": 599669000,
+    "total_duration": 14654597818
+  },
+  "request_id": "trec-202141__NCT01446549__inc"
+}

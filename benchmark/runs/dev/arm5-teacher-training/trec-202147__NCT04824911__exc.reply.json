@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1104910,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2d9b5e9d62a98cb9697810308f49453ae89b4863639d8de9d7e8f7b05222e948",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 45.38130049800384,
+    "started_utc": "2026-12-18T22:19:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:19:46.878957015Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1335,
+    "eval_duration": 43235462000,
+    "load_duration": 1104910,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 62 years old (Sentence 0), which is greater than 20 years. The criterion excludes patients under 20.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"This criterion relies on the treating physician's judgment. The note states the patient will comply with the protocol (Sentence 13) and does not mention any physician judgment excluding the patient. Assuming no exclusion based on physician judgment as no evidence suggests otherwise.\",\n    [13],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient received intravenous t-PA (Sentence 10), which is a form of thrombolysis. The criterion excludes candidates for thrombolysis. Since the patient actually received it, they were a candidate.\",\n    [10],\n    \"excluded\"\n  ],\n  \"3\": [\n    \"The patient received intravenous t-PA (Sentence 10) for the current index event. The criterion excludes receipt of thrombolysis within 1 week prior to the index event. Since the t-PA was administered for the index event itself (implied by the acute presentation and treatment), this falls within the exclusion window.\",\n    [10],\n    \"excluded\"\n  ],\n  \"4\": [\n    \"The note mentions a CT angiogram (Sentence 9) and MRI (Sentence 12) but does not mention an MRA or report stenosis percentages. There is no evidence of >50% stenosis. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient denies palpitations (Sentence 1) and has no history of atrial fibrillation, MI, or heart failure mentioned. The note lists hypertension, hyperlipidemia, and hypothyroidism (Sentence 2). No evidence of high-risk cardioembolic source.\",\n    [1, 2],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient has an acute infarct (Sentence 12) consistent with stroke. No mention of vasculitis, shock, or antiphospholipid antibody syndrome. Assuming standard ischemic stroke etiology without these specific exclusions.\",\n    [12],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"No mention of gastrointestinal bleed or major surgery in the patient's history or recent past. Assuming no such events occurred.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The CT angiogram reported no acute intracranial findings (Sentence 9) and MRI showed an infarct (Sentence 12), not hemorrhage. No history of nontraumatic intracranial hemorrhage mentioned.\",\n    [9, 12],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"No mention of deep venous thrombosis, pulmonary embolism, or hypercoagulable state. No indication for anticoagulation is stated.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The stroke appears spontaneous (presented with weakness, etc.), not induced by angiography or surgery. No evidence of procedure-induced event.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient has hypertension, hyperlipidemia, and hypothyroidism (Sentence 2), which are common comorbidities. No mention of severe non-cardiovascular comorbidity with life expectancy <3 months.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient is currently using Atorvastatin (Sentence 5). There is no mention of contraindications to clopidogrel, aspirin, atorvastatin, or rosuvastatin. Assuming no contraindications exist.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"No mention of known allergies to the study drugs (clopidogrel, aspirin, atorvastatin, rosuvastatin). Assuming no allergies.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"No laboratory values for serum creatinine, INR, or ALT are provided in the note. However, the patient is admitted and stable (Sentence 6, 11). Without specific lab data, we cannot confirm insufficiency. Assuming normal function as no abnormality is reported.\",\n    [6, 11],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"No mention of hemostatic disorder or systemic bleeding in the past 3 months. Assuming no such history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"No platelet or leukocyte counts are provided. Assuming normal counts as no thrombocytopenia or leukopenia is mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"No history of drug-induced hematologic or hepatic abnormalities is mentioned. Assuming no such history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient is on Levothyroxine, Atorvastatin, and HTCZ (Sentence 5). No mention of dipyridamole, ticagrelor, ticlopidine, or NSAIDs. Assuming no anticipated requirement for long-term non-study antiplatelets.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"The patient is currently on Atorvastatin (Sentence 5), indicating prior statin treatment. The criterion excludes patients with LDL <70mg/dl *without* prior statin treatment. Since the patient has prior treatment, this exclusion does not apply regardless of the LDL level (which is not provided).\",\n    [5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1569,
+    "prompt_eval_duration": 1396019000,
+    "total_duration": 44886178568
+  },
+  "request_id": "trec-202147__NCT04824911__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1207509,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0282f638702573eed239612d7c5e909d2efa3772061eca85f0231dcb20ed3928",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 31.412379631015938,
+    "started_utc": "2026-12-18T21:37:11Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:37:42.893364558Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 648,
+    "eval_duration": 29396351000,
+    "load_duration": 1207509,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient's diagnosis is systemic mastocytosis, not facial nerve paralysis. The criterion requires the patient to have facial nerve paralysis caused by a non-idiopathic reason. Since the patient does not have facial nerve paralysis, the premise of the criterion is not met.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient has systemic mastocytosis, not facial nerve paralysis. The criterion lists otologic diseases and history of facial nerve palsy as exclusions. There is no mention of otitis media, temporal bone fracture, previous facial nerve palsy, otologic surgery, or Ramsay Hunt syndrome in the note. Given the patient's primary condition is mastocytosis, these specific otologic exclusions are not applicable to her current presentation.\",\n    [],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The patient has systemic mastocytosis, which is a systemic disease. The criterion excludes patients with systemic diseases that contraindicate high-dose steroid therapy. The patient is currently on a steroid taper and received IV steroids for her flare, indicating she can tolerate steroids. However, the note does not explicitly rule out tuberculosis, head and neck cancer, other neurological disorders, recent ototoxic medication use, or liver/renal dysfunction. While the patient is 'otherwise healthy' (Sentence 0), the absence of explicit negative findings for these specific conditions means we cannot definitively rule them out based solely on the text, though the 'otherwise healthy' descriptor suggests they are likely absent. However, the criterion also includes 'other illnesses that would contraindicate the use of high-dose steroid therapy'. The patient has a history of systemic mastocytosis, but she is currently being treated with steroids, suggesting it is not a contraindication. Without explicit mention of the other listed conditions (TB, cancer, etc.), and relying on the 'otherwise healthy' statement to infer their absence, the patient is likely not excluded, but strict adherence to 'not enough information' might be safer if 'otherwise healthy' is not deemed sufficient for all listed items. However, standard clinical trial logic assumes 'otherwise healthy' negates unlisted comorbidities. Thus, she is not excluded.\",\n    [0, 1, 2, 7],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient is a 22-year-old female. The note does not mention pregnancy. In clinical trial screening, if pregnancy is not mentioned in a female patient of reproductive age, it is often considered 'not enough information' unless a negative pregnancy test is explicitly documented. However, the instruction says to assume facts not mentioned are not true if they are medically important and a good note would miss them. A pregnancy test is standard for women of childbearing age in trials involving steroids. Since it is not mentioned, we cannot assume she is not pregnant. Therefore, there is not enough information to confirm she is not pregnant.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 1209,
+    "prompt_eval_duration": 992518000,
+    "total_duration": 30781401208
+  },
+  "request_id": "trec-202110__NCT03508440__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1442027,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d2a8f1f2e46943545890fa7fe16b031741774c43ac817207c46957b076ed4b70",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 36.635309014993254,
+    "started_utc": "2026-12-19T00:11:07Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:11:44.162698605Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1128,
+    "eval_duration": 34102013000,
+    "load_duration": 1442027,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 74-year-old male (Sentence 0). This meets the age requirement of being 18 years or older.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note describes a history of stroke 10-15 years ago with no residual deficits (Sentences 0, 3, 9) and current symptoms of occasional dizziness and headache (Sentence 1). There is no mention of a 'new' focal disabling neurologic deficit consistent with acute cerebral ischemia. The trial targets acute ischemic stroke, but the patient's presentation is chronic/stable with no acute deficit described.\",\n    [0, 1, 3, 9],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The patient note does not contain an NIHSS score. While the patient has no sensory or motor defects (Sentence 2), the specific NIHSS score required (≥ 6) is not documented. However, given the absence of a new focal deficit (Criterion 1), an NIHSS ≥ 6 is highly unlikely, but strictly speaking, the specific score is missing. Since the patient does not meet the premise of having an acute stroke with a deficit, this criterion is effectively not met, but technically the score is not provided.\",\n    [2],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient note states the patient had a prior CVA with 'no residual deficits' (Sentences 0, 3). This implies a pre-stroke mRS score of 0 or 1, which is ≤ 2. However, this criterion applies to the 'pre-stroke' status relative to the *acute* event being treated. Since the patient does not have an acute event, the 'pre-stroke' status for a new event is undefined. Nevertheless, based on the history of no residual deficits from the old stroke, the baseline functional status is good.\",\n    [0, 3, 9],\n    \"included\"\n  ],\n  \"4\": [\n    \"The patient note mentions angiography revealed stenosis (80% R ICA, 90% L ICA) (Sentence 7) and patent ACA/MCA (Sentence 8). It does not mention an occlusion (eTICI 0-1) of the intracranial ICA, MCA, basilar, or vertebral artery. The patient has stenosis, not the acute occlusion required for thrombectomy.\",\n    [6, 7, 8],\n    \"not included\"\n  ],\n  \"5\": [\n    \"This is a header for imaging criteria, not a specific inclusion criterion itself. It is not applicable as a standalone condition.\",\n    [],\n    \"not applicable\"\n  ],\n  \"6\": [\n    \"This is a sub-header for anterior circulation strokes. Not a standalone criterion.\",\n    [],\n    \"not applicable\"\n  ],\n  \"7\": [\n    \"The patient note does not contain results of a Non-Contrast CT (NCCT) or ASPECTS score. The patient is not presenting with an acute stroke, so these imaging criteria are not applicable to the current clinical picture, but strictly, the data is missing.\",\n    [],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The patient note does not contain CT perfusion data, core infarct volume, or mismatch ratios. These are specific to acute stroke imaging which is not present in the note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient note does not contain CT perfusion data without automated volume calculation or specific CBV/MTT mismatch details.\",\n    [],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"The patient note does not contain Brain MRI results, specifically DWI sequences or ASPECTS scores for diffusion-weighted imaging.\",\n    [],\n    \"not enough information\"\n  ],\n  \"11\": [\n    \"The patient note does not contain posterior circulation specific imaging (pc-ASPECTS). The patient's pathology is described as carotid stenosis (anterior circulation territory), but no acute posterior stroke imaging is mentioned.\",\n    [],\n    \"not enough information\"\n  ],\n  \"12\": [\n    \"The patient note does not mention IV-tPA administration, time of stroke onset, or indication for IV-tPA. The patient is not presenting with an acute stroke, so this criterion is not met.\",\n    [],\n    \"not included\"\n  ],\n  \"13\": [\n    \"The patient note does not mention arterial puncture time, symptom onset time, or thrombectomy procedure timing. The patient is not undergoing an acute procedure.\",\n    [],\n    \"not included\"\n  ],\n  \"14\": [\n    \"Sentence 10 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly meets the criterion.\",\n    [10],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 1460,
+    "prompt_eval_duration": 1816467000,
+    "total_duration": 36157604675
+  },
+  "request_id": "trec-20215__NCT04072367__inc"
+}

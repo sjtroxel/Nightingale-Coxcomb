@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 46-year-old man presents with dizziness and frequent headaches.\n1. He has a family history of CAD, but no other cardiovascular risk factors such as smoking, high blood pressure, and diabetes mellitus and is physically active.\n2. The patient's LDL-C and HDL-C levels were 545 and 53 mg/dL, respectively.\n3. His fasting glucose and triglyceride levels (85 and 158 mg/dL, resp.)\n4. were within normal limits.\n5. The patient reported no use of lipid-lowering medications.\n6. Neck auscultation revealed a systolic murmur 3+/6+ in the neck, radiating to the skull.\n7. Ultrasonography of the carotid arteries, revealed severe stenosis in the left internal carotid artery (LICA),  as well as moderate stenosis in the right internal carotid artery (RICA) estimated between 40% and 50%.\n8. For the LICA, the peak-systolic (PSV) and end-diastolic velocity (EDV) cutoff values were 208.5 cm/s and 54.5 cm/s, respectively; RICA PSV was 91.72 cm/s and RICA EDV was 37.37 cm/s.\n9. Plaque was observed in the anterior and posterior walls of the internal carotid artery and common carotid artery, which were characterized as bulky plates extending to the middle third of the internal coronary arteries (ICAs) and as predominantly echogenic and hyperechoic, with less than 50% of the area being echolucent with uneven surfaces.\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: A Randomized Trial of Carotid Artery Stenting With and Without Cerebral Protection\nTarget diseases: Carotid Artery Stenosis\nInterventions: CAS with cerebral protection, CAS without cerebral protection\nSummary: The primary objective of this study is to evaluate carotid artery stenting (CAS) with and without cerebral protection (CP) to determine if CP improves safety and effectiveness of CAS.\nExclusion criteria:\n 0. To participate in this study, the subject may NOT HAVE any of the following at enrollment to the study:\n1. The subject has had an intracranial hemorrhage, hemorrhagic stroke, or any stroke with mass effect demonstrated on CT scan or MRI within 30 days of the index procedure.\n2. The subject has a persisting ischemic stroke (defined as either a score > 15 on the NIH stroke scale, a Rankin score > 3 or a Barthel score < 60 measured within one week prior to study entry).\n3. The subject has an intracranial mass lesion (i.e., abscess, tumor, or other infection).\n4. The subject has known allergies to heparin, to both ticlopidine and clopidogrel or to metals used in stents.\n5. There is any visual angiographic evidence of intraluminal thrombus thought to increase the risk of plaque fragmentation and distal embolization.\n6. The subject has peripheral vascular, supra-aortic or internal carotid artery tortuosity precluding use of catheter-based techniques required for successful results.\n7. The subject, if female, has a positive pregnancy test.\n8. The subject has an arterio-venous malformation in the territory of the target carotid artery.\n9. Subjects with highly calcified lesions resistant to predilation by PTA\n10. The subject has unstable angina (defined as Class IV or at rest), evolving MI or recent MI (within 14 days).\n11. The subject has any condition that precludes adequate local hemostasis.\n12. Patients who are not candidates for MRI scanning (pacemaker, etc).\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "7f7f43d6adf586173ea25d1a1702009bf32038b7d2e059e8c640e30787b5dfcd",
+  "criterion_count": 13,
+  "kind": "exclusion",
+  "nct_id": "NCT00177346",
+  "patient_id": "trec-202162",
+  "request_id": "trec-202162__NCT00177346__exc"
+}

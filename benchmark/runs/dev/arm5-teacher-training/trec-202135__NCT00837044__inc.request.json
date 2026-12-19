@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15 year old girl with the history of recurrent bilateral headache.\n1. The attacks come 2 times or more per week and each episode lasts around a day or a half.\n2. The pain is pulsating in quality and severe in intensity, causing trouble in her routine physical activity.\n3. The attacks are associated with nausea and photophobia.\n4. She recently noticed that that there are more attacks around her menstrual period.\n5. She is diagnosed with the migraine headache and is under treatment.\n6. She is a high-school student and living with her both parents.\n7. She is a book worm and spend her free time in a public library near her home.\n8. She is also interested in writing stories and has several short stories in English.\n9. She rarely does exercise.\n10. Her BMI is 21 with the BP of 100/60.\n11. There is nothing remarkable in her physical exam.\n12. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Treximet in Acute Migraine Headache: Assessing Cognitive Function\nTarget diseases: Migraine Headache, Cognitive Impairment\nInterventions: Treximet, Migraine rescue medication of choice\nSummary: Migraine headache occurs frequently in women more than men and is associated with symptoms not only of significant pain but also of symptoms typically including of photophobia, phonophobia, nausea and vomiting. Many migraine patients report difficulty in cognition from lack of concentration, difficulty in word finding or inability to remember. Many of these cognitive symptoms seem to be independent of the pain intensity and may occur completely separately from the headache pain but can be disabling. It is likely that the frequency and importance of cognitive symptoms associated with migraine are underreported.~The Mental Efficacy Workload Test (MEWT) is a computerized battery that is designed to be an efficient and accurate measure of cognition during migraine headache. Treximet is a new migraine treatment recently FDA approved for the treatment for the relief of acute migraine that may be effective for the cognitive symptoms for migraine patients who have a history of cognitive dysfunction during a migraine headache. The primary efficacy parameter is to evaluate the effectiveness of treatment with Treximet versus placebo in patients with acute migraine headache measuring neuropsychological function using the MEWT during the migraine and comparing that score with a prior MEWT score when the patient had no migraine symptoms. A double blind, placebo-controlled, crossover study was chosen so that each patient may be her or his own control.~It is the intent of this study to determine the type and intensity of cognitive dysfunction associated with migraine headache and to what extent that Treximet may relieve the cognitive dysfunction in a safe and effective manner.\nInclusion criteria:\n 0. Females and male subjects, ages 18-65 inclusive\n1. Have migraines with or without aura as expressed by the International Headache Society (IHS) criteria for at least six months and at least one attack per month for three months prior to screening\n2. If female, have an acceptable method of contraception during the study, have no plans to become pregnant and have a negative urine pregnancy test at screening and throughout the study.\n3. Must be able to follow study protocol including all neuropsychological testing, MEWT assessments and evaluation forms.\n4. Must be willing and able to provide written informed consent\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "cdab11fae6cea5b22e4d503dd5d112c7be0fe3d3d74fcd0d03e9a3b626767a6a",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT00837044",
+  "patient_id": "trec-202135",
+  "request_id": "trec-202135__NCT00837044__inc"
+}

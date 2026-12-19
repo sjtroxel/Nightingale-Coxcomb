@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 951321,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "710ab6825daaa68c06172bca26adeb418e7cddd3ca3a2c5bb7c34e753a01e537",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 15.427323459996842,
+    "started_utc": "2026-12-19T00:10:40Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:10:55.384348573Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 388,
+    "eval_duration": 14024259000,
+    "load_duration": 951321,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is described as a 75-year-old male in sentence 0. This directly satisfies the requirement of being 18 years of age or older.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires patients to have undergone total thyroidectomy. Sentence 1 explicitly states the patient was 'unable to perform thyroidectomy' due to high bleed risk and tumor proximity to critical structures. Therefore, the patient does not meet this specific inclusion criterion.\",\n    [1],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion includes patients considered high surgical risk. Sentence 1 explicitly lists 'high bleed risk' and notes the inability to perform thyroidectomy due to proximity to the trachea and recurrent laryngeal nerve, confirming the patient is a high surgical risk candidate.\",\n    [1],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires metastatic cervical lymph nodes between 0.8 cm and 4.0 cm in diameter. While sentence 1 confirms metastasis to lymph nodes, it does not provide the specific diameter measurements of these nodes. Without this specific data, eligibility cannot be confirmed.\",\n    [1],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion applies to cervical recurrences in patients who have previously undergone a lateral neck dissection. Sentence 1 mentions a 'neck mass resection' but does not specify that a 'lateral neck dissection' was performed. Additionally, the patient's history of 'unable to perform thyroidectomy' suggests a different surgical course. There is no evidence of a prior lateral neck dissection.\",\n    [1],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 1083,
+    "prompt_eval_duration": 738752000,
+    "total_duration": 15055338406
+  },
+  "request_id": "trec-202111__NCT04522570__inc"
+}

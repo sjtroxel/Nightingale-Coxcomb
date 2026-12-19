@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 46-year-old Asian woman  with MDD  complains of persistent feelings of sadness and loss of interest in daily activities.\n1. She states that her mood is still depressed most of the days.\n2. She complains of loss of energy and feelings of worthlessness nearly every day.\n3. She is on anti-depressants for the past 6 months, but the symptoms are still present.\n4. She does not drink alcohol or smoke.\n5. She used to exercise every day for at least 30 min., but she doesn't have enough energy to do so for the past 3 weeks.\n6. She also has some digestive issues recently.\n7. She is married and has 4 children.\n8. She is menopausal.\n9. Her husband was diagnosed with colon cancer a year ago and is undergoing chemotherapy.\n10. Her past medical history is unremarkable.\n11. Her family history is negative for any psychologic problems.\n12. Her HAM-D score is 20.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Augmentation of the Antidepressant Action of Sertraline With Triiodothyronine (T3)and Reboxetine: Clinical Efficacy, Adverse Effects and Predictors of Response.\nTarget diseases: Major Depressive Disorder\nInterventions: sertraline, triiodothyronine (T3), reboxetine\nSummary: In this project we aim to further refine indications for the use of the thyroid hormone - T3 for patients suffering from depression. We aim to identify a sub-group of patients who are more likely to respond to T3 and establish the time in the treatment course when T3 should be added. The results of this project could have significant, direct clinical implications.\nExclusion criteria:\n 0. Clinical hyper- or hypothyroidism or any other thyroid illness.\n1. Neurological or other medical illness that may impact upon the study or limit prescription of the study medications.\n2. Significant suicidal risk [HAM-D item 3 (suicide) >2].\n3. Comorbidity with any Psychotic Disorder, Bipolar Disorder, Post Traumatic Stress Disorder (PTSD), Eating Disorder.\n4. Lifetime history of substance or alcohol dependence or of abuse in the preceding 12 months.\n5. Treatment with the antidepressant, sertraline, in current episode.\n6. More then one antidepressant trial or any augmentation treatment during current episode.\n7. Length of current episode >12 months\n8. Female subjects pregnant or lactating or not using adequate contraception.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "a4cc8119e83535089030ea29944e21708881f7d58feb6bbcdc2623c510dd7170",
+  "criterion_count": 9,
+  "kind": "exclusion",
+  "nct_id": "NCT00421369",
+  "patient_id": "trec-202170",
+  "request_id": "trec-202170__NCT00421369__exc"
+}

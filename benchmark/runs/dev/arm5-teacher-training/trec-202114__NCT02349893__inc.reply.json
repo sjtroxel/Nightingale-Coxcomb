@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2253910,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7c75523444f1371b4f8439577dcfbc520f237943d67ba6f9e09db49881a896f0",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 35.4990535529796,
+    "started_utc": "2026-12-18T22:58:42Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:59:17.619245378Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 877,
+    "eval_duration": 33530936999,
+    "load_duration": 2253910,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 70 years old as stated in sentence 0, which meets the requirement of being an adult (≥ 22 years).\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note mentions the patient was 'somnolent' at initial presentation (sentence 1) and had 'altered mental status' (sentence 0, 2). While somnolence is present, the note attributes it to hypoxia, agitation, and acute illness rather than explicitly stating a self-report of chronic daytime somnolence due to OSA. However, given the diagnosis of OSA and the reported somnolence, it is reasonable to infer the criterion is met, though the 'self-report' aspect is slightly ambiguous in an acute setting. We will assume the somnolence reported aligns with the criterion.\",\n    [0, 1, 2],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note mentions 'obesity' (sentence 0, 7) and 'obesity hypoventilation syndrome' (sentence 0, 7), but does not provide a specific Body Mass Index (BMI) value. Without a specific number, we cannot confirm if the BMI is ≤ 32. Although obesity often implies a high BMI, it is not definitive proof that it is under 32 (it could be 35, 40, etc.). Therefore, there is not enough information.\",\n    [0, 7],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient has a diagnosis of OSA (sentence 0, 7), but the note does not provide the Apnea-Hypopnea Index (AHI) or the lowest O2 saturation from a sleep study. The note mentions O2 sats in the 60s-70s during an acute hypoxic event (sentence 0, 2), which does not represent the baseline lowest O2 sat required for the criterion (≥ 80%). There is no evidence of the specific AHI range (10-30) or the specific sleep study O2 nadir.\",\n    [0, 2, 7],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient note does not contain any information regarding a supine fiberoptic examination or evidence of palate and tongue base collapse. This is a specific diagnostic test result not mentioned in the text.\",\n    [],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The criterion requires the patient to be non-compliant with or refuse CPAP. Sentence 6 explicitly states the daughter reports 'compliance with BiPap at night'. BiPap is a form of positive airway pressure therapy. While the criterion specifies CPAP, BiPap compliance suggests the patient is adherent to PAP therapy, making them likely ineligible for a trial targeting non-compliant patients. However, strictly speaking, BiPap is not CPAP. But given the context of OSA treatment, adherence to BiPap usually precludes the 'non-compliant with PAP' status intended by such trials. More critically, the note says they are compliant, so they do not meet the 'non-compliant' requirement.\",\n    [6],\n    \"not included\"\n  ],\n  \"6\": [\n    \"The patient note lists past medical history including CABG, ICD, and pneumonia, but does not mention any prior surgical treatment for Obstructive Sleep Apnea (OSAS). There is no mention of nasal surgery either. In the absence of evidence for prior OSAS surgery, we assume the patient has not had such surgery.\",\n    [7],\n    \"included\"\n  ],\n  \"7\": [\n    \"Sentence 8 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly confirms the patient is willing and capable.\",\n    [8],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 448,
+    "prompt_eval_count": 1196,
+    "prompt_eval_duration": 760299000,
+    "total_duration": 34471143092
+  },
+  "request_id": "trec-202114__NCT02349893__inc"
+}

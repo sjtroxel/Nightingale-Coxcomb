@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 39-year-old man came to the clinic with cough and shortness of breath that was not relieved by  his inhaler.\n1. He had these symptoms for 5 days during the past 2 weeks.\n2. He doubled his oral corticosteroids in the past week.\n3. He is a chef with a  history of asthma for 3 years, suffering from frequent cough, wheezing, and shortness of breath and chest tightness.\n4. The symptoms become more bothersome within 1-2 hours of starting work every day and worsen throughout the work week.\n5. His symptoms improve within 1-2 hours outside the workplace.\n6. Spirometry was performed revealing a forced expiratory volume in the first second (FEV1) of 63% of the predicted.\n7. His past medical history is significant for seasonal allergic rhinitis in the summer.\n8. He doesn't smoke or use illicit drugs.\n9. His family history is significant for asthma in his father and sister.\n10. He currently uses inhaled corticosteroid (ICS) and fluticasone 500 mcg/salmeterol 50 mcg, one puff twice daily.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Assessment of Adherence to Controller Inhalation Medication in Asthma- and COPD Patients.\nTarget diseases: Asthma, COPD, Adherence, Medication\nInterventions: The 12-question TAI, Information from patients file, The Asthma Control Test (ACT), The COPD Assessment Test (CAT)\nSummary: The main aim of the study is to evaluate the adherence to controller inhalation medication in asthma and Chronic Obstructive Pulmonary Disease (COPD) in Universitair Ziekenhuis Brussel. Adherence will be assessed using the 12-question Test for the Adherence to Inhalers (TAI) yielding a score indicating level of adherence (high, intermediate or poor). The TAI also provides some indication about the possible mechanisms of non-adherence (sporadic, deliberate or unconscious). The aim of the study is also to compare the adherence between the 2 study subgroups (asthma and COPD patients). Several other factors which could influence the compliance of the patients will also be evaluated: age, sex, pack years, FEV1 (Forced Expiratory Volume 1), exacerbation history, symptom control, type of inhaler and number of inhalers. By identifying different patient and treatment characteristics that lead to non-adherence, future education efforts could be better targeted to these patients presenting the most important unmet need in terms of adherence.\nExclusion criteria:\n 0. No spirometry results available.\n1. COPD patients not on long-acting bronchodilators.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "c40f416b5cf0a7ef1dac72ba8700ec6d48a1efe3e53ac079878693e523721f45",
+  "criterion_count": 2,
+  "kind": "exclusion",
+  "nct_id": "NCT03791658",
+  "patient_id": "trec-202123",
+  "request_id": "trec-202123__NCT03791658__exc"
+}

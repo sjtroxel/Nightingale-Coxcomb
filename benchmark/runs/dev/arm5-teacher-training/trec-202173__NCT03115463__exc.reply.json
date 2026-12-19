@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1489686,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e33eb3de63b347b0582757cbfb9e527952d36002959bc74c07b988b846addb2a",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 23.86665099899983,
+    "started_utc": "2026-12-18T22:25:40Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:26:04.374681317Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 768,
+    "eval_duration": 22142237000,
+    "load_duration": 1489686,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a prenatally diagnosed cyanotic congenital heart disease. The patient note describes a 3-day-old infant with jaundice and mentions gestational age but contains no information regarding prenatal diagnoses or congenital heart defects. Since the note does not mention this condition and it is a significant medical finding that would typically be documented if present, we assume it is not true.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion requires a prenatally diagnosed congenital diaphragmatic hernia. The patient note details the infant's birth history, vital signs, and lab results but does not mention any prenatal diagnosis of congenital diaphragmatic hernia. As this is a major anomaly that would be recorded if present, we assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion requires a prenatally diagnosed significant airway anomaly. The patient note provides no information about prenatal diagnoses or airway anomalies. Given that such a significant condition would be documented in the medical history if present, we infer the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion requires prenatally suspected hypoplasia of lungs. The patient note mentions the infant was born at 34 weeks and kept in an incubator, but there is no mention of suspected lung hypoplasia. Since this is a critical prenatal finding that would be noted if suspected, we assume it is not applicable to this patient.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients where preductal saturation cannot be measured. The patient note lists vital signs including heart rate and respiratory rate but does not explicitly state whether preductal saturation was measured or if it is impossible to measure. However, the patient is 3 days old and the trial focuses on delivery room resuscitation; the note does not indicate a technical inability to measure saturation. Without explicit evidence of inability to measure, and assuming standard monitoring capabilities, we cannot confirm exclusion, but strictly speaking, the note lacks direct confirmation of measurement capability. However, in the context of eligibility screening, if a critical measurement capability isn't flagged as missing, it is often assumed functional. Yet, the note does not mention saturation values at all. Given the instruction to minimize 'not enough information' by assuming unmentioned negative facts are false, we assume saturation can be measured.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes non-viable newborns. The patient is a 3-day-old infant who is currently being treated for jaundice, has stable vital signs (HR 154, RR 37), and is receiving care (incubator, potential phototherapy). The fact that the patient is alive, being treated, and the parents are providing informed consent (sentence 8) strongly indicates the newborn is viable.\",\n    [0, 2, 7, 8],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes cases where a prenatally diagnosed condition led to a decision to limit resuscitation. The patient note states in sentence 8 that the patient will provide informed consent and comply with the trial protocol without practical issues. This implies active treatment and no decision to limit resuscitation. There is no mention of any condition leading to limited care.\",\n    [8],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 462,
+    "prompt_eval_count": 1170,
+    "prompt_eval_duration": 873718000,
+    "total_duration": 23246971792
+  },
+  "request_id": "trec-202173__NCT03115463__exc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Patient is a 34-year-old woman from Jordan who comes to clinic with some general and non-specific bones and joints pain.\n1. She is married and has 3 children.\n2. Her past medical and drug history are unremarkable.\n3. Her BMI is 23, BP: 120/75, HR: 75/min.\n4. Her laboratory study is remarkable for Vit D: 14ng/ml and otherwise healthy.\n5. (Ca: 9.2mg/dl, Phosphorus: 3.2mg/dl, PTH: 28pg/ml)\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Vitamin D and Its Affect on Growth Rates and Bone Mineral Density Until Age 5\nTarget diseases: Vitamin D Deficiency\nInterventions: Vitamin D, Placebo (for Vitamin D)\nSummary: Abstract Background: Vitamin D affects a wide variety of functions in the body including regulation of calcium, phosphorus, and bone metabolism. Israeli studies have documented a high prevalence of Vitamin D deficiency in Israeli infants in general, which was more severe in infants from Ultra-Orthodox Jewish families. Modest dress requirements in this population drastically reduce sun exposure, known to encourage production of Vitamin D. Countless research has analyzed preterm as well as term neonates born to mothers with vitamin D deficiency, with regard to weight, height, and bone mineral density at birth. However, there is a paucity of information about healthy infants' vitamin D levels and its' correlation to these parameters during the first few years of life. Objectives: The purpose of the proposed study is to measure and correlate levels of 25(OH)D and bone mineral density towards the end of the first year of life with growth rates and bone mineral density in the same children at the ages of 2, 3 and 5 years. Patients and Methods: The study will be performed in the Ultra-Orthodox Jewish community of Beitar Illit. 25(OH)D levels will be taken between 9-12 months of age (when routine blood tests are normally drawn for these infants) and bone mineral density will be measured using Quantitative Ultrasound. Infants will be divided into 2 groups: those with those with normal 25(OH)D levels (>15ng/ml), and those with 25(OH)D deficiency (<15ng/ml). Group 1- normal levels will receive no intervention. Infants with 25(OH)D below 15ng/ml will be randomly assigned into one of two groups; Group 2-those receiving continued vitamin D supplementation of 800 international units(IU) (4gtt/d) for one year, or Group 3- those receiving the placebo. Height, weight, and head circumference growth curves will be recorded every two months until 2 years of age. Quantitative ultrasound, growth charts and blood tests including 25(OH)D, serum calcium and phosphate levels, Parathyroid hormone (PTH), and alkaline phosphatase, taken at approximately 9-12 months will be repeated at 2 years of age. At that time children from Group 1 (no supplementation) will be divided into three: Group 1a- normal 25(OH)D levels will continue with no intervention, Group 1b <15ng/ml will begin receiving vitamin D 4gtt/d, Group 1c <15ng/ml will receive a placebo until age three. Groups 2 and 3 will continue their previous treatment until age three. All aforementioned tests will be repeated at age 3, when treatment will stop, and the same tests will be repeated at age 5.\nInclusion criteria:\n 0. Infants between 9-12 months old in Tipat Chalav and Kupat Holim Clalit in Beitar Illit undergoing a blood draw for CBC at one year of age.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "30735692da105c90d3c629482d4abcdb4273ee177de59cc5bba14e1e7a06712f",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT01419821",
+  "patient_id": "trec-202153",
+  "request_id": "trec-202153__NCT01419821__inc"
+}

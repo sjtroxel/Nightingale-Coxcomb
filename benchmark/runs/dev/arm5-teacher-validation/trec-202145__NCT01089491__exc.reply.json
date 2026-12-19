@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2404808,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "76a2b8edfbd99f0ef8e5cd4acab7804fe79a9986309832535a64e8b5e3fd10cd",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.953812110004947,
+    "started_utc": "2026-12-18T21:31:04Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:31:19.566716385Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 446,
+    "eval_duration": 13813060000,
+    "load_duration": 2404808,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients not scheduled for epiduroscopy assisted epidural neurolysis. The patient note describes a patient with severe low back pain radiating to thighs who is being sent to the emergency department for pain management (sentence 4) and has consented to a trial (sentence 10). However, the note does not explicitly state that the patient is currently scheduled for 'epiduroscopy assisted epidural neurolysis'. While the trial involves epiduroscopy, the specific scheduling for the neurolysis procedure mentioned in the exclusion criterion is not confirmed in the text. Since the note does not mention this specific scheduling, and it is a critical procedural step, we cannot assume it is true. However, given the instruction to assume facts not mentioned are not true if they are medically important, and the note focuses on acute pain management rather than scheduling this specific procedure, there is insufficient evidence to confirm the patient meets the inclusion premise (being scheduled). Thus, we cannot determine if they are excluded based on lack of scheduling.\",\n    [],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients whose overall condition is not suitable for inclusion in the investigator's opinion. The patient note indicates the patient is afebrile, has normal blood pressure (sentence 5), no splenomegaly (sentence 6), no drug allergies (sentence 7), and no illicit drug use (sentence 8). The patient also explicitly states they will provide informed consent and comply with the protocol (sentence 10). While the patient has Sickle Cell Disease and severe pain, there is no direct statement from an investigator deeming the condition unsuitable. Based on the available positive indicators (vital signs, compliance, lack of contraindications like drug use), the patient appears suitable, but the final judgment rests on the investigator's opinion which is not explicitly recorded as 'unsuitable'. Therefore, the patient is not excluded based on the provided text.\",\n    [5, 6, 7, 8, 10],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 641,
+    "prompt_eval_count": 1021,
+    "prompt_eval_duration": 579764000,
+    "total_duration": 14644480877
+  },
+  "request_id": "trec-202145__NCT01089491__exc"
+}

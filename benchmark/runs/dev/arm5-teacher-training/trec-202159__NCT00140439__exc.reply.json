@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1453717,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0b7b455b5d4d0c692365eea1a898e7a5e1239394f391ce4f4246a9ca05290bab",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 24.96006253900123,
+    "started_utc": "2026-12-19T00:21:51Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:22:16.444912175Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 723,
+    "eval_duration": 23575923000,
+    "load_duration": 1453717,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with significant medical co-morbidities affecting the cardiorespiratory system. The patient note states in sentence 6 that 'His past medical history is non-significant' and sentence 0 mentions asthma, which is the target disease, not a co-morbidity. There is no evidence of other cardiorespiratory conditions.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients who visited an allergist or pulmonologist in the prior 6 months. The patient note mentions a diagnosis a year ago and current treatment but does not explicitly state whether a specialist visit occurred in the last 6 months. However, the note states 'past medical history is non-significant' (sentence 6) and does not list recent specialist visits. In clinical trial screening, if a significant recent specialist visit were a barrier, it is often noted; its absence suggests it did not happen, but strictly speaking, the note does not explicitly rule out a visit within the 6-month window. However, given the instruction to assume facts not mentioned are not true if they are medically important, and no specialist visit is listed in the history, we infer no such visit occurred.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with ≥2 of: a current written asthma action plan, current use of >1 controller medication, or a scheduled PCP visit in the prior two weeks. Sentence 8 states the patient 'used to be treated with combination of inhaled corticosteroids and Zafirlukast', implying past use of >1 controller, but the phrasing 'used to be' suggests this is not current. Sentence 2 notes he 'didn't respond to the usual corticosteroid inhaler', implying current monotherapy or lack of response, but not necessarily >1 current controller. There is no mention of a written action plan or a scheduled PCP visit in the prior two weeks. Without evidence of 2 or more current conditions, the patient does not meet the exclusion threshold.\",\n    [2, 8],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients enrolled in another asthma research study. The patient note does not mention any current enrollment in other studies. Sentence 9 states the patient 'will comply with the trial protocol', implying they are being screened for this specific trial and not currently in another. Absence of mention suggests no other enrollment.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients unavailable for telephone follow-up. Sentence 9 explicitly states the patient 'will comply with the trial protocol without any practical issues', which implies availability for follow-up. There is no indication of unavailability.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients whose primary language is other than English or Spanish. The patient note does not specify the patient's primary language. However, the note is written in English, and sentence 9 states the patient 'will provide informed consent', which typically requires language proficiency. Without explicit mention of a language barrier, and following the instruction to assume unmentioned medically important facts are not true, we assume the patient speaks English or Spanish.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 484,
+    "prompt_eval_count": 923,
+    "prompt_eval_duration": 653663000,
+    "total_duration": 24574600018
+  },
+  "request_id": "trec-202159__NCT00140439__exc"
+}

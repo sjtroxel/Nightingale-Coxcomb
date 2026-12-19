@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1430337,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e9dffdcd730099b2bea37a1bcd2f67e3b6eb753d51a1c267991928a3da52a66c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 24.811535418994026,
+    "started_utc": "2026-12-19T01:22:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:22:38.310314854Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 730,
+    "eval_duration": 23382748000,
+    "load_duration": 1430337,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a 55-year-old woman. This directly satisfies the age requirement of being 18 years or older.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient has a history of ESRD and is on peritoneal dialysis (Sentence 0). However, the note does not specify if the patient is on 'Automated' Peritoneal Dialysis (APD) versus Continuous Ambulatory Peritoneal Dialysis (CAPD), nor does it specify the glucose concentration (1.5% or 2.5%) or the duration of treatment (at least 3 months). While the patient has recurrent C. diff, the specific dialysis modality and duration details are missing.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient was admitted to the ICU, was septic on pressors, and had leukocytosis (Sentences 4, 5). This indicates an acute, unstable clinical condition during the recent period, contradicting the requirement for a stable clinical condition in the four weeks prior to screening.\",\n    [4, 5],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The patient note mentions leukocytosis but does not provide a specific blood hemoglobin concentration value. Without this specific lab data, it is impossible to determine if the level is above 8.5 g/100ml.\",\n    [],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The patient note details a history of C. diff infections and sepsis, but there is no mention of peritonitis episodes. In clinical notes, the absence of a specific diagnosis like peritonitis usually implies it has not occurred, especially when other infections are explicitly detailed. Therefore, it is inferred the patient has not experienced peritonitis.\",\n    [],\n    \"included\"\n  ],\n  \"5\": [\n    \"The patient note does not contain any information regarding Kt/V urea measurements or the timing of such tests.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The patient note does not contain any information regarding weekly creatinine clearance measurements.\",\n    [],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The patient note does not contain any information regarding the Peritoneal Equilibration Test (PET) or the D/P Creatinine ratio.\",\n    [],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The patient note does not contain any information regarding the Peritoneal Equilibration Test (PET) or the D/P Glucose ratio.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient note does not specify the duration of treatment by the participating clinical investigator. While the patient has a history of ESRD, the specific relationship duration with the trial investigator is not mentioned.\",\n    [],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"Sentence 9 explicitly states that 'The patient will provide informed consent', which satisfies the requirement of having understood and signed the Informed Consent Form.\",\n    [9],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 369,
+    "prompt_eval_count": 1213,
+    "prompt_eval_duration": 894437000,
+    "total_duration": 24418016827
+  },
+  "request_id": "trec-20216__NCT00851838__inc"
+}

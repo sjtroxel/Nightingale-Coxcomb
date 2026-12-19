@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1462357,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "477c739387c58c0d2501f2f55eba9b542a8e49d9a7522ff1f0817a32f527bf8b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.702091429993743,
+    "started_utc": "2026-12-18T23:37:44Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:37:59.203423755Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 383,
+    "eval_duration": 12666806000,
+    "load_duration": 1462357,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 13 that the patient will provide informed consent and comply with the protocol. This directly satisfies the requirement for provision of informed consent.\",\n    [13],\n    \"included\"\n  ],\n  \"1\": [\n    \"Sentence 0 explicitly states the patient is a woman with MDD (Major Depressive Disorder). While the note does not specify if it is 'Single Episode' or 'Recurrent', the presence of a documented clinical diagnosis of MDD is the primary requirement, and the lack of specification on episode type in a brief note does not necessarily exclude the patient from having one of these forms. However, strictly speaking, the specific subtype (Single vs Recurrent) is not mentioned. Given the instruction to assume facts not mentioned are not true if medically important, but MDD diagnosis itself is the core, we look for direct evidence. Sentence 0 confirms MDD. The distinction between single/recurrent is often implied in the diagnosis code or history, but not explicitly here. However, since the diagnosis of MDD is confirmed, and the criterion allows for either, the patient meets the core diagnosis requirement. Without evidence of it being a different disorder, we assume the diagnosis holds.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note mentions the patient is on anti-depressants (sentence 3) but does not specify the medication name. There is no mention of 'Seroquel XR' or 'quetiapine' in the text. Furthermore, the study is retrospective and requires initiation during a specific window relative to product launch, which cannot be determined from the note. There is no evidence the patient has initiated Seroquel XR.\",\n    [],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 461,
+    "prompt_eval_count": 970,
+    "prompt_eval_duration": 583078000,
+    "total_duration": 13455978217
+  },
+  "request_id": "trec-202170__NCT01594996__inc"
+}

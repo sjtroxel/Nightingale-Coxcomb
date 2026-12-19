@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 2582806,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d1d8219842f7fd482ce3b10ef03eec3d20b2935115e8421f9264405d46b18bad",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 13.064834024000447,
+    "started_utc": "2026-12-18T23:50:54Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:51:05.848696402Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 319,
+    "eval_duration": 8953070000,
+    "load_duration": 2582806,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is a '19 yo' female (Sentence 0). The inclusion criterion requires the patient to be '19 year old or less'. Since 19 is less than or equal to 19, the patient meets this criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note states the patient is at '32+ 6 weeks of gestational age' (Sentence 0). The inclusion criterion requires pregnancy to be '> 24 weeks at the moment of delivery'. While the current gestational age is > 24 weeks, the note does not specify the expected or actual date of delivery, nor does it confirm the pregnancy will continue to term or be delivered after 24 weeks. However, in the context of recruitment for a study on hypertensive disorders where the patient is already presenting with symptoms at 32+6 weeks, it is highly probable the delivery will occur after 24 weeks. But strictly speaking, the note lacks explicit confirmation of the delivery timing. Given the instruction to assume facts not mentioned are not true if medically important, and delivery timing is a specific endpoint, there is a slight ambiguity. However, since the patient is already 32+6 weeks, any delivery occurring now or in the future will be > 24 weeks. Thus, the condition is met based on current status.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 1053,
+    "prompt_eval_duration": 1798623000,
+    "total_duration": 11151439504
+  },
+  "request_id": "trec-202142__NCT01374477__inc"
+}

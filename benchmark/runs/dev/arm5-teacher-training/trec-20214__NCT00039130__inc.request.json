@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. This is a 44 year old female with PMH of PCOS, Obesity, HTN who presented with symptoms of cholecystitis and was found incidentally to have a large pericardial effusion.\n1. A pericardiocentesis was performed and the fluid analysis was consistent with Burkitt's lymphoma.\n2. Pericardial fluid was kappa light chain restricted CD10 positive monotypic B cells expressing FMC-7, CD19, CD20, and myc rearrangement consistent with Burkitt's Lymphoma.\n3. A subsequent lumbar puncture and bone marrow biopsy were negative for any involvement which made this a primary cardiac lymphoma.\n4. A cardiac MRI showed a mass that was 3cm x 1cm on the lateral wall of the right atrium adjacent to the AV junction.\n5. Past Medical History:\n1.\n6. Rare migraines\n2.\n7. HTN\n3.\n8. Obesity\n4.\n9. PCOS/infertility\n5.\n10. Viral encephalitis/meningitis-->ICH-->seizure/stroke ([**2137**]) =- from severe sinus infxn, caused mild non-focal residual deficits\n6.\n11. CSF leak w/ meningitis s/p lumbar drain placement\n7.\n12. R LE DVT s/p IVC filter placement\n8.\n13. Knee surgery\n14. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Rituximab, Chemotherapy, and Filgrastim in Treating Patients With Burkitt's Lymphoma or Burkitt's Leukemia\nTarget diseases: Leukemia, Lymphoma\nInterventions: filgrastim, rituximab, cyclophosphamide, cytarabine, dexamethasone, doxorubicin hydrochloride, etoposide, ifosfamide, leucovorin calcium, methotrexate, prednisone, vincristine sulfate, Allopurinol\nSummary: RATIONALE: Monoclonal antibodies such as rituximab can locate tumor cells and either kill them or deliver tumor-killing substances to them without harming normal cells. Drugs used in chemotherapy use different ways to stop cancer cells from dividing so they stop growing or die. Colony-stimulating factors such as filgrastim may increase the numbers of immune cells found in bone marrow or peripheral blood and may help a person's immune system recover from the side effects of chemotherapy. Combining chemotherapy with rituximab and filgrastim may kill more cancer cells.~PURPOSE: Phase II trial to study the effectiveness of combining rituximab with chemotherapy and filgrastim in treating patients who have Burkitt's lymphoma or Burkitt's leukemia.\nInclusion criteria:\n 0. DISEASE CHARACTERISTICS:\n1. Histologically, cytogenetically, or immunophenotypically confirmed Burkitt's leukemia or Burkitt's or Burkitt-like lymphoma\n2. L3 morphology surface IgG expression\n3. Cytogenetic evidence for t(8;14), t(8;22), or t(2;8)\n4. Previously untreated disease except hydroxyurea for leukocytosis\n5. CNS involvement allowed\n6. Patients with Burkitt's leukemia or Burkitt's lymphoma with bone marrow involvement must also be enrolled on CALGB-8461\n7. Patients with Burkitt's leukemia must also be enrolled on CALGB-9665\n8. PATIENT CHARACTERISTICS:\n9. 16 and over\n10. Hepatic:\n11. Bilirubin no greater than 1.5 times upper limit of normal (ULN)\n12. Renal:\n13. Creatinine no greater than 1.5 times ULN\n14. Other:\n15. HIV negative\n16. Not pregnant or nursing\n17. Fertile patients must use effective contraception\n18. PRIOR CONCURRENT THERAPY:\n19. Biologic therapy:\n20. No concurrent interleukin-11\n21. Chemotherapy:\n22. See Disease Characteristics\n23. No other concurrent chemotherapy\n24. Endocrine therapy:\n25. No concurrent hormonal therapy except for non-disease-related conditions (e.g., insulin for diabetes)\n26. No concurrent steroids except for adrenal failure\n27. Radiotherapy:\n28. No concurrent palliative radiotherapy except whole-brain irradiation for documented CNS disease\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "7d50309f554f60b2fcab23abdd3747aa11d0568a69509bc0ebaaebdf64116456",
+  "criterion_count": 29,
+  "kind": "inclusion",
+  "nct_id": "NCT00039130",
+  "patient_id": "trec-20214",
+  "request_id": "trec-20214__NCT00039130__inc"
+}

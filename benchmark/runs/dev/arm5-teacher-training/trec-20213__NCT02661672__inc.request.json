@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 32 yo woman who presents following a severe 'exploding' headache.\n1. She and her husband report that yesterday she was in the kitchen and stood up and hit her head on the corner of a cabinet.\n2. The next morning she developed a sudden 'exploding' headache.\n3. She came to the hospital where head CT showed a significant amount of blood in her right ventricle.\n4. NSGY evaluated her for spontaneous intraventricular hemorrhage with a concern for an underlying vascular malformation.\n5. Cerebral angiogram was done which showed abnormal vasculature with a draining vein from L temporal lobe penetrating deep white matter consistent with AVM.\n6. The patient did continue to have a headaches but they were improving with pain medication.\n7. The patient refused PT evaluation but was ambulating independently without difficulty.\n8. She was discharged to home with her husband on [**2155-12-6**].\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: INVEST-REGISTRY: Minimally Invasive Endoscopic Surgical Treatment With Apollo/Artemis in Patients With Brain Hemorrhage\nTarget diseases: Intracranial Hemorrhage\nInterventions: Apollo Device, Artemis Device\nSummary: Objective: The primary objective of this multicenter prospective registry is to provide additional safety, technical outcomes and clinical outcomes data for minimally invasive endoscopic surgery (MIES) with Apollo or Artemis for the evacuation of supratentorial brain hemorrhage in adult patients who do not qualify for the concurrent INVEST Feasibility randomized controlled trial at active INVEST centers.\nInclusion criteria:\n 0. Patient age 022 years or older\n1. Supratentorial brain hemorrhage, which may be:\n2. Intracerebral (ICH)\n3. Primarily Intracerebral (ICH) with a component of intraventricular hemorrhage (IVH)\n4. Primarily intraventricular hemorrhage (IVH) with a component of ICH\n5. Intraventricular hemorrhage (IVH)\n6. Patient does not qualify for the concurrent INVEST Feasibility study\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "a500f9481f2387358326cf4ea6a071d9a7e381e6d2dc861c92a1aa8245a1789c",
+  "criterion_count": 7,
+  "kind": "inclusion",
+  "nct_id": "NCT02661672",
+  "patient_id": "trec-20213",
+  "request_id": "trec-20213__NCT02661672__inc"
+}

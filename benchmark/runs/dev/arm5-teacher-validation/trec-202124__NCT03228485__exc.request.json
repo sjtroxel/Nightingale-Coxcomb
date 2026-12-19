@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 55 year old man visiting his primary care physician for lower urinary tract symptoms including frequency, urgency, weak stream, incomplete emptying and intermittent flow for the past 9 months.\n1. Further evaluation revealed:\nIPSS score : 15\nPost-void residual: 70 mL\nProstate volume (TRUS): 60 mL\nProstate-specific antigen (PSA) level: 3.2 ng/mL\n10 mL/sec of maximum flow rate when urine volume was 130 mL\nHe is otherwise healthy only using Vit D 1000 units daily.\n2. His recent blood chemistry (3 days ago) was normal: \nHgb: 13.5 g/dl\nWBC: 135000 /mm3\nPlt: 350000 /ml\nPT: 11 second\nPTT: 35 second\nINR: 0.9\nCreatinine: 0.5 mg/dl\nBUN: 10 mg/dl\nU/A:\nColor: yellow\nAppearance: cloudy\nPH: 5.3\nSpecific gravity: 1.010\nGlc: 100\nNitrite: negative\nKetone: none\nLeukocyte esterase: negative\nRBC: negative\nWBC: 2 WBCs/hpf\nU/C: negative\n3. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Benign Prostatic Hyperplasia (BPH) Mobile Application Pilot Study\nTarget diseases: Prostatic Hyperplasia, Lower Urinary Tract Symptoms\nInterventions: MyBPH Care mobile app\nSummary: This study assesses the feasibility, and acceptability of a (mobile) application for men presenting at their physician's office with LUTS/BPH; starting with medical therapy and naïve for treatment. Patients will be enrolled in the study by their physician (GP or urologist). The patients will receive a daily medication reminder including frequent feedback on medication adherence. Furthermore, standard questionnaires will be filled out via the application. The hypothesis of this pilot study is that application is feasible and accepted in this group of patients.\nExclusion criteria:\n 0. Previous LUTS/BPH treatment with surgery\n1. Previous pelvic surgery or radiotherapy\n2. History of neurological disease\n3. History of bladder or prostate cancer\n4. Unable to provide informed consent\n5. Analphabet\n6. Unable to operate a smartphone/ tablet/computer\n7. Incapable of understanding the language in which the information for the patient is given\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "cabe2b8a995820b38f31f1319eb3e842dff696094fa1e5e2ebd597b210585e64",
+  "criterion_count": 8,
+  "kind": "exclusion",
+  "nct_id": "NCT03228485",
+  "patient_id": "trec-202124",
+  "request_id": "trec-202124__NCT03228485__exc"
+}

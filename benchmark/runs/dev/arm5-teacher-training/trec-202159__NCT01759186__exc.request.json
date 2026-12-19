@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15-year-old boy with asthma diagnosed a year ago.\n1. He presents with shortness of breath, chest tightening and cough.\n2. According to his mother, he didn't respond to the usual corticosteroid inhaler.\n3. He was admitted to the emergency department with diagnosis of severe asthma exacerbation.\n4. He is a candidate for general corticosteroid therapy.\n5. Spirometry revealed a forced expiratory volume in the first second (FEV1) of 60% of the predicted.\n6. His past medical history is non-significant.\n7. His family history is significant for asthma in his mother and his uncle.\n8. He used to be treated with combination of inhaled corticosteroids and Zafirlukast.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Airway Redox and Gender Determinants in Severe Asthma\nTarget diseases: Asthma\nInterventions: \nSummary: The investigators will study the biologic and chemical differences that cause the greater incidence, and severity of asthma in women as compared to men. Severe asthma affects boys more than girls, while severe asthma in adults is predominantly a disease of women. The investigators aim to identify the processes that occur in the body that are behind the onset of severe asthma in young women during the teenage years, and the resolution of severe asthma in boys. To further evaluate gender influences on asthma, asthmatic women at different stages of their menstrual cycle (period) will be also studied. The investigators aim to use biomarkers to develop testing procedures that will identify different types or characteristics of asthma in men and women; and to follow patients over time to uncover relevant clinical outcomes of biomarkers. The investigators anticipate that they will 1) develop clinically relevant tests to identify unique types or characteristics of asthma and severe asthma; 2) determine outcomes over time of biochemically-defined types of asthma; and 3) identify the reasons for why adult women are affected more than men with severe asthma.\nExclusion criteria:\n 0. Pregnancy during the characterization phase\n1. Current smoking\n2. Smoking history > 10 pack years if ≥30 years of age, or smoking history > 5 pack years if <30 years of age (Note: if a subject has a smoking history, no smoking within the past year),\n3. Other chronic pulmonary disorders associated with asthma-like symptoms, including (but not limited to) cystic fibrosis, chronic obstructive pulmonary disease, chronic bronchitis, vocal cord dysfunction (that is the sole cause of respiratory symptoms and at the PI's discretion)\n4. Severe scoliosis or chest wall deformities\n5. History of premature birth before 35 weeks gestation\n6. Unwillingness to receive an intramuscular triamcinolone acetonide injection.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "277d34bc3e98e962b99f3c46f4c457a444394a472821884c5662aa44c594bc97",
+  "criterion_count": 7,
+  "kind": "exclusion",
+  "nct_id": "NCT01759186",
+  "patient_id": "trec-202159",
+  "request_id": "trec-202159__NCT01759186__exc"
+}

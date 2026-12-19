@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1596986,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2c331d5706bfa8f65f4a6bb828ce73f3a202dcb90570ee53ef6779872bf0786b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 34.30888457299443,
+    "started_utc": "2026-12-18T22:00:56Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:01:30.270793338Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 985,
+    "eval_duration": 32817057000,
+    "load_duration": 1596986,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 46-year-old woman (Sentence 0), which falls within the 18-65 age range and matches the gender requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"Sentence 13 explicitly states the patient will provide informed consent and comply with the protocol, indicating sufficient understanding.\",\n    [13],\n    \"included\"\n  ],\n  \"2\": [\n    \"Sentence 0 states the patient has MDD. While the note does not explicitly mention 'without psychotic features' or the SCID-P confirmation, the absence of psychotic symptoms in the description of symptoms (sadness, loss of interest, worthlessness) and the explicit diagnosis of MDD allows for a reasonable inference that she meets the core criteria, though the specific SCID-P confirmation is missing. However, given the instruction to assume facts not mentioned are not true if medically important, the lack of explicit 'no psychotic features' or 'SCID-P' confirmation makes this 'not enough information' strictly speaking, but clinically the diagnosis is stated. Re-evaluating based on strict evidence: The note says 'MDD' but does not confirm 'without psychotic features' or 'SCID-P'.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"Sentence 12 reports a HAM-D score of 20. The criterion requires a MADRS score of at least 20. HAM-D and MADRS are different scales; a score of 20 on HAM-D does not guarantee a score of 20 on MADRS. There is no direct evidence of the MADRS score.\",\n    [12],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"Sentence 3 states the patient has been on anti-depressants for 6 months with symptoms still present, indicating a failure to respond to at least one antidepressant. The specific class (SSRI, bupropion, venlafaxine) is not mentioned, but 'anti-depressants' generally covers the requirement of failing an adequate trial.\",\n    [3],\n    \"included\"\n  ],\n  \"5\": [\n    \"The note mentions symptoms are present for the past 6 months (Sentence 3) and energy loss for 3 weeks (Sentence 5), implying the episode is longer than 4 weeks. However, the exact start date of the current depressive episode is not explicitly defined as a continuous 4-week period in the text, though 'past 6 months' of treatment suggests a chronic episode. We can infer the duration is sufficient.\",\n    [3, 5],\n    \"included\"\n  ],\n  \"6\": [\n    \"The patient is 46 years old (Sentence 0). The criterion requires an age of onset less than 40. The note does not state when the patient first developed depression. Without this information, we cannot determine if the onset was before 40.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"Similar to criterion 2, the patient has MDD (Sentence 0), but the note does not explicitly confirm 'single episode or recurrent' status or the absence of psychotic features via SCID-P. The diagnosis is stated, but the specific sub-criteria confirmation is missing.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The note does not mention any history of Electroconvulsive Therapy (ECT). Since the criterion is about counting a failed ECT trial as an adequate antidepressant trial, and there is no evidence of ECT, this criterion is not applicable to her current status of having failed oral antidepressants.\",\n    [],\n    \"not applicable\"\n  ],\n  \"9\": [\n    \"Sentence 8 states the patient is menopausal. The criterion applies to 'women of childbearing age'. Since she is menopausal, she is not of childbearing age, making this criterion not applicable.\",\n    [8],\n    \"not applicable\"\n  ],\n  \"10\": [\n    \"The patient is 46 years old (Sentence 0), which is within the 18-65 age range.\",\n    [0],\n    \"included\"\n  ],\n  \"11\": [\n    \"Sentence 13 states the patient will provide informed consent, which implies the written consent will be completed.\",\n    [13],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 469,
+    "prompt_eval_count": 1265,
+    "prompt_eval_duration": 786649000,
+    "total_duration": 33852913788
+  },
+  "request_id": "trec-202170__NCT00088699__inc"
+}

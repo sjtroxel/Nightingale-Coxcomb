@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1275128,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7da7349072f6a62deb7032278250308b18a3f8daf36c20e434811b92509bb3bf",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 4.467545834981138,
+    "started_utc": "2026-12-19T00:29:41Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:29:45.254211936Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 103,
+    "eval_duration": 2821005000,
+    "load_duration": 1275128,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a patient currently presenting with symptoms, undergoing examination, and planning to provide informed consent (Sentence 11). There is no mention of the patient having died. Since death is a definitive event that would be explicitly recorded in a clinical note for a living patient, the absence of such information allows us to infer the patient is alive.\",\n    [\n      11\n    ],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 333,
+    "prompt_eval_count": 849,
+    "prompt_eval_duration": 812963000,
+    "total_duration": 3814471234
+  },
+  "request_id": "trec-202121__NCT00490386__exc"
+}

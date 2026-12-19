@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 45-year-old postmenopausal woman with cytologically confirmed breast cancer.\n1. A core biopsy revealed a 3 cm invasive ductal breast carcinoma in the left upper outer quadrant.\n2. The tumor is  HER2-positive and ER/PR negative.\n3. Axillary sampling revealed 5 positive lymph nodes.\n4. CXR was remarkable for metastatic lesions.\n5. The patient is using multivitamins and iron supplements.\n6. She does not smoke or consume alcohol.\n7. She is not sexually active and has no children.\n8. She is a candidate for tumor resection and agrees to do so prior to chemotherapy.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Effect of Trastuzumab on Disease Free Survival in Early Stage HER2-Negative Breast Cancer Patients With ERBB2 Expressing Disseminated Tumor Cells\nTarget diseases: Breast Neoplasms\nInterventions: Doxorubicin, Trastuzumab, Cyclophosphamide, Paclitaxel, Epirubicin, Docetaxel, Carboplatin, Fluorouracil\nSummary: This phase II trial studies the efficacy of trastuzumab treatment in breast cancer patients with stage II-III human epidermal growth factor receptor 2 (HER2)-negative tumors and HER2-expressing bone marrow disseminated tumor cells (DTCs). Administering targeted trastuzumab therapy to these patients may result in the elimination of HER2 expressing disseminated tumor cells and improved disease free survival.\nExclusion criteria:\n 0. Prior chemotherapy for this cancer (excluding initiation of best practice chemotherapy to be given as standard of care as described in this protocol, which may be initiated after the pre-registration bone marrow collection but before final confirmation of eligibility and randomization).\n1. Previous treatment with trastuzumab or any other Her2 targeted therapy.\n2. Presence of an uncontrolled intercurrent illness including, but not limited to, ongoing or active infection, symptomatic congestive heart failure, unstable angina pectoris, cardiac arrhythmia, or psychiatric illness/social situations that would limit compliance with study requirements.\n3. Presence of bone marrow ERBB2 overexpressing DTCs at the time of diagnosis; bone marrow aspiration will be performed in consented patients to evaluate DTCs following pre-registration provided patients meet all eligibility criteria as described in this section.\n4. Eastern Cooperative Oncology Group (ECOG) performance status ≤ 1.\n5. Adequate cardiac function as demonstrated by LVEF of >55% performed no more than 4 weeks prior to randomization.\n6. Normal organ and marrow function as defined below:\n7. leukocytes ≥3,000/mcL\n8. absolute neutrophil count ≥1,500/mcL\n9. platelets ≥100,000/mcL\n10. hemoglobin ≥ 10 g/dL\n11. total bilirubin within institutional upper limits of normal unless related to primary disease\n12. AST(SGOT)/ALT(SGPT) ≤2.0 X institutional upper limit of normal\n13. Creatinine ≤ 1.5 institutional upper limits of normal OR creatinine clearance ≥60 mL/min/1.73 m2 for patients with creatinine levels above institutional normal\n14. If a woman of childbearing potential, patient must use two forms of effective contraception for a minimum of 6 months following trastuzumab. Effective methods of birth control include use of established oral, injected, or implanted hormonal methods of birth control, IUD, IUS, and condoms.\n15. Registration\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "b1d146581957092a7294d400a48bf3aa1f4c17c059f1cc88e54140d23b5396bf",
+  "criterion_count": 16,
+  "kind": "exclusion",
+  "nct_id": "NCT01779050",
+  "patient_id": "trec-202161",
+  "request_id": "trec-202161__NCT01779050__exc"
+}

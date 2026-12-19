@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Patient is a 45-year-old man with a history of anaplastic astrocytoma of the spine complicated by severe lower extremity weakness and urinary retention s/p Foley catheter, high-dose steroids, hypertension, and chronic pain.\n1. The tumor is located in the T-L spine, unresectable anaplastic astrocytoma s/p radiation.\n2. Complicated by progressive lower extremity weakness and urinary retention.\n3. Patient initially presented with RLE weakness where his right knee gave out with difficulty walking and right anterior thigh numbness.\n4. MRI showed a spinal cord conus mass which was biopsied and found to be anaplastic astrocytoma.\n5. Therapy included field radiation t10-l1 followed by 11 cycles of temozolomide 7 days on and 7 days off.\n6. This was followed by CPT-11 Weekly x4 with Avastin Q2 weeks/ 2 weeks rest and repeat cycle.\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Viral Therapy in Treating Patients With Recurrent Glioblastoma Multiforme\nTarget diseases: Anaplastic Astrocytoma, Anaplastic Oligodendroglioma, Mixed Glioma, Recurrent Glioblastoma\nInterventions: Carcinoembryonic Antigen-Expressing Measles Virus, Laboratory Biomarker Analysis, Therapeutic Conventional Surgery\nSummary: This phase I trial studies the side effects and best dose of carcinoembryonic antigen-expressing measles virus (MV-CEA) in treating patients with glioblastoma multiforme that has come back. A virus, called MV-CEA, which has been changed in a certain way, may be able to kill tumor cells without damaging normal cells.\nExclusion criteria:\n 0. Any of the following:\n1. Pregnant women\n2. Nursing women\n3. Men or women of childbearing potential who are unwilling to employ adequate contraception\n4. Active infection =< 5 days prior to registration\n5. History of tuberculosis or history of purified protein derivative (PPD) positivity\n6. Any of the following therapies:\n7. Chemotherapy =< 4 weeks prior to registration (6 wks for nitrosourea-based chemotherapy)\n8. Immunotherapy =< 4 weeks prior to registration\n9. Biologic therapy =< 4 weeks prior to registration\n10. Bevacizumab =< 12 weeks prior to registration\n11. Non-cytotoxic antitumor drugs, i.e., small molecule cell cycle inhibitors =< 2 weeks prior to registration\n12. Radiation therapy =< 6 weeks prior to registration\n13. Any viral or gene therapy prior to registration\n14. Failure to fully recover from acute, reversible effects of prior chemotherapy regardless of interval since last treatment\n15. New York Heart Association classification III or IV\n16. Requiring blood product support\n17. Inadequate seizure control\n18. Expected communication between ventricles and resection cavity as a result of surgery\n19. Human immunodeficiency virus (HIV)-positive test result, or history of other immunodeficiency\n20. History of organ transplantation\n21. History of chronic hepatitis B or C\n22. Other concurrent chemotherapy, immunotherapy, radiotherapy or any ancillary therapy considered investigational (utilized for a non-Food and Drug Administration [FDA]-approved indication and in the context of a research investigation)\n23. Exposure to household contacts =< 15 months old or household contact with known immunodeficiency\n24. Allergy to measles vaccine or history of severe reaction to prior measles vaccination\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "551f354cdbec092e8371af34c4b09be4f9e0ced472ea6c349ec2084b2bdf8809",
+  "criterion_count": 25,
+  "kind": "exclusion",
+  "nct_id": "NCT00390299",
+  "patient_id": "trec-20211",
+  "request_id": "trec-20211__NCT00390299__exc"
+}

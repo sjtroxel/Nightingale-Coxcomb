@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Patient is a 34-year-old woman from Jordan who comes to clinic with some general and non-specific bones and joints pain.\n1. She is married and has 3 children.\n2. Her past medical and drug history are unremarkable.\n3. Her BMI is 23, BP: 120/75, HR: 75/min.\n4. Her laboratory study is remarkable for Vit D: 14ng/ml and otherwise healthy.\n5. (Ca: 9.2mg/dl, Phosphorus: 3.2mg/dl, PTH: 28pg/ml)\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Exploring the Effects of Caltrate Supplement on the Chronic Course of Crohn's Disease Patients With Vitamin D Deficiency\nTarget diseases: Vitamin D Deficiency, Vitamin D Supplement, Crohn's Disease\nInterventions: Caltrate Pill\nSummary: Aims:Prospectively observe the effects of Caltrate supplementation on the chronic course of Crohn's disease patients, analyze whether the effect of Caltrate on CD patients is affected by factors such as disease site, disease activity, treatment, etc.Provide a certain theoretical basis for precision treatment for CD patients in the future.~Design：It is a prospective cohort study. Investigators include a total of 60 participants with CD according to the inclusion and exclusion criteria, and divide them into two groups to assess their initial disease activity and detect related indicators. At the same time，Investigators detect the Vitamin D Gene gene polymorphisms in all participants.One group is given Caltrate 0.6g per day orally, and the control group do not intervene. After 12 months, re-evaluate the disease activity and retest the relevant indicators, and use statistical methods to analyze whether Caltrate supplementation treatment can increase the serum 25 (OH) D level of CD participants, improve the condition of CD participants,relationship with Vitamin D Gene Polymorphism，and analyze the effect of Caltrate on participants with CD is affected by factors such as disease site, disease activity, and treatment.\nInclusion criteria:\n 0. Clearly diagnosed patients with CD\n1. Vitamin D deficiency (<= 20ng / ml)\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "d8ac011814fa2f8a60c65de93af4ecbde92b549c8edcab135afa7fd75dca5bf6",
+  "criterion_count": 2,
+  "kind": "inclusion",
+  "nct_id": "NCT04276636",
+  "patient_id": "trec-202153",
+  "request_id": "trec-202153__NCT04276636__inc"
+}

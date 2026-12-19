@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1491876,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "cf70e6aa075b566a132b8697f7d9f6eb57c2cde68242c54797aa8791d1395798",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 16.740521861996967,
+    "started_utc": "2026-12-19T02:54:45Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:55:02.34918825Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 413,
+    "eval_duration": 13432751000,
+    "load_duration": 1491876,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient has '2+ aortic insufficiency' (Sentence 4) and 'severe aortic valve stenosis' (Sentence 6). The trial requires 'Chronic asymptomatic aortic regurgitation grade 3 or 4'. The patient has moderate (2+) regurgitation, not severe (grade 3/4), and the primary pathology is severe aortic stenosis, not regurgitation. Additionally, the patient is symptomatic (SOB, edema), whereas the criterion requires asymptomatic status.\",\n    [4, 6],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient note indicates the patient 'underwent a preop workup for valvular replacement' (Sentence 7) due to 'critical aortic stenosis' and worsening symptoms. This implies a clear indication for surgical treatment exists. The criterion requires 'No indication for the surgical treatment'.\",\n    [7],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The patient note explicitly states 'EF was 25%' (Sentence 2). The inclusion criterion requires 'LV EF ≥ 50 %'. The patient's EF is significantly below the required threshold.\",\n    [2],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The patient has a 'bicuspid aortic valve' (Sentence 0, 6), which is a congenital heart disease. The criterion requires the 'Absence of... complex congenital heart disease'. A bicuspid aortic valve is generally considered a congenital anomaly. Furthermore, the patient has 'severe aortic stenosis' (Sentence 6) in addition to the regurgitation, which constitutes 'more than mild concomitant valve disease'.\",\n    [0, 6],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 481,
+    "prompt_eval_count": 1119,
+    "prompt_eval_duration": 1170027000,
+    "total_duration": 15045124978
+  },
+  "request_id": "trec-20212__NCT02910349__inc"
+}

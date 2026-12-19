@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 32 yo woman who presents following a severe 'exploding' headache.\n1. She and her husband report that yesterday she was in the kitchen and stood up and hit her head on the corner of a cabinet.\n2. The next morning she developed a sudden 'exploding' headache.\n3. She came to the hospital where head CT showed a significant amount of blood in her right ventricle.\n4. NSGY evaluated her for spontaneous intraventricular hemorrhage with a concern for an underlying vascular malformation.\n5. Cerebral angiogram was done which showed abnormal vasculature with a draining vein from L temporal lobe penetrating deep white matter consistent with AVM.\n6. The patient did continue to have a headaches but they were improving with pain medication.\n7. The patient refused PT evaluation but was ambulating independently without difficulty.\n8. She was discharged to home with her husband on [**2155-12-6**].\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Observational Study of the BrainScope® Ahead™ M-100 in UK Emergency Department Patients With Head Injury\nTarget diseases: Brain Injuries, Craniocerebral Trauma\nInterventions: \nSummary: The purpose of the current study is proposed to prospectively assess how accurately the BrainScope® Ahead™ M-100 can distinguish risk categories for acute head injury.\nExclusion criteria:\n 0. Subjects will be excluded who have forehead, scalp, or skull abnormalities or other conditions that would prevent correct application of the electrode headset on the skin. In addition, subjects with dementia, Parkinson's Disease, multiple sclerosis, seizure disorder, brain tumours, history of brain surgery, psychiatric disorder for which there is a prescribed psychiatric medication taken on a daily basis, substance dependence, history of TIA or stroke within the last year, currently receiving dialysis or in end-stage renal disease, active fever defined as greater than 100 degrees F or 37.7 degrees C, current condition is listed as critical, subject is suffering from an open head injury, subject requires advanced airway management (i.e. mechanical ventilation), currently receiving procedural sedation medications (e.g. benzodiazepine, anaesthetic, NMDA receptor antagonist, or opioid agonist), subjects below the age of 18 years, pregnant women, and prisoners will not be eligible for study. ED normal control subjects will be excluded if there is a suspected neck injury or trauma above the clavicles, a primary complaint of generalized weakness, or a primary complaint of headache or migraine.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "92f00aea4de041ed0a4230bea2b249422547805c31bf2bbba08f97a76ba6c307",
+  "criterion_count": 1,
+  "kind": "exclusion",
+  "nct_id": "NCT01430988",
+  "patient_id": "trec-20213",
+  "request_id": "trec-20213__NCT01430988__exc"
+}

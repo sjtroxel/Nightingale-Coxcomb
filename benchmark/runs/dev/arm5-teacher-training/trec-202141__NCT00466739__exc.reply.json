@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1538766,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "96a642c13602b964ecd92eef34fab606d7fb679813f6daa8568848b1da04ab89",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 21.291267293010605,
+    "started_utc": "2026-12-19T01:56:58Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:57:19.241151664Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 606,
+    "eval_duration": 19993392000,
+    "load_duration": 1538766,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is on Levodopa and Trihexyphenidyl and that medications help, but does not explicitly state the dosing schedule (e.g., 'as needed' vs. 'scheduled'). However, Levodopa is typically a scheduled maintenance therapy, not a rescue therapy. The note mentions he still has difficulty, but this is a symptom of the disease, not evidence of intermittent dosing. Without explicit mention of 'intermittent' or 'as required' use, and given the standard nature of the listed drugs, we assume the criterion is not met.\",\n    [9, 10],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has hypertension and hypercholesterolemia (Sentence 2). These are common conditions and are not described as 'severe' or having greater health significance than Parkinson's in terms of life expectancy. There is no mention of severe heart, liver, kidney disease, or cancer.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any planned hospital admissions, surgeries, or expectations of admission during the study period. The patient is described as living at home with his wife and having no practical issues with compliance.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient is taking Levodopa and Trihexyphenidyl. This is a standard combination therapy for Parkinson's disease (Levodopa is the gold standard, Trihexyphenidyl is a standard anticholinergic adjunct). There is no mention of non-standard combinations like two different dopamine agonists or supratherapeutic doses.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient was diagnosed a year ago and is currently on a stable regimen of Levodopa and Trihexyphenidyl. There is no indication that a new antiparkinson treatment is being introduced at the time of recruitment or during the monitoring period.\",\n    [0, 9],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient is taking Levodopa, which is a primary dopaminergic therapy, not just an adjunct therapy. The criterion excludes patients taking *only* adjunct therapy (e.g., Selegiline, Amantadine, anticholinergic). Since Levodopa is included, this criterion is not met.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention participation in any other clinical trials. The patient is being recruited for this specific study, and there is no evidence of concurrent trial participation.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 1215,
+    "prompt_eval_duration": 763057000,
+    "total_duration": 20885382890
+  },
+  "request_id": "trec-202141__NCT00466739__exc"
+}

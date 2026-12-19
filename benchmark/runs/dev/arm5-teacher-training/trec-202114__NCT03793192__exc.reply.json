@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1552456,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "0adaee44bf5b9b44562a75ac87a24cf1de85781ebf3454ffd1dba0be8359c666",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.382808617025148,
+    "started_utc": "2026-12-19T01:58:26Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:58:52.499844578Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 849,
+    "eval_duration": 24862190000,
+    "load_duration": 1552456,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has COPD and is on supplemental oxygen, but the note does not explicitly state a physical inability to walk. While the patient has agitation, altered mental status, and decreased energy, these do not definitively equate to a physical inability to participate in a walking program. Without a specific statement of physical inability, we assume the criterion is not met based on the instruction to assume facts not mentioned are not true.\",\n    [0, 4],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states O2 sats in the 70s on BipAP with 5L (Sentence 0) and 60s-70s at home (Sentence 2). The criterion excludes patients with saturation <90% refractory to supplemental oxygen. The patient is currently on supplemental oxygen (BipAP 5L) and still has sats <90%, meeting the 'refractory' condition.\",\n    [0, 2],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"The patient note mentions chronic right thigh pain and decreased energy but does not contain any mention of a fall in the previous 6 months. Following the instruction to assume a medically important fact is not true if not mentioned, we infer no recent falls.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note lists a history of ventricular tachycardia and an ICD, but does not provide results of a resting ECG performed at the time of this presentation. There is no mention of 'new ST changes' or current 'tachyarrhythmia' on a resting ECG. Without specific ECG data, we cannot confirm the exclusion, and per instructions, we assume the condition is not present if not documented.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The note states the patient was discharged on [**2132-8-24**] and is now presenting with symptoms, implying a readmission or a new acute event. There is no mention of a planned discharge to hospice or a long-term care facility. The patient has a daughter reporting compliance, suggesting a home support system. We assume the patient is not planned for hospice/LTC as it is not stated.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient has multiple chronic conditions (COPD, CHF, CAD), but there is no statement regarding a life expectancy of less than 3 months. In the absence of a specific prognosis stating <3 months, we assume the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The note mentions the patient has COPD, CHF, and altered mental status, but does not contain a specific statement from the inpatient treating clinician declaring a medical contraindication to a physical activity program. Sentence 8 mentions the patient will comply with the trial protocol, which implies no contraindication was found. We assume no contraindication exists as it is not explicitly stated.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note is written in English and the daughter reports compliance, but there is no explicit statement regarding the patient's ability to communicate in English. However, given the context of the note and the daughter's involvement, and following the instruction to assume facts not mentioned are not true, we assume the patient can communicate in English.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"Sentence 8 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly contradicts the exclusion criterion of being unable or declining to provide informed consent.\",\n    [8],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 1136,
+    "prompt_eval_duration": 741306000,
+    "total_duration": 25899769184
+  },
+  "request_id": "trec-202114__NCT03793192__exc"
+}

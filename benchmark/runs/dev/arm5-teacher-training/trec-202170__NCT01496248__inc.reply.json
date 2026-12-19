@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1078240,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e8ea00fbc6b02f3b855afc3b41dba4aa7b42caac221a5e317ac3c076f308c220",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 13.558960641996237,
+    "started_utc": "2026-12-18T23:42:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:42:26.78467782Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 360,
+    "eval_duration": 12246788000,
+    "load_duration": 1078240,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient has MDD (Major Depressive Disorder) in sentence 0. While the specific DSM-IV criteria are not listed, the diagnosis of MDD is the primary premise, and in clinical notes, a stated diagnosis implies the criteria were met. Therefore, the patient is considered to meet this criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to be in remission with a MADRS score of 8 on two consecutive visits. The patient note states the patient has 'persistent feelings of sadness', 'mood is still depressed', and a HAM-D score of 20 (sentence 12), which indicates active, moderate-to-severe depression, not remission. Furthermore, there is no mention of MADRS scores or a history of remission. The patient clearly does not meet the remission requirement.\",\n    [0, 1, 2, 3, 12],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires a determination by the primary psychiatric clinician that the patient would benefit from adjuvant treatment. The patient note mentions the patient is on antidepressants with persistent symptoms (sentence 3), suggesting a need for adjuvant therapy, but it does not contain a specific statement or determination from the clinician regarding the benefit of Korean Red Ginseng specifically. While sentence 13 mentions compliance, it does not confirm the clinician's specific determination for this intervention. Thus, there is insufficient direct evidence.\",\n    [3, 13],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 474,
+    "prompt_eval_count": 903,
+    "prompt_eval_duration": 864558000,
+    "total_duration": 13144690227
+  },
+  "request_id": "trec-202170__NCT01496248__inc"
+}

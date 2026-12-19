@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 57-year old farmer was diagnosed with Parkinson's disease a year ago.\n1. He experiences slowness of movement and tremors.\n2. His past medical history is significant for hypertension and hypercholesterolemia.\n3. He lives with his wife.\n4. They have three children.\n5. He used to be active with planting and taking care of their farm animals before his diagnosis.\n6. The patient complains of shaking and slow movement.\n7. He had difficulty entering through a door, as he was frozen and needed guidance to step in.\n8. His handwriting is getting smaller.\n9. He is on Levodopa and Trihexyphenidyl.\n10. He stated his medications help with shaking and slow movement.\n11. But he still has difficulty initiating movements, stiffness and slowness in general.\n12. He is an alert and cooperative man who doesn't have any signs of dementia.\n13. He doesn't smoke or use any illicit drugs.\n14. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Evaluation of Using Vibrotactile Coordinated Reset for Management of Parkinson's Disease\nTarget diseases: Parkinson Disease\nInterventions: Tactile Stimulation Glove\nSummary: This is a study to evaluate peripheral vibrotactile coordinated reset stimulation for Parkinson's disease seeks to explore the safety and efficacy of an experimental non-invasive method to aid in the symptoms of Parkinson's disease. The purpose of the study is to verify the safety and tolerability of non-painful sensory (tactile) vibratory stimulation delivered to the fingertips of patients with Parkinson's disease.\nInclusion criteria:\n 0. Age 18 and older\n1. Diagnosis of idiopathic Parkinson's disease.\n2. Levodopa responsiveness as defined by at least a 30% reduction in Movement Disorders Society Unified Parkinson's Disease Rating Scale (MDS-UPDRS) motor subscale (excluding tremor scores) in the ON vs off medication state.\n3. Willing to participate in the vibrotactile stimulation sessions for 2 consecutive days initially and willing to return for follow-up visits\n4. Able to provide informed consent.\n5. Appropriate social support\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "35c7983e0e1b4bc65dd48056b968ef347deee5c11e87e3197a69f7ebc9fdb0e5",
+  "criterion_count": 6,
+  "kind": "inclusion",
+  "nct_id": "NCT03857867",
+  "patient_id": "trec-202141",
+  "request_id": "trec-202141__NCT03857867__inc"
+}

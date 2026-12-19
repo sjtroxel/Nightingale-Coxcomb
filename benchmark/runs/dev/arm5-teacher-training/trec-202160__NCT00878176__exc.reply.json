@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1376698,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "aab08e3d3f1e5128d645fa996c683f0d2061dc3308c21ca938c8c0f27c7a1677",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 39.62795742799062,
+    "started_utc": "2026-12-18T23:20:40Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:21:20.039586112Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 723,
+    "eval_duration": 37602801000,
+    "load_duration": 1376698,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention any history of psychiatric disorders. As psychiatric status is a significant medical fact, its absence in the note implies the patient does not have a known disorder.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient is identified as a 63-year-old man. Pregnancy is biologically impossible for a male patient, making this criterion not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The note mentions normal blood chemistry and no history of neurologic diseases, diabetes, spinal cord injury, or MS. There is no evidence of severe/uncontrolled diabetes or peripheral nerve involvement.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention Reiter's syndrome. This is a specific diagnosis that would likely be documented if present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has normal coagulation parameters (PT, PTT, INR, Platelets) and no mention of active degenerative disc disease, recent spinal cord injury, or recent CVA. The note indicates normal blood chemistry, suggesting no bleeding complications.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient presents with urinary retention, not incontinence. There is no mention of extra urethral incontinence.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient's primary complaint is acute urinary retention, not pelvic pain of uncertain etiology. The note does not mention pelvic pain as a primary diagnosis.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The CT scan revealed a large prostate and bladder filled with urine, and the patient is a candidate for TURP (Transurethral Resection of the Prostate), which is a treatment for obstructive voiding disorders. This indicates the patient has an anatomic obstructive voiding disorder.\",\n    [1, 2],\n    \"excluded\"\n  ],\n  \"8\": [\n    \"The urinalysis shows negative nitrite, negative leukocyte esterase, and negative urine culture (U/C). These findings rule out a current urinary tract infection.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The PSA level is 3.5 ng/mL, which is within normal limits, and there is no mention of malignancy in the urinary tract. The CT scan showed a large prostate but did not indicate cancer.\",\n    [1, 3],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient is male, and conditions like cystocele, urethrocele, and enterocele are specific to female pelvic anatomy. Therefore, this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"11\": [\n    \"The patient note does not mention interstitial cystitis or its clinical symptoms. The urinalysis is largely normal except for cloudy appearance, which is non-specific and does not confirm IC.\",\n    [3],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 450,
+    "prompt_eval_count": 1125,
+    "prompt_eval_duration": 1016921000,
+    "total_duration": 38837834469
+  },
+  "request_id": "trec-202160__NCT00878176__exc"
+}

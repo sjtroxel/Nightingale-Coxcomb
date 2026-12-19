@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 34 year old woman with Marfan's syndrome and known severe mitral valve prolapse with regurgitation, who was planned for a MV repair but was lost to follow-up.\n1. She remains symptomatic and is now prepared to undergo mitral valve repair/replacement surgery.\n2. EF of 65% on TTE.\n3. Past Medical History:\nMarfans Syndrome\nMVP with severe mitral regurgitation\nGastric reflux disease\nHistory of gestational diabetes mellitus\nHypertension with pregnancy\nObesity\nc-section x 2\nlaser eye surgery\ncataract surgery\nfoot surgery (shorten bone length)\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Determinants of the Progression and Outcome of Mitral Regurgitation\nTarget diseases: Mitral Valve Insufficiency\nInterventions: Blood biomarkers, DNA collection, Echocardiography, Cardiopulmonary exercise testing, Magnetic resonance imaging (MRI), Exercise stress doppler echocardiography, Holter ECG\nSummary: Mitral regurgitation (MR) is one of the most frequent valve lesions, both in North America and in Europe, and its prevalence is increasing with the aging of the population. Organic Mitral Regurgitation (OMR) and Ischemic Mitral Regurgitation are the 2 main categories of MR. Organic or primary MR is caused by an anatomic alteration of the valvular or subvalvular mitral apparatus and refers to rheumatic MR and degenerative MR that includes mitral leaflet prolapse and flail leaflet. In the past 20 years, degenerative MR has become, by far, the most frequent cause of severe MR leading to surgery in the western world. However, the best current treatment for OMR remains uncertain and controversial. We have obtained preliminary data showing that OMR is a dynamic lesion. Hence, the echocardiographic evaluation of MR at rest, as generally performed during routine clinical exam, does not necessarily reflect the status of MR during patient's daily activities and thereby does not adequately assess the risk of rapid progression and poor outcome in these patients. The objective of this study is to identify the independent predictors of disease progression and outcome in patients with asymptomatic chronic OMR and to develop and validate novel imaging and circulating biomarkers to improve risk stratification and therapeutic decision-making process in patients with chronic asymptomatic primary OMR.\nInclusion criteria:\n 0. Age > 18 or 21 years (Legal age according to the countries involved in this study)\n1. Presence of at least mild chronic OMR defined as an ERO ≥10mm2 and/or a regurgitant volume ≥20mL\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "5d761c68bcd19456c28c8af3421a98f5c9c7b6002a489081ef88776453ea1eb6",
+  "criterion_count": 2,
+  "kind": "inclusion",
+  "nct_id": "NCT01835054",
+  "patient_id": "trec-202112",
+  "request_id": "trec-202112__NCT01835054__inc"
+}

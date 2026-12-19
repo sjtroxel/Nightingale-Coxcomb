@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1069370,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ee5293d31fa28acd71fd4f11f9f861de1929797b3a550d611094be88e7d73889",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 17.423707701993408,
+    "started_utc": "2026-12-18T21:46:35Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:46:52.762538982Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 484,
+    "eval_duration": 16180410000,
+    "load_duration": 1069370,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is diagnosed with acromegaly (Sentence 0) and has a residual tumor confirmed by MRI (Sentence 4), indicating the condition is not fully resolved. However, the criterion requires the patient to 'receive treatment'. The note states the patient had surgery 4 months ago (Sentence 0) and is currently on follow-up (Sentence 1), but does not explicitly state that a *new* treatment (surgical or medical) is planned or being received at this time. While the patient has uncontrolled disease, the specific action of receiving treatment is not confirmed in the text.\",\n    [0, 1, 4],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states in Sentence 7 that 'The patient will provide informed consent', which directly satisfies the requirement to agree to participate and provide written consent.\",\n    [7],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note does not contain any information regarding the specific clinic or hospital where the patient is being treated. It only mentions 'the clinic' generically. Without specific mention of 'Emory Clinic' or 'Emory University hospital', we cannot confirm eligibility based on the text provided.\",\n    [],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The patient has acromegaly (Sentence 0). The lab studies show an IGF-1 level of 4.5 ULN (Sentence 2) and a random GH level of 4 ug/L (Sentence 3), which indicates the disease is uncontrolled. The patient is not newly diagnosed (surgery was 4 months ago), but meets the 'uncontrolled on current therapy' aspect due to elevated markers. The criterion for nonfunctioning tumors is not applicable as the patient has acromegaly.\",\n    [0, 2, 3, 5],\n    \"included\"\n  ],\n  \"4\": [\n    \"The patient is described as a '41-year-old man' in Sentence 0. Since 41 is greater than 18, the patient meets the age requirement.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 943,
+    "prompt_eval_duration": 621616000,
+    "total_duration": 17044659910
+  },
+  "request_id": "trec-202156__NCT01568359__inc"
+}

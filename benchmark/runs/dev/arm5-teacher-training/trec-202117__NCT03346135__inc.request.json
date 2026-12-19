@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 64yo woman with multiple myeloma, s/p allogeneic transplant with recurrent disease and with systemic amyloidosis (involvement of lungs, tongue, bladder, heart), on hemodialysis for ESRD who represents for malaise, weakness, and generalized body aching x 2 days.\n1. She was admitted last week with hypercalcemia and treated with pamidronate 30mg, calcitonin, and dialysis.\n2. Patient was Initially treated with melphalan and prednisone, followed by VAD regimen, and autologous stem cell transplant.\n3. With relapse of her myeloma, she received thalidomide velcade and thalidomide, which were eventually also held due to worsening edema and kidney function.\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Daratumumab After Stem Cell Transplant in Treating Patients With Multiple Myeloma\nTarget diseases: Plasma Cell Myeloma, Secondary Amyloidosis\nInterventions: Autologous Hematopoietic Stem Cell Transplantation, Daratumumab, Laboratory Biomarker Analysis, Melphalan\nSummary: This phase II trial studies how well daratumumab after a stem cell transplant works in treating patients with multiple myeloma. Monoclonal antibodies, such as daratumumab, may kill cancer cells that are left after chemotherapy.\nInclusion criteria:\n 0. All subjects must have the ability to understand and the willingness to sign a written informed consent\n1. Histologically confirmed diagnosis of multiple myeloma; (patients with multiple myeloma with secondary amyloidosis are eligible)\n2. Received at least two cycles of any regimen as initial systemic therapy for multiple myeloma and are within 2-13 months of the first dose of initial therapy\n3. Eastern Cooperative Oncology Group (ECOG) =< 2\n4. Patients with planned standard of care ASCT using melphalan 200 mg/m^2; dose modifications in accordance with creatinine clearance levels are allowed per physician judgment\n5. Adequate organ function for high dose chemotherapy and autologous stem cell transplant (as per institution standard operating procedure [SOP])\n6. Adequate cell dose > 2.5 x 10^6 CD34+ cells/kg\n7. Absolute neutrophil count (ANC) >= 1000/mm^3\n8. Platelet count >= 75,000/mm^3; platelet transfusions to help patients meet eligibility criteria are not allowed within 7 days before study enrollment\n9. Total bilirubin =< 1.5 x the upper limit of normal (ULN)\n10. Aspartate aminotransferase (AST) =< 3 x ULN\n11. Alanine aminotransferase (ALT) =< 3 x ULN\n12. Calculated creatinine clearance >= 30 mL/min\n13. Woman of childbearing potential must be practicing a highly effective method of birth control consistent with local regulations regarding the use of birth control methods for subjects participating in clinical studies: e.g., established use of oral, injected, or implanted hormonal methods of contraception; placement of an intrauterine device or intrauterine system; barrier methods; condom with spermicidal foam/gel/film/cream/suppository or occlusive cap (diaphragm or cervical/vault caps) with spermicidal foam/gel/film/cream/suppository; male partner sterilization; true abstinence (when this is in line with the preferred and usual lifestyle of the subject) during and after the study (6 months after the last dose of daratumumab for women)\n14. A man who is sexually active with a woman of childbearing potential and has not had a vasectomy must agree to use a barrier method of birth control, e.g., either condom with spermicidal foam/gel/film/cream/suppository or partner with occlusive cap (diaphragm or cervical/vault caps) with spermicidal foam/gel/film/cream/suppository, and all men must also not donate sperm during the study and for 6 months after receiving the last dose of study drug\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f2d4d10f36a0dc212702c02375b62283989ceb44f82a39c098247f2365e574b1",
+  "criterion_count": 15,
+  "kind": "inclusion",
+  "nct_id": "NCT03346135",
+  "patient_id": "trec-202117",
+  "request_id": "trec-202117__NCT03346135__inc"
+}

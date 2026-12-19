@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1529696,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "318124f66fcdba8fc786c27b0ed2be2499e0ce8ef9a4638fc7174bb14b6fc288",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 42.30849994899472,
+    "started_utc": "2026-12-19T00:04:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:04:43.349424745Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1034,
+    "eval_duration": 40541378000,
+    "load_duration": 1529696,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not provide an ASA classification. However, the patient is described as having 'no acute distress' (sentence 8) and stable vital signs aside from fever and tachycardia consistent with acute cholecystitis. There is no evidence of severe systemic compromise typically associated with ASA IV/V. Assuming the absence of mention implies the patient does not meet the high-risk criteria.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient is febrile and has leukocytosis (sentences 6, 11), but there is no mention of hypotension, organ failure, or septic shock. The blood pressure is 150/85 (sentence 7), which contradicts the hypotension seen in septic shock.\",\n    [6, 7, 11],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The ultrasound results (sentence 12) show gallstones, biliary sludge, and CBD stones, but explicitly do not mention perforation or abscess. The physical exam notes tenderness without rebound (sentence 9), which argues against perforation. Absence of mention for these specific complications suggests they are not present.\",\n    [9, 12],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has a history of hypercholesterolemia and NVDs (sentence 3), but no secondary disease requiring additional antibiotics is mentioned. The trial intervention includes antibiotics for the primary condition, but no *additional* need due to a *secondary* disease is indicated.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention any known intolerance to Moxifloxacin. In the absence of such a history, we assume the patient can tolerate the drug.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient is a 54-year-old woman who is explicitly stated to be menopausal (sentence 4). This makes pregnancy impossible. There is no mention of breastfeeding.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient has acute cholecystitis but is described as having 'no acute distress' (sentence 8) and stable oxygenation. There is no indication of a life expectancy less than 48 hours.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"There is no mention of liver disease, Child-Pugh score, or end-stage liver disease in the patient note. The absence of this information suggests the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention any psychiatric or severe neurologic diseases. The patient is able to provide informed consent (sentence 14), implying cognitive function is intact.\",\n    [14],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient's heart rate is 115 (sentence 7), which is tachycardia, not bradycardia. There is no mention of other symptomatic arrhythmias.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient has a history of hypercholesterolemia (sentence 3) and elevated BP (sentence 7), but no 'significant cardiac disease' (e.g., heart failure, recent MI, severe valvular disease) is mentioned. The tachycardia is likely reactive to the acute infection.\",\n    [3, 7],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"There is no mention of a known long QT disorder in the patient's history or current presentation.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The laboratory analysis mentions elevated ESR and leukocytosis (sentence 11) but does not report any electrolyte disorders, specifically hypocalcemia. Absence of mention implies normal electrolytes.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"There is no mention of known intolerance to chinolones (the class of drugs Moxifloxacin belongs to).\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note does not mention any prior participation in this specific trial. Sentence 14 states the patient will provide informed consent, implying a new enrollment.\",\n    [14],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 762,
+    "prompt_eval_count": 1207,
+    "prompt_eval_duration": 1069162000,
+    "total_duration": 41828888039
+  },
+  "request_id": "trec-202163__NCT00447304__exc"
+}

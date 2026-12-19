@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 795363,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5f1f2dea27b9c277a363379bec75b469a4b4f917332c4996b0fe34c10734f788",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 24.941219091997482,
+    "started_utc": "2026-12-19T00:18:40Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:19:05.226364144Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 709,
+    "eval_duration": 23270126000,
+    "load_duration": 795363,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a known diagnosis of COPD (Sentence 2). The note mentions BPH and obesity but does not list any other respiratory disorders such as asthma, bronchiectasis, or interstitial lung disease. Assuming the absence of mention implies absence of other respiratory disorders.\",\n    [2, 5, 8],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention a diagnosis of α1-antitrypsin deficiency. As this is a specific genetic condition that would typically be noted if present, its absence in the history suggests the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient's history includes COPD, BPH, and obesity. There is no mention of other significant inflammatory diseases (e.g., rheumatoid arthritis, lupus, vasculitis). Assuming no mention means no such history.\",\n    [2, 5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient presents with acute shortness of breath that began a day ago and progressively worsened (Sentences 0, 1), and is described as 'acutely ill' (Sentence 8). This clinical picture strongly suggests a COPD exacerbation occurring within the last 4 weeks.\",\n    [0, 1, 8],\n    \"excluded\"\n  ],\n  \"4\": [\n    \"The patient note details past medical history (COPD, BPH) and current symptoms but contains no mention of any prior lung surgeries. Assuming no mention implies no history of lung surgery.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The note lists past medical history including COPD and BPH, but does not mention a recent diagnosis of cancer. Assuming the absence of this significant diagnosis in the history implies it is not present.\",\n    [2, 5],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient's medication list includes Duo-Neb (albuterol/ipratropium), Vit D3, and Flomax (tamsulosin). There is no mention of oral corticosteroids (e.g., prednisone). Assuming no mention implies no recent use.\",\n    [7],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient has a family history of HTN (Sentence 6) and a current BP of 135/80 (Sentence 9), which is not indicative of significant cardiovascular comorbidity on its own. There is no mention of heart failure, coronary artery disease, or arrhythmias. Assuming no mention implies no significant cardiovascular comorbidity.\",\n    [6, 9],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient is obese (BMI 40, Sentence 9) and has COPD, but the note does not mention any specific orthopedic or musculoskeletal problems (e.g., fractures, severe arthritis, joint replacements) that would limit participation. Assuming no mention implies no significant problems.\",\n    [8, 9],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 484,
+    "prompt_eval_count": 987,
+    "prompt_eval_duration": 933865000,
+    "total_duration": 24546794690
+  },
+  "request_id": "trec-202128__NCT01314807__exc"
+}

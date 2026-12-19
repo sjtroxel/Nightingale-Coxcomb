@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15-year-old boy with asthma diagnosed a year ago.\n1. He presents with shortness of breath, chest tightening and cough.\n2. According to his mother, he didn't respond to the usual corticosteroid inhaler.\n3. He was admitted to the emergency department with diagnosis of severe asthma exacerbation.\n4. He is a candidate for general corticosteroid therapy.\n5. Spirometry revealed a forced expiratory volume in the first second (FEV1) of 60% of the predicted.\n6. His past medical history is non-significant.\n7. His family history is significant for asthma in his mother and his uncle.\n8. He used to be treated with combination of inhaled corticosteroids and Zafirlukast.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: A Phase 3a, Repeat Dose, Open-label, Long-term Safety Study of Mepolizumab in Asthmatic Subjects\nTarget diseases: Asthma\nInterventions: Mepolizumab, SOC\nSummary: This is a multi-center, open-label, long-term study of subcutaneously (SC) administered mepolizumab 100mg in addition to standard of care (SOC), in subjects with severe eosinophilic asthma. This study will enroll a subset of subjects from Study MEA115661 who have demonstrated clear benefit from therapy and who without continuation of mepolizumab therapy are individuals at greatest risk of serious deterioration of their health status. In order to target individuals at greatest risk for serious deterioration of their health status, only subjects from the MEA115661 study with a history of life-threatening or seriously debilitating asthma, will be allowed to participate. Subjects meeting all of the eligibility criteria for the study will be offered the opportunity to consent for this study of up to 128 weeks in length (including the Follow-Up Visit). This study will give opportunity to extend the collection of clinical data for long-term use and further assess the sustainability of efficacy in a population likely to experience significant loss of asthma control and the need for higher doses of systemic steroids if returned to SOC only.\nExclusion criteria:\n 0. Health Status: Clinically significant change in health status during MEA115661 which in the opinion of the investigator would make the subject unsuitable for participation in this long-term study.\n1. Pregnancy: Subjects who are pregnant or breastfeeding. Subjects should not be enrolled if they plan to become pregnanDeart during the time of study participation.\n2. Exacerbation History: Subjects who received placebo in MEA115588 and had NO exacerbations during the study.\n3. Oral Corticosteroid Use: Subjects who received placebo in MEA115575 and were able to discontinue oral corticosteroid therapy by the end of the study.\n4. Smoking Status: Current smokers\n5. Previous Significant Protocol Deviation: Subjects who were excluded from the per protocol analysis due to significant protocol deviations in either study MEA115575 or MEA115588.\n6. Electrocardiogram (ECG) Assessment: A clinically significant ECG abnormality at the exit visit of MEA115661, as determined by the investigator.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "f279c3964e075731d2a4d49f883ce0f60c8dc339c17c6ff0f1d81d683d31f67d",
+  "criterion_count": 7,
+  "kind": "exclusion",
+  "nct_id": "NCT02135692",
+  "patient_id": "trec-202159",
+  "request_id": "trec-202159__NCT02135692__exc"
+}

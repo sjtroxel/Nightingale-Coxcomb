@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1072710,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ab396aa7dce0c6c171f3d46a0e792b131f8b60c728f49eb362e3689b2db7c58b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 55.66938960299012,
+    "started_utc": "2026-12-18T22:29:35Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:30:30.491427546Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1613,
+    "eval_duration": 53444887000,
+    "load_duration": 1072710,
+    "message": {
+      "content": "{\n  \"0\": [\"Criterion 0 is a section header, not a specific exclusion criterion. It is not applicable to the patient.\", [], \"not applicable\"],\n  \"1\": [\"The patient note does not mention participation in any other study with an investigational drug or device. As this is a significant medical fact that would typically be documented if present, we assume the patient is not participating in another study.\", [], \"not excluded\"],\n  \"2\": [\"The patient is a 62-year-old man. The criterion applies to women who are pregnant, lactating, or of childbearing potential. Therefore, this criterion is not applicable to this male patient.\", [0], \"not applicable\"],\n  \"3\": [\"The patient note lists current medications (Levothyroxine, Atorvastatin, HTCZ) but does not mention niacin use. There is no evidence of niacin use within 7 days prior to the stroke. Assuming the absence of mention implies non-use for a specific recent medication history.\", [5], \"not excluded\"],\n  \"4\": [\"Criterion 4 is a section header, not a specific exclusion criterion. It is not applicable to the patient.\", [], \"not applicable\"],\n  \"5\": [\"The patient denied chest pain (sentence 1) and vital signs were stable (sentence 6). There is no mention of unstable angina. Assuming the absence of symptoms and diagnosis implies the condition is not present.\", [1, 6], \"not excluded\"],\n  \"6\": [\"The patient denied chest pain (sentence 1) and had stable vital signs (sentence 6). There is no mention of acute myocardial infarction. Assuming the absence of symptoms and diagnosis implies the condition is not present.\", [1, 6], \"not excluded\"],\n  \"7\": [\"The patient note does not mention any concurrent arterial bleeding. Assuming the absence of this acute event implies it is not present.\", [], \"not excluded\"],\n  \"8\": [\"The patient note does not mention active peptic ulcer disease. Assuming the absence of this diagnosis implies it is not present.\", [], \"not excluded\"],\n  \"9\": [\"The patient note does not provide a platelet count. However, the patient received t-PA (sentence 10), which typically requires a normal platelet count. While not explicitly stated, the administration of t-PA strongly implies the count was not <100,000. However, strictly speaking, the number is missing. But given the context of t-PA administration, it is highly probable the patient is not excluded. Let's assume the note implies normal labs required for t-PA.\", [10], \"not excluded\"],\n  \"10\": [\"The patient note does not mention INR or warfarin use. The patient is on Atorvastatin and HTCZ, not warfarin. Without warfarin, an INR > 1.3 would be unusual and likely noted if present. Assuming normal coagulation profile given t-PA administration.\", [5, 10], \"not excluded\"],\n  \"11\": [\"The patient is taking Levothyroxine, Atorvastatin, and HTCZ (sentence 5). None of these are bile acid sequestrants (colestipol or cholestyramine).\", [5], \"not excluded\"],\n  \"12\": [\"The patient's vital signs were stable (sentence 6). While a specific systolic BP is not given, 'stable' in the context of stroke admission and t-PA administration implies it is not critically low (<100 mmHg).\", [6], \"not excluded\"],\n  \"13\": [\"The patient has a history of hypothyroidism (sentence 2) but no mention of significant hepatic dysfunction. Assuming the absence of this diagnosis implies it is not present.\", [2], \"not excluded\"],\n  \"14\": [\"The patient note does not mention an allergy to aspirin. Assuming the absence of this history implies the patient is not allergic.\", [], \"not excluded\"],\n  \"15\": [\"The patient is taking Levothyroxine, Atorvastatin, and HTCZ (sentence 5). None of the listed excluded drugs (amiodarone, gemfibrozil, etc.) are mentioned. Atorvastatin is a statin, not a fibrate or the other listed agents.\", [5], \"not excluded\"],\n  \"16\": [\"The patient note does not mention an allergy or hypersensitivity to extended-release niacin. Assuming the absence of this history implies the patient is not allergic.\", [], \"not excluded\"],\n  \"17\": [\"The patient is currently taking Atorvastatin (sentence 5), a statin agent. There is no mention of an allergy or hypersensitivity to statins. The fact that he is taking one implies he is not allergic.\", [5], \"not excluded\"],\n  \"18\": [\"Criterion 18 is a section header, not a specific exclusion criterion. It is not applicable to the patient.\", [], \"not applicable\"],\n  \"19\": [\"The patient note does not mention a prior history of dementia. The patient presented with acute stroke symptoms. Assuming the absence of this history implies it is not present.\", [], \"not excluded\"],\n  \"20\": [\"The patient note states the patient will comply with the trial protocol without practical issues (sentence 13). This implies a fixed address and likelihood to present for follow-up.\", [13], \"not excluded\"],\n  \"21\": [\"The patient is a 62-year-old with a stroke but no mention of terminal illness or limited life expectancy. The patient is being admitted for monitoring and recovery. Assuming life expectancy is >24 weeks.\", [], \"not excluded\"],\n  \"22\": [\"The patient's pre-stroke modified Rankin score is not explicitly stated. However, the patient presented with acute symptoms and was admitted. Without evidence of significant pre-stroke disability (mRS > 2), and given the acute nature, we cannot confirm exclusion. However, strictly, the pre-stroke status is not detailed. But sentence 13 implies compliance and no practical issues, suggesting functional independence. We will assume not excluded based on lack of evidence for disability.\", [], \"not excluded\"],\n  \"23\": [\"The patient note does not mention glucose levels. However, the patient received t-PA (sentence 10), which requires glucose > 50 mg/dl. This implies the glucose was not < 50 mg/dl.\", [10], \"not excluded\"],\n  \"24\": [\"The patient has hypertension, hyperlipidemia, and hypothyroidism (sentence 2), which are common comorbidities. There is no mention of severe hepatic, cardiac, or renal failure, or other complex diseases confounding assessment. Assuming the patient does not have these serious illnesses.\", [2], \"not excluded\"],\n  \"25\": [\"Criterion 25 is a section header, not a specific exclusion criterion. It is not applicable to the patient.\", [], \"not applicable\"],\n  \"26\": [\"The initial CT angiogram reported no acute intracranial findings (sentence 9), and MRI showed an acute infarct (sentence 12). There is no evidence of primary intra-parenchymal hemorrhage.\", [9, 12], \"not excluded\"],\n  \"27\": [\"The MRI revealed an acute infarct (sentence 12), which is a vascular cause. There is no evidence of a nonvascular cause for the neurological symptoms.\", [12], \"not excluded\"]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 475,
+    "prompt_eval_count": 1453,
+    "prompt_eval_duration": 1251549000,
+    "total_duration": 54949919563
+  },
+  "request_id": "trec-202147__NCT00796887__exc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Fernandez is a 41 year man who is a professional soccer player.\n1. He came to the clinic with itchy foot.\n2. Physical exam revealed localized scaling and maceration between the third and fourth of his right toe.\n3. It became inflamed and sore, with mild fissuring.\n4. The dorsum and sole of the foot was unaffected.\n5. There is no pus or tearing in the affected area.\n6. He didn't use ant topical ointment on the lesion and has no positive history for any underlying disease such as DM.\n7. He smokes 15 cigarettes per day and drinks a beer per day.\n8. His family history is positive for hyperlipidemia in her mother and MI in her father.\n9. He is in relation with several partners and use condom during the intercourse.\n10. His physical exam and lab studies were normal otherwise.\n11. Tinea pedis infection confirmed as his diagnosis by the observation of segmented fungal hyphae during a microscopic KOH wet mount examination.\n12. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Paired Psoriasis Lesion, Comparative, Study to Evaluate MOL4239 in Psoriasis\nTarget diseases: Psoriasis\nInterventions: MOL4239, Placebo\nSummary: The purpose of this study is to determine whether MOL4239 is effective in adult subjects with mild to moderate plaque psoriasis by comparing two target lesions in which each subject will apply MOL4239 ointment to one target lesion and placebo ointment to the contralateral target lesion twice a day for 28.5 consecutive days.\nInclusion criteria:\n 0. Adults, males or females, 18 to 72 years of age (both inclusive.)\n1. Mild to moderate plaque psoriasis with lesions that in total are no more than 9.9% BSA and with a baseline Psoriasis Severity Score (PSS) of 6 or more.\n2. Identification of bilaterally symmetrical or approximately equivalent target lesions of at least 2.5 x 2.5 cm (\n3. 6 cm2) on the trunk, arms or legs to mid calf with a Psoriasis Severity Score (PSS) of 6 or greater.\n4. Willing to avoid tanning devices or exposure of the treated skin to the sun.\n5. Willing to not use cosmetics, including lotions, creams, and moisturizers on the treated lesions.\n6. Use of Eucerin® is allowed on all non-test site areas.\n7. Willing to forgo systemic and other topical treatments for psoriasis during the course of the study.\n8. Willing to avoid bathing or swimming for two hours after study drug treatment.\n9. Negative urine pregnancy test at Screening and baseline for women of childbearing potential (WOCP).\n10. Sexually active WOCP participating in the study must agree to use a medically acceptable method of contraception while on study.\n11. Must have recovered from the effects of any surgery, other than minor office surgical procedures, and a minimum of 3 months must have elapsed from the day of surgery to the day of screening.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "c407dee20bf1ca9a681a734724db6a47bb3b4dab23fdcca8f3d18d9173ef322a",
+  "criterion_count": 12,
+  "kind": "inclusion",
+  "nct_id": "NCT01826201",
+  "patient_id": "trec-202148",
+  "request_id": "trec-202148__NCT01826201__inc"
+}

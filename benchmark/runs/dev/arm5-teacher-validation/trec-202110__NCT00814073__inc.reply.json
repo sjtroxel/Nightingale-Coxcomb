@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1689625,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4b07adf9efeeefdd69870c0962dfc60e2cbfbf2451f94a1522e9d06342740407",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.704454442020506,
+    "started_utc": "2026-12-18T21:32:18Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:32:44.382509742Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 782,
+    "eval_duration": 25425160000,
+    "load_duration": 1689625,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient has a 5-year history of 'systemic mastocytosis' (Sentence 0). However, the specific WHO classification subtype (Smouldering or Severe Indolent) is not explicitly mentioned. While the clinical presentation (flares, high tryptase) is consistent with these conditions, the note lacks the definitive diagnostic label required by the criterion. Therefore, there is not enough information to confirm the specific subtype.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion requires documented evaluable disease based on histological criteria (biopsy results). The patient note mentions a history of the disease and lab results (CBC, tryptase) but does not contain any information regarding skin or bone marrow biopsy results or histological patterns. Since biopsy results are a specific medical fact that would be recorded if present, their absence suggests the criterion cannot be confirmed.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires documented treatment failure of handicaps with at least one optimized therapy (Anti H1, Anti H2, PPI, etc.). The patient is currently on a regimen including histamine receptor blockers (Anti H1/H2) and PPI (Sentence 7), yet she is experiencing severe flares (3 in 2 months) requiring IV steroids (Sentence 1, 2). This indicates that her current optimized therapy is failing to control her symptoms (handicaps).\",\n    [1, 2, 7],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires at least two handicaps, including at least one from a specific list (pruritus, flushes, depression, fatigue). The patient presents with 'flushing' (Sentence 0), which is one of the required handicaps. However, the note does not quantify the frequency of flushes (needs ≥8/week) nor does it mention a second handicap (e.g., pruritus score, depression score, stool count, etc.). Without a second documented handicap or specific scores, the criterion cannot be met.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion requires an OPA (Overall Performance Assessment) score ≥ 2. The patient note describes the patient's symptoms and treatment but does not provide an OPA score or a specific assessment of general handicap severity that maps to this scale. This specific metric is missing from the note.\",\n    [],\n    \"not enough information\"\n  ],\n  \"5\": [\n    \"The criterion requires an ECOG performance status ≤ 2. The note states the patient is 'otherwise healthy' (Sentence 0) and was 'stabilized' and 'discharged' (Sentence 6, 7), implying she is ambulatory and capable of self-care. However, the specific ECOG score is not explicitly documented in the text. While likely met, the explicit value is missing.\",\n    [0, 6, 7],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The criterion requires adequate organ function. The note mentions 'CBC was at her baseline, w/normal differential' (Sentence 3) and high tryptase (Sentence 4), but does not provide specific values for liver function (AST, ALT, bilirubin), renal function (creatinine, eGFR), or other organ systems required to definitively confirm 'adequate organ function'.\",\n    [3, 4],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 646,
+    "prompt_eval_count": 1127,
+    "prompt_eval_duration": 603886000,
+    "total_duration": 26236128132
+  },
+  "request_id": "trec-202110__NCT00814073__inc"
+}

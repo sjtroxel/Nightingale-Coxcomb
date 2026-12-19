@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. Patient is a 34-year-old woman from Jordan who comes to clinic with some general and non-specific bones and joints pain.\n1. She is married and has 3 children.\n2. Her past medical and drug history are unremarkable.\n3. Her BMI is 23, BP: 120/75, HR: 75/min.\n4. Her laboratory study is remarkable for Vit D: 14ng/ml and otherwise healthy.\n5. (Ca: 9.2mg/dl, Phosphorus: 3.2mg/dl, PTH: 28pg/ml)\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: The Study of Efficacy and Safety of REGPARA Drug in Dialysis Patients Have High Blood Levels of Parathyroid\nTarget diseases: Hyperparathyroidism, Secondary\nInterventions: calcium sensing receptor agonist\nSummary: The dialysis patient of chronic kidney disease and parathyroid hormone levels greater than or equal to 800 Pg per ml were divided into two groups by randomized 1:1, one group to receive medication and a control group that did not receive the medication. By group to receive in those taking 25 mg per day to get the default dose and the dose is adjusted according to the levels of calcium and parathyroid hormone. By adjusting the dose of 25 mg every 3 weeks for a period of 12 weeks, the drug is between 25-75 mg dose , with a maximum dose of not more than 100 mg per day (weeks 3, 6 , 9).~After a follow-up treatment in weeks 12, 24 and 36 with an blood,ultrasound test parathyroid glands , abdominal x-ray side . To evaluate the changes without the drug .Unless the track during treatment the patients with low blood calcium levels over 8.4 mg per dL . No dose adjustment . regpara while if blood calcium levels less than 7.5 mg per deciliter . Must be stop taking medication for patients in the control group will receive standard treatment . Which consisted of dose vitamin D sterol and parathyroid surgery . Unable to control the level of parathyroid hormone with vitamin D sterol.~While participating in the research are not allowed to adjust the amount of vitamin D sterol in the two groups . But the amount of dialysate calcium phosphate binders and can be adjusted as appropriate to healthcare is fine .\nExclusion criteria:\n 0. The patient had parathyroid gland surgery.\n1. The patient have a history of seizures within 12 weeks before randomized.\n2. The patient is scheduled for surgery the kidney\n3. The patient will expected parathyroid gland surgery within 6 months\n4. The liver function have abnormalities, including SGOT, SGPT, more than two fold\n5. The patient had history received a drug of bisphosphonates group or expected to be received during the study.\n6. The patient had a history of cancer. Pregnant women. Lactating women. And with sepsis -\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "06fe798a0b3bf5e16a3182deda3a9a984d2483f67f7858c47bbfe907475ce1b6",
+  "criterion_count": 7,
+  "kind": "exclusion",
+  "nct_id": "NCT02056730",
+  "patient_id": "trec-202153",
+  "request_id": "trec-202153__NCT02056730__exc"
+}

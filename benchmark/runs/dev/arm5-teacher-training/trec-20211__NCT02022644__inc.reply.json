@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1291449,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a06ba6aa3d281e6d6fd9423d31dc77f278fe2345a0d659c2287882bbe3efe853",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 77.44266467401758,
+    "started_utc": "2026-12-19T02:00:22Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:01:39.434155634Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 2319,
+    "eval_duration": 75519616000,
+    "load_duration": 1291449,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires an intracranial high-grade glioma. The patient note explicitly states the tumor is an 'anaplastic astrocytoma of the spine' located in the 'T-L spine' (sentences 0, 1, 4). Spinal tumors are not intracranial. Therefore, the patient does not meet the anatomical requirement.\",\n    [0, 1, 4],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion lists anaplastic astrocytoma (AA) as an eligible histology. The patient note confirms the diagnosis is 'anaplastic astrocytoma' (sentences 0, 1, 4). While the histology matches, the location (spine vs intracranial) is the primary disqualifier for the overall study, but strictly for this histology criterion, the patient has the correct tumor type.\",\n    [0, 1, 4],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires an MRI within 21 days and stable/decreasing steroids. The note mentions a past MRI (sentence 4) and 'high-dose steroids' (sentence 0) but does not specify the date of the most recent MRI relative to enrollment or the stability trend of the steroid dosage. There is no direct evidence to confirm these timing and stability requirements.\",\n    [0, 4],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires completion of only 1 prior radiation course and an interval >12 weeks. The note states the patient had 'field radiation t10-l1' (sentence 5), implying one course. However, the note does not state the date of completion of this radiation, so the >12 week interval cannot be verified.\",\n    [5],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion applies if the original histology was low-grade and progressed to high-grade. The note states the patient has a history of 'anaplastic astrocytoma' (a high-grade tumor) from the start (sentences 0, 4). There is no mention of a prior low-grade diagnosis. Thus, this specific pathway is not applicable to the patient's history.\",\n    [0, 4],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The criterion requires radiographic evidence of progressive disease. The note mentions 'progressive lower extremity weakness' (sentence 2) and 'unresectable' status (sentence 1), but does not explicitly state 'radiographic evidence of progressive disease' or tumor progression on imaging. While clinical progression is noted, radiographic confirmation is not explicitly documented in the text.\",\n    [1, 2],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The criterion requires the recurrent tumor to be 'supratentorial' (above the tentorium cerebelli, i.e., in the brain). The patient's tumor is in the 'T-L spine' (sentences 0, 1). Spinal tumors are not supratentorial. Therefore, the patient does not meet this anatomical criterion.\",\n    [0, 1],\n    \"not included\"\n  ],\n  \"7\": [\n    \"The criterion requires signing informed consent. Sentence 7 explicitly states: 'The patient will provide informed consent'.\",\n    [7],\n    \"included\"\n  ],\n  \"8\": [\n    \"The criterion requires age >18 and life expectancy >8 weeks. The patient is 45 years old (sentence 0), meeting the age requirement. However, the note does not provide an estimate of the patient's life expectancy.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The criterion requires a Karnofsky performance status (KPS) >= 70. The note describes 'severe lower extremity weakness' and 'difficulty walking' (sentences 0, 3), but does not provide a specific KPS score. Without the numerical score, eligibility cannot be determined.\",\n    [0, 3],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"The criterion requires specific washout periods from prior therapies (e.g., >28 days from Avastin). The note mentions the patient received 'Avastin' (sentence 6) but does not state the date of the last dose or the time elapsed since then. Therefore, the washout period cannot be verified.\",\n    [6],\n    \"not enough information\"\n  ],\n  \"11\": [\n    \"This is a header for organ function requirements. No specific data to evaluate.\",\n    [],\n    \"not applicable\"\n  ],\n  \"12\": [\n    \"This is a header for bone marrow function. No specific data to evaluate.\",\n    [],\n    \"not applicable\"\n  ],\n  \"13\": [\n    \"The criterion requires leukocytes > 3,000/mcL. The patient note contains no laboratory values for leukocytes.\",\n    [],\n    \"not enough information\"\n  ],\n  \"14\": [\n    \"The criterion requires absolute neutrophil count > 1,500/mcL. The patient note contains no laboratory values for neutrophils.\",\n    [],\n    \"not enough information\"\n  ],\n  \"15\": [\n    \"The criterion requires platelets > 100,000/mcL. The patient note contains no laboratory values for platelets.\",\n    [],\n    \"not enough information\"\n  ],\n  \"16\": [\n    \"This is a header for hepatic function. No specific data to evaluate.\",\n    [],\n    \"not applicable\"\n  ],\n  \"17\": [\n    \"The criterion requires total bilirubin within normal limits. The patient note contains no laboratory values for bilirubin.\",\n    [],\n    \"not enough information\"\n  ],\n  \"18\": [\n    \"The criterion requires AST < 2.5 X upper limit. The patient note contains no laboratory values for AST.\",\n    [],\n    \"not enough information\"\n  ],\n  \"19\": [\n    \"The criterion requires ALT < 2.5 X upper limit. The patient note contains no laboratory values for ALT.\",\n    [],\n    \"not enough information\"\n  ],\n  \"20\": [\n    \"This is a header for renal function. No specific data to evaluate.\",\n    [],\n    \"not applicable\"\n  ],\n  \"21\": [\n    \"The criterion requires creatinine within normal limits. The patient note contains no laboratory values for creatinine.\",\n    [],\n    \"not enough information\"\n  ],\n  \"22\": [\n    \"The criterion requires creatinine clearance > 60 mL/min if creatinine is high. The patient note contains no laboratory values for creatinine or clearance.\",\n    [],\n    \"not enough information\"\n  ],\n  \"23\": [\n    \"This is a header for coagulation function. No specific data to evaluate.\",\n    [],\n    \"not applicable\"\n  ],\n  \"24\": [\n    \"The criterion requires INR < 2.0. The patient note contains no laboratory values for INR.\",\n    [],\n    \"not enough information\"\n  ],\n  \"25\": [\n    \"The criterion requires PTT <= upper limit. The patient note contains no laboratory values for PTT.\",\n    [],\n    \"not enough information\"\n  ],\n  \"26\": [\n    \"The criterion requires men to agree to use contraception. The patient is a man (sentence 0). The note does not state whether he has agreed to use contraception. However, sentence 7 states he 'will comply with the trial protocol', which implies agreement to all protocol requirements including contraception, but explicit confirmation of the contraception agreement is missing. Given the strictness of clinical trials, explicit mention is preferred, but 'comply with protocol' is strong evidence. However, without explicit mention of the contraception agreement, it is safer to say not enough information, or infer from 'comply'. Let's assume 'comply with protocol' covers it, but strictly speaking, the specific agreement isn't listed. I will mark as not enough information to be precise, as 'comply' is general.\",\n    [0, 7],\n    \"not enough information\"\n  ],\n  \"27\": [\n    \"The criterion requires a negative pregnancy test for women of childbearing potential. The patient is a man (sentence 0). This criterion is not applicable to male patients.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"28\": [\n    \"The criterion requires specific imaging (PET, etc.) if the patient had prior brachytherapy or Gliadel wafers. The note mentions radiation and chemotherapy but does not mention brachytherapy or Gliadel wafers. Therefore, this specific requirement is not triggered.\",\n    [5, 6],\n    \"not applicable\"\n  ],\n  \"29\": [\n    \"The criterion requires the patient to be able to have MRI brain imaging. The patient has a spinal tumor (sentences 0, 1, 4). While the patient likely has a brain MRI capability, the study specifically targets intracranial tumors. The note does not explicitly state the patient's ability to undergo a *brain* MRI, though it mentions a past MRI of the spine. However, since the patient is ineligible due to tumor location (criterion 0 and 6), the ability to have a brain MRI is moot, but strictly checking the criterion: there is no evidence of a brain MRI or ability to have one specifically mentioned, though it is a standard procedure. Given the lack of explicit 'brain' MRI mention, it is not enough information, but practically, the patient is excluded by location. I will mark as not enough information regarding the specific 'brain' imaging capability.\",\n    [4],\n    \"not enough information\"\n  ],\n  \"30\": [\n    \"The criterion states UGT1A1 genotyping will be sent but results are not needed before treatment. This is a procedural step, not an exclusionary criterion based on current status. The patient is eligible to proceed to this step if other criteria are met. Since it's a future action, the patient is effectively 'included' regarding this criterion as there is no barrier mentioned.\",\n    [],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 445,
+    "prompt_eval_count": 1890,
+    "prompt_eval_duration": 1254433000,
+    "total_duration": 77033243322
+  },
+  "request_id": "trec-20211__NCT02022644__inc"
+}

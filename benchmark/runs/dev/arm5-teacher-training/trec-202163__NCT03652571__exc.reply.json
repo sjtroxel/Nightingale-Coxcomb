@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1524926,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "92bce849b592c4d4f508330a6be5395cb8bffd94ae9bc0475fdc434736a5f22c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 30.69695695597329,
+    "started_utc": "2026-12-19T00:48:06Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:48:36.561187206Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 975,
+    "eval_duration": 28315954000,
+    "load_duration": 1524926,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention any CYP2D6 genotyping results. Since this is a specific genetic test not routinely performed in an emergency admission for abdominal pain, and the note does not state the patient is a poor/intermediate/ultrarapid metabolizer, we assume the criterion is not met based on the absence of evidence for a specific disqualifying genetic profile.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes abdominal pain, nausea, and vomiting but does not mention any diagnosis of anxiety or depression, nor does it provide GAD-7 or PHQ-9 scores. In the absence of documented psychiatric disorders or screening scores, we assume the patient does not meet the exclusion threshold.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not list any current or recent use of psychotropic medications. The patient is admitted for acute abdominal pain, and no psychiatric history is mentioned. We assume no such medication use in the last 3 months.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention the use of prokinetics, NSAIDs, or opioids, nor does it state an inability to discontinue them. The patient is presenting with acute symptoms, and no chronic use of these specific drug classes is documented. We assume the patient can discontinue them if necessary.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"Sentence 5 explicitly states: 'She does not smoke, drink alcohol, or use illicit drugs.' This directly confirms the patient is not using drugs of abuse.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"Sentence 5 explicitly states: 'She does not smoke, drink alcohol, or use illicit drugs.' This confirms she consumes 0 units of alcohol, which is well below the exclusion threshold of 2 units per day for females.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note mentions '2 NVDs' (likely non-vascular diseases or a typo, but contextually unclear) and a history of gallstones, but does not mention any previous major abdominal surgery or radiotherapy. We assume no such history exists.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention a history of appendectomy, cholecystectomy, or hysterectomy. While she has gallstones, she has not had a cholecystectomy. Therefore, this specific exclusion regarding recent surgery is not applicable or not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention any other surgeries. Without evidence of other surgeries, we assume this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note describes symptoms of biliary colic (pain radiating to RUQ, fatty food intolerance) and confirms gallstones via ultrasound. However, it does not mention a history of gastric ulcer. We assume no history of gastric ulcer.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"Sentence 12 states: 'The ultrasound revealed several gallstones, biliary sludge and CBD stones.' Sentence 13 adds: 'The smallest stone is 14mm.' The exclusion criterion explicitly lists 'gallstones or other diseases of the gallbladder/biliary system' as a reason for exclusion. The patient clearly has gallstones.\",\n    [12, 13],\n    \"excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention a history of epilepsy. We assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention a history of glaucoma. We assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"Sentence 4 states: 'She has 2 children, and she is menopausal.' Being menopausal implies the patient is not pregnant and not lactating. Therefore, she does not meet the exclusion criterion for pregnancy or lactation.\",\n    [4],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 441,
+    "prompt_eval_count": 1288,
+    "prompt_eval_duration": 808951000,
+    "total_duration": 29396922928
+  },
+  "request_id": "trec-202163__NCT03652571__exc"
+}

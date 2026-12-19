@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 14-year-old boy complaining of scoliosis and back pain.\n1. He has no other medical condition.\n2. He used to be able to play routine activities such as basketball and soccer, however, he recently has problem doing them.\n3. The pain is in his leg and back and aggravated by physical activities.\n4. He prefer lying down most of the time.\n5. He is not happy with his body gesture and complaints of shoulder imbalance and shifting his head to right.\n6. Patient is a well-dressed and well-nourished adolescent who is alert and cooperative.\n7. The left shoulder is slightly higher than the right shoulder.\n8. The scoliotic curve is measured as 45 degree.\n9. The patients is candidate for scoliosis surgery according to perioperative MEP monitoring\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Open Facet Joint Denervation in the Treatment of Low Back Pain\nTarget diseases: Back Pain\nInterventions: facet joint denervation\nSummary: A single blinded RCT for adult patients with spine pain. One group had a lumbar laminectomy with denervation of the facet joint at the level decompressed. The other group had a lumbar laminectomy without facet joint denervation. Both groups had their back pain and functional limitations measured using a 10 cm visual analogue scale and the Oswestry disability index (ODI). All measures were taken before surgery and at patients' 6, 12 and 24 week follow-up clinic visit.\nExclusion criteria:\n 0. previous surgery on their spine,\n1. fracture, systemic inflammatory disease,\n2. malignancies or an infection affecting their spine\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "8c85f70838814768ae816f7baf26432ddb3da65b01a28429268686d928e050fb",
+  "criterion_count": 3,
+  "kind": "exclusion",
+  "nct_id": "NCT03487120",
+  "patient_id": "trec-202144",
+  "request_id": "trec-202144__NCT03487120__exc"
+}

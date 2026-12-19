@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 31-year-old woman complaining of abdominal pain.\n1. The pain started last night as diffuse abdominal discomfort.\n2. She had poor appetite as well as malaise.\n3. The pain worsened in intensity and became sharp in the morning.\n4. The pain became localized to the right lower quadrant in the morning.\n5. The temperature is within the normal limits with normal vital signs.\n6. Focal tenderness and guarding were observed during palpation of the right lower quadrant.\n7. Palpation of the left lower quadrant causes pain on the right.\n8. Her lab work is remarkable for leukocytosis.\n9. Computed Tomography of the abdomen with contrast shows the presence of a distended appendix with thickened appendiceal wall without perforation, abscess or gangrene.\n10. She is a candidate for laparoscopic appendectomy under general anesthesia.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Study Comparing Early Laparoscopy With Active Observation in Acute Non-specific Abdominal Pain\nTarget diseases: Non-specific Abdominal Pain\nInterventions: early laparoscopy, General anaesthesia, Laparoscopic instruments\nSummary: Patients with acute abdominal pain comprise a significant proportion of attendances at emergency departments. These patients account for about a third of general surgical admissions in a typical day. In some cases, the diagnosis is clear from baseline investigations (for example in cases of pancreatitis). In other cases, the diagnosis remains unclear but there are signs that necessitate urgent surgery (for example in cases of appendicitis). A final group exists where no clear explanation for the pain is found and where there are insufficient clinical signs to warrant surgery. These patients are said to have non specific abdominal pain (NSAP) and present a management dilemma.~Traditionally such patients are managed with a strategy of active observation. Patients are examined at regular intervals and may undergo imaging. In some cases, symptoms and signs progress and surgery is needed while in other cases resolution may occur or a diagnosis may be reached non-operatively allowing focused medical treatment. Recently, two alternative strategies have emerged. Early cross-sectional imaging using CT scanning may identify conditions whilst being non-invasive. This would allow diagnosis and treatment would follow. The alternative strategy of early laparoscopy (key hole surgery) offers the possibility of concomitant therapy, but is invasive.~The study hypothesis is that in patients with acute non-specific abdominal pain active management with laparoscopy on admission will reduce hospital stay and costs when compared to traditional active observation, without increasing complications.\nInclusion criteria:\n 0. age greater than 18\n1. admission with abdominal pain for up to one week prior to admission deemed to be non-specific pain by senior surgical team member\n2. patient willing to give full informed consent for participation\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "633530cde0b7acc446d7fa74b6e5f5ff34722819b73417490eb7b9d4f32ad135",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT01675466",
+  "patient_id": "trec-202122",
+  "request_id": "trec-202122__NCT01675466__inc"
+}

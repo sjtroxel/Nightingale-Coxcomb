@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1436377,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e2c61e1d06da30c972388c596b88038e79ae5d94703caa271c2b3f657cc69a88",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 13.828908163995948,
+    "started_utc": "2026-12-19T02:35:53Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:36:06.73336952Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 383,
+    "eval_duration": 11490974000,
+    "load_duration": 1436377,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states she is diagnosed with migraine headache (Sentence 5) and describes symptoms consistent with migraine (pulsating pain, nausea, photophobia, Sentence 2-3). While the note does not explicitly cite 'ICHD-3', the diagnosis is confirmed by a medical professional in the context of the note. It is reasonable to infer the diagnosis meets standard criteria given the explicit confirmation.\",\n    [5, 2, 3],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires 8 or more headaches per month. The patient note states attacks come '2 times or more per week' (Sentence 1). Calculating 2 times per week over 4 weeks results in at least 8 headaches per month. Therefore, the patient meets the frequency requirement.\",\n    [1],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires access to the internet. The patient note explicitly states she spends her free time in a 'public library' (Sentence 7). Public libraries typically provide internet access, and the criterion specifically lists 'public (e.g., library)' as a valid form of access. Thus, the patient meets this criterion.\",\n    [7],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires English fluency for the patient and caregiver. The patient note mentions she has written 'several short stories in English' (Sentence 8), indicating her fluency. However, there is no information regarding the English fluency of her caregiver (parents). Since the criterion requires both, and the caregiver's status is unknown, there is not enough information to confirm full eligibility.\",\n    [8],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1031,
+    "prompt_eval_duration": 1726127000,
+    "total_duration": 13435407216
+  },
+  "request_id": "trec-202135__NCT04567355__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1374458,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2c214a8cb3586513d3f3db6eeafabc6373a01e366719e5fa3c3efa2f146cfd78",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 13.57383259999915,
+    "started_utc": "2026-12-19T02:24:24Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:24:38.090748786Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 288,
+    "eval_duration": 12062032000,
+    "load_duration": 1374458,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires baseline IgE levels or body weight to be outside the omalizumab dosing table. The patient note does not mention the patient's IgE levels or body weight. Since these are specific medical measurements that would be recorded if known, and their absence suggests they are not currently available or not applicable to the exclusion check based on the provided text, there is insufficient information to determine if the patient is excluded.\",\n    [],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients who have used tobacco products within the previous 6 months. The patient note does not mention any history of tobacco use. In clinical trial screening, if a significant risk factor like smoking is not mentioned in the history, it is generally assumed the patient does not have this history unless stated otherwise. Therefore, the patient is likely not excluded based on this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with a recent asthma attack, exacerbation, or respiratory infection. Sentence 3 explicitly states the patient was admitted with a diagnosis of 'severe asthma exacerbation', and sentence 1 describes symptoms of an acute attack. This directly meets the exclusion criterion.\",\n    [1, 3],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 361,
+    "prompt_eval_count": 904,
+    "prompt_eval_duration": 925644000,
+    "total_duration": 13138921033
+  },
+  "request_id": "trec-202159__NCT01716754__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 981131,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ca4b5f32580d0a02f4a2b2eebd7333e0426fc1ca7fa6270885e121aff18a541b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 16.609963969007367,
+    "started_utc": "2026-12-18T23:29:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:29:17.995332931Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 404,
+    "eval_duration": 13543549000,
+    "load_duration": 981131,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 0 that the patient was diagnosed with Parkinson's disease a year ago. This directly satisfies the criterion of having a clinical diagnosis of Parkinson's disease.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note mentions in sentence 12 that the patient is 'alert and cooperative' and in sentence 14 that he 'will comply with the trial protocol without any practical issues'. While 'awake surgery' specifically requires the ability to remain still and follow commands during the procedure, the patient's alertness, cooperation, and lack of dementia (sentence 12) are strong indicators of eligibility. There is no evidence of cognitive impairment or behavioral issues that would preclude awake surgery.\",\n    [12, 14],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note does not contain any information regarding the patient's vision status, whether aided or unaided. While the note mentions motor symptoms and cognitive status, visual acuity is not mentioned. According to the instructions, if a medically important fact is not mentioned, it can be assumed not true, but vision status is a specific prerequisite that cannot be inferred from general alertness. However, strictly following the instruction 'if the note does not mention a medically important fact, you can assume that the fact is not true', we must assume the patient does not meet the specific requirement of 'unaided vision' because it is not documented. Alternatively, if we consider that 'unaided vision' is a specific test result not present, it falls under 'not enough information'. Given the instruction to minimize 'not enough information' by assuming unmentioned facts are false, we classify as not included because the specific condition of 'unaided vision' is not confirmed.\",\n    [],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 461,
+    "prompt_eval_count": 967,
+    "prompt_eval_duration": 1828660000,
+    "total_duration": 16071938739
+  },
+  "request_id": "trec-202141__NCT02216435__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 74M hx of CAD s/p CABG, EF 60% prior CVA (no residual deficits), HTN, HL, DMII, Moderate to Severe PVD was referred to cardiology for evaluation of PVD, and on examination patient was found to have carotid bruits.\n1. Upon further review of symptoms the pt reports + Occasional dizziness, no prior syncope occasional HA, Denies CP/SOB.\n2. No sensory or motor defects.\n3. He recalls that he might have had a stroke 10-15 years ago without any residual deficit.\n4. Prior to CABG he only had diaphoresis.\n5. Further review of systems is notable for absence of chest pain, dyspnea on exertion, paroxysmal nocturnal dyspnea, orthopnea, palpitations, syncope or presyncope.\n6. He underwent Carotid U/S that showed significant bilateral carotid stenosis, L>R.\n7. Angiography revealed an 80% stenosis of the R ICA and a 90% L ICA stenosis.\n8. Cerebral angiography further revealed patent right ACA and MCA and patent left ACA and left MCA.\n9. Past Medical History:\nCAD s/p CABG in [**2154**] ([**Hospital1 112**])\nPrior CVA\nBilateral carotid artery disease\nAnemia\nPVD\nHypertension\nDiabetes c/b retinopathy and peripheral neuropathy\nCataracts s/p surgery\nThyroid nodule\nColon polyps s/p resection\nIntermittent Lower back pain\nProteinuria\ns/p right elbow fracture as a child\nArthritis\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: FIrst-Pass Reperfusion With the NeVa Stent-Retriever Trial\nTarget diseases: Acute Ischemic Stroke\nInterventions: NeVa Stent Retrievers, Solitaire Stent Retrievers\nSummary: This study is designed to compare the safety, performance and efficacy of blood clot (thrombus) removal in subjects presenting with acute ischemic stroke with the NeVa versus the Solitaire stent retrievers.\nInclusion criteria:\n 0. Age ≥ 18 years\n1. A new focal disabling neurologic deficit consistent with acute cerebral ischemia\n2. NIHSS score ≥ 6;\n3. Prestroke mRS score of ≤ 2;\n4. Angiographic confirmation by DSA of an occlusion (eTICI 0-1) of the intracranial ICA, MCA-M1, MCA-M2, basilar artery, or intracranial vertebral artery with or without tandem involvement of the cervical ICA or cervical vertebral artery;\n5. Imaging Criteria:\n6. Strokes in the Anterior Circulation:\n7. Non-Contrast CT (NCCT): ASPECTS 6 to 10 on baseline CT, or\n8. CT perfusion (with Automated Volume Calculation): core infarct volume ≤ 70cc and Mismatch Ratio ≥ 1.5\n9. CT perfusion (without Automated Volume Calculation): ASPECTS 6 to 10 on the CBV maps with Visualized MTT or TMax - CBV Mismatch greater than 50%, or\n10. Brain MRI: ASPECTS 6 to 10 (and <70cc if Automated Volume Calculation is available) on baseline diffusion-weighted sequence (DWI).\n11. Strokes in the Posterior Circulation: pc-ASPECTS score 8 to 10 on baseline NCCT, CTA-source images, or DWI MRI.\n12. Subjects for whom IV-tPA is indicated and who are available for treatment, are treated with IV-tPA within 4.5 hours of stroke onset (onset time is defined as the last time when the subject was witnessed to be at baseline), with verification that the subject has received/is receiving the correct IV t-PA dose for the estimated weight\n13. Arterial puncture within 12 hours of symptom onset (or time last seen well - TLSW), thrombectomy procedure able to be completed within 2 hours from procedure start (arterial puncture).\n14. Subject or legal representative is able and willing to give informed consent.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "d2a8f1f2e46943545890fa7fe16b031741774c43ac817207c46957b076ed4b70",
+  "criterion_count": 15,
+  "kind": "inclusion",
+  "nct_id": "NCT04072367",
+  "patient_id": "trec-20215",
+  "request_id": "trec-20215__NCT04072367__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 32 yo woman who presents following a severe 'exploding' headache.\n1. She and her husband report that yesterday she was in the kitchen and stood up and hit her head on the corner of a cabinet.\n2. The next morning she developed a sudden 'exploding' headache.\n3. She came to the hospital where head CT showed a significant amount of blood in her right ventricle.\n4. NSGY evaluated her for spontaneous intraventricular hemorrhage with a concern for an underlying vascular malformation.\n5. Cerebral angiogram was done which showed abnormal vasculature with a draining vein from L temporal lobe penetrating deep white matter consistent with AVM.\n6. The patient did continue to have a headaches but they were improving with pain medication.\n7. The patient refused PT evaluation but was ambulating independently without difficulty.\n8. She was discharged to home with her husband on [**2155-12-6**].\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Mechanism of Aphasia and Recovery of Language After the Injury of Geschwind's Territory: a Study Based on the Brain Network Analysis\nTarget diseases: AVM - Cerebral Arteriovenous Malformation, Language\nInterventions: Surgical removal of the BAVMs\nSummary: At present, functional imaging studies have suggested that the Geschwind's territory (the inferior parietal lobe) is an important language area. It is the hub for semantics and phonetic language processing. However, the type and mechanism of aphasia after injury of Geschwind's territory and the subsequent recovery of language are still unclear. In our study based on brain injury model of brain arteriovenous malformation (BAVMs) resection, investigators found that the incidence of aphasia was higher after the injury of Geschwind's territory than after injury of the classical language area, and the type of aphasia was complicated, while the recovery rate of language disorder was high during follow-up. Investigators hypothesized that the type of aphasia may be associated with the type of brain connectivity damaged, and that reorganization of brain connections and brain network promote the recovery of language function. In this study, we aim to investigate the types of aphasia and their corresponding brain network changes after the resection of BAVMs located in the Geschwind's territory. Investigators will evaluate language function and collect multimodality images of the patients before resection of the lesions, as well as 7 days, 3 months and 6 months afterwards. In addition, the anatomical brain connectivity and brain network will also be analyzed. Our research will not only be a meaningful exploration for mechanisms of human language function damage and reorganization, but will also provide an important basis for the protection of brain function in neurosurgery.\nInclusion criteria:\n 0. Signed the informed consent form;\n1. The dominant hand is the right hand (evaluated by the Edinburgh hand scale);\n2. BAVM located in the left inferior parietal lobe\n3. No history of rupture and bleeding and neurosurgical treatment\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "88d82ae7446207dbcc47453c7fc9fecbd3dd1c4ed44c7311fbbb416c32cfbd6b",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT04295980",
+  "patient_id": "trec-20213",
+  "request_id": "trec-20213__NCT04295980__inc"
+}

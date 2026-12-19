@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 74M hx of CAD s/p CABG, EF 60% prior CVA (no residual deficits), HTN, HL, DMII, Moderate to Severe PVD was referred to cardiology for evaluation of PVD, and on examination patient was found to have carotid bruits.\n1. Upon further review of symptoms the pt reports + Occasional dizziness, no prior syncope occasional HA, Denies CP/SOB.\n2. No sensory or motor defects.\n3. He recalls that he might have had a stroke 10-15 years ago without any residual deficit.\n4. Prior to CABG he only had diaphoresis.\n5. Further review of systems is notable for absence of chest pain, dyspnea on exertion, paroxysmal nocturnal dyspnea, orthopnea, palpitations, syncope or presyncope.\n6. He underwent Carotid U/S that showed significant bilateral carotid stenosis, L>R.\n7. Angiography revealed an 80% stenosis of the R ICA and a 90% L ICA stenosis.\n8. Cerebral angiography further revealed patent right ACA and MCA and patent left ACA and left MCA.\n9. Past Medical History:\nCAD s/p CABG in [**2154**] ([**Hospital1 112**])\nPrior CVA\nBilateral carotid artery disease\nAnemia\nPVD\nHypertension\nDiabetes c/b retinopathy and peripheral neuropathy\nCataracts s/p surgery\nThyroid nodule\nColon polyps s/p resection\nIntermittent Lower back pain\nProteinuria\ns/p right elbow fracture as a child\nArthritis\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Proximal Protection With The Mo.Ma Device During Carotid Stenting\nTarget diseases: Carotid Artery Disease\nInterventions: Mo.Ma cerebral protection device\nSummary: The objective of the ARMOUR study is to evaluate the safety and effectiveness of the Mo.Ma proximal flow blockage cerebral protection device for patients at high surgical risk for carotid endarterectomy who undergo carotid artery stenting\nInclusion criteria:\n 0. Subject is ≥ 18 years old.\n1. Subject is a candidate for single lesion carotid artery stenting using a femoral arterial approach.\n2. Subject is willing and able to comply with follow-up evaluations at the specified times.\n3. Subject (or legal representative) understands the nature of the procedure and provides informed consent, prior to enrollment in the study.\n4. If female subject, is not currently pregnant and has stated that she has no intention of becoming pregnant during the study.\n5. Target lesion stenosis (% stenosis = (1-N/D) X 100)1, documented by selective angiography pre-intervention, is\n6. ≥ 80% stenosis for asymptomatic subjects or\n7. ≥ 50% stenosis for symptomatic subjects. Symptomatic is defined as carotid stenosis associated with ipsilateral transient or visual TIA evidenced byamaurosis fugax, ipsilateral hemispheric TIAs or ipsilateral ischemic stroke within 6 months prior to enrollment.\n8. Target lesion is within the internal carotid artery and/or involves the bifurcation of the CCA.\n9. External carotid artery diameter where the Mo.Ma device will be positioned is 3-6 mm.\n10. Common carotid artery diameter where the Mo.Ma device will be positioned is 5-13 mm.\n11. General\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "3e74b8e8776a7a5aacb94a1fe8971b5d8d258cbad6b95abb729adf30df0557f0",
+  "criterion_count": 12,
+  "kind": "inclusion",
+  "nct_id": "NCT00744523",
+  "patient_id": "trec-20215",
+  "request_id": "trec-20215__NCT00744523__inc"
+}

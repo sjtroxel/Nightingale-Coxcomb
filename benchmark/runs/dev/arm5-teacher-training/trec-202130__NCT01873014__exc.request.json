@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 33-year-old woman complained of fatigue, weight gain and abnormal spotting between menses.\n1. No hirsutism or nipple discharge was detected.\n2. Her BMI was 34.\n3. Her lab results were remarkable for high TSH level (13 mU/L) and low free T4 level (0.2 ng/dl).\n4. Her anti-TPO levels were extremely high (120 IU/ml).\n5. She was diagnosed with Hashimoto's thyroiditis.\n6. Her aunt, brother and mother have the same disease.\n7. After  starting 250 mcg Levothyroxine per day, her symptoms improved significantly and her periods are normal.\n8. She is still overweight with BMI of 31.\n9. Her most recent thyroid profile revealed all results except for anti-TPO within the normal range:\nTSH: 2.35 mU/L\nFree T4: 2.7 ng/dl\nAnti-TPO: 75 IU/ml\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: the Effect of Chinese Herbs to Treat Thyroid Diseases With Different Iodine Intake\nTarget diseases: Thyroid Diseases\nInterventions: chinese herbs-I, chinese herbs-II\nSummary: safe study of Chinese Herbs to Treat Thyroid Diseases With Different Iodine\nExclusion criteria:\n 0. not meet the diagnostic criteria,women with pregnancy or lactation ,drug allergy ,need surgery\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "c37884061180627f716edc43a35eae8ec42d13b954a4ee5990fe4f13f7774ff9",
+  "criterion_count": 1,
+  "kind": "exclusion",
+  "nct_id": "NCT01873014",
+  "patient_id": "trec-202130",
+  "request_id": "trec-202130__NCT01873014__exc"
+}

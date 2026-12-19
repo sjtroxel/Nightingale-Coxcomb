@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1455517,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e61c6cd5376719d6c65780450b0bdd47c80898bd6b696a5f6346a8437fb9e79c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 42.90912525600288,
+    "started_utc": "2026-12-18T23:54:36Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:55:19.156240417Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1236,
+    "eval_duration": 40959060000,
+    "load_duration": 1455517,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be 60 years of age or older. The patient note explicitly states the patient is 55 years old (Sentence 0). Therefore, the patient does not meet the age requirement.\",\n    [0],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires meeting research diagnostic criteria for Parkinson's disease. The patient note states the patient was recently diagnosed with Parkinson's disease (Sentence 0) and exhibits symptoms consistent with the disease (Sentences 1, 7, 8, 9). This confirms the diagnosis.\",\n    [0, 1, 7, 8, 9],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires a diagnosis of a parkinsonian syndrome. The patient has a confirmed diagnosis of Parkinson's disease (Sentence 0), which is a parkinsonian syndrome.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires bradykinesia. The patient note explicitly mentions 'slowness of movement' (Sentence 1) and 'slow movement' (Sentence 7), which are direct descriptions of bradykinesia.\",\n    [1, 7],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion requires at least one of: muscle rigidity, rest tremor, or postural instability. The patient note mentions 'tremors' (Sentence 1) and 'shaking' (Sentence 7). While 'rest tremor' is not explicitly qualified as 'rest', tremors are a cardinal sign of PD and often imply rest tremor in this context. Additionally, the patient had difficulty entering a door due to being 'frozen' (Sentence 8), which suggests postural instability or freezing of gait. Given the explicit mention of tremors, the criterion is met.\",\n    [1, 7, 8],\n    \"included\"\n  ],\n  \"5\": [\n    \"The criterion requires two or more supportive criteria for PD diagnosis. The note mentions 'slowness of movement' (bradykinesia, Sentence 1), 'tremors' (Sentence 1), 'frozen' gait (Sentence 8), and 'handwriting getting smaller' (micrographia, Sentence 9). Micrographia and tremors are supportive criteria. Since at least two supportive features are present, the criterion is met.\",\n    [1, 7, 8, 9],\n    \"included\"\n  ],\n  \"6\": [\n    \"The criterion requires unilateral onset and persistent asymmetry. The patient note describes symptoms generally (slowness, tremors, freezing) but does not specify whether the onset was unilateral or if there is persistent asymmetry. There is no direct evidence to confirm this specific feature.\",\n    [],\n    \"not enough information\"\n  ],\n  \"7\": [\n    \"The criterion requires rest tremor to be present. The patient note mentions 'tremors' (Sentence 1) and 'shaking' (Sentence 7). However, it does not explicitly state that the tremor occurs at rest. While highly likely in PD, the note lacks the specific qualifier 'rest'. Without explicit confirmation, we cannot definitively assume it is a rest tremor based strictly on the text provided.\",\n    [1, 7],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The criterion requires a progressive illness. The patient note states the disease is 'mild' and 'recently diagnosed' (Sentence 0, 2). While PD is inherently progressive, the note does not explicitly document a history of progression over time (e.g., worsening symptoms over months/years) other than the current state. However, the nature of the disease and the presence of symptoms like micrographia (Sentence 9) imply progression. But strictly, the note lacks a statement confirming the progressive nature of *this specific patient's* course.\",\n    [0, 2, 9],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The criterion requires an excellent response to levodopa with dyskinesias. The patient note states the patient is 'offered Levodopa' (Sentence 10), implying treatment has not yet started or the response is unknown. There is no mention of a response to levodopa or the presence of dyskinesias.\",\n    [10],\n    \"not included\"\n  ],\n  \"10\": [\n    \"The criterion requires a levodopa response for 5 years or more. The patient was 'recently diagnosed' (Sentence 0) and is just being 'offered Levodopa' (Sentence 10). Therefore, the patient has not been on levodopa for 5 years.\",\n    [0, 10],\n    \"not included\"\n  ],\n  \"11\": [\n    \"The criterion requires a clinical course of 10 years or more. The patient was 'recently diagnosed' (Sentence 0). This indicates the clinical course is much shorter than 10 years.\",\n    [0],\n    \"not included\"\n  ],\n  \"12\": [\n    \"The criterion requires the ability to lie flat and tolerate a 10-minute PET scan. The patient note states the patient is 'alert and cooperative' (Sentence 11) and will 'comply with the trial protocol without any practical issues' (Sentence 13). This implies the patient can tolerate the scan requirements.\",\n    [11, 13],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 366,
+    "prompt_eval_count": 1021,
+    "prompt_eval_duration": 781426000,
+    "total_duration": 41966945912
+  },
+  "request_id": "trec-202175__NCT00857532__inc"
+}

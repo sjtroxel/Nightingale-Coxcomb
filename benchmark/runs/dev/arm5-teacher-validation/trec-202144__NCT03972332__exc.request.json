@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 14-year-old boy complaining of scoliosis and back pain.\n1. He has no other medical condition.\n2. He used to be able to play routine activities such as basketball and soccer, however, he recently has problem doing them.\n3. The pain is in his leg and back and aggravated by physical activities.\n4. He prefer lying down most of the time.\n5. He is not happy with his body gesture and complaints of shoulder imbalance and shifting his head to right.\n6. Patient is a well-dressed and well-nourished adolescent who is alert and cooperative.\n7. The left shoulder is slightly higher than the right shoulder.\n8. The scoliotic curve is measured as 45 degree.\n9. The patients is candidate for scoliosis surgery according to perioperative MEP monitoring\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Pain Experience in Individuals With Chronic Low Back Pain\nTarget diseases: Low Back Pain\nInterventions: Quantitative Sensory Testing\nSummary: Low back pain is a very common musculoskeletal condition that affects many people each year regardless of age, gender, and ethnicity. Most people get better however, some continue suffering from painful episodes despite treatment.~Self-management strategies for the management of chronic low back pain are very important to patients as they help them develop skills to manage their pain more effectively. However, self-management strategies are not always effective as expected. It is possible that the brain has become very sensitive to signals coming from peripheral parts of the body (e.g. low back) affecting the ability of patients to self-manage their condition.~The aim of this study is to establish whether central sensitisation (sensitivity of the brain to peripheral signals) predicts how effective self-management approaches will be.~On three different occasions, scheduled sessions will include a clinical assessment session and completion of a questionnaire booklet. The clinical assessment will measure three features of central sensitisation: 1) sensitivity to blunt pressure on the forearm, 2) changes in pain, felt during repeated light pricking of the forearm skin, and 3) reduction in pain that accompanies inflation of a blood pressure cuff on the opposite arm. Participant involvement at each session is expected to last for 70 minutes.~Individuals over 18, diagnosed with chronic low back pain and enlisted to follow a pain management program are eligible to participate. The clinical assessments, questionnaire completion and subsequent statistical analysis are expected to be completed within 18 months of study commencement.~Based on our findings, future research may use similar clinical assessment to identify people who might be helped to self-manage by using treatment that reduces central sensitisation.\nExclusion criteria:\n 0. Inability to give informed consent due to cognitive impairment or otherwise\n1. Inability to understand key aspects of the study due to cognitive impairment or otherwise\n2. Patients giving history of additional co-morbidities such as cancer, diabetic neuropathies, fractures or other conditions causing greater disability than their back pain.\n3. Pregnancy\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "22ba90f71eab875a9a94fd67237120dffd487d40123ff3c2b5470ae97a4dc8bd",
+  "criterion_count": 4,
+  "kind": "exclusion",
+  "nct_id": "NCT03972332",
+  "patient_id": "trec-202144",
+  "request_id": "trec-202144__NCT03972332__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1454807,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "f4b63d41922962466e14fa457c9f7a4ab747853f7f5b3d1ceca650e23c8f66f0",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 18.40321153498371,
+    "started_utc": "2026-12-19T01:51:44Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:52:02.928204145Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 571,
+    "eval_duration": 16541521000,
+    "load_duration": 1454807,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 4 that Shiga-like toxin-producing E. coli (STEC) was found in stools, confirming an E. coli infection. Sentence 5 states the patient has no other underlying disease and is not on medications, and sentence 1 mentions eating at a restaurant, suggesting a community source. There is no mention of hospitalization, surgery, dialysis, long-term care, indwelling devices, or previous resistant organisms, which are the defined risk factors for exclusion. Therefore, the patient meets the criteria for a community-associated E. coli infection.\",\n    [4, 5, 1],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion defines a risk factor: isolation of the organism two or more days after admission. The patient note describes a 17-year-old boy presenting with symptoms for 3 days (sentence 0) and does not mention any prior hospitalization or admission before the culture was taken. The context implies a community-acquired infection presenting to care, not a hospital-acquired one. Thus, the patient does not meet this exclusionary risk factor.\",\n    [0, 4],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion defines a risk factor: history of hospitalization, surgery, dialysis, or residence in a long-term care facility within one year. Sentence 5 explicitly states the patient has 'no other underlying disease' and implies no recent medical history. There is no evidence in the note of any such history. Therefore, the patient does not meet this exclusionary risk factor.\",\n    [5],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion defines a risk factor: presence of an indwelling catheter or percutaneous medical device at the time of culture. The patient note describes a physical exam (sentence 2) and lab results but makes no mention of any catheters or medical devices. Given the patient is a 17-year-old with acute gastroenteritis symptoms and no underlying disease (sentence 5), it is reasonable to infer the absence of such devices. Therefore, the patient does not meet this exclusionary risk factor.\",\n    [2, 5],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion defines a risk factor: previous isolation of an antibiotic resistant organism. Sentence 5 states the patient has 'no other underlying disease' and is not on medications, and there is no history provided of previous infections or antibiotic resistance. Therefore, the patient does not meet this exclusionary risk factor.\",\n    [5],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1255,
+    "prompt_eval_duration": 1192099000,
+    "total_duration": 17953739909
+  },
+  "request_id": "trec-202132__NCT00363220__inc"
+}

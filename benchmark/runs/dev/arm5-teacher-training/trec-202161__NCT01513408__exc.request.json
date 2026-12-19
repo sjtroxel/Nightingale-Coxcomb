@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 45-year-old postmenopausal woman with cytologically confirmed breast cancer.\n1. A core biopsy revealed a 3 cm invasive ductal breast carcinoma in the left upper outer quadrant.\n2. The tumor is  HER2-positive and ER/PR negative.\n3. Axillary sampling revealed 5 positive lymph nodes.\n4. CXR was remarkable for metastatic lesions.\n5. The patient is using multivitamins and iron supplements.\n6. She does not smoke or consume alcohol.\n7. She is not sexually active and has no children.\n8. She is a candidate for tumor resection and agrees to do so prior to chemotherapy.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Relevance of T Lymphocytes Tumor Infiltrates CD8 and Foxp3 as Immune Prognostic Biomarker in Breast Cancer Treated by Neo Adjuvant Chemotherapy\nTarget diseases: Breast Cancer\nInterventions: immunohistochemical detection of lymphocytes T CD8+/Foxp3 ratio\nSummary: Neoadjuvant chemotherapy is standard therapy for the management of localised breast cancer, and makes it possible to evaluate tumour response. Achieving pathological complete response (pCR) after chemotherapy is the most important prognostic factor for these patients. However, patients with pCR can suffer relapse. In parallel, long-term prognosis of patients who do not achieve pCR is poorly documented, and no specific prognostic factors have been clearly identified.Preclinical and clinical studies argue for an immunogenic role of some chemotherapy regimens, such as anthracyclines, taxanes or trastuzumab. By facilitating recruitment of CD8 T-lymphocytes in the tumour bed, these agents could favourably influence antitumour immune response, partially contributing to efficacy. Conversely, tumours can promote accumulation of regulatory T-lymphocytes expressing Foxp3, thus evading anti-tumour immune response, and increased numbers of regulatory T-cells are associated with less favourable prognosis in breast cancer patients. We have previously shown that a high number of CD8 T-cells associated with low Foxp3 infiltration, as quantified by immunohistochemistry on surgical specimens, is associated with better response and better survival in breast cancer patients, independently of whether pCR was achieved, the type of chemotherapy used, and the type of breast cancer. Therefore, we propose to validate in a prospective study this immunological prognostic marker in a large cohort of patients treated with neoadjuvant chemotherapy.\nExclusion criteria:\n 0. Metastatic breast cancer\n1. Neoadjuvant radiotherapy\n2. Patient not amenable to surgery\n3. Ongoing therapy for any other type of cancer\n4. Legal incapacity (incarceration or persons under legal guardianship)\n5. Patient unable to sign the informed consent or unable to attend medical follow-up for geographical, social or mental reasons.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "179095c25e8e993b3032a05f82a4923b80ec881b86183369cfccbb9f879d2ac0",
+  "criterion_count": 6,
+  "kind": "exclusion",
+  "nct_id": "NCT01513408",
+  "patient_id": "trec-202161",
+  "request_id": "trec-202161__NCT01513408__exc"
+}

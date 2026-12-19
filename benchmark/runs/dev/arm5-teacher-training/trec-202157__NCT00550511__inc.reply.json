@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 998460,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "27ca670299527c73572660001d8b3d16818df620fa8dffc21533c7a23b69a2c1",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 6.2471131079946645,
+    "started_utc": "2026-12-18T22:31:49Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:31:54.93505768Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 155,
+    "eval_duration": 5049406000,
+    "load_duration": 998460,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient is 'coming to the emergency room with abdominal pain' (Sentence 0) and presents with symptoms consistent with acute abdomen (Sentence 1, 6, 10). This directly satisfies the criterion of being admitted to the emergency ward for abdominal pain.\",\n    [0, 1, 6, 10],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note states the patient is a '41-year-old' woman (Sentence 0). Since 41 is greater than 18, the patient meets the age requirement.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 484,
+    "prompt_eval_count": 893,
+    "prompt_eval_duration": 537450000,
+    "total_duration": 5725261351
+  },
+  "request_id": "trec-202157__NCT00550511__inc"
+}

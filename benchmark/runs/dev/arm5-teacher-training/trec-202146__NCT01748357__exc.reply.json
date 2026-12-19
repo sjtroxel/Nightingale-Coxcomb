@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1024421,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b6fb76d3098a0a7b2cec4ad2125e1fce921710ea76e043e9dfc5caa660ec5547",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 8.839795275009237,
+    "started_utc": "2026-12-19T01:33:31Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:33:40.534849204Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 264,
+    "eval_duration": 7279392000,
+    "load_duration": 1024421,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states in sentence 6 that the sputum culture is sensitive to first-line TB drugs, but it does not explicitly state that the patient has already started treatment. Sentence 0 mentions the patient was admitted after 10 days of symptoms, but does not mention prior therapy. Since the note does not mention any TB therapy, and it is medically significant information that would likely be recorded if present, we assume the patient has not received TB therapy for more than 1 week.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"Sentence 8 explicitly states that the patient 'will comply with the trial protocol without any practical issues' and will provide informed consent. This directly contradicts the exclusion criterion of inability to follow study requirements.\",\n    [8],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes the patient as a 30-year-old male working as an engineer (Sentence 2) and does not mention any legal status of custodianship or guardianship. There is no evidence suggesting the patient is under such legal restrictions.\",\n    [2],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 481,
+    "prompt_eval_count": 1255,
+    "prompt_eval_duration": 875888000,
+    "total_duration": 8420030767
+  },
+  "request_id": "trec-202146__NCT01748357__exc"
+}

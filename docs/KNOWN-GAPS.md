@@ -2,7 +2,22 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-18 ~1:30 PM (PART 2 STEP 2 BUILT AND REVIEWED; C2, THEN C3, ONE PUSH)
+## START HERE — where things stand, 2026-12-18 ~9:15 PM (RENTAL A DONE: THE RULE HOLDS; THE SAMPLE IS IN)
+
+> **12/18: Part 2 steps 2-4 done.** C2 `91c9cdf` + C3 `18ec733` (`lock-scoring-2.json`) pushed together, CI green.
+> **Rental A** (~1:45-9:07 PM, community **RTX 3090 Ti**, $0.28/hr, D6 (a): no 3090 listed; **$2.05**): the teacher's
+> digest recurred exactly (`7461781e...`); **`eval-v1-teacher` 210/210, no reply 0, 16 min at P=4**, his commit
+> `44b1841`; **`reveal-teacher`, once: teacher 70.7% (678 of 959, 95% 64.3-76.4), teacher minus base +12.0 points
+> (95% 4.1-19.5): THE RULE HOLDS**, his commit `f81212c`, pushed. **The sample: validation 300/300, training
+> 3,000/3,000, no reply 0** (one stop at 582 when the host's network dropped 4:43-4:54 PM; resumed, nothing lost).
+> Surprises, for rental B's runbook: the host carried a removal notice (kept; refuse such hosts next time); its GitHub
+> path refused connections (fixed by `~/.curlrc` `retry = 8` + `retry-connrefused`); the network drop. Running log:
+> `scratch/phase-4-part-2-log.md`. **CI was red on `f81212c`:** a test-isolation gap my step 2 review missed
+> (`test_assemble.py`'s fixture left Part 2's results paths at the repo's own files, which exist since the reveal);
+> fixed in the backup commit. Ledger: lines 3-4 **$2.86 of $8**, v1 **$7.61 of $30**, RunPod balance $7.14.
+> **Next: step 5, the training file (laptop, free; Opus), then rental B's runbook and rental B.**
+
+## 2026-12-18 ~1:30 PM — Part 2 step 2 built and reviewed (the START HERE block as it stood)
 
 > **12/18 ~1:30 PM: Part 2's step 2 is built (Sonnet) and reviewed (Opus): no defect.** As built: the Part 2
 > IMPLEMENTATION doc §5.7. `make check` 3,154 passed, every target green **except `lock-check`, red by design**:

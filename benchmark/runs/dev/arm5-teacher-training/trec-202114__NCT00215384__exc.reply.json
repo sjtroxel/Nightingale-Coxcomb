@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1447196,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5cf5a0bcf0a5ed7dd11fcca72a29e8d033c23f0f8f51d2e3f449f68b994a2f16",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 22.959303127980093,
+    "started_utc": "2026-12-19T00:58:37Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:59:00.510240996Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 485,
+    "eval_duration": 21589916000,
+    "load_duration": 1447196,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a documented history of COPD (Sentence 0, 7) but there is no mention of a clinical diagnosis of asthma in the patient note. As asthma is a distinct condition and its absence is not explicitly stated but also not implied by the COPD diagnosis alone, we check if a good note would miss it. Since asthma is a major comorbidity often listed in PMH if present, and it is absent from the detailed PMH list, we assume the patient does not have asthma.\",\n    [0, 7],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note lists several pulmonary conditions including COPD, OSA, and obesity hypoventilation syndrome. It mentions a past pneumonia treated in 2007 (Sentence 7). There is no mention of a Chest X-ray result diagnostic of a significant pulmonary disease *other* than COPD. While the patient has OSA and obesity hypoventilation, these are often comorbid with COPD and not necessarily 'significant pulmonary disease other than COPD' in the context of exclusion unless specified as such (e.g., fibrosis, TB). Without a specific X-ray report indicating a different significant disease, and assuming a good note would mention a disqualifying X-ray finding, we assume the criterion is not met.\",\n    [0, 7],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has multiple comorbidities including CAD, CHF, DM2, and ventricular tachycardia (Sentence 7). The criterion 'Disease of other major organ systems' is vague. However, in clinical trials for COPD, patients with stable, controlled comorbidities are often included. The note mentions the patient was discharged recently (Sentence 0) and has dCHF (decompensated CHF) with edema and weight gain (Sentence 3), suggesting an active, unstable disease of the cardiovascular system. This active decompensation likely qualifies as a disease of another major organ system that could confound the study or pose a safety risk. Therefore, the patient likely meets this exclusion criterion due to active CHF.\",\n    [0, 3, 7],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 992,
+    "prompt_eval_duration": 935767000,
+    "total_duration": 22561812369
+  },
+  "request_id": "trec-202114__NCT00215384__exc"
+}

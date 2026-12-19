@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1151220,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "06e980e378c2de08385aef46177dcc84027b26e9e8a8fc3453fc43394799c736",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 28.25786800700007,
+    "started_utc": "2026-12-19T01:20:38Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:21:06.987499752Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 702,
+    "eval_duration": 25640316000,
+    "load_duration": 1151220,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient has MDD (Sentence 0) and symptoms have been present for at least 3 weeks (Sentence 5) and she has been on antidepressants for 6 months (Sentence 3), implying symptoms existed prior. However, the criterion specifically requires diagnosis by SCID-5-CT and symptoms present for at least 4 weeks. While the duration is likely met given the 6-month treatment history, the specific diagnostic tool (SCID-5-CT) is not mentioned in the note. Assuming a good patient note would mention the specific diagnostic instrument if it were a prerequisite for the current status, or inferring that 'MDD' diagnosis in a clinical context implies standard criteria, we can infer the diagnosis exists. However, the strict 4-week symptom duration is supported by the 6-month treatment history. The lack of explicit SCID-5-CT mention makes it 'not enough information' strictly, but given the instruction to minimize 'not enough information' by assuming unmentioned medically important facts are not true, the absence of the specific SCID-5-CT confirmation suggests we cannot confirm this specific criterion is met as written. However, usually, a diagnosis of MDD implies the criteria are met. Let's look closer: 'symptoms present for at least 4-week period'. Sentence 5 says she stopped exercising 3 weeks ago due to lack of energy, but Sentence 3 says she has been on meds for 6 months with symptoms still present. This implies symptoms > 4 weeks. The SCID-5-CT is a specific tool. If the note doesn't say it was used, we cannot confirm it was used. Thus, not enough information regarding the specific tool.\",\n    [0, 3, 5],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion requires good physical health and no clinically significant findings on physical exam, ECG, or labs. The note states 'past medical history is unremarkable' (Sentence 10) and she does not drink or smoke (Sentence 4). However, it mentions 'digestive issues recently' (Sentence 6). It does not provide results for physical examination, ECG, or clinical laboratory tests. Since these specific tests are not mentioned, and the instruction is to assume unmentioned medically important facts are not true (i.e., we cannot assume the tests were done and were normal), there is insufficient evidence to confirm she meets the 'good physical health' and 'no significant findings' requirement based on the specific tests listed.\",\n    [4, 6, 10],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires a MADRS score ≥28 and a HAM-D score ≥20. The note explicitly states 'Her HAM-D score is 20' (Sentence 12), which meets the HAM-D requirement. However, the note contains no mention of a MADRS score. Following the instruction to assume that if a medically important fact (like a required screening score) is not mentioned, it is not true or not available, we cannot confirm the MADRS score is ≥28. Therefore, the patient does not meet the full criterion.\",\n    [12],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 992,
+    "prompt_eval_duration": 1759653000,
+    "total_duration": 27793781476
+  },
+  "request_id": "trec-202170__NCT03864614__inc"
+}

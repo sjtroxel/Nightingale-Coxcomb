@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1177410,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "38717183122f9ae831fe0cb2a5a4e161c86615a3f7056116ba4e16e44df788f8",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 53.57923149000271,
+    "started_utc": "2026-12-18T23:07:38Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:08:31.820394493Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1093,
+    "eval_duration": 50889290000,
+    "load_duration": 1177410,
+    "message": {
+      "content": "{\n  \"0\": \"The criterion 'Co-existing Condition' is a header without specific exclusion details. The patient has active TB, but the trial targets M. avium in HIV patients. The specific disease mismatch is covered by the trial's target population, not this generic header. No specific condition is listed here to evaluate.\",\n  \"1\": \"The criterion 'Patients with the following symptoms or conditions are excluded' is a header with no listed symptoms or conditions. It is not applicable as it contains no actionable exclusion logic.\",\n  \"2\": \"The criterion 'Treatment Phase' is a header without specific exclusion details. It is not applicable.\",\n  \"3\": \"The patient note does not mention any known or suspected allergies to study medications (Rifampin, Ciprofloxacin, Clofazimine, Ethambutol, Amikacin, Azithromycin) or severe hearing loss. The patient is described as previously healthy with no drug history mentioned other than the current TB treatment context. Assuming no unmentioned allergies or hearing loss.\",\n  \"4\": \"The criterion 'Maintenance Phase' is a header without specific exclusion details. It is not applicable.\",\n  \"5\": \"The patient note does not mention severe hearing loss, hypersensitivity to macrolides, or intolerance to ethambutol and clofazimine. The patient is currently being treated for TB with first-line drugs (including ethambutol) and is sensitive to them, implying no current intolerance. No evidence of hearing loss or macrolide allergy is present.\",\n  \"6\": \"The criterion 'Concurrent Medication' is a header without specific exclusion details. It is not applicable.\",\n  \"7\": \"The criterion 'Excluded' is a header without specific exclusion details. It is not applicable.\",\n  \"8\": \"The patient has active Mycobacterium tuberculosis (TB), which is an opportunistic infection. The trial is for M. avium. The criterion excludes patients receiving acute therapy for *other* opportunistic infections. Since the patient is being treated for TB (an opportunistic infection distinct from M. avium), and the trial is for M. avium, the patient is receiving acute therapy for an opportunistic infection at the time of entry. This likely excludes them as they are not the target population (M. avium) and are being treated for a different OI.\",\n  \"9\": \"The patient note does not mention the use of nephrotoxic agents (amphotericin B, IV vancomycin, foscarnet) or antacids within 2 hours of study drugs. The patient is on TB drugs, but none of the listed nephrotoxic agents are mentioned. Assuming no use of these specific agents.\",\n  \"10\": \"The patient is currently being treated for TB with isoniazid, streptomycin, rifampicin, and ethambutol. Streptomycin is an aminoglycoside, and rifampicin is a rifamycin. These are antimycobacterial drugs. The criterion excludes patients on antimycobacterial drugs (including quinolones and aminoglycosides) concurrently. The patient is on streptomycin (aminoglycoside) and rifampicin (rifamycin). Therefore, the patient is excluded.\",\n  \"11\": \"The patient is on standard TB therapy, not experimental therapies. The note does not mention any experimental agents. Assuming no prohibited experimental therapies.\",\n  \"12\": \"The criterion 'Patients with the following are excluded' is a header without specific exclusion details. It is not applicable.\",\n  \"13\": \"The patient note does not mention allergies to study medications or inability to take drugs orally. The patient is described as compliant and able to provide consent. Assuming no allergies and ability to take oral meds.\",\n  \"14\": \"The patient note does not mention severe hearing loss. Assuming no severe hearing loss.\",\n  \"15\": \"The criterion 'Prior Medication' is a header without specific exclusion details. It is not applicable.\",\n  \"16\": \"The criterion 'Excluded' is a header without specific exclusion details. It is not applicable.\",\n  \"17\": \"The patient is currently on antimycobacterial drugs (isoniazid, streptomycin, rifampicin, ethambutol) for active TB. The criterion excludes patients who have taken antimycobacterial drugs (including azithromycin, clarithromycin, rifamycins, quinolones, and aminoglycosides) within 4 weeks prior to entry. Since the patient is actively being treated (implied by the admission and positive culture), they have taken these drugs within the last 4 weeks. Therefore, the patient is excluded.\",\n  \"18\": \"The patient note states the patient will comply with the trial protocol without practical issues and is a previously healthy man working as an engineer. There is no history of unreliable drug intake mentioned. Assuming reliable drug intake.\",\n  \"19\": \"The patient note states the patient will provide informed consent and comply with the trial protocol without any practical issues. This indicates the patient is able to cooperate in testing procedures. Therefore, the patient is not excluded.\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 395,
+    "prompt_eval_count": 1615,
+    "prompt_eval_duration": 1652366000,
+    "total_duration": 52794088526
+  },
+  "request_id": "trec-202146__NCT00000641__exc"
+}

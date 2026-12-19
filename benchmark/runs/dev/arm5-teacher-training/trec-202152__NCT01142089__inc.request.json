@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 34 year old man comes to the clinic complaining of dizziness and severe diarrhea since yesterday.\n1. He has returned from an international trip few days ago and was living in a camp in Sudan for a month.\n2. He developed abdominal pain followed by bloating and nausea as well as loose bowel movements.\n3. Soon he was having profuse watery diarrhea without odor.\n4. The stool is watery and white but the patient has no fever.\n5. Blood pressure is 95/62 lying down and drops to 75/40 standing.\n6. The skin turgor has reduced.\n7. HR is 110 and he looks ill with dry mucosa.\n8. V. cholerae was seen in dark-field microscopy of a fresh stool specimen.\n9. The lab study is as bellow:\nSodium                           137 meq/L\nPotassium                      2 meq/L\nChloride                         94meq/L\nCO2                                 15 meq/L\nFecal leukocytes           None seen\nFecal occult blood        Negative\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Study to Evaluate Safety and Efficacy of Rifamycin SV Multi-Matrix System (MMX) for the Treatment of Traveler's Diarrhea (TD)\nTarget diseases: Traveler's Diarrhea\nInterventions: Placebo, Rifamycin SV MMX\nSummary: The purpose of this study is to determine whether Rifamycin SV MMX is a safe and effective treatment for Traveler's Diarrhea.\nInclusion criteria:\n 0. Patients were enrolled in the study only if they met all of the following criteria:\n1. Male and female patients 18 years of age or older\n2. Female and male patients of childbearing potential must have agreed to use an effective method of birth control (this method must have been approved by the investigator and may have included total abstinence from sexual intercourse) during the treatment and follow-up study periods; female patients of childbearing potential must have had a negative pregnancy test in the 72 hours before randomization; female patients who abstained totally from sexual intercourse were not required to take the pregnancy test\n3. Recent travel (i.e., must be within 30 days of randomization) from an industrialized country\n4. Experiencing signs or symptoms indicative of acute bacterial diarrhea (TD), defined as at least three unformed, watery or soft, stools within the 24 hours preceding randomization and the duration of illness 72 hours before randomization, and able to provide an unformed stool sample during Screening (the latter can be the third unformed stool passed by the patient within the 24 hours preceding randomization); the bacterial cause of diarrhea was confirmed by microbiology analysis of the stool sample\n5. Experiencing one or more signs or symptoms of enteric infection (moderate to severe gas/flatulence, nausea, vomiting, abdominal cramps or pain, rectal tenesmus, or defecation urgency)\n6. Capable of and willing to give informed consent\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "52b353e6ceed29859f7f7eefa570c21f547c2206d0e8ba3d29fc083cdb4f6618",
+  "criterion_count": 7,
+  "kind": "inclusion",
+  "nct_id": "NCT01142089",
+  "patient_id": "trec-202152",
+  "request_id": "trec-202152__NCT01142089__inc"
+}

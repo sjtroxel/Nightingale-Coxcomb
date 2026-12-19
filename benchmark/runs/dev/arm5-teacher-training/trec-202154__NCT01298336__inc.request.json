@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 57-year-old man was admitted to the clinic because of weight loss and persistent dry cough 4 months ago.\n1. Chest computed topography showed bilateral multiple infiltrates in the upper lobes and thickened bronchial walls.\n2. There is a documented positive serum MPO-ANCA in his medical record.\n3. Transbronchial biopsy revealed necrotic granulomas with multinucleated giant cells and the Wegener's granulomatosis was diagnosed for him.\n4. He is treating with corticosteroid and cyclophosphamides since 4 months ago.\n5. His Birmingham Vasculitis Activity Score (BVAS) is above 4 since the beginning of his disease.\n6. His last physical exam and lab study was performed yesterday and showed the results bellow:\nA wellbeing, well-nourished man, non-icteric, cooperative and alert\nWeight: 73 kg\nHeight: 177\nBP: 120/80\nHR: 90/min\nRR: 22/min\nHgb: 13 g/dl\nWBC: 8000 /mm3 (Neutrophil: 2700/mm3)\nPlt: 300000 /ml\nAST: 40 U/L\nALT: 56 U/L\nAlk P: 147 U/L\nBill total: 1.2 mg/dl\nESR: 120 mm/hr\nMPO-ANCA: 153 EU\n7. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Treatment of Mycobacterium Xenopi Pulmonary Infection\nTarget diseases: Atypical; Mycobacterium, Pulmonary, Tuberculous\nInterventions: Clarithromycin, Moxifloxacin\nSummary: The purpose of this study is to determine the 6-months sputum conversion rate with a clarithromycin or moxifloxacin containing regimen in patients with a M. xenopi pulmonary infection.\nInclusion criteria:\n 0. The patient and/or legal representative of the patient has provided a written informed consent before inclusion in the study\n1. The patient is aged 18 or older\n2. The patient has signs of functional respiratory (cough, sputum, hemoptysis, dyspnea, chest pain and / or general signs (asthenia and / or anorexia and / or weight loss)\n3. The patient has a creatinine clearance above 30 ml / min\n4. The patient underwent a thoracic scan not older than one month before the first positive bacteriological sample.\n5. The patient underwent a bronchoscopy with sampling conducted in the territory corresponding to the radiographic\n6. The most plausible alternative diagnostics have been eliminated using the thoracic scan and bronchoscopy\n7. The patient has at least two positive cultures for M. xenopi sputum collected on two separate days AND/OR a positive culture for M. xenopi in a bronchoalveolar lavage or bronchial aspiration directed AND / OR transbronchial biopsy or lung biopsy with surgical histology for a mycobacterial infection (granuloma or Ziehl positive) and a culture positive M. xenopi, AND / OR biopsy with histology compatible with mycobacteriosis and one or more positive sputum culture for M . xenopi\n8. The patient is willing and able to take the study treatment throughout the duration\n9. If this is a woman of childbearing age, the patient is ready to use for the duration of the test contraception method other than estrogen-progestin\n10. The patient did not participate in another study evaluating an investigational drug within 30 days prior to enrollment in the study and agrees not to participate in another study for the duration of the study\n11. The patient is informed by the doctor and agreed that its data are processed in this study\n12. The patient understands / reads French and has no difficulty understanding the objectives of the study\n13. The patient has health insurance coverage\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "0173d3a97a0bc622ad8f5e1daf9f507cc80964cd404956fc1263a912ef267e6e",
+  "criterion_count": 14,
+  "kind": "inclusion",
+  "nct_id": "NCT01298336",
+  "patient_id": "trec-202154",
+  "request_id": "trec-202154__NCT01298336__inc"
+}

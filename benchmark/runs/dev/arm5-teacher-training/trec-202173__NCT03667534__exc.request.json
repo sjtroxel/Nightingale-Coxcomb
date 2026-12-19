@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 3-day-old female infant with jaundice that started one day ago.\n1. She was born at 34w of gestation and kept in an incubator due to her gestational age.\n2. Vital signs were reported as: axillary temperature: 36.3°C, heart rate: 154 beats/min, respiratory rate: 37 breaths/min, and blood pressure: 65/33 mm Hg.\n3. Her weight is 2.1 kg, length is 45 cm, and head circumference 32 cm.\n4. She presents with yellow sclera and icteric body.\n5. Her liver and spleen are normal to palpation.\n6. Laboratory results are as follows: \nSerum total bilirubin: 21.02 mg/dL\nDirect bilirubin of 2.04 mg/dL\nAST: 37 U/L\nALT: 20 U/L\nGGT: 745 U/L\nAlkaline phosphatase: 531 U/L\nCreatinine: 0.3 mg/dL\nUrea: 29 mg/dL\nNa: 147 mEq/L\nK: 4.5 mEq/L\nCRP: 3 mg/L\nComplete blood cell count within the normal range.\n7. She is diagnosed with neonatal jaundice that may require phototherapy.\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Dry Blood Spot Screening Test for Neonatal Cholestasis Patients\nTarget diseases: Cholestasis in Newborn Infant, Biliary Atresia\nInterventions: Dry blood spot screening\nSummary: Cholestatic jaundice with multitude of causes affects approximately 1 in every 2,500 infants. Of the many conditions that cause neonatal cholestasis, the most commonly identifiable are biliary atresia (BA) (25%-35%). The incidence in Taiwan was 1.2 to 2.0 per 10,000 live birth. Prognosis and survival are improved if bile drainage is restored by a Kasai portoenterostomy. Stool color card was introduced to Taiwan in 2002 and national screening program was started in 2004. The rate of age at Kasai operation <60 days improved from 49.4% before year 2002 to 65.7% after introducing nationwide stool color card screening in Taiwan. There was a great improvement in early diagnosis for biliary atresia after stool color card screening and there were still many researches tried to improve the timing of diagnosis. A prospective cohort observational study on neonates under 27 days old at London showed that serum conjugated bilirubin > 18 micromol/l in plasma measured at 6-10 days is a reliable marker for neonatal cholestasis liver disease with sensitivity 100%, specificity 99.59% (95% CI 99.5-99.67), PPV 10.3% (95% CI 4.50-16.0).~Our study aims to developed a screening test for neonatal cholestasis using dry blood spot to improve patient survival by early diagnosis of treatable neonatal cholestasis disease, such as biliary atresia and inborn error of bile acid metabolism. The diseases markers for neonatal cholestasis we aims including basic clinical blood test examination profiles, inflammatory markers, fibrosis markers, immune profiles. In phase I study we will enroll cholestasis patients at National Taiwan University Children Hospital. We will collect patients' blood on dry blood spot and measure the disease markers for cholestasis disease. In phase II study, we will enroll the cholestasis patients and healthy newborn without cholestasis. We will review their newborn screening at 3 days old. Newborn screening dry blood spot will be examined for the disease markers and compared with healthy control without cholestasis. ROC curve analysis will be performed to find the best cut-off to screen for neonatal cholestasis patients.~The findings will aid early diagnosis in the patients and hence improve the survival.\nExclusion criteria:\n 0. Subjects who do not agree with study protocol.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "196f6e593c9ff30932446d868d672ea5111ad70cc6cb5e0958f81a895d4e7e57",
+  "criterion_count": 1,
+  "kind": "exclusion",
+  "nct_id": "NCT03667534",
+  "patient_id": "trec-202173",
+  "request_id": "trec-202173__NCT03667534__exc"
+}

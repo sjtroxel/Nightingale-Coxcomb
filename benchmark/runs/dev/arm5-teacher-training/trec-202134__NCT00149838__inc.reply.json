@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1543756,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a6abbbbb48c66723b52af69d6647ecc384ed515128c3105a63004e1736848369",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 20.061850809986936,
+    "started_utc": "2026-12-18T23:35:27Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:35:46.978943049Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 326,
+    "eval_duration": 18595070000,
+    "load_duration": 1543756,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes symptoms consistent with major depression (sadness, loss of interest, depressed mood for 3 weeks, appetite loss, weight loss, energy loss, worthlessness) and a HAM-D score of 20, which supports a diagnosis. The note explicitly mentions a current episode lasting 3 weeks. Therefore, the patient meets the criterion.\",\n    [0, 1, 2, 3, 4, 8, 15],\n    \"included\"\n  ],\n  \"1\": [\n    \"The inclusion criterion requires a Hamilton Rating Scale for Depression (HAM-D) score higher than 20. The patient note explicitly states in sentence 15 that 'Her HAM-D score is 20'. Since 20 is not strictly higher than 20, the patient does not meet this specific numerical threshold.\",\n    [15],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires no response or intolerance to antidepressant medication in the current episode. The patient note states in sentence 13 that her drug history is 'only positive for Vit D3 1000 units daily', implying she has not taken antidepressant medication. Since she has not been treated with antidepressants, she cannot have demonstrated a 'no response' or 'intolerance' to them. This criterion is not applicable as the premise of prior treatment failure is not met.\",\n    [13],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 461,
+    "prompt_eval_count": 899,
+    "prompt_eval_duration": 684745000,
+    "total_duration": 19588358751
+  },
+  "request_id": "trec-202134__NCT00149838__inc"
+}

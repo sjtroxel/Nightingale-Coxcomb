@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 25-year-old man with type 1 diabetes confirmed with molecular analysis 7 years ago.\n1. He presents to the clinic with shortness of breath and fatigue during activities.\n2. He claims mild dyspnea after climbing 3 floors, no dyspnea at rest and no angina (New York Heart Association class 2).\n3. He is diagnosed with cardiomyopathy that will be treated with ACE inhibitors and Beta blockers.\n4. His takes 70/30 Insulin and vitamin D supplements.\n5. His past medical history is not significant for any other medical issues.\n6. His family history is positive for DM type 1 in his uncle and his grandfather.\n7. His lab study is as bellow:\nFBS: 100 mg/dl\nHbA1c: 6.5%\nCholesterol: 190 mg/dl\nTG: 140 mg/dl\nLDL: 125 mg/dl\nHDL: 40 mg/dl\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Clinical Features and Prevalence of Asymptomatic Peripheral Artery Disease in Patients With Type 1 Diabetes Mellitus\nTarget diseases: Type 1 Diabetes Mellitus, Peripheral Artery Disease\nInterventions: \nSummary: AIMS: Determining the clinical features and prevalence of peripheral artery disease (PAD) in asymptomatics patients with type 1 diabetes mellitus (T1DM) and checking the validity of the current recommendations regarding for PAD screening in T1DM.~METHODOLOGY: An observational and cross-sectional prevalence study. The whole group of patients (sample size calculated: 299 patients) will make the Edinburgh Questionnaire for detecting classic symptoms of intermittent claudication, and after verifying the absence of symptoms and exclusion criteria, they will be included in the study. All patients will undergo assessment of clinical parameters related to T1DM and classic cardiovascular risk factors, as well as, an analytical assessment of the lipid profile, HbA1c level, proinflammatory profile and oxidative stress status. They will also undergo a comprehensive anthropometric assessment including office blood pressure (BP) monitoring and ambulatory 24-hours BP monitoring in patients with an indication as routine clinical practice, assessment of cardioautonomic function, and lastly an ankle-brachial index (ABI) by Doppler ultrasound, in the context of routine clinical practice in patients with clinical indication, or as an extraordinary procedure for participating in the study in patients who do not meet criteria for screening according to current recommendations.\nInclusion criteria:\n 0. Previous diagnosis of T1DM before 30 years of age.\n1. DM diagnostic criteria:\n2. DM cardinal symptoms (polyuria, polydipsia, unexplained weight loss) with plasma glucose ≥ 200 mg / dl, or diagnosis as diabetic ketoacidosis (DKA).\n3. fasting plasma glucose (≥ 8 h) ≥ 126 mg / dl.\n4. plasma glucose at 2 h in testing oral glucose tolerance test (75 g glucose) ≥ 200 mg / dl.\n5. glycosylated hemoglobin (HbA1c) ≥ 6.5% [as certified by the National method Glycohemoglobin Standardized Program (NGSP) and standardized according to the Diabetes Control and Complication Trial trial (DCCT)].\n6. The criteria b, c and d require confirmation, except in cases of hyperglycemia with acute decompensation (criteria a).\n7. Positive determination of a autoantibody serum markers of immune destruction against antigens cytoplasm of the islet cells (ICA), anti-insulin (AAI), and / or anti protein glutamate decarboxylase (GADA) at initial diagnosis time or during the course of the disease.\n8. Acceptance of participation in the study and sign the informed consent.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "3b0061904582b67872d915c9d9363979a017a681204f7b9085e021fa60d6c706",
+  "criterion_count": 9,
+  "kind": "inclusion",
+  "nct_id": "NCT02910271",
+  "patient_id": "trec-202165",
+  "request_id": "trec-202165__NCT02910271__inc"
+}

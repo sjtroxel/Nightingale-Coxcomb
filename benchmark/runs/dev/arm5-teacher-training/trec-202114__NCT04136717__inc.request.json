@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 70 y/o with COPD on 2.5-3.5L O2 at baseline, OSA and obesity hypoventilation syndrome, dCHF, discharged [**2132-8-24**] now presents with agitation and altered mental status with hypoxia and O2 sats 70s on BipAp with 5L.\n1. Pt agitated then somnolent at initial presentation.\n2. Daughter reported increased agitation and altered mental status x 2-3 days with O2 sats 60s-70s at home.\n3. Daughter has also noted increased LE edema and weight gain which prompted a phone call to her PCP and increased lasix dose from 80daily to 100mg daily with some mild improvement in edema.\n4. She has had decreased appetite, PO intake, energy level at home with difficulty with ADLs.\n5. No recent history of fever, cough, chills, sputum production, CP, abd pain, or other complaints other than chronic right thigh pain last 1-2 months.\n6. Daughter also reports med compliance and compliance with BiPap at night.\n7. Past Medical History:\n- CAD; s/p 4 vessel CABG in [**2119**]\n- CHF; EF 55%, mild AS\n- obesity hypoventilation syndrome\n- obstructive sleep apnea\n- DM2\n- ventricular tachycardia; s/p ICD in [**2127**]\n- hypothyroidism\n- schizophrenia\n- COPD\n- Pneumona treated in [**4-7**] at [**Hospital1 **]\n8. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Influence of FreeO2 on Percentage of Time Within Oxygen Saturation Target Using Noninvasive Ventilation (NIV) and Continuous Positive Airway Pressure (CPAP) for Patients Admitted for AECOPD or Bariatric Surgery\nTarget diseases: COPD Exacerbation, Oxygen Toxicity, Abdominal Obesity, Surgery\nInterventions: Washout period, NIV - FreeO2, Nasal High flow Oxygen therapy - FreeO2, CPAP - Oxygen constant flow, CPAP - FreeO2\nSummary: The main objective is to evaluate the FreeO2 device combined with noninvasive respiratory support technique for COPD patients and postoperative bariatric surgery patients.~The main hypothesis is that FreeO2 device for oxygen therapy associated with NIV or nasal high flow oxygen therapy (NHFOT) allows to reach better oxygenation and avoid hypoxemia and hyperoxia.\nInclusion criteria:\n 0. Respiratory acidosis (pH <= 7.35 and PaCO2 > 45 mmHg), with or without NIV (last blood gas available during hospitalization)\n1. Oxygen therapy and/or SpO2 <90% room air (FiO2 <= 50% or nasal cannula <= 7 L/min to maintain SpO2 90%)\n2. High flow nasal cannula with flow <= 30 L/min\n3. Patients using CPAP before the surgery (obstructive sleep apnea documented).\n4. Patients with obesity hypoventilation syndrome in addition to obstructive sleep apnea can be included.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "729f930d7f838b763414af3ab4373b9f1504c04d48fd52884c5a632e25f834bf",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT04136717",
+  "patient_id": "trec-202114",
+  "request_id": "trec-202114__NCT04136717__inc"
+}

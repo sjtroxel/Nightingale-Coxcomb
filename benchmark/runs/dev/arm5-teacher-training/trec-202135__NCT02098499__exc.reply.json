@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1000461,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "aa1e4dafb8e67d2ecb7055fc4ed452485d29d62ad2e7edca82a3dbb9d66e15ae",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 37.67841771201347,
+    "started_utc": "2026-12-19T00:21:10Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:21:48.038669779Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1202,
+    "eval_duration": 36306364000,
+    "load_duration": 1000461,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention any history of hypersensitivity to haloperidol, metoclopramide, or diphenhydramine. Since allergies are medically significant and typically documented if present, the absence of this information allows us to assume the patient does not have these hypersensitivities.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes a history of migraines and a normal physical exam but contains no mention of ischemic heart disease or related symptoms. Given the patient's young age (15) and normal exam, it is reasonable to infer no history of this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"There is no mention of a history of stroke or transient ischemic attack (TIA) in the patient note. As these are major neurological events, their absence in the record implies the patient has not experienced them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not indicate any history of peripheral vascular disease. The physical exam is described as unremarkable, and no vascular issues are noted.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient's blood pressure is recorded as 100/60 (Sentence 10). The diastolic pressure is 60, which is not greater than 100. Therefore, the patient does not meet the criterion for uncontrolled hypertension.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note mentions the patient is 'under treatment' for migraines (Sentence 5) but does not specify the medication or the timing of the last dose. It is impossible to determine if she took ergotamine, triptans, or dopamine-blocking anti-emetics within the past 24 hours based on the provided text.\",\n    [5],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"The patient note does not mention the use of MAO inhibitors. Since this is a specific medication class with significant interactions, its absence in the history suggests the patient is not currently taking or recently discontinued them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient is diagnosed with 'migraine headache' (Sentence 5) and has symptoms of nausea and photophobia. There is no mention of 'hemiplegic' or 'basilar' migraine subtypes, nor any other known neurologic disorder. The physical exam is unremarkable (Sentence 11).\",\n    [5, 11],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention any history of liver disease or hepatic impairment. The physical exam is unremarkable, suggesting no obvious signs of severe hepatic issues.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient is a 15-year-old girl (Sentence 0). While pregnancy is a possibility for a female of this age, the note does not explicitly state she is pregnant or breastfeeding. However, in clinical trial screening, pregnancy status is a critical data point that must be confirmed. Without explicit confirmation of a negative pregnancy test or statement of non-pregnancy, we cannot definitively rule this out, though often 'not mentioned' implies 'not present' in simplified notes. However, given the strict nature of pregnancy exclusion, the lack of explicit confirmation makes this 'not enough information' to be certain, but standard assumption in such exercises often leans towards 'not excluded' if not stated. Let's re-evaluate: The prompt says 'if the note does not mention a medically important fact, you can assume that the fact is not true'. Pregnancy is a medically important fact. Therefore, we assume she is not pregnant.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention any history of cancer. The absence of this information allows us to assume the patient does not have a history of cancer.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention any previous involvement in this specific study. We assume this is the patient's first time participating.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention a fever or temperature reading. The physical exam is described as unremarkable (Sentence 11), which implies no fever. We assume the patient is not febrile.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note states the physical exam is unremarkable (Sentence 11) and does not mention any indications for further diagnostic evaluation like a lumbar puncture or CT scan. The diagnosis of migraine is already established.\",\n    [11],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient has a history of 'recurrent bilateral headache' (Sentence 0) and is diagnosed with migraine (Sentence 5). The note describes the current attacks as consistent with her history (pulsating, severe, associated with nausea/photophobia). There is no indication that the current headache differs from her normal headache pattern.\",\n    [0, 2, 3, 5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 484,
+    "prompt_eval_count": 1153,
+    "prompt_eval_duration": 707930000,
+    "total_duration": 37164491554
+  },
+  "request_id": "trec-202135__NCT02098499__exc"
+}

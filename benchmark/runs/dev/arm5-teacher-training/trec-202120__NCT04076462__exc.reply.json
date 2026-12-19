@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1669245,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a61365eeca114dfe582592183a4f62bd84e7902c9c771b0d81b478b37b1e17a8",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 27.967799824022222,
+    "started_utc": "2026-12-18T21:47:19Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:47:47.286091558Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 710,
+    "eval_duration": 26054099000,
+    "load_duration": 1669245,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states a random GH of 19.7 ng/mL (Sentence 8). Since 1 ng/mL is equivalent to 1 μg/L, the patient's GH level is 19.7 μg/L, which is significantly greater than the exclusion threshold of 2.5 μg/L. Therefore, the patient meets this exclusion criterion.\",\n    [8],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The patient note mentions the patient is on stable doses of octreotide LAR (Sentence 10). There is no mention of the patient receiving pasireotide, pegvisomant, dopamine agonists, or other investigational agents within the specified timeframes. Based on the principle that unmentioned medically significant treatments are assumed not to have occurred, the patient does not meet this criterion.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is on stable doses of octreotide LAR (Sentence 10). The note does not specify the dosing frequency (e.g., every 4 weeks vs. every 6 weeks). However, 'stable doses' in the context of standard acromegaly management typically implies the standard 4-week interval unless stated otherwise. Without explicit evidence of infrequent dosing (e.g., 'every 6 weeks'), we assume the patient does not meet the exclusion criterion of taking it less frequently than every 4 weeks.\",\n    [10],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note explicitly states that 'Visual fields are normal by confrontation' (Sentence 6). This directly contradicts the criterion of having visual field defects due to optic chiasm compression. Therefore, the patient does not meet this exclusion criterion.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note describes the patient's history and current status but contains no mention of any major surgery or surgical therapy within the last month. Assuming no unmentioned recent major surgeries, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note mentions an MRI revealing a macroadenoma (Sentence 9) and current medication use (Sentence 10), but there is no record of the patient having undergone pituitary surgery within the last 6 months. Assuming no unmentioned recent surgeries, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention any history of pituitary irradiation. Assuming no unmentioned history of irradiation, the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not provide any information regarding diabetes mellitus or hemoglobin A1c levels. While the patient has acromegaly which can cause diabetes, the absence of a specific mention of 'poorly controlled diabetes' or an HbA1c value >8.0% allows us to assume the patient does not meet this specific exclusion criterion based on the available text.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1110,
+    "prompt_eval_duration": 1198370000,
+    "total_duration": 27532388015
+  },
+  "request_id": "trec-202120__NCT04076462__exc"
+}

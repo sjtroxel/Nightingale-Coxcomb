@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1491767,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "85a22c37291a605acdaab70e471aecda06b04c1495144475b450fb18c52b58b5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 22.020859701005975,
+    "started_utc": "2026-12-18T23:02:16Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:02:37.623140623Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 552,
+    "eval_duration": 19631178000,
+    "load_duration": 1491767,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 13 that the patient will provide informed consent and comply with the protocol, satisfying the requirement for voluntary and competent consent.\",\n    [13],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note mentions a diagnosis of MDD in sentence 0. However, the criterion specifically requires confirmation by the Structured Clinical Interview for the DSM-IV (SCID-IV). The note does not mention that this specific interview was conducted or its results. While MDD is diagnosed, the specific method of confirmation required by the trial is missing.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"Sentence 0 states the patient is a 46-year-old woman. This falls within the required age range of 18 to 85 years.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires failure of at least 2 separate antidepressant trials. Sentence 3 states the patient is on anti-depressants for the past 6 months, but it only mentions one current or recent trial. There is no information about a previous separate trial that failed. Therefore, the requirement of 'at least 2' is not met based on the available evidence.\",\n    [3],\n    \"not included\"\n  ],\n  \"4\": [\n    \"Sentence 12 explicitly states the patient's HAM-D score is 20. The criterion requires a score of 20 or greater, which the patient meets.\",\n    [12],\n    \"included\"\n  ],\n  \"5\": [\n    \"The criterion requires no increase or initiation of psychoactive therapy in the 4 weeks prior. Sentence 3 mentions the patient has been on anti-depressants for the past 6 months, implying stability, but does not explicitly state whether the dosage was increased or a new medication was started within the specific 4-week window prior to testing. Without explicit confirmation of stability in that specific window, we cannot definitively rule out a recent change.\",\n    [3],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"Sentence 0 identifies the patient as a 46-year-old woman, and sentence 8 states she is menopausal. Menopause indicates the patient is no longer of childbearing potential. Therefore, the requirement for birth control is not applicable to her.\",\n    [0, 8],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 448,
+    "prompt_eval_count": 1159,
+    "prompt_eval_duration": 812067000,
+    "total_duration": 20602878995
+  },
+  "request_id": "trec-202170__NCT01515215__inc"
+}

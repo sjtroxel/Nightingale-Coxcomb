@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 753543,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3bd45ed32bbbd54bbd3a8ea4a55264dba2eb7307897c2169cc5fc008258c9f2c",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 8.57556579800439,
+    "started_utc": "2026-12-19T00:10:38Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:10:46.93390926Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 232,
+    "eval_duration": 7381639000,
+    "load_duration": 753543,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to have juvenile arthritis or nephrotic syndrome. The patient note explicitly states the diagnosis is Turner syndrome (sentence 1) and mentions short stature and developmental delay, but there is no mention of juvenile arthritis or nephrotic syndrome. Since these are specific medical conditions that would be documented if present, we assume the patient does not have them.\",\n    [\n      0,\n      1\n    ],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to be before or during puberty. The patient note states the patient is 'delayed in puberty' (sentence 0), has 'breast bulb were in stage 1' (sentence 4), and is receiving treatment 'to avoid menarche' (sentence 2). These details confirm the patient has not yet entered or is at the very beginning of puberty, satisfying the condition.\",\n    [\n      0,\n      2,\n      4\n    ],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 794,
+    "prompt_eval_duration": 546767000,
+    "total_duration": 8195592510
+  },
+  "request_id": "trec-202149__NCT00174187__inc"
+}

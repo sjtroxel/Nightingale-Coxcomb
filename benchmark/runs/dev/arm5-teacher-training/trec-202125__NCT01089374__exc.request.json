@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 42 year-old postmenopausal woman who had a screening sonogram which revealed an abnormality in the right breast.\n1. She had no palpable masses on breast exam.\n2. Core biopsy was done and revealed a 1.8 cm infiltrating ductal breast carcinoma in the left upper outer quadrant.\n3. Lumpectomy was done and the surgical margins were clear.\n4. The tumor was HER2-positive and ER/PR negative.\n5. Axillary sampling revealed 1 positive lymph node out of 12 sampled.\n6. CXR was unremarkable.\n7. She is using “well women” multivitamins daily and no other medication.\n8. She smokes frequently and consumes alcohol occasionally.\n9. She is in a relation with only one partner and has a history of 3 pregnancies and live births.\n10. She breastfed all three children.\n11. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Phyllodes Tumor Partial Breast Radiation Study\nTarget diseases: Phyllodes Tumor\nInterventions: Partial breast radiation after lumpectomy\nSummary: In 2008 a research study conducted by Dr. Barth involving 46 women determined that whole breast radiation therapy performed after a lumpectomy of borderline and malignant phyllodes tumors decreases rate of recurrence. None of the 46 participants developed a local recurrence.~Based on information we have learned from research studies, we recommend whole breast radiation therapy for women with malignant and borderline phyllodes tumors after they receive a lumpectomy.~New methods for delivering breast radiotherapy are being developed that allow radiation to be delivered solely to the site of the surgical resection. This is called partial breast radiation. The main advantage of partial breast radiation is that it simplifies treatment for the patient. Radiation is delivered twice a day for 5 days, rather than 5 days per week for 6 weeks. The main concern is that partial breast radiation might miss other sites of breast cancer in the breast receiving the radiation.~Evidence is accumulating from research studies that partial breast radiation therapy after surgical removal of the more common type of breast cancer, invasive ductal carcinoma, the breast results in rates of local recurrence that are comparable to those seen after whole breast radiation therapy.~In contrast to patients with invasive ductal cancers of the breast, it is very rare for patients to have phyllodes tumors that appear in more than one area of the breast. Review of research data determined that cancer recurrences seen in patients with phyllodes tumors that had undergone lumpectomies were almost always at the original tumor site. Therefore, partial breast radiation is likely to be as effective as whole breast radiation therapy after resection of malignant phyllodes tumors.~The purpose of the study is to determine what the chances are that a phyllodes tumor will recur in the breast when the breast is treated with partial breast radiation therapy after a lumpectomy.\nExclusion criteria:\n 0. Histologically positive margins.\n1. Breast carcinoma or ductal carcinoma in situ in the ipsilateral breast.\n2. A history of irradiation to the ipsilateral breast.\n3. Pregnancy. A urine pregnancy test will be performed on each fertile premenopausal female prior to entry into the study. Patients with childbearing potential must employ effective contraception during the radiation therapy.\n4. A radiation planning CT scan which demonstrates a target lumpectomy cavity that is not clearly delineated or a target lumpectomy cavity/whole breast reference volume > 30%.\n5. Unacceptable radiation therapy quality assurance parameters, as defined in Section 5 of the protocol.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "eeb4389e7f2743acfb6b1488e4a3d16b778e80546606f0f0ccefbc7de31ff20a",
+  "criterion_count": 6,
+  "kind": "exclusion",
+  "nct_id": "NCT01089374",
+  "patient_id": "trec-202125",
+  "request_id": "trec-202125__NCT01089374__exc"
+}

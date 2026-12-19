@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 55-year-old man who was recently diagnosed with Parkinson's disease.\n1. He is complaining of slowness of movement and tremors.\n2. His disease is ranked as mild, Hoehn-Yahr Stage I.\n3. His past medical history is significant for hypertension and hypercholesterolemia.\n4. He lives with his wife.\n5. They have three children.\n6. He used to be active with gardening before his diagnosis.\n7. He complains of shaking and slow movement.\n8. He had difficulty entering through a door, as he was frozen and needed guidance to step in.\n9. His handwriting is getting smaller.\n10. He is offered Levodopa and Trihexyphenidyl.\n11. He is an alert and cooperative man who does not have any signs of dementia.\n12. He does not smoke or use any illicit drugs.\n13. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Cell Studies of Parkinson's Disease\nTarget diseases: Parkinson Disease\nInterventions: \nSummary: This study will examine and compare blood samples from healthy volunteers and patients with Parkinson's disease to identify abnormalities associated with Parkinson's disease. Disease symptoms include slowness of movement, hand or leg shaking, and stiffness. Some patients have difficulty with balance. Information from this study may provide information on how Parkinson's disease affects the brain and body, and may help lead to a test for earlier diagnosis.~Healthy volunteers and patients with Parkinson's disease who are 18 years of age or older may enroll in this study. Participants will undergo the following procedures:~Physical examination, including evaluation of strength, feeling, coordination, and balance~Blood drawing: 150 milliliters (about 10 tablespoons) of blood will be drawn~Personal and family medical history~Consent to access medical records for research purposes~Blood samples will be examined for:~Genetic analysis~Study of specific proteins and lipids~Study of mitochondria (parts of cells that make energy)\nInclusion criteria:\n 0. Individuals over the age of 18 from families in which an inherited form of parkinson's disease is apparent will be enrolled. These patients are already enrolled in the Genetic linkage analysis protocol 97-HG-0173.\n1. The diagnosis of Parkinson's disease must be supported by accepted clinical criteria including: tremor, bradykinesia, rigidity and responsiveness to L-DOPA.\n2. Unaffected family members found to be at risk, will also be enrolled.\n3. The normal control group will be comprised of anonymous platelet donors from the NIH Department of Transfusion Medicine and of individuals over the age of 18 with no known neurological disorder and normal neurological examination matched by age and sex that may be actively recruited.\n4. Individuals with Lewy Body disease (LBD) that meet current criteria for diagnosis (hallucinations, diurnal variation, and dementia associated with extrapyramidal symptoms within a one year period) will also be included in the study.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "3b1d299b9cfaa38960c0b65930ed293386a0201246fdd471ee774545eefe4256",
+  "criterion_count": 5,
+  "kind": "inclusion",
+  "nct_id": "NCT00076505",
+  "patient_id": "trec-202175",
+  "request_id": "trec-202175__NCT00076505__inc"
+}

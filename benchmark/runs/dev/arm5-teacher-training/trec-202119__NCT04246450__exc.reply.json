@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 939382,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "420e608bec2f7a24801aaf22d1b5db045bd89f118f722fe56058de402c62a47d",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 26.08126905601239,
+    "started_utc": "2026-12-18T22:13:15Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:13:41.492905705Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 700,
+    "eval_duration": 24021422000,
+    "load_duration": 939382,
+    "message": {
+      "content": "{\n  \"1\": \"The patient note mentions a cardiac monitoring device detected 40 seconds of VT and bradycardia, but does not provide a 24-hour PVC count or percentage. The note does not mention PVC-induced cardiomyopathy or attempts at ablation. Since a high PVC burden is a specific quantitative metric not mentioned, and the absence of mention in a clinical note for a specific exclusion metric often implies it is not present or not the primary diagnosis, we assume the criterion is not met. However, without the 24hr ECG data explicitly stated, there is a slight ambiguity, but per instructions to minimize 'not enough information' if a medically important fact is not mentioned, we assume it is not true.\",\n  \"2\": \"The patient note describes episodes of ventricular tachycardia and bradycardia, and mentions the patient returned to sinus rhythm. There is no mention of permanent atrial fibrillation. The absence of this diagnosis in the history suggests the patient does not have it.\",\n  \"3\": \"The patient note lists a history of CAD, MI, HLD, HTN, and arrhythmias, but does not mention any valvular heart disease. Without explicit mention of moderate or severe valvular disease, we assume the patient does not meet this exclusion criterion.\",\n  \"4\": \"The patient has a history of CAD and prior MI, and is scheduled for catheterization. However, the note does not provide results from a coronary angiogram showing >70% stenosis in a major artery. While the patient has CAD, the specific exclusion threshold (>70% stenosis) is not confirmed in the text. Per the instruction to assume facts not mentioned are not true, we assume this specific severe stenosis is not present or not yet diagnosed as such.\",\n  \"5\": \"The patient note describes an acute event (syncope, VT, CPR) but does not mention a prognosis or expected survival time. There is no indication of terminal illness or life expectancy <12 months. We assume the patient does not meet this criterion.\",\n  \"6\": \"The patient is a 65-year-old man. Pregnancy is not applicable to a male patient.\",\n  \"7\": \"The patient note does not contain any information regarding kidney function, eGFR, or chronic kidney disease staging. While this is a missing piece of data, per the instruction to assume that if a medically important fact is not mentioned, it is not true, we assume the patient does not have Stage IIIb CKD.\",\n  \"8\": \"The patient note describes the patient's current symptoms (presyncope, nausea) and history, but does not assign an NYHA functional class. There is no mention of the patient being unable to carry on any physical activity without discomfort (NYHA IV). We assume the patient is not in NYHA class IV.\",\n  \"9\": \"The note states the patient will comply with the trial protocol, but does not mention participation in any other study with an active treatment arm. We assume the patient is not currently in another such study.\",\n  \"10\": \"The note does not mention any contraindications to MRI or ICD insertion. The patient is scheduled for EPS and catheterization, implying no immediate contraindications to invasive procedures. We assume no contraindications exist.\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 476,
+    "prompt_eval_count": 1419,
+    "prompt_eval_duration": 926408000,
+    "total_duration": 25078654663
+  },
+  "request_id": "trec-202119__NCT04246450__exc"
+}

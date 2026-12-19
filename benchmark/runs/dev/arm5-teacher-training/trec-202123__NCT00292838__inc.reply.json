@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1200759,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7e051d1acec200b8a5f77b7e19b7b87df96ff10fd4ff28647af00c9f5c022cee",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 15.62834669102449,
+    "started_utc": "2026-12-19T01:12:06Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:12:21.542420742Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 451,
+    "eval_duration": 14492389000,
+    "load_duration": 1200759,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention sputum eosinophilia results. Since this is a specific diagnostic test result that would be explicitly recorded if performed and relevant, and it is absent, we assume the criterion is not met.\",\n    [],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient note states the patient is a 39-year-old man (Sentence 0), which falls within the 18-70 years range.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note describes a history of asthma with frequent cough, wheezing, shortness of breath, and chest tightness (Sentence 3), and symptoms occurring in the past 2 weeks (Sentence 1), satisfying the requirement for symptoms within the last 12 months.\",\n    [1, 3],\n    \"included\"\n  ],\n  \"3\": [\n    \"Spirometry results in the note show an FEV1 of 63% of predicted (Sentence 6), which is greater than or equal to the required 60%.\",\n    [6],\n    \"included\"\n  ],\n  \"4\": [\n    \"The patient is currently using fluticasone 500 mcg/salmeterol 50 mcg, one puff twice daily (Sentence 10). This totals 1000 mcg of fluticasone per day. The criterion limits intake to not more than 500 µg of beclomethasone or equivalent. Since fluticasone is roughly equipotent or more potent than beclomethasone, 1000 mcg of fluticasone exceeds the 500 mcg equivalent limit.\",\n    [10],\n    \"not included\"\n  ],\n  \"5\": [\n    \"The patient note explicitly states that the patient will provide informed consent (Sentence 11).\",\n    [11],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 713,
+    "prompt_eval_count": 1000,
+    "prompt_eval_duration": 472408000,
+    "total_duration": 15172363165
+  },
+  "request_id": "trec-202123__NCT00292838__inc"
+}

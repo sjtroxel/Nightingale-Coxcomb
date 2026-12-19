@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1543746,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "cbd6f1bcc42293251caf360f336379a29a1755195fdf69a425d29f437279acce",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 23.83059886097908,
+    "started_utc": "2026-12-19T01:11:10Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T01:11:34.207435642Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 710,
+    "eval_duration": 22387616000,
+    "load_duration": 1543746,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient has a history of asthma for 3 years (Sentence 3) and presents with asthma symptoms. This directly satisfies the requirement for asthmatic participants.\",\n    [3],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient is described as a 39-year-old man (Sentence 0). This age falls within the required range of 12 to 69 years.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient has a history of asthma diagnosed by a physician (Sentence 3). The note describes symptoms worsening at work and improving outside, suggesting occupational asthma, but does not explicitly exclude exercise-induced asthma or confirm 'stable' status via investigator confirmation. However, the note mentions no recent exacerbations requiring ER or hospitalization (Sentence 4-5 describe symptom patterns, not acute events). While 'investigator-confirmed' is a future action, the premise of having physician-diagnosed asthma is met. The exclusion of exercise-induced asthma is not contradicted by the note (symptoms are work-related). Assuming the note implies the diagnosis is valid for the study context.\",\n    [3, 4, 5],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient is currently using inhaled corticosteroids and a combination inhaler (fluticasone/salmeterol) twice daily (Sentence 10). This constitutes regular use of asthma medications within the preceding twelve months.\",\n    [10],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion requires no asthma exacerbation (ER visit, hospitalization, increased systemic steroids, or urgent care) in the prior four weeks. Sentence 2 states the patient 'doubled his oral corticosteroids in the past week'. Doubling oral corticosteroids constitutes a 'course of increased systemic steroids', which is explicitly listed as an exacerbation event. Therefore, the patient does not meet the stability requirement.\",\n    [2],\n    \"not included\"\n  ],\n  \"5\": [\n    \"The criterion requires FEV1 >70% predicted. Sentence 6 states the patient's FEV1 is 63% of the predicted. This is below the 70% threshold.\",\n    [6],\n    \"not included\"\n  ],\n  \"6\": [\n    \"The patient note indicates the patient came to the clinic, underwent spirometry, and provided a detailed history. Sentence 11 states the patient will comply with the protocol. This implies the ability to provide screening and baseline information.\",\n    [0, 6, 11],\n    \"included\"\n  ],\n  \"7\": [\n    \"Sentence 11 explicitly states: 'The patient will provide informed consent'. This directly meets the criterion.\",\n    [11],\n    \"included\"\n  ],\n  \"8\": [\n    \"The patient is identified as a man (Sentence 0). The criterion regarding pregnancy, lactation, and birth control applies only to women of childbearing potential. Therefore, this criterion is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 460,
+    "prompt_eval_count": 1225,
+    "prompt_eval_duration": 846423000,
+    "total_duration": 23446247740
+  },
+  "request_id": "trec-202123__NCT00705341__inc"
+}

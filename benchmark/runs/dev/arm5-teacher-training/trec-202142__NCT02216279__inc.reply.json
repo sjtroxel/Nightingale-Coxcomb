@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1271579,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5268d0637c9b9f2a52c74d9e2eafe68a9f9a36a2746e7fe037f7e543674d99a5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 32.01723005500389,
+    "started_utc": "2026-12-18T22:33:37Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T22:34:09.096357521Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1001,
+    "eval_duration": 30468234000,
+    "load_duration": 1271579,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The trial title and summary indicate the study targets participants with Pulmonary Hypertension, but Inclusion Criterion 0 explicitly states 'HEALTHY VOLUNTEERS'. The patient is pregnant with preeclampsia (high BP, proteinuria), which is a significant medical condition, not a healthy state. Therefore, the patient does not meet the premise of being a healthy volunteer.\",\n    [0, 1, 3, 4, 5, 6, 7, 8, 9],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The patient is a 19-year-old female (Sentence 0). This meets the age requirement of being greater than 18 years.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient is a 19-year-old female who is currently 32+6 weeks pregnant (Sentence 0). She is not post-menopausal. Sentence 13 states she has not used any contraceptive methods for 2 years. Therefore, she does not meet the requirement of being post-menopausal, surgically sterilized, or using contraception.\",\n    [0, 13],\n    \"not included\"\n  ],\n  \"3\": [\n    \"This criterion requires baseline measurements to be within normal limits. The patient has a diagnosis of preeclampsia with elevated blood pressure (146/99 and 150/100 mmHg) and proteinuria (3+ proteins), which are clinically significant abnormalities. Thus, her baseline measurements are not within normal limits.\",\n    [1, 3],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The patient's blood pressure readings are 146/99 mmHg (Sentence 1) and 150/100 mmHg (Sentence 3). The criterion requires systolic 90-140 mmHg and diastolic 50-90 mmHg. Both readings exceed the upper limits for both systolic and diastolic pressure.\",\n    [1, 3],\n    \"not included\"\n  ],\n  \"5\": [\n    \"The patient note does not contain any information regarding the patient's heart rate. While the note mentions other vitals like BP and temperature (implied by fever check), heart rate is not recorded. Assuming a medically important fact is not true if not mentioned is risky here as it's a standard vital, but strictly following the instruction to assume facts not mentioned are not true or insufficient: there is no evidence to confirm it is within 50-100 bpm.\",\n    [],\n    \"not enough information\"\n  ],\n  \"6\": [\n    \"Sentence 5 states the patient has 'no fever'. While a specific temperature value is not given, the absence of fever implies the temperature is likely below the threshold of 37.6C. However, without a specific number, we cannot be 100% certain it is <37.6C, but clinically 'no fever' usually satisfies this. Given the instruction to infer: 'no fever' strongly suggests the criterion is met.\",\n    [5],\n    \"included\"\n  ],\n  \"7\": [\n    \"The patient note does not mention the patient's respiratory rate. Sentence 7 mentions 'No shortness of breath', but this is a symptom, not a measured respiratory rate. There is no direct evidence of the breaths per minute.\",\n    [],\n    \"not enough information\"\n  ],\n  \"8\": [\n    \"The patient note does not mention any history of lung function testing. There is no evidence that such a test was performed within the last 6 months.\",\n    [],\n    \"not enough information\"\n  ],\n  \"9\": [\n    \"The patient note does not mention an Electrocardiogram (ECG) being performed in the past three years. There is no evidence to support this criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"10\": [\n    \"The patient note does not mention a Chest X-Ray being performed in the past three years. There is no evidence to support this criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"11\": [\n    \"The patient note does not mention an Electrocardiogram (ECG) being performed. This appears to be a duplicate of criterion 9, and similarly, there is no evidence in the note.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 451,
+    "prompt_eval_count": 1403,
+    "prompt_eval_duration": 857388000,
+    "total_duration": 31519032278
+  },
+  "request_id": "trec-202142__NCT02216279__inc"
+}

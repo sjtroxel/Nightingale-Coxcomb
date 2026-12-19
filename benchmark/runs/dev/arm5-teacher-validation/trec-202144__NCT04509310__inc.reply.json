@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1709885,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7687f333825a3c455cd922ab494008a112302b3458d6213719a94ddb89da15fd",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.971036670991452,
+    "started_utc": "2026-12-18T21:33:12Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T21:33:27.61835749Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 465,
+    "eval_duration": 13840480000,
+    "load_duration": 1709885,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be an adult with degenerative scoliosis. The patient note explicitly states the patient is a 14-year-old boy (Sentence 0), which means he is not an adult. Additionally, the note describes idiopathic scoliosis in an adolescent rather than degenerative scoliosis associated with aging. Therefore, the patient does not meet the premise of being an adult with this specific condition.\",\n    [0],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires a Cobb's angle greater than 25 degrees. The patient note states in Sentence 8 that the scoliotic curve is measured as 45 degrees. Since 45 is greater than 25, the patient meets this criterion.\",\n    [8],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires chronic lower back pain. The patient note mentions 'back pain' (Sentence 0) and that the pain is in the 'leg and back' (Sentence 3). However, the note does not explicitly state the duration of the pain to confirm it is 'chronic' (typically defined as lasting 3 months or more). While the patient has problems with activities 'recently' (Sentence 2), this does not definitively prove chronicity. Without explicit mention of duration, there is not enough information to confirm the 'chronic' aspect.\",\n    [0, 3],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires limited mobility due to degenerative scoliosis. The patient note states the patient has problems doing routine activities like basketball and soccer (Sentence 2) and prefers lying down (Sentence 4), indicating limited mobility. However, the underlying cause in the note is a 14-year-old with scoliosis (likely idiopathic), not 'degenerative scoliosis' as specified in the criterion. Since the patient does not have the specific condition (degenerative scoliosis) required to attribute the mobility limitation to it, the criterion is not met.\",\n    [2, 4],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 477,
+    "prompt_eval_count": 932,
+    "prompt_eval_duration": 586244000,
+    "total_duration": 14658484831
+  },
+  "request_id": "trec-202144__NCT04509310__inc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1610535,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1d66d5beafd9050e3373cefea4f2f916c908ce07532285ccc294dd893345cb31",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 12.13147862997721,
+    "started_utc": "2026-12-19T00:02:38Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:02:50.610748655Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 229,
+    "eval_duration": 10265356000,
+    "load_duration": 1610535,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a case of gallstone disease with symptoms like abdominal pain, nausea, and vomiting, and ultrasound findings of gallstones and sludge. There is no mention of liver cirrhosis, liver function abnormalities suggestive of cirrhosis, or a history of chronic liver disease. Since cirrhosis is a significant medical condition that would typically be documented in the past medical history or physical exam if present, its absence in the note allows us to infer the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note details a diagnosis of gallstones and biliary sludge but contains no information regarding malignancy in the hepatobiliary or pancreatic system. There are no mentions of tumors, masses, cancer history, or suspicious lesions on the ultrasound other than stones. Given that malignancy is a critical diagnosis that would be explicitly stated if suspected or confirmed, the lack of such information implies the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 390,
+    "prompt_eval_count": 1274,
+    "prompt_eval_duration": 1143586000,
+    "total_duration": 11742317929
+  },
+  "request_id": "trec-202163__NCT04675190__exc"
+}

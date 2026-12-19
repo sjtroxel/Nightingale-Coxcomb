@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1184439,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "76b78bb12c538bb8f9c6205b52558ed3ab2a271bbe07857b4c1f6f29c371750f",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 7.525995998003054,
+    "started_utc": "2026-12-19T00:05:38Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:05:46.245889201Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 206,
+    "eval_duration": 5719520000,
+    "load_duration": 1184439,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be a VA patient, have a confirmed CDI diagnosis, and have failed or relapsed after 10-14 days of metronidazole or vancomycin. The patient note confirms the diagnosis of CDI (Sentence 4) and symptoms of diarrhea and abdominal pain (Sentences 1, 2). However, the note does not mention the patient's affiliation with the VA system, nor does it specify the duration or type of antibiotic treatment received (only mentions 'intravenous antibiotics' for pneumonia, not specifically metronidazole/vancomycin for CDI for 10-14 days). Since VA status and specific prior treatment history for CDI are critical premises not found in the note, and these are not typically omitted if true, the patient cannot be confirmed to meet these specific requirements.\",\n    [0, 1, 2, 4],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 1855,
+    "prompt_eval_duration": 1267121000,
+    "total_duration": 7147121409
+  },
+  "request_id": "trec-202143__NCT01868373__inc"
+}

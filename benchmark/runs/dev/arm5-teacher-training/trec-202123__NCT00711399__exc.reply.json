@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 979821,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e40eb8b4147d2dd58593e1d922d74c8aaea45bb36a07d5d08a919bd22b3198c5",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 11.336750098009361,
+    "started_utc": "2026-12-19T02:56:29Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:56:40.441476991Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 301,
+    "eval_duration": 9548653000,
+    "load_duration": 979821,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes respiratory symptoms and asthma history but contains no mention of chest tubes. Since chest tubes are a specific medical intervention that would be explicitly documented if present, their absence in the note implies the patient does not have them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note details the patient's respiratory symptoms and history but does not mention any skin lesions. As skin lesions preventing sensor attachment are a specific physical finding that would be noted if present, we assume the patient does not have them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient presents with cough and shortness of breath, but the note states these are not relieved by an inhaler and describes a chronic asthma history. There is no mention of acute respiratory distress (e.g., severe hypoxia, inability to speak, stridor, or emergency status). The patient is able to undergo spirometry (Sentence 6), which suggests they are not in acute respiratory distress.\",\n    [0, 6],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient is explicitly identified as a 39-year-old man in Sentence 0. Therefore, the criterion regarding pregnant women is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 422,
+    "prompt_eval_count": 930,
+    "prompt_eval_duration": 605356000,
+    "total_duration": 10378354620
+  },
+  "request_id": "trec-202123__NCT00711399__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1598955,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3c58db39300bcf952d6ff36db3095a23f2929a66b2d62613bb8a1ee398c33ed7",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 14.973936986003537,
+    "started_utc": "2026-12-19T02:46:50Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T02:47:04.867696278Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 426,
+    "eval_duration": 13094322000,
+    "load_duration": 1598955,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is diagnosed with Parkinson's disease (sentence 0) and exhibits typical symptoms like tremors and slowness (sentences 1, 6, 11). There is no mention of atypical parkinsonism causes such as medication-induced parkinsonism (neuroleptics), metabolic disorders, encephalitis, or other neurodegenerative disorders. Sentence 12 explicitly states the patient has no signs of dementia, and sentence 13 notes no illicit drug use. Since the note describes idiopathic PD without evidence of the specific exclusionary causes, and it is unlikely a good note would miss a diagnosis of atypical parkinsonism if present, the patient does not meet this criterion.\",\n    [0, 1, 6, 11, 12, 13],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients residing in a nursing home or residential care facility. Sentence 3 states the patient 'lives with his wife', and sentence 5 mentions he used to take care of farm animals, implying he lives in a private residence (likely a farm). There is no evidence of institutional care. Therefore, the patient does not meet this exclusion criterion.\",\n    [3, 5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with medical or psychiatric disorders that may compromise participation. The patient has hypertension and hypercholesterolemia (sentence 2), which are common comorbidities and generally do not compromise participation in a nursing intervention trial unless severe, which is not indicated. Sentence 12 states he is 'alert and cooperative' with 'no signs of dementia', and sentence 14 explicitly states he 'will comply with the trial protocol without any practical issues'. This direct evidence suggests no disorder is compromising participation.\",\n    [2, 12, 14],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 438,
+    "prompt_eval_count": 1376,
+    "prompt_eval_duration": 871004000,
+    "total_duration": 14163633429
+  },
+  "request_id": "trec-202141__NCT03830190__exc"
+}

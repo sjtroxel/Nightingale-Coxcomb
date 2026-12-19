@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. 64yo woman with multiple myeloma, s/p allogeneic transplant with recurrent disease and with systemic amyloidosis (involvement of lungs, tongue, bladder, heart), on hemodialysis for ESRD who represents for malaise, weakness, and generalized body aching x 2 days.\n1. She was admitted last week with hypercalcemia and treated with pamidronate 30mg, calcitonin, and dialysis.\n2. Patient was Initially treated with melphalan and prednisone, followed by VAD regimen, and autologous stem cell transplant.\n3. With relapse of her myeloma, she received thalidomide velcade and thalidomide, which were eventually also held due to worsening edema and kidney function.\n4. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: WB-DCE-MRI in Multiple Myeloma as an Independent Prognostic Factor for Disease-free Survival\nTarget diseases: Multiple Myeloma\nInterventions: Whole Body Dynamic Contrast Enhanced MRI (WB-DCE-MRI)\nSummary: The main objective of this study is to examine if absence of a satisfactory response on DCE-WB-MRI (see MR criteria of responders section) after completion of HDT followed by autologous stem-cell transplantation (ASCT) is an independent prognostic factor for EFS in patients with MM, compared with established ones including beta2-microglobulin and cytogenetic abnormalities. Secondary objectives are to examine if the microcirculation parameters obtained from baseline DCE-WB-MRI have prognostic significance and to examine if early DCE-WB-MRI performed after the induction HDT and before ASCT might also provide independent prognostic information for patient outcome, which might help in patient stratification and be integrated into the response criteria in the future.\nExclusion criteria:\n 0. Patient unfit physically, mentally or legally to give informed consent.\n1. Patient non affiliate with social security scheme\n2. Patient with myeloma without measurable monoclonal immunoglobulin, including measurement of serum free light chains.\n3. Patient with another malignancy excluding basal cell cancer.\n4. Patient who could not undergo MRI (incompatible metallic foreign body, pacemaker, allergy to contrast, claustrophobia despite premedication, pregnancy, renal failure with creatinine clearance <30 ml/min\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "a26660b9566034c6bca26c5e185ef51f96f51021d7754b84a5cdb304a3659620",
+  "criterion_count": 5,
+  "kind": "exclusion",
+  "nct_id": "NCT01171430",
+  "patient_id": "trec-202117",
+  "request_id": "trec-202117__NCT01171430__exc"
+}

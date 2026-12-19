@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15 year old girl with the history of recurrent bilateral headache.\n1. The attacks come 2 times or more per week and each episode lasts around a day or a half.\n2. The pain is pulsating in quality and severe in intensity, causing trouble in her routine physical activity.\n3. The attacks are associated with nausea and photophobia.\n4. She recently noticed that that there are more attacks around her menstrual period.\n5. She is diagnosed with the migraine headache and is under treatment.\n6. She is a high-school student and living with her both parents.\n7. She is a book worm and spend her free time in a public library near her home.\n8. She is also interested in writing stories and has several short stories in English.\n9. She rarely does exercise.\n10. Her BMI is 21 with the BP of 100/60.\n11. There is nothing remarkable in her physical exam.\n12. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Family Study of Affective and Anxiety Spectrum Disorders\nTarget diseases: Mood Disorders, Sleep Disorders, Migraine\nInterventions: \nSummary: This study will examine how depression, anxiety, and migraine run in families. It will help in defining the risk factors for physical, mental, and health problems-as well as define ways that those problems may be prevented and treated.~A broad range of ages among family members will be included to evaluate the patterns of how these disorders are expressed throughout people's lives. Children of all ages will be included, and those ages 8 to 17 will be interviewed directly.~Assessments will be collected through criteria of the Diagnostic and Statistical Manual of Mental Disorders IV as well as the spectrum, or range, of mood disorders and co-existing conditions. A member of the study team will visit the participants at home or will do an interview by telephone. Participation will take approximately 3 to 4 hours. Children will complete questionnaires given by the research team as well as questionnaires that they will do by themselves. The questions will pertain to the children's health, including physical and mental health and medical history, social relationships, problems, skills, and ways of dealing with important or stressful issues in their lives. These questionnaires will take up to 1 hour to complete.~Health history gathered from adult participants will pertain to height, weight, exercise, and general function. Women will be asked about the use of oral contraceptives, estrogen, and progesterone. In addition, there will be questionnaires on personality and temperamental traits, that is, behavior and impulsiveness. Questions will also involve social intuition, family and other environmental factors, general functioning, and basic demographics such as ethnicity, race, socioeconomic status, marital status, education level, and employment history.~Families enrolled in this phase of the research will be invited to participate in the next phase. There would be follow-up to evaluate the development of mood disorders, subtypes, and syndromes across the lifespan.\nInclusion criteria:\n 0. Since this study is based on systematic recruitment from the local community and other non-clinical settings such as screening protocols from volunteers, there are no specific diagnostic inclusion and\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "64a360852b59e761deada7a7124e81c7061cbc4d6ae524e1084ca36872769bd1",
+  "criterion_count": 1,
+  "kind": "inclusion",
+  "nct_id": "NCT00071786",
+  "patient_id": "trec-202135",
+  "request_id": "trec-202135__NCT00071786__inc"
+}

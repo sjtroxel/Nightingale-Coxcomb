@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1229908,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3f147da069d0ff5709d88e77227803a75cf08d659e3e37c9ea2ac3caf41389cc",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 33.784253689984325,
+    "started_utc": "2026-12-19T00:16:14Z"
+  },
+  "reply": {
+    "created_at": "2026-12-19T00:16:47.413484502Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 877,
+    "eval_duration": 32363622000,
+    "load_duration": 1229908,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states the patient has a 'history of CAD and prior MI' in sentence 0. This directly satisfies the requirement for a prior myocardial infarction.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires a VT event while not being treated with specific antiarrhythmic drugs (amiodarone, sotalol, class I/III) in the last 6 months. The patient note mentions a history of VT and recent events but does not list current or recent medications. Since the absence of a medication list in a clinical note does not confirm the patient is not taking these drugs (they could be on them but not listed in this specific summary), we cannot definitively confirm the 'not being treated' condition. However, the note does not mention these drugs, and per instructions to assume facts not mentioned are not true if medically important, we might infer they are not on them, but the specific exclusion of these drugs is a critical safety criterion often explicitly stated if present. Given the ambiguity and the instruction to minimize 'not enough information' only if the fact is assumed false, but here the lack of mention could be an omission, it is safer to flag as not enough information regarding the specific drug exclusion status.\",\n    [],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The criterion requires sustained monomorphic VT terminated by pharmacologic means or DC cardioversion. The patient had monomorphic VT (sentence 3) and was unresponsive with CPR initiated (sentence 4, 5), returning to sinus rhythm within one minute (sentence 6). The note states 'unclear if the patient had a pulse' and 'CPR was initiated', but does not explicitly state that DC cardioversion (shock) or pharmacologic means were used to terminate the rhythm; it says the patient 'returned to sinus rhythm' which could be spontaneous or due to CPR. Without explicit mention of DC cardioversion or drug administration for termination, we cannot confirm this specific criterion.\",\n    [3, 4, 5, 6],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires ≥3 episodes of VT treated with antitachycardia pacing (ATP), with at least one symptomatic. The patient note mentions a cardiac monitoring device (sentence 1) and VT episodes, but there is no mention of an ICD with ATP functionality or any episodes being treated specifically with ATP. The events described were treated with CPR or resolved spontaneously. Therefore, the patient does not meet this criterion.\",\n    [],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion requires ≥5 episodes of VT treated with antitachycardia pacing (ATP). As with criterion 3, there is no evidence in the note of the patient having an ICD with ATP or receiving ATP treatment for any number of episodes. The note describes VT events but not ATP treatment.\",\n    [],\n    \"not included\"\n  ],\n  \"5\": [\n    \"The criterion requires ≥1 appropriate ICD shock. The patient has a 'cardiac monitoring device' (sentence 1), which is distinct from an Implantable Cardioverter Defibrillator (ICD) that delivers shocks. The note does not mention the patient having an ICD or receiving any shocks. The event described involved CPR, not an ICD shock. Thus, the patient does not meet this criterion.\",\n    [1, 4, 5],\n    \"not included\"\n  ],\n  \"6\": [\n    \"The criterion requires ≥3 VT episodes within 24 hours. The note mentions '40 seconds of VT' (sentence 2) and 'monomorphic VT on telemetry' (sentence 3) overnight. This describes at least two distinct episodes or a continuous event, but does not explicitly state there were 3 or more distinct episodes within a 24-hour window. The count is insufficient to confirm ≥3 episodes.\",\n    [2, 3],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 473,
+    "prompt_eval_count": 1013,
+    "prompt_eval_duration": 648026000,
+    "total_duration": 33275955070
+  },
+  "request_id": "trec-202119__NCT02830360__inc"
+}

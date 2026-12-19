@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1496347,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "644eb0d8b47c1da2d9dff18fa4a859c49aa441080e99fd3d70507c5541517f25",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 43.27402991897543,
+    "started_utc": "2026-12-18T23:15:18Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:16:01.423652834Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1299,
+    "eval_duration": 41549405000,
+    "load_duration": 1496347,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a diagnosis of MDD. The note states her past medical history is unremarkable (sentence 10) and family history is negative for psychologic problems (sentence 11). There is no mention of any other Axis I diagnosis (e.g., bipolar disorder, schizophrenia, anxiety disorders). Assuming the note is complete regarding comorbidities, no other diagnosis is present.\",\n    [\n      0,\n      10,\n      11\n    ],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient's husband was diagnosed with colon cancer a year ago (sentence 9). This event occurred more than 6 months ago. While the husband is undergoing chemotherapy, the criterion specifies a stressor 'within 6 months'. The diagnosis itself is outside the window. Unless the ongoing treatment is considered a new stressor event, the primary stressor (diagnosis) is outside the exclusion window. However, the note does not explicitly state if the ongoing chemotherapy constitutes a 'recent' stressor within the last 6 months, but the diagnosis date is clear. Given the diagnosis was a year ago, it is likely not excluded based on that specific event, but the ongoing situation is ambiguous. However, usually, the diagnosis date is the anchor. Let's assume the stressor is the diagnosis. If the stressor is the ongoing treatment, it might be within 6 months. But without explicit mention of a 'recent' stressor event in the last 6 months, and the diagnosis being 1 year ago, we lean towards not excluded, but there is a slight ambiguity. Re-evaluating: The criterion is 'recently experienced a psychosocial stressor within 6 months'. The husband's diagnosis was 1 year ago. The chemotherapy is ongoing. Is the chemotherapy a stressor? Likely yes. Is it 'recently experienced'? The experience of the husband's illness is continuous. However, the specific event of diagnosis is >6 months. Without explicit confirmation of a new stressor event in the last 6 months, and given the diagnosis is old, we assume the criterion is not met based on the available text which highlights the 1-year timeline.\",\n    [\n      9\n    ],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient complains of sadness, loss of interest, and worthlessness (sentences 0, 1, 2). However, there is no mention of acute symptoms of suicidality, suicidal ideation, or intent to complete suicide. The HAM-D score is 20 (sentence 12), which indicates moderate depression but does not inherently confirm acute suicidality. In the absence of explicit mention of suicidality, we assume it is not present.\",\n    [\n      0,\n      1,\n      2,\n      12\n    ],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient explicitly states she does not drink alcohol or smoke (sentence 4). There is no mention of other substance abuse or dependence. Therefore, she does not meet the criterion for substance abuse/dependence within 6 months.\",\n    [\n      4\n    ],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is on anti-depressants (sentence 3), but there is no mention of exposure to any 'experimental medication' or 'experimental medical device' within the last 90 days. Standard anti-depressants are not experimental. Thus, the criterion is not met.\",\n    [\n      3\n    ],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The note mentions digestive issues (sentence 6) and past medical history is unremarkable (sentence 10). There is no specific mention of serology results for Hepatitis B, Hepatitis C, or HIV. However, the criterion requires a 'positive' result. In clinical trial screening, if a patient is not excluded, it is often because they tested negative or the test hasn't been done yet. But strictly based on the text, there is no evidence of a positive result. Following the instruction to assume facts not mentioned are not true if they are medically important disqualifiers, we assume she does not have these positive serologies.\",\n    [\n      6,\n      10\n    ],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"There is no mention in the patient note of any prior exposure to typhoid or typhoid vaccine. The patient's history is described as unremarkable (sentence 10). We assume no such exposure occurred within the last 5 years.\",\n    [\n      10\n    ],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The note does not mention any prior exposure to the Trier Social Stress Test (TSST). Assuming the patient has not participated in such a study previously as it is not mentioned in her history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient is on anti-depressants (sentence 3) but there is no mention of receiving electroconvulsive therapy (ECT) or shock therapy. We assume she has not received ECT within the last 3 months.\",\n    [\n      3\n    ],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"There is no mention of the patient ever being involuntarily committed to a psychiatric hospital. The note describes her current outpatient status and history. We assume this has not occurred.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The note does not mention any recent blood donation or acute blood loss. The patient's history is unremarkable (sentence 10). We assume she has not donated blood or lost significant blood in the last 90 days.\",\n    [\n      10\n    ],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 453,
+    "prompt_eval_count": 1115,
+    "prompt_eval_duration": 776165000,
+    "total_duration": 42490010663
+  },
+  "request_id": "trec-202170__NCT01533285__exc"
+}

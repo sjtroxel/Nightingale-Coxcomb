@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 41-year-old obese woman coming to the emergency room with abdominal pain and vomiting.\n1. The pain that started gradually yesterday is located in the epigastric and periumbilical regions, radiating to her back.\n2. She drinks alcohol frequently and does not smoke.\n3. She has no history of allergies and uses only multivitamins daily.\n4. Her family history is positive for hypertension (her mother).\n5. She lives with her husband and has 3 children.\n6. The abdomen is tender and soft.\n7. Her bowel sounds are normal.\n8. Her heart rate is 115/min and blood pressure 110/75 mmHg.\n9. The lab studies are remarkable for leukocytosis (19.5), urea of 8.5, high CRP (145), high amylase (1200) and Glucose level of 15.\n10. Her abdominal CT scan revealed acute edematous interstitial pancreatitis with enlarged common bile duct and intrahepatic duct confirming gall stone pancreatitis.\n11. Her pregnancy test is negative and she is not breastfeeding.\n12. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Celiac Plexus Block for Chronic Pancreatitis RCT\nTarget diseases: Pancreatitis, Chronic, Pancreatitis\nInterventions: Celiac Block with triamcinolone and bupivicaine, No Celiac Block, Intra Plexus Triamcinolone and Bupivicaine Injection\nSummary: Rationale: Chronic pancreatitis is a chronic inflammatory disease of the pancreas which results in debilitating abdominal pain, decreased productivity and increased health care costs. Endoscopic ultrasound (EUS) guided celiac plexus block (CPB) is routinely used to treat pain related to chronic pancreatitis. While EUS guided neurolysis for pancreatic cancer has significant efficacy, the benefit of CPB for chronic pancreatitis pain is controversial and has not been studied in a rigorous manner.~Objective: To assess whether EUS guided celiac plexus block decreases suffering, hospitalization, and opiate requirements related to chronic pancreatitis pain.~Population: Patients undergoing EUS at Los Angeles County Hospital for painful chronic pancreatitis.~Methods: Patients undergoing EUS to evaluate chronic pancreatitis with a typical visual analogue pain score >3, regular opiate use, and M ANNHEIM chronic pancreatitis score >6 will be eligible.~Study Arms: Patients will be randomized to 1) diagnostic endoscopic ultrasound 2) endoscopic ultrasound with celiac plexus block~Study Outcomes: The primary outcome will be a decrease in chronic pancreatitis pain assessed by the visual analogue scale and M ANNHEIM system at 24 weeks compared to immediately prior to the block. The ability to work and conduct normal activities, opiate medication requirements, and a Careprep symptom assessment at 24 weeks will also be compared prior to the block.~Analytic Plan: The projected response rate to EUS guided CPB is 52%. Given known 30% placebo response in patients with pain related to chronic pancreatitis we anticipate that 83 patients will need to participate to demonstrate a difference. We aim to enroll 90 patients in this study.\nInclusion criteria:\n 0. Presentation with upper abdominal pain suggestive of pancreatitis who are undergoing EUS for evaluation\n1. M ANNHEIM severity index of 6 or greater to be included\n2. Intermittent episodes of pain>3 requiring opiate medication\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "254e2cf50e724b535e690a3b19da347bf2469e91ae4feba1b845753656568c5e",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT02399800",
+  "patient_id": "trec-202157",
+  "request_id": "trec-202157__NCT02399800__inc"
+}

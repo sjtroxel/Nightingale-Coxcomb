@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 60-year-old Spanish man presenting with shortness of breath about a day before.\n1. The symptoms began acutely and progressively worsened.\n2. He is a known case of COPD since 2 years ago.\n3. The spirometry revealed post-bronchodilator FEV1/FVC = 60% of predicted values.\n4. He smokes 20 cigarette per day.\n5. His past medical history is remarkable for BPH and he is using Flomax for that.\n6. His family history is positive for HTN in his brother.\n7. His medication includes Duo-Neb inhaled q4 hr PRN, Vit D3 1000 units per day and Flomax for his PBH.\n8. He is an obese man who is acutely ill but oriented and conscious.\n9. The vital signs are as bellow:\nBP: 135/80\nRR: 25/min\nHR: 75 bpm\nBMI: 40\nO2sat: 90%\n10. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Comparing Treatment Efficacy With High and Medium Dose of Fluticasone in Combination With Salmeterol in COPD Patients\nTarget diseases: Percentage of Annual Acute Exacerbation, Quality of Life\nInterventions: Fluticasone/Salmeterol high dose\nSummary: This study is to investigate and compare treatment efficacy with high and medium dose of fluticasone in combination with salmeterol in COPD patients.\nInclusion criteria:\n 0. Male or female outpatients aged 40 years≧\n1. Current or ex-smoker, with smoking history 10 pack≧- years\n2. COPD (FEV1/FVC < 70%) patients with post-bronchodilator FEV1 70% ≦predicted value, without bronchial reversibility (10% increase post ≦bronchodilator)\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "0d2c9d6ed14029bc23f14adc53ed92810b7eadf7647c422d2b05a9123f2c4641",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT01657487",
+  "patient_id": "trec-202128",
+  "request_id": "trec-202128__NCT01657487__inc"
+}

@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 45-year-old postmenopausal woman with cytologically confirmed breast cancer.\n1. A core biopsy revealed a 3 cm invasive ductal breast carcinoma in the left upper outer quadrant.\n2. The tumor is  HER2-positive and ER/PR negative.\n3. Axillary sampling revealed 5 positive lymph nodes.\n4. CXR was remarkable for metastatic lesions.\n5. The patient is using multivitamins and iron supplements.\n6. She does not smoke or consume alcohol.\n7. She is not sexually active and has no children.\n8. She is a candidate for tumor resection and agrees to do so prior to chemotherapy.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Evaluation for the Effectiveness and Safety of Cryo-ablation in the Treatment of Early Invasive Breast Cancer\nTarget diseases: Breast Cancer\nInterventions: cryo-ablation\nSummary: Recently, researchers in America reported a clinical research (Alliance Z1072) which proved that cryo-ablation could be considered as a non-surgical treatment of early-stage breast cancer. The long term effectiveness and safety of cryo-ablation in early invasive breast cancer is still unknown. Therefore, this prospective study are designed to evaluate the effectiveness and safety of cryo-ablation in early invasive breast cancer.\nInclusion criteria:\n 0. stage 1:\n1. female\n2. ≥18 years old\n3. invasive ductal carcinoma proved by core needle biopsy. Other type of breast cancer should be well considered and decided by investigators. Pathological report should be complete (with the result of ER, PR , HER2, KI67 etc., and FISH report of ERBB2 gene if necessary).\n4. lump can be detected by ultrasound.\n5. image results (including ultrasound, mammography and MR image) prove the lump is single-center, the maximum diameter of the lump <2cm.\n6. with enough breast tissue, and enough space from lump to skin.\n7. patients is not pregnant and has no plan for pregnancy in 2 years.\n8. ECOG level: 0-2\n9. serum creatinine≤1.1 mg/dl\n10. patients are accessible for the follow up and mentally healthy.\n11. stage 2:\n12. female\n13. ≥18 years old\n14. invasive ductal carcinoma proved by core needle biopsy. Other type of breast cancer should be well considered and decided by investigators. Pathological report should be complete (with the result of ER, PR , HER2, KI67 etc., and FISH report of ERBB2 gene if necessary).\n15. lump can be detected by ultrasound.\n16. image results (including ultrasound, mammography and MR image) prove the lump is single-center, the maximum diameter of the lump <1.5cm.\n17. with enough breast tissue, and enough space from lump to skin.\n18. clinically N0 before cryo-ablation.\n19. patients is not pregnant and has no plan for pregnancy in 2 years.\n20. ECOG level: 0-2\n21. serum creatinine≤1.1 mg/dl\n22. patients are accessible for the follow up and mentally healthy.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "ffc9310ff45e2b8f53798395de9c7483142c4ddf7ac5d6693717886b77d9e069",
+  "criterion_count": 23,
+  "kind": "inclusion",
+  "nct_id": "NCT04334785",
+  "patient_id": "trec-202161",
+  "request_id": "trec-202161__NCT04334785__inc"
+}

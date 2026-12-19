@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the exclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that disqualify someone from participating are called exclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the exclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each exclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific exclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"excluded\", \"not excluded\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"excluded\" denotes that the patient meets the exclusion criterion and should be excluded in the trial, while \"not excluded\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. The patient is a 15-year-old boy with asthma diagnosed a year ago.\n1. He presents with shortness of breath, chest tightening and cough.\n2. According to his mother, he didn't respond to the usual corticosteroid inhaler.\n3. He was admitted to the emergency department with diagnosis of severe asthma exacerbation.\n4. He is a candidate for general corticosteroid therapy.\n5. Spirometry revealed a forced expiratory volume in the first second (FEV1) of 60% of the predicted.\n6. His past medical history is non-significant.\n7. His family history is significant for asthma in his mother and his uncle.\n8. He used to be treated with combination of inhaled corticosteroids and Zafirlukast.\n9. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Omalizumab Use and Asthma-Related Quality of Life in Patients With Severe Persistent Allergic Asthma\nTarget diseases: Asthma\nInterventions: Omalizumab, Inhaled corticosteroids (ICS), Long-acting beta 2-adrenergic agonist (LABA), Short-acting beta 2-adrenergic agonist (SABA)\nSummary: This study investigated asthma-related quality of life in Brazilian patients using omalizumab.\nExclusion criteria:\n 0. Pregnant, nursing female subjects.\n1. Female subjects without current acceptable contraceptive method.\n2. Previous history of allergy or hypersensitivity to omalizumab.\n3. Subjects with prior treatment with omalizumab.\n4. Subjects with medical history of psychiatric disorder.\n5. Subject had been treated with systemic corticosteroid for any reason other than asthma.\n6. Subject took β2 antagonist medication in the last 3 months prior to screening visit.\n7. Subject took protocol prohibited medication prior to screening.\n8. Medical history of food or drug related severe anaphylactoid reactions.\n9. Medical history of antibiotics allergy. Patients were included if the antibiotics to which they were allergic to were to be avoided for the entire duration of the study.\n10. Asthma related to non-steroidal anti-inflammatory drug (NSAID).\n11. Treatment of exacerbation in the 4 weeks prior to randomization.\n12. Other active lung diseases.\n13. Medical history of others uncontrolled diseases 3 months prior randomization (eg, infections, coronary heart diseases and metabolic diseases).\n14. Any history of cancer.\n15. Abnormal electrocardiogram (ECG), laboratory exams (clinically significant abnormalities), and chest X-ray (CXR).\n16. Evidence or history of drug or alcohol abuse.\n17. Airway infection (eg, pneumonia, acute sinusitis) 4 weeks prior to screening visit.\n18. Smokers or smoking history of > 10 pack-years.\n19. Subject that had been treated with investigational drugs over the past 30 days or during the course of the trial.\n20. Subject had elevated IgE levels for reasons other than allergy.\n21. Other protocol-defined inclusion/\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-27b-teacher",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "353d765d1b0469c84522b8b03f407b4821e0c8fe20ee5e2973a59c47498865d3",
+  "criterion_count": 22,
+  "kind": "exclusion",
+  "nct_id": "NCT00567476",
+  "patient_id": "trec-202159",
+  "request_id": "trec-202159__NCT00567476__exc"
+}

@@ -1,0 +1,59 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "answering_model": "nc-qwen3.5-27b-teacher",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": false,
+    "git_commit": "f81212cb87cd3252ce21838e987fee1ec1bdd7ff",
+    "inputs": {
+      "nltk-punkt-tab": "e57f64187974277726a3417ca6f181ec5403676c717672eef6a748a7b20e0106",
+      "trec2021-queries": "292ef5c4bb3393a800320386a7415e5919c3eaa95b9ae1d1b8ac43a65e51e00c",
+      "trec2021-retrieved-trials": "86222e0ae2f0f0a99765d6b4b730dac080ea3be2c01316dec7ecce740be6bcc7"
+    },
+    "lock_sha256": null,
+    "ollama": {
+      "host": "http://127.0.0.1:11435",
+      "load_duration_ns": 1603505,
+      "model_digest": "7461781ef2c98ec46c8c5336a3f6c57419e8f0e6ce1f9596e335605095b8dfbd",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 21906126274,
+      "size_vram_bytes": 21906126274,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "64e4186116956c9ce7bf0e21c593952ad1042035c8e42ec35e01c847c2b56f9b",
+    "requested_model": "nc-qwen3.5-27b-teacher",
+    "seconds": 25.126237789023435,
+    "started_utc": "2026-12-18T23:52:25Z"
+  },
+  "reply": {
+    "created_at": "2026-12-18T23:52:49.934615945Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 764,
+    "eval_duration": 22080781000,
+    "load_duration": 1603505,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 9 that the patient is to be transferred for catheterization (invasive coronary angiography), which satisfies the clinical indication requirement.\",\n    [9],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note in sentence 0 states the patient has a 'history of CAD', which directly satisfies the criterion of documented coronary artery disease.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note mentions a history of CAD (sentence 0) but does not specify the method of documentation (invasive angiography or CT angiography). While sentence 9 mentions a plan for catheterization, this is a future event, not a past documentation. However, given the explicit 'history of CAD' and the context of a patient with prior MI and ventricular tachycardia, it is highly probable the CAD was previously documented, but the specific modality is not explicitly stated in the text. Strictly following the rule to assume facts not mentioned are not true if they are medically important for the specific criterion definition, we lack direct evidence of the *method* of documentation. However, 'history of CAD' in a clinical note usually implies prior documentation. Let's look closer: Sentence 0 says 'history of CAD'. Sentence 1 mentions a 'negative work-up for syncope'. It does not explicitly state how the CAD was diagnosed. Without explicit mention of 'angiography' or 'CT' in the past tense, we cannot confirm the specific documentation method required by this criterion. Thus, not enough information.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires a history of typical stable angina and guideline-driven therapy for at least 1 month. The patient note mentions a history of CAD and prior MI, but does not mention 'stable angina' or the duration of specific medical therapy. The patient is currently being evaluated for syncope and ventricular arrhythmias, not stable angina. There is no evidence of the required 1-month therapy history for stable angina.\",\n    [],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion requires a history of hospitalization for unstable angina with no active ACS within 48 hours. The patient was admitted for syncope and ventricular arrhythmias (sentence 0), not specifically for unstable angina. Furthermore, the patient recently experienced an episode of monomorphic VT and unresponsiveness (sentences 3-5), which suggests an acute cardiac event, potentially disqualifying them due to the 'no active acute coronary syndrome' clause or simply because the admission reason does not match 'unstable angina'. There is no mention of a prior hospitalization specifically for unstable angina.\",\n    [],\n    \"not included\"\n  ],\n  \"5\": [\n    \"The criterion requires refractory angina with objective evidence of ischemia and persistence despite optimal therapy. The patient note describes syncope and ventricular arrhythmias, not refractory angina. There is no mention of the patient having angina that limits physical activity or failing optimal medical therapy for angina.\",\n    [],\n    \"not included\"\n  ],\n  \"6\": [\n    \"Sentence 10 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly confirms the patient is able to understand and willing to sign the consent.\",\n    [10],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-27b-teacher",
+    "prompt_eval_cached_count": 480,
+    "prompt_eval_count": 1984,
+    "prompt_eval_duration": 1919831000,
+    "total_duration": 24351339882
+  },
+  "request_id": "trec-202119__NCT03324308__inc"
+}
