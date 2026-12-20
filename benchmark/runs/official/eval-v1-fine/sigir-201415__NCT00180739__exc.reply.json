@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11967100,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "eafa7658a2702dd924a6af5e9beab2ae417b99a124a6ee97cb5b0b3e93997157",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 37.67752470797859,
+    "started_utc": "2026-12-20T18:33:07Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:33:43.5756683Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1219,
+    "eval_duration": 33756220999,
+    "load_duration": 11967100,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 3 that the pregnancy test was negative. Therefore, the patient is not pregnant.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note states in sentence 1 that the uterus is '18-week sized'. This directly exceeds the exclusion threshold of 20 weeks.\",\n    [1],\n    \"excluded\"\n  ],\n  \"2\": [\n    \"The patient note mentions 'cervical dilation of 2 cm' in sentence 1, but does not mention a uterine scar, abnormal uterus (other than fibroids/mole), or cerclage. The differential diagnosis includes vesicular mole vs fibroid degeneration, but no specific high-risk factors like scars or cerclage are documented. Assuming no unmentioned high-risk factors exist.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The differential diagnosis in sentence 5 includes 'vesicular mole' and 'fibroid degeneration'. A vesicular mole is a form of gestational trophoblastic disease, which is a pathology other than a simple leiomyoma (fibroid). This suggests the presence of uterine pathology other than leiomyoma.\",\n    [5],\n    \"excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention adenomyosis. Assuming the absence of this condition as it is not documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note states in sentence 2 that the complete blood count is normal. A normal CBC implies hematocrit is not < 25%.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention hemolytic anemia. Assuming the absence of this condition as it is not documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention any cardiac conditions such as unstable angina, MI, heart failure, anti-arrhythmic drugs, severe hypertension, or pacemakers. Assuming the absence of these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention an ASA score. Assuming the patient does not have an ASA score > 2 as it is not documented.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention severe cerebrovascular disease or recent CVA. Assuming the absence of this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention anti-coagulation therapy or bleeding disorders. Assuming the absence of these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The differential diagnosis in sentence 5 includes 'vesicular mole'. A mole is a pathological condition distinct from a simple leiomyoma (fibroid). This meets the criterion for evidence of uterine pathology other than leiomyoma.\",\n    [5],\n    \"excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention an active pelvic infection or history of PID. Assuming the absence of this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention an undiagnosed pelvic mass outside the uterus. The ultrasound shows enlarged uterus with cystic areas, but no external mass is described.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note does not mention the patient's weight. However, the absence of this information in a clinical note usually implies it is not a known disqualifying factor or is not available to be checked. Given the instruction to assume facts not mentioned are not true if medically important, we assume weight is not >110kg.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient note does not mention extensive abdominal scarring. Assuming the absence of this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient note does not mention any implanted metallic devices or standard MR contraindications. Assuming the absence of these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The patient note does not mention known intolerance to MRI contrast agents. Assuming the absence of this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient note does not mention inability or unwillingness to tolerate the prone position. Sentence 6 states the patient will comply with the protocol without practical issues.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"19\": [\n    \"The patient note does not mention an intrauterine contraceptive device. Assuming the absence of this device.\",\n    [],\n    \"not excluded\"\n  ],\n  \"20\": [\n    \"The patient note does not mention the patient is breast feeding. Assuming the absence of this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"21\": [\n    \"The patient note does not mention the number or size of fibroids. Assuming the patient does not have five or more fibroids bigger than 3cm.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 455,
+    "prompt_eval_count": 1351,
+    "prompt_eval_duration": 659429000,
+    "total_duration": 34562259000
+  },
+  "request_id": "sigir-201415__NCT00180739__exc"
+}

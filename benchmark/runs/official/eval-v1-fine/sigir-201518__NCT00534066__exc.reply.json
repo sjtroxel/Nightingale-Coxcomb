@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9962200,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "28c7e97259acbbb257660ece95a6eb1aa4829a16a19854f318aa3d4a784031c3",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 10.321037032001186,
+    "started_utc": "2026-12-20T19:04:12Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:04:22.7941962Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 321,
+    "eval_duration": 8808075000,
+    "load_duration": 9962200,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 65-year-old male, so he is not a minor, prisoner, or pregnant woman. The note explicitly states the patient will provide informed consent, so he is not unable to provide consent.\",\n    [0, 3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes symptoms of congestive heart failure (shortness of breath, edema, JVD) but does not mention unstable angina or acute myocardial infarction. In clinical notes, the absence of a mention of an acute cardiac event like MI or unstable angina typically implies the patient does not have it, as these are critical diagnoses that would be explicitly recorded.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note details the patient's symptoms and physical exam findings but contains no mention of dialysis dependence. Since dialysis dependence is a significant medical status that would be documented if present, its absence in the note allows us to infer the patient is not dialysis dependent.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note describes the patient's presentation and symptoms but does not mention the administration of nesiritide. As nesiritide is a specific medication that would be listed in the medication history or treatment plan if given, its absence suggests the patient has not received it.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 246,
+    "prompt_eval_count": 884,
+    "prompt_eval_duration": 518837999,
+    "total_duration": 9426903300
+  },
+  "request_id": "sigir-201518__NCT00534066__exc"
+}

@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 16618400,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b63f0bb87df479d20e1aa8c400b3340e36958b9c5bd59c95c181f0032eb4cb90",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 27.4723745600204,
+    "started_utc": "2026-12-20T18:49:22Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:49:48.6712708Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 882,
+    "eval_duration": 24370736000,
+    "load_duration": 16618400,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes symptoms in the lower extremities (calf pain, diminished pulses at dorsalis pedis) and a history of myocardial infarction and TIA, but there is no mention of Peripheral Vascular Disease (PVD) in the upper limbs. Since the note does not mention upper limb PVD, and this is a specific medical condition that would likely be documented if present, we assume the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has a history of myocardial infarction 2 years ago and a TIA 6 months ago. While these are significant cardiac events, the note does not describe a 'severe' current cardiac condition (e.g., unstable angina, recent MI, severe heart failure). The patient is on multiple cardiac medications and has controlled blood pressure (though recently worsening). Without explicit evidence of a severe current condition, we assume the patient does not meet this exclusion criterion.\",\n    [2, 3, 4, 5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has calf pain on walking uphill, which suggests some functional limitation, but the note does not provide a specific functional classification (e.g., NYHA class) or a risk classification for exercise training (Class C or above). Class C typically implies severe limitation where ordinary activity is uncomfortable. The patient's ability to walk uphill suggests they are not in Class C. Without explicit documentation of a Class C or higher risk, we assume the patient is not excluded.\",\n    [0, 1],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note mentions a history of myocardial infarction and TIA, but there is no mention of any respiratory condition (e.g., COPD, asthma, severe dyspnea). In the absence of documented respiratory issues, we assume the patient does not have a severe respiratory condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note details a history of myocardial infarction and TIA, but does not mention any history of deep vein thrombosis (DVT), specifically in the upper limbs. Since DVT is a significant medical event, its absence in the note implies the patient has not had it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient is currently taking isosorbide dinitrate, hydrochlorothiazide, and aspirin (Sentence 4). The exclusion criterion specifies glibenclamide or nicorandil. The patient is not taking either of these specific medications. Therefore, the patient does not meet this exclusion criterion.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note describes symptoms of peripheral artery disease (calf pain, diminished pulses) but does not mention Raynaud's Disease. Raynaud's is a distinct condition characterized by color changes in fingers/toes. Its absence in the note implies the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The trial protocol states that all candidates will have an MRA scan. The patient note does not mention any contraindications for MRA (e.g., pacemaker, metal implants, claustrophobia). In the absence of documented contraindications, we assume the patient can undergo the scan.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient is a 72-year-old man (Sentence 0). Pregnancy is not applicable to a male patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"9\": [\n    \"The patient note describes symptoms in the lower extremities and diminished pulses, but there is no mention of a previous major limb amputation. The absence of this history in the note implies the patient has not had a major amputation.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 471,
+    "prompt_eval_count": 1119,
+    "prompt_eval_duration": 539779000,
+    "total_duration": 25039436300
+  },
+  "request_id": "sigir-201430__NCT02273232__exc"
+}

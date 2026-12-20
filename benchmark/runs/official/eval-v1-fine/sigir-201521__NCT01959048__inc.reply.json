@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9957400,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2e6b85c4b5c1f4936a405e309a60cf6ef41f25f44e5d57cfd5ecf22491356df9",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 10.554086728021502,
+    "started_utc": "2026-12-20T19:08:25Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:08:37.1292013Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 322,
+    "eval_duration": 8831890000,
+    "load_duration": 9957400,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion states that both genders are eligible. The patient note identifies the patient as a 32-year-old male (Sentence 0). Since the criterion explicitly includes males, the patient meets this requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to be 18 years or older. The patient note states the patient is 32 years old (Sentence 0). This directly satisfies the age requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires the patient to be able to provide written, informed consent. The patient note explicitly states that the patient will provide informed consent (Sentence 5).\",\n    [5],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires a confirmed diagnosis of severe CDAD. The patient note describes symptoms of diarrhea and greasy stools (Sentences 0, 1) and a stool smear showing ellipsoidal cysts (Sentence 4), which is consistent with Cryptosporidiosis, not Clostridium Difficile. Furthermore, the note does not mention 'severe' CDAD, nor does it confirm a diagnosis of C. difficile. The symptoms and lab findings point to a different pathogen. Therefore, the patient does not meet the diagnosis requirement.\",\n    [0, 1, 4],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1108,
+    "prompt_eval_duration": 785095000,
+    "total_duration": 9687940200
+  },
+  "request_id": "sigir-201521__NCT01959048__inc"
+}

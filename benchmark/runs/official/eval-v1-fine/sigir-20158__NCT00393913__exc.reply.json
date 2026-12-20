@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 13622700,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6c4fe11a0bddb39064c2d46dcd523faf0428ba7b9c87a75c900277103bc9066b",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 16.040587262017652,
+    "started_utc": "2026-12-20T19:17:13Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:17:27.7570067Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 519,
+    "eval_duration": 14226654000,
+    "load_duration": 13622700,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with nighttime snoring, pauses in breathing, and excessive sleepiness, which are classic symptoms of Obstructive Sleep Apnea (OSA). The note explicitly states no history of other sleep disorders like narcolepsy or insomnia. There is no evidence of other sleep disorders, and given the clear presentation of OSA symptoms, the criterion for suspected other sleep disorders is not met.\",\n    [0, 1, 2],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes sleep-related symptoms and academic issues but does not mention any medically unstable conditions such as heart attack or congestive heart failure. In the absence of such critical medical history in the note, it is assumed the patient does not have these unstable conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention the use of any psychotropic medications. Since the note does not list any medications, and the absence of such a significant medical history in a clinical note typically implies the patient is not on them, we assume the patient has not used sedating psychotropic medications in the last 3 months.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note contains no mention of recreational drug use or alcohol abuse. Following the principle that unmentioned medically important negative facts are assumed false, we assume the patient has no such history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient is a 10-year-old boy. The criterion regarding pregnancy is not applicable to a male patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient is a 10-year-old boy who is attending school (teacher contacted parents regarding grades and attention), which implies the ability to communicate verbally, write, and read. There is no evidence of inability to communicate.\",\n    [0, 2],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention any visual, hearing, or cognitive impairments. The patient is described as having declining grades and lack of attention due to sleepiness, not cognitive impairment. Without explicit mention of such impairments, we assume the patient does not have them.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 464,
+    "prompt_eval_count": 915,
+    "prompt_eval_duration": 386012000,
+    "total_duration": 14713407600
+  },
+  "request_id": "sigir-20158__NCT00393913__exc"
+}

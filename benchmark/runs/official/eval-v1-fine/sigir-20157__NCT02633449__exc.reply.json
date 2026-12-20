@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 16383100,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "99c1f246f99b06d20966d016afa01faad688875d442b9db0118ca3b40ab75d41",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 15.800433203985449,
+    "started_utc": "2026-12-20T19:16:50Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:17:06.7925619Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 513,
+    "eval_duration": 14079041000,
+    "load_duration": 16383100,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with symptoms of depression (fatigue, sleep/appetite changes, concentration issues, guilt) but has no significant past medical history. Laboratory tests (thyroid) are normal, ruling out common medical mimics. There is no mention of other neurological or psychiatric diseases. Assuming the absence of mention implies absence of condition.\",\n    [0, 1, 2, 3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note states 'no significant past medical history' and does not list any current medications. In clinical notes, if a patient is on medication, it is typically explicitly listed. The absence of this information suggests the patient is not on any current medication other than SSRI or Mirtazapine.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes symptoms consistent with depression but does not mention any history of manic episodes. Given the explicit statement of 'no significant past medical history' and the lack of any mention of bipolar disorder or mania, it is inferred the patient does not have a lifetime history of manic episodes.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any history of psychotic symptoms. The patient's symptoms are described as fatigue, sleep/appetite changes, concentration issues, and guilt, which are non-psychotic. With 'no significant past medical history' and no mention of psychosis, it is inferred the patient has not had psychotic symptoms.\",\n    [0, 1, 2],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention any prior psychotherapy treatment. The patient is presenting for a new evaluation. Without explicit mention of past psychotherapy, and given the 'no significant past medical history' statement, it is inferred the patient has not received psychotherapy within the past 2 years.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any history of electroconvulsive therapy (ECT). The patient has 'no significant past medical history'. In the absence of any mention of ECT, it is inferred the patient has not undergone this treatment.\",\n    [0],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 464,
+    "prompt_eval_count": 801,
+    "prompt_eval_duration": 314518000,
+    "total_duration": 14490397400
+  },
+  "request_id": "sigir-20157__NCT02633449__exc"
+}

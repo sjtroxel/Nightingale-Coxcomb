@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9505500,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b7748e9c60601da949a4d80016aee426e9efc0890ccb7818029b07c9708e379d",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 4.447088963002898,
+    "started_utc": "2026-12-20T18:48:11Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:48:15.006886Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 123,
+    "eval_duration": 3374698000,
+    "load_duration": 9505500,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 0 that the patient is a '51-year-old woman', which directly confirms female sex.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note states in sentence 0 that the patient is 51 years old. The inclusion criterion requires age between 50 and 89 years. Since 51 falls within this range, the patient meets the criterion.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 470,
+    "prompt_eval_count": 1107,
+    "prompt_eval_duration": 522849000,
+    "total_duration": 4006228500
+  },
+  "request_id": "sigir-201429__NCT01978834__inc"
+}

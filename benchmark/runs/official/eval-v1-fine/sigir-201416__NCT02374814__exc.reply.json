@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 12225900,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "70ab9ff80f7c066bf594f0b4a55f9daea6db902f33ede541e726db3ef3b79647",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 12.750286184018478,
+    "started_utc": "2026-12-20T18:35:28Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:35:39.5628394Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 397,
+    "eval_duration": 10896315000,
+    "load_duration": 12225900,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 28-year-old female, which implies she is of childbearing potential. The note does not mention pregnancy, lactation, menopause, surgical sterility, or the use of effective contraception. Since the note does not state she is using contraception or is post-menopausal, and she is of childbearing potential, she meets the exclusion criterion regarding childbearing potential without confirmed contraception.\",\n    [0],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention participation in any other clinical trials in the preceding 4 weeks or during the trial period. Assuming the absence of this information implies the patient has not participated in other trials.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes a recent exposure to a stray animal and symptoms of rabies (hydrophobia, agitation), but does not mention any previous history of receiving the rabies vaccine. Assuming the absence of this information implies the patient has not been vaccinated previously.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any previous history of receiving rabies immune globulin. Assuming the absence of this information implies the patient has not received it previously.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient presented with 'increasing agitation and anxiety' (Sentence 3), but the note does not specify a 'major psychiatric disorder' such as severe depression, psychosis, or schizophrenia. The symptoms described appear to be acute reactions to rabies exposure rather than a pre-existing major psychiatric disorder. Without explicit mention of a major disorder, we assume the patient does not meet this exclusion criterion.\",\n    [3],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 917,
+    "prompt_eval_duration": 681735000,
+    "total_duration": 11691620800
+  },
+  "request_id": "sigir-201416__NCT02374814__exc"
+}

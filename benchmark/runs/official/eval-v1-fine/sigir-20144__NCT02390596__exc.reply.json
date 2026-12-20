@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9633900,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "89a754603ad8b463beaa973dcc7052ea3a522884d8a63ae8d077c9c69a4760ee",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 25.878999147971626,
+    "started_utc": "2026-12-20T18:51:55Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:52:19.696363Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 829,
+    "eval_duration": 22821261000,
+    "load_duration": 9633900,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 2-year-old boy. The criterion excludes preterm and neonates. A 2-year-old is not a neonate (0-28 days) and the note does not mention preterm status, but given the age, the preterm/neonate exclusion is not applicable to the current presentation.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient presents with symptoms consistent with Kawasaki Disease (fever, strawberry tongue, conjunctivitis, lymphadenopathy, etc.). There is no mention of another suspected diagnosis in the note. The clinical picture strongly supports Kawasaki Disease.\",\n    [0, 1, 2, 3],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The note mentions 'leukocytes in urine of 20/mL with no bacteria identified'. The absence of bacteria identified suggests no overt bacterial infection. The elevated WBC is likely due to the systemic inflammation of Kawasaki Disease.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The note describes the patient's current presentation and lab results but does not mention any previous treatment with biotherapy. Assuming no prior treatment as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has elevated liver enzymes and anemia, but there is no mention of immunodeficiency or cancer. The symptoms are consistent with Kawasaki Disease, not these conditions.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"There is no mention of risk factors for TB infection (e.g., living in an endemic area, immunocompromised state) in the patient note. Assuming no increased risk as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The note does not mention any history of tuberculosis infection or active TB. Assuming no recent or active TB as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The note does not mention any close contact with a patient with TB. Assuming no such contact as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The note does not mention the patient's recent travel history or arrival from a country with high TB prevalence. Assuming no recent travel as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The note mentions an echocardiogram but does not mention a chest radiograph. There is no evidence suggestive of TB on a chest radiograph. Assuming no suggestive findings as it is not mentioned.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient has elevated liver enzymes (alanine aminotransferase) but no mention of liver failure. The WBC is 17,580/mm, which is above the neutropenia threshold of 1500/mm3. There is no mention of renal disease or diabetes. The patient does not meet the exclusion criteria for end-stage renal disease, neutropenia, or liver failure.\",\n    [2, 3],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The note does not mention any history of hypersensitivity to Anakinra or its excipients. Assuming no hypersensitivity as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The note does not mention the patient being included in any other biomedical research study. Assuming no concurrent research participation as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1055,
+    "prompt_eval_duration": 761644000,
+    "total_duration": 23647423300
+  },
+  "request_id": "sigir-20144__NCT02390596__exc"
+}

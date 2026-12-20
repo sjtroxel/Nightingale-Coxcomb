@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 13677200,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3921bce4d61e86cd3c1a67873cdb2ab5ed61ed0a84cadd5eddd2efc422aa6d3a",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 2.5320602919673547,
+    "started_utc": "2026-12-20T18:32:05Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:32:09.0431412Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 69,
+    "eval_duration": 1874930000,
+    "load_duration": 13677200,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires patients to be over 40 years old. The patient note explicitly states the patient is 30 years old (Sentence 0). Therefore, the patient does not meet the age requirement.\",\n    [0],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 455,
+    "prompt_eval_count": 805,
+    "prompt_eval_duration": 306178000,
+    "total_duration": 2297069600
+  },
+  "request_id": "sigir-201413__NCT00163709__inc"
+}

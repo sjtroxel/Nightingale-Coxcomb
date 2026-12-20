@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11294400,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ebf9dd79c229cd02720df1f568667c1f1ff71ea9bfd91b2682fffd2c3a5a2e81",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 9.167141287005506,
+    "started_utc": "2026-12-20T18:55:25Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:55:34.4360231Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 286,
+    "eval_duration": 7834556000,
+    "load_duration": 11294400,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be enrolled in a specific clinical trial (ASA study) and its extension. The patient note describes a patient with symptoms of neurodegenerative disease (memory loss, jerking, atrophy) and a cortical biopsy, but there is no mention of enrollment in the ASA study or any related trial. Since enrollment in a specific study is a critical fact that would be explicitly stated if true, and it is absent, the patient does not meet this criterion.\",\n    [],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires that an MRI was performed on the patient. The patient note mentions 'Neuroimaging studies' in sentence 3, but does not specify the modality (MRI vs CT vs others). While MRI is the standard for neuroimaging, the note does not explicitly confirm that an MRI was performed, nor does it specify the field strength (1.5 T). Without explicit confirmation of the modality and field strength, we cannot definitively conclude the criterion is met, but given the instruction to assume facts not mentioned are not true if they are medically important, and the specific requirement of '1.5 T magnet' is not mentioned, there is insufficient evidence to confirm eligibility.\",\n    [3],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 425,
+    "prompt_eval_count": 853,
+    "prompt_eval_duration": 389354000,
+    "total_duration": 8329092700
+  },
+  "request_id": "sigir-20148__NCT01628315__inc"
+}

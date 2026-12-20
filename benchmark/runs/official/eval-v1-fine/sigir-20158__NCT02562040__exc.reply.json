@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 12306900,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5c7b6284a20d77a65840f23b17d2471c4e91b1b39ddf89a27b8e260b0c209182",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 38.59853168996051,
+    "started_utc": "2026-12-20T19:17:32Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:18:08.4415591Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1250,
+    "eval_duration": 34565894000,
+    "load_duration": 12306900,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a 10-year-old boy with snoring and sleep issues but does not mention a history of tonsillectomy. Since a history of tonsillectomy is a significant medical event, its absence in the note implies the patient has not undergone the procedure.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note mentions snoring and sleep issues but does not provide a history of recurrent tonsillitis or the specific frequency of episodes required to meet the exclusion criterion (≥7 episodes/yr, etc.). As this is a specific medical history fact, its absence suggests the patient does not meet the exclusion threshold.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention the patient's height, weight, or BMI. However, the patient is described as a 10-year-old boy with snoring and sleep issues, and there is no mention of obesity. In the absence of evidence for severe obesity, and given that severe obesity is a distinct condition usually explicitly noted, we assume the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention failure to thrive or specific height/weight percentiles. There is no evidence of the patient being below the 5th percentile for age and gender. Assuming the absence of this specific diagnosis means the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"This is a header criterion for severe chronic health conditions. The patient note does not list any severe chronic conditions. The specific conditions listed in criteria 5-10 are not mentioned. Assuming the patient does not have these conditions based on the lack of mention.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention cystic fibrosis or congenital heart disease. These are specific diagnoses that would likely be documented if present. Their absence implies the patient does not have these disorders.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention any bleeding disorders. This is a specific medical condition that would be noted if present. Assuming the patient does not have a bleeding disorder.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention Sickle Cell Disease. This is a specific diagnosis that would be documented if present. Assuming the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note mentions 'restlessness' and 'lack of attention' but does not mention epilepsy or the use of anticonvulsant medication. The absence of a diagnosis of epilepsy or mention of such medication implies the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention a Polysomnography (PSG) report or any cardiac arrhythmia. Since the criterion requires a specific finding on a PSG, and no PSG is mentioned, we assume the patient does not have these specific arrhythmias.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention diabetes, narcolepsy, or poorly controlled asthma. These are specific conditions that would be documented if present. Assuming the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note mentions 'restlessness' and 'lack of attention' but does not diagnose a specific genetic, craniofacial, neurological, or psychiatric condition likely to affect the airway or cognition. The absence of a specific diagnosis implies the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention the use of any psychotropic medications. The absence of this information implies the patient is not currently using such medications.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention a diagnosis of autism spectrum disorder. This is a specific diagnosis that would be documented if present. Assuming the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note mentions 'declining grades' and 'lack of attention' but does not state the patient has an intellectual deficit or is assigned to a self-contained classroom. The absence of this specific placement or diagnosis implies the patient does not meet this criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient note does not mention a history of severe developmental disability or an ABAS-3 score. The absence of this specific assessment result implies the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient note does not mention plans to move. The absence of this information implies the patient is not planning to move out of the area.\",\n    [],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The patient note does not mention that the child is in foster care. The absence of this information implies the patient is not in foster care.\",\n    [],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient note does not mention language barriers or the inability to speak English or Spanish. The absence of this information implies the patient can communicate sufficiently.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 464,
+    "prompt_eval_count": 1208,
+    "prompt_eval_duration": 577385000,
+    "total_duration": 35240944100
+  },
+  "request_id": "sigir-20158__NCT02562040__exc"
+}

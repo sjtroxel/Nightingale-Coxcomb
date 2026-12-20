@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 7486766000,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "aebda43cb4826497c065d886c5dc9b702e12aa4806d38e44c286c988e1f71223",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 24.622572535008658,
+    "started_utc": "2026-12-20T18:29:43Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:30:06.9118893Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 754,
+    "eval_duration": 14133747000,
+    "load_duration": 7486766000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 67-year-old woman. There is no mention of pregnancy in the note. Given the patient's age and the absence of any indication of pregnancy, it is reasonable to assume she is not pregnant.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes a pulsatile mass and bruit in the right groin (femoral artery) and a cool right foot, indicating lower limb vascular issues. There is no mention of upper limb peripheral arterial disease. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note details a history of cardiac catheterization and current lower limb ischemia but contains no mention of a history of upper limb deep vein thrombosis. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention the use of glibenclamide or nicorandil, nor does it provide an estimated pre-operative glomerular filtration rate (eGFR). While the medications are not mentioned, the eGFR is a critical medical fact that might be omitted if not relevant to the current acute presentation, but it is a standard pre-op assessment. However, without explicit data, we cannot confirm the eGFR is >= 30. Yet, the instruction states to assume facts not mentioned are not true if they are medically important and the note is 'good'. A 'good' note for a trial candidate would likely include eGFR if it were <30. Since it is missing, we assume the patient does not meet the exclusion threshold.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note describes a 67-year-old woman with lower limb ischemia and a femoral artery issue. There is no mention of a history of myocarditis, pericarditis, or amyloidosis. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"This criterion is identical to criterion 3 regarding the eGFR threshold. The patient note does not mention an eGFR < 30mls/min/1.73m2. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention severe hepatic disease or an international normalised ratio (INR) > 2. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention severe respiratory disease or the requirement for home oxygen therapy. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention previous enrollment in this specific trial. Assuming the absence of mention implies the patient has not been previously enrolled.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note mentions a cardiac catheterization via the right femoral artery but does not mention any previous axillary surgery. Assuming the absence of mention implies the condition is not present.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1137,
+    "prompt_eval_duration": 817175000,
+    "total_duration": 22461151300
+  },
+  "request_id": "sigir-201410__NCT02097186__exc"
+}

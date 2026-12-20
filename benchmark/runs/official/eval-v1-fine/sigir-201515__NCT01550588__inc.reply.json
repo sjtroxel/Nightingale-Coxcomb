@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 17362100,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "bb6b630f442632d6f3175183821fb8a5fdb2c537e0a7849a2e86d5daf83bd205",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 10.309492953994777,
+    "started_utc": "2026-12-20T19:01:30Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:01:39.1851098Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 322,
+    "eval_duration": 8848534000,
+    "load_duration": 17362100,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states in sentence 0 that Karen was hospitalized for a cryptogenic stroke two weeks ago. Two weeks falls within the previous 3 months. Sentence 1 confirms the stroke was radiologically verified via CT scan (negative for hemorrhage, implying the stroke diagnosis was made).\",\n    [0, 1],\n    \"included\"\n  ],\n  \"1\": [\n    \"The inclusion criterion requires a diagnosis of high-risk PFO verified by echocardiography. Sentence 2 states that a Transesophageal echocardiogram (TEE) was performed but found 'no evidence of abnormalities'. This directly contradicts the requirement for a diagnosed PFO.\",\n    [2],\n    \"not included\"\n  ],\n  \"2\": [\n    \"Sentence 5 explicitly states that the patient will provide informed consent and comply with the trial protocol, which implies willingness to participate in follow-up visits.\",\n    [5],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires the absence of other potential causes of stroke. Sentence 2 reports that both a Transesophageal echocardiogram and a magnetic resonance angiogram (MRA) of the brain and great vessels found 'no evidence of abnormalities'. This suggests no other structural causes (like large vessel stenosis or other cardiac shunts) were found, supporting the 'cryptogenic' nature of the stroke.\",\n    [2],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 564,
+    "prompt_eval_count": 999,
+    "prompt_eval_duration": 391045000,
+    "total_duration": 9365020900
+  },
+  "request_id": "sigir-201515__NCT01550588__inc"
+}

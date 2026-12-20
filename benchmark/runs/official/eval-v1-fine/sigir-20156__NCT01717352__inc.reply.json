@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11155700,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "eb7415021e060c4060cac6fe46eda0e2e442132fcdc067ed33ac7a09e89a3562",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 7.58308248600224,
+    "started_utc": "2026-12-20T19:16:12Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:16:19.4678799Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 240,
+    "eval_duration": 6537562000,
+    "load_duration": 11155700,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 46-year-old woman (Sentence 0). The criterion requires age between 21 and 65. 46 falls within this range.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note mentions weight loss of 20 lbs (Sentence 0) but does not provide the patient's height or current weight, which are necessary to calculate BMI. Without height and weight, BMI cannot be determined. Since the note does not mention a medically important fact (BMI) and we cannot assume it is true or false without data, there is insufficient information.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"2\": [\n    \"The patient note mentions insomnia (Sentence 0) but does not specify the duration of sleep per night. While insomnia suggests sleep issues, it does not confirm the specific criterion of sleeping 7 hours or less most nights. There is no direct evidence of the specific sleep duration.\",\n    [0],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 449,
+    "prompt_eval_count": 749,
+    "prompt_eval_duration": 293419000,
+    "total_duration": 6921351500
+  },
+  "request_id": "sigir-20156__NCT01717352__inc"
+}

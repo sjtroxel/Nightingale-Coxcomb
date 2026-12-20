@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9581300,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d04f7918bc4d017103d490ab756f800f1869bf2fedac88b6d6d097aa87b5b070",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 9.79341426701285,
+    "started_utc": "2026-12-20T19:11:42Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:11:51.1644176Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 313,
+    "eval_duration": 8522219999,
+    "load_duration": 9581300,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with sudden onset of high fever, headache, and joint pain, which are explicitly listed in the inclusion criterion. While cough, sore throat, and runny nose are not mentioned, the presence of the core symptoms (fever, headache, joint pain) and the clinical context of a recent trip to Asia (potential exposure) suggests a presentation consistent with influenza. The criterion uses 'including', implying the list is not exhaustive.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note describes symptoms and blood counts but does not mention a PCR test result or a diagnosis of influenza virus. There is no direct evidence of a positive PCR test. Since a positive PCR test is a critical medical fact that would be documented if performed, and it is absent from the note, we assume the patient has not yet been tested or is not positive based on the available text.\",\n    [],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The inclusion criterion requires that antiviral treatment was indicated. The patient note mentions the patient is returning from a vacation and presenting to the ER, but it does not state that antiviral treatment (such as oseltamivir) has been indicated or prescribed. Without explicit mention of treatment indication, and assuming a good note would mention if treatment was indicated, we cannot confirm this criterion is met.\",\n    [],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 449,
+    "prompt_eval_count": 725,
+    "prompt_eval_duration": 288442000,
+    "total_duration": 8898591200
+  },
+  "request_id": "sigir-201523__NCT02334514__inc"
+}

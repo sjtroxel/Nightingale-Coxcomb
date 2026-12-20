@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 15313300,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "46e66486fa2698e507249ab9c4b8ff30a39e7946c6571ad669751be76aa13110",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 11.259622221987229,
+    "started_utc": "2026-12-20T19:15:06Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:15:17.4768135Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 347,
+    "eval_duration": 9544612000,
+    "load_duration": 15313300,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with a known past history of myocardial infarction. The patient note describes an acute presentation with ST-segment elevations and elevated troponin/CK-MB, indicating an acute event (likely an acute myocardial infarction). However, the note does not explicitly state whether this is the patient's 'first episode' or if there is a history of prior MI. Sentence 7 states 'no stenosis or clinically significant disease' on angiography, which is unusual for a typical MI but consistent with a specific acute event or vasospasm. Without explicit mention of a 'past history' of MI, and given the acute nature of the current presentation, we cannot confirm a past history. However, the trial targets 'first episode of acute coronary syndrome'. If this is the first episode, the patient is not excluded. If there is a past history, they are excluded. The note lacks a specific statement like 'patient has a history of MI'. Assuming the absence of mention implies no known past history for the purpose of exclusion, the patient is not excluded based on this criterion.\",\n    [\n      4,\n      5,\n      7\n    ],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients who have not signed informed consent. Sentence 11 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This is direct evidence that the patient meets the requirement to sign consent.\",\n    [\n      11\n    ],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 464,
+    "prompt_eval_count": 1200,
+    "prompt_eval_duration": 570886000,
+    "total_duration": 10228582200
+  },
+  "request_id": "sigir-20154__NCT00844987__exc"
+}

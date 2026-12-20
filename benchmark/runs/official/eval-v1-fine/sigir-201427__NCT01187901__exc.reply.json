@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9769400,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ad3e61cddb394fbc816e6e053bb11315f948ed09b4c749056e114dbe5bb81d78",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 33.85139286599588,
+    "started_utc": "2026-12-20T18:46:17Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:46:48.2256429Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1096,
+    "eval_duration": 30252824000,
+    "load_duration": 9769400,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention any prior treatment with investigational drugs. Since the note does not list such a history, and it is medically important to document recent investigational drug use, we assume the patient has not received such treatment.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note states the patient has benign adenomas (Sentence 4) and siblings had polyps but are currently well without neoplasms (Sentence 2). There is no mention of any malignancy in the patient or siblings within the past 3 years.\",\n    [2, 4],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention any severe or uncontrolled medical conditions. The patient is a 21-year-old college student with no reported comorbidities affecting participation.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention unstable angina, congestive heart failure, recent myocardial infarction, or serious cardiac arrhythmia. These are specific cardiac conditions not indicated in the note.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention any lung function impairment. As no respiratory issues are noted, we assume lung function is not severely impaired.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention any active or uncontrolled infections or disorders. The patient is described as having benign findings and no other conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention any nonmalignant medical illnesses that are uncontrolled or could be jeopardized by the study therapy. No such conditions are listed.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention liver disease such as cirrhosis, chronic active hepatitis, or chronic persistent hepatitis. No liver pathology is described.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not provide specific screening clinical laboratory values. However, the absence of mention of abnormal values in a clinical note typically implies normalcy for the purpose of eligibility screening unless stated otherwise.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention anemia. In the absence of evidence for anemia, we assume the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention thrombocytopenia. We assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention leucopenia. We assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention elevations of transaminases. We assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention elevation of bilirubin. We assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note does not mention elevation of alkaline phosphatase. We assume the patient does not have this condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient note does not mention increased creatinine, urinary protein, or urinary casts. We assume the patient does not have these abnormalities.\",\n    [],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient note does not mention gastrointestinal bleeding symptoms (dyspnea, fatigue, angina, weakness, malaise, melena, hematochezia, hematemesis, anemia, or abdominal pain). The patient has benign adenomas, not bleeding.\",\n    [3, 4],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"The patient note does not mention the use of any anti-coagulation medication. We assume the patient is not currently taking such medication.\",\n    [],\n    \"not excluded\"\n  ],\n  \"18\": [\n    \"The patient is identified as a 21-year-old male (Sentence 0). The criterion regarding pregnancy and breastfeeding applies to women. Therefore, this criterion is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"19\": [\n    \"The patient note does not mention any known hypersensitivity to sulindac, erlotinib, or their excipients. We assume the patient does not have this hypersensitivity.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 471,
+    "prompt_eval_count": 1204,
+    "prompt_eval_duration": 565240000,
+    "total_duration": 30908031000
+  },
+  "request_id": "sigir-201427__NCT01187901__exc"
+}

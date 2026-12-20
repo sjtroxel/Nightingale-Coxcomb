@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9268000,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "cfd66e2700325879983e301554aaf5bcbc3104f141079e7effe4b97a78d20b70",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 11.964957171992864,
+    "started_utc": "2026-12-20T19:04:42Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:04:54.4589733Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 370,
+    "eval_duration": 10159499000,
+    "load_duration": 9268000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be associated with a Primary Health Care Center (PHCC) that has >10,000 listed patients and >70% permanent employed GPs. The patient note describes a 66-year-old female with COPD symptoms but does not mention the specific PHCC she is affiliated with, nor does it provide data on the patient list size or GP employment rates of that center. Since the note does not mention the PHCC characteristics, and these are specific institutional metrics not typically recorded in a single patient's clinical note, there is insufficient information to determine eligibility.\",\n    [],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The criterion requires a diagnosis of COPD with a GOLD grade of 2-3 based on the latest spirometry completed since 2008. The patient note confirms the patient has COPD (implied by 'chronic cough', 'barrel-shaped chest', 'wheezes', and 'significant smoking history' in a 66yo female, and the trial title focuses on COPD). However, the note does not explicitly state the GOLD grade (2 or 3) nor does it mention the date of the latest spirometry test. While the clinical presentation suggests moderate to severe disease, the specific GOLD staging and the date of the spirometry are missing. Assuming a medically important fact like the specific staging and date is not true if not mentioned is risky here because the patient might have a recent test not recorded in this specific note snippet. Therefore, there is not enough information to confirm the specific grade and date requirements.\",\n    [0, 2, 3],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 425,
+    "prompt_eval_count": 1229,
+    "prompt_eval_duration": 622798000,
+    "total_duration": 10871345800
+  },
+  "request_id": "sigir-201519__NCT02213809__inc"
+}

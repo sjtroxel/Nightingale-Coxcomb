@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 8480500,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "ddd1f86f7518fbdb65d065e1067769cb014174ad5005530123c0cb3a830225f9",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 21.215688576048706,
+    "started_utc": "2026-12-20T18:54:16Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:54:36.6636459Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 664,
+    "eval_duration": 18405026000,
+    "load_duration": 8480500,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with DSM-IV defined Axis I disorders. The patient note states the patient has a history of bipolar disorder (Sentence 0), which is a DSM-IV Axis I disorder. Therefore, the patient meets this exclusion criterion.\",\n    [0],\n    \"excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with serious general medical illness. The patient note mentions obesity (Sentence 0) but does not describe any serious general medical illness. Obesity is a risk factor but not typically classified as a 'serious general medical illness' in the context of exclusion unless specified as such (e.g., heart failure, severe diabetes). Without direct evidence of a serious illness, and assuming the absence of mention implies absence of this condition, the patient is not excluded.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with mental retardation. The patient note describes a 26-year-old woman with bipolar disorder and various psychiatric symptoms but contains no mention of intellectual disability or mental retardation. Assuming the absence of this diagnosis in the note means the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients treated with antipsychotic drugs. The patient's current medications are listed as lithium carbonate and zolpidem (Sentence 5). Neither of these are antipsychotic drugs. Therefore, the patient does not meet this exclusion criterion.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients unable to complete neuropsychological tests due to physical conditions. The patient note mentions physical symptoms like fidgetiness and inability to sit still (Sentence 3), but these are psychiatric symptoms, not physical conditions preventing test completion. There is no evidence of a physical condition preventing testing. Assuming the patient can complete tests.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients who are pregnant or lactating. The patient is a 26-year-old woman (Sentence 0). The note does not mention pregnancy or lactation. In clinical trial screening, if pregnancy is not mentioned in the history or current status, it is generally assumed the patient is not pregnant, especially given the context of a 3-month trial requiring specific physical exertion. However, without an explicit statement of 'not pregnant', there is a slight ambiguity. But following the instruction to assume facts not mentioned are not true if they are medically important and the note is a summary of current status, we assume she is not pregnant.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients taking thyroxine therapy or hormone therapy in the last three months. The patient's medications are lithium carbonate and zolpidem (Sentence 5). There is no mention of thyroxine or hormone therapy. Assuming the patient is not taking these medications.\",\n    [5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 408,
+    "prompt_eval_count": 1673,
+    "prompt_eval_duration": 902029000,
+    "total_duration": 19408743500
+  },
+  "request_id": "sigir-20147__NCT01863628__exc"
+}

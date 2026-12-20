@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 26-year-old obese woman with a history of bipolar disorder complains that her recent struggles with her weight and eating have caused her to feel depressed.\n1. She states that she has recently had difficulty sleeping and feels excessively anxious and agitated.\n2. She also states that she has had thoughts of suicide.\n3. She often finds herself fidgety and unable to sit still for extended periods of time.\n4. Her family tells her that she is increasingly irritable.\n5. Her current medications include lithium carbonate and zolpidem.\n6. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Metabolic Effects of Switching to Aripiprazole in Patients With Bipolar Disorders\nTarget diseases: Bipolar Disorders, Metabolic Complication\nInterventions: aripiprazole\nSummary: The primary goal of this study is to investigate metabolic changes and maintaining efficacy in stabilized patients with bipolar disorders who have pharmacologically induced weight gain.\nInclusion criteria:\n 0. patients with bipolar disorders (I, II, NOS) diagnosed with DSM-IV criteria\n1. age between 18 and 65\n2. Decisional capacity is adequate to provide informed consent or has an authorized appropriate surrogate decision maker. in a syndromal remission state at least for 2 months : CGI - BP ≤ 3\n3. patients who have exhibited a clinically significant increase in body weight after starting the administration of their current antipsychotic (ie >7% weight gain)\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-4b-fine",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "34296fd05c143c177bdd3620515831b7f30f2728c6ab621ade7122025b1da2c8",
+  "criterion_count": 4,
+  "kind": "inclusion",
+  "nct_id": "NCT00845988",
+  "patient_id": "sigir-20147",
+  "request_id": "sigir-20147__NCT00845988__inc"
+}

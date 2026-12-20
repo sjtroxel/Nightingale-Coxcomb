@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 16470900,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "063c2a9073d30634f4f4d129181c7705416ca3993562dd9dca7ec55a25d176c6",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 18.114024514972698,
+    "started_utc": "2026-12-20T18:49:06Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:49:23.5062691Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 573,
+    "eval_duration": 15751819000,
+    "load_duration": 16470900,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 72-year-old man (Sentence 0). The criterion requires being older than 18 years. The patient meets this age requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires an Ankle-Brachial Index (ABI) of < 0.7 in two consecutive examinations. The patient note mentions diminished pulses (Sentence 7) and cool extremities, but does not provide any specific ABI values or mention that two consecutive examinations were performed. Since ABI is a specific measurement that would be explicitly recorded if available, and it is absent, we assume the criterion is not met based on the lack of evidence.\",\n    [],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires resting ischemic pain, claudication at 100 meters, or non-healing ulcers. The patient has claudication (Sentence 0), but the note does not specify the distance at which it occurs (only 'uphill') nor does it mention resting pain or non-healing ulcers. While claudication is present, the specific threshold of '100 meters' is not confirmed. However, the note describes 'increasing calf pain when walking uphill' which is claudication, but without the distance metric, we cannot confirm the '100 meters' part. There is no mention of resting pain or ulcers. Thus, there is insufficient evidence to confirm the specific criteria of this criterion.\",\n    [0],\n    \"not enough information\"\n  ],\n  \"3\": [\n    \"The criterion requires the patient to have claudication. The patient note explicitly states the patient complains of 'increasing calf pain when walking uphill' (Sentence 0), which is the definition of claudication. This is direct evidence.\",\n    [0],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion requires patients to be not candidates for surgical or percutaneous revascularization due to poor target vessels, inability to cross total occlusions, or precluding morbidity. The patient note mentions a history of MI and TIA, and current symptoms, but does not explicitly state that the patient has been evaluated as a poor candidate for surgery or revascularization, nor does it mention specific anatomical reasons (poor target vessels, total occlusions) or medical contraindications to anesthesia. While the patient has severe symptoms, the specific exclusion criteria regarding surgical candidacy are not documented in the note. Therefore, there is not enough information to confirm this criterion.\",\n    [],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 470,
+    "prompt_eval_count": 1281,
+    "prompt_eval_duration": 628532000,
+    "total_duration": 16503863900
+  },
+  "request_id": "sigir-201430__NCT00721006__inc"
+}

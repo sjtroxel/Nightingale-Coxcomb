@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9086100,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "df92607eb086cca2d726b45b467c35d4b99013fdc81cb51f7288733ef6c00421",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 22.145326266007032,
+    "started_utc": "2026-12-20T19:08:06Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:08:27.3286846Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 699,
+    "eval_duration": 19231259000,
+    "load_duration": 9086100,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"Criterion 0 is a header for the list of exclusion criteria, not a specific medical condition itself. It is not applicable as a standalone exclusion criterion.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient is a 32-year-old male (Sentence 0). The criterion excludes pregnant or lactating women. Since the patient is male, this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"2\": [\n    \"The patient note describes symptoms of diarrhea and a diagnosis of a parasitic infection (ellipsoidal cysts, Sentence 4), but does not mention the use of prolonged antibiotics for any other cause. There is no evidence of antibiotic use for other conditions. Assuming the absence of mention implies the absence of the condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note explicitly states in Sentence 4 that an iodine-stained stool smear revealed ellipsoidal cysts with smooth, well-defined walls and 2+ nuclei. This description is characteristic of Entamoeba histolytica, a known enteric pathogen. The presence of this specific pathogen constitutes a 'known etiology for diarrhea' or 'clinical infection with other known enteric pathogens', which is an exclusion criterion.\",\n    [4],\n    \"excluded\"\n  ],\n  \"4\": [\n    \"The patient note describes acute symptoms (diarrhea, cramping) and a parasitic infection but does not mention any history of Inflammatory bowel disease, Crohn's disease, Short bowel syndrome, or Ulcerative/Ischemic colitis. Assuming the absence of mention implies the absence of these chronic conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note details the patient's symptoms and history but does not mention the use of laxatives or motility-altering drugs. Assuming the absence of mention implies the patient has not taken these drugs within the required timeframe.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note describes the patient presenting to the office with symptoms but does not provide vital signs (blood pressure, heart rate) or mention hemodynamic instability. Assuming the absence of mention implies the patient is not hemodynamically unstable.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note states in Sentence 5 that the patient will provide informed consent and comply with the protocol without practical issues. This suggests no condition precluding safe participation. There is no mention of other conditions that would compromise data quality.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention immune suppression, HIV, hematological malignancy, or solid malignancy. Assuming the absence of mention implies the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention any history of prior colon surgery. Assuming the absence of mention implies the patient has not undergone prior colon surgery.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1273,
+    "prompt_eval_duration": 873192000,
+    "total_duration": 20198594400
+  },
+  "request_id": "sigir-201521__NCT01959048__exc"
+}

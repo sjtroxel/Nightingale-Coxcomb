@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10769300,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d585dd07baf4c181b5d4e27e824378138563b78fcb039c2ead89278935b951b1",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 13.812358549970668,
+    "started_utc": "2026-12-20T18:32:07Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:32:21.7934786Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 442,
+    "eval_duration": 12098161000,
+    "load_duration": 10769300,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 6 that the patient will provide informed consent, directly contradicting the exclusion criterion of refusal.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note mentions no history of allergies or hypersensitivity to carbetocin or oxytocin. Sentence 1 states she has had no health problems in the past besides natural abortions, and sentence 5 notes normal CBC (which often screens for bleeding diathesis but not specific drug allergies). Since no allergy is mentioned and it is a specific medical history fact that would likely be recorded if present, we assume she does not have this allergy.\",\n    [1, 5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note indicates she had a healthy child 3 weeks ago (sentence 2) and had no health problems in the past (sentence 1). There is no mention of placenta previa, multiple gestation, preeclampsia, eclampsia, macrosomia, polyhydramnios, uterine fibroids, previous uterine atony/bleeding, or bleeding diathesis. The chest x-ray and CBC are normal (sentence 5). Given the explicit statement of 'no health problems' and the absence of any listed risk factors in the note, she does not meet the exclusion criteria.\",\n    [1, 2, 5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note states she is 'generally healthy' (sentence 0) and has 'no health problems in the past' (sentence 1). There is no mention of hepatic, renal, or vascular disease. The normal CBC and unremarkable physical exam (sentences 4 and 5) further support the absence of significant systemic disease. We assume the absence of these conditions as they are not mentioned.\",\n    [0, 1, 4, 5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 455,
+    "prompt_eval_count": 1036,
+    "prompt_eval_duration": 452639000,
+    "total_duration": 12639273600
+  },
+  "request_id": "sigir-201413__NCT02264769__exc"
+}

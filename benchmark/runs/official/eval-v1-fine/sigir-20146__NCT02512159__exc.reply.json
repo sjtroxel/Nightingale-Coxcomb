@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9985200,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "75a4a9bebe50d425171e61faa995a56f754b0a6c0d905034a360ea65476287bb",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 24.79447922401596,
+    "started_utc": "2026-12-20T18:53:21Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:53:45.2861296Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 803,
+    "eval_duration": 22082004000,
+    "load_duration": 9985200,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a 64-year-old female with diabetes and a skin lesion but does not mention any signs of hemodynamic instability (e.g., hypotension, tachycardia, shock). Since hemodynamic instability is a critical medical state, its absence in the note implies the patient is stable.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note mentions a painful, oozing skin lesion but does not indicate septic shock. There is no mention of fever, hypotension, or organ failure associated with sepsis. Given the severity of septic shock, its absence in the note suggests the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has a 'painful skin lesion' that is 'oozing' and has 'increased in size'. However, the note does not explicitly state that the ulcer is 'deep' with 'exposed organ', 'osteomyelitis', or 'vascular-nervous exposure'. While the lesion is worsening, there is no direct evidence of these specific deep complications. Assuming the note would mention such severe complications if present, the patient does not meet this exclusion criterion.\",\n    [2, 3],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note describes a skin lesion on the left lower leg but does not mention an 'enteral fistula'. There is no evidence of a secondary cutaneous ulcer with an enteric connection.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient has a 'painful skin lesion' which is described as oozing and increasing in size. The note does not mention 'cancer tumors' or specify that the ulcer is malignant. Without explicit mention of cancer, we assume the lesion is not a cancer tumor.\",\n    [2, 3],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient's lesion is described as 'oozing', which implies some fluid discharge, but there is no mention of 'active bleeding'. Oozing is distinct from active arterial or venous bleeding. Assuming the note would specify active bleeding if present, the patient does not meet this criterion.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note mentions the lesion is 'oozing' and 'increased in size', but does not explicitly state 'necrosis'. While oozing can be associated with necrosis, it is not definitive proof. However, in the absence of a specific mention of necrosis, and assuming a good note would describe necrotic tissue, we infer the patient does not have necrosis.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note describes a 'painful skin lesion' but does not mention 'leishmania' or 'insect bite'. These are specific etiologies that would likely be noted if suspected or confirmed. Their absence suggests the patient does not have these causes.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note describes a 'painful skin lesion' but does not mention 'burns'. There is no evidence of thermal injury or history of burns.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"Sentence 4 explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues.' This directly contradicts the exclusion criterion of not accepting participation.\",\n    [4],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 408,
+    "prompt_eval_count": 851,
+    "prompt_eval_duration": 385841000,
+    "total_duration": 22567342200
+  },
+  "request_id": "sigir-20146__NCT02512159__exc"
+}

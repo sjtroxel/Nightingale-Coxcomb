@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 16062400,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "7c820828b53f36af8f83c0b2a7dcde1602ff92362799391c0d00c3a2c54cd96c",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 8.955275024985895,
+    "started_utc": "2026-12-20T18:48:15Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:48:23.3188016Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 282,
+    "eval_duration": 7711724000,
+    "load_duration": 16062400,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes lung infiltrates and respiratory distress but does not mention the presence of a chest tube. Since the absence of a chest tube is not explicitly stated but the patient is being evaluated for a respiratory condition without invasive airway management mentioned, and chest tubes are a specific medical intervention that would be noted if present, we assume the patient does not have one.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note details respiratory symptoms and lung findings but contains no mention of skin lesions. As skin lesions precluding sensor attachment are a specific physical finding that would be documented if present, and the note does not mention them, we assume the patient does not have such lesions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"Sentence 4 explicitly states that 'On examination he is in respiratory distress'. This directly matches the exclusion criterion.\",\n    [4],\n    \"excluded\"\n  ],\n  \"3\": [\n    \"The patient is identified as an 8-year-old male in Sentence 0. The exclusion criterion applies to 'Pregnant women'. Since the patient is male, this criterion is not applicable to him.\",\n    [0],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 471,
+    "prompt_eval_count": 775,
+    "prompt_eval_duration": 319391000,
+    "total_duration": 8154449500
+  },
+  "request_id": "sigir-20142__NCT00711399__exc"
+}

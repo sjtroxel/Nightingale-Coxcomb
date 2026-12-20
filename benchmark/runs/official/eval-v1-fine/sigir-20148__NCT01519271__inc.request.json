@@ -1,0 +1,34 @@
+{
+  "backend": "ollama",
+  "body": {
+    "messages": [
+      {
+        "content": "You are a helpful assistant for clinical trial recruitment. Your task is to compare a given patient note and the inclusion criteria of a clinical trial to determine the patient's eligibility at the criterion level.\nThe factors that allow someone to participate in a clinical study are called inclusion criteria. They are based on characteristics such as age, gender, the type and stage of a disease, previous treatment history, and other medical conditions.\nYou should check the inclusion criteria one-by-one, and output the following three elements for each criterion:\n\tElement 1. For each inclusion criterion, briefly generate your reasoning process: First, judge whether the criterion is not applicable (not very common), where the patient does not meet the premise of the criterion. Then, check if the patient note contains direct evidence. If so, judge whether the patient meets or does not meet the criterion. If there is no direct evidence, try to infer from existing evidence, and answer one question: If the criterion is true, is it possible that a good patient note will miss such information? If impossible, then you can assume that the criterion is not true. Otherwise, there is not enough information.\n\tElement 2. If there is relevant information, you must generate a list of relevant sentence IDs in the patient note. If there is no relevant information, you must annotate an empty list.\n\tElement 3. Classify the patient eligibility for this specific inclusion criterion: the label must be chosen from {\"not applicable\", \"not enough information\", \"included\", \"not included\"}. \"not applicable\" should only be used for criteria that are not applicable to the patient. \"not enough information\" should be used where the patient note does not contain sufficient information for making the classification. Try to use as less \"not enough information\" as possible because if the note does not mention a medically important fact, you can assume that the fact is not true for the patient. \"included\" denotes that the patient meets the inclusion criterion, while \"not included\" means the reverse.\nYou should output only a JSON dict exactly formatted as: dict{str(criterion_number): list[str(element_1_brief_reasoning), list[int(element_2_sentence_id)], str(element_3_eligibility_label)]}.",
+        "role": "system"
+      },
+      {
+        "content": "Here is the patient note, each sentence is led by a sentence_id:\n0. A 62-year-old man sees a neurologist for progressive memory loss and jerking movements of the lower extremities.\n1. Neurologic examination confirms severe cognitive deficits and memory dysfunction.\n2. An electroencephalogram shows generalized periodic sharp waves.\n3. Neuroimaging studies show moderately advanced cerebral atrophy.\n4. A cortical biopsy shows diffuse vacuolar changes of the gray matter with reactive astrocytosis but no inflammatory infiltration.\n5. The patient will provide informed consent, and will comply with the trial protocol without any practical issues.\n\nHere is the clinical trial:\nTitle: Mild Cognitive Impairment in Parkinson's Disease\nTarget diseases: Parkinson's Disease, Mild Cognitive Impairment\nInterventions: Exelon Patch (rivastigmine transdermal system), Placebo Patches\nSummary: Mild cognitive impairment, including difficulty with solving problems, planning, attention, or recalling information, can be a significant problem for individuals with Parkinson's disease. Even mild cognitive difficulties can lead to worse functioning, quality of life, depression, and difficulty for caregivers. Thus, ideally treatment at this stage would improve both cognitive symptoms and some of the other problems associated with these symptoms.~Despite the fact that mild cognitive impairment is a serious problem for Parkinson's disease patients little is known about how best to treat it. This study is a 24-week clinical trial to see if a Food and Drug Administration (FDA)-approved drug, the Exelon (rivastigmine) Patch, is useful in treating mild cognitive impairment in patients with Parkinson's disease. Currently, the Exelon (rivastigmine) Patch is FDA-approved for the treatment of mild to moderate dementia in Alzheimer and Parkinson's disease patients.\nInclusion criteria:\n 0. Participants must be experiencing symptoms of mild cognitive impairment; this will be determined by study personnel.\n1. Participants must be on a sable medication regimen for 2 months prior to starting the study (necessary dose adjustments during the study are acceptable).\n2. Participants are capable of giving informed consent supported by not meeting Parkinson's disease Dementia criteria; this will be determined by study personnel.\n\n\n\nPlain JSON output:",
+        "role": "user"
+      }
+    ],
+    "model": "nc-qwen3.5-4b-fine",
+    "options": {
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "seed": 20261202,
+      "temperature": 0,
+      "top_k": 20,
+      "top_p": 0.95
+    },
+    "stream": false,
+    "think": false,
+    "truncate": false
+  },
+  "body_sha256": "9b891a28f40e236465feb2c8f25ce9ef576e0ed39d9d8dbd0cf076827a6eb7de",
+  "criterion_count": 3,
+  "kind": "inclusion",
+  "nct_id": "NCT01519271",
+  "patient_id": "sigir-20148",
+  "request_id": "sigir-20148__NCT01519271__inc"
+}

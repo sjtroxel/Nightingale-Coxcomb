@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 15571500,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "4c22298120c96154ed84caccfb5480bfdea06a518ed2ffe9637a93b1ff741893",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 10.012417696998455,
+    "started_utc": "2026-12-20T18:31:23Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:31:32.6302902Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 313,
+    "eval_duration": 8560478999,
+    "load_duration": 15571500,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is explicitly stated to be 40 years old in sentence 0. Since 40 is greater than 18, the patient does not meet the exclusion criterion of being less than 18 years of age.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note describes the patient as 'pale', 'tachypneic', 'tachycardic', and 'in moderate discomfort' (sentences 2), but does not mention any decreased level of consciousness. The patient is able to provide informed consent (sentence 5), which implies a normal level of consciousness. Therefore, the patient does not meet the exclusion criterion.\",\n    [2, 5],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is able to provide informed consent (sentence 5) and report pain (sentence 0), which requires the ability to answer questions. There is no evidence of inability to answer questions.\",\n    [0, 5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention the patient being a prisoner. In the absence of evidence suggesting the patient is a prisoner, and given the context of an ER presentation with no past medical history, it is reasonable to assume the patient is not a prisoner.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 302,
+    "prompt_eval_count": 867,
+    "prompt_eval_duration": 423783000,
+    "total_duration": 9095159700
+  },
+  "request_id": "sigir-201411__NCT01723137__exc"
+}

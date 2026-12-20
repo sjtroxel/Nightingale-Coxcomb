@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 13093900,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b3ddc0b5264568cf11974791040e29102e29af65cb1e5b8b095518185a6f460c",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 9.339774651045445,
+    "started_utc": "2026-12-20T18:32:42Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:32:51.94606Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 288,
+    "eval_duration": 7916150000,
+    "load_duration": 13093900,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a newly diagnosed chronic subdural hematoma operated within the last 48 hours. The patient note mentions a car accident 3 weeks ago (Sentence 3) and a normal head CT at that time (Sentence 3), but does not mention a diagnosis of chronic subdural hematoma, nor does it mention any recent neurosurgical evacuation. The patient's current presentation is a decrease in consciousness, but the specific diagnosis and recent surgery required by the criterion are absent. Since the note does not mention a recent surgery for a CSH, and this is a critical medical fact that would be recorded if true, we assume the patient has not undergone such surgery recently.\",\n    [3],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to be 18 years or older. The patient note explicitly states the patient is an 85-year-old man (Sentence 0). This directly satisfies the age requirement.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires written informed consent from the patient. The patient note states that 'The patient will provide informed consent' (Sentence 4). This indicates the patient is eligible regarding consent.\",\n    [4],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 455,
+    "prompt_eval_count": 1079,
+    "prompt_eval_duration": 486604000,
+    "total_duration": 8505124600
+  },
+  "request_id": "sigir-201414__NCT01624545__inc"
+}

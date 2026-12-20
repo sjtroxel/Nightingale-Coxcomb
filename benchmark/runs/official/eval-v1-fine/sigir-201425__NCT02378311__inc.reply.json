@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11026800,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "929a655b83c089dc3f9df3b6991e9e98c4406b90a1779d2f552602a7cef0285c",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 15.986716894956771,
+    "started_utc": "2026-12-20T18:45:10Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:45:24.7647671Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 501,
+    "eval_duration": 13803883000,
+    "load_duration": 11026800,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient is an 8-year-old boy (Sentence 0). The inclusion criterion requires children aged 0-15 years inclusive. Since 8 falls within this range, the patient meets the criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note states the child was transferred to the emergency department (Sentence 3) and the neurosurgical team advised treatment (Sentence 6). While the specific hospital name is not mentioned, the context implies the patient is presenting to a medical facility for assessment or treatment. Given the instruction to assume facts not mentioned are not true only if they are medically important and the note implies a hospital setting, we infer the patient is presenting to a study hospital (or a hospital that would be a study site). However, strictly speaking, the specific hospital name is missing. But looking at the context of 'transferred to the emergency department' and the nature of the study (feasibility study at study hospitals), the patient is clearly presenting for treatment. We assume the 'study hospitals' condition is met based on the transfer to ED.\",\n    [3, 6],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note describes a fall from a bike striking the temple, resulting in drowsiness, vomiting, asymmetrical pupils, and impaired movement (Sentences 0, 2, 5). These are clear signs of a sustained injury (Trauma). The criterion requires an injury or suspected injury (AIS >= 0). The patient clearly has sustained an injury.\",\n    [0, 2, 5],\n    \"included\"\n  ],\n  \"3\": [\n    \"The patient note states the patient fell from his bike (Sentence 0). The criterion requires the injury to be due to an incident involving a non-motorized bicycle, tricycle, or kick scooter. A standard bicycle is a non-motorized vehicle. The note does not specify the type of bike, but 'bike' in the context of a child falling and the study's focus on 'bicycle or kick scooter' implies a standard non-motorized bike. There is no evidence of a motorized vehicle. Therefore, the patient meets the criterion.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 455,
+    "prompt_eval_count": 1224,
+    "prompt_eval_duration": 604964000,
+    "total_duration": 14536289500
+  },
+  "request_id": "sigir-201425__NCT02378311__inc"
+}

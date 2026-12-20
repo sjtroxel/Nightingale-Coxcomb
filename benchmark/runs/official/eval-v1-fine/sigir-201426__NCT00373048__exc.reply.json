@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9476800,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "42b6624300b05879c4ff05b19ab33884b13a12f63674c3280f54d11596374190",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 13.337040942977183,
+    "started_utc": "2026-12-20T18:45:23Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:45:37.1328511Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 429,
+    "eval_duration": 11797655000,
+    "load_duration": 9476800,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note does not mention the patient's HIV stage or diagnosis. Since the trial targets HIV-infected adults and the note lacks specific staging information, we cannot confirm if the patient is Stage III or IV. However, the note also does not explicitly state the patient is HIV positive, making the premise of the criterion (HIV stage) unverified. Given the instruction to assume medically important facts not mentioned are not true, and the note does not indicate advanced HIV disease, we assume the patient does not meet the exclusion criterion of being Stage III or IV.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention any underlying chronic diseases such as cardiac, renal, hepatic, malnutrition, or TB. Following the instruction to assume that if a medically important fact is not mentioned, it is not true, we infer the patient does not have these conditions.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note mentions a group of workers preparing a trip to the Amazon Rainforest in Brazil. The trial catchment area is Luanshya, Zambia. Moving from Zambia to Brazil constitutes moving out of the study catchment area. Therefore, the patient meets the exclusion criterion regarding intent to move out.\",\n    [0, 2],\n    \"excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any history of allergy to mefloquine (MQ) or sulfa drugs. Following the instruction to assume that if a medically important fact is not mentioned, it is not true, we infer the patient has no such allergies.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note explicitly states that 'three of the women are in different stages of pregnancy'. This directly satisfies the condition of 'obvious pregnancy', which is an exclusion criterion.\",\n    [2],\n    \"excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 471,
+    "prompt_eval_count": 795,
+    "prompt_eval_duration": 309421000,
+    "total_duration": 12225561400
+  },
+  "request_id": "sigir-201426__NCT00373048__exc"
+}

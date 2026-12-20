@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 16961300,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e32c5c461d147152e8ae50a053f709309fc251ba9e35da29c815586439f6664a",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 11.352482171030715,
+    "started_utc": "2026-12-20T19:16:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:16:12.4173633Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 363,
+    "eval_duration": 9927204000,
+    "load_duration": 16961300,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes symptoms of hyperthyroidism (weight loss, sweating, irregular pulse, exophthalmia) but does not mention the use of any medications affecting sleep. Since the note does not list any medications, and the absence of such a significant medical history in a clinical note typically implies the patient is not on them, we assume the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note details symptoms of hyperthyroidism and physical exam findings but contains no mention of sleep apnea. As sleep apnea is a specific medical diagnosis that would typically be documented if present, its absence in the note allows us to infer the patient does not have it.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note provides no information regarding the patient's work schedule or employment status. While the note does not explicitly state the patient works shifts, the absence of this specific detail in a clinical summary often implies the patient is not a shift worker or the information is not available. However, without explicit confirmation of a standard work schedule, there is a slight ambiguity, but given the instruction to assume facts not mentioned are not true if they are medically important and the note is otherwise complete regarding symptoms, we lean towards not excluded, though 'not enough information' is a safer strict interpretation. Re-evaluating based on 'Try to use as less not enough information as possible': If a patient were a shift worker, it is a significant demographic fact usually noted in a history section. Its absence suggests the patient is not a shift worker.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 464,
+    "prompt_eval_count": 742,
+    "prompt_eval_duration": 291861000,
+    "total_duration": 10313952700
+  },
+  "request_id": "sigir-20156__NCT01717352__exc"
+}

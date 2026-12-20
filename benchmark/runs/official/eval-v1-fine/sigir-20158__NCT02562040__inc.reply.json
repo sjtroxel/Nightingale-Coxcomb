@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11275500,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "fb775ade6570b0da0f0f4d2231fa8ca7f2d3efebd45887f902f88ff1bbb7c621",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 20.86536865902599,
+    "started_utc": "2026-12-20T19:18:08Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:18:27.6508529Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 673,
+    "eval_duration": 18528681000,
+    "load_duration": 11275500,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"Criterion 0 is a header for the subsequent criteria (0-5) defining Mild Sleep-Disordered Breathing (MSDB). It is not a standalone condition to be evaluated independently but rather the title for the group of criteria. Therefore, it is not applicable as a distinct inclusion check.\",\n    [],\n    \"not applicable\"\n  ],\n  \"1\": [\n    \"The patient note states the boy has 'nighttime snoring' (Sentence 0), but does not specify the frequency (e.g., 'most of the night on at least three nights per week') or duration (e.g., 'present for at least three months'). While the symptom is present, the specific quantitative and temporal requirements of the criterion are missing. Since frequency and duration are critical medical facts that would be documented if present, their absence suggests the criterion is not met.\",\n    [0],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires a 'Centrally-scored polysomnogram (PSG)' with specific metrics (OAI <1/hour, AHI ≤3/hour, SpO2 >90%). The patient note mentions snoring and sleep issues but contains no mention of a PSG being performed or any PSG results. As this is a definitive diagnostic test required for the diagnosis, its absence in the note implies the patient has not met this criterion.\",\n    [],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires 'Tonsillar hypertrophy ≥2 based on a standardized scale'. The patient note describes symptoms of snoring and sleep apnea but does not mention a physical examination finding of tonsillar size or hypertrophy. Without this specific clinical finding, the criterion cannot be met.\",\n    [],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion requires a 'Deemed to be a candidate for AT by otolaryngologist (ENT) evaluation'. The patient note mentions the patient will comply with the protocol but does not state that an ENT has evaluated the patient or deemed them a candidate. This specific professional assessment is missing from the note.\",\n    [],\n    \"not included\"\n  ],\n  \"5\": [\n    \"The criterion requires the 'Primary indication for AT is nocturnal obstructive symptoms'. The patient note lists snoring, pauses in breathing, and sleepiness as symptoms (Sentence 0, 2), which are nocturnal obstructive symptoms. However, the note does not explicitly state that the *primary indication* for surgery is these symptoms versus other factors like recurrent infections. While the symptoms align, the explicit statement of 'primary indication' is missing. However, given the context of a trial for snoring and the absence of other indications mentioned, it is highly likely the primary indication is the symptoms. But strictly, the note lacks the explicit declaration of 'primary indication'. Given the instruction to assume facts not mentioned are not true if medically important, and 'primary indication' is a specific clinical decision, we cannot confirm this specific phrasing.\",\n    [0, 2],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 449,
+    "prompt_eval_count": 980,
+    "prompt_eval_duration": 450733000,
+    "total_duration": 19104096800
+  },
+  "request_id": "sigir-20158__NCT02562040__inc"
+}

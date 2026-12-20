@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 8358400,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "85d49a842f341634085818345c095f3fe0c5a60678366faaf9a937ab2118fb49",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 15.054958643973805,
+    "started_utc": "2026-12-20T18:59:33Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:59:46.8735088Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 488,
+    "eval_duration": 13379609000,
+    "load_duration": 8358400,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes symptoms of peritonsillar abscess (dysphagia, drooling, muffled voice, toxic appearance) but does not explicitly state that the referring doctor has suspected a peritonsillar abscess. While the symptoms are consistent, the specific suspicion by the doctor is not documented. Assuming the note would mention the doctor's specific suspicion if it were the primary diagnosis, and it is absent, we cannot confirm this criterion.\",\n    [],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient note explicitly states in sentence 4 that the patient will provide informed consent and comply with the protocol, which implies voluntary participation.\",\n    [4],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient note does not mention the patient's access to e-mail. Since e-mail access is a specific logistical requirement not typically inferred from a clinical presentation note unless stated, and the note does not mention it, we assume the patient does not meet this specific criterion based on the absence of evidence.\",\n    [],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The patient note does not mention the patient's language skills (Finnish or Swedish). The patient is a 5-year-old boy, and while he speaks English (implied by the note language), there is no evidence he speaks or understands Finnish or Swedish. Assuming the note would mention language barriers if they existed, the criterion is not met.\",\n    [],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The patient is a 5-year-old boy. The criterion regarding birth-control methods applies specifically to female patients. Therefore, this criterion is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"5\": [\n    \"The patient note describes symptoms consistent with peritonsillar abscess (dysphagia, drooling, muffled voice, toxic appearance) but does not provide a definitive diagnosis or imaging confirmation of a peritonsillar abscess. Without a confirmed diagnosis in the note, we cannot confirm the patient has the condition.\",\n    [0, 1, 2],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 539,
+    "prompt_eval_count": 826,
+    "prompt_eval_duration": 288218000,
+    "total_duration": 13810137400
+  },
+  "request_id": "sigir-201513__NCT01255670__inc"
+}

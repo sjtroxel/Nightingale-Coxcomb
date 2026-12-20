@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10863600,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "76594128c0e954b4bb5cd1dcfdbba665546ec2b3c92bfc2c5765538775679f80",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 28.759415670007,
+    "started_utc": "2026-12-20T18:47:18Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:47:44.0193988Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 916,
+    "eval_duration": 25340583000,
+    "load_duration": 10863600,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions a history of diabetes and osteoporosis but does not mention any neuropathic disease, Charcot joints, or neurogenic osteoarthropathies. Since the note does not list these specific conditions, and they are significant medical facts that would likely be documented if present, we assume the patient does not have them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient has diabetes and hypertension but the note does not mention steroid use, idiopathic osteoporosis, immobilization, hyperparathyroidism, or hyperthyroidism. These are significant conditions that would be documented if present. Therefore, we assume the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note lists diabetes and hypertension but does not mention alcoholism, chronic drug use, chronic gastrointestinal disease, renal impairment, or hepatic impairment. As these are major medical conditions, their absence in the note suggests the patient does not have them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention the use of antacids, estrogen, adrenal/anabolic steroids, anticonvulsants, anticoagulants, or Vitamin A supplements. Without evidence of such chronic treatment, we assume the patient has not taken them within the last 6 months.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note mentions diabetes but does not specify the medications used to treat it. There is no mention of rosiglitazone or pioglitazone. Since these are specific drugs that would be listed if the patient were on them, we assume the patient is not on them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient is seeking advice on osteoporosis prevention and has a history of diabetes, but the note does not mention any history of high energy trauma or motor vehicle accidents. We assume the patient has not experienced such trauma.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention any pathological fractures, tumors, tumor-like lesions, or focal demineralization. These are specific findings that would be documented if present. We assume the patient does not have this history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention a history of fluoride, bisphosphonate, calcitonin, or tamoxifen use. These are specific treatments that would be recorded if the patient had used them. We assume the patient has not used them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient has a history of hypertension (Sentence 1), but the note does not specify if it is 'uncontrolled'. The patient is being seen for osteoporosis advice, implying management. Without explicit mention of 'uncontrolled' hypertension or 'unstable cardiovascular disease', and given the instruction to assume facts not mentioned are not true, we assume the patient does not meet this exclusion criterion.\",\n    [1],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention any specific MRI contraindications (e.g., pacemakers, metal implants). In the absence of such information, we assume the patient does not have contraindications.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not provide the patient's height, weight, or BMI. However, the patient is a 51-year-old woman with diabetes and hypertension. While BMI is not explicitly stated, the absence of a mention of obesity or a BMI > 35 in a clinical note usually implies the patient is not in that specific high-risk category unless noted. However, strictly speaking, BMI is not calculated. But following the instruction 'if the note does not mention a medically important fact, you can assume that the fact is not true', we assume the patient does not have a BMI > 35.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 470,
+    "prompt_eval_count": 1376,
+    "prompt_eval_duration": 749629000,
+    "total_duration": 26279534700
+  },
+  "request_id": "sigir-201429__NCT00703417__exc"
+}

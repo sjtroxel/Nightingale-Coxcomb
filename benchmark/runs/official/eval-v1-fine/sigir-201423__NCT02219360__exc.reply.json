@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 8940000,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "752013f9a5b84e69ae6b37f0f34975870b9ff819bb64d5aef885a5e65691db0c",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 12.774778898980003,
+    "started_utc": "2026-12-20T18:43:26Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:43:39.1821855Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 408,
+    "eval_duration": 11217020000,
+    "load_duration": 8940000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with cough, shortness of breath, and a history of heavy smoking, which are consistent with COPD. The chest x-ray shows hyperinflation (a sign of COPD) with no consolidation. The symptoms began a week prior, suggesting an acute exacerbation. There is no evidence suggesting the first diagnosis was something other than COPD exacerbation.\",\n    [0, 1, 3, 5, 6],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note mentions a chest x-ray showing hyperinflation with no consolidation. It does not mention congestive heart failure (CHF). While the patient has a barrel-shaped chest and cyanosis, these are consistent with COPD exacerbation. There is no direct evidence of CHF on the x-ray or in the history. Assuming the absence of mention implies absence of this condition.\",\n    [5, 6],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note states the chest x-ray shows hyperinflation with no consolidation. It does not mention a Chest CT, nor does it mention lung cancer, active pulmonary tuberculosis, pulmonary thromboembolism, or interstitial lung diseases. Since the note does not mention these specific conditions, and assuming a good note would mention them if present, we infer they are not present.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note lists past medical history including diabetes, hypothyroidism, and mild psoriasis, but does not mention serious cardiac failure, renal insufficiency, or hepatic dysfunction. The patient is cyanotic and tachypneic, but these are attributed to the respiratory issue. Without explicit mention of these organ failures, we assume they are not present.\",\n    [1],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 569,
+    "prompt_eval_count": 1001,
+    "prompt_eval_duration": 391290000,
+    "total_duration": 11711346200
+  },
+  "request_id": "sigir-201423__NCT02219360__exc"
+}

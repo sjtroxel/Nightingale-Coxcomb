@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11648000,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1b164055aacc4ca1baae8263150ce214d6caba49222c689a8ecdddb0360bef19",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 3.8726749059860595,
+    "started_utc": "2026-12-20T18:48:22Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:48:27.0247579Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 117,
+    "eval_duration": 3171639000,
+    "load_duration": 11648000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 6 that the patient will provide informed consent, satisfying the requirement for signed informed consent.\",\n    [6],\n    \"included\"\n  ],\n  \"1\": [\n    \"The patient note in sentence 0 explicitly mentions the patient presents with 'cough' and 'dyspnea' (shortness of breath), which directly meets the criterion of having cough or shortness of breath.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 470,
+    "prompt_eval_count": 765,
+    "prompt_eval_duration": 313846000,
+    "total_duration": 3578080800
+  },
+  "request_id": "sigir-20142__NCT00711399__inc"
+}

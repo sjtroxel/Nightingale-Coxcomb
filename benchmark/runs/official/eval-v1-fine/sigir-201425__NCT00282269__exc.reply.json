@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 8675800,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2eeaf208b3555c371f48c388eb0392a7be775009f80fac04809e1803b6a75407",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 26.156270056962967,
+    "started_utc": "2026-12-20T18:44:19Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:44:42.4691844Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 851,
+    "eval_duration": 23388784000,
+    "load_duration": 8675800,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients randomized after 6 hours. The patient note states the child became drowsy 30 minutes after the fall (Sentence 2) and was transferred to the ED (Sentence 3), with a GCS of 6 (Sentence 5). This indicates the patient is being managed acutely and likely randomized within the 6-hour window. There is no evidence of delay beyond 6 hours.\",\n    [2, 3, 5],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients with penetrating brain injuries. The patient note describes a fall from a bike striking the temple (Sentence 0) but does not mention any penetrating object or open wound. In the absence of explicit mention of a penetrating injury, and given the context of a closed head injury (fall), it is inferred the patient does not have a penetrating injury.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients with fixed dilated pupils and GCS = 3. The patient note states pupils were asymmetrical (Sentence 5) but does not explicitly state they are 'fixed' or 'dilated' in the context of the exclusion definition, nor does it state GCS is exactly 3 (it is 6/15). While the patient has significant impairment, the specific combination of 'fixed dilated pupils' and 'GCS=3' is not met based on the provided text. The GCS is 6, which is higher than 3.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with proven cervical spinal cord injury. The patient note mentions a fall and neurological deficits (limb movement impairment), but there is no mention of a cervical spinal cord injury or its proof. Assuming the absence of mention implies the absence of this specific condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with more than mild neurodevelopmental disability prior to injury. The patient is an 8-year-old boy with no history of prior disability mentioned in the note. The injury is the primary cause of current symptoms. Without evidence of pre-existing severe disability, the patient is assumed to meet the inclusion criteria regarding baseline status.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with an acute isolated epidural hematoma expected to recover rapidly. The patient note mentions a fall and neurological decline but does not specify the type of hematoma (epidural vs. subdural vs. contusion). Without a diagnosis of 'acute isolated epidural hematoma', this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients with a post-traumatic seizure with a normal CT scan. The patient note mentions vomiting and drowsiness but does not mention a seizure. Furthermore, the neurosurgical team advised deferring the CT scan (Sentence 6), implying a CT was not yet performed or results were not available to confirm a 'normal' scan. Therefore, the condition of having a seizure with a normal CT cannot be confirmed.\",\n    [6],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes patients with refractory shock (SBP > 2 SD below mean for age despite fluids). The patient note lists blood pressure as 155/98 (Sentence 4) and heart rate 52/min. While the heart rate is low, the blood pressure is elevated (155/98), which is inconsistent with refractory shock (which would present with hypotension). Additionally, there is no mention of fluid resuscitation volume or response. The high blood pressure suggests the patient is not in refractory shock.\",\n    [4],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 442,
+    "prompt_eval_count": 983,
+    "prompt_eval_duration": 455335000,
+    "total_duration": 23935026900
+  },
+  "request_id": "sigir-201425__NCT00282269__exc"
+}

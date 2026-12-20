@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9060600,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6077570937f0ea94fcd54f2a5389a12f0a3637068ef65a40e110e9d60bf8d39c",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 13.094646958983503,
+    "started_utc": "2026-12-20T18:39:33Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:39:46.7913274Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 419,
+    "eval_duration": 11439373000,
+    "load_duration": 9060600,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires a diagnosis of 'chronic stable angina' with specific imaging findings (abnormal Exercise Myocardial Perfusion Spect Scan). The patient note describes a patient with 'episodic pressing/burning anterior chest pain' that began 'two days earlier for the first time in her life' (Sentence 0). This indicates acute onset, not chronic stable angina. Furthermore, there is no mention of an Exercise Myocardial Perfusion Spect Scan or its results in the note. Since the patient does not meet the primary diagnosis requirement and lacks the specific diagnostic evidence, she is not included.\",\n    [0, 1, 2],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion states the study includes both males and females. The patient note explicitly identifies the patient as a 'woman' (Sentence 0). Therefore, the patient meets this criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The criterion requires the patient to be between 25 and 65 years old. The patient note states the patient is '58-year-old' (Sentence 0). This falls within the specified age range.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires the patient to understand, be willing, able, and likely to comply with study procedures and restrictions. The patient note explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues' (Sentence 8). This directly confirms eligibility.\",\n    [8],\n    \"included\"\n  ],\n  \"4\": [\n    \"The criterion requires the patient to be able to give voluntary written informed consent. The patient note explicitly states: 'The patient will provide informed consent' (Sentence 8). This confirms eligibility.\",\n    [8],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 455,
+    "prompt_eval_count": 862,
+    "prompt_eval_duration": 378676000,
+    "total_duration": 11928297900
+  },
+  "request_id": "sigir-20141__NCT01397994__inc"
+}

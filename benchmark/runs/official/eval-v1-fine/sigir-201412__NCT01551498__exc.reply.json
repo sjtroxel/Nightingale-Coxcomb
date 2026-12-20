@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 17221600,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "d7afa984064814b93e1b7c4ef0726936d2b078e665a310928a68194ca087c8c4",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 11.478101691056509,
+    "started_utc": "2026-12-20T18:31:43Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:31:55.2142008Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 376,
+    "eval_duration": 10083908000,
+    "load_duration": 17221600,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with symptoms and signs of thyroiditis (cervical mass, hair loss, weight gain, cold intolerance), but the note does not mention 'end-stage' disease. End-stage thyroiditis typically implies severe, irreversible damage or specific complications not described here. Without explicit mention of end-stage status, and assuming a good note would mention such a severe condition if present, the patient is likely not excluded.\",\n    [0, 2, 3, 4],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention smoking or smokeless tobacco use. In clinical notes, the absence of a mention for a significant risk factor like smoking usually implies the patient does not have it, especially when no other contraindications are listed. Therefore, we assume the patient is not a current smoker.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not list any current medications, specifically excluding systemic glucocorticoids, interferon-alpha, anti-CD20 antibody, or anti-CTLA-4 antibody. Since the note does not mention these specific drugs, and assuming a complete medication list would include them if the patient were taking them, we infer the patient is not taking them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note does not mention any medications for the treatment of autoimmune thyroiditis other than L-thyroxine. The patient is described as presenting with symptoms but no prior treatment history is detailed. Assuming the absence of mention implies the absence of such medications, the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 455,
+    "prompt_eval_count": 796,
+    "prompt_eval_duration": 275137000,
+    "total_duration": 10463103000
+  },
+  "request_id": "sigir-201412__NCT01551498__exc"
+}

@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 15402200,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b12425a5f3ff07ba1b1cbbacca29c8f73ec3bf6d2752f364823d7b1524a52d2d",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 32.790323588007595,
+    "started_utc": "2026-12-20T18:42:40Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:43:10.6870893Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1063,
+    "eval_duration": 29338314000,
+    "load_duration": 15402200,
+    "message": {
+      "content": "{\n  \"0\": \"The patient is a 63-year-old man. The criterion applies to pregnant or lactating women or women of childbearing age. Since the patient is male, this criterion is not applicable.\",\n  \"0\": [],\n  \"0\": \"not applicable\"\n},\n{\n  \"1\": \"The patient note describes symptoms starting a week prior to admission and requires home oxygen, but does not mention any antibiotic administration prior to the current presentation. In the absence of evidence for pretreatment antibiotics, and assuming a good note would mention such significant prior treatment, the patient is considered not to have received antibiotics >24 hours prior.\",\n  \"1\": [],\n  \"1\": \"not excluded\"\n},\n{\n  \"2\": \"The patient note details the patient's history and current symptoms but does not mention any administration of corticosteroids for the current exacerbation. Assuming a good note would mention such significant prior treatment, the patient is considered not to have received >30 mg of corticosteroids for more than 4 days.\",\n  \"2\": [],\n  \"2\": \"not excluded\"\n},\n{\n  \"3\": \"The chest x-ray is described as showing hyperinflation with no consolidation. There is no mention of progression or new radiographic abnormalities compared to a previous study. Assuming a good note would mention new abnormalities if present, the patient does not meet this exclusion criterion.\",\n  \"3\": [6],\n  \"3\": \"not excluded\"\n},\n{\n  \"4\": \"The patient note mentions the patient is tachypneic and uses home oxygen, but there is no mention of the patient requiring mechanical ventilation. Assuming a good note would mention mechanical ventilation if it occurred, the patient does not meet this exclusion criterion.\",\n  \"4\": [],\n  \"4\": \"not excluded\"\n},\n{\n  \"5\": \"The patient note lists past medical history including spinal stenosis, diabetes, hypothyroidism, and mild psoriasis, but does not mention a history of bronchiectasis. Assuming a good note would mention this specific history if present, the patient is not excluded.\",\n  \"5\": [1],\n  \"5\": \"not excluded\"\n},\n{\n  \"6\": \"The patient note does not mention any history of lung malignancy. Assuming a good note would mention recent or unresolved lung malignancy if present, the patient is not excluded.\",\n  \"6\": [],\n  \"6\": \"not excluded\"\n},\n{\n  \"7\": \"The patient has COPD (implied by the trial context and symptoms of cough, shortness of breath, hyperinflation) and an acute exacerbation. There is no mention of other diseases (like pneumonia, sepsis, etc.) that would likely require antibiotic therapy other than the COPD exacerbation itself. Assuming a good note would mention other conditions requiring antibiotics, the patient is not excluded.\",\n  \"7\": [],\n  \"7\": \"not excluded\"\n},\n{\n  \"8\": \"The patient note does not mention any significant gastrointestinal conditions or other conditions affecting drug absorption. Assuming a good note would mention such conditions if present, the patient is not excluded.\",\n  \"8\": [],\n  \"8\": \"not excluded\"\n},\n{\n  \"9\": \"The patient note mentions spinal stenosis, diabetes, hypothyroidism, and psoriasis, but does not mention Class III or IV congestive heart failure or a history of stroke. Assuming a good note would mention these significant conditions if present, the patient is not excluded.\",\n  \"9\": [1],\n  \"9\": \"not excluded\"\n},\n{\n  \"10\": \"The patient note does not mention immunodeficiency disorders (AIDS, etc.) or the use of immunosuppressive drugs. Assuming a good note would mention these if present, the patient is not excluded.\",\n  \"10\": [],\n  \"10\": \"not excluded\"\n},\n{\n  \"11\": \"The patient note does not mention a diagnosis of cystic fibrosis. Assuming a good note would mention this if present, the patient is not excluded.\",\n  \"11\": [],\n  \"11\": \"not excluded\"\n},\n{\n  \"12\": \"The patient note does not mention a diagnosis of tuberculosis. Assuming a good note would mention this if present, the patient is not excluded.\",\n  \"12\": [],\n  \"12\": \"not excluded\"\n},\n{\n  \"13\": \"The patient note does not provide specific renal function data (creatinine clearance). However, the patient has diabetes, which is a risk factor, but no specific impairment is noted. Assuming a good note would mention impaired renal function if it were a significant finding (<20 ml/min), the patient is considered not excluded based on the available information.\",\n  \"13\": [],\n  \"13\": \"not excluded\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 399,
+    "prompt_eval_count": 1081,
+    "prompt_eval_duration": 539220000,
+    "total_duration": 29970684900
+  },
+  "request_id": "sigir-201423__NCT00170222__exc"
+}

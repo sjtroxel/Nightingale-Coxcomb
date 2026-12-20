@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11617100,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "3e57d488d564920c4258b8d695cc32995b1b0220bd51185e54202d5941fa6af8",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 29.450979207991622,
+    "started_utc": "2026-12-20T19:01:03Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:01:29.6808797Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 955,
+    "eval_duration": 26340898000,
+    "load_duration": 11617100,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient had a cryptogenic stroke with negative brain imaging (CT and MRI) and no other identifiable cause found. The note states 'cryptogenic stroke' and 'no evidence of abnormalities' on imaging, implying no other cause was found. There is no mention of other thromboembolic causes.\",\n    [0, 1, 2],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note mentions no intracardiac thrombus, tumor, dilated cardiomyopathy, prosthetic valve, or mitral stenosis. The TEE and MRA were negative for abnormalities. There is no evidence of these conditions.\",\n    [1, 2],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has hypertension and diabetes, but no mention of significant atherosclerosis, aortic dissection, collagen vascular disease, arteritis, vasculitis, or coagulopathy. The note does not list these conditions.\",\n    [0, 3],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient has a history of palpitations and chest pain, but the note does not mention a recent myocardial infarction or unstable angina. The ECG shows normal sinus rhythm. No evidence of recent MI or unstable angina.\",\n    [3, 4],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient had a cryptogenic stroke. The CT and MRI were negative for abnormalities (hemorrhage, etc.). The neurological symptoms are attributed to the stroke, which is a vascular origin. There is no mention of a non-vascular origin.\",\n    [0, 1, 2],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient had a cryptogenic stroke with negative imaging for hemorrhage, AVM, aneurysm, or coagulopathy. No history of intracranial bleeding or uncontrolled coagulopathy is mentioned.\",\n    [0, 1, 2],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient has a history of stroke, but no mention of other pre-existing neurological disorders like multiple sclerosis or intracranial disease. The stroke is the primary neurological event.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention left ventricular aneurysm or akinesis. The TEE and MRA were negative for abnormalities, which likely includes LV structural issues.\",\n    [1, 2],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient has a history of 'occasional palpitations' and 'normal sinus rhythm' on ECG. There is no mention of chronic or intermittent atrial fibrillation or flutter. The palpitations are described as stopping on their own, and the ECG is normal.\",\n    [3, 4],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient had a cryptogenic stroke. The TEE and MRA found 'no evidence of abnormalities'. This implies no other right-to-left shunt (like ASD or fenestrated septum) was identified.\",\n    [1, 2],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient underwent a Transesophageal echocardiogram (TEE) as part of the workup (Sentence 2). Therefore, the patient could undergo the TEE examination.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention any contraindication to aspirin or Clopidogrel therapy. There is no history of allergy or specific medical condition preventing these medications.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient is a 72-year-old woman. There is no mention of pregnancy or desire to become pregnant. Given her age and the context of a stroke workup, pregnancy is not indicated.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention any underlying malignancy. There is no evidence of cancer.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 634,
+    "prompt_eval_count": 1212,
+    "prompt_eval_duration": 488913000,
+    "total_duration": 26942808700
+  },
+  "request_id": "sigir-201515__NCT01550588__exc"
+}

@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11004800,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2c47cc1b375ac829049fbcfc89ef42fb40854e9544fdf357cee906292526bcc6",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 10.516089810989797,
+    "started_utc": "2026-12-20T19:13:00Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:13:10.902462Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 323,
+    "eval_duration": 8878073000,
+    "load_duration": 11004800,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a case of pneumonia with chest pain and wheezing but does not mention the presence of a chest tube. Since the note does not mention a chest tube, and this is a significant medical intervention that would typically be documented if present, we assume the patient does not have one.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note details lung exam findings (wheezing, decreased breath sounds) and vitals but contains no mention of skin lesions. As skin lesions precluding sensor attachment are a specific condition that would likely be noted if present, we assume the patient does not have them.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient has a fever of 103.4 and tachycardia (pulse 105), but the respiratory rate is 15, and the note does not describe the patient as being in respiratory distress (e.g., severe difficulty breathing, hypoxia requiring intervention). The patient is presenting with symptoms but is not explicitly described as having respiratory distress.\",\n    [4, 5],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient is identified as a 31-year-old male in sentence 0. The exclusion criterion specifically applies to pregnant women. Therefore, this criterion is not applicable to this patient.\",\n    [0],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 817,
+    "prompt_eval_duration": 615386000,
+    "total_duration": 9582565100
+  },
+  "request_id": "sigir-201524__NCT00711399__exc"
+}

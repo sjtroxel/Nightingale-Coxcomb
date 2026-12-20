@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 12017000,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "95b86c209c2607d421dd4d2287122d4ad0f3bbf4c2de5e154b2c5fb9a8d0a498",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 13.779369845986366,
+    "started_utc": "2026-12-20T18:53:43Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:53:58.0074733Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 444,
+    "eval_duration": 12169091000,
+    "load_duration": 12017000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient has a diagnosis of diabetes mellitus (Sentence 0) and a painful skin lesion on the left lower leg (Sentence 2) which is described as oozing and increasing in size, consistent with a cutaneous leg ulcer. However, the criterion specifies the ulcer must be 'due to' diabetes, venous stasis, or arterial insufficiency. While the patient has diabetes, the note does not explicitly state the etiology of the ulcer is diabetes (it could be venous or arterial, or mixed), nor does it confirm the patient is at 'regional general hospital No. 17'. The location requirement cannot be verified from the text.\",\n    [0, 2],\n    \"not enough information\"\n  ],\n  \"1\": [\n    \"The patient is identified as a female in Sentence 0. The criterion requires patients of both sexes. Therefore, the patient meets this criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"2\": [\n    \"The patient is 64 years old as stated in Sentence 0. The criterion requires patients over 18 years. Therefore, the patient meets this criterion.\",\n    [0],\n    \"included\"\n  ],\n  \"3\": [\n    \"The criterion requires basic laboratory tests at admission (complete blood count with differential). The patient note describes the patient's history, symptoms, and compliance but contains no mention of any laboratory tests being performed or results obtained. Since this is a medically important fact for admission, its absence in the note implies it has not been done or is not documented.\",\n    [],\n    \"not included\"\n  ],\n  \"4\": [\n    \"The criterion requires patients with comorbidities such as Diabetes Mellitus, Hypertension, stroke, heart disease, nephropathy, venous insufficiency, and arterial insufficiency. The patient note explicitly states a diagnosis of diabetes mellitus in Sentence 0. Therefore, the patient meets this criterion.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 470,
+    "prompt_eval_count": 841,
+    "prompt_eval_duration": 341045000,
+    "total_duration": 12619219000
+  },
+  "request_id": "sigir-20146__NCT02512159__inc"
+}

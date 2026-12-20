@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9625800,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c7ed0c438e2db319fbc36d840a3494edee663077b278448aa3ec410f7df9373b",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 25.392669986002147,
+    "started_utc": "2026-12-20T18:58:17Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:58:41.8718707Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 816,
+    "eval_duration": 22459843000,
+    "load_duration": 9625800,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is a 5-year-old boy. The criterion requires age between 6 months and less than 13 years. The patient's age falls within this range.\",\n    [0],\n    \"included\"\n  ],\n  \"1\": [\n    \"The criterion requires a clinical diagnosis of acute tonsillitis/pharyngitis caused by Streptococcus pyogenes. The patient note describes symptoms consistent with tonsillitis (dysphagia, drooling, fever, muffled voice) but does not mention a confirmed diagnosis of Streptococcus pyogenes or a positive rapid test. Since the note does not mention the specific causative agent or the required diagnostic test results, and these are critical medical facts that would be documented if present, we assume the criterion is not met.\",\n    [],\n    \"not included\"\n  ],\n  \"2\": [\n    \"The criterion requires a positive rapid detection throat swab test and submission of a throat swab specimen. The patient note mentions symptoms but does not state that these tests were performed or their results. As these are specific diagnostic procedures that would be explicitly recorded if done, their absence implies the criterion is not met.\",\n    [],\n    \"not included\"\n  ],\n  \"3\": [\n    \"The criterion requires a sore/scratchy throat and/or pain on swallowing plus at least 2 of 4 specific signs. The patient note mentions 'dysphagia' (pain on swallowing) and 'fever' (one sign). However, the note does not explicitly confirm 'sore and scratchy throat' (though implied by dysphagia) nor does it list the other required signs (tonsil erythema, exudate, adenopathy, uvular edema). While the patient has fever and dysphagia, the note lacks the specific clinical signs (erythema, exudate, etc.) required to confirm the 'at least 2' condition definitively. However, given the severity of the presentation (toxic, drooling, hot potato voice), it is highly likely the patient has the signs, but the note does not explicitly list them. Strictly following the rule that if a medically important fact is not mentioned, we assume it is not true: the specific signs (erythema, exudate, etc.) are not listed. Thus, we cannot confirm the 'at least 2' requirement is met based *only* on the text provided.\",\n    [0, 1, 2],\n    \"not enough information\"\n  ],\n  \"4\": [\n    \"The criterion requires tonsil and/or pharyngeal erythema and/or exudate. The patient note mentions 'muffled voice' and 'drooling' but does not explicitly state the presence of erythema or exudate. Without explicit mention of these physical exam findings, we cannot confirm this criterion.\",\n    [],\n    \"not included\"\n  ],\n  \"5\": [\n    \"The criterion requires cervical adenopathy. The patient note does not mention swollen lymph nodes in the neck. As this is a specific physical exam finding that would be noted if present, we assume it is not present.\",\n    [],\n    \"not included\"\n  ],\n  \"6\": [\n    \"The criterion requires uvular edema. The patient note mentions 'muffled hot potato voice' which can be associated with uvular edema, but does not explicitly state 'uvular edema' was observed. Without explicit confirmation, we cannot assume it is present.\",\n    [],\n    \"not included\"\n  ],\n  \"7\": [\n    \"The criterion requires fever. The patient note explicitly states the patient has 'fever' in sentence 0.\",\n    [0],\n    \"included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 425,
+    "prompt_eval_count": 1051,
+    "prompt_eval_duration": 513900000,
+    "total_duration": 23140206100
+  },
+  "request_id": "sigir-201513__NCT00315042__inc"
+}

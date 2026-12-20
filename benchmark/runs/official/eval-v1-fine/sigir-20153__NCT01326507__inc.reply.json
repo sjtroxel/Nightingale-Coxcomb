@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9750000,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "b458be960e33938545eec16755fb58efa9764b38e394660b85af93f6c2c21040",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 5.7947106350329705,
+    "started_utc": "2026-12-20T19:15:00Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:15:07.1073061Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 175,
+    "eval_duration": 4793096000,
+    "load_duration": 9750000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient presents with acute onset of shortness of breath, tachypnea, and left-sided chest pain, and has a history of recent hip surgery (2 weeks ago) with calf pain, which are classic signs of acute pulmonary embolism (PE). However, the patient note does not explicitly state that a diagnosis of PE has been confirmed by imaging (e.g., CT pulmonary angiography) in the emergency department. While the clinical picture strongly suggests PE, the specific diagnosis required by the criterion is not explicitly documented in the text. Given the instruction to assume a fact is not true if not mentioned, and the lack of a definitive diagnostic statement, there is not enough information to confirm the diagnosis.\",\n    [0, 1, 2],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 449,
+    "prompt_eval_count": 879,
+    "prompt_eval_duration": 370650000,
+    "total_duration": 5267323700
+  },
+  "request_id": "sigir-20153__NCT01326507__inc"
+}

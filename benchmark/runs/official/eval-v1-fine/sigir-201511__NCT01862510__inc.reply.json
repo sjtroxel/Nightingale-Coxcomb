@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10053000,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "2493ff5ef92514c13b597b4c5f783cdc9826ac93baa370314b4aaaba3ee7adbc",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 4.7712208109442145,
+    "started_utc": "2026-12-20T18:56:49Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:56:54.4789228Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 146,
+    "eval_duration": 3977019000,
+    "load_duration": 10053000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes symptoms of hypothyroidism (tiredness, decreased appetite, dry skin, hyporeflexia) but does not explicitly state a diagnosis of hypothyroidism or the requirement for thyroid replacement therapy. While the symptoms are consistent, the absence of a confirmed diagnosis and treatment history in the note means we cannot confirm the patient meets the specific criterion of having a diagnosis and requiring therapy. Since the note does not mention the diagnosis or treatment, and this is a critical medical fact that would be recorded if present, we assume the criterion is not met based on the lack of evidence.\",\n    [],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 425,
+    "prompt_eval_count": 748,
+    "prompt_eval_duration": 305995000,
+    "total_duration": 4371507700
+  },
+  "request_id": "sigir-201511__NCT01862510__inc"
+}

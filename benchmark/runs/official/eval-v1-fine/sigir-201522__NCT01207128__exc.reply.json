@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11627200,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1ea0a6d6cd1a2acf2c9b44ebd6d8a301b271f3f9fa332378f5196a5437aed53b",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 36.99119328998495,
+    "started_utc": "2026-12-20T19:08:54Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:09:27.2734687Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1188,
+    "eval_duration": 32863696000,
+    "load_duration": 11627200,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes a history of tuberculosis and a fungal infection with septated hyphae, but does not mention the use of any unlicensed investigational drugs. Since the note does not mention such treatment, and it is a specific medical intervention that would likely be documented if present, we assume the patient is not on such a drug.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note details the diagnosis of a fungal infection but does not mention any prior administration of specific antifungal agents (voriconazole, itraconazole, etc.) for more than 7 days. In the absence of documented prior treatment history for these specific drugs, we assume the patient has not received them for the required duration.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note confirms the presence of a fungal infection with septated hyphae, but does not mention an Aspergillus GM index test or its result. While the GM index is a specific diagnostic test, the note lacks direct evidence of a negative result. However, the criterion requires a negative GM index to exclude. Without the test result, we cannot confirm the exclusion. Given the instruction to assume facts not mentioned are not true if they are medically important and would be documented, we assume the test was not performed or was not negative, but strictly speaking, the result is missing. However, looking at the instruction 'if the note does not mention a medically important fact, you can assume that the fact is not true', the fact 'negative GM index' is not mentioned, so we assume the patient does not have a negative GM index (i.e., the condition for exclusion is not met).\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient is identified as a 65-year-old male in sentence 0. The criterion regarding pregnancy and lactation applies to females of childbearing potential. Therefore, this criterion is not applicable to this male patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"4\": [\n    \"The patient note does not contain any laboratory results regarding alkaline phosphatase, ALT, AST, or total bilirubin. Following the instruction to assume that if a medically important fact is not mentioned, it is not true (i.e., the patient does not have values > 5x ULN), we assume the patient does not meet this exclusion criterion.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention a diagnosis of hepatic cirrhosis. Following the instruction to assume that if a medically important fact is not mentioned, it is not true, we assume the patient does not have hepatic cirrhosis.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention the patient's creatinine level. Following the instruction to assume that if a medically important fact is not mentioned, it is not true (i.e., creatinine is not > 3), we assume the patient does not meet the exclusion criterion for high creatinine.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention the patient being on artificial ventilation or the likelihood of extubation. Following the instruction to assume that if a medically important fact is not mentioned, it is not true, we assume the patient is not on artificial ventilation or is likely to be extubated.\",\n    [],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention any history of allergy or hypersensitivity to azole or echinocandin antifungal agents. Following the instruction to assume that if a medically important fact is not mentioned, it is not true, we assume the patient does not have such a history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention any previous enrollment in this specific study. Following the instruction to assume that if a medically important fact is not mentioned, it is not true, we assume the patient has not previously enrolled.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention any concomitant medical conditions that would create an unacceptable additional risk. Following the instruction to assume that if a medically important fact is not mentioned, it is not true, we assume the patient does not have such a condition.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note mentions a history of tuberculosis and a fungal infection with septated hyphae, but does not explicitly document a 'microbiologically-documented deep infection due to a non-Aspergillus mold'. The hyphae described (septated, low-angle branching) are consistent with Aspergillus, not necessarily a non-Aspergillus mold. Without explicit documentation of a non-Aspergillus mold deep infection, we assume this criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note does not mention the patient's life expectancy. Following the instruction to assume that if a medically important fact is not mentioned, it is not true (i.e., life expectancy is not less than 7 days), we assume the patient has a life expectancy of at least 7 days.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1180,
+    "prompt_eval_duration": 846713000,
+    "total_duration": 33815803600
+  },
+  "request_id": "sigir-201522__NCT01207128__exc"
+}

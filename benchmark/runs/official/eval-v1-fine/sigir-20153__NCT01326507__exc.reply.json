@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11191200,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "96366087dee0f5cf57aaeb42220f1147b4dfd3b9e14fac607b8dc75b8ce694a6",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 11.692281715048011,
+    "started_utc": "2026-12-20T19:14:49Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:15:01.7229093Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 376,
+    "eval_duration": 10314020000,
+    "load_duration": 11191200,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note states the patient will provide informed consent (Sentence 3), which implies the patient is capable of making decisions and is not under guardianship. There is no mention of guardianship.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention social insurance status. However, the note explicitly states the patient will comply with the trial protocol (Sentence 3), which implies eligibility and lack of administrative barriers like lack of insurance. In the absence of explicit mention of lack of insurance, and given the compliance statement, we assume the patient has insurance.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient is identified as a 65-year-old male in Sentence 0. The criterion applies to pregnant women. Since the patient is male, this criterion is not applicable.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"3\": [\n    \"The patient note explicitly states in Sentence 3 that the patient will provide informed consent, indicating no refusal to sign the consent.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note mentions a history of 'no significant history of cardiovascular disease' (Sentence 0) and a recent hip replacement (Sentence 1). There is no mention of a myocardial infarction (heart attack) occurring in the 10 days prior to the current presentation. Given the explicit statement of no significant cardiovascular history and the lack of any mention of recent MI, we infer the patient does not meet this exclusion criterion.\",\n    [0, 1],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 464,
+    "prompt_eval_count": 916,
+    "prompt_eval_duration": 387691000,
+    "total_duration": 10810069200
+  },
+  "request_id": "sigir-20153__NCT01326507__exc"
+}

@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 10486000,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "1091fd43566f40c88548bd50a449dee31ebce071a59995cc9fef2be158e3fb94",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 32.214767096040305,
+    "started_utc": "2026-12-20T18:34:48Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:35:18.5618061Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1027,
+    "eval_duration": 28416230000,
+    "load_duration": 10486000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note mentions prescribed NSAIDs and a topical muscle relaxant, but does not mention any investigational or non-registered products. Assuming no such products were used as they are not mentioned.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note does not mention any recent vaccinations. Assuming no vaccinations were received within the last 4 weeks as they are not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note does not mention the use of immunosuppressants or immune-modifying drugs. Assuming none were used as they are not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note describes symptoms of rabies (hydrophobia, spasticity) but does not mention a diagnosis of an immune deficient condition. Assuming no such condition exists as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention a history of autoimmune disease. Assuming no such history exists as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note does not mention administration of immunoglobulins or blood products. Assuming none were administered as they are not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient presents with acute symptoms of rabies (hydrophobia, spasticity, agitation) which is an acute condition. This meets the definition of acute disease at the time of enrolment.\",\n    [3],\n    \"excluded\"\n  ],\n  \"7\": [\n    \"The patient has acute rabies symptoms, which is an acute disease. While the criterion mentions chronic diseases, the presence of an acute condition (rabies) disqualifies the patient under the 'Acute disease' definition in criterion 6, and generally, an active acute infection is a significant acute disease.\",\n    [3],\n    \"excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention any major congenital defects. Assuming none exist as they are not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention any known allergies to the rabies vaccine components. Assuming no such allergy exists as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention a history of type I allergy to beta-lactam antibiotics. Assuming no such allergy exists as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"11\": [\n    \"The patient note does not mention current alcohol or drug abuse. Assuming no such abuse exists as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"12\": [\n    \"The patient note mentions 'spastic arm movements' and 'spasticity' which are neurological symptoms, but the patient is being evaluated for rabies, not a history of a neurological disorder like epilepsy or prior stroke. The symptoms are acute and related to the current infection. However, the presence of neurological symptoms (spasticity) in the context of an acute infection might be ambiguous, but without a history of a pre-existing neurological disorder, we assume the criterion is not met based on the absence of explicit history.\",\n    [1, 3],\n    \"not excluded\"\n  ],\n  \"13\": [\n    \"The patient note does not mention seropositivity for HIV, HBV, or HCV. Assuming the patient is negative or previously vaccinated as per the exception for HBV, and no positive status is mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"14\": [\n    \"The patient note explicitly states the patient will comply with the trial protocol without any practical issues.\",\n    [4],\n    \"not excluded\"\n  ],\n  \"15\": [\n    \"The patient note does not mention a history of life-threatening anaphylactic reactions. Assuming no such history exists as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"16\": [\n    \"The patient note does not mention impaired coagulation. Assuming coagulation is normal as it is not mentioned.\",\n    [],\n    \"not excluded\"\n  ],\n  \"17\": [\n    \"This criterion is listed as 'Additional' with no specific text provided, making it impossible to evaluate.\",\n    [],\n    \"not applicable\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1326,
+    "prompt_eval_duration": 927258000,
+    "total_duration": 29423183400
+  },
+  "request_id": "sigir-201416__NCT02238756__exc"
+}

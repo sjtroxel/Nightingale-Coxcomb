@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9259200,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "35a85d6e79a43427414650e9f07e9d4e7b128f6c94b0cd1ce3626d246c6b1dba",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 23.752758474030998,
+    "started_utc": "2026-12-20T19:04:54Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:05:16.2260052Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 768,
+    "eval_duration": 21081463000,
+    "load_duration": 9259200,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes vomiting with 'coffee ground' appearance, which is consistent with upper GI bleeding, but does not explicitly diagnose concurrent erosive or ulcerative esophagitis. While the patient has a history of aspirin use (implied by the trial context) and bleeding, the specific diagnosis of esophagitis is not mentioned. However, given the instruction to assume facts not mentioned are not true if they are medically important and the note focuses on the acute bleed rather than a chronic esophagitis diagnosis, we assume the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note details the patient's presentation with vomiting and hypotension but contains no mention of pyloric stenosis. As this is a specific anatomical condition that would likely be documented if present, we assume it is not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note describes an acute presentation with vomiting and shock but does not mention any history of gastric or duodenal surgery. Assuming the absence of mention implies the absence of this history.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note mentions a packed red blood cell transfusion, indicating anemia or blood loss, but does not provide a platelet count or a diagnosis of thrombocytopenia. Without specific lab data, we cannot confirm thrombocytopenia, and assuming its absence due to lack of mention.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention renal function tests, creatinine clearance, or a diagnosis of renal failure. Assuming the absence of this information implies the patient does not have renal failure with the specified severity.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The patient note describes an acute medical event (vomiting, shock) but does not mention a diagnosis of active cancer. Assuming the absence of mention implies the patient does not have active cancer.\",\n    [],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The patient note does not mention any known allergies to aspirin, famotidine, or pantoprazole. Assuming the absence of mention implies no known allergies.\",\n    [],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient is a 44-year-old male. The criterion regarding pregnancy, lactation, and child-bearing potential in the absence of contraception is not applicable to a male patient.\",\n    [0],\n    \"not applicable\"\n  ],\n  \"8\": [\n    \"The patient note mentions 'decreased mental status' due to shock/hypotension (Sentence 2), but does not diagnose a psychosomatic disorder. The mental status change is attributed to the acute physiological state, not a psychiatric condition. Assuming no psychosomatic disorder is present.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"9\": [\n    \"The patient note does not mention any planned co-prescription of NSAIDs, corticosteroids, or anticoagulants. Assuming the absence of mention implies no such planned medications.\",\n    [],\n    \"not excluded\"\n  ],\n  \"10\": [\n    \"The patient note does not mention any disorders that might modify the absorption of study drugs. Assuming the absence of mention implies no such disorders.\",\n    [],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 372,
+    "prompt_eval_count": 951,
+    "prompt_eval_duration": 483882000,
+    "total_duration": 21664827600
+  },
+  "request_id": "sigir-20151__NCT00843063__exc"
+}

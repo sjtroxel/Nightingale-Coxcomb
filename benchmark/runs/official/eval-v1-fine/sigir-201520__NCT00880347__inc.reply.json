@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11777800,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "001fe7d5e08521fd30746a031c62e064aad831fe83155e3643276f19869d2191",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 38.50465471402276,
+    "started_utc": "2026-12-20T19:07:30Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:08:07.0093964Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 1242,
+    "eval_duration": 34373585000,
+    "load_duration": 11777800,
+    "message": {
+      "content": "{\n  \"0\": \"Criterion 0 is a header for the AD group criteria, not a specific inclusion criterion itself. It is not applicable as a standalone condition.\",\n  \"1\": \"The patient is an 89-year-old man (Sentence 0). The criterion requires age ≥ 40. The patient meets this criterion.\",\n  \"2\": \"The patient note describes symptoms consistent with dementia (cognitive decline, behavioral changes) but does not explicitly state a clinical diagnosis of 'probable AD' according to DSM-IV TR or NINCDS-ADRDA criteria. While symptoms like memory loss and confusion are present, the specific diagnostic label is missing. Assuming the note would mention the specific diagnosis if it were the primary reason for admission, the criterion is not met based on available text.\",\n  \"3\": \"Sentence 13 explicitly states: 'The patient will provide informed consent'. This meets the criterion.\",\n  \"4\": \"The patient note details neurological and cognitive findings but contains no mention of brain imaging (CT or MRI) being performed or its results. Since brain imaging is a standard requirement for diagnosing AD, its absence in the note implies it was not done or results are unknown. Therefore, the criterion is not met.\",\n  \"5\": \"The neurological exam revealed 'clinically significant paratonic rigidity' (Sentence 10), 'myoclonic jerks' (Sentence 11), and 'brisk reflexes' (Sentence 11). These are specific focal signs likely related to other conditions (e.g., CJD, vascular dementia, or other neurodegenerative disorders) rather than pure AD. Thus, the patient does not meet the criterion of having no particularities or specific focal signs.\",\n  \"6\": \"Sentence 13 states the patient 'will comply with the trial protocol without any practical issues'. This meets the criterion.\",\n  \"7\": \"Criterion 7 is a header for the Non-AD demented group criteria, not a specific inclusion criterion itself. It is not applicable as a standalone condition.\",\n  \"8\": \"The patient is an 89-year-old man (Sentence 0). The criterion requires age ≥ 40. The patient meets this criterion.\",\n  \"9\": \"The patient has dementia symptoms, but the specific diagnosis required (VaD, LBD, FTD, PDD, or Mixed) is not explicitly stated in the note. The symptoms described (paratonic rigidity, myoclonus) are more suggestive of other dementias or CJD than the specific lists provided. Without a stated diagnosis matching these specific criteria, the criterion is not met.\",\n  \"10\": \"The patient note does not mention a diagnosis of Vascular Dementia (VaD) according to NINDS-AIREN criteria. No evidence supports this specific diagnosis.\",\n  \"11\": \"The patient note does not mention a diagnosis of Lewy Body Dementia (LBD) according to McKeith's criteria. While parkinsonian features might be present, the specific diagnosis is not stated.\",\n  \"12\": \"The patient note does not mention a diagnosis of Frontotemporal Dementia (FTD) according to Neary's or Lund & Manchester criteria.\",\n  \"13\": \"The patient note does not mention a diagnosis of Parkinson's Disease Dementia (PDD) according to DSM-IV TR criteria.\",\n  \"14\": \"The patient note does not mention a diagnosis of Mixed Dementia according to the specific definition provided.\",\n  \"15\": \"Sentence 13 explicitly states: 'The patient will provide informed consent'. This meets the criterion.\",\n  \"16\": \"The patient note does not mention brain imaging (CT or MRI) being performed to settle the dementia diagnosis. Therefore, the criterion is not met.\",\n  \"17\": \"The neurological exam revealed 'clinically significant paratonic rigidity' (Sentence 10) and 'myoclonic jerks' (Sentence 11). These are signs that may be better related to other types of dementia (e.g., CJD, LBD) than the current diagnosis. Thus, the criterion of absence of other signs is not met.\",\n  \"18\": \"Sentence 13 states the patient 'will comply with the trial protocol without any practical issues'. This meets the criterion.\",\n  \"19\": \"Criterion 19 is a header for the Cognitive impairment-free control group criteria, not a specific inclusion criterion itself. It is not applicable as a standalone condition.\",\n  \"20\": \"The patient is 89 years old (Sentence 0). The criterion requires age ≥ 60. The patient meets this criterion.\",\n  \"21\": \"Sentence 13 states the patient 'will provide informed consent'. This meets the criterion.\",\n  \"22\": \"The patient note explicitly describes 'progressive changes in cognition and personality' (Sentence 0), 'poor memory' (Sentence 1), and inability to follow commands (Sentence 7). This indicates significant cognitive complaints, so the criterion of 'absence of spontaneously reported significant cognitive complaints' is not met.\",\n  \"23\": \"The patient note describes severe cognitive impairment (unable to spell, follow commands, recall words after 5 minutes). An MMSE score ≥ 27 implies mild impairment or normal cognition. Given the severity described, the patient likely has an MMSE well below 27. Therefore, the criterion is not met.\",\n  \"24\": \"The patient note states the patient is 'unable to dress, bathe, use the toilet, or walk independently' (Sentence 2). This indicates impairment in daily living activities. Therefore, the criterion is not met.\",\n  \"25\": \"Sentence 13 states the patient 'will comply with the trial protocol without any practical issues'. This meets the criterion.\"\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 470,
+    "prompt_eval_count": 1473,
+    "prompt_eval_duration": 730669000,
+    "total_duration": 35251953900
+  },
+  "request_id": "sigir-201520__NCT00880347__inc"
+}

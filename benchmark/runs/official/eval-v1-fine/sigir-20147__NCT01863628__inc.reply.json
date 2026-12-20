@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 11543700,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "5917428fe64cc1c3c95ceeb4cdc55a16df591561e633121e55335cf5444cd3df",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 9.80453296401538,
+    "started_utc": "2026-12-20T18:54:37Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:54:45.7730762Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 285,
+    "eval_duration": 7903680000,
+    "load_duration": 11543700,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion requires the patient to be an offspring of a parent with bipolar disorder. The patient note describes a 26-year-old woman with a history of bipolar disorder herself, but does not mention her parents' medical history or diagnosis. Since the note does not state that her parents have bipolar disorder, and this is a specific familial requirement that would be explicitly mentioned if true, we assume the criterion is not met.\",\n    [],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires the patient to have specific syndromes (hypomania/mania, major depression, psychosis, or ADHD) with specific durations and impairments. The patient note mentions symptoms like irritability, anxiety, insomnia, and fidgetiness (sentences 1, 3, 4), but does not explicitly state the duration of these symptoms (e.g., 'lasting for at least 4 days' or '3 months') nor does it confirm a diagnosis of hypomania, mania, major depression, or ADHD. While the patient has a history of bipolar disorder, the note does not provide the specific evidence required to confirm the presence of these specific syndromes with the required duration and impairment criteria.\",\n    [1, 3, 4],\n    \"not enough information\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 470,
+    "prompt_eval_count": 1785,
+    "prompt_eval_duration": 946139000,
+    "total_duration": 8968712900
+  },
+  "request_id": "sigir-20147__NCT01863628__inc"
+}

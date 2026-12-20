@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 8837000,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "a0d0e59950bb65de10c7058440081abcb2c3314abc82c03e42169aa17ba1a9cb",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 8.675543186021969,
+    "started_utc": "2026-12-20T18:33:01Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:33:08.8979506Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 276,
+    "eval_duration": 7537755000,
+    "load_duration": 8837000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient is 85 years old, meeting the age requirement of at least 18. However, the patient note describes a gradual decrease in consciousness and inability to walk/eat, but does not explicitly state a diagnosis of 'chronic subdural hematoma'. While the patient had a car accident 3 weeks ago (a common cause for CSDH), the note mentions a 'normal head CT' at that time. A normal CT 3 weeks prior makes a current symptomatic CSDH less likely without a new CT showing the hematoma. There is no direct evidence of the specific diagnosis required.\",\n    [0, 1, 3],\n    \"not included\"\n  ],\n  \"1\": [\n    \"The criterion requires verification of chronic subdural hematoma on a cranial CT or MRI. The patient note mentions a 'normal head CT' performed 3 weeks prior to admission. It does not mention a current CT or MRI performed at the time of presentation showing a chronic subdural hematoma. Since the note explicitly states the previous CT was normal and does not provide evidence of a current abnormality confirming the diagnosis, the criterion is not met based on available evidence.\",\n    [3],\n    \"not included\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 567,
+    "prompt_eval_count": 812,
+    "prompt_eval_duration": 266557000,
+    "total_duration": 7897472500
+  },
+  "request_id": "sigir-201414__NCT01869855__inc"
+}

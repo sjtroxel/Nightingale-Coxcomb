@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 15246900,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "c9b344686c1592ff48fe6af764a53bcd0e7d76f539480543362215f68030236d",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 8.923323572031222,
+    "started_utc": "2026-12-20T19:05:58Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:06:08.4665298Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 268,
+    "eval_duration": 7363771000,
+    "load_duration": 15246900,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note describes the current admission and symptoms but does not mention any prior hospitalizations or previous enrollment in this specific study. Since the note does not state the patient was previously enrolled, and it is unlikely a patient note would omit a history of prior study enrollment if it were a disqualifying factor, we assume the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient note details the patient's current medical status and admission but contains no mention of participation in any other clinical trials. In the absence of evidence suggesting concurrent trial enrollment, and assuming a complete note would mention such a significant conflict, we infer the patient is not enrolled in another trial.\",\n    [],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note provides extensive evidence of cognitive impairment, including poor memory, difficulty expressing himself, inability to follow commands, and inability to spell words backward. These findings directly contradict the exclusion criterion of 'not having cognitive impairment'. Therefore, the patient does not meet this exclusion criterion.\",\n    [0, 1, 2, 4, 7, 8, 9],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 1001,
+    "prompt_eval_duration": 712523000,
+    "total_duration": 8150503800
+  },
+  "request_id": "sigir-201520__NCT00182832__exc"
+}

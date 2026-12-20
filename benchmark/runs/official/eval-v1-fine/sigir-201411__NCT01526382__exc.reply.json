@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9087500,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "e8f8e5d419f4a3e665993f9de11b493691eb08878997abdf3ae565da93ef4758",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 5.769689550972544,
+    "started_utc": "2026-12-20T18:30:55Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T18:31:01.0889166Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 221,
+    "eval_duration": 4650467000,
+    "load_duration": 9087500,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients who are moribund. The patient note describes a 40-year-old woman with no past medical history presenting with pain, tachypnea, and tachycardia, but she is conscious enough to provide informed consent (Sentence 5) and has no mention of being on the verge of death or having a terminal condition. While her blood pressure is low (80/60), the absence of explicit moribund status and her ability to consent suggests she is not moribund.\",\n    [5],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients who have signed a do-not-resuscitate (DNR) order. The patient note explicitly states that the patient will provide informed consent (Sentence 5), which implies she is capable of making medical decisions and has not signed a DNR order. There is no mention of a DNR order in the note.\",\n    [5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 0,
+    "prompt_eval_count": 814,
+    "prompt_eval_duration": 528080000,
+    "total_duration": 5240492200
+  },
+  "request_id": "sigir-201411__NCT01526382__exc"
+}

@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 25489000,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "333b5e088bed86e87d8fc369f20bc90e5099441afbc335cc458760bb9a9668d7",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 26.87697228899924,
+    "started_utc": "2026-12-20T19:00:30Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:00:54.2855967Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 863,
+    "eval_duration": 23906520000,
+    "load_duration": 25489000,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The criterion excludes patients with a definite small-vessel etiology. The patient note states that a magnetic resonance angiogram (MRA) of the brain and great vessels found no evidence of abnormalities (Sentence 2). While MRA is excellent for large vessels, it does not definitively rule out small-vessel disease (lacunar stroke) without specific MRI sequences (DWI) or history. However, the note explicitly mentions 'cryptogenic stroke' (Sentence 0) and negative imaging for large vessel abnormalities. Without specific mention of small-vessel disease history or specific MRI findings confirming it, and given the instruction to assume facts not mentioned are not true, we infer the patient does not have a definite small-vessel etiology.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The criterion excludes patients where a source is found on vascular imaging. The patient note states that a magnetic resonance angiogram (MRA) of the brain and great vessels found no evidence of abnormalities (Sentence 2). This directly indicates no source was found.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The criterion excludes patients where a source is found by echocardiography. The patient note states that a Transesophageal echocardiogram (TEE) found no evidence of abnormalities (Sentence 2). This directly indicates no source was found.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The criterion excludes patients with a history of atrial fibrillation. The patient note mentions 'occasional palpitations' (Sentence 4) but does not explicitly state a history of diagnosed atrial fibrillation. The ECG showed 'normal sinus rhythm' (Sentence 3). Palpitations can be caused by other conditions (e.g., PVCs, anxiety) and are not synonymous with a history of AF. Without a specific diagnosis of AF in the history, we assume the criterion is not met.\",\n    [3, 4],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The criterion excludes patients with atrial fibrillation on admission ECG. The patient note explicitly states the patient has 'normal sinus rhythm on a 12-lead electrocardiogram' (Sentence 3). This directly confirms the patient does not have AF on admission.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"The criterion excludes patients with atrial fibrillation detected by inpatient cardiac telemetry (requiring at least 24 hours). The patient note mentions the patient was hospitalized two weeks ago and received thrombolytic therapy (Sentence 1), but it does not mention the results of inpatient telemetry. However, the patient is currently presenting with normal sinus rhythm (Sentence 3) and the trial is for *long-term* monitoring to detect *paroxysmal* or *asymptomatic* AF. The note does not state that AF was found during the inpatient stay. Following the instruction to assume medically important facts not mentioned are not true, we infer that AF was not detected during inpatient telemetry.\",\n    [3],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"The criterion excludes patients with obvious culpable systemic illness such as endocarditis. The patient note mentions hypertension and diabetes (Sentence 0) but does not mention endocarditis or other obvious culpable systemic illnesses. The TEE was negative for abnormalities (Sentence 2), which would likely have detected endocarditis. We assume no such illness is present.\",\n    [2],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The criterion excludes patients unable to provide written, informed consent. The patient note explicitly states: 'The patient will provide informed consent, and will comply with the trial protocol without any practical issues' (Sentence 5). This directly confirms the patient is eligible.\",\n    [5],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 419,
+    "prompt_eval_count": 1146,
+    "prompt_eval_duration": 595937000,
+    "total_duration": 24630429600
+  },
+  "request_id": "sigir-201515__NCT00932425__exc"
+}

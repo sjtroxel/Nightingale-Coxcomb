@@ -1,0 +1,58 @@
+{
+  "outcome": "reply",
+  "provenance": {
+    "addendum_lock_sha256": "e55ec4e91234bcd008dc14528bd1d32951231c61d4ebe16cafee7192a2bb5ff2",
+    "answering_model": "nc-qwen3.5-4b-fine",
+    "anthropic": null,
+    "attempts": 1,
+    "backend": "ollama",
+    "git_clean": true,
+    "git_commit": "7a5961620ccec1a20e842114bfa7a32774ffe770",
+    "inputs": {
+      "benchmark/testset/testset-v1.jsonl": "f0dd0e1e357e160b68424e4dacd91f55e43acf2e55c064d42fe2d954bc31adc7"
+    },
+    "lock_sha256": "c1446de36bb04b43c61eb07cf1a2e2fbb812bff909f677546f029df4144b20ff",
+    "ollama": {
+      "host": "http://localhost:11434",
+      "load_duration_ns": 9185500,
+      "model_digest": "2bb9e8d1cafe751e1ff3f81532f979135b55307b5176add22e5a417bf52ed583",
+      "num_ctx": 16384,
+      "num_predict": 8192,
+      "presence_penalty": 0.0,
+      "quantization": "Q4_K_M",
+      "seed": 20261202,
+      "size_bytes": 3416417894,
+      "size_vram_bytes": 3416417894,
+      "temperature": 0.0,
+      "think": false,
+      "top_k": 20,
+      "top_p": 0.95,
+      "version": "0.40.22"
+    },
+    "package_version": "0.3.0",
+    "prompt_sha256": "d5dcd977b8f3218ce3bfb340b30a184f77950616066aacde339cd699de103a59",
+    "prompt_version": "matching-v1",
+    "request_sha256": "6dbe21141a5a8868ba523ad25bf548342679744522a754ee39f0cea1025792e7",
+    "requested_model": "nc-qwen3.5-4b-fine",
+    "seconds": 19.552707351977006,
+    "started_utc": "2026-12-20T19:00:04Z"
+  },
+  "reply": {
+    "created_at": "2026-12-20T19:00:24.4731117Z",
+    "done": true,
+    "done_reason": "stop",
+    "eval_count": 631,
+    "eval_duration": 17356098000,
+    "load_duration": 9185500,
+    "message": {
+      "content": "{\n  \"0\": [\n    \"The patient note explicitly states in sentence 9 that the patient will provide informed consent and comply with the protocol, implying she will provide a blood sample. There is no evidence of failure.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"1\": [\n    \"The patient's initial hemoglobin is 9.0 g/dL (sentence 0). Converting to g/L, this is 90 g/L. The criterion excludes patients with Hb < 90 g/L. Since 90 is not less than 90, the patient does not meet the exclusion threshold.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"2\": [\n    \"The patient note mentions mild iron deficiency and difficulty swallowing but does not mention a history of sickle cell anaemia, epilepsy, or diabetes. In the absence of such specific medical history in the note, we assume these conditions are not present.\",\n    [],\n    \"not excluded\"\n  ],\n  \"3\": [\n    \"The patient note describes anemia and iron deficiency but does not mention any history or symptoms suggestive of eclampsia or pre-eclampsia (e.g., hypertension, proteinuria). Without evidence of these conditions, the criterion is not met.\",\n    [],\n    \"not excluded\"\n  ],\n  \"4\": [\n    \"The patient note does not mention any obvious mental retardation or metabolic disorder. The patient is described as able to provide informed consent and comply with the protocol, suggesting no such disorders.\",\n    [],\n    \"not excluded\"\n  ],\n  \"5\": [\n    \"Sentence 9 explicitly states that the patient will provide informed consent. Therefore, the criterion of 'No written consent' is not met.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"6\": [\n    \"Sentence 0 states the patient is 'in her second pregnancy' and is '11 weeks gestation'. It does not explicitly state she is carrying multiples (twins, etc.). However, the phrasing 'second pregnancy' usually implies a singleton unless specified otherwise, and there is no mention of multiple gestation. We assume she is carrying a singleton.\",\n    [0],\n    \"not excluded\"\n  ],\n  \"7\": [\n    \"The patient note does not mention any plans to leave the homestead or be absent for prolonged periods. Sentence 9 mentions she will comply with the trial protocol without practical issues, which implies no such absence. We assume she does not plan to leave.\",\n    [9],\n    \"not excluded\"\n  ],\n  \"8\": [\n    \"The patient note does not mention any plans to deliver outside the research clinic. Sentence 9 implies compliance with the protocol, which likely includes delivery arrangements. We assume she does not plan to deliver outside.\",\n    [9],\n    \"not excluded\"\n  ]\n}",
+      "role": "assistant"
+    },
+    "model": "nc-qwen3.5-4b-fine",
+    "prompt_eval_cached_count": 419,
+    "prompt_eval_count": 1016,
+    "prompt_eval_duration": 494287000,
+    "total_duration": 17940981900
+  },
+  "request_id": "sigir-201514__NCT01308112__exc"
+}
