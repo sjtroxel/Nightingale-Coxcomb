@@ -316,6 +316,14 @@ his decision, never made on the pod.
 
 **`deadman 480`**: worst case 8 hours, **$1.90**. Rentals A and B together, worst case **$4.27**, inside $7.19.
 
+**As built, 2026-12-20 (rental B, step 6; him at the terminal, Opus reading back):** community RTX 3090 at $0.231/hr,
+about 8:12-11:12 AM, **$0.70**. The venv from the pin alone (not `train-env`; two passes), freeze equal to the pin; a
+16-record memory probe on the longest examples passed (peak 18,222 MiB); **525 steps in 1:34:16**, validation loss
+0.289 / **0.281** / 0.288, **epoch 2 kept**; nothing missing after the merge; the 9.3 GB merged folder and all three
+adapters on the laptop, every file checked; terminated, HTTP 204. **setuptools 84.2.1 and wheel 0.48.0 added to the
+venv** (the pin cannot hold them; the freeze unchanged). Record, hashes and every departure from §8.1:
+`docs/phases/evidence/phase-4/training/training.md`, "Rental B"; `rentals.json` beside it.
+
 ## 9. Arm 5 on the laptop (free)
 
 1. `EXPORT_WEIGHTS=~/nc-arm5/part2/merged EXPORT_NAME=fine export.sh convert`, `quantize`, `inspect` (Phase 2's path,
@@ -418,7 +426,7 @@ the pod mid-run (the replies are safe on the laptop; the rental restarts at setu
 | 3 **[done 2026-12-18 ~1:50 PM: C3 `18ec733`, pushed with C2, CI green]** | `lock-scoring-2.json` from C2; the runbook | Opus | **C3 alone, pushed with C2 (one push), CI green: the last commit before the teacher's first official call** (the runbook is in `scratch/`, untracked) |
 | 4 **[done 2026-12-18 ~9:07 PM, $2.05: `eval-v1-teacher` `44b1841`, the rule holds `f81212c`, the sample `ea260a5`]** | Rental A (§6) | him at the terminal; Opus reads back | run-folder commits as §6 says |
 | 5 **[done 2026-12-19 ~9:40 AM: 2,798 + 285; the tokenizer gap, deviations entry 9; §7's as-built note]** | The training file (§7) | Opus; him | the summary |
-| 6 | Rental B (§8) | him; Opus | the training evidence |
+| 6 **[done 2026-12-20 ~11:12 AM, $0.70: epoch 2 kept; §8's as-built note]** | Rental B (§8) | him; Opus | the training evidence |
 | 7 | The export, the check, stage 3 (§9.1-§9.4) | Opus; him | stage 3, then its lock, pushed, CI green |
 | 8 | `eval-v1-fine`, the reveal (§9.5, §10) | him; Opus | the run, the results |
 | 9 | The close (§11) | Opus; him | C-close, `0.4.0` |

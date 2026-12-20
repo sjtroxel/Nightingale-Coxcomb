@@ -2,7 +2,23 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-19 ~9:45 AM (STEP 5 DONE: THE TRAINING FILE, 2,798 + 285)
+## START HERE — where things stand, 2026-12-20 ~11:30 AM (STEP 6 DONE: RENTAL B, ARM 5 TRAINED, EPOCH 2 KEPT)
+
+> **12/20: Part 2 step 6 done, uncommitted** (rental B, him at the terminal, Opus reading back). Community **RTX 3090**,
+> $0.231/hr, ~8:12-11:12 AM, **$0.70** (ledger: $7.14 to $6.44; $0.02 of it gone before the deploy, unexplained).
+> Venv from the pin alone (two passes), freeze = the pin byte for byte; a 16-record probe on the longest examples
+> passed (peak 18,222 MiB of 24,576); **525 steps in 1:34:16**; validation loss **0.289 / 0.281 / 0.288, epoch 2 kept**
+> by the rule; merge: nothing missing. The 9.3 GB merged folder and all three adapters are in `~/nc-arm5/part2/`, every
+> file checked; pod deleted (HTTP 204), console $0.000/hr. **Found:** the pin cannot hold setuptools/wheel (`pip freeze`
+> omits them on 3.11); setuptools 84.2.1 + wheel 0.48.0 added with his yes, freeze unchanged. Record:
+> `docs/phases/evidence/phase-4/training/training.md` "Rental B" (+ `losses.json`, `MERGE-RECORD.json`,
+> `pip-freeze-train.txt`), `evidence/phase-4/rentals.json`; Part 2 doc §8 as-built note, §15 step 6 done. Stage 3's
+> loaders read all of it (epoch 2 agrees; freeze difference none). Ledger: v1 **$8.31 of $30**; GPU lines 3-4
+> **$3.56 of $8**. **Calendar:** ahead of the doc's pace (Part 2's close ~12/22-12/24); v1.0 target 1/17.
+> **Next: his commit of the training evidence; then step 7 on the laptop (free): the export, the tensor check,
+> `Modelfile.fine` in Ollama, stage 3 and its lock (§9.1-§9.4).**
+
+## 2026-12-19 ~9:45 AM — step 5 done: the training file, 2,798 + 285 (the START HERE block as it stood)
 
 > **12/19: Part 2 step 5 done, uncommitted** (laptop, free, Opus). `arm5 build-training` wrote `~/nc-arm5/part2-data`:
 > **training 2,798 kept** (195 unparseable, 4 cut off, 3 tokenizer gap), **validation 285** (15 unparseable); rebuilt
