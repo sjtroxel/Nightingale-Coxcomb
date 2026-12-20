@@ -389,6 +389,7 @@ def test_the_development_settings_sample_as_eval_v1_does() -> None:
     for name, host, model in (
         ("teacher-dev.toml", "http://127.0.0.1:11435", "nc-qwen3.5-27b-teacher"),
         ("toy-check.toml", "http://localhost:11434", "nc-qwen3.5-4b-toy"),
+        ("fine-check.toml", "http://localhost:11434", "nc-qwen3.5-4b-fine"),
     ):
         ollama = load_settings(ROOT / "benchmark/arm5" / name).ollama
         assert (ollama.host, ollama.model) == (host, model)
@@ -404,8 +405,9 @@ def test_the_development_settings_sample_as_eval_v1_does() -> None:
             assert getattr(ollama, key) == local[key], (name, key)
 
 
-def test_the_toy_check_names_the_skeletons_pair_and_its_exclusion_call() -> None:
-    toy = load_settings(ROOT / "benchmark/arm5/toy-check.toml").skeleton
+@pytest.mark.parametrize("name", ["toy-check.toml", "fine-check.toml"])
+def test_the_toy_check_names_the_skeletons_pair_and_its_exclusion_call(name: str) -> None:
+    toy = load_settings(ROOT / "benchmark/arm5" / name).skeleton
     skeleton = load_settings(ROOT / "benchmark/settings/skeleton.toml").skeleton
     assert toy is not None and skeleton is not None
     assert (toy.patient_id, toy.nct_id, toy.kind) == (
