@@ -337,6 +337,24 @@ venv** (the pin cannot hold them; the freeze unchanged). Record, hashes and ever
    **Stage 3 is committed before arm 5's first test call.**
 5. `official --arm fine --dry-run`, then `official-local --run eval-v1-fine` (about an hour, as the base arm's).
 
+**As built, 2026-12-20 ~11:30 AM-12:10 PM (step 7, laptop, free; Opus ran the commands):** the export by Phase 2's
+path (`fine-q4_k_m.gguf` `624d2b61...`, the base arm's size and tensor-type counts exactly; the base arm's Phase 2 logs
+copied aside first, since `export.sh` rewrites them); **the tensor check passed**: 128 tensors differ, every one a LoRA
+target (32 x 3 MLP + 8 x 4 attention, the adapter's modules exactly), none outside, metadata `general.name` only
+(`evidence/phase-4/arm5-export.md`, `arm5-export.json`). `nc-qwen3.5-4b-fine` created from a copy of `Modelfile.fine`
+in `~/nc-export` (not `export.sh load`, which rewrites `~/nc-export/Modelfile`): digest `2bb9e8d1...`, the base arm's
+parameters layer. `arm5-fine-check` (new `benchmark/arm5/fine-check.toml`, `toy-check.toml` with the model changed;
+tests cover it): **a reply, and it parses** (`outcome: ok`). Stage 3 written (`addendum-3.toml`), committed `7bdf8ac`;
+**`lock-arm5-3.json`** (11 files) written from it.
+
+**Found: the check call ran partly on the CPU.** `/api/ps`: 3,999,153,517 bytes, 3,352,486,214 in VRAM, about 9 tokens/s;
+the base arm's 210 official calls were all fully on the GPU (3,416,417,894 of 3,416,417,894) at a median 36. Cause: an
+image-generation app on Windows held about 2.5 GB of the RTX 4050's 6,141 MiB. Nothing in stage 3 reads placement, but
+`eval-v1-fine` would run about 4x slower and its time per judgment would not compare with the base arm's. **Before
+`eval-v1-fine`: the GPU freed, the model reloaded, and `/api/ps` showing size = size_vram** (Part 1's toy-check bar). **Done ~12:13 PM:** the app closed (GPU 2 MiB used),
+the model loaded at 16,384 with an empty prompt: **3,416,417,894 of 3,416,417,894 bytes in VRAM**, the base arm's numbers
+exactly. The image app stays closed through `eval-v1-fine`; `/api/ps` is read again just before it.
+
 ## 10. Arm 5 scored once
 
 `official-status`, `record-checks`, his commit, then **`reveal-fine`, once**: `eval-v1-arm5.json` with P2 (arm 5
@@ -427,7 +445,7 @@ the pod mid-run (the replies are safe on the laptop; the rental restarts at setu
 | 4 **[done 2026-12-18 ~9:07 PM, $2.05: `eval-v1-teacher` `44b1841`, the rule holds `f81212c`, the sample `ea260a5`]** | Rental A (§6) | him at the terminal; Opus reads back | run-folder commits as §6 says |
 | 5 **[done 2026-12-19 ~9:40 AM: 2,798 + 285; the tokenizer gap, deviations entry 9; §7's as-built note]** | The training file (§7) | Opus; him | the summary |
 | 6 **[done 2026-12-20 ~11:12 AM, $0.70: epoch 2 kept; §8's as-built note]** | Rental B (§8) | him; Opus | the training evidence |
-| 7 | The export, the check, stage 3 (§9.1-§9.4) | Opus; him | stage 3, then its lock, pushed, CI green |
+| 7 **[done 2026-12-20 ~12:10 PM: tensor check passed; stage 3 `7bdf8ac`; `lock-arm5-3.json`; §9's as-built note]** | The export, the check, stage 3 (§9.1-§9.4) | Opus; him | stage 3, then its lock, pushed, CI green |
 | 8 | `eval-v1-fine`, the reveal (§9.5, §10) | him; Opus | the run, the results |
 | 9 | The close (§11) | Opus; him | C-close, `0.4.0` |
 

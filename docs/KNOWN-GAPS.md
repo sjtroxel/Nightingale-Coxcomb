@@ -2,7 +2,19 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-20 ~11:30 AM (STEP 6 DONE: RENTAL B, ARM 5 TRAINED, EPOCH 2 KEPT)
+## START HERE — where things stand, 2026-12-20 ~12:15 PM (STEP 7 DONE: TENSOR CHECK PASSED, STAGE 3 LOCKED)
+
+> **12/20: Part 2 step 7 done** (laptop, free). Step 6 committed `4583f86`. Export by Phase 2's path: `fine-q4_k_m.gguf`
+> `624d2b61...`; **the tensor check passed** (128 tensors differ, all LoRA targets, none outside; `evidence/phase-4/
+> arm5-export.md`). `nc-qwen3.5-4b-fine` in Ollama, digest `2bb9e8d1...`; `arm5-fine-check` replied and parses. Stage 3
+> `addendum-3.toml` committed `7bdf8ac`; **`lock-arm5-3.json` written, his commit + one push + CI green next.** **Open
+> before step 8:** the check call ran partly on the CPU (an image app held ~2.5 GB of the 6 GB GPU; 9 tok/s vs the base
+> arm's 36, all its calls fully on the GPU). **`eval-v1-fine` waits for `/api/ps` size = size_vram** after the GPU is
+> freed and the model reloaded. **~12:13 PM: done, 3,416,417,894 of 3,416,417,894 in VRAM (the base arm's exactly).** Part 2 doc §9 as-built note, §15 step 7 done. Ledger unchanged: v1 **$8.31 of $30**.
+> **Next: his lock commit and push; the placement check; then step 8, `eval-v1-fine` (about an hour, him at the
+> terminal), then `reveal-fine` once.**
+
+## 2026-12-20 ~11:30 AM — step 6 done: rental B, arm 5 trained, epoch 2 kept (the START HERE block as it stood)
 
 > **12/20: Part 2 step 6 done, uncommitted** (rental B, him at the terminal, Opus reading back). Community **RTX 3090**,
 > $0.231/hr, ~8:12-11:12 AM, **$0.70** (ledger: $7.14 to $6.44; $0.02 of it gone before the deploy, unexplained).
