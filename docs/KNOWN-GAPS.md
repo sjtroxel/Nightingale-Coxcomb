@@ -2,7 +2,22 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-20 ~12:15 PM (STEP 7 DONE: TENSOR CHECK PASSED, STAGE 3 LOCKED)
+## START HERE — where things stand, 2026-12-20 ~2:15 PM (PHASE 4 CLOSED: ARM 5 +12.0 POINTS, DISTINGUISHABLE)
+
+> **12/20: Phase 4 closed, the close uncommitted** (his call: one close commit after the write-up). Step 7's lock
+> `7a59616` pushed, CI green. **`eval-v1-fine`** 12:29-1:19 PM, 210/210, all fully on the GPU, his commit `4ad2838`,
+> pushed. **`reveal-fine`, once:** N 959; **P2 +12.0 points, 98.3% interval 1.4 to 21.3: distinguishable on this
+> benchmark**; arm 5 70.7% (678), base 58.7% (563), the teacher 70.7% (678; teacher minus arm 5 0.0, 95% -7.3 to 6.7).
+> Of the 115: about 64 fewer wrong labels, about 51 fewer unreadable/missing/invalid, 4 fewer cut off; parsed-only
+> 64.3% to 73.1%. **Noted for Phase 5:** "not enough information" recall 62% to 26% (the student picks a definite
+> answer). Written: the reveal's 4 files; the explainer's post-reveal section; Part 2 doc §10-§12 (DoD 1-7 met; 7's CI
+> after his push), §15 steps 8-9; ROADMAP's row; `0.4.0`. **The release** is assembled at `~/nc-arm5/release-arm5-v1/`
+> (epoch-2 adapter + config, the two JSONL, Qwen's license, NOTICE, SHA256SUMS). Ledger: v1 **$8.31 of $30**, lines
+> 3-4 **$3.56 of $8**. **Next: `make check`; his close commit and push, CI green; his `gh release create` (the
+> command is in the session; tag his to confirm); then Phase 5's IMPLEMENTATION doc (the demo), on a calendar well
+> ahead of 1/17.**
+
+## 2026-12-20 ~12:15 PM — step 7 done: tensor check passed, stage 3 locked (the START HERE block as it stood)
 
 > **12/20: Part 2 step 7 done** (laptop, free). Step 6 committed `4583f86`. Export by Phase 2's path: `fine-q4_k_m.gguf`
 > `624d2b61...`; **the tensor check passed** (128 tensors differ, all LoRA targets, none outside; `evidence/phase-4/

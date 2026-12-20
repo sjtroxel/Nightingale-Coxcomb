@@ -1,7 +1,8 @@
 # Phase 4 — The Fine-Tuned Arm, Part 2 (the teacher's score, its answers, training, arm 5 scored once): IMPLEMENTATION
 
 > **Drafted 2026-12-18 ~10:15 AM (Opus). APPROVED 2026-12-18 ~11:18 AM (his), D1-D7 all as recommended (§13).**
-> Nothing in it has run yet. Written immediately after Part 1 closed, from the scope doc `phase-4-fine-tuned-arm.md` (Delivers
+> **CLOSED 2026-12-20 (the as-built record): every step in §15 done; arm 5 scored once, P2 +12.0, distinguishable
+> (§10); DoD §12.** *As drafted:* nothing in it had run yet. Written immediately after Part 1 closed, from the scope doc `phase-4-fine-tuned-arm.md` (Delivers
 > 7-13, decisions 3-5, its amendment blocks and "Left for the IMPLEMENTATION docs"); the Part 1 IMPLEMENTATION doc
 > (§6, §10, §11, §16c, §19); `docs/phases/evidence/phase-4/toy-run.md` (§9's findings) and `cut-rule.md`;
 > `benchmark/arm5/addendum-1.toml`, `addendum-2.toml` and their locks; `planning/07` §10; `planning/05` §2, §3.1,
@@ -362,6 +363,19 @@ minus base, 98.3%, `07` §7.2's two wordings only), the teacher's reference and 
 after this is exploratory and never arm 5 (`05` §2). A short addition to `docs/lora-and-distillation-explained.md`:
 what the number means, in plain words, after it exists, and said so.
 
+**As run, 2026-12-20 (step 8; him at the terminal):** `official --arm fine --dry-run` passed the gate (lock
+`c1446de3...`, stage lock `e55ec4e9...` = `lock-arm5-3.json`, 210 calls). **`eval-v1-fine` 12:29-1:19 PM: 210 sent, 0
+no reply, 0 failed attempts**; all 210 fully on the GPU (3,416,417,894 of 3,416,417,894), a clean tree at `7a59616`,
+digest `2bb9e8d1...`, median 36.5 tokens/s (base 36.4), 0 cut off; parser per call: ok 208, unparseable 2. His commit
+`4ad2838` (421 files), pushed. **`reveal-fine`, once, ~1:36 PM**: every record check passed
+(`evidence/phase-4/record-checks-arm5.md`). **N 959. P2 (fine minus base): +12.0 points, 98.3% interval 1.4 to 21.3:
+distinguishable on this benchmark.** Arm 5 70.7% (678); base 58.7% (563); the teacher 70.7% (678); teacher minus arm 5
+0.0 points (95% -7.3 to 6.7). **Beside the cut-off rates (`07` §7.2):** base 4 cut-off judgments, arm 5 0; the gain is
+not mainly fewer cut-offs. Of the 115: wrong labels 313 to 249 (about 64), unreadable / missing / invalid 79 to 32
+(about 51), cut off 4 to 0; parsed-only accuracy 64.3% to 73.1%. Noted, not argued: "not enough information" recall
+62.4% to 26.3%. The explainer's addition: `docs/lora-and-distillation-explained.md`, written after the number and said
+so.
+
 ## 11. The close
 
 - The dashboard last: no pod, no network volume, $0.000/hr; the balance into the ledger.
@@ -371,12 +385,32 @@ what the number means, in plain words, after it exists, and said so.
   doc's definition of done), and the teacher's score and the rule's outcome are published, worded as `07` §10.7 says.
 - `0.4.0`, the ROADMAP row, START HERE, DoD (§12) checked; the scope doc's Delivers 10 amended per D1.
 
+**As built, 2026-12-20 (step 9):** the dashboard was read last at rental B's end (no pod, no network volume ever
+made, $0.000/hr, $6.44 in the ledger). **The release asset** assembled at `~/nc-arm5/release-arm5-v1/`: the epoch-2
+adapter (`fb65d655...`) and its config, `training.jsonl` and `validation.jsonl` (the SHA-256s `training.md` records),
+Qwen's Apache-2.0 license, a `NOTICE.txt` and `SHA256SUMS`; his `gh release` command creates it (Unsloth's generated
+adapter README is left out). The teacher-beats-base rule held, so nothing moves to v1.1. **`0.4.0`** (`pyproject.toml`,
+`__init__.py`, `uv.lock`); ROADMAP's Phase 4 row; START HERE; DoD below. The scope doc's Delivers 10 was amended for
+D1 on 2026-12-18 (its amendment block).
+
 ## 12. Definition of done
 
 As the scope doc's (1-7), read with: (1) stage 3 committed before `eval-v1-fine`'s first call; (3) the rule applied
 from `eval-v1-teacher.json` before `arm5-teacher-training`'s first reply (commit order shows it); (4) the training
 file's refusals by test and its summary's counts; (5) arm 5's tensor check passed (§9.2); (6) the dashboard and
 ledger inside $8; (7) `make check` and CI green.
+
+**Checked 2026-12-20 (Opus; the close), against the scope doc's items 1-7 (arm 5 scored):**
+
+| # | Met | Evidence |
+|---|---|---|
+| 1 | yes | stages 1-2 hashed before the teacher's first call (`lock-arm5-1.json` before `arm5-timing-p1`, Part 1 §16c; `lock-arm5-2.json` before `eval-v1-teacher`); **stage 3 with the exported model's digest** committed `7bdf8ac`, locked `7a59616`, pushed, CI green (runs 50661108182, 50662665163), before `eval-v1-fine`'s first call (18:29:43 UTC); all 210 records carry `7a59616` |
+| 2 | yes | Part 1: the toy run passed (`evidence/phase-4/toy-run.md`); the rule's conditions recorded as met, arm 5 kept (`cut-rule.md`) |
+| 3 | yes | `eval-v1-teacher` 210/210 (`44b1841`); the rule held in `eval-v1-teacher.json` (`f81212c`) before the sample's first reply (`ea260a5`); the code refuses the sample without it (§5.6 item 6) |
+| 4 | yes, as D4 amended it | no SIGIR patient and only open-weights teacher provenance, by the builder's refusals and its tests (`build_training.py`; `check_calls` refuses a test patient before any request); the file itself is not committed (D4) but rebuilt byte-identical from the committed raw replies, its SHA-256s in `training/training.md`; dropped replies by kind in `training/summary.json` (195 + 15 unparseable, 4 cut off, 3 tokenizer gap) |
+| 5 | yes | trained (rental B, `training/training.md`); exported by Phase 2's path on the base arm's machine, the tensor check passed (`arm5-export.md`); scored once (`reveal-fine`) under `lock.json`, `lock-scoring-2.json` and stages 1-3; **P2 +12.0, 98.3% 1.4 to 21.3, distinguishable**, and the teacher's reference (70.7%) by the frozen assembly (`eval-v1-arm5.json`) |
+| 6 | yes | no pod, no volume, $0.000/hr, read last at rental B's end (11:13 AM); every GPU charge in the ledger, lines 3-4 **$3.56 of $8** |
+| 7 | yes at the close commit's `make check`; CI on it is read after his push | the explainer exists, with its post-reveal section (`docs/lora-and-distillation-explained.md`) |
 
 ## 13. Decisions for him
 
@@ -446,8 +480,8 @@ the pod mid-run (the replies are safe on the laptop; the rental restarts at setu
 | 5 **[done 2026-12-19 ~9:40 AM: 2,798 + 285; the tokenizer gap, deviations entry 9; §7's as-built note]** | The training file (§7) | Opus; him | the summary |
 | 6 **[done 2026-12-20 ~11:12 AM, $0.70: epoch 2 kept; §8's as-built note]** | Rental B (§8) | him; Opus | the training evidence |
 | 7 **[done 2026-12-20 ~12:10 PM: tensor check passed; stage 3 `7bdf8ac`; `lock-arm5-3.json`; §9's as-built note]** | The export, the check, stage 3 (§9.1-§9.4) | Opus; him | stage 3, then its lock, pushed, CI green |
-| 8 | `eval-v1-fine`, the reveal (§9.5, §10) | him; Opus | the run, the results |
-| 9 | The close (§11) | Opus; him | C-close, `0.4.0` |
+| 8 **[done 2026-12-20 ~1:36 PM: `eval-v1-fine` `4ad2838`; P2 +12.0, distinguishable; §10's as-run note]** | `eval-v1-fine`, the reveal (§9.5, §10) | him; Opus | the run, the results |
+| 9 **[done 2026-12-20: §11's as-built note, DoD §12; his close commit and `gh release`]** | The close (§11) | Opus; him | C-close, `0.4.0` |
 
 **Against the calendar:** step 2 is about a session; rental A one evening into the night; B a day's afternoon; steps
 7-8 an evening. **Part 2 could close around 12/22-12/24**, before the 2027-01-04 date the rule was given and well

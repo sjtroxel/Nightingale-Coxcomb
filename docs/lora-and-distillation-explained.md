@@ -100,6 +100,48 @@ parallel requests on a $0.237-an-hour RTX 3090, 766.5 training tokens per second
 From those and the money left, the rule set Part 2's sample: **3,000 training calls and 300 validation calls**,
 written into stage 2 of the addendum and hashed before any test patient is sent.
 
+## What the number turned out to be (written 2026-12-20, after the reveal)
+
+Everything above was written before arm 5 had a score. This section was written after, from
+`benchmark/results/eval-v1-arm5.json`, and says so.
+
+**Training.** One rented RTX 3090, three epochs over the teacher's 2,798 TREC answers in 1 hour 34 minutes. The
+validation loss went 0.289, 0.281, 0.288: down, then back up, the overfitting the fourth check question below asks
+about. The rule written before training kept **epoch 2**. The export on the laptop differed from the base arm's in
+128 tensors, every one a tensor the adapter touches, and in nothing else.
+
+**The score, on the 959 test judgments.** The base 4B was right on 563 (58.7%). **The fine-tuned 4B was right on 678
+(70.7%).** P2, the comparison fixed before any run, is **12.0 points, 98.3% interval 1.4 to 21.3: distinguishable on
+this benchmark.** In plain words: training on the teacher's answers made the small model better at this task, by
+enough that the benchmark can tell; the best estimate is 12 points, and the true gain could be as small as about 1.5
+or as large as about 21.
+
+**The student matched its teacher.** The 27B teacher was also right on 678 (70.7%); the difference is 0.0 points
+(95% interval -7.3 to 6.7). Equal totals do not mean the same judgments were right, only the same number.
+
+**Where the 115 extra right answers came from.** The spec (`07` §7.2) asks whether a gain is better judgment or just
+fewer broken replies, so both are counted:
+
+| | base 4B | fine-tuned 4B |
+|---|---|---|
+| a wrong label | 313 | 249 |
+| unreadable, missing or invalid | 79 | 32 |
+| cut off at the length limit | 4 | 0 |
+
+About 64 of the 115 are fewer wrong labels; about 51 are answers the base model never gave in the required form. On
+only the answers each model gave in readable form, the base 4B was right 64.3% of the time and the fine-tuned 4B
+73.1%. Both kinds of improvement are real; neither is the whole story.
+
+**One behaviour changed sharply.** The fine-tuned model almost stopped answering "not enough information": of the 274
+judgments where the physicians chose it, the base model agreed on 62% and the student on 26%. It learned the
+teacher's habit of picking a definite answer, which follows the prompt's own instruction to treat a fact the note
+does not mention as not true. Whether that is right depends on the reader: for a family reading a trial's rules
+(Phase 5), a story's silence is never reassurance, and this is the measurement that says why that rule matters.
+
+**Where it sits.** Below the three Claude models from Phase 3 (Haiku 74.0%, Sonnet 77.4%, Opus 79.1%), and those
+comparisons are descriptive: no claim of difference was fixed in advance for them. It runs free on a laptop GPU,
+fully in its 6 GB, at the same speed as the base model.
+
 ## A short check
 
 1. The adapter's B matrices start at zero. What does that let the zero-step check expect, and what would it mean if
@@ -110,3 +152,6 @@ written into stage 2 of the addendum and hashed before any test patient is sent.
 3. Why are the held-out calls whole patients' calls, and not a random tenth of all calls?
 4. The training loss falls every epoch; the validation loss falls after epoch 1 and rises after epoch 2. Which epoch
    is kept, and why is that rule written down before training?
+5. *(After the reveal.)* About 51 of arm 5's 115 extra right answers are replies the base model never gave in a
+   readable form. Is a model that answers in the required format more often "better at the task"? What number above
+   answers that without the format question in the way?
