@@ -2,9 +2,33 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-21 ~2:15 AM (PHASE 5 PART A IMPLEMENTATION DOC APPROVED, D1-D8 AS RECOMMENDED)
+## START HERE — where things stand, 2026-12-21 ~4:30 PM (PHASE 5 PART A: STEPS 0-5 DONE; STEP 6 NEXT)
 
-> **12/21 ~4:10 PM (read this first): step 4 DONE. 4b built (Sonnet) and REVIEWED (Opus); this block rides in its
+> **Part A's steps 0-5 were all done on 12/21.** 4b is committed and pushed (`694fe2e`, CI green). **This block rides in
+> the step 5 commit; read that commit's CI first** (`gh run list --limit 1`, look for `success`). Step 5: the snapshot
+> `demo/snapshot/2026-12-21/` (469 / 40 / 108 / 132 studies for all / medullo / nb / osteo, 721 distinct), the selection
+> by rules 1-3 (67 / 20 / 48 / 57 pass), the real-record tests. Every part of `make check` run and green ~4:25 PM:
+> 3,506 pytest, 145 Vitest. v1 spend unchanged, **$8.31 of $30**.
+>
+> **Next: step 6, the splitter's score** (Part A doc §12 with its as-built notes, §18 rows 4 and 6). A fresh Opus
+> session, on the laptop, free. In this order:
+> 1. `demo splitter-known-answer` (reads NIH's 1.17 GB file; check the extract is under 1,024 KB), `demo splitter-draw`;
+>    **his commit**.
+> 2. `demo splitter-score --dev`; improve `splitter.py` **reading dev-half trials only**. Known work: §18 row 4. **His
+>    commit** of `splitter.py`.
+> 3. `demo splitter-lock`, then `demo select` (rule 4 comes on); **his commit, both together** (the lock alone is red).
+> 4. `demo splitter-score --test`, **once**; **his commit**. Every disagreement read and named (§12.3).
+>
+> **Done means:** `score-test-v1.json` committed, `demo-check` green, the score beside its 98% line. Then step 7 (the
+> sample, the split files, each one read).
+>
+> **Open, his, none blocking step 6:** the README's status line (stops at Phase 2; his words); `SELECTION_WORDS` in
+> `demo/sample.py` (Claude's placeholder, his to rewrite in Phase 6). **Calendar:** Part A was estimated to land
+> 12/24-12/26; the 1/17 target is re-read at Part A's close (D8).
+
+## 2026-12-21, earlier in the day — Part A steps 0 to 4b (the START HERE block as it stood, newest first)
+
+> **12/21 ~4:10 PM: step 4 DONE. 4b built (Sonnet) and REVIEWED (Opus); this block rides in its
 > commit, read that commit's CI first.** One defect fixed: a rule that only mentions the other list ("Absence of any
 > exclusion criteria") moved every rule after it to the wrong list, unlogged; unreadable list openers now leave their
 > rules unplaced (set aside by rule 4). One error in Opus's prompt fixed: headings now count in the splitter's score, as
