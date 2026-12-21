@@ -135,6 +135,11 @@ STDLIB_ONLY = (
     "demo/hard_rules.py",
     "demo/selection.py",
     "demo/settings.py",
+    # Added 2026-12-21 (step 4b): the splitter, its known answer and score, and the sample.
+    "demo/known_answer.py",
+    "demo/sample.py",
+    "demo/splitter.py",
+    "demo/splitter_score.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py", "testset/notes.py", "testset/criteria.py"}

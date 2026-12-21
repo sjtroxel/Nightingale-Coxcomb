@@ -4,7 +4,17 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 
 ## START HERE — where things stand, 2026-12-21 ~2:15 AM (PHASE 5 PART A IMPLEMENTATION DOC APPROVED, D1-D8 AS RECOMMENDED)
 
-> **12/21 ~3:20 PM, the session's end (read this first): Part A steps 0-3 DONE, step 4a DONE.** Commits: `6fe4d58`
+> **12/21 ~4:10 PM (read this first): step 4 DONE. 4b built (Sonnet) and REVIEWED (Opus); this block rides in its
+> commit, read that commit's CI first.** One defect fixed: a rule that only mentions the other list ("Absence of any
+> exclusion criteria") moved every rule after it to the wrong list, unlogged; unreadable list openers now leave their
+> rules unplaced (set aside by rule 4). One error in Opus's prompt fixed: headings now count in the splitter's score, as
+> §12.2 says. The lock also names the scoring code, the known answer and the draw. `make check` 3,484, web 145. Part A
+> doc §11.4, §12.3, §18 row 4. **Next: step 5, the snapshot** (`demo snapshot`, Opus runs it with his OK), **away from
+> ClinicalTrials.gov's weekday refresh (about 8 AM Central)**; then `demo select`, the real-record fixtures (§9.2),
+> selection sizes under 1,024 KB, his commits. Then step 6 in §18 row 4's order (the known answer and the draw are
+> committed **before** the lock; the test half once, last). v1 spend unchanged, $8.31 of $30.
+
+> **12/21 ~3:20 PM, the session's end: Part A steps 0-3 DONE, step 4a DONE.** Commits: `6fe4d58`
 > (steps 0-1, terms, D9), `a987a88` (steps 2-3), `1611617` (4a), all pushed; **the four stories FROZEN** (~3:15 PM,
 > `story-v1.json`; his commit of the freezes pending, below). **Next, in order:** (1) **4b**: a fresh Sonnet chat, "Read
 > `scratch/p5-s4b-splitter-score-sample-prompt.md` and do exactly what it says ...", report to

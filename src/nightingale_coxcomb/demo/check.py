@@ -1,19 +1,30 @@
 """``demo check`` and ``demo story-check``: what can be recomputed from the committed files (§4.3).
 
 ``demo check`` is inside ``make check`` and CI, which have neither Punkt nor NIH's file. It verifies the
-snapshot, rebuilds the selection and compares it byte for byte, and checks each story against its frozen
-record. ``story-check`` needs Punkt and is run locally.
+snapshot; rebuilds the selection (with rule 4 under a matching splitter lock), the sample, the split files,
+the splitter's scores and the summary, and compares each byte for byte; and checks each story against its
+frozen record. A derived file that has not been written yet is said so, and passes. ``story-check`` needs
+Punkt and is run locally.
 
 Each check is one line, ``(ok, text)``; a failed one does not stop the others.
 """
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from nightingale_coxcomb.demo import DemoError, ctgov, selection, stories
+from nightingale_coxcomb.demo import (
+    DemoError,
+    ctgov,
+    known_answer,
+    sample,
+    selection,
+    splitter_score,
+    stories,
+)
 from nightingale_coxcomb.demo.settings import Settings, load_settings
 
 
@@ -48,7 +59,9 @@ def _snapshots(demo_dir: Path) -> tuple[list[Line], ctgov.Snapshot | None]:
     return lines, newest
 
 
-def _selection(demo_dir: Path, settings: Settings, snapshot: ctgov.Snapshot | None) -> list[Line]:
+def _selection(
+    demo_dir: Path, settings: Settings, snapshot: ctgov.Snapshot | None, locked: bool
+) -> list[Line]:
     folder = demo_dir / "selection"
     present = sorted(path.name for path in folder.iterdir()) if folder.is_dir() else []
     if snapshot is None:
@@ -58,7 +71,7 @@ def _selection(demo_dir: Path, settings: Settings, snapshot: ctgov.Snapshot | No
             ]
         return [Line(True, "selection: nothing to rebuild")]
     try:
-        built = selection.build(settings, snapshot)
+        built = selection.build(settings, snapshot, locked=locked)
     except DemoError as error:
         return [Line(False, f"selection: {error}")]
     wanted = {f"{story_id}.json": body for story_id, (body, _) in built.items()}
@@ -111,7 +124,126 @@ def _unknown_folders(demo_dir: Path, settings: Settings) -> list[Line]:
     ]
 
 
-def run(demo_dir: Path, load: Callable[[Path], Settings] = load_settings) -> list[Line]:
+def _same(path: Path, name: str, wanted: bytes) -> Line:
+    if not path.exists():
+        return Line(False, f"{name}: missing")
+    if path.read_bytes() != wanted:
+        return Line(False, f"{name}: differs from the rebuild")
+    return Line(True, f"{name}: equals the rebuild")
+
+
+def _folder(demo_dir: Path, name: str, wanted: dict[str, bytes]) -> list[Line]:
+    """A derived folder against its rebuild: nothing differs, is missing or is extra."""
+    folder = demo_dir / name
+    present = sorted(path.name for path in folder.iterdir())
+    lines = [
+        Line(False, f"{name}/{extra}: not in the rebuild")
+        for extra in present
+        if extra not in wanted
+    ]
+    return lines + [_same(folder / file, f"{name}/{file}", body) for file, body in wanted.items()]
+
+
+def _lock(demo_dir: Path, splitter_file: Path) -> tuple[list[Line], bool]:
+    try:
+        state = splitter_score.lock_state(demo_dir, splitter_file)
+    except DemoError as error:
+        return [Line(False, f"splitter lock: {error}")], False
+    if state == "none":
+        return [Line(True, "splitter lock: none yet, rule 4 is not applied")], False
+    if state == "differs":
+        return [Line(False, "splitter lock: it does not name splitter.py as it is now")], False
+    return [Line(True, "splitter lock: names splitter.py as it is")], True
+
+
+def _scores(demo_dir: Path, settings: Settings, splitter_file: Path) -> list[Line]:
+    folder = demo_dir / "splitter"
+    if not folder.is_dir():
+        return [Line(True, "splitter: no known answer yet")]
+    lines = []
+    for path in sorted(folder.iterdir()):
+        name = path.name
+        if not re.fullmatch(
+            r"known-answer\.json|draw\.json|score-dev\.json|(lock|score-test)-v[0-9]+\.json", name
+        ):
+            lines.append(Line(False, f"splitter/{name}: not a splitter file"))
+    try:
+        if known_answer.path(demo_dir).exists():
+            answer = known_answer.load(demo_dir)
+            lines.append(Line(True, f"known answer: {len(answer.paragraphs)} studies read"))
+        else:
+            answer = None
+            lines.append(Line(True, "splitter: no known answer yet"))
+        if splitter_score.draw_path(demo_dir).exists():
+            if answer is None:
+                raise splitter_score.ScoreError("draw.json exists without a known answer")
+            drawn = splitter_score.load_draw(demo_dir, settings, answer)
+            lines.append(Line(True, f"draw: {len(drawn['dev'])} dev, {len(drawn['test'])} test"))
+        else:
+            lines.append(Line(True, "draw: not drawn yet"))
+        for half in (splitter_score.DEV, splitter_score.TEST):
+            path = splitter_score.score_path(demo_dir, half)
+            if not path.exists():
+                lines.append(Line(True, f"{path.name}: not scored yet"))
+                continue
+            if (
+                half == splitter_score.TEST
+                and splitter_score.lock_state(demo_dir, splitter_file) != "matches"
+            ):
+                lines.append(Line(False, f"{path.name}: exists without a matching lock"))
+                continue
+            wanted = splitter_score.score_bytes(demo_dir, settings, half, splitter_file)
+            lines.append(_same(path, f"splitter/{path.name}", wanted))
+    except DemoError as error:
+        lines.append(Line(False, f"splitter: {error}"))
+    return lines
+
+
+def _derived(
+    demo_dir: Path,
+    settings: Settings,
+    snapshot: ctgov.Snapshot | None,
+    locked: bool,
+    splitter_file: Path,
+) -> list[Line]:
+    """The sample, the split files and the summary, each only once it has been written."""
+    sample_written = (demo_dir / "sample").is_dir()
+    split_written = (demo_dir / "split").is_dir()
+    summary_path = demo_dir / "summary.json"
+    if not (sample_written or split_written or summary_path.exists()):
+        return [Line(True, "sample, split files and summary: not written yet")]
+    if snapshot is None or not locked or not sample_written:
+        return [Line(False, "sample: a derived file exists without its snapshot, lock or sample")]
+    try:
+        selections = {
+            story_id: body
+            for story_id, (body, _) in selection.build(settings, snapshot, locked=True).items()
+        }
+        samples = sample.build(settings, selections)
+        lines = _folder(demo_dir, "sample", {f"{key}.json": body for key, body in samples.items()})
+        sha256 = splitter_score.sha256_of(splitter_file)
+        if split_written:
+            splits = sample.split_files(samples, snapshot, sha256)
+            lines += _folder(
+                demo_dir, "split", {f"{key}.json": body for key, body in splits.items()}
+            )
+        else:
+            lines.append(Line(True, "split files: not written yet"))
+        if summary_path.exists():
+            wanted = sample.summary(settings, snapshot, selections, samples, demo_dir, sha256)
+            lines.append(_same(summary_path, "summary.json", wanted))
+        else:
+            lines.append(Line(True, "summary.json: not written yet"))
+    except DemoError as error:
+        return [Line(False, f"sample: {error}")]
+    return lines
+
+
+def run(
+    demo_dir: Path,
+    load: Callable[[Path], Settings] = load_settings,
+    splitter_file: Path = splitter_score.SPLITTER_FILE,
+) -> list[Line]:
     try:
         settings = load(demo_dir / "settings.toml")
     except DemoError as error:
@@ -119,7 +251,11 @@ def run(demo_dir: Path, load: Callable[[Path], Settings] = load_settings) -> lis
     lines = [Line(True, f"settings: {len(settings.stories)} stories")]
     found, snapshot = _snapshots(demo_dir)
     lines += found
-    lines += _selection(demo_dir, settings, snapshot)
+    locked_lines, locked = _lock(demo_dir, splitter_file)
+    lines += locked_lines
+    lines += _selection(demo_dir, settings, snapshot, locked)
+    lines += _scores(demo_dir, settings, splitter_file)
+    lines += _derived(demo_dir, settings, snapshot, locked, splitter_file)
     for story in settings.stories:
         lines += _story(demo_dir, story.id)
     lines += _unknown_folders(demo_dir, settings)

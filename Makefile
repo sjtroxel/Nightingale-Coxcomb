@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check story-check web-check deploy-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check story-check known-answer-check web-check deploy-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -129,6 +129,10 @@ demo-check: ## The demo's snapshot, selection and frozen stories agree (inside c
 # Not in `check`: CI has no Punkt.
 story-check: ## Punkt, run again, cuts each frozen story as its record has it (local only; not in check)
 	@$(PY).demo story-check
+
+# Not in `check`: CI does not fetch NIH's trial file (1.17 GB).
+known-answer-check: ## The splitter's known answer equals a fresh extract from NIH's file (local only; not in check)
+	@$(PY).demo splitter-known-answer --check
 
 # Last in `check` on purpose: every Python-side check reports before it, so while a placeholder of his is still in
 # web/src/copy.json (the Vitest test "his words are written" fails by design) the run stops at its last step.

@@ -28,23 +28,24 @@ class Counts:
 
 
 def _story_file(
-    settings: Settings, snapshot: ctgov.Snapshot, story_id: str
+    settings: Settings, snapshot: ctgov.Snapshot, story_id: str, locked: bool
 ) -> tuple[bytes, Counts]:
     story = settings.story(story_id)
+    rules = hard_rules.RULES_WITH_SPLITTER if locked else hard_rules.RULES
     judged = sorted(
-        (hard_rules.judge(study, story, settings) for study in snapshot.studies[story_id]),
+        (hard_rules.judge(study, story, settings, rules) for study in snapshot.studies[story_id]),
         key=lambda item: item.nct_id,
     )
     passed = sum(item.passed for item in judged)
     by_rule = {
         str(number): sum(any(rule == number for rule, _ in item.reasons) for item in judged)
-        for number, _ in hard_rules.RULES
+        for number, _ in rules
     }
     record: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "story_id": story_id,
         "snapshot_date": snapshot.date,
-        "rules_applied": [number for number, _ in hard_rules.RULES],
+        "rules_applied": [number for number, _ in rules],
         "counts": {
             "fetched": len(judged),
             "passed": passed,
@@ -65,8 +66,10 @@ def _story_file(
     return to_json_bytes(record), Counts(len(judged), passed)
 
 
-def build(settings: Settings, snapshot: ctgov.Snapshot) -> dict[str, tuple[bytes, Counts]]:
-    """Each story's file, by id, from the snapshot as verified."""
+def build(
+    settings: Settings, snapshot: ctgov.Snapshot, *, locked: bool = False
+) -> dict[str, tuple[bytes, Counts]]:
+    """Each story's file, by id, from the snapshot as verified. ``locked``: apply rule 4 too."""
     ids = [story.id for story in settings.stories]
     if sorted(snapshot.studies) != ids:
         raise SelectionError(
@@ -79,15 +82,17 @@ def build(settings: Settings, snapshot: ctgov.Snapshot) -> dict[str, tuple[bytes
                 f"story {story.id}: the snapshot's request is not the one the settings' "
                 f"`query_cond` makes"
             )
-    return {story_id: _story_file(settings, snapshot, story_id) for story_id in ids}
+    return {story_id: _story_file(settings, snapshot, story_id, locked) for story_id in ids}
 
 
-def write(settings: Settings, demo_dir: Path = DEMO_DIR) -> dict[str, Counts]:
+def write(
+    settings: Settings, demo_dir: Path = DEMO_DIR, *, locked: bool = False
+) -> dict[str, Counts]:
     """Build from the latest complete snapshot and write ``selection/<id>.json``."""
     folder = ctgov.latest_snapshot(demo_dir / "snapshot")
     if folder is None:
         raise SelectionError(f"there is no complete snapshot under {demo_dir / 'snapshot'}")
-    built = build(settings, ctgov.load_snapshot(folder))
+    built = build(settings, ctgov.load_snapshot(folder), locked=locked)
     target = demo_dir / "selection"
     target.mkdir(parents=True, exist_ok=True)
     for story_id, (body, _) in built.items():

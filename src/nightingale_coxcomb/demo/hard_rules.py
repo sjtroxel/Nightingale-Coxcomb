@@ -16,7 +16,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
-from nightingale_coxcomb.demo import DemoError
+from nightingale_coxcomb.demo import DemoError, splitter
 from nightingale_coxcomb.demo.ctgov import nct_id_of
 from nightingale_coxcomb.demo.settings import Settings, Story
 
@@ -25,6 +25,10 @@ _SITE_FIELDS = ("facility", "city", "state", "status")  # never a contact field
 
 NOT_INDEXED = "not indexed by condition"
 NO_US_SITE = "no US site is recruiting"
+NOT_PLACEABLE = (
+    "its rules aren't separated into the trial's own inclusion and exclusion lists, "
+    "so this site can't read it rule by rule"
+)
 
 
 class RuleError(DemoError):
@@ -171,13 +175,31 @@ def us_site_rule(study: dict[str, Any], story: Story, settings: Settings) -> str
     return NO_US_SITE
 
 
+# --- rule 4: the rules can be placed (D5) ------------------------------------
+
+
+def placeable_rule(study: dict[str, Any], story: Story, settings: Settings) -> str | None:
+    """The splitter places every rule on the inclusion or the exclusion list, and finds at least one."""
+    nct_id = nct_id_of(study, "placeable rule")
+    module = _table(_protocol(study, nct_id), "eligibilityModule", nct_id, "eligibilityModule")
+    name = "eligibilityModule.eligibilityCriteria"
+    block = _text(module, "eligibilityCriteria", nct_id, name)
+    if block is None:
+        return NOT_PLACEABLE
+    found = splitter.split(block)
+    if not splitter.placeable(found) or not any(unit.kind == splitter.RULE for unit in found.units):
+        return NOT_PLACEABLE
+    return None
+
+
 # --- all of them -------------------------------------------------------------
 
 Rule = Callable[[dict[str, Any], Story, Settings], str | None]
 
-# Rule 4 (the rules can be placed, D5) is step 4b's: it is added here, after rule 3, when the splitter is
-# locked. ``selection.py`` writes ``rules_applied`` from this tuple.
+# Rule 4 applies only under a splitter lock that matches (``selection.py`` chooses the tuple and writes
+# ``rules_applied`` from it). It is last, so its count shows apart from the other three.
 RULES: tuple[tuple[int, Rule], ...] = ((1, age_rule), (2, condition_rule), (3, us_site_rule))
+RULES_WITH_SPLITTER: tuple[tuple[int, Rule], ...] = (*RULES, (4, placeable_rule))
 
 
 @dataclass(frozen=True)
@@ -192,7 +214,12 @@ class Judged:
         return not self.reasons
 
 
-def judge(study: dict[str, Any], story: Story, settings: Settings) -> Judged:
+def judge(
+    study: dict[str, Any],
+    story: Story,
+    settings: Settings,
+    rules: tuple[tuple[int, Rule], ...] = RULES,
+) -> Judged:
     nct_id = nct_id_of(study, "selection")
     identification = _table(
         _protocol(study, nct_id), "identificationModule", nct_id, "identificationModule"
@@ -202,7 +229,7 @@ def judge(study: dict[str, Any], story: Story, settings: Settings) -> Judged:
         raise _malformed(nct_id, "identificationModule.briefTitle", "present")
     reasons = tuple(
         (number, words)
-        for number, rule in RULES
+        for number, rule in rules
         if (words := rule(study, story, settings)) is not None
     )
     return Judged(nct_id, title, reasons, tuple(us_sites(study)))

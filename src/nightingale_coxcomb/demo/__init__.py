@@ -9,6 +9,7 @@ Messages name the study or story and the field, never a trial's or a story's tex
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -24,3 +25,8 @@ class DemoError(Exception):
 def to_json_bytes(value: Any) -> bytes:
     """The one way this package writes JSON: stable bytes for the same value."""
     return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def draw_value(*parts: object) -> str:
+    """The seeded draw: SHA-256 of the parts joined by ``:``. Not ``random``, whose output is not promised."""
+    return hashlib.sha256(":".join(str(part) for part in parts).encode("utf-8")).hexdigest()
