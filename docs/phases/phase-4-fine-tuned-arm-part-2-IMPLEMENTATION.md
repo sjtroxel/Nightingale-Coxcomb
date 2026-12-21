@@ -410,7 +410,7 @@ ledger inside $8; (7) `make check` and CI green.
 | 4 | yes, as D4 amended it | no SIGIR patient and only open-weights teacher provenance, by the builder's refusals and its tests (`build_training.py`; `check_calls` refuses a test patient before any request); the file itself is not committed (D4) but rebuilt byte-identical from the committed raw replies, its SHA-256s in `training/training.md`; dropped replies by kind in `training/summary.json` (195 + 15 unparseable, 4 cut off, 3 tokenizer gap) |
 | 5 | yes | trained (rental B, `training/training.md`); exported by Phase 2's path on the base arm's machine, the tensor check passed (`arm5-export.md`); scored once (`reveal-fine`) under `lock.json`, `lock-scoring-2.json` and stages 1-3; **P2 +12.0, 98.3% 1.4 to 21.3, distinguishable**, and the teacher's reference (70.7%) by the frozen assembly (`eval-v1-arm5.json`) |
 | 6 | yes | no pod, no volume, $0.000/hr, read last at rental B's end (11:13 AM); every GPU charge in the ledger, lines 3-4 **$3.56 of $8** |
-| 7 | yes at the close commit's `make check`; CI on it is read after his push | the explainer exists, with its post-reveal section (`docs/lora-and-distillation-explained.md`) |
+| 7 | yes at the close commit's `make check`; **his close commit `1c6a63e` (2026-12-20 1:51 PM), pushed; CI on it to be read** (recorded 2026-12-21) | the explainer exists, with its post-reveal section (`docs/lora-and-distillation-explained.md`) |
 
 ## 13. Decisions for him
 
@@ -481,7 +481,7 @@ the pod mid-run (the replies are safe on the laptop; the rental restarts at setu
 | 6 **[done 2026-12-20 ~11:12 AM, $0.70: epoch 2 kept; §8's as-built note]** | Rental B (§8) | him; Opus | the training evidence |
 | 7 **[done 2026-12-20 ~12:10 PM: tensor check passed; stage 3 `7bdf8ac`; `lock-arm5-3.json`; §9's as-built note]** | The export, the check, stage 3 (§9.1-§9.4) | Opus; him | stage 3, then its lock, pushed, CI green |
 | 8 **[done 2026-12-20 ~1:36 PM: `eval-v1-fine` `4ad2838`; P2 +12.0, distinguishable; §10's as-run note]** | `eval-v1-fine`, the reveal (§9.5, §10) | him; Opus | the run, the results |
-| 9 **[done 2026-12-20: §11's as-built note, DoD §12; his close commit and `gh release`]** | The close (§11) | Opus; him | C-close, `0.4.0` |
+| 9 **[done 2026-12-20: §11's as-built note, DoD §12; his close commit `1c6a63e`, pushed; the `arm5-v1` tag is on it at origin (2026-12-21: his `gh release create`, which made the tag; the release page not read by Claude)]** | The close (§11) | Opus; him | C-close, `0.4.0` |
 
 **Against the calendar:** step 2 is about a session; rental A one evening into the night; B a day's afternoon; steps
 7-8 an evening. **Part 2 could close around 12/22-12/24**, before the 2027-01-04 date the rule was given and well

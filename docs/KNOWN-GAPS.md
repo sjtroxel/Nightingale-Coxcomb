@@ -2,7 +2,29 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-20 ~2:15 PM (PHASE 4 CLOSED: ARM 5 +12.0 POINTS, DISTINGUISHABLE)
+## START HERE — where things stand, 2026-12-21 ~2:15 AM (PHASE 5 PART A IMPLEMENTATION DOC APPROVED, D1-D8 AS RECOMMENDED)
+
+> **12/21 ~2:12 AM: Part A's doc APPROVED (his), D1-D8 all (a).** **Next, in a fresh session: step 0's rest** (the
+> amendment block on `phase-5-demo.md` and the planning patches listed at the end of the doc's §3), **then step 1:
+> ClinicalTrials.gov's terms in his browser**, before any trial text is committed. The rest of this block is as drafted.
+
+> **12/21: Phase 4's close is committed and pushed** (his `1c6a63e`, 12/20 1:51 PM, local equal to origin); **the
+> `arm5-v1` tag is on it at origin**, so his `gh release create` ran (the release page not read by Claude: `gh` was
+> denied in-session). **CI on `1c6a63e` to be read by him** (`gh run list --limit 1`, look for `success`). Recorded in
+> the Part 2 doc (§12 row 7, §15 step 9) and ROADMAP's Phase 4 row.
+> **Phase 5 Part A's IMPLEMENTATION doc is DRAFTED**, nothing run: `docs/phases/phase-5-demo-part-a-IMPLEMENTATION.md`
+> (Part A only, as the scope doc's decision 2 has it; Part B's doc is written from what Part A measures). **None of
+> Part A had begun** (the calendar had it from week 1). Live checks that night (its §2), all in scratch, nothing
+> committed: the API (2.0.5, data 12/18); **the criteria are nested markdown**; **147 of today's recruiting records
+> still hold NIH's split text word for word**, a real known answer for the splitter (D1); the terms page is a script
+> shell, so **his browser** (step 1); **Sonnet's measured "not enough information" recall 43.8%, and the evidence rule
+> catches 44 of its 105 unsupported reassuring labels** (carried to Part B, §21); the local-model demo bar settled by
+> rule (-18.8 vs -3: nothing built). **The scope doc is reviewed in §3**: 11 findings, amendments applied at step 0 on
+> his approval. **Next (as drafted): his read and D1-D8 (§19)**; then step 1, the terms in his browser (about 10 minutes), before
+> any trial text is committed. Calendar (§16): 1/17 holds at the faster half of every range; D8 puts Phase 6 Part B
+> into Phase 5's waits. Ledger unchanged: v1 **$8.31 of $30**.
+
+## 2026-12-20 ~2:15 PM — Phase 4 closed: arm 5 +12.0 points, distinguishable (the START HERE block as it stood)
 
 > **12/20: Phase 4 closed, the close uncommitted** (his call: one close commit after the write-up). Step 7's lock
 > `7a59616` pushed, CI green. **`eval-v1-fine`** 12:29-1:19 PM, 210/210, all fully on the GPU, his commit `4ad2838`,
