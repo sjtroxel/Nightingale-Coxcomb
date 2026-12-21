@@ -14,6 +14,39 @@
 > in the trial's own order (Phase 6 decision 2); and the records and the snapshot's published figures carry **a schema
 > version** the site checks at build time (Phase 6 Delivers 2).
 >
+> **Amended 2026-12-21, at Part A's IMPLEMENTATION doc (his D1-D8, all as recommended; that doc's §3 has the
+> reasons and the measurements):**
+> 1. **The calendar (D8).** Part A did not run in the benchmark's waits; none are left. Every Phase 5 day is on the path
+>    to v1.0. Phase 6 Part B's IMPLEMENTATION doc and build go into Phase 5's waits, and the 1/17 target is re-read at
+>    Part A's close with the measured days.
+> 2. **Finding 5 and Delivers 7, the splitter's known answer (D1).** Not NIH's text rejoined: **today's records that
+>    still hold NIH's split text word for word** (147 measured 2026-12-21), halved by a recorded seed, the splitter
+>    developed on one half and **scored once on the other**. They are in the markdown form the stories' trials are in;
+>    NIH's assignment of each paragraph to inclusion or exclusion is the known answer.
+> 3. **Delivers 5, the condition rule (D2):** NLM's index decides. The study's condition MeSH terms, or their ancestors,
+>    name the story's cancer; a study with no index is set aside with that reason.
+> 4. **Delivers 7, what one rule is (D3):** each innermost bullet is a rule, carrying the line(s) above it as a lead-in,
+>    shown together in the trial's words.
+> 5. **Delivers 7, headings (D4):** quoted as written ("Listed under: ..."), never interpreted by code as a group.
+> 6. **Delivers 5, a fourth hard rule (D5):** a trial whose rules the locked splitter cannot place in inclusion or
+>    exclusion is set aside before the sample, with that reason shown. The sample is drawn after the splitter is locked.
+> 7. **Delivers 3, no consent sentence (D6):** the stories carry none of NIH's appended consent sentence; consent rules
+>    read "the story doesn't say".
+> 8. **Delivers 2, four stories (D7):** no fifth; the line is closed (the 12/17 re-plan already kept four, his). The
+>    fifth story under Prerequisites and "Left for the IMPLEMENTATION docs" is struck by this line.
+> 9. **Delivers 16 is closed by its own rule:** the local model's paired difference is -18.8 points against a -3 bar.
+>    Nothing is built.
+> 10. **Part B starts from a measurement** (no decision): on adult notes, the evidence rule catches 44 of Sonnet's 105
+>     unsupported reassuring labels, not all; his read is the backstop, so Part B's review sheet puts the cited
+>     sentences beside each explanation.
+> 11. **Small things not said here:** the demo lives in `demo/` (the root's sixteenth entry); the stories' ages are fixed
+>     in a committed file before the snapshot; CI checks the committed outputs (it has no Punkt and no NIH file).
+>
+> Patches the same day: `planning/06` §6.1 and §7; `planning/02` §2.6 steps 2 and 4; `planning/04` §3.3; and an
+> amendment to the Phase 6 scope doc. **`planning/07` §12 is not patched:** it is hashed by `benchmark/lock.json`
+> and never edited again (`benchmark/deviations-eval-v1.md`), and its splitter line, "its score against NIH's split
+> trials (`04` §3.3)", stays true under D1.
+>
 > **The seventh scope doc of the series.** Phases 6 and 7 follow, then the calendar check. This phase's IMPLEMENTATION
 > docs are written and approved immediately before each part is built.
 

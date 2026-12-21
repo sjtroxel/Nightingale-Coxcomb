@@ -4,6 +4,21 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 
 ## START HERE — where things stand, 2026-12-21 ~2:15 AM (PHASE 5 PART A IMPLEMENTATION DOC APPROVED, D1-D8 AS RECOMMENDED)
 
+> **12/21 ~9:30 AM: step 1 DONE too** (the link form checked by him: 108 / 40 / 132 / 469 recruiting, equal to the
+> API's; no official rate limit found on a further search, third-party ~50/min recorded as unverified). **Next: his
+> step 0-1 commit, then step 2, the four fact sheets.** **D9 DECIDED ~9:41 AM (his): (a)**: the linking page asks
+> sites "please do not make static copies of studies"; the Terms allow distribution on conditions; the demo keeps its
+> dated snapshot and meets the page's reason on every page (IMPLEMENTATION doc §19; Phase 6 scope doc amended).
+> **12/21 ~9:15 AM: step 0 DONE, step 1 nearly done, nothing committed.** Step 0: the amendment block on
+> `phase-5-demo.md`; patches to `planning/06` §6.1 and §7, `planning/02` §2.6, `planning/04` §3.3; the Phase 6 scope
+> doc's amendment. **`planning/07` is NOT patched** (the doc's §3 listed it): it is hashed by `benchmark/lock.json`, so
+> an edit would fail `lock-check`; its splitter line stays true under D1. Step 1: he read the terms (1/31/2023), the API
+> pages and the disclaimer in his browser; quoted in `docs/DATA-LICENSES.md` with what each condition means here
+> (redistribution allowed on conditions; **"keep the data current" is not literally met by a snapshot**, answered by
+> the date, the live link and the line that the live record governs; **every modification must be described**, a
+> Phase 6-7 deliverable); no rate limit stated anywhere. Guard test added. **Left in step 1:** the full-search link
+> form, confirmed by his clicks with the four counts (done, above). `make check` green. Then his small first commit.
+
 > **12/21 ~2:12 AM: Part A's doc APPROVED (his), D1-D8 all (a).** **Next, in a fresh session: step 0's rest** (the
 > amendment block on `phase-5-demo.md` and the planning patches listed at the end of the doc's §3), **then step 1:
 > ClinicalTrials.gov's terms in his browser**, before any trial text is committed. The rest of this block is as drafted.

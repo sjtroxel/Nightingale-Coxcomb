@@ -1,7 +1,9 @@
 # Phase 5 — The Demo, Part A (the terms, the stories, the snapshot, the hard rules, the sample, the splitter): IMPLEMENTATION
 
 > **Drafted 2026-12-21 ~1:50-2:05 AM (Opus). APPROVED 2026-12-21 ~2:12 AM (his), D1-D8 all as recommended (§19);
-> the amendments of §3 are applied at step 0.** *As drafted:* nothing in it had run. Written
+> the amendments of §3 are applied at step 0.** **Step 0 [done 2026-12-21 ~9:30 AM]:** the amendment block on the
+> scope doc and the planning patches, except `planning/07` §12, which is hashed and is not edited (§3's last
+> paragraph). *As drafted:* nothing in it had run. Written
 > immediately after Phase 4 closed, from the approved scope doc `phase-5-demo.md` (its findings 1-7, Delivers 1-7 and
 > 17, decisions 1-5, its amendment block and "Left for the IMPLEMENTATION docs"); `planning/06` (all of it);
 > `planning/02` §2.6 and §5; `planning/05` §3.1, §4.4, §5, §5.1 and §5.3; `planning/07` §12; `planning/04` §3.1-§3.9;
@@ -131,8 +133,15 @@ doc (and the planning patches named), on his approval:
 
 **Planning patches on approval** (dated, each noted in its status line): `planning/06` §7 (D4's card example) and
 §6.1 (four stories, D7); `planning/02` §2.6 steps 2 and 4 (D2's condition rule, D5's fourth rule, D3's lead-ins);
-`planning/04` §3.3 (D1's known answer); `planning/07` §12's splitter line (the held-out half). The Phase 6 scope doc
+`planning/04` §3.3 (D1's known answer); ~~`planning/07` §12's splitter line (the held-out half)~~. The Phase 6 scope doc
 gets an amendment line (D4, and D5's set-aside reason on the story page).
+
+*Corrected at step 0, 2026-12-21:* **`planning/07` is not patched.** It is one of the files `benchmark/lock.json`
+hashes, so any edit fails `make lock-check` and closes the official gate; `benchmark/deviations-eval-v1.md` records
+that `07` "is never edited again". Its splitter line, "its score against NIH's split trials (`04` §3.3)", stays true
+under D1, and the held-out half is recorded in `04` §3.3, which it points to. **[done 2026-12-21]:** the scope doc's
+amendment block; `planning/06` §6.1 and §7; `planning/02` §2.6 steps 2 and 4; `planning/04` §3.3; the Phase 6 scope
+doc's amendment; each with its status line.
 
 ## 4. Where things live
 
@@ -284,6 +293,13 @@ in place; a rebuild (Part B's second Sonnet build, if a snapshot change needs on
 status, its URL form checked by him in the browser at step 1, and recorded with the count it showed. The page says
 "8 of the N recruiting studies that passed these checks", where N is this snapshot's count, and the link shows today's
 list, which the page says may differ.
+
+**[done 2026-12-21 ~9:28 AM, step 1]** The form, checked by him in his browser:
+`https://clinicaltrials.gov/search?cond=<term>&aggFilters=status:rec` (the term URL-encoded, e.g.
+`cond=acute%20lymphoblastic%20leukemia`). Each page read "Viewing 1-10 out of N studies for: <term> | Recruiting
+studies", and **N matched the API's `countTotal` of the night before exactly: neuroblastoma 108, medulloblastoma 40,
+osteosarcoma 132, acute lymphoblastic leukemia 469**, so the site's search and the snapshot's query are the same query.
+The snapshot's own counts are the ones the page shows; these are recorded only as the check.
 
 ## 9. The hard rules (step 4 code, step 5 run)
 
@@ -471,8 +487,8 @@ items 2-4 (three stories; one Sonnet build; the probe is already run, so 4 is mo
 
 | Step | What | Who | Commit |
 |---|---|---|---|
-| 0 **[part done 2026-12-21 ~2:12 AM: D1-D8 his, all (a); the amendments next]** | He reads this doc and takes D1-D8; the amendment block on the scope doc and the planning patches (§3) | him; Opus | with step 4 |
-| 1 | **The terms** in his browser (§5), and the full-search link form; `DATA-LICENSES.md`; the guard test | him (about 10 minutes); Opus records | his, small, **first** |
+| 0 **[done 2026-12-21: D1-D8 his ~2:12 AM, all (a); the amendments and patches ~9:30 AM, `07` excepted (§3)]** | He reads this doc and takes D1-D8; the amendment block on the scope doc and the planning patches (§3) | him; Opus | with step 4 |
+| 1 **[done 2026-12-21 ~9:30 AM: terms, API pages and disclaimer read by him and recorded in `DATA-LICENSES.md`; redistribution allowed on conditions; no official rate found (searched; third-party reports ~50/min, unverified); guard test `tests/test_demo_terms_guard.py`; the full-search link form checked by him, four counts equal to the API's (§8.2)]** | **The terms** in his browser (§5), and the full-search link form; `DATA-LICENSES.md`; the guard test | him (about 10 minutes); Opus records | his, small, **first** |
 | 2 | The four fact sheets (§6); the fresh-session source check | Opus drafts; fresh Opus checks; he reads | with step 3 |
 | 3 | The four stories: drafts, **his line-by-line edit**, the checks, the freeze (§7) | Opus drafts; him; Opus freezes | his, per story or together |
 | 4 | The code: settings, fetch, hard rules, splitter, scoring, sample, freeze, `demo-check`, the tests, on fakes and on the scratch fetch | **Sonnet from a `scratch/` prompt; Opus reviews** | his, C-code |
@@ -535,6 +551,25 @@ infancy, added now: one more fact sheet, story and edit, and about 200 more expl
   measured days, where a lever (three stories, one Sonnet build) or a later date is his call.
 - (b) Strictly in order: Phase 5, then 6, then 7.
 
+**D9. The linking page's request** (*added 2026-12-21 ~9:35 AM, found at step 1*). **DECIDED 2026-12-21 ~9:41 AM
+(his): (a), as recommended.**
+ClinicalTrials.gov's "Linking to This Site" page (June 28, 2024) asks: "please do not make static copies of studies or
+search results. Instead, use a link to the ClinicalTrials.gov site to perform a new search or display the latest
+version of an existing study." The demo is a static copy by design. The Terms (January 31, 2023), which say they
+govern all use of the data, allow "publication or distribution" on conditions that include keeping it current and
+showing the processing date (`DATA-LICENSES.md`). The page's stated reason is that the public get current information.
+- (a) **Recommended: keep the snapshot, and meet the page's reason on every page.** The demo is a dated, worked example
+  over made-up stories, not a list of trials to consider. Each story page leads with the live full search, each trial
+  links to its live record, and the snapshot date, the data's processing date and "the live record governs" sit beside
+  every trial. The methods page states the request and why the demo still copies. A frozen copy is what makes every
+  rule's judgment checkable against the text it read; a live fetch would let the text drift under the judgments.
+- (b) (a), and **he also asks NLM** through Customer Support (his words, his account) whether a dated demo of this kind
+  is acceptable. The work goes on meanwhile; their answer, if it comes before Phase 7, decides. Holiday response times
+  are unknown.
+- (c) **No copy: the fallback** (the scope doc's known risk). The repo holds each rule's position, not its text, and the
+  site links out. Breaks "every rule shown in the trial's own words" (`planning/08` H1) unless the browser fetches the
+  live text, which then drifts from the frozen judgments. A Phase 6 redesign.
+
 ## 20. Smaller choices (any of them his to overrule)
 
 1. **The stories are told by a parent, in the first person**, all four, the teenager's included (`planning/06` §6.2;
@@ -579,7 +614,8 @@ infancy, added now: one more fact sheet, story and edit, and about 200 more expl
 
 ## 23. What is uncertain, named
 
-- **The terms** (expected to allow it; §5 has the stop).
+- **The terms** (expected to allow it; §5 has the stop). *Read 2026-12-21:* allowed on conditions; the linking page's
+  request not to make static copies is D9, decided (a) the same morning.
 - **The splitter's score.** Unknown by design; the dev half shows how hard it is before the test half is opened.
 - **How many trials rule 4 sets aside** (about 7.6% of blocks by tonight's heading count, *estimated*).
 - **Whether a story's sample is thin**: medulloblastoma had 23 passing rules 1 and 3 tonight; rules 2 and 4 can only

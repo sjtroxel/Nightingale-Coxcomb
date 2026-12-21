@@ -7,6 +7,9 @@
   item 3 closed.
 - **Patched 2026-12-04 (his, Phase 0 scope doc decision 5):** §3 the layout grouped under `benchmark/` and `demo/`, so
   the root holds 16 entries at most; `DATA-LICENSES.md` moves to `docs/`.
+- **Patched 2026-12-21 (his, Phase 5 Part A IMPLEMENTATION doc D2, D3, D4 and D5):** §2.6 step 2, the condition rule
+  defined by NLM's index, and a fourth hard rule (a trial whose rules cannot be placed is set aside); step 4, what one
+  rule is (an innermost bullet with its lead-ins) and headings quoted, never interpreted.
 - **Reads with:** `00` §4 (principles), §5 (the measurement), §6 (the demo); `01` (the sources).
 - **Shape in one line:** one Python pipeline with swappable model backends produces two sets of static JSON, the
   benchmark results and the demo, and a static site reads them. **No server and no model call per visitor.**
@@ -115,6 +118,12 @@ For each made-up patient story (`00` §6):
    leukemia studies from the API (not filtered by age), 15 had no US site listed as recruiting. **Location is shown,
    never used to set a trial aside**, because families of children with cancer often travel for a trial. Trials
    that fail are set aside with the reason shown, never silently dropped.
+   *Patched 2026-12-21 (his, Phase 5 Part A IMPLEMENTATION doc D2 and D5):* **the condition rule is NLM's index:** the
+   study's condition MeSH terms, or their ancestors, name the story's cancer (the API's search term alone also
+   returns neighbouring conditions); a study with no index is set aside with that reason. **A fourth rule, applied
+   last and before the sample:** a trial whose rules the locked splitter (step 4) cannot place in inclusion or
+   exclusion is set aside, with that reason shown, so every trial a story is shown is read rule by rule. The splitter
+   is therefore locked before the sample is drawn.
 3. **Choose which trials a story is shown, by a published rule no model is involved in** (decided 2026-12-03, `08`
    H3): a **seeded random sample of up to 8** of the trials that passed the hard rules. The story page says how many
    passed ("8 of the 212 recruiting trials that passed these checks") and links to the full ClinicalTrials.gov
@@ -122,6 +131,10 @@ For each made-up patient story (`00` §6):
 4. **Split the criteria.** The API gives inclusion and exclusion as one block of text (`01` §3), so a splitter turns
    it into numbered rules, **keeping the heading each rule sat under** (many pediatric trials list rules per group:
    "Cohort B: patients with relapsed disease"; `08` M7). Split failures are logged, not guessed.
+   *Patched 2026-12-21 (his, Phase 5 Part A IMPLEMENTATION doc D3 and D4):* **one rule is an innermost bullet**, or a
+   paragraph that is neither a heading nor a lead-in; a line with bullets nested under it ("Bone marrow function:") is a
+   **lead-in**, not judged, carried on each rule under it and shown with it. **Headings are quoted as written**, every
+   enclosing one, and never classified by code as a group or a topic.
 5. **Judge each rule,** with the same prompt shape as the benchmark. The judgment is structured: label, the cited
    story sentence IDs, the rule quoted back, and whether the rule is about **timing** ("at least 7 days since the
    last chemotherapy"; `08` M8).

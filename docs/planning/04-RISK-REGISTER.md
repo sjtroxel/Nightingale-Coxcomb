@@ -12,6 +12,8 @@
 - **Patched 2026-12-06 (his, the calendar check):** §6.1, the target is 2027-01-17 (`05` §5.1).
 - **Patched 2026-12-06 (his, Phase 7 scope doc decision 5):** §3.5, a GitHub issue is public, so issues sit behind a
   form that asks for no child's details.
+- **Patched 2026-12-21 (his, Phase 5 Part A IMPLEMENTATION doc D1):** §3.3, the splitter's known answer is today's
+  records that still hold NIH's split text word for word, scored once on a held-out half.
 - **Read after:** `03-COST-MODEL`. **Read before:** `05-EVOLUTION-PLAN`.
 - `03` covered money. This covers everything else that can go wrong, mapped before any code. As with Horizon
   Compact, **the risks that matter most are about whether the measurement means anything.** This project adds a
@@ -289,6 +291,12 @@ and explanation for that rule is wrong.
 the trials they cover; the same trials' raw text can be fetched from ClinicalTrials.gov by NCT ID, so the splitter can
 be scored against a known answer before it touches a pediatric trial. Split failures are logged and shown, never
 guessed (`02` §2.6, already planned).
+
+*Patched 2026-12-21 (his, Phase 5 Part A IMPLEMENTATION doc D1):* **the known answer is the current records that still
+hold NIH's split text word for word** (147 of the 749 studies fetched 2026-12-21, after whitespace, bullet marks and
+markdown escapes are normalized), not NIH's text joined back and re-split: they are in today's markdown form, the
+one the stories' trials are in, and NIH's assignment of each paragraph to inclusion or exclusion is the answer. **Halved by a recorded seed; the splitter is developed on one half,
+locked, and scored once on the other**, and that first score is the one published (`07` §12).
 
 *Added 2026-12-03 (`08` M7, M8):* two more ways a rule's meaning shifts. **A rule for one group read as a rule for
 all:** many pediatric protocols list rules per cohort, so the splitter keeps each rule's heading and the card shows

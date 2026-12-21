@@ -9,6 +9,21 @@
 > day: `planning/06` §7, §8.3 and §10 and its status line; `planning/09` §4 and its status line; `planning/05` §5's
 > Phase 6 row and its status line; and amendments to the Phase 1, 1.5, 3 and 5 docs, listed at the end of this doc.
 >
+> **Amended 2026-12-21, from Phase 5 Part A's IMPLEMENTATION doc (his D4 and D5; no decision here changes):** in
+> Delivers 3, **the group heading on a card is quoted as the trial wrote it** ("Listed under: ..."), every enclosing
+> heading, and never turned into a sentence about which group the rule is for (`planning/06` §7, patched); and **the
+> story page's set-aside reasons include a fourth**, a trial whose rules could not be separated into the trial's own
+> inclusion and exclusion lists, in the plain words Phase 5's selection files carry. A card may also carry a rule's
+> lead-in (the line above a nested bullet), shown with the rule in the trial's words (D3).
+> **And (his D9 (a), the same morning; `docs/DATA-LICENSES.md`):** ClinicalTrials.gov's linking page asks sites not to
+> make static copies of studies; the demo keeps its dated copy and meets the page's reason. So **each story page leads
+> with the live full search** (before the sample, not after it); **each trial page shows, beside the snapshot date, the
+> data's processing date** (the API's `dataTimestamp`) and the line that the live record governs; **attribution names
+> NLM and ClinicalTrials.gov**, the name written as "ClinicalTrials.gov"; record links take the form
+> `https://clinicaltrials.gov/study/<NCT ID>`; ClinicalTrials.gov's disclaimer is linked from the trial pages; and **the
+> methods page states the request, quoted, and why the demo still copies**, with the complete description of how the
+> text was modified (the Terms' fourth condition).
+>
 > **The eighth scope doc of the series.** Phase 7's follows, then the calendar check. This phase's IMPLEMENTATION docs
 > are written and approved immediately before each part is built.
 
