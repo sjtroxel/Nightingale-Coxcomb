@@ -240,6 +240,20 @@ child (`planning/04` §3.6); Claude reads no real child's story while drafting. 
 clinical fact against its cited PDQ section** and records a line per fact (found / not found), so a sheet is not only
 Claude's own word.
 
+**Step 2, as drafted 2026-12-21 ~12:15 PM** (`demo/stories/<id>/facts.md`, four sheets; awaiting the fresh-session
+check, then his read). **Found while drafting:** NCI's neuroblastoma patient information is **no longer a PDQ
+summary**: `cancer.gov/types/neuroblastoma/patient/neuroblastoma-treatment-pdq` now redirects to a general
+"Neuroblastoma Treatment" page (`/types/neuroblastoma/treatment`), and the patient information is nine separate NCI
+pages (symptoms, diagnosis, stages and risk groups, treatment by risk group among them), all updated October 23, 2024,
+none labeled PDQ; the sheet cites five. **Source-checked 2026-12-21 by a fresh subagent** (`demo/stories/source-check.md`):
+no fact NOT FOUND, every page date matched, ten rows corrected as it proposed. The `nb` sheet
+cites those pages; the PDQ health professional summary is not used, because the rule is patient-education sources
+(`planning/06` §6.2). The other three are PDQ patient summaries (ALL updated April 15, 2025; medulloblastoma December
+2, 2024; osteosarcoma February 25, 2025). **What the sources do not state is never made a clinical fact:** phase
+lengths, intervals between treatments, a named chemotherapy combination, a port, a shunt and the number of
+transplants are absent or marked *story choice* on each sheet. The facts are restated, never copied, so no NCI text
+is reused; the credit line becomes "NCI's patient information (PDQ summaries and NCI patient pages)".
+
 ## 7. The stories (step 3, Claude drafts; he edits every line; then frozen)
 
 ### 7.1 The draft
@@ -489,8 +503,8 @@ items 2-4 (three stories; one Sonnet build; the probe is already run, so 4 is mo
 |---|---|---|---|
 | 0 **[done 2026-12-21: D1-D8 his ~2:12 AM, all (a); the amendments and patches ~9:30 AM, `07` excepted (§3)]** | He reads this doc and takes D1-D8; the amendment block on the scope doc and the planning patches (§3) | him; Opus | with step 4 |
 | 1 **[done 2026-12-21 ~9:30 AM: terms, API pages and disclaimer read by him and recorded in `DATA-LICENSES.md`; redistribution allowed on conditions; no official rate found (searched; third-party reports ~50/min, unverified); guard test `tests/test_demo_terms_guard.py`; the full-search link form checked by him, four counts equal to the API's (§8.2)]** | **The terms** in his browser (§5), and the full-search link form; `DATA-LICENSES.md`; the guard test | him (about 10 minutes); Opus records | his, small, **first** |
-| 2 | The four fact sheets (§6); the fresh-session source check | Opus drafts; fresh Opus checks; he reads | with step 3 |
-| 3 | The four stories: drafts, **his line-by-line edit**, the checks, the freeze (§7) | Opus drafts; him; Opus freezes | his, per story or together |
+| 2 **[done 2026-12-21 ~12:44 PM: four sheets drafted, source-checked by a fresh subagent (`demo/stories/source-check.md`, ten rows corrected), read by him: "it all looks really good"]** | The four fact sheets (§6); the fresh-session source check | Opus drafts; fresh Opus checks; he reads | with step 3 |
+| 3 **[drafts written 2026-12-21 ~1:00 PM, `demo/stories/<id>/story-v1.txt`, 189-218 words, 14-15 sentences each, word check clean; **approved by him ~12:48 PM, all four unchanged**; real-child check done, `demo/stories/real-child-check.md`; the freeze waits on step 4's command]** | The four stories: drafts, **his line-by-line edit**, the checks, the freeze (§7) | Opus drafts; him; Opus freezes | his, per story or together |
 | 4 | The code: settings, fetch, hard rules, splitter, scoring, sample, freeze, `demo-check`, the tests, on fakes and on the scratch fetch | **Sonnet from a `scratch/` prompt; Opus reviews** | his, C-code |
 | 5 | `settings.toml` committed; **then** the snapshot; the selection by rules 1-3 | Opus runs; him commits | his: settings, then the snapshot |
 | 6 | The known answer extracted, halves drawn; splitter development on dev; **lock-v1; the test half scored once** (§12) | Opus | his: lock, then the score |

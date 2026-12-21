@@ -15,6 +15,7 @@ kept current here. Each fetched input is pinned to one commit or revision, and i
 | **Qwen3.5-4B** (the open model, if chosen in Phase 2) | chosen in Phase 2 | Apache-2.0 | Keep the license notice with any shared weights or adapter |
 | **Qwen3.5-27B, the teacher** (`planning/05` §5.2) | chosen in Phase 4 | Apache-2.0 (*re-read on the model card before use*) | Keep its notice with the teacher's answers, if they are published |
 | **NCI Dictionary of Cancer Terms, PDQ summaries** (`planning/06` §4.3, §6.2) | when quoted | Free reuse with credit; no NCI logo or PDQ trademark on adapted material | Credit NCI where quoted |
+| **NCI patient pages for neuroblastoma** (not PDQ since NCI's restructuring; the `nb` fact sheet, Phase 5) | accessed 2026-12-21, pages updated October 23, 2024 | *Facts restated only, no text copied*, so no reuse question arises; NCI's reuse policy to be re-read before any is quoted | Credit NCI's patient information on the methods page |
 
 **Not affiliated with or endorsed by** NIH, NCBI, NLM, NCI or ClinicalTrials.gov. The public domain notices also
 disclaim every warranty of the data's accuracy; this project's own findings are its own.

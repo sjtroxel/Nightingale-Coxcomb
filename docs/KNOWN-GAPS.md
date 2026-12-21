@@ -4,6 +4,13 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 
 ## START HERE — where things stand, 2026-12-21 ~2:15 AM (PHASE 5 PART A IMPLEMENTATION DOC APPROVED, D1-D8 AS RECOMMENDED)
 
+> **12/21 ~12:05 PM: steps 0-1 committed (his `6fe4d58`, pushed; CI to be read by him). STEP 2 DRAFTED, uncommitted:**
+> four fact sheets, `demo/stories/{all,medullo,osteo,nb}/facts.md` (Nora 4y5m ALL; Sam 9y2m medulloblastoma; Jess
+> 15y7m osteosarcoma; Lily 6y10m relapsed neuroblastoma). **Found: NCI's neuroblastoma patient information is no longer
+> PDQ** (nine NCI patient pages, 10/23/2024, five cited; IMPLEMENTATION doc §6). **Fresh-subagent source check DONE**
+> (`demo/stories/source-check.md`): nothing NOT FOUND, dates all match, ten rows corrected. **His read ~12:44 PM: approved
+> (step 2 done). Step 3: the four story drafts written (`story-v1.txt`, word check clean), **approved by him ~12:48 PM, unchanged**;
+> real-child check done. The freeze waits on step 4's code (`demo story-freeze`). Next: step 4's Sonnet prompt.** Root at its cap (16 of 16) with `demo/`.
 > **12/21 ~9:30 AM: step 1 DONE too** (the link form checked by him: 108 / 40 / 132 / 469 recruiting, equal to the
 > API's; no official rate limit found on a further search, third-party ~50/min recorded as unverified). **Next: his
 > step 0-1 commit, then step 2, the four fact sheets.** **D9 DECIDED ~9:41 AM (his): (a)**: the linking page asks
