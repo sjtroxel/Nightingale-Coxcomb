@@ -1,0 +1,213 @@
+"""Rules 1-3 over invented records: every boundary, every unit, and every refusal."""
+
+from __future__ import annotations
+
+import datetime
+import json
+
+import pytest
+
+from nightingale_coxcomb import wording
+from nightingale_coxcomb.demo import hard_rules
+from nightingale_coxcomb.demo.settings import Story
+from tests.demo.builders import US, real_settings, study
+
+SETTINGS = real_settings()
+ALL = SETTINGS.story("all")  # 4 years 5 months on 2026-12-21: born 2022-07-21
+NB = SETTINGS.story("nb")
+
+# Its age in completed units of each unit, worked out by hand: 2022-07-21 to 2026-12-21 is 1,614 days.
+AGES = {"Year": 4, "Month": 53, "Week": 230, "Day": 1614, "Hour": 38736, "Minute": 2324160}
+
+
+def test_the_birth_date_and_the_age_in_each_unit() -> None:
+    reference = SETTINGS.age_reference_date
+    assert hard_rules.birth_date(reference, 4, 5) == datetime.date(2022, 7, 21)
+    assert hard_rules.birth_date(datetime.date(2026, 3, 31), 0, 1) == datetime.date(2026, 2, 28)
+    assert hard_rules.birth_date(datetime.date(2026, 1, 15), 0, 1) == datetime.date(2025, 12, 15)
+    for unit, number in AGES.items():
+        assert hard_rules.age_in(unit.lower(), ALL, reference) == number, unit
+
+
+@pytest.mark.parametrize("unit", AGES)
+@pytest.mark.parametrize("plural", ["", "s"])
+def test_each_limit_at_its_boundary(unit: str, plural: str) -> None:
+    age = AGES[unit]
+    written = f"{unit}{plural}"
+
+    def passes(minimum: int | None = None, maximum: int | None = None) -> bool:
+        record = study(
+            minimum=None if minimum is None else f"{minimum} {written}",
+            maximum=None if maximum is None else f"{maximum} {written}",
+        )
+        return hard_rules.age_rule(record, ALL, SETTINGS) is None
+
+    assert passes(minimum=age - 1) and passes(minimum=age) and not passes(minimum=age + 1)
+    assert passes(maximum=age + 1) and passes(maximum=age) and not passes(maximum=age - 1)
+    assert passes(minimum=age, maximum=age)
+
+
+def test_a_maximum_in_years_admits_the_whole_year() -> None:
+    teen = Story("x", "q", "t", "d", "r", 18, 11)
+    assert hard_rules.age_rule(study(maximum="18 Years"), teen, SETTINGS) is None
+    assert hard_rules.age_rule(study(maximum="17 Years"), teen, SETTINGS) is not None
+
+
+@pytest.mark.parametrize("value", [None, "N/A"])
+def test_an_absent_or_na_limit_is_no_limit(value: str | None) -> None:
+    assert hard_rules.age_rule(study(minimum=value, maximum=value), ALL, SETTINGS) is None
+    record = study()
+    del record["protocolSection"]["eligibilityModule"]
+    assert hard_rules.age_rule(record, ALL, SETTINGS) is None
+
+
+@pytest.mark.parametrize("field", ["minimumAge", "maximumAge"])
+@pytest.mark.parametrize(
+    "value",
+    ["18", "Years", "1.5 Years", "18 years old", "", "n/a", " 18 Years", "18  Years", "-1 Years",
+     "18 Fortnights", "18 years", "١٨ Years", None, 18],
+)  # fmt: skip
+def test_a_malformed_age_is_refused_naming_the_study_and_field(field: str, value: object) -> None:
+    record = study()
+    record["protocolSection"]["eligibilityModule"][field] = value
+    with pytest.raises(hard_rules.RuleError, match=rf"NCT00000001: `eligibilityModule\.{field}`"):
+        hard_rules.age_rule(record, ALL, SETTINGS)
+
+
+@pytest.mark.parametrize(
+    ("minimum", "maximum", "words"),
+    [
+        ("12 Years", "39 Years", "open to ages 12 years to 39 years"),
+        ("1 Year", "6 Months", "open to ages 1 year to 6 months"),
+        ("12 Years", None, "open to ages 12 years and older"),
+        ("12 Years", "N/A", "open to ages 12 years and older"),
+        (None, "6 Months", "open to ages up to 6 months"),
+    ],
+)
+def test_the_age_words(minimum: str | None, maximum: str | None, words: str) -> None:
+    record = study(minimum=minimum, maximum=maximum)
+    assert hard_rules.age_rule(record, ALL, SETTINGS) == words
+
+
+def test_condition_by_mesh_or_by_ancestor_only() -> None:
+    assert hard_rules.condition_rule(study(meshes=["Neuroblastoma"]), NB, SETTINGS) is None
+    record = study(meshes=["Ganglioneuroblastoma"], ancestors=["Neuroblastoma"])
+    assert hard_rules.condition_rule(record, NB, SETTINGS) is None
+
+
+@pytest.mark.parametrize(
+    "terms",
+    [["Glioma"], ["neuroblastoma"], ["Esthesioneuroblastoma, Olfactory"], ["Neuroblastoma "]],
+)
+def test_a_term_that_is_not_exactly_the_storys_fails(terms: list[str]) -> None:
+    words = hard_rules.condition_rule(study(meshes=terms), NB, SETTINGS)
+    assert (
+        words == "its conditions, as ClinicalTrials.gov indexes them, don't include neuroblastoma"
+    )
+
+
+def test_no_index_at_all() -> None:
+    words = "not indexed by condition"
+    assert hard_rules.condition_rule(study(meshes=[]), NB, SETTINGS) == words
+    record = study()
+    record["derivedSection"]["conditionBrowseModule"] = {"meshes": [], "ancestors": []}
+    assert hard_rules.condition_rule(record, NB, SETTINGS) == words
+    record["derivedSection"]["conditionBrowseModule"] = {}
+    assert hard_rules.condition_rule(record, NB, SETTINGS) == words
+    del record["derivedSection"]
+    assert hard_rules.condition_rule(record, NB, SETTINGS) == words
+
+
+@pytest.mark.parametrize(
+    "module",
+    [[], {"meshes": {}}, {"meshes": ["Neuroblastoma"]}, {"ancestors": [{"id": "D1"}]},
+     {"meshes": [{"term": 3}]}],
+)  # fmt: skip
+def test_a_malformed_condition_index_is_refused(module: object) -> None:
+    record = study()
+    record["derivedSection"]["conditionBrowseModule"] = module
+    with pytest.raises(hard_rules.RuleError, match="NCT00000001: `conditionBrowseModule"):
+        hard_rules.condition_rule(record, NB, SETTINGS)
+
+
+@pytest.mark.parametrize(
+    ("locations", "passes"),
+    [
+        ([(US, "RECRUITING")], True),
+        ([("Canada", "RECRUITING"), (US, "NOT_YET_RECRUITING"), (US, "COMPLETED")], False),
+        ([(US, "COMPLETED"), (US, "RECRUITING"), (US, "WITHDRAWN")], True),
+        ([(US, None)], False),
+        ([("Canada", "RECRUITING")], False),
+        ([("United States Minor Outlying Islands", "RECRUITING")], False),
+        ([], False),
+    ],
+)
+def test_a_us_site_recruiting(locations: list[tuple[str, str | None]], passes: bool) -> None:
+    record = study(locations=locations)
+    assert record["protocolSection"]["statusModule"]["overallStatus"] == "RECRUITING"
+    words = hard_rules.us_site_rule(record, NB, SETTINGS)
+    assert words == (None if passes else "no US site is recruiting")
+
+
+def test_no_contacts_module_means_no_us_site_and_a_malformed_one_is_refused() -> None:
+    record = study()
+    del record["protocolSection"]["contactsLocationsModule"]
+    assert hard_rules.us_site_rule(record, NB, SETTINGS) == "no US site is recruiting"
+    record["protocolSection"]["contactsLocationsModule"] = {"locations": "many"}
+    with pytest.raises(hard_rules.RuleError, match="locations"):
+        hard_rules.us_site_rule(record, NB, SETTINGS)
+    record["protocolSection"]["contactsLocationsModule"] = {"locations": [{"country": 1}]}
+    with pytest.raises(hard_rules.RuleError, match=r"locations\.country"):
+        hard_rules.us_site_rule(record, NB, SETTINGS)
+
+
+def test_us_sites_keep_four_fields_and_no_contact_ever_comes_out() -> None:
+    record = study(
+        locations=[(US, "RECRUITING"), ("Canada", "RECRUITING"), (US, None)], with_contacts=True
+    )
+    judged = hard_rules.judge(record, NB, SETTINGS)
+    assert judged.us_sites == (
+        {"facility": "Invented Hospital 1", "city": "Somewhere", "state": "Nowhere",
+         "status": "RECRUITING"},
+        {"facility": "Invented Hospital 3", "city": "Somewhere", "state": "Nowhere",
+         "status": None},
+    )  # fmt: skip
+    out = json.dumps([judged.us_sites, judged.reasons, judged.brief_title])
+    for secret in ("SECRET", "555-0100", "secret@", "contact", "zip"):
+        assert secret not in out
+
+
+def test_every_failing_rule_is_recorded_in_rule_order() -> None:
+    record = study(minimum="30 Years", meshes=["Glioma"], locations=[("Canada", "RECRUITING")])
+    judged = hard_rules.judge(record, NB, SETTINGS)
+    assert not judged.passed
+    assert judged.reasons == (
+        (1, "open to ages 30 years and older"),
+        (2, "its conditions, as ClinicalTrials.gov indexes them, don't include neuroblastoma"),
+        (3, "no US site is recruiting"),
+    )
+    assert hard_rules.judge(study(), NB, SETTINGS).passed
+    assert [number for number, _ in hard_rules.RULES] == [1, 2, 3]
+
+
+def test_a_study_without_a_brief_title_is_refused() -> None:
+    record = study()
+    del record["protocolSection"]["identificationModule"]["briefTitle"]
+    with pytest.raises(hard_rules.RuleError, match="briefTitle"):
+        hard_rules.judge(record, NB, SETTINGS)
+
+
+def test_the_reasons_pass_the_word_check() -> None:
+    words = [
+        hard_rules.NOT_INDEXED,
+        hard_rules.NO_US_SITE,
+        "open to ages 12 years to 39 years",
+        "open to ages 12 years and older",
+        "open to ages up to 6 months",
+        *(
+            f"its conditions, as ClinicalTrials.gov indexes them, don't include {s.display_name}"
+            for s in SETTINGS.stories
+        ),
+    ]
+    entries = [wording.Entry(text=text, voice="own", where=text) for text in words]
+    assert wording.check(entries).violations == ()

@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum web-check deploy-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check story-check web-check deploy-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -122,6 +122,14 @@ arm5-draws-check: ## The committed draws equal a rebuild, byte for byte (local o
 arm5-addendum: ## The stage-1 addendum as it would be written (writes nothing)
 	@$(PY).arm5 addendum --stage 1
 
+# Phase 5 (Part A IMPLEMENTATION doc §4.3). Sends nothing and calls no model: it reads committed files alone.
+demo-check: ## The demo's snapshot, selection and frozen stories agree (inside check; CI runs it)
+	@$(PY).demo check
+
+# Not in `check`: CI has no Punkt.
+story-check: ## Punkt, run again, cuts each frozen story as its record has it (local only; not in check)
+	@$(PY).demo story-check
+
 # Last in `check` on purpose: every Python-side check reports before it, so while a placeholder of his is still in
 # web/src/copy.json (the Vitest test "his words are written" fails by design) the run stops at its last step.
 web-check: ## The page: Prettier, strict TypeScript, Vitest, the production build and check-dist.mjs (inside check)
@@ -137,7 +145,7 @@ doctor: ## Check the hooks are installed; report Ollama's version (never a failu
 
 # CI never has the hooks, so `doctor` is skipped there BY NAME, and says so (scope doc, decision 2).
 # Everything else is identical, so a green local `make check` predicts a green check on GitHub.
-check: lint typecheck test score-check results-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check web-check ## Everything CI runs, plus doctor when not in CI
+check: lint typecheck test score-check results-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check demo-check web-check ## Everything CI runs, plus doctor when not in CI
 ifdef CI
 	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
 else

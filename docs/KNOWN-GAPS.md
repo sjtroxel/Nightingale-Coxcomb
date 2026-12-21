@@ -10,7 +10,11 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > PDQ** (nine NCI patient pages, 10/23/2024, five cited; IMPLEMENTATION doc §6). **Fresh-subagent source check DONE**
 > (`demo/stories/source-check.md`): nothing NOT FOUND, dates all match, ten rows corrected. **His read ~12:44 PM: approved
 > (step 2 done). Step 3: the four story drafts written (`story-v1.txt`, word check clean), **approved by him ~12:48 PM, unchanged**;
-> real-child check done. The freeze waits on step 4's code (`demo story-freeze`). Next: step 4's Sonnet prompt.** Root at its cap (16 of 16) with `demo/`.
+> real-child check done. The freeze waits on step 4's code (`demo story-freeze`). His commit `a987a88` (steps 2-3).
+> **Step 4 prompts written (~1:45 PM), split 4a / 4b:** `scratch/p5-s4a-...-prompt.md` first (fresh Sonnet), Opus
+> reviews from `scratch/p5-s4a-report.md`, his commit; then 4b the same way.** **4a BUILT (Sonnet ~3:00 PM) and REVIEWED
+> (Opus ~3:30 PM):** no defect; one fix (`check.py`, `cli.py` off `STDLIB_ONLY`); `make check` 3,369, web 145. Next: his
+> 4a commit; then the four freezes (his OK on the numbering); then 4b in a fresh Sonnet chat. Root at its cap (16 of 16) with `demo/`.
 > **12/21 ~9:30 AM: step 1 DONE too** (the link form checked by him: 108 / 40 / 132 / 469 recruiting, equal to the
 > API's; no official rate limit found on a further search, third-party ~50/min recorded as unverified). **Next: his
 > step 0-1 commit, then step 2, the four fact sheets.** **D9 DECIDED ~9:41 AM (his): (a)**: the linking page asks

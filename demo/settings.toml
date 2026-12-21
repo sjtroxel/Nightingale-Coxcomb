@@ -1,0 +1,48 @@
+# The demo's settings (Phase 5 Part A IMPLEMENTATION doc §6, §8.1, §19 D2).
+#
+# Committed before the snapshot, so no age and no seed is chosen after the trials are seen. The stories are
+# made up. `index_term` is NLM's MeSH term for the story's cancer (the condition rule reads it); `display_name`
+# is what a set-aside reason calls it. `age_reference_date` is the date on which each story's age is as stated:
+# a story's birth date is that date minus its years and months, by calendar, and is used only for limits given
+# in weeks, days, hours or minutes. Read and checked by `nightingale_coxcomb.demo.settings`.
+
+schema_version = 1
+sample_seed = 20261221
+splitter_seed = 20261222
+age_reference_date = "2026-12-21"
+
+[[story]]
+id = "all"
+query_cond = "acute lymphoblastic leukemia"
+index_term = "Precursor Cell Lymphoblastic Leukemia-Lymphoma"
+display_name = "acute lymphoblastic leukemia"
+age_years = 4
+age_months = 5
+region = "the Midwest"
+
+[[story]]
+id = "medullo"
+query_cond = "medulloblastoma"
+index_term = "Medulloblastoma"
+display_name = "medulloblastoma"
+age_years = 9
+age_months = 2
+region = "the South"
+
+[[story]]
+id = "nb"
+query_cond = "neuroblastoma"
+index_term = "Neuroblastoma"
+display_name = "neuroblastoma"
+age_years = 6
+age_months = 10
+region = "the West"
+
+[[story]]
+id = "osteo"
+query_cond = "osteosarcoma"
+index_term = "Osteosarcoma"
+display_name = "osteosarcoma"
+age_years = 15
+age_months = 7
+region = "the Northeast"

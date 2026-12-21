@@ -98,6 +98,15 @@ def test_both_fixers_exclude_every_write_once_record() -> None:
         assert not re.search(pattern, NOT_A_RECORD), f"{fixer} excludes ordinary docs too"
 
 
+def test_only_the_demos_snapshot_is_exempt_from_the_size_limit() -> None:
+    """The snapshot is committed raw, pages of several MB (Phase 5 Part A step 4a); nothing else is exempt."""
+    pattern = hook_excludes(CONFIG.read_text(encoding="utf-8"))["check-added-large-files"]
+    assert pattern == "^demo/snapshot/"
+    assert re.search(pattern, "demo/snapshot/2026-12-22/all-1.json")
+    for path in ("demo/selection/all.json", "demo/split/NCT01234567.json", "benchmark/demo/x.json"):
+        assert not re.search(pattern, path), path
+
+
 def test_the_reader_sees_a_missing_exclusion() -> None:
     text = "  - id: end-of-file-fixer\n  - id: trailing-whitespace\n    exclude: ^x/\n"
     assert hook_excludes(text) == {"end-of-file-fixer": None, "trailing-whitespace": "^x/"}

@@ -125,6 +125,16 @@ STDLIB_ONLY = (
     "instrument/alignment.py",
     "review.py",
     "assemble.py",
+    # Added 2026-12-21 (Phase 5 Part A step 4a, IMPLEMENTATION doc §4.2): the demo's code, every module but
+    # ``demo/stories.py`` (which reads Punkt through instrument/sentences.py) and the two that import it,
+    # ``demo/check.py`` and ``demo/cli.py`` (corrected at Opus's review: their own imports are
+    # package-internal, but importing either loads nltk through stories.py, so listing them would be untrue).
+    "demo/__init__.py",
+    "demo/__main__.py",
+    "demo/ctgov.py",
+    "demo/hard_rules.py",
+    "demo/selection.py",
+    "demo/settings.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py", "testset/notes.py", "testset/criteria.py"}

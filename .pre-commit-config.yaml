@@ -48,8 +48,12 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
+      # Added 2026-12-21 (Phase 5 Part A step 4a, IMPLEMENTATION doc §8.2): the demo's ClinicalTrials.gov snapshot is
+      # committed raw and write-once, about 14 MB in all with one condition's page near 8 MB, so it alone is exempt
+      # from the size limit. tests/test_precommit_config.py keeps this exclusion in place.
       - id: check-added-large-files
         args: [--maxkb=1024]
+        exclude: ^demo/snapshot/
       - id: check-merge-conflict
       - id: check-toml
       - id: check-yaml
