@@ -18,5 +18,7 @@ The stories were drafted from their fact sheets alone; no real child's story was
 **Kept by him:** Jess's "to kill any cancer cells that are left" (NCI's own wording; the softer alternative was
 offered and not taken).
 
-**Not yet done:** the freeze (§7.3), which needs step 4's `demo story-freeze` command and the pinned Punkt; Claude
-reads the numbered sentences back to him before he approves it.
+**Frozen 2026-12-21 ~3:15 PM** (§7.3, his OK): `story-v1.json` for each, by `demo story-freeze` with the pinned
+Punkt; the numbered sentences were read back first (every cut at the story's own full stops: 14, 14, 15 and 14
+sentences for `all`, `medullo`, `nb`, `osteo`). `make demo-check` and `make story-check` pass. A changed story is now a
+`story-v2`, never an edit.
