@@ -26,6 +26,10 @@ from nightingale_coxcomb.demo.settings import Settings
 SCHEMA_VERSION = 1
 SAMPLE_SIZE = 8
 RULES_NEEDED = [1, 2, 3, 4]
+SCORE_KEYS = (
+    *("agreement", "disagreements_by_kind", "trials_all_agree"),
+    *("boundary", "paragraphs", "studies"),
+)
 
 # Words bound for the site: plain, checked by the word check in the tests. Drafted by Claude at his ask
 # (2026-12-22); he re-reads them with the rest of the site copy in Phase 6.
@@ -120,11 +124,19 @@ def _score(demo_dir: Path, half: str) -> dict[str, Any] | None:
     if not path.exists():
         return None
     record = _record(path.read_bytes(), path.name)
-    keys = (
-        *("agreement", "disagreements_by_kind", "trials_all_agree"),
-        *("boundary", "paragraphs", "studies"),
-    )
-    return {key: record[key] for key in keys}
+    return {key: record[key] for key in SCORE_KEYS}
+
+
+def _earlier_scores(demo_dir: Path) -> dict[str, Any]:
+    """Every earlier version's one test score: published beside the current one, never replaced."""
+    folder = splitter_score.score_path(demo_dir, splitter_score.TEST).parent
+    found = {}
+    for path in sorted(folder.glob("score-test-v*.json")):
+        version = path.stem.removeprefix("score-test-")
+        if version != splitter.SPLITTER_VERSION:
+            record = _record(path.read_bytes(), path.name)
+            found[version] = {key: record[key] for key in SCORE_KEYS}
+    return found
 
 
 def summary(
@@ -160,6 +172,7 @@ def summary(
                 "version": splitter.SPLITTER_VERSION,
                 "sha256": splitter_sha256,
                 "test_half": _score(demo_dir, splitter_score.TEST),
+                "earlier_test_halves": _earlier_scores(demo_dir),
                 "dev_half": _score(demo_dir, splitter_score.DEV),
                 "failures_over_snapshot": failures,
             },

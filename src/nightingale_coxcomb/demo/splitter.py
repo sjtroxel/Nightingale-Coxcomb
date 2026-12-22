@@ -6,7 +6,9 @@ rule with no section heading above it has ``section = None`` and is logged as ``
 rule under a line that opens a list and names the **other** list without being a heading we can read: what
 follows it may be on either, and a rule on the wrong list means its opposite.
 
-**This file is hashed by ``demo/splitter/lock-v1.json``.** After the lock, a change here is a new version.
+**This file is hashed by its version's lock, ``demo/splitter/lock-v2.json``.** After the lock, a change
+here is a new version. v1 is in git at ``c81ca93``. It missed a heading run into a sentence, one with a
+full-width colon, and one after a section number at the end of a rule (IMPLEMENTATION doc §12.3).
 
 Standard library only (``tests/test_architecture.py``). No model, no network, no file.
 """
@@ -17,7 +19,7 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-SPLITTER_VERSION = "v1"
+SPLITTER_VERSION = "v2"
 
 SECTION_HEADING = "section_heading"
 HEADING = "heading"
@@ -63,6 +65,8 @@ _INLINE_BULLET = re.compile(r"(?<=[A-Za-z.;:,)])\s+(?=[•◦▪‣]\s+[A-Za-z(<
 _INLINE_LABEL = re.compile(r"\s+(?=(?P<letter>[A-Z])-?(?P<number>\d{1,2})\\?[.)]\s+[A-Z(])")
 # A line that starts with a quantity ("1 year-50 years") is a rule, and "2nd cohort" is not one.
 _QUANTITY = re.compile(r"[<>≤≥=]|\d+(?!\d|st\b|nd\b|rd\b|th\b)")
+# Full-width punctuation, read as the plain character. One for one, so every offset holds.
+_WIDE = str.maketrans("\uff1a\uff1b\uff08\uff09\uff0c", ":;(),")
 _CONNECTIVE = re.compile(r"(?:and|or|and/or)[,;:]?", re.IGNORECASE)
 
 _PHRASE = r"(?:non[\s-]+)?(?:inclusion|exclusion)\s+criteria"
@@ -102,6 +106,14 @@ _GLUED = re.compile(
     r"(?<=[.;!?])\s+(?P<head>(?:\*\*)?(?:(?:Key|Main|KEY|MAIN)\s+)?(?:Inclusion|Exclusion|INCLUSION|"
     r"EXCLUSION)\s+(?:Criteria|criteria|CRITERIA)(?:\*\*)?(?:\s*:(?:\*\*)?|\s*$))"
 )
+# "... not sterilised) 4.3 Exclusion Criteria" at a line's end: the section number says it is a heading.
+_GLUED_NUMBER = re.compile(
+    r"(?<=[.;!?)\]])\s+(?P<head>\d{1,2}(?:\.\d{1,2})*\.?\s+(?:Inclusion|Exclusion|INCLUSION|EXCLUSION)\s+"
+    r"(?:Criteria|CRITERIA)\s*:?\s*$)"
+)
+# A line that opens with a list's name and runs on ("Exclusion Criteria for the study subjects meeting any
+# of the following will not take part."). Whatever it is, the rules after it may be on that list.
+_RUN_IN = re.compile(rf"(?P<prefix>(?:[\w/-]+\s+){{0,3}}?){_NAMED}", re.IGNORECASE)
 # A heading word stuck on the end of a rule, with no safe place to cut: logged for the read.
 _STUCK = re.compile(
     r"(?:[a-z)\].;]\s+General|[.;!?]\s+(?:[A-Z][A-Za-z]+\s+){0,2}"
@@ -259,6 +271,8 @@ def _section_of(body: str, marked: bool, indent: int) -> tuple[str | None, str |
         return _kind(found), None
     if found := _ENDS.fullmatch(text):
         prefix = found.group("prefix").strip(" -\u2013\u2014:(")
+        if not re.search(r"[A-Za-z]", prefix):
+            prefix = ""  # a section number is not a group's name
         if len(prefix) > SECTION_PREFIX_MAX or _sentence_like(found.group("prefix")):
             return None
         if marked and prefix and body.endswith("."):
@@ -301,7 +315,10 @@ def _segments(body: str) -> list[tuple[int, int]]:
         if not _sentence_like(words) and not _combined(words):
             cuts.append((0, inline.end("head")))
             at = inline.start("rest")
-    for found in _GLUED.finditer(body, at):
+    glued = [*_GLUED.finditer(body, at), *_GLUED_NUMBER.finditer(body, at)]
+    for found in sorted(glued, key=lambda match: match.start("head")):
+        if found.start() < at:
+            continue  # "5. Exclusion Criteria" is found with its number and again without it
         if body[at : found.start()].strip():
             cuts.append((at, found.start()))
         cuts.append((found.start("head"), found.end("head")))
@@ -341,7 +358,7 @@ def _pieces(block: str) -> list[_Piece]:
     for offset, line in _lines(block):
         indent = len(line) - len(line.lstrip())
         start = offset + indent
-        content = line.strip()
+        content = line.strip().translate(_WIDE)
         end = start + len(content)
         bare = _COMMENT.sub("", content).strip()
         if bare in ("", "-", "\\-") or _CONNECTIVE.fullmatch(bare):
@@ -425,6 +442,12 @@ def _mark_headings(pieces: list[_Piece]) -> None:
             piece.body.endswith(":") or after.indent > piece.indent or over_items
         ):
             piece.opens = _names(piece.body, margin)
+        elif margin and not piece.is_section and (run_in := _RUN_IN.match(piece.body)):
+            prefix = run_in.group("prefix")
+            if _combined(prefix):
+                piece.opens = frozenset({INCLUSION, EXCLUSION})
+            elif not _sentence_like(prefix):
+                piece.opens = frozenset({_kind(run_in)})
         if piece.is_section or piece.marked or piece.indent or piece.note or after.is_section:
             continue
         body = piece.body

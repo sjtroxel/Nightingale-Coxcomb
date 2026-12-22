@@ -2,16 +2,20 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-22 ~9:35 AM (PHASE 5 PART A: STEP 6, THE SPLITTER LOCKED; THE TEST HALF NEXT)
+## START HERE — where things stand, 2026-12-22 ~11:08 AM (PHASE 5 PART A: STEP 6, SPLITTER V2 BUILT; ITS LOCK NEXT)
 
-> **This block rides in the lock's commit; read that commit's CI first.** The development commit is `3748ad0`. The
-> splitter is locked (`demo/splitter/lock-v1.json`) and the selection rerun with rule 4: **63 / 19 / 40 / 50** pass for
-> all / medullo / nb / osteo (67 / 20 / 48 / 57 before it). **The 98% trigger is replaced (his, 12/22): any splitter
-> error sends it back for a v2, not a percentage** (Part A doc §12.3's note). Dev was 91.3%, none of its 121
-> disagreements a splitter error. The test half is unopened. v1 spend unchanged, **$8.31 of $30**.
+> **This block rides in the commit that holds v1's score and v2's code; read that commit's CI first.** **v1's test half,
+> scored once: 97.2%** (1,375 of 1,414; 95% 96.3% to 98.0%). Of 39 disagreements, 21 are paragraphs under no heading,
+> refused by design; 17 are NIH's file against the record; **1 is the splitter's error, and a serious one**: a missed
+> exclusion heading left four exclusion rules on the inclusion list, unlogged (NCT03721068). By his 12/22 rule (any
+> splitter error means a v2), **v2 is built**: three shapes of missed heading fixed, five of 721 records changed, all read
+> and right. No trial with the error had passed selection. Project spend unchanged, **$8.31 of $30**.
 >
-> **Next:** `demo splitter-score --test`, **once**; every disagreement read and named (the splitter's, NIH's file
-> against the record, or a record with no heading); **his commit**. Then step 7 (the sample, the split files, each read).
+> **`demo/selection/` is on rules 1-3 in this commit** (67 / 20 / 48 / 57): v2 has no lock yet, so rule 4 is off.
+>
+> **Next:** `demo splitter-lock` (v2), `demo select` (rule 4 back on), `demo splitter-score --test` once, every disagreement
+> read; **one commit** for all three. Any splitter error there means a v3. Then step 7 (the sample, the split files, each
+> read).
 >
 > **Open, his:** the README's status line and `SELECTION_WORDS` in `demo/sample.py` were rewritten by Claude at his ask on
 > 12/22; he re-reads both in his own words by Phase 6-7. **Calendar:** Part A was estimated to land 12/24-12/26; the 1/17

@@ -11,6 +11,7 @@ Each check is one line, ``(ok, text)``; a failed one does not stop the others.
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -22,6 +23,7 @@ from nightingale_coxcomb.demo import (
     known_answer,
     sample,
     selection,
+    splitter,
     splitter_score,
     stories,
 )
@@ -156,6 +158,32 @@ def _lock(demo_dir: Path, splitter_file: Path) -> tuple[list[Line], bool]:
     return [Line(True, "splitter lock: names splitter.py as it is")], True
 
 
+def _earlier(folder: Path) -> list[Line]:
+    """An earlier version's lock and its one test score stay, and name the same splitter and known answer.
+
+    That splitter is in git at the lock's commit, not here, so its score is not rebuilt.
+    """
+    lines = []
+    for path in sorted(folder.glob("score-test-v*.json")):
+        version = path.stem.removeprefix("score-test-")
+        if version == splitter.SPLITTER_VERSION:
+            continue
+        try:
+            score = json.loads(path.read_bytes())
+            lock = json.loads((folder / f"lock-{version}.json").read_bytes())
+            same = (
+                score["splitter_version"] == lock["splitter_version"] == version
+                and score["splitter_sha256"] == lock["splitter_sha256"]
+                and score["known_answer_sha256"] == lock["yardstick"]["known-answer.json"]
+            )
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            lines.append(Line(False, f"splitter/{path.name}: {type(error).__name__} with its lock"))
+            continue
+        said = "its own lock names its splitter" if same else "it is not its lock's score"
+        lines.append(Line(same, f"splitter/{path.name}: {said}"))
+    return lines
+
+
 def _scores(demo_dir: Path, settings: Settings, splitter_file: Path) -> list[Line]:
     folder = demo_dir / "splitter"
     if not folder.is_dir():
@@ -167,6 +195,7 @@ def _scores(demo_dir: Path, settings: Settings, splitter_file: Path) -> list[Lin
             r"known-answer\.json|draw\.json|score-dev\.json|(lock|score-test)-v[0-9]+\.json", name
         ):
             lines.append(Line(False, f"splitter/{name}: not a splitter file"))
+    lines += _earlier(folder)
     try:
         if known_answer.path(demo_dir).exists():
             answer = known_answer.load(demo_dir)

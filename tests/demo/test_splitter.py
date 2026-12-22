@@ -347,8 +347,8 @@ def test_random_blocks_lose_nothing() -> None:
         check(block)
 
 
-def test_the_version_is_v1() -> None:
-    assert splitter.SPLITTER_VERSION == "v1"
+def test_the_version_is_v2() -> None:
+    assert splitter.SPLITTER_VERSION == "v2"
 
 
 # --- step 6, on the dev half (Part A IMPLEMENTATION doc §12.3's note) ----------------------------------
@@ -516,3 +516,71 @@ def test_a_footnote_does_not_take_the_headings_place() -> None:
 )
 def test_a_quantity_on_its_own_line_is_a_rule(line: str, kind: str) -> None:
     assert check(f"Inclusion Criteria:\n\n{line}\n\n* Has a kite").units[1].kind == kind
+
+
+# --- v2: a missed heading must not leave the rules after it on the other list (doc §12.3) ----------------
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Exclusion Criteria for the Riders anyone with one of these exclusion criteria will not ride (at all).",
+        "Exclusion Criteria anyone with one of these stays home.",
+        "Key exclusion criteria, any one of which is enough.",
+        "Exclusion criteria must all be absent.",
+        "Inclusion and exclusion criteria apply to every rider.",
+    ],
+)
+@pytest.mark.parametrize("after", ["1. Fish\n2. Birds", "Fish.\n\nBirds."])
+def test_a_heading_run_into_a_sentence_leaves_nothing_on_the_other_list(
+    line: str, after: str
+) -> None:
+    found = check(f"Inclusion Criteria:\n\n1. Has a kite\n\n{line}\n\n{after}")
+    assert [u.section for u in found.units] == ["inclusion", "inclusion", None, None, None]
+    assert not placeable(found)
+
+
+@pytest.mark.parametrize(
+    "line",
+    [
+        "Inclusion criteria must be met on the day.",
+        "Absence of any exclusion criteria.",
+        "Must meet no exclusion criteria.",
+        "See the exclusion criteria below.",
+        "* Exclusion criteria are read out to the rider",
+    ],
+)
+def test_a_line_that_only_mentions_a_list_still_moves_nothing(line: str) -> None:
+    found = check(f"Inclusion Criteria:\n\n* Has a kite\n\n{line}\n\n* Can draw")
+    assert {u.section for u in found.units} == {"inclusion"} and placeable(found)
+
+
+def test_full_width_punctuation_is_read_as_plain_and_shown_as_served() -> None:
+    line = "Exclusion Criteria\uff1a\uff08any one of these\uff09"
+    found = check(f"Inclusion Criteria\uff1a\n\n1. Has a kite\n\n{line}\n\n1. Fish\uff0c big")
+    assert units(found) == [
+        ("section_heading", "inclusion", "Inclusion Criteria\uff1a"),
+        ("rule", "inclusion", "1. Has a kite"),
+        ("section_heading", "exclusion", "Exclusion Criteria\uff1a"),
+        ("heading", "exclusion", "\uff08any one of these\uff09"),
+        ("rule", "exclusion", "1. Fish\uff0c big"),
+    ]
+    assert placeable(found)
+
+
+@pytest.mark.parametrize("number", ["4.3", "5."])
+def test_a_numbered_heading_glued_to_a_rule_is_cut_off(number: str) -> None:
+    found = check(
+        f"Inclusion Criteria:\n\n* Has a kite (a red one) {number} Exclusion Criteria\n\n* Fish"
+    )
+    assert units(found)[1:] == [
+        ("rule", "inclusion", "Has a kite (a red one)"),
+        ("section_heading", "exclusion", f"{number} Exclusion Criteria"),
+        ("rule", "exclusion", "Fish"),
+    ]
+    assert found.units[-1].headings == ()
+
+
+def test_a_reference_to_a_numbered_section_is_not_a_heading() -> None:
+    found = check("Inclusion Criteria:\n\n* Is well (see 4.3 Exclusion Criteria)\n* Can draw")
+    assert {u.section for u in found.units} == {"inclusion"}

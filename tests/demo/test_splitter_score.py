@@ -342,7 +342,10 @@ def test_the_lock_names_only_committed_code(
     assert not splitter_score.lock_path(demo_dir).exists()
     path = splitter_score.write_lock(demo_dir, root, copy)
     record = json.loads(path.read_bytes())
-    assert record["splitter_version"] == "v1" and len(record["written_from_commit"]) == 40
+    assert (
+        record["splitter_version"] == splitter.SPLITTER_VERSION
+        and len(record["written_from_commit"]) == 40
+    )
     assert record["splitter_sha256"] == splitter_score.sha256_of(copy)
     assert sorted(record["yardstick"]) == [
         "draw.json",
@@ -373,7 +376,10 @@ def test_the_test_half_is_scored_once_and_only_under_the_lock(
         part.write_bytes(committed)
     assert not splitter_score.score_path(demo_dir, "test").exists()
     content = splitter_score.write_test(demo_dir, SETTINGS, copy)
-    assert splitter_score.score_path(demo_dir, "test").name == "score-test-v1.json"
+    assert (
+        splitter_score.score_path(demo_dir, "test").name
+        == f"score-test-{splitter.SPLITTER_VERSION}.json"
+    )
     assert json.loads(content)["half"] == "test"
     with pytest.raises(DemoError, match="scored once"):
         splitter_score.write_test(demo_dir, SETTINGS, copy)

@@ -19,6 +19,7 @@ from nightingale_coxcomb.demo import (
     known_answer,
     sample,
     selection,
+    splitter,
     splitter_score,
 )
 from tests.demo.builders import (
@@ -56,7 +57,7 @@ def lock(demo_dir: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     record = {
         "schema_version": 1,
-        "splitter_version": "v1",
+        "splitter_version": splitter.SPLITTER_VERSION,
         "splitter_sha256": splitter_score.sha256_of(splitter_score.SPLITTER_FILE),
         "yardstick": splitter_score.yardstick(demo_dir),
         "written_from_commit": "0" * 40,
@@ -175,7 +176,10 @@ def test_split_files_and_summary(tmp_path: Path) -> None:
     }
     assert {path.stem for path in (demo_dir / "split").iterdir()} == sampled
     one = read(demo_dir / "split" / f"{nct(100)}.json")
-    assert one["snapshot_date"] == "2026-12-22" and one["splitter_version"] == "v1"
+    assert (
+        one["snapshot_date"] == "2026-12-22"
+        and one["splitter_version"] == splitter.SPLITTER_VERSION
+    )
     assert [u["kind"] for u in one["units"]] == ["section_heading", "rule"]
     assert set(one["units"][1]) == {
         "kind",
@@ -215,7 +219,7 @@ def test_a_whole_demo_passes_the_check(tmp_path: Path) -> None:
     said = "\n".join(line.text for line in lines)
     for name in (
         "splitter/score-dev.json: equals",
-        "splitter/score-test-v1.json: equals",
+        "splitter/score-test-v2.json: equals",
         "sample/nb.json: equals",
         f"split/{nct(100)}.json: equals",
         "summary.json: equals",
@@ -239,11 +243,11 @@ def _edit(path: Path) -> None:
     ("break_it", "says"),
     [
         (lambda d: _edit(d / "splitter" / "score-dev.json"), "score-dev.json: differs"),
-        (lambda d: _edit(d / "splitter" / "score-test-v1.json"), "score-test-v1.json: differs"),
-        (lambda d: (d / "splitter" / "lock-v1.json").unlink(), "without a matching lock"),
-        (lambda d: (d / "splitter" / "lock-v1.json").write_text('{"schema_version": 1}'),
+        (lambda d: _edit(d / "splitter" / "score-test-v2.json"), "score-test-v2.json: differs"),
+        (lambda d: (d / "splitter" / "lock-v2.json").unlink(), "without a matching lock"),
+        (lambda d: (d / "splitter" / "lock-v2.json").write_text('{"schema_version": 1}'),
          "does not name splitter.py"),
-        (lambda d: (d / "splitter" / "lock-v1.json").write_text("x"), "does not read"),
+        (lambda d: (d / "splitter" / "lock-v2.json").write_text("x"), "does not read"),
         (lambda d: (d / "splitter" / "notes.txt").write_text("x"), "not a splitter file"),
         (lambda d: (d / "splitter" / "known-answer.json").unlink(), "without a known answer"),
         (lambda d: (d / "splitter" / "known-answer.json").write_text("{}"), "does not read"),
@@ -322,3 +326,33 @@ def test_the_score_command_needs_exactly_one_half(argv: list[str]) -> None:
     with pytest.raises(SystemExit) as stop:
         cli.main(argv)
     assert stop.value.code == 2
+
+
+def _as_v1(demo_dir: Path) -> None:
+    """Leave a first version's lock and score beside the current ones."""
+    folder = demo_dir / "splitter"
+    for name in ("lock", "score-test"):
+        record = json.loads((folder / f"{name}-{splitter.SPLITTER_VERSION}.json").read_text())
+        record |= {"splitter_version": "v1", "splitter_sha256": "a" * 64}
+        (folder / f"{name}-v1.json").write_text(json.dumps(record))
+
+
+def test_an_earlier_versions_score_stays_and_is_published(tmp_path: Path) -> None:
+    demo_dir = built(tmp_path)
+    _as_v1(demo_dir)
+    sample.write_summary(demo_dir, SETTINGS)
+    published = json.loads((demo_dir / "summary.json").read_text())["splitter"]
+    assert list(published["earlier_test_halves"]) == ["v1"]
+    assert published["earlier_test_halves"]["v1"] == published["test_half"]
+    assert all(line.ok for line in check.run(demo_dir))
+
+
+@pytest.mark.parametrize("key", ["splitter_sha256", "known_answer_sha256", "splitter_version"])
+def test_an_earlier_score_that_is_not_its_locks_fails(tmp_path: Path, key: str) -> None:
+    demo_dir = built(tmp_path)
+    _as_v1(demo_dir)
+    path = demo_dir / "splitter" / "score-test-v1.json"
+    path.write_text(json.dumps(json.loads(path.read_text()) | {key: "b"}))
+    assert any("not its lock's score" in line.text for line in check.run(demo_dir) if not line.ok)
+    (demo_dir / "splitter" / "lock-v1.json").unlink()
+    assert any("with its lock" in line.text for line in check.run(demo_dir) if not line.ok)
