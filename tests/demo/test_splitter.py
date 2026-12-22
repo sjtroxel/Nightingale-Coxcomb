@@ -340,6 +340,13 @@ def test_random_blocks_lose_nothing() -> None:
         "Non-Inclusion Criteria",
         "* Absence of any exclusion criteria",
         "Patients will be excluded if:",
+        "   Kite group 1:",
+        "   Kite group 2",
+        "  --Kites that fly",
+        "   3) Has a kite as follows:",
+        "i. Red",
+        "* Has a kite and",
+        "string.",
     ]
     draw = random.Random(20261221)
     for _ in range(3000):
@@ -347,8 +354,8 @@ def test_random_blocks_lose_nothing() -> None:
         check(block)
 
 
-def test_the_version_is_v2() -> None:
-    assert splitter.SPLITTER_VERSION == "v2"
+def test_the_version_is_v3() -> None:
+    assert splitter.SPLITTER_VERSION == "v3"
 
 
 # --- step 6, on the dev half (Part A IMPLEMENTATION doc §12.3's note) ----------------------------------
@@ -584,3 +591,170 @@ def test_a_numbered_heading_glued_to_a_rule_is_cut_off(number: str) -> None:
 def test_a_reference_to_a_numbered_section_is_not_a_heading() -> None:
     found = check("Inclusion Criteria:\n\n* Is well (see 4.3 Exclusion Criteria)\n* Can draw")
     assert {u.section for u in found.units} == {"inclusion"}
+
+
+# --- step 7, from the read of the sampled trials (Part A IMPLEMENTATION doc §13) -----------------------
+
+
+def test_each_group_inside_an_item_carries_its_own_name_only() -> None:
+    found = check(
+        "Inclusion Criteria:\n\n1. Has a kite of one of these groups.\n\n   Group 1- Small kites:\n"
+        "   * Red\n   * Blue\n\n   Group 2- Large kites\n   * Green\n\n   Group 3: No kite yet\n2. Can draw"
+    )
+    item = "1. Has a kite of one of these groups."
+    assert lead_ins(found) == [
+        (item, ()),
+        ("Group 1- Small kites:", (item,)),
+        ("Red", (item, "Group 1- Small kites:")),
+        ("Blue", (item, "Group 1- Small kites:")),
+        ("Group 2- Large kites", (item,)),
+        ("Green", (item, "Group 2- Large kites")),
+        ("Group 3: No kite yet", (item,)),
+        ("2. Can draw", ()),
+    ]
+    assert found.units[-2].kind == "rule"
+
+
+def test_a_group_over_one_paragraph_covers_that_paragraph_only() -> None:
+    found = check(
+        "Inclusion Criteria:\n\n4. Kites:\n\n   Red kites need the following:\n   * A tail\n\n"
+        "   Blue kites fly alone.\n\n   Blue kites need the following:\n\n   A long string.\n\n   A calm day."
+    )
+    assert lead_ins(found)[2:] == [
+        ("A tail", ("4. Kites:", "Red kites need the following:")),
+        ("Blue kites fly alone.", ("4. Kites:",)),
+        ("Blue kites need the following:", ("4. Kites:",)),
+        ("A long string.", ("4. Kites:", "Blue kites need the following:")),
+        ("A calm day.", ("4. Kites:",)),
+    ]
+
+
+def test_groups_named_after_dashes_are_beside_each_other_however_far_in() -> None:
+    found = check(
+        "Inclusion Criteria:\n\n* Has a kite\n\n  --Kites that fly\n  * Red\n\n    --Kites that do not\n"
+        "  * Blue\n* Has string\n\n  --A long one\n* Can draw"
+    )
+    assert lead_ins(found) == [
+        ("Has a kite", ()),
+        ("--Kites that fly", ("Has a kite",)),
+        ("Red", ("Has a kite", "--Kites that fly")),
+        ("--Kites that do not", ("Has a kite",)),
+        ("Blue", ("Has a kite", "--Kites that do not")),
+        ("Has string\n\n  --A long one", ()),  # no list under it: the item's own words
+        ("Can draw", ()),
+    ]
+
+
+def test_a_later_group_opened_at_the_end_of_a_rule_takes_the_rules_after_it() -> None:
+    found = check(
+        "Inclusion Criteria:\n\n1. Has a kite.\n\n   For red kites:\n   1. A tail\n   2. A string\n\n"
+        "      For blue kites:\n   3. A frame"
+    )
+    assert lead_ins(found)[-2:] == [
+        ("For blue kites:", ("1. Has a kite.",)),
+        ("3. A frame", ("1. Has a kite.", "For blue kites:")),
+    ]
+
+
+def test_a_group_right_under_another_is_inside_it() -> None:
+    found = check(
+        "Inclusion Criteria:\n\n1. Has a kite.\n\n   Group 1:\n\n   Group 1a\n   * Red\n\n   Group 1b\n   * Blue"
+    )
+    assert lead_ins(found)[1:] == [
+        ("Group 1:", ("1. Has a kite.",)),
+        ("Group 1a", ("1. Has a kite.", "Group 1:")),
+        ("Red", ("1. Has a kite.", "Group 1:", "Group 1a")),
+        ("Group 1b", ("1. Has a kite.",)),
+        ("Blue", ("1. Has a kite.", "Group 1b")),
+    ]
+
+
+def test_a_groups_list_ends_where_its_numbers_start_again() -> None:
+    found = check(
+        "Inclusion Criteria:\n\n1. Has a kite.\n\n   One of these:\n   1. Red\n   2. Blue\n   1. Can draw"
+    )
+    assert lead_ins(found)[-2:] == [
+        ("2. Blue", ("1. Has a kite.", "One of these:")),
+        ("1. Can draw", ("1. Has a kite.",)),
+    ]
+
+
+def test_a_short_line_inside_an_item_with_no_group_stays_a_rule() -> None:
+    found = check("Inclusion Criteria:\n\n1. Kites\n   * Red\n   Can draw\n   * Blue")
+    assert ("rule", "inclusion", "Can draw") in units(found)
+
+
+def test_numbers_that_go_on_deeper_are_beside_the_item_they_go_on_from() -> None:
+    found = check(
+        "Exclusion Criteria:\n\n* 1\\. Has a fish 2. Has a frog\n\n  3\\. Has a newt\n\n  4\\. Has a toad"
+    )
+    assert [(unit.kind, unit.lead_ins) for unit in found.units[1:]] == [("rule", ())] * 3
+
+
+def test_an_item_ending_in_a_colon_leads_a_list_numbered_in_another_style() -> None:
+    found = check(
+        "Inclusion Criteria:\n\n1. Has a string\n2. Has a kite as follows:\n\na. Red\nb. Long\n3. Can draw"
+    )
+    kite = "2. Has a kite as follows:"
+    assert lead_ins(found) == [
+        ("1. Has a string", ()),
+        (kite, ()),
+        ("a. Red", (kite,)),
+        ("b. Long", (kite,)),
+        ("3. Can draw", ()),
+    ]
+    assert failures(found) == []
+
+
+def test_an_item_ending_in_a_colon_leads_the_paragraph_after_it_only() -> None:
+    found = check(
+        "Inclusion Criteria:\n\n* Kites\n  * Can fly a kite:\n\nNo fear of heights.\n\nHas string."
+    )
+    assert lead_ins(found)[1:] == [
+        ("Can fly a kite:", ("Kites",)),
+        ("No fear of heights.", ("Kites", "Can fly a kite:")),
+        ("Has string.", ()),
+    ]
+
+
+def test_the_end_of_an_item_cut_onto_the_next_line_is_part_of_it() -> None:
+    found = check("Inclusion Criteria:\n\n* Kites are allowed per PI\n\ndiscretion.\n* Can draw")
+    assert [unit.text for unit in found.units[1:]] == [
+        "Kites are allowed per PI\n\ndiscretion.",
+        "Can draw",
+    ]
+
+
+@pytest.mark.parametrize(
+    "line", ["exclusion criteria for kites", "excluded if a fish is owned", "not eligible if:"]
+)
+def test_a_line_that_may_open_the_other_list_is_never_joined_to_an_item(line: str) -> None:
+    found = check(f"Inclusion Criteria:\n\n* Has a kite and\n\n{line}\n* Has a fish")
+    assert found.units[1].text == "Has a kite and"
+
+
+@pytest.mark.parametrize("before", ["* Has a kite", "    * Has a kite\nof string", "A kite"])
+def test_a_bare_name_of_the_other_list_inside_an_item_places_nothing_after_it(before: str) -> None:
+    found = check(f"Inclusion Criteria:\n\n{before}\n   Exclusion:\n   * Fish\n* Frog")
+    assert [unit.section for unit in found.units if unit.text in ("Fish", "Frog")] == [None, None]
+    assert not placeable(found)
+
+
+def test_a_line_that_opens_the_other_list_is_never_absorbed_into_an_item() -> None:
+    """On random blocks: whatever comes before it, nothing after such a line is on the first list."""
+    lines = [
+        "* Has a kite",
+        "  * Red",
+        "text that runs",
+        "   Kite group 1:",
+        "  --Dash",
+        "1. One",
+        "or",
+    ]
+    openers = ["   Exclusion:", "Not eligible:", "      Patients will be excluded if:"]
+    draw = random.Random(20261222)
+    for _ in range(2000):
+        before = [draw.choice(lines) for _ in range(draw.randint(0, 5))]
+        after = draw.choice(["* Fish", "   Fish", "  * Fish"])
+        found = check("\n".join(["Inclusion Criteria:", *before, draw.choice(openers), after]))
+        assert found.units[-1].text.endswith("Fish") and found.units[-1].section is None

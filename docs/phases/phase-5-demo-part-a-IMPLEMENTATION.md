@@ -526,6 +526,37 @@ hand-editing a split file: a new version, locked and scored on the test half as 
 re-run (the fourth hard rule and therefore the sample can move by a trial; recorded). *Estimated, not measured:* 600 to
 900 rules across the 32 trials (§2's bullet-line counts).
 
+**As built (step 7, 2026-12-22, the first read, under v2).** The sample is 32 different trials, 8 a story, none shared
+between stories; v2 cut them into 870 rules and 119 lead-ins. Claude read every unit beside the record's own lines.
+**No rule was on the wrong list.** The errors were in what a rule carries with it, and in what counts as a rule:
+
+| Trial | Story | The splitter's error |
+|---|---|---|
+| NCT04696029 | medullo | The three rules of "Cohort 2- Molecular Very High Risk" carried a lead-in ending "Cohort 1- Molecular High Risk:", and the Cohort 2 line was itself a rule |
+| NCT06465199 | nb | One lead-in, ending "NB participants with active disease need to meet the following criteria:", was carried by the rules for ETMR/ATRT, DIPG and Ewing sarcoma/osteosarcoma too |
+| NCT07390539 | medullo | The rules for "--Non-measurable disease" were under "--Measurable disease"; the last word of an item ("discretion.") was a rule |
+| NCT07932808 | nb | Exclusions 1 and 2 (under 1 year of age; progressive disease) were a lead-in over exclusions 3 to 7, so they would not have been judged |
+| NCT05096481, NCT06172296, NCT07477457, NCT06465199 | medullo, nb, osteo, nb | A line ending in a colon was a rule of its own, apart from the list or paragraph it introduces ("Normal ECHO defined as:"); logged as `open_list` |
+
+**So there is a v3** (any splitter error sends it back, §12.3's step 6 note). A line that opens a group inside an item
+is its own lead-in, for that group only; numbers that go on from an item's own are beside it; a numbered item ending in
+a colon leads a list numbered in another style, or the one paragraph after it; a word cut onto the next line rejoins
+its item. **Against v2, over the 721 records: no character changed lists, the same 685 are placeable, 76 records changed**,
+and Claude read the change in each. `open_list` is logged 157 times (226 before). Dev is the same, 1,264 of 1,385.
+
+**A hole found on invented blocks, not in any record, and closed:** a line such as "Exclusion:" set in under an item was
+taken as the item's own words, so what followed stayed on the inclusion list with nothing logged. v2 had it too. Now
+such a line, however far in, leaves what follows unplaced. Checked on 240,000 random blocks and the 721 records: none
+breaks it.
+
+**Disclosed:** none of the seven trials with an error is in either half of the known answer. Reading the 76 changed
+records did show changed lines from three test-half trials (NCT04308330, NCT04807881, NCT05800210) and one dev-half
+trial (NCT01371630), so v3's test score, like v2's, is not independent.
+
+**Not fixable from the text, so left as the record has it:** a group's name with no colon at the end of the rule before
+it, and "Age" over every rule (NCT07932808); bullets set in under the wrong item (NCT07698899); several rules run
+together in one line (NCT05857969, NCT07477457, and 1 and 2 in NCT07932808); a rule cut short (NCT07357519).
+
 ## 14. What this part publishes (its share of `planning/07` §12)
 
 In `demo/summary.json` (schema-versioned, Phase 6 Delivers 2) and a short table in the evidence folder:
@@ -595,7 +626,7 @@ items 2-4 (three stories; one Sonnet build; the probe is already run, so 4 is mo
 | 4 **[prompts written 2026-12-21 ~1:45 PM, split in two (his OK): 4a `scratch/p5-s4a-settings-fetch-rules-freeze-prompt.md` (settings, fetch, rules 1-3, selection, story freeze, `demo-check`, the large-file exclude for `demo/snapshot/`); 4b `scratch/p5-s4b-splitter-score-sample-prompt.md` (splitter, known answer, halves, score, lock, rule 4, sample, split, summary), run after 4a is reviewed and committed; a 100-record design sample in gitignored `scratch/ctgov-sample/`]** **[4a built 2026-12-21 ~3:00 PM (Sonnet, report `scratch/p5-s4a-report.md`), reviewed ~3:30 PM (Opus): no defect in the fetch, the rules, the selection or the freeze; one fix at review, `demo/check.py` and `demo/cli.py` taken off `STDLIB_ONLY` (they load nltk through `stories.py`); `make check` 3,369 passed, web 145. Dispositions of its notes: real-record fixtures for the hard rules (§9.2) are added at step 5 from the committed snapshot, by Opus, so §9.2 stands; selection file sizes are checked at step 5 before the commit (its estimate about 410 KB for `all`); step 5 runs away from ClinicalTrials.gov's weekday refresh (about 8 AM Central); a stopped fetch leaves a partial folder that he deletes by hand, by design (never re-fetched in place); the age words are "open to ages 12 years to 39 years", more exact than §9.1's example when units differ; "not indexed by condition" is noted for Phase 6's wording. Real Punkt numbers the four stories at their own full stops (14, 14, 14, 15 sentences)]** **[4b built 2026-12-21 ~3:55 PM (Sonnet, report `scratch/p5-s4b-report.md`), reviewed ~4:05 PM (Opus): one defect fixed (a rule mentioning the other list moved the rules after it, §11.4's note), one error in the prompt fixed (headings in the score, §12.3's note), the lock widened to the yardstick; 93 of the 95 scratch blocks placeable (92 as built); `make check` 3,484, web 145. Nothing extracted, drawn, scored or locked. **For step 6, in order:** commit the known answer and the draw; develop on dev; commit `splitter.py`; lock, `demo select`, one commit; then the test half. **Dev-half work already known:** a colon heading stays over later rules it does not cover (NCT04055220: E10 to E25 quoted under a note on who with HIV may take part); a flat list under a colon item (50 rules, 20 trials) loses its lead-in; merged paragraphs. `SELECTION_WORDS` in `sample.py` is Claude's placeholder, his to rewrite in Phase 6]** | The code: settings, fetch, hard rules, splitter, scoring, sample, freeze, `demo-check`, the tests, on fakes and on the scratch fetch | **Sonnet from a `scratch/` prompt; Opus reviews** | his, C-code |
 | 5 **[done 2026-12-21 ~4:25 PM: `demo snapshot` ran in 11 seconds at 4:18 PM Central, his OK; `demo/snapshot/2026-12-21/`, 13.7 MB, API 2.0.5, data processed 2026-12-21T10:00:04; **469 / 40 / 108 / 132** (all, medullo, nb, osteo), equal to the counts he read in his browser; 721 distinct studies. Rules 1-3 pass **67 / 20 / 48 / 57**. Real-record tests in `tests/demo/test_real_records.py`, read from the snapshot in place, not cut out of it; every age unit occurs, no record says "N/A" (that case stays on an invented one). The splitter's coverage holds on all 721. `selection/all.json` is 769 KB, under the 1,024 KB hook; rule 4 will add a little. As the splitter stands, rule 4 would set aside 20 / 2 / 11 / 10 (a count only; no block read)]** | `settings.toml` committed; **then** the snapshot; the selection by rules 1-3 | Opus runs; him commits | his: settings, then the snapshot |
 | 6 **[done 2026-12-22 ~11:58 AM: v1 97.2% with one splitter error, v2 97.2% with none (§12.3). In order: extracted (134 studies, 547 KB), drawn (67 / 67), developed on dev (91.3%; none of the 121 disagreements a wrong list by the splitter; §12.3's note). Committed `3748ad0`; the 98% trigger replaced (his); locked, and `demo select` with rule 4: 63 / 19 / 40 / 50 pass. **Test half scored once (v1): 97.2%, 39 disagreements read, one the splitter's error (§12.3).** v2 built (three missed-heading shapes). Locked, rule 4 on, scored once]** | The known answer extracted, halves drawn; splitter development on dev; **lock-v1; the test half scored once** (§12) | Opus | his: lock, then the score |
-| 7 | Rule 4; the sample; the split of the sampled trials; **Claude's read of each** (§13) | Opus | his |
+| 7 **[2026-12-22: sampled and split under v2, every trial read (~4:30 PM); errors found, v3 built and committed before its lock (§13). Left: the lock, `demo select`, the test half scored once, `demo sample`, `demo split`, `demo/split-read.md`]** | Rule 4; the sample; the split of the sampled trials; **Claude's read of each** (§13) | Opus | his: v3, then the rest |
 | 8 | `summary.json`, the explanation's first half, the close: DoD, START HERE, ROADMAP | Opus; him | his close commit, pushed, CI green |
 
 **In the waits** (steps 2-3 are his reading time): Phase 6 Part B's IMPLEMENTATION doc and build (D8), and step 4's
@@ -704,6 +735,16 @@ showing the processing date (`DATA-LICENSES.md`). The page's stated reason is th
   other project's key has spent since 12/16* (the balance is shared, `planning/09` F6); lines 5-6 cap at $5.50. Read
   from the dashboard at Part B's first paid call.
 - **"Eligible" in 297 of 721 blocks**: the word check skips the trial's quoted text by its markup (Phase 6 finding 5).
+- **Lead-ins that are requirements themselves** (*added 2026-12-22, step 7's read*). D3 judges the innermost bullets
+  only. In about 30 of the sample's 140 lead-ins (Claude's reading) the line above states a requirement of its own, and
+  so gets no label. The clearest: NCT05096481's "Patients must have a diagnosis of medulloblastoma that is recurrent,
+  progressive or refractory" has one bullet under it, on measurable disease, and the medulloblastoma story is newly
+  diagnosed. **Recommended for Part B's doc:** judge a lead-in too when it states a requirement. The split does not
+  change; the number of judgments does.
+- **Rules that read against their list** (*added 2026-12-22*), as the record has them: "No history of other cancer" on an
+  exclusion list (NCT01853631); signed consent on one (NCT06172296); "Male sex at birth and commitment to acceptable form
+  of contraception ... as an inclusion criterion" on one (NCT06235125); an exclusion list whose one rule is "None"
+  (NCT00588068). Part B's prompt and his review need to expect them.
 - **Set-asides are many** (for neuroblastoma, about 56 of 108): the story page needs a compact form for them (Phase 6).
 
 ## 22. Deliberately not in this part

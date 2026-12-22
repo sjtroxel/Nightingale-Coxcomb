@@ -2,7 +2,28 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-22 ~11:58 AM (PHASE 5 PART A: STEP 6 DONE; STEP 7 NEXT)
+## START HERE — where things stand, 2026-12-22 ~4:45 PM (PHASE 5 PART A: STEP 7, SPLITTER v3 BUILT, NOT LOCKED)
+
+> **Step 7 is half done.** **This block rides in the commit of splitter v3's code; read that commit's CI first.** The
+> sample was drawn and all 32 trials read under v2: **no rule on the wrong list**, but lead-ins that named the wrong
+> group and two exclusions that would not have been judged (Part A doc §13, the table). v3 fixes them. Against v2 no
+> character of the 721 records changed lists, and the same 685 are placeable. `demo/selection/` is without rule 4 in this
+> commit, and there is no `demo/sample/` or `demo/split/`, because v3 has no lock yet. Free; spend **$8.31 of $30**.
+>
+> **Next, in this order, one commit for all of it:**
+> 1. `demo splitter-lock` (needs v3 committed), `demo select` (expect 63 / 19 / 40 / 50 again).
+> 2. `demo splitter-score --test`, once. Read every disagreement.
+> 3. `demo sample` (expect the same 32 trials), `demo split`; read the splits again where v3 changed them; write
+>    `demo/split-read.md`.
+>
+> Then step 8 (`summary.json`, the explanation's first half, Part A's close).
+>
+> **For Part B's doc** (§21): about 30 lead-ins are requirements themselves and get no label under D3.
+>
+> **Open, his:** the README's status line and `SELECTION_WORDS`, to re-read in his own words by Phase 6-7. **Calendar:**
+> Part A was estimated to land 12/24-12/26; the 1/17 target is re-read at Part A's close (D8).
+
+## 2026-12-22, midday — Part A step 6 (the START HERE block as it stood)
 
 > **Step 6 is done.** **This block rides in its last commit (v2's lock, the selection, v2's score); read that commit's CI
 > first.** The splitter's section agreement with NIH's file on the unseen half: **v1 97.2%, with one real error; v2

@@ -6,9 +6,11 @@ rule with no section heading above it has ``section = None`` and is logged as ``
 rule under a line that opens a list and names the **other** list without being a heading we can read: what
 follows it may be on either, and a rule on the wrong list means its opposite.
 
-**This file is hashed by its version's lock, ``demo/splitter/lock-v2.json``.** After the lock, a change
+**This file is hashed by its version's lock, ``demo/splitter/lock-v3.json``.** After the lock, a change
 here is a new version. v1 is in git at ``c81ca93``. It missed a heading run into a sentence, one with a
-full-width colon, and one after a section number at the end of a rule (IMPLEMENTATION doc §12.3).
+full-width colon, and one after a section number at the end of a rule (IMPLEMENTATION doc §12.3). v2 is at
+``6fa91f5``. Its lists were right in every sampled trial, but a line that opens a group inside an item
+("Cohort 1:") was read as the item's own words, so the next group's rules carried it too (§13).
 
 Standard library only (``tests/test_architecture.py``). No model, no network, no file.
 """
@@ -19,7 +21,7 @@ import re
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-SPLITTER_VERSION = "v2"
+SPLITTER_VERSION = "v3"
 
 SECTION_HEADING = "section_heading"
 HEADING = "heading"
@@ -67,6 +69,9 @@ _INLINE_LABEL = re.compile(r"\s+(?=(?P<letter>[A-Z])-?(?P<number>\d{1,2})\\?[.)]
 _QUANTITY = re.compile(r"[<>≤≥=]|\d+(?!\d|st\b|nd\b|rd\b|th\b)")
 # Full-width punctuation, read as the plain character. One for one, so every offset holds.
 _WIDE = str.maketrans("\uff1a\uff1b\uff08\uff09\uff0c", ":;(),")
+# "--Measurable disease": a group's name inside an item.
+_DASHES = re.compile(r"-{2,3}(?=[A-Za-z])")
+_FIRST_LABELS = frozenset({"1", "a", "i"})
 _CONNECTIVE = re.compile(r"(?:and|or|and/or)[,;:]?", re.IGNORECASE)
 
 _PHRASE = r"(?:non[\s-]+)?(?:inclusion|exclusion)\s+criteria"
@@ -175,12 +180,14 @@ class _Piece:
     body: str  # without marks, escapes and bold marks: what the classification reads
     numbered: bool = False  # its mark is a number or a letter, not a bullet
     label: tuple[str, int] | None = None  # (style, number), when the mark can be counted
+    first: bool = False  # its number starts a list: "1.", "a.", "i."
     inline: bool = False  # an item that starts inside another item's line
     note: bool = False  # a footnote: "*a previously collected product can be used"
     section: str | None = None
     is_section: bool = False
     is_heading: bool = False
     introduces: bool = False  # a colon line over one plain paragraph: its lead-in
+    group: bool = False  # a line inside an item that opens a group of what the item holds
     prefix: str | None = None  # the heading a section heading opens
     opens: frozenset[str] = (
         frozenset()
@@ -211,6 +218,17 @@ class _Flat:
     owner: int
     floor: int  # the indent of its first item
     whole: bool  # up to the owner's next number, not the first item only
+    style: str | None = None  # its numbers' style, when it is a numbered list
+
+
+@dataclass
+class _Group:
+    """The part of an item that a line inside it opens ("Cohort 1:", then its rules)."""
+
+    at: int  # the line's index
+    owner: int  # the item it is inside
+    listed: bool  # it opens a list, not one paragraph
+    start: _Piece | None = None  # its first item
 
 
 def unescape(text: str) -> str:
@@ -255,6 +273,15 @@ def _names(body: str, margin: bool) -> frozenset[str]:
     if margin and _EXCLUDING.search(text):
         found.add(EXCLUSION)
     return frozenset(found)
+
+
+def _opened_by(body: str) -> frozenset[str]:
+    """The lists that a line with no mark, ending in a colon, names, however far in it starts: "Exclusion:",
+    "Patients will be excluded if:". Such a line is never the words of the item above it."""
+    if not body.endswith(":"):
+        return frozenset()
+    bare = _BARE.fullmatch(body.rstrip(" :"))
+    return _names(body, margin=True) | ({bare.group("kind").lower()} if bare else set())
 
 
 def _section_of(body: str, marked: bool, indent: int) -> tuple[str | None, str | None] | None:
@@ -352,8 +379,96 @@ def _label_of(marks: str) -> tuple[str, int] | None:
     return f"{'a' if number.islower() else 'A'}{close}", ord(number.lower()) - ord("a") + 1
 
 
+def _first(marks: str) -> bool:
+    found = _LABEL.search(marks)
+    return found is not None and found.group("number").lower() in _FIRST_LABELS
+
+
+def _next_indent(lines: list[tuple[int, str]], offset: int) -> int:
+    later = next(line for at, line in lines if at > offset)
+    return len(later) - len(later.lstrip())
+
+
+def _is_marked(content: str) -> bool:
+    return bool(_MARKS.match(content))
+
+
+def _opens_group(
+    lines: list[tuple[int, str]], number: int, pieces: list[_Piece], groups: dict[int, str]
+) -> int | None:
+    """The index of the item that the unmarked line ``number`` opens a group in, if it opens one.
+
+    A line inside an item that ends in a colon does, when the item holds a list from there on. So does one
+    with no colon, when the item has a group already and this line has the same shape: it sits between two of
+    the item's own rules, or starts with dashes ("--Measurable disease", "--Non-measurable disease").
+    """
+    line = lines[number][1]
+    indent, content = len(line) - len(line.lstrip()), line.strip().translate(_WIDE)
+    if not indent or number + 1 == len(lines) or content.startswith("\\*"):
+        return None
+    text = _plain(_COMMENT.sub("", content))
+    follows = lines[number + 1][1]
+    deep = len(follows) - len(follows.lstrip())
+    listed = _is_marked(follows.strip())
+    found = _DASHES.match(content)
+    dashes = found.group() if found else ""
+    owner = next(
+        (at for at in range(len(pieces) - 1, -1, -1) if pieces[at].indent < indent),
+        None,
+    )
+    colon = text.endswith(":")
+    # At the end of a rule, before the next one.
+    past = owner is not None and deep <= pieces[owner].indent
+    if listed and (dashes or (colon and past)):
+        # Beside an outer item's earlier group, however far in this line starts.
+        same = [at for at, kind in groups.items() if kind == dashes and pieces[at].indent < deep]
+        inside = [at for at in same if all(p.indent > pieces[at].indent for p in pieces[at + 1 :])]
+        owner = inside[-1] if inside else owner
+    if owner is None or not pieces[owner].marked or deep <= pieces[owner].indent:
+        return None
+    if colon:
+        if len(text) > COLON_HEADING_MAX:
+            return None
+        if owner in groups:
+            return owner
+        for _, later in lines[number + 1 :]:
+            if len(later) - len(later.lstrip()) <= pieces[owner].indent:
+                return None
+            if _is_marked(later.strip()):
+                return owner
+        return None
+    if not listed or len(text) > HEADING_MAX or text.endswith((".", ";", ",", "?", "!")):
+        return None
+    if _QUANTITY.match(text) or not re.search(r"[A-Za-z]", text):
+        return None
+    if dashes:
+        return owner
+    above = pieces[-1]
+    beside = above.group or (above.marked and above.indent == indent == deep)
+    return owner if owner in groups and beside else None
+
+
+def _runs_on(content: str, previous: _Piece) -> bool:
+    """Whether a line at the margin is the end of the item above ("... permitted per PI", "discretion.")."""
+    return (
+        previous.marked
+        and not previous.is_section
+        and content[:1].islower()
+        and not content.endswith(":")
+        and not _names(content, margin=True)  # it may open the other list
+        and bool(re.search(r"[A-Za-z0-9,]$", previous.body))
+    )
+
+
 def _pieces(block: str) -> list[_Piece]:
     pieces: list[_Piece] = []
+    groups: dict[int, str] = {}  # the items that hold a group, and the dashes its line starts with
+    lines = [
+        (offset, line)
+        for offset, line in _lines(block)
+        if _COMMENT.sub("", line).strip() not in ("", "-", "\\-")
+    ]
+    numbers = {offset: number for number, (offset, _) in enumerate(lines)}
     pending: int | None = None  # the start of a separator seen before any piece
     for offset, line in _lines(block):
         indent = len(line) - len(line.lstrip())
@@ -391,13 +506,21 @@ def _pieces(block: str) -> list[_Piece]:
             marked = bool(mark)
             previous = pieces[-1] if pieces else None
             section = _section_of(text, marked, indent)
+            owner = None
+            if number == 0 and not marked and section is None and len(cuts) == 1:
+                owner = _opens_group(lines, numbers[offset], pieces, groups)
             if (
                 number == 0
                 and not marked
                 and section is None
+                and owner is None
+                and not _opened_by(text)
                 and previous is not None
                 and not previous.is_section
-                and indent > previous.indent
+                and not (not previous.marked and _opened_by(previous.body))
+                and (
+                    (indent > previous.indent and not previous.group) or _runs_on(content, previous)
+                )
             ):
                 previous.end = piece_end  # a continuation line of the item above
                 previous.body = f"{previous.body} {text}"
@@ -412,11 +535,19 @@ def _pieces(block: str) -> list[_Piece]:
                 text,
                 numbered=bool(_NUMBERED.search(mark)),
                 label=_label_of(mark),
+                first=_first(mark),
                 inline=deeper > 0,
                 note=not marked and number == 0 and content.startswith("\\*"),
             )
             if section is not None:
                 piece.is_section, piece.section, piece.prefix = True, section[0], section[1]
+            if owner is not None:
+                piece.group = True
+                dashes = _DASHES.match(content)
+                groups[owner] = dashes.group() if dashes else ""
+                piece.indent = max(
+                    pieces[owner].indent + 1, min(indent, _next_indent(lines, offset))
+                )
             pieces.append(piece)
     if not pieces and pending is not None:
         pieces.append(_Piece(pending, len(block.rstrip()), 0, False, ""))
@@ -442,12 +573,23 @@ def _mark_headings(pieces: list[_Piece]) -> None:
             piece.body.endswith(":") or after.indent > piece.indent or over_items
         ):
             piece.opens = _names(piece.body, margin)
+            if not piece.marked:
+                piece.opens |= _opened_by(piece.body)
         elif margin and not piece.is_section and (run_in := _RUN_IN.match(piece.body)):
             prefix = run_in.group("prefix")
             if _combined(prefix):
                 piece.opens = frozenset({INCLUSION, EXCLUSION})
             elif not _sentence_like(prefix):
                 piece.opens = frozenset({_kind(run_in)})
+        if piece.marked and piece.body.endswith(":"):
+            # "* Ability to tolerate collection:" over a plain paragraph: that paragraph is what it says.
+            piece.introduces = not (
+                after.marked
+                or after.is_section
+                or after.is_heading
+                or after.introduces
+                or after.group
+            )
         if piece.is_section or piece.marked or piece.indent or piece.note or after.is_section:
             continue
         body = piece.body
@@ -470,9 +612,11 @@ def _flat_list(placed: list[_Placed], piece: _Piece) -> _Flat | None:
     where the list ends, so only the first item after it is certain to be in it.
     """
     owner = len(placed) - 1
-    if owner < 0 or not piece.marked or piece.numbered:
+    if owner < 0 or not piece.marked:
         return None
     above = placed[owner]
+    if piece.numbered:
+        return _numbered_flat(above, owner, piece)
     if above.piece.is_heading or above.piece.is_section or not above.piece.marked:
         return None
     if not above.piece.body.endswith(":"):
@@ -486,6 +630,19 @@ def _flat_list(placed: list[_Placed], piece: _Piece) -> _Flat | None:
     return None
 
 
+def _numbered_flat(above: _Placed, owner: int, piece: _Piece) -> _Flat | None:
+    """The list a numbered item ending in a colon has, when its numbers are of another style and no further in
+    ("4. Normal ECHO defined as:", then "i. ...")."""
+    mine, its = piece.label, above.piece.label
+    if not (above.piece.numbered and above.piece.body.endswith(":") and mine and its):
+        return None
+    if above.piece.is_heading or above.piece.is_section or mine[0] == its[0]:
+        return None
+    if piece.first and piece.indent <= above.piece.indent:
+        return _Flat(owner, piece.indent, whole=True, style=mine[0])
+    return None
+
+
 def _over(flat: _Flat, owner: _Piece, piece: _Piece) -> bool:
     """Whether ``piece`` is past the end of a flat list that has its first item already."""
     if not piece.marked or piece.indent < flat.floor:
@@ -494,8 +651,39 @@ def _over(flat: _Flat, owner: _Piece, piece: _Piece) -> bool:
         return piece.indent <= flat.floor
     if not piece.numbered:
         return False
+    if flat.style and piece.label and piece.label[0] == flat.style:
+        return False
     same = piece.label and owner.label and piece.label[0] == owner.label[0]
     return bool(same) or piece.indent <= flat.floor
+
+
+def _same_series(placed: list[_Placed], items: list[int], label: tuple[str, int]) -> int | None:
+    """The open item whose numbers ``label`` goes on with, past a number we did not see on a line."""
+    for at in reversed(items):
+        its = placed[at].piece.label
+        if its and its[0] == label[0] and 0 < label[1] - its[1] <= 5:
+            return at
+    return None
+
+
+def _still_in(
+    groups: list[_Group], placed: list[_Placed], piece: _Piece, parents: list[int], beside: bool
+) -> list[_Group]:
+    """The groups that ``piece`` is in, outermost first. ``beside``: it opens the item's next group."""
+    kept: list[_Group] = []
+    reached = set(parents)
+    for group in groups:
+        if group.owner not in reached or (beside and group.owner == parents[-1]):
+            break
+        first = group.start
+        if first is not None and piece.indent <= first.indent:
+            if not piece.marked and not piece.note and not piece.group:
+                break  # a paragraph after its list, as after a heading's
+            if piece.first and piece.label and first.label and piece.label[0] == first.label[0]:
+                break  # the numbers start again: another list
+        kept.append(group)
+        reached.add(group.at)
+    return kept
 
 
 def _place(pieces: list[_Piece]) -> list[_Placed]:
@@ -506,6 +694,7 @@ def _place(pieces: list[_Piece]) -> list[_Placed]:
     labels: dict[tuple[str, int], int] = {}  # the latest item with each number, in this section
     placed: list[_Placed] = []
     introducer: int | None = None  # a colon line waiting for its paragraph
+    groups: list[_Group] = []  # the groups we are in, outermost first
     for piece in pieces:
         here = len(placed)
         if piece.opens and piece.opens != {section}:
@@ -521,7 +710,7 @@ def _place(pieces: list[_Piece]) -> list[_Placed]:
             section = piece.section
             headings = [_Heading(_PREFIX_LEVEL, piece.prefix, here)] if piece.prefix else []
             placed.append(_Placed(piece, section, ()))
-            introducer, flats, labels = None, [], {}
+            introducer, flats, labels, groups = None, [], {}, []
             continue
         if piece.is_heading:
             level = _COLON_LEVEL if piece.body.endswith(":") else _PLAIN_LEVEL
@@ -541,6 +730,9 @@ def _place(pieces: list[_Piece]) -> list[_Placed]:
         elif not piece.marked and not piece.indent and introducer is None:
             # A paragraph at the margin after a colon heading's list is not in that list.
             headings = [i for i in headings if i.level != _COLON_LEVEL or not i.items]
+        elif piece.label and (series := _same_series(placed, items, piece.label)) is not None:
+            # "3." inside "1. ... 2. ...": the same numbers going on, not a list of their own.
+            items = [at for at in items if at in placed[series].parents]
         for number, flat in enumerate(flats):
             if _over(flat, placed[flat.owner].piece, piece):
                 flats = flats[:number]
@@ -549,13 +741,24 @@ def _place(pieces: list[_Piece]) -> list[_Placed]:
             flats.append(started)
         base = [*placed[flats[-1].owner].parents, flats[-1].owner] if flats else []
         parents = [*base, *(at for at in items if at not in base)]
+        opens = piece.group and bool(parents)
+        under = opens and pieces[here - 1].group  # "Group 1:" with "Group 1a" right under it
+        groups = _still_in(groups, placed, piece, parents, opens and not under)
+        for group in groups:
+            if group.at not in parents:
+                parents.insert(parents.index(group.owner) + 1, group.at)
+            group.start = group.start or piece
+        owner = parents[-1] if opens else -1
+        groups = [group for group in groups if group.listed]
         if introducer is not None:
-            parents.append(introducer)
+            parents += [at for at in (*placed[introducer].parents, introducer) if at not in parents]
         for at in parents:
             placed[at].has_children = True
         quoted = tuple(item.text for item in headings)
         placed.append(_Placed(piece, section, quoted, parents=tuple(parents)))
         introducer = here if piece.introduces else None
+        if opens:
+            groups.append(_Group(here, owner, pieces[here + 1].marked or pieces[here + 1].group))
         if piece.marked:
             for item in headings:
                 item.items += 1

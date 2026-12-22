@@ -33,6 +33,8 @@ from tests.demo.builders import (
 )
 from tests.demo.test_splitter_score import block_for, nih, trial_file, with_block
 
+VERSION = splitter.SPLITTER_VERSION
+
 SETTINGS = real_settings()
 NOT_PLACEABLE_BLOCK = "* A rule under no list"
 
@@ -219,7 +221,7 @@ def test_a_whole_demo_passes_the_check(tmp_path: Path) -> None:
     said = "\n".join(line.text for line in lines)
     for name in (
         "splitter/score-dev.json: equals",
-        "splitter/score-test-v2.json: equals",
+        f"splitter/score-test-{VERSION}.json: equals",
         "sample/nb.json: equals",
         f"split/{nct(100)}.json: equals",
         "summary.json: equals",
@@ -243,11 +245,11 @@ def _edit(path: Path) -> None:
     ("break_it", "says"),
     [
         (lambda d: _edit(d / "splitter" / "score-dev.json"), "score-dev.json: differs"),
-        (lambda d: _edit(d / "splitter" / "score-test-v2.json"), "score-test-v2.json: differs"),
-        (lambda d: (d / "splitter" / "lock-v2.json").unlink(), "without a matching lock"),
-        (lambda d: (d / "splitter" / "lock-v2.json").write_text('{"schema_version": 1}'),
+        (lambda d: _edit(d / "splitter" / f"score-test-{VERSION}.json"), f"score-test-{VERSION}.json: differs"),
+        (lambda d: (d / "splitter" / f"lock-{VERSION}.json").unlink(), "without a matching lock"),
+        (lambda d: (d / "splitter" / f"lock-{VERSION}.json").write_text('{"schema_version": 1}'),
          "does not name splitter.py"),
-        (lambda d: (d / "splitter" / "lock-v2.json").write_text("x"), "does not read"),
+        (lambda d: (d / "splitter" / f"lock-{VERSION}.json").write_text("x"), "does not read"),
         (lambda d: (d / "splitter" / "notes.txt").write_text("x"), "not a splitter file"),
         (lambda d: (d / "splitter" / "known-answer.json").unlink(), "without a known answer"),
         (lambda d: (d / "splitter" / "known-answer.json").write_text("{}"), "does not read"),
