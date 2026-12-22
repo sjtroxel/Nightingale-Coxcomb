@@ -2,20 +2,20 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-22 ~11:08 AM (PHASE 5 PART A: STEP 6, SPLITTER V2 BUILT; ITS LOCK NEXT)
+## START HERE — where things stand, 2026-12-22 ~11:58 AM (PHASE 5 PART A: STEP 6 DONE; STEP 7 NEXT)
 
-> **This block rides in the commit that holds v1's score and v2's code; read that commit's CI first.** **v1's test half,
-> scored once: 97.2%** (1,375 of 1,414; 95% 96.3% to 98.0%). Of 39 disagreements, 21 are paragraphs under no heading,
-> refused by design; 17 are NIH's file against the record; **1 is the splitter's error, and a serious one**: a missed
-> exclusion heading left four exclusion rules on the inclusion list, unlogged (NCT03721068). By his 12/22 rule (any
-> splitter error means a v2), **v2 is built**: three shapes of missed heading fixed, five of 721 records changed, all read
-> and right. No trial with the error had passed selection. Project spend unchanged, **$8.31 of $30**.
+> **Step 6 is done.** **This block rides in its last commit (v2's lock, the selection, v2's score); read that commit's CI
+> first.** The splitter's section agreement with NIH's file on the unseen half: **v1 97.2%, with one real error; v2
+> 97.2%, with none** (1,375 of 1,414 both times; 95% 96.3% to 98.0%). v1 had left four exclusion rules on the inclusion list,
+> unlogged (NCT03721068); v2 refuses that trial. Both scores are published; v2's is not independent of v1's finding.
+> Rule 4 is on: **63 / 19 / 40 / 50** trials pass for all / medullo / nb / osteo. Project spend unchanged, **$8.31 of $30**.
 >
-> **`demo/selection/` is on rules 1-3 in this commit** (67 / 20 / 48 / 57): v2 has no lock yet, so rule 4 is off.
->
-> **Next:** `demo splitter-lock` (v2), `demo select` (rule 4 back on), `demo splitter-score --test` once, every disagreement
-> read; **one commit** for all three. Any splitter error there means a v3. Then step 7 (the sample, the split files, each
-> read).
+> **Next: step 7** (Part A doc §10, §13, §18 row 7), free, on the laptop, a fresh Opus session:
+> 1. `demo sample` (8 per story, by seed), `demo split`.
+> 2. Claude reads every sampled trial's split against its record, `demo/split-read.md` (§13). Look for: a rule on the
+>    wrong list, a heading with no colon that stays over general rules, `open_list` items, a rule read as a heading (it
+>    would not be judged). A splitter error found here means a v3.
+> 3. **His commit**, one for all of it. Then step 8 (`summary.json`, the explanation's first half, Part A's close).
 >
 > **Open, his:** the README's status line and `SELECTION_WORDS` in `demo/sample.py` were rewritten by Claude at his ask on
 > 12/22; he re-reads both in his own words by Phase 6-7. **Calendar:** Part A was estimated to land 12/24-12/26; the 1/17
