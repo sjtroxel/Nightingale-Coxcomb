@@ -2,18 +2,16 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-22 ~8:50 AM (PHASE 5 PART A: STEP 6 HALF DONE; HIS CALL, THEN THE LOCK)
+## START HERE — where things stand, 2026-12-22 ~9:35 AM (PHASE 5 PART A: STEP 6, THE SPLITTER LOCKED; THE TEST HALF NEXT)
 
-> **This block rides in the step 6 development commit; read that commit's CI first.** Done this morning: NIH's known
-> answer extracted (134 studies), the halves drawn (67 dev, 67 test), `splitter.py` developed on the dev half. **Dev
-> 91.3%, and none of the 121 disagreements is a rule the splitter put on the wrong list**: 46 are NIH's file
-> contradicting the trial's own heading, 75 are records with no heading, refused by design (Part A doc §12.3's note).
-> The test half is unopened. v1 spend unchanged, **$8.31 of $30**.
+> **This block rides in the lock's commit; read that commit's CI first.** The development commit is `3748ad0`. The
+> splitter is locked (`demo/splitter/lock-v1.json`) and the selection rerun with rule 4: **63 / 19 / 40 / 50** pass for
+> all / medullo / nb / osteo (67 / 20 / 48 / 57 before it). **The 98% trigger is replaced (his, 12/22): any splitter
+> error sends it back for a v2, not a percentage** (Part A doc §12.3's note). Dev was 91.3%, none of its 121
+> disagreements a splitter error. The test half is unopened. v1 spend unchanged, **$8.31 of $30**.
 >
-> **Next, in this order:**
-> 1. **His call on the 98% trigger** (Part A doc §12.3, last paragraph), before the test half is scored.
-> 2. `demo splitter-lock`, then `demo select` (rule 4 comes on); **his commit, both together** (the lock alone is red).
-> 3. `demo splitter-score --test`, **once**; every disagreement read and named; **his commit**. Then step 7.
+> **Next:** `demo splitter-score --test`, **once**; every disagreement read and named (the splitter's, NIH's file
+> against the record, or a record with no heading); **his commit**. Then step 7 (the sample, the split files, each read).
 >
 > **Open, his:** the README's status line and `SELECTION_WORDS` in `demo/sample.py` were rewritten by Claude at his ask on
 > 12/22; he re-reads both in his own words by Phase 6-7. **Calendar:** Part A was estimated to land 12/24-12/26; the 1/17
