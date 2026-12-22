@@ -349,3 +349,170 @@ def test_random_blocks_lose_nothing() -> None:
 
 def test_the_version_is_v1() -> None:
     assert splitter.SPLITTER_VERSION == "v1"
+
+
+# --- step 6, on the dev half (Part A IMPLEMENTATION doc §12.3's note) ----------------------------------
+
+
+def lead_ins(found: Split) -> list[tuple[str, tuple[str, ...]]]:
+    """Each item and the lead-ins it carries, by their text."""
+    text = {unit.position: unit.text for unit in found.units}
+    return [
+        (unit.text, tuple(text[at] for at in unit.lead_ins))
+        for unit in found.units
+        if unit.kind in ("rule", "lead_in")
+    ]
+
+
+def test_the_next_number_is_beside_the_one_before_it_however_far_in_it_starts() -> None:
+    found = check(
+        "Inclusion Criteria:\n\n* 1\\. Age over nine;\n\n  2\\. Owns a kite of one kind:\n"
+        "  * Red;\n  * Blue; or\n\n    3\\. Can draw\n\nExclusion Criteria:\n\n* Fish"
+    )
+    assert lead_ins(found)[:5] == [
+        ("1. Age over nine;", ()),
+        ("2. Owns a kite of one kind:", ()),
+        ("Red;", ("2. Owns a kite of one kind:",)),
+        ("Blue; or", ("2. Owns a kite of one kind:",)),
+        ("3. Can draw", ()),
+    ]
+    assert found.units[1].kind == "rule"  # judged, not read as a lead-in
+    assert failures(found) == []
+
+
+def test_a_nested_list_keeps_its_own_numbers() -> None:
+    found = check(
+        "Inclusion Criteria:\n\n1. Kites:\n\n   1. Red\n   2. Blue\n2. Draws:\n\n   1. Cats\n   2. Dogs"
+    )
+    assert [above for _, above in lead_ins(found)] == [
+        *((), ("1. Kites:",), ("1. Kites:",)),
+        *((), ("2. Draws:",), ("2. Draws:",)),
+    ]
+
+
+def test_a_letter_goes_on_from_another_items_letters_without_leaving_its_own() -> None:
+    found = check(
+        "Inclusion Criteria:\n\n2. One of these:\n* Kites:\n\n  c) Red\n* Drawings:\n\n  d) Blue\n3. Walks"
+    )
+    assert lead_ins(found) == [
+        ("2. One of these:", ()),
+        ("Kites:", ("2. One of these:",)),
+        ("c) Red", ("2. One of these:", "Kites:")),
+        ("Drawings:", ("2. One of these:",)),
+        ("d) Blue", ("2. One of these:", "Drawings:")),
+        ("3. Walks", ()),
+    ]
+
+
+def test_a_flat_list_after_a_bullet_covers_its_first_item_and_is_logged() -> None:
+    found = check(
+        "Inclusion Criteria:\n\n* One of the following:\n* Red kite\n* Blue kite\n* Can draw"
+    )
+    assert lead_ins(found) == [
+        ("One of the following:", ()),
+        ("Red kite", ("One of the following:",)),
+        ("Blue kite", ()),
+        ("Can draw", ()),
+    ]
+    assert failures(found) == ["open_list"] and placeable(found)
+
+
+def test_numbered_items_ending_in_a_colon_are_not_each_others_lead_ins() -> None:
+    found = check("Inclusion Criteria:\n\n1. Cohort A: kites:\n2. Cohort B: drawings")
+    assert [above for _, above in lead_ins(found)] == [(), ()]
+    assert failures(found) == ["open_list"]
+
+
+def test_bullets_back_at_the_parents_level_are_not_under_a_nested_number() -> None:
+    found = check("Inclusion Criteria:\n\n* Kites\n  1. Red ones:\n* Can draw")
+    assert lead_ins(found)[-1] == ("Can draw", ())
+
+
+def test_a_colon_heading_ends_at_a_paragraph_after_its_list() -> None:
+    found = check(
+        "Inclusion Criteria:\n\nPart one\n\nKites:\n\n* Red\n\nMust be able to draw.\n\n* Walks"
+    )
+    assert [(u.text, u.headings) for u in found.units[3:]] == [
+        ("Red", ("Part one", "Kites")),
+        ("Must be able to draw.", ("Part one",)),
+        ("Walks", ("Part one",)),
+    ]
+
+
+def test_a_heading_between_two_numbers_covers_its_own_list_only() -> None:
+    found = check(
+        "Exclusion Criteria:\n\nE1. Fish\n\nE2. Birds\n\nWho may bring a cat:\n\n* Owners\n\n"
+        "E3. Dogs\n\nE4. Mice"
+    )
+    assert [(u.text, u.headings) for u in found.units[4:]] == [
+        ("Owners", ("Who may bring a cat",)),
+        ("E3. Dogs", ()),
+        ("E4. Mice", ()),
+    ]
+
+
+def test_a_heading_whose_own_numbers_go_on_keeps_them() -> None:
+    found = check(
+        "Inclusion Criteria:\n\nPart A\n\n1. Kites\n2. Birds\n\nPart B\n\n3. Dogs\n4. Mice"
+    )
+    assert [u.headings for u in found.units if u.kind == "rule"] == [
+        *(("Part A",), ("Part A",)),
+        *(("Part B",), ("Part B",)),
+    ]
+
+
+def test_an_item_inside_a_headings_line_is_a_rule_of_its_own() -> None:
+    found = check("Inclusion Criteria:\n\nKites • Must be red\n\n* Can draw")
+    assert [(u.kind, u.text, u.headings) for u in found.units[1:]] == [
+        ("heading", "Kites", ()),
+        ("rule", "Must be red", ("Kites",)),
+        ("rule", "Can draw", ("Kites",)),
+    ]
+
+
+def test_bullets_inside_an_items_line_are_under_it_and_the_next_line_is_not() -> None:
+    found = check("Inclusion Criteria:\n\n* Kites: • Red • Blue\n* Can draw")
+    assert lead_ins(found) == [
+        ("Kites:", ()),
+        ("Red", ("Kites:",)),
+        ("Blue", ("Kites:",)),
+        ("Can draw", ()),
+    ]
+
+
+def test_a_dot_between_numbers_is_not_a_bullet() -> None:
+    assert len(check("Inclusion Criteria:\n\n* Cells above 2 • 10 per dish").units) == 2
+
+
+def test_lettered_numbers_run_together_are_cut_in_order_only() -> None:
+    found = check(
+        "Inclusion Criteria:\n\nI-1. Has a kite, I-2. Can draw (see I-1. Kites) I-3. Walks"
+    )
+    assert [u.text for u in found.units[1:]] == [
+        "I-1. Has a kite,",
+        "I-2. Can draw (see I-1. Kites)",
+        "I-3. Walks",
+    ]
+    assert len(check("Inclusion Criteria:\n\na) Has a kite; or b) Can draw").units) == 2
+
+
+def test_a_footnote_does_not_take_the_headings_place() -> None:
+    found = check("Inclusion Criteria:\n\nFlying part\\*\n\n\\*an old kite can be used\n\n* Walks")
+    assert [(u.kind, u.headings) for u in found.units[1:]] == [
+        ("heading", ()),
+        ("rule", ("Flying part*",)),
+        ("rule", ("Flying part*",)),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("line", "kind"),
+    [
+        ("1 year-50 years", "rule"),
+        ("≥ 18 years", "rule"),
+        ("2nd cohort", "heading"),
+        ("12 to 17 years:", "heading"),
+    ],
+)
+def test_a_quantity_on_its_own_line_is_a_rule(line: str, kind: str) -> None:
+    assert check(f"Inclusion Criteria:\n\n{line}\n\n* Has a kite").units[1].kind == kind

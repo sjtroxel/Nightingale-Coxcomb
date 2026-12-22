@@ -27,13 +27,15 @@ SCHEMA_VERSION = 1
 SAMPLE_SIZE = 8
 RULES_NEEDED = [1, 2, 3, 4]
 
-# Words bound for the site: plain, checked by the word check in the tests. His to rewrite in Phase 6.
+# Words bound for the site: plain, checked by the word check in the tests. Drafted by Claude at his ask
+# (2026-12-22); he re-reads them with the rest of the site copy in Phase 6.
 SELECTION_WORDS = (
-    "Every recruiting study the search returned for the story's cancer is checked against four rules: "
-    "the story's age is within the study's age limits, ClinicalTrials.gov indexes the study under that "
-    "cancer, at least one US site is recruiting, and the study's rules are separated into its own "
-    "inclusion and exclusion lists. From the studies that pass all four, up to eight per story are drawn "
-    "by a fixed recipe from the seed, not chosen by anyone and not by a model."
+    "We searched ClinicalTrials.gov for recruiting studies of the cancer in the story, then checked every "
+    "study the search returned against four rules. The age in the story is within the study's age limits. "
+    "ClinicalTrials.gov files the study under that cancer. At least one site in the United States is "
+    "recruiting. And the study's own text shows which of its two lists, inclusion or exclusion, each of its "
+    "rules is on. From the studies that pass all four, up to eight for each story are picked by a random "
+    "draw that was fixed in advance. No person and no AI model chose them."
 )
 
 

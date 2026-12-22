@@ -35,7 +35,12 @@ SCHEMA_VERSION = 1
 Z_95 = 1.959963984540054
 DEV = "dev"
 TEST = "test"
-FAILURE_KINDS = (splitter.UNPLACED_RULE, splitter.GLUED_HEADING, splitter.EMPTY_SECTION)
+FAILURE_KINDS = (
+    splitter.UNPLACED_RULE,
+    splitter.GLUED_HEADING,
+    splitter.EMPTY_SECTION,
+    splitter.OPEN_LIST,
+)
 SPLITTER_FILE = Path(splitter.__file__)
 # The code that decides the score, beside the splitter itself.
 YARDSTICK_FILES = (Path(known_answer.__file__), Path(__file__))
