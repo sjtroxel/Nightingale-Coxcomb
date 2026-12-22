@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "seeds": {
+    "sample": 20261221,
+    "splitter": 20261222
+  },
+  "selection_rule": "We searched ClinicalTrials.gov for recruiting studies of the cancer in the story, then checked every study the search returned against four rules. The age in the story is within the study's age limits. ClinicalTrials.gov files the study under that cancer. At least one site in the United States is recruiting. And the study's own text shows which of its two lists, inclusion or exclusion, each of its rules is on. From the studies that pass all four, up to eight for each story are picked by a random draw that was fixed in advance. No person and no AI model chose them.",
+  "snapshot": {
+    "api_version": "2.0.5",
+    "data_timestamp": "2026-12-21T10:00:04",
+    "date": "2026-12-21"
+  },
+  "splitter": {
+    "dev_half": {
+      "agreement": {
+        "count": 1264,
+        "of": 1385,
+        "share": 0.912635,
+        "wilson_high": 0.926388,
+        "wilson_low": 0.8966
+      },
+      "boundary": {
+        "count": 1365,
+        "of": 1385,
+        "share": 0.98556
+      },
+      "disagreements_by_kind": {
+        "unplaced": 75,
+        "wrong_section": 46
+      },
+      "paragraphs": 1385,
+      "studies": 67,
+      "trials_all_agree": {
+        "count": 58,
+        "of": 67,
+        "share": 0.865672
+      }
+    },
+    "earlier_test_halves": {
+      "v1": {
+        "agreement": {
+          "count": 1375,
+          "of": 1414,
+          "share": 0.972419,
+          "wilson_high": 0.979759,
+          "wilson_low": 0.962519
+        },
+        "boundary": {
+          "count": 1378,
+          "of": 1414,
+          "share": 0.97454
+        },
+        "disagreements_by_kind": {
+          "unplaced": 21,
+          "wrong_section": 18
+        },
+        "paragraphs": 1414,
+        "studies": 67,
+        "trials_all_agree": {
+          "count": 64,
+          "of": 67,
+          "share": 0.955224
+        }
+      },
+      "v2": {
+        "agreement": {
+          "count": 1375,
+          "of": 1414,
+          "share": 0.972419,
+          "wilson_high": 0.979759,
+          "wilson_low": 0.962519
+        },
+        "boundary": {
+          "count": 1378,
+          "of": 1414,
+          "share": 0.97454
+        },
+        "disagreements_by_kind": {
+          "unplaced": 22,
+          "wrong_section": 17
+        },
+        "paragraphs": 1414,
+        "studies": 67,
+        "trials_all_agree": {
+          "count": 64,
+          "of": 67,
+          "share": 0.955224
+        }
+      }
+    },
+    "failures_over_snapshot": {
+      "empty_section": 14,
+      "glued_heading": 4,
+      "open_list": 157,
+      "unplaced_rule": 459
+    },
+    "sha256": "e165d70dad28fd246d971608923e9e6e265574bff09fbd70b25fdb7acca953db",
+    "test_half": {
+      "agreement": {
+        "count": 1375,
+        "of": 1414,
+        "share": 0.972419,
+        "wilson_high": 0.979759,
+        "wilson_low": 0.962519
+      },
+      "boundary": {
+        "count": 1380,
+        "of": 1414,
+        "share": 0.975955
+      },
+      "disagreements_by_kind": {
+        "unplaced": 22,
+        "wrong_section": 17
+      },
+      "paragraphs": 1414,
+      "studies": 67,
+      "trials_all_agree": {
+        "count": 64,
+        "of": 67,
+        "share": 0.955224
+      }
+    },
+    "version": "v3"
+  },
+  "stories": {
+    "all": {
+      "fetched": 469,
+      "passed": 63,
+      "sampled": 8,
+      "set_aside": 406,
+      "set_aside_by_rule": {
+        "1": 259,
+        "2": 121,
+        "3": 272,
+        "4": 17
+      }
+    },
+    "medullo": {
+      "fetched": 40,
+      "passed": 19,
+      "sampled": 8,
+      "set_aside": 21,
+      "set_aside_by_rule": {
+        "1": 6,
+        "2": 3,
+        "3": 13,
+        "4": 2
+      }
+    },
+    "nb": {
+      "fetched": 108,
+      "passed": 40,
+      "sampled": 8,
+      "set_aside": 68,
+      "set_aside_by_rule": {
+        "1": 11,
+        "2": 11,
+        "3": 49,
+        "4": 11
+      }
+    },
+    "osteo": {
+      "fetched": 132,
+      "passed": 50,
+      "sampled": 8,
+      "set_aside": 82,
+      "set_aside_by_rule": {
+        "1": 34,
+        "2": 25,
+        "3": 54,
+        "4": 10
+      }
+    }
+  }
+}

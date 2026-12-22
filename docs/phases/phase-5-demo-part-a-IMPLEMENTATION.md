@@ -553,6 +553,12 @@ breaks it.
 records did show changed lines from three test-half trials (NCT04308330, NCT04807881, NCT05800210) and one dev-half
 trial (NCT01371630), so v3's test score, like v2's, is not independent.
 
+**v3, locked and scored once (2026-12-22 ~4:55 PM, lock written from `10b294c`): 1,375 of 1,414, 97.2%**, with exactly
+v2's 39 disagreements (§12.3), none the splitter's error. The same trials pass (63 / 19 / 40 / 50) and the sample is the
+same 32. The seven changed splits were read again and are right, so there is no v4. Now 861 rules and 140 lead-ins;
+per trial, `demo/split-read.md`. **The score is the same for v2 and v3 because it only checks which list a rule is on**;
+what v3 fixes, it cannot see.
+
 **Not fixable from the text, so left as the record has it:** a group's name with no colon at the end of the rule before
 it, and "Age" over every rule (NCT07932808); bullets set in under the wrong item (NCT07698899); several rules run
 together in one line (NCT05857969, NCT07477457, and 1 and 2 in NCT07932808); a rule cut short (NCT07357519).
@@ -601,6 +607,20 @@ methods pages, the re-scoring check, request reconstruction) needs nothing from 
 waits: his editing of the stories, his read of the explanations, the Sonnet batch. **Second, the cut list** still has
 items 2-4 (three stories; one Sonnet build; the probe is already run, so 4 is moot). D8.
 
+**Re-read at Part A's close (D8), 2026-12-22: 1/17 kept (his, ~5:08 PM).** Part A closed in two days (12/21-12/22) against 3 to 5,
+two to four days before its estimate. With the ranges above unchanged and Part B starting 12/23:
+
+| Work | Days | Lands |
+|---|---|---|
+| Part B | 4-6 | 12/26-12/28 |
+| Phase 6 | 6-10 | 01/01-01/07 |
+| Phase 7 | 4-6 | **01/05-01/13** |
+
+These are still estimates, with no day off in them. **Recommended: keep 1/17**, and use the four days or more it now has
+over the slow end for rest and for his read of the explanations: 861 rules, near the top of the 600 to 900 estimated, and
+up to about 30 more if Part B judges the lead-ins too (§21). No cut is needed now. Phase 6 Part B's doc was not started in
+Part A's waits, because there were none.
+
 ## 17. Definition of done (Part A's share of the scope doc's)
 
 1. **ClinicalTrials.gov's terms are read and recorded** before the first commit of trial text; the guard test passes
@@ -615,6 +635,19 @@ items 2-4 (three stories; one Sonnet build; the probe is already run, so 4 is mo
 6. **`make check` and CI are green**, `demo-check` inside it; the stories pass the word check; the explanation's first
    half exists.
 
+### 17a. The DoD audit, 2026-12-22 ~5:15 PM (at the close)
+
+| # | Met? | The proof |
+|---|---|---|
+| 1 | **yes** | Read in his browser and recorded in `DATA-LICENSES.md` in `6fe4d58`, before the first trial text (the snapshot, `00ffb44`); `tests/test_demo_terms_guard.py` passes |
+| 2 | **yes** | Four sheets, checked by a fresh session (`demo/stories/source-check.md`, ten rows corrected); four stories frozen with their hashes and sentences (`694fe2e`, `9aeecee`). *Edited line by line:* he read all four and approved them as drafted, changing nothing |
+| 3 | **yes** | `demo/selection/`: every one of the 469 / 40 / 108 / 132 fetched is passed or has every rule it fails; `demo/sample/`: every passed one has its draw value; both rebuilt by `demo-check` |
+| 4 | **yes, read with its note** | Each version scored once on the held-out half: v1, v2 and v3 all 97.2%, every disagreement read (§12.3, §13). **Only v1's is a first look.** Tested on all 721 real records, and on a real trial's groups (`tests/demo/test_real_records.py`) |
+| 5 | **yes** | 32 of 32, `demo/split-read.md`: no rule on the wrong list. v3 was written after the sample was seen; the sample came out the same 32 |
+| 6 | **yes, pending one read** | Every part of `make check` green at the close; `docs/demo-explained.md`, first half (his answers to its four questions pending). **CI on the closing commit is read after his push** |
+
+**Spend in Part A: $0.** v1 stands at $8.31 of $30.
+
 ## 18. Order of work
 
 | Step | What | Who | Commit |
@@ -626,8 +659,8 @@ items 2-4 (three stories; one Sonnet build; the probe is already run, so 4 is mo
 | 4 **[prompts written 2026-12-21 ~1:45 PM, split in two (his OK): 4a `scratch/p5-s4a-settings-fetch-rules-freeze-prompt.md` (settings, fetch, rules 1-3, selection, story freeze, `demo-check`, the large-file exclude for `demo/snapshot/`); 4b `scratch/p5-s4b-splitter-score-sample-prompt.md` (splitter, known answer, halves, score, lock, rule 4, sample, split, summary), run after 4a is reviewed and committed; a 100-record design sample in gitignored `scratch/ctgov-sample/`]** **[4a built 2026-12-21 ~3:00 PM (Sonnet, report `scratch/p5-s4a-report.md`), reviewed ~3:30 PM (Opus): no defect in the fetch, the rules, the selection or the freeze; one fix at review, `demo/check.py` and `demo/cli.py` taken off `STDLIB_ONLY` (they load nltk through `stories.py`); `make check` 3,369 passed, web 145. Dispositions of its notes: real-record fixtures for the hard rules (§9.2) are added at step 5 from the committed snapshot, by Opus, so §9.2 stands; selection file sizes are checked at step 5 before the commit (its estimate about 410 KB for `all`); step 5 runs away from ClinicalTrials.gov's weekday refresh (about 8 AM Central); a stopped fetch leaves a partial folder that he deletes by hand, by design (never re-fetched in place); the age words are "open to ages 12 years to 39 years", more exact than §9.1's example when units differ; "not indexed by condition" is noted for Phase 6's wording. Real Punkt numbers the four stories at their own full stops (14, 14, 14, 15 sentences)]** **[4b built 2026-12-21 ~3:55 PM (Sonnet, report `scratch/p5-s4b-report.md`), reviewed ~4:05 PM (Opus): one defect fixed (a rule mentioning the other list moved the rules after it, §11.4's note), one error in the prompt fixed (headings in the score, §12.3's note), the lock widened to the yardstick; 93 of the 95 scratch blocks placeable (92 as built); `make check` 3,484, web 145. Nothing extracted, drawn, scored or locked. **For step 6, in order:** commit the known answer and the draw; develop on dev; commit `splitter.py`; lock, `demo select`, one commit; then the test half. **Dev-half work already known:** a colon heading stays over later rules it does not cover (NCT04055220: E10 to E25 quoted under a note on who with HIV may take part); a flat list under a colon item (50 rules, 20 trials) loses its lead-in; merged paragraphs. `SELECTION_WORDS` in `sample.py` is Claude's placeholder, his to rewrite in Phase 6]** | The code: settings, fetch, hard rules, splitter, scoring, sample, freeze, `demo-check`, the tests, on fakes and on the scratch fetch | **Sonnet from a `scratch/` prompt; Opus reviews** | his, C-code |
 | 5 **[done 2026-12-21 ~4:25 PM: `demo snapshot` ran in 11 seconds at 4:18 PM Central, his OK; `demo/snapshot/2026-12-21/`, 13.7 MB, API 2.0.5, data processed 2026-12-21T10:00:04; **469 / 40 / 108 / 132** (all, medullo, nb, osteo), equal to the counts he read in his browser; 721 distinct studies. Rules 1-3 pass **67 / 20 / 48 / 57**. Real-record tests in `tests/demo/test_real_records.py`, read from the snapshot in place, not cut out of it; every age unit occurs, no record says "N/A" (that case stays on an invented one). The splitter's coverage holds on all 721. `selection/all.json` is 769 KB, under the 1,024 KB hook; rule 4 will add a little. As the splitter stands, rule 4 would set aside 20 / 2 / 11 / 10 (a count only; no block read)]** | `settings.toml` committed; **then** the snapshot; the selection by rules 1-3 | Opus runs; him commits | his: settings, then the snapshot |
 | 6 **[done 2026-12-22 ~11:58 AM: v1 97.2% with one splitter error, v2 97.2% with none (§12.3). In order: extracted (134 studies, 547 KB), drawn (67 / 67), developed on dev (91.3%; none of the 121 disagreements a wrong list by the splitter; §12.3's note). Committed `3748ad0`; the 98% trigger replaced (his); locked, and `demo select` with rule 4: 63 / 19 / 40 / 50 pass. **Test half scored once (v1): 97.2%, 39 disagreements read, one the splitter's error (§12.3).** v2 built (three missed-heading shapes). Locked, rule 4 on, scored once]** | The known answer extracted, halves drawn; splitter development on dev; **lock-v1; the test half scored once** (§12) | Opus | his: lock, then the score |
-| 7 **[2026-12-22: sampled and split under v2, every trial read (~4:30 PM); errors found, v3 built and committed before its lock (§13). Left: the lock, `demo select`, the test half scored once, `demo sample`, `demo split`, `demo/split-read.md`]** | Rule 4; the sample; the split of the sampled trials; **Claude's read of each** (§13) | Opus | his: v3, then the rest |
-| 8 | `summary.json`, the explanation's first half, the close: DoD, START HERE, ROADMAP | Opus; him | his close commit, pushed, CI green |
+| 7 **[done 2026-12-22 ~5:05 PM: 32 trials sampled and split, every one read (`demo/split-read.md`); no rule on the wrong list; v2 errors in seven trials, fixed in v3 (`10b294c`), locked and scored 97.2%; the same 32 trials (§13)]** | Rule 4; the sample; the split of the sampled trials; **Claude's read of each** (§13) | Opus | his: v3, then the rest |
+| 8 **[done 2026-12-22 ~5:15 PM: `demo/summary.json`, `evidence/phase-5/part-a-figures.md`, `docs/demo-explained.md` first half, the audit (§17a); steps 7 and 8 in one commit, his call]** | `summary.json`, the explanation's first half, the close: DoD, START HERE, ROADMAP | Opus; him | his close commit, pushed, CI green |
 
 **In the waits** (steps 2-3 are his reading time): Phase 6 Part B's IMPLEMENTATION doc and build (D8), and step 4's
 code, which needs nothing from the stories.

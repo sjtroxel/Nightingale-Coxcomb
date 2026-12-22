@@ -130,3 +130,15 @@ def test_the_splitter_loses_nothing_of_any_record(snapshot: ctgov.Snapshot) -> N
         if taken != [index for index, char in enumerate(block) if not char.isspace()]:
             lost.append(nct_id)
     assert lost == []
+
+
+def test_each_cohorts_rules_carry_their_own_cohort(snapshot: ctgov.Snapshot) -> None:
+    """NCT04696029, a medulloblastoma trial: v2 put Cohort 2's rules under Cohort 1's name (§13)."""
+    found = splitter.split(known_answer.blocks(snapshot)["NCT04696029"])
+    text = {unit.position: unit.text for unit in found.units}
+    cohorts = [
+        [text[at][:8] for at in unit.lead_ins if text[at].startswith("Cohort")]
+        for unit in found.units
+        if unit.kind == splitter.RULE and unit.lead_ins and text[unit.lead_ins[0]].startswith("2.")
+    ]
+    assert cohorts == [["Cohort 1"]] * 3 + [["Cohort 2"]] * 3 + [[]]

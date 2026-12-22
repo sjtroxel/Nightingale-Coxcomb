@@ -2,26 +2,27 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-22 ~4:45 PM (PHASE 5 PART A: STEP 7, SPLITTER v3 BUILT, NOT LOCKED)
+## START HERE — where things stand, 2026-12-22 ~5:15 PM (PHASE 5 PART A CLOSED; PART B's DOC NEXT)
 
-> **Step 7 is half done.** **This block rides in the commit of splitter v3's code; read that commit's CI first.** The
-> sample was drawn and all 32 trials read under v2: **no rule on the wrong list**, but lead-ins that named the wrong
-> group and two exclusions that would not have been judged (Part A doc §13, the table). v3 fixes them. Against v2 no
-> character of the 721 records changed lists, and the same 685 are placeable. `demo/selection/` is without rule 4 in this
-> commit, and there is no `demo/sample/` or `demo/split/`, because v3 has no lock yet. Free; spend **$8.31 of $30**.
+> **Part A is closed.** **This block rides in the close commit (steps 7 and 8 together); read that commit's CI first.**
+> DoD 1-6 met (Part A doc §17a). 721 studies, 32 sampled, 8 a story; every split read (`demo/split-read.md`), **no rule on
+> the wrong list**. The read found v2 errors of another kind in seven trials, so the splitter is at **v3: 97.2%** on the
+> unseen half, like v1 and v2; only v1's is a first look. Figures: `docs/phases/evidence/phase-5/part-a-figures.md`.
+> Part A cost $0; spend **$8.31 of $30**.
 >
-> **Next, in this order, one commit for all of it:**
-> 1. `demo splitter-lock` (needs v3 committed), `demo select` (expect 63 / 19 / 40 / 50 again).
-> 2. `demo splitter-score --test`, once. Read every disagreement.
-> 3. `demo sample` (expect the same 32 trials), `demo split`; read the splits again where v3 changed them; write
->    `demo/split-read.md`.
+> **Next: Phase 5 Part B, its IMPLEMENTATION doc first** (his: "tomorrow we'll start right in on part b"), a fresh Opus
+> session. Read the scope doc `phase-5-demo.md` (Delivers 8 on, decisions 4-5), Part A doc **§14** (what Part B cannot
+> change) and **§21** (what it starts from). He approves it before any prompt is written or any paid call is made. It must
+> settle:
+> 1. **Lead-ins that are requirements themselves** (about 30, unlabeled under D3). Recommended: judge them too.
+> 2. The evidence rule's two directions, and the call's shape: per rule or per trial (§21).
+> 3. Rules that read against the list the record has them on, and the rule "None" (§21).
+> 4. Checked live first: the prices page (the runner refuses its file after 2027-01-09), model IDs, the Anthropic balance.
 >
-> Then step 8 (`summary.json`, the explanation's first half, Part A's close).
+> **The 1/17 target is kept** (his, 12/22 ~5:08 PM; Part A doc §16), now with four days or more to spare.
 >
-> **For Part B's doc** (§21): about 30 lead-ins are requirements themselves and get no label under D3.
->
-> **Open, his:** the README's status line and `SELECTION_WORDS`, to re-read in his own words by Phase 6-7. **Calendar:**
-> Part A was estimated to land 12/24-12/26; the 1/17 target is re-read at Part A's close (D8).
+> **Open, his:** the README's status line and `SELECTION_WORDS`, to re-read in his own words by Phase 6-7; the four questions at the end of
+> `docs/demo-explained.md`.
 
 ## 2026-12-22, midday — Part A step 6 (the START HERE block as it stood)
 
