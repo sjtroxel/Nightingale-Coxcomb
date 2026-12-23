@@ -480,6 +480,12 @@ measure that, a small addition to §9.
 | `rehearsal-2` | Sonnet 5.5 | judgment v5 | $0.06 | **All 58 labels the same as `rehearsal-1`'s** |
 | `dev-6` | Haiku 5.5 | the same | $0.04 | The same 58 labels again. None failed a check, nothing false about either child found, but **one rule explained backwards** (§10.5), and one condition called "harmless" with nothing behind it |
 
+**The read of about 20 explanations was made by an outside model instead (his, 12/23).** GPT-6.2 Sol read all 58 for $0.09 (line 7);
+it caught the worse of two planted mistakes and found problems Claude had missed, chiefly waits counted to the wrong
+moment. What was taken is in `docs/phases/evidence/phase-5/rehearsal-review-resolutions.md` and became `explanation-v5`.
+**`rehearsal-3` tries v5 before the build**, on the same two trials, because a build's prompt cannot be changed once its
+first explanation is sent.
+
 **Reading level against `textstat` 0.7.13 (§8.3), 2026-12-23,** on the 373 whole explanations of `dev-3` and `dev-4`:
 Flesch-Kincaid medians 7.30 (ours) and 6.90 (theirs), then 6.88 and 6.53. Both are within half a grade, and ours reads
 higher, the stricter side. Run in a throwaway environment, since deleted.
