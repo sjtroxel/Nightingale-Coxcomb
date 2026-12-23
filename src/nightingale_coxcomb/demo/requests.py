@@ -199,9 +199,18 @@ def explanation_schema() -> dict[str, Any]:
 
 
 def body(
-    *, model: str, effort: str, max_tokens: int, system: str, user: str, schema: dict[str, Any]
+    *,
+    model: str,
+    effort: str,
+    max_tokens: int,
+    system: str,
+    user: str,
+    schema: dict[str, Any],
+    cache: bool = False,
 ) -> dict[str, Any]:
-    """The Messages API body: exactly the five keys, the reply's format inside ``output_config``."""
+    """The Messages API body: exactly the five keys, the reply's format inside ``output_config``.
+
+    ``cache`` marks the instructions for five-minute caching. The text the model reads is the same."""
     if effort not in EFFORTS:
         raise RequestError(f"effort must be one of {EFFORTS}, not {effort!r}")
     if isinstance(max_tokens, bool) or not isinstance(max_tokens, int) or max_tokens <= 0:
@@ -209,10 +218,16 @@ def body(
     return {
         "model": model,
         "max_tokens": max_tokens,
-        "system": system,
+        "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
+        if cache
+        else system,
         "messages": [{"role": "user", "content": user}],
         "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": schema}},
     }
+
+
+def asks_for_caching(request: Mapping[str, Any]) -> bool:
+    return isinstance(request["system"], list)
 
 
 # --- which lines go in which call --------------------------------------------------------
@@ -352,6 +367,7 @@ def explanation_call(
     model: str,
     effort: str,
     max_tokens: int,
+    cache: bool = False,
 ) -> Call:
     """One line's explanation. It is given the story, and never the judgment's ``reason``."""
     if label not in SITE_LABELS:
@@ -380,6 +396,7 @@ def explanation_call(
         system=prompt.files[_SYSTEM[EXPLANATION][""]],
         user=fill(prompt.files["user.txt"], values, EXPLANATION),
         schema=explanation_schema(),
+        cache=cache,
     )
     return Call(
         f"e-{trial.nct_id}-{line.position}",

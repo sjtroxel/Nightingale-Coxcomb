@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import re
 import tomllib
+from dataclasses import dataclass
 from datetime import date
 from decimal import ROUND_CEILING, Decimal
 from pathlib import Path
@@ -30,6 +31,14 @@ PER_MILLION = Decimal(1_000_000)
 CENT = Decimal("0.01")
 
 Mode = Literal["standard", "batch"]
+
+# What cached input costs, as a multiple of the input price, read 2026-12-23 from
+# https://platform.claude.com/docs/en/build-with-claude/prompt-caching ("Pricing"). They stack with the Batch
+# price. Only the demo's build asks for caching (Phase 5 Part B doc §10.5).
+CACHE_WRITE_5M = Decimal("1.25")
+CACHE_WRITE_1H = Decimal("2")
+CACHE_READ = Decimal("0.1")
+CACHE_READ_BY_MODEL = {"claude-sonnet-5-5": Decimal("0.05"), "claude-opus-5-5": Decimal("0.05")}
 
 _PRICE = re.compile(r"[0-9]+(\.[0-9]+)?")
 
@@ -136,6 +145,25 @@ def cost(rates: Rates, input_tokens: int | Decimal, output_tokens: int | Decimal
     return (
         Decimal(input_tokens) * rates.input + Decimal(output_tokens) * rates.output
     ) / PER_MILLION
+
+
+@dataclass(frozen=True)
+class CachedInput:
+    """One reply's input, split by what it was billed at."""
+
+    plain: int
+    write_5m: int
+    write_1h: int
+    read: int
+
+    def at_input_price(self, model: str) -> Decimal:
+        """The same money as this many plain input tokens."""
+        return (
+            Decimal(self.plain)
+            + self.write_5m * CACHE_WRITE_5M
+            + self.write_1h * CACHE_WRITE_1H
+            + self.read * CACHE_READ_BY_MODEL.get(model, CACHE_READ)
+        )
 
 
 def round_up_to_cent(amount: Decimal) -> Decimal:

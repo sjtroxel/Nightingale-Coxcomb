@@ -33,6 +33,8 @@
 - **Patched 2026-12-16 (Phase 3's close, IMPLEMENTATION doc §14 step 8):** §3.1 and §4 line 2's estimate replaced by
   the measured cost of the official runs ($3.00, `docs/spend-ledger.csv`); §4 line 1's spend updated (the rehearsal's
   $0.02); the $15 re-plan point checked against the ledger.
+- **Patched 2026-12-23 (his, Phase 5 Part B step 5):** §4 line 6's cap $8.50 and line 2's $9.50, total unchanged; one
+  Sonnet build, not two.
 
 ---
 
@@ -229,13 +231,19 @@ Listed in the order the money is spent. "Cap" is the most this line may spend be
 |---|---|---|---|
 | 0 | **Outside review of `00`-`07`** (`08`, Gemini 4 Carbon via OpenRouter, 2026-12-02): **spent** | $0.97 | $0.97 |
 | 1 | Skeleton and pilot: the walking skeleton's Haiku 5.5 calls (under a cent at worst), then the pilot's 10 calls per Claude arm, **non-test patients** (TREC 2021): **spent $0.21** (skeleton $0.02, 2026-12-07; pilot $0.17, 2026-12-11; Phase 3's rehearsal $0.02, 2026-12-16) | $0.21 | $1.25 |
-| 2 | Criterion test, three Claude arms, and the four extra Haiku runs: **spent $3.00, measured 2026-12-16** (§3.1; *was $4.11 projected from the pilot 2026-12-11, $9.17 and $9.05 before that*) | $3.00 | $13.00 |
+| 2 | Criterion test, three Claude arms, and the four extra Haiku runs: **spent $3.00, measured 2026-12-16** (§3.1; *was $4.11 projected from the pilot 2026-12-11, $9.17 and $9.05 before that*) | $3.00 | $9.50 |
 | 3 | Teacher answers, 3,000 calls (*now an open-weights teacher, `04` §2.1; re-priced in `05`*) | $1.33 | $3.00 |
 | 4 | Fine-tune GPU | $3.00 | $5.00 |
 | 5 | Demo prompt development on Haiku 5.5 | $0.50 | $0.50 |
-| 6 | Demo, two Sonnet 5.5 builds | $5.10 | $5.00 |
+| 6 | Demo, the Sonnet 5.5 rehearsal ($0.41, spent 2026-12-23) and **one** build (*was two builds, capped at $5.00*) | $5.62 | $8.50 |
 | 7 | **Outside reviews, pre-tag and pre-launch**: a review of the filled `07` before `eval-v1` (at most $0.25, Phase 2.5), then the pre-launch review (`05` Phase 7), via OpenRouter | $1.00 | $1.25 |
-| | **Total** | **about $15.11** (*2026-12-16, line 2 measured; was about $16.20, and $21.47 before that*) | **$29.97** |
+| | **Total** | **about $14.80** (*2026-12-23, lines 0-5 as spent; was about $15.11, $16.20, and $21.47 before that*) | **$29.97** |
+
+**What changed on 2026-12-23 (his choice of Sonnet for the demo's explanations; Phase 5 Part B doc §10.5):** one build
+measures at about $5.20, not the $2.55 this doc guessed, because every explanation call carries the same long
+instructions. Line 6's cap goes from $5.00 to **$8.50** and line 2's from $13.00 to **$9.50**. Line 2 is finished at
+$3.00, so no planned work loses room, and the caps still total $29.97. Spent so far: $9.14. With the build and the
+pre-launch review the project ends near $14.80, under the $15 re-plan point by little. There is no second build.
 
 **What changed on 2026-12-03 (his decision, `08` §5 item 3):** every outside review counts inside the $30, today's
 $0.97 included, so there is one total to watch rather than two. To make room: the pilot's cap drops from $1.50 to

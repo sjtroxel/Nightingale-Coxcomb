@@ -214,7 +214,8 @@ In two parts, each with its own IMPLEMENTATION doc (decision 2).
 - **A story's silence is never shown as reassurance** (`planning/06` §4.2).
 - **No trial is set aside silently, and none is chosen by a model** (`planning/02` §2.6, `planning/08` H3).
 - **No story describes a real child** (`planning/04` §3.6), and every story is labeled as made up.
-- **No paid call without the runner's checks and his typed yes**; line 5 at most $0.50, line 6 at most $5.00.
+- **No paid call without the runner's checks and his typed yes**; line 5 at most $0.50, line 6 at most $8.50
+  (*was $5.00; raised 2026-12-23, `planning/03` §4*).
 - **Nothing here touches the benchmark:** no test patient, no SIGIR text, no `eval-v1` file.
 
 ## Explicitly not in this phase
@@ -253,7 +254,8 @@ In two parts, each with its own IMPLEMENTATION doc (decision 2).
 
 **Line 5, Haiku 5.5 prompt development: central and cap $0.50. Line 6, the Sonnet 5.5 builds: central $5.10 for two,
 cap $5.00** (`planning/03` §4), so two builds fit only if the first costs $2.50 or less; otherwise one build, which is
-already item 3 of the cut list (`planning/05` §5.3). Part A is free.
+already item 3 of the cut list (`planning/05` §5.3). Part A is free. ***2026-12-23:*** measured at about $5.20 a build, so
+one build, and line 6's cap is $8.50 (Part B doc §10.5).
 
 ## Known risks
 

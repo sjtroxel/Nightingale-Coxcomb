@@ -797,6 +797,43 @@ def test_a_charge_is_rounded_up_to_the_cent() -> None:
     assert over.amount == Decimal("0.12")  # 0.1100005
 
 
+SONNET = pricing.Rates.model_validate({"input": "1", "output": "5"})
+
+
+def test_cached_input_is_charged_at_its_own_prices() -> None:
+    """1.25 times to write for five minutes, 0.05 times to read on Sonnet 5.5, 0.1 on a model not listed."""
+    usage = {
+        "input_tokens": 1000,
+        "cache_creation_input_tokens": 2000,
+        "cache_read_input_tokens": 4000,
+        "cache_creation": {"ephemeral_5m_input_tokens": 2000, "ephemeral_1h_input_tokens": 0},
+        "output_tokens": 100,
+    }
+    # 1000 + 2500 + 200 input-priced tokens at $1, 100 out at $5
+    assert spend.usage_cost(usage, "claude-sonnet-5-5", SONNET) == Decimal("0.0042")
+    assert spend.usage_cost(usage, "another", SONNET) == Decimal("0.0044")
+    assert spend.usage_tokens(usage) == (7000, 100)  # the count itself is still every token read
+
+
+def test_written_input_of_unknown_lifetime_is_charged_as_the_dearer_kind() -> None:
+    usage = {"input_tokens": 0, "cache_creation_input_tokens": 1000, "output_tokens": 0}
+    assert spend.usage_cost(usage, "claude-sonnet-5-5", SONNET) == Decimal("0.002")
+    impossible = usage | {"cache_creation": {"ephemeral_5m_input_tokens": 1001}}
+    with pytest.raises(ValueError, match="1,001 tokens were cached of 1,000 written"):
+        spend.usage_cost(impossible, "claude-sonnet-5-5", SONNET)
+
+
+def test_without_caching_the_cost_is_the_plain_one() -> None:
+    usage = {
+        "input_tokens": 123,
+        "output_tokens": 45,
+        "cache_creation_input_tokens": None,
+        "cache_read_input_tokens": 0,
+        "cache_creation": None,
+    }
+    assert spend.usage_cost(usage, "claude-sonnet-5-5", SONNET) == pricing.cost(SONNET, 123, 45)
+
+
 def test_the_total_is_rounded_once_not_per_reply() -> None:
     """Two replies of 3.5e-6 dollars are one cent together, not two."""
     other = a_call("NCT00000002")
@@ -817,7 +854,8 @@ def test_a_batch_reply_is_priced_at_the_batch_price() -> None:
     assert (standard.amount, batch.amount) == (Decimal("0.11"), Decimal("0.06"))  # 0.055 rounded up
 
 
-def test_cache_tokens_are_priced_at_the_full_input_price() -> None:
+def test_a_charge_prices_cache_tokens_at_their_own_prices_and_counts_them_all() -> None:
+    """40,000 plain, 30,000 written (lifetime not said: twice the price), 30,000 read at a tenth."""
     usage = {
         "input_tokens": 40_000,
         "cache_creation_input_tokens": 30_000,
@@ -825,7 +863,7 @@ def test_cache_tokens_are_priced_at_the_full_input_price() -> None:
         "output_tokens": 0,
     }
     charge = spend.charge_for([with_usage(usage)], PRICES)
-    assert (charge.amount, charge.input_tokens) == (Decimal("0.01"), 100_000)
+    assert (charge.amount, charge.input_tokens) == (Decimal("0.02"), 100_000)  # 0.0103
 
 
 def test_null_cache_fields_are_zero_as_the_sdk_writes_them() -> None:
@@ -1051,27 +1089,27 @@ def test_the_projection_is_the_pilots_cost_per_call_times_requests_times_one_and
 
 
 def test_line_2_is_checked_by_its_projection_against_its_own_room(tmp_path: Path) -> None:
-    """Line 2's room ($13.00 less its charges, here $12.99) holds a projection of $12.99, not $12.9901."""
+    """Line 2's room ($9.50 less its charges, here $9.49) holds a projection of $9.49, not $9.4901."""
     rows = (*ROOMY, "2026-12-08,charge,anthropic,2,0.01,runner,an earlier arm")
-    run = authorize(tmp_path, rows, line="2", projected=Decimal("12.99"))
+    run = authorize(tmp_path, rows, line="2", projected=Decimal("9.49"))
     assert run.asked == [YES_PROMPT]
     assert run.figures is not None
-    assert run.figures.line == "2" and run.figures.projected == Decimal("12.99")
-    assert run.figures.line_room == Decimal("12.99")
+    assert run.figures.line == "2" and run.figures.projected == Decimal("9.49")
+    assert run.figures.line_room == Decimal("9.49")
     assert "Line 2's check is the projection" in run.screen
     (tmp_path / "over").mkdir()
-    _, message = refused(tmp_path / "over", rows, line="2", projected=Decimal("12.9901"))
-    assert "the projection $12.9901 is over line 2's room $12.9900 by $0.0001" in message
+    _, message = refused(tmp_path / "over", rows, line="2", projected=Decimal("9.4901"))
+    assert "the projection $9.4901 is over line 2's room $9.4900 by $0.0001" in message
 
 
 def test_line_2s_room_ignores_line_1s_charges_and_line_1s_ignores_line_2s(tmp_path: Path) -> None:
     rows = (*ROOMY, "2026-12-08,charge,anthropic,1,1.20,runner,line 1 nearly full")
     run = authorize(tmp_path, rows, line="2", projected=Decimal("1.00"))
-    assert run.figures is not None and run.figures.line_room == Decimal("13.00")
+    assert run.figures is not None and run.figures.line_room == Decimal("9.50")
     # The line 2 charge sits before the balance reading, so the computed balance is the reading itself.
     rows = (
         OPENROUTER,
-        "2026-12-04,charge,anthropic,2,12.99,runner,line 2 nearly full",
+        "2026-12-04,charge,anthropic,2,9.49,runner,line 2 nearly full",
         BALANCE,
         MONTH,
     )

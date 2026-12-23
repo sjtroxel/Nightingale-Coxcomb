@@ -457,6 +457,8 @@ def explanation_calls(
                     model=run["model"],
                     effort=run["effort"],
                     max_tokens=run["max_tokens"][requests.EXPLANATION],
+                    # Only a build sends enough of these for caching to pay (Part B doc §10.5).
+                    cache=run["kind"] == BUILD,
                 )
             )
     return built

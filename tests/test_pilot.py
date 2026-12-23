@@ -101,7 +101,9 @@ def test_the_input_tokens_per_arm_equal_the_saved_counts_of_all_three_models() -
 
 
 def test_the_other_constants_equal_their_sources() -> None:
-    assert pilot.LINE_2_CAP == ledger.CAPS["2"] == Decimal("13.00")
+    # The cap the pilot chose under. It was lowered on 2026-12-23, after line 2 was spent, and the pilot's
+    # record must not move with it.
+    assert Decimal("13.00") == pilot.LINE_2_CAP > ledger.CAPS["2"]
     assert PILOT_MAX_TOKENS == 7500
     assert Decimal("1.5") == pilot.HEADROOM and pilot.ROUND_TO == 500
     assert pilot.PILOT_SEED == 20261210

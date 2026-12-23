@@ -24,6 +24,7 @@ import contextlib
 import datetime
 import getpass as _getpass
 import json
+import math
 import os
 import subprocess
 import time
@@ -430,14 +431,13 @@ class Runner:
                     continue
                 try:
                     usage = line["result"]["message"].get("usage")
-                    billed_in, billed_out = spend.usage_tokens(usage)
+                    total += spend.usage_cost(
+                        usage, rehearsal["model"], rates.rates(rehearsal["model"], "batch")
+                    )
                 except (ValueError, KeyError, AttributeError) as error:
                     raise RunError(
                         f"the rehearsal's usage for {request_id} cannot be read: no projection"
                     ) from error
-                total += pricing.cost(
-                    rates.rates(rehearsal["model"], "batch"), billed_in, billed_out
-                )
                 units += (
                     len(batch.requests[request_id]["positions"])
                     if stage == requests.JUDGMENT
@@ -520,6 +520,7 @@ class Runner:
         total = len(plan.pending)
         self.say(f"counting {total} requests' input tokens (free)")
         counted = []
+        raw, cached = 0, False
         for index, call in enumerate(plan.pending):
             for attempt in range(len(COUNT_WAITS) + 1):
                 try:
@@ -529,12 +530,22 @@ class Runner:
                     if attempt == len(COUNT_WAITS):
                         raise
                     self.sleep(COUNT_WAITS[attempt])
+            raw += tokens
+            if requests.asks_for_caching(call.body):
+                # At worst every token is written to the cache and none is read from it.
+                tokens = math.ceil(tokens * pricing.CACHE_WRITE_5M)
+                cached = True
             counted.append(spend.Counted(call.request_id, tokens, call.body["max_tokens"]))
             if (index + 1) % PROGRESS_EVERY == 0:
                 self.say(f"  counted {index + 1} of {total}")
             if index + 1 < total:
                 self.sleep(PAUSE_SECONDS)
-        self.say(f"counted {sum(c.input_tokens for c in counted):,} input tokens")
+        self.say(f"counted {raw:,} input tokens")
+        if cached:
+            self.say(
+                f"these requests ask for caching: the worst case below prices all of their input at "
+                f"{pricing.CACHE_WRITE_5M} times the input price, as if nothing were ever read back"
+            )
         return counted
 
     def _send(self, client: backends.Client, plan: Plan, run_id: str, stage: str) -> None:

@@ -95,7 +95,9 @@ TEST_CRITERIA = 1094  # the same record: the criteria shown in all 210 calls
 TEST_INPUT_TOKENS = (
     305851  # per arm: the test counts of docs/phases/evidence/phase-2/token-counts.json
 )
-LINE_2_CAP = Decimal("13.00")  # planning/03 §4: line 2's cap
+LINE_2_CAP = Decimal(
+    "13.00"
+)  # line 2's cap when the pilot chose its level (planning/03 §4; since lowered)
 HEADROOM = Decimal("1.5")  # scope decision 1 and 3: the margin on every projection
 ROUND_TO = 500  # D4: max_tokens is rounded up to the next 500
 CUT_OFFS_ALLOWED = 1  # of a level's 15 replies (scope decision 1)

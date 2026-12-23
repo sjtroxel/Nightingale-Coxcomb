@@ -279,6 +279,45 @@ def test_the_projection_as_computed_by_hand(
     assert count == 12 and projected == Decimal("0.0035") * 12 * Decimal("1.5")
 
 
+def test_only_a_builds_explanations_ask_for_caching_and_the_text_is_the_same(
+    tmp_path: Path,
+) -> None:
+    rig = a_rig(tmp_path)
+    rig.round("reh", kind="rehearsal")
+    rig.round("reh", "explanation")
+    _build_toml(rig, "build-1", "reh")
+    rig.round("build-1", kind="build")
+    rig.said.clear()
+    rig.submit("build-1", "explanation")
+    sent = [[r["params"]["system"] for r in batch] for batch in rig.client.batches.created]
+    assert len(sent) == 4 and all(isinstance(system, str) for b in sent[:3] for system in b)
+    (text,) = set(sent[1])  # one text for every explanation of the rehearsal
+    assert len(sent[3]) == 12
+    for system in sent[3]:
+        assert system == [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
+    assert "as if nothing were ever read back" in "\n".join(rig.said)
+
+
+def test_the_worst_case_prices_a_cached_request_as_all_written(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    rig = a_rig(tmp_path)
+    rig.round("reh", kind="rehearsal")
+    rig.round("reh", "explanation")
+    _build_toml(rig, "build-1", "reh")
+    seen: list[set[int]] = []
+    real = spend.authorize
+
+    def record(**kwargs: Any) -> Any:
+        seen.append({c.input_tokens for c in kwargs["counted"]})
+        return real(**kwargs)
+
+    monkeypatch.setattr(spend, "authorize", record)
+    rig.round("build-1", kind="build")
+    rig.submit("build-1", "explanation")
+    assert seen == [{1000}, {1250}]
+
+
 def test_a_build_names_a_changed_prompt_before_the_yes(tmp_path: Path) -> None:
     rig = a_rig(tmp_path)
     rig.round("reh", kind="rehearsal")
@@ -331,7 +370,7 @@ def test_spend_lines_5_and_6_take_the_right_figure(tmp_path: Path) -> None:
     with pytest.raises(spend.SpendRefused, match="no projection"):
         authorize("5", Decimal("1"))
     with pytest.raises(spend.SpendRefused, match="line 6's room"):
-        authorize("6", Decimal("5.01"))
+        authorize("6", Decimal("8.51"))
     with pytest.raises(spend.SpendRefused, match="lines 5 and 6"):
         authorize("7")
 

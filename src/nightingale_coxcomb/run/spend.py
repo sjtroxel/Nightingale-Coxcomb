@@ -15,8 +15,9 @@ without a terminal.
    ``planning/03`` §4.1: "the pilot has nothing to project from, so it is checked by its true worst case"):
    the worst case below, against **line 1's room**, the $1.25 cap less line 1's charges. **Line 2's is the
    projection** (Phase 3 IMPLEMENTATION doc §6.3, ``planning/03`` §4.1): the pilot's measured cost per call
-   for the arm x the Batch's requests x 1.5, handed in by the caller, against line 2's room, the $13.00 cap
-   less line 2's charges. ``authorize`` takes the line as a parameter and **refuses any other line**. (Until
+   for the arm x the Batch's requests x 1.5, handed in by the caller, against line 2's room, its cap
+   less its charges ($13.00 when the arms ran; $9.50 since 2026-12-23).
+   ``authorize`` takes the line as a parameter and **refuses any other line**. (Until
    Phase 2.5 this item checked an *expected* cost, counted input plus an assumed 4,000 output tokens a reply;
    that assumption, and the function that made it, are gone: nothing else used them);
 4. the **worst case**, counted input x 1.05 + 100 plus the full ``max_tokens``, for every request, against
@@ -562,7 +563,7 @@ class Charge:
 def _count(usage: Mapping[str, Any], key: str, *, required: bool) -> int:
     value = usage.get(key)
     if value is None and not required:
-        return 0  # a cache field is null when no caching was asked for, and we never ask
+        return 0  # a cache field is null when no caching was asked for
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
         raise ValueError(f"usage.{key} is {value!r}, not a whole number of tokens")
     return value
@@ -593,6 +594,31 @@ def usage_tokens(usage: Any) -> tuple[int, int]:
     return billed_in, _count(usage, "output_tokens", required=True)
 
 
+def usage_cost(usage: Any, model: str, rates: pricing.Rates) -> Decimal:
+    """What one reply cost, exact, with cached input at its own prices.
+
+    Without caching this is ``pricing.cost`` over ``usage_tokens``. Written input whose lifetime the reply
+    does not say is priced as the dearer, one-hour kind, so a charge can only over-count.
+    """
+    _, billed_out = usage_tokens(usage)
+    written = _count(usage, "cache_creation_input_tokens", required=False)
+    split = usage.get("cache_creation")
+    five = (
+        _count(split, "ephemeral_5m_input_tokens", required=False)
+        if isinstance(split, Mapping)
+        else 0
+    )
+    if five > written:
+        raise ValueError(f"usage says {five:,} tokens were cached of {written:,} written")
+    billed_in = pricing.CachedInput(
+        plain=_count(usage, "input_tokens", required=True),
+        write_5m=five,
+        write_1h=written - five,
+        read=_count(usage, "cache_read_input_tokens", required=False),
+    )
+    return pricing.cost(rates, billed_in.at_input_price(model), billed_out)
+
+
 @dataclass(frozen=True)
 class Billed:
     """One billed reply as the charge needs it: its ID, the model asked, the price mode and its ``usage``."""
@@ -619,7 +645,7 @@ def charge_of(billed: Iterable[Billed], prices: pricing.PriceFile) -> Charge:
                 raise ValueError(
                     f"{billed_in:,} input tokens passes the price file's {tier:,} tier"
                 )
-            total += pricing.cost(prices.rates(item.model, item.mode), billed_in, billed_out)
+            total += usage_cost(item.usage, item.model, prices.rates(item.model, item.mode))
         except (ValueError, pricing.PriceError) as error:
             unreadable.append(f"{item.request_id} ({error})")
             continue

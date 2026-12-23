@@ -54,10 +54,10 @@ REPLAN_POINT = Decimal("15.00")
 CAPS: dict[str, Decimal] = {
     "0": Decimal("0.97"),
     "1": Decimal("1.25"),
-    "2": Decimal("13.00"),
+    "2": Decimal("9.50"),
     "3+4": Decimal("8.00"),
     "5": Decimal("0.50"),
-    "6": Decimal("5.00"),
+    "6": Decimal("8.50"),
     "7": Decimal("1.25"),
 }
 LINE_NAMES = {
@@ -66,7 +66,7 @@ LINE_NAMES = {
     "2": "criterion test, three Claude arms",
     "3+4": "teacher answers and fine-tune GPU (pooled)",
     "5": "demo prompt development",
-    "6": "demo, two Sonnet builds",
+    "6": "demo, the Sonnet rehearsal and build",
     "7": "outside reviews, pre-tag and pre-launch",
 }
 POOLS = {"3": "3+4", "4": "3+4"}

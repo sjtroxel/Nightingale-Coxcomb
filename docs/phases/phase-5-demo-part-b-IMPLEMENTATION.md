@@ -26,7 +26,8 @@ Scope Delivers 8-15 and the second half of 17 (16 was closed by its own rule):
 - **the demo records** Phase 6 reads (§12) and **the published figures** (§13);
 - **the second half of `docs/demo-explained.md`** (§14).
 
-**Cost: about $3.10 to $3.50 estimated** (§10.2), against caps of $0.50 (line 5) and $5.00 (line 6).
+**Cost: about $3.10 to $3.50 estimated** (§10.2), against caps of $0.50 (line 5) and $5.00 (line 6). *Measured
+2026-12-23: about $5.20 for the build, and line 6's cap is now $8.50 (§10.5).*
 
 ## 2. Facts checked 2026-12-23
 
@@ -269,6 +270,30 @@ By the scope doc's rule, only if the first cost $2.50 or less. **The estimate is
 is why development is on Haiku and the rehearsal comes first. **Whether to rebuild is decided before he starts reading**,
 because a rebuild would throw his read away.
 
+### 10.5 After the rehearsal: Sonnet writes both, line 6 grows, the instructions are cached (2026-12-23)
+
+**Measured on the rehearsal's 58 lines:** judging costs $0.00102 a line, about $0.89 for the build's 869. An explanation
+costs $0.0049, about $4.32 for at most 879. **About $5.20 in all**; the runner's 1.5 times is about $7.81.
+
+**Haiku was tried for the explanations** (`dev-6`, the same 58 rules), because it would have made the build about $1.30. All
+58 passed the code checks, but one was backwards: the rule against pregnancy or breastfeeding became "It can't include a
+child who is not a female who has just had a baby". No code check can see a rule turned around. **He chose Sonnet.** One
+in 58 is a small sample, so it shows that this can happen, not how often. Sonnet had none in its 58, which does not
+prove it has none in 879: **the Opus read (§11) looks for reversed rules on purpose.**
+
+**What changes:**
+
+- **Line 6's cap is $8.50 and line 2's is $9.50** (`planning/03` §4); the total is unchanged. One build, no second (§10.4).
+- **The build's explanation calls ask for prompt caching.** The instructions are the same in every call; the text the model
+  reads does not change by a character. Read back they cost 0.05 times the input price, written 1.25 times (docs, read
+  12/23). In a Batch, hits are "best-effort", 30% to 98% by the docs, so this *might* save from about $0.30 to about $2.20.
+  The projection assumes no saving, and the worst case prices every token as written. The ledger charges cached tokens at
+  their own prices.
+- **`max_tokens`: 6,000 for judgments, 1,600 for explanations.** §10.2's rule would give judgments 3,600, from a rehearsal
+  whose largest call held 16 lines. The build's hold up to 25, and at the rehearsal's 146 tokens a line one could need about
+  3,700. A cut-off reply is final, and unused room costs nothing. Explanations are one line each, so the rule stands.
+- **The explanations go in several Batches** (`--limit`), because their worst case together is over the balance. No top-up.
+
 ## 11. The read (step 7; D7)
 
 - **First, Opus reads every record** in fresh sessions, looking for three things: an explanation that says something the
@@ -446,6 +471,14 @@ measure that, a small addition to §9.
 | `dev-3` | explanation v1 | 239, all eight | $0.09 | Read in full by Claude. Ten failed on never words, all in harmless senses ("fight germs", "arms or legs"). About 100 ran past 80 words. **Two dangerous kinds:** false statements that the story "does not mention" something it does, because the model was shown only part of it; and a question that hinted a rule for returned cancer might be met after Sam's treatment. About 70 filled a silent answer with the child's age or home |
 | `dev-4` | explanation v2 | 135, four trials | $0.06 | Read in full by Claude. Two failed: "matching", and one reply cut off at 3,500 tokens. Median 53 words (75 before), one over 80. No false "does not mention" and no hint of a return found. Left: a few badly aimed questions ("Is Jess pregnant?") and hints of tests the story does not have. SMOG by trial 8.5 to 9.3, still above the target of 8 |
 | `dev-5` | explanation v3 | 194, seven trials | $0.09 | Read in full by Claude. **None failed a check.** Median 52 words; longest reply 3,094 tokens. SMOG by trial 8.3 to 10.0. One false statement about a child: Jess's "remaining" bone cancer. A few smaller slips; `CHANGES.md` lists them. v4 repairs them and is first tried in the rehearsal |
+
+**Step 5, the rehearsal,** on NCT02013336 (Lily) and NCT07087002 (Sam), 58 judged lines:
+
+| Run | Model | Prompts | Charged | What it showed |
+|---|---|---|---|---|
+| `rehearsal-1` | Sonnet 5.5 | judgment v5, explanation v4 | $0.35 | Read in full by Claude, who agreed with all 58 labels. One explanation of 58 failed ("infection-fighting"). Nothing false about either child found. Median 52.5 words; SMOG 9.1 for both trials. Slips: a birth-control rule for those old enough now became "children who could become parents someday"; one "we" |
+| `rehearsal-2` | Sonnet 5.5 | judgment v5 | $0.06 | **All 58 labels the same as `rehearsal-1`'s** |
+| `dev-6` | Haiku 5.5 | the same | $0.04 | The same 58 labels again. None failed a check, nothing false about either child found, but **one rule explained backwards** (§10.5), and one condition called "harmless" with nothing behind it |
 
 **Reading level against `textstat` 0.7.13 (§8.3), 2026-12-23,** on the 373 whole explanations of `dev-3` and `dev-4`:
 Flesch-Kincaid medians 7.30 (ours) and 6.90 (theirs), then 6.88 and 6.53. Both are within half a grade, and ours reads

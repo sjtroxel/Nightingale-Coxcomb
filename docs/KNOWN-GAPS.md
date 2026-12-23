@@ -2,7 +2,38 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-23, ~12:30 PM (PHASE 5 PART B: STEPS 3-4 DONE; THE SONNET REHEARSAL NEXT)
+## START HERE — where things stand, 2026-12-23, ~3:30 PM (PHASE 5 PART B, STEP 5: REHEARSED; HIS READ OF 20 NEXT)
+
+> **The Sonnet rehearsal is done and steady:** all 58 labels came back the same twice, and Claude agreed with each. Haiku was
+> tried for the explanations to save about $4; it turned one rule backwards, no code check caught it, and **he chose
+> Sonnet for both** (Part B doc §10.5, §18b). Spend **$9.14 of $30**; no top-up needed.
+>
+> **Built for it:** line 6's cap is $8.50 and line 2's $9.50 (total unchanged); the build's explanation calls ask for prompt
+> caching, and the ledger prices cached tokens. **One build, no second.**
+>
+> **Next, in order:** (1) he reads the 20 Sonnet explanations in `scratch/rehearsal-read.md`; (2) his notes and the small
+> repairs become `explanation-v5`; (3) `demo/build.toml` (`max_tokens` 6,000 and 1,600, §10.5); (4) step 6, the build:
+> judgments, then the explanations in several Batches with `--limit`, his yes for each.
+>
+> **Repairs waiting for `explanation-v5`:** "infection-fighting" beside the never words; a birth-control rule means those old
+> enough now, not "someday"; no "we"; never call a condition harmless; an exclusion restated the right way round.
+>
+> **The Opus read after the build looks for reversed rules on purpose** (§10.5).
+>
+> **From 12/24 the runner asks for the Console's balance and month's spend.** The price file is refused after
+> **2027-01-09**.
+>
+> **Reading level is above target:** SMOG 9.1 on the rehearsal, target 8 (`planning/06` §9). Published either way.
+>
+> **For Phase 6:** a trial with a donor list asks "Would Jess need a donor for this trial?" on some 17 rules in a row.
+>
+> **The 1/17 target is kept.** His read of the build is the longest piece, roughly 7 to 10 hours (*estimated*); Phase 6
+> can start beside it.
+>
+> **Open, his:** the README's status line and `SELECTION_WORDS`, to re-read in his own words by Phase 6-7; the four
+> questions at the end of `docs/demo-explained.md`.
+
+## 2026-12-23, ~12:30 PM — Phase 5 Part B, steps 3-4 done (the START HERE block as it stood)
 
 > **Both prompts are developed:** `judgment-v5` and `explanation-v4` (`demo/prompts/CHANGES.md` says why each version
 > exists). Five Haiku rounds, `demo/runs/dev-1` to `dev-5`, **$0.38 of line 5's $0.50**; what each showed is in the Part B
