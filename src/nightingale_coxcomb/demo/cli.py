@@ -14,10 +14,16 @@
 | ``story-number <id>`` | Print the story's numbered sentences; write nothing (needs Punkt) |
 | ``story-freeze <id>`` | Check the story and write ``story-v1.json`` once (needs Punkt) |
 | ``check`` | What can be recomputed from committed files (``make demo-check``) |
+| ``run-submit --run <id> --stage <stage>`` | Send one Batch (**paid**; his key and yes) |
+| ``run-collect --run <id>`` | Save an ended Batch's replies, charge the ledger (his key) |
+| ``run-report --run <id>`` | The development report of a development or rehearsal run |
+| ``review-sheets --run <id>`` | One review sheet a trial: ``demo/review/<run>/`` |
+| ``records`` | The site's records from build.toml's run: ``demo/records/`` |
 | ``story-check`` | Re-number each frozen story with Punkt (``make story-check``, local only) |
 
-Run from the repository root. Exit codes: 0 done; 1 refused or a check failed; 2 a usage error. No command
-calls a model, and only ``snapshot`` uses the network.
+Run from the repository root. Exit codes: 0 done; 1 refused or a check failed; 2 a usage error. Only
+``run-submit`` and ``run-collect`` talk to Anthropic, and they are run in his own terminal; otherwise only
+``snapshot`` uses the network.
 """
 
 from __future__ import annotations
@@ -25,18 +31,26 @@ from __future__ import annotations
 import argparse
 import datetime
 import json
+import subprocess
 import sys
 import time
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
-from nightingale_coxcomb import fetch
+from nightingale_coxcomb import fetch, ledger
 from nightingale_coxcomb.demo import (
     DEMO_DIR,
     DemoError,
+    build,
     check,
     ctgov,
     known_answer,
+    records,
+    report,
+    requests,
+    review,
+    run,
+    runfiles,
     sample,
     selection,
     splitter_score,
@@ -44,10 +58,14 @@ from nightingale_coxcomb.demo import (
 )
 from nightingale_coxcomb.demo.settings import load_settings
 from nightingale_coxcomb.instrument.sentences import load_splitter
+from nightingale_coxcomb.run import backends, spend
+from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run.store import AlreadyWritten
 
 EXIT_OK = 0
 EXIT_REFUSED = 1
+EXIT_INTERRUPTED = 130
+_RUN_COMMANDS = ("run-submit", "run-collect", "run-report", "review-sheets", "records")
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -78,6 +96,27 @@ def _parser() -> argparse.ArgumentParser:
     commands.add_parser("summary", help="write demo/summary.json")
     commands.add_parser("check", help="rebuild and compare what is committed")
     commands.add_parser("story-check", help="re-number the frozen stories with Punkt")
+    submit = commands.add_parser("run-submit", help="send one Batch (paid: his key and typed yes)")
+    submit.add_argument("--run", required=True, help="the run ID: a folder under demo/runs/")
+    submit.add_argument("--stage", required=True, choices=requests.STAGES)
+    submit.add_argument("--kind", choices=sorted(runfiles.KINDS), help="needed for a new run")
+    submit.add_argument("--trials", nargs="+", help="development only: a subset of its trials")
+    submit.add_argument("--effort", choices=requests.EFFORTS)
+    submit.add_argument("--judgment-max-tokens", type=int)
+    submit.add_argument("--explanation-max-tokens", type=int)
+    submit.add_argument("--judgment-prompt", help="the version under demo/prompts/")
+    submit.add_argument("--explanation-prompt", help="the version under demo/prompts/")
+    submit.add_argument("--limit", type=int, help="send only the first N pending requests")
+    submit.add_argument(
+        "--dry-run", action="store_true", help="say what would be sent; ask for no key"
+    )
+    for name, text in (
+        ("run-collect", "collect an ended Batch and charge the ledger"),
+        ("run-report", "write the development report"),
+        ("review-sheets", "write the review sheets"),
+    ):
+        commands.add_parser(name, help=text).add_argument("--run", required=True)
+    commands.add_parser("records", help="write demo/records/ from build.toml's run")
     return parser
 
 
@@ -102,9 +141,13 @@ def main(
     trial_reader: known_answer.TrialReader = known_answer.read_trial_file,
     root: Path = Path(),
     splitter_file: Path = splitter_score.SPLITTER_FILE,
+    runner: run.Runner | None = None,
 ) -> int:
     args = _parser().parse_args(argv)
     try:
+        if args.command in _RUN_COMMANDS:
+            runner = runner or run.Runner(demo_dir=demo_dir, root=root, splitter_file=splitter_file)
+            return _runs(args, runner)
         if args.command == "check":
             return _report(check.run(demo_dir, splitter_file=splitter_file), "demo-check")
         if args.command == "story-check":
@@ -115,6 +158,56 @@ def main(
     except (DemoError, AlreadyWritten, fetch.CheckFailed, fetch.ManifestError, OSError) as error:
         print(f"demo {args.command} REFUSED: {error}", file=sys.stderr)
         return EXIT_REFUSED
+    except (
+        spend.SpendRefused,
+        spend.UnreadableUsage,
+        spend.ChargeNotRecorded,
+        ledger.LedgerError,
+        pricing.PriceError,
+        backends.CountFailed,
+        subprocess.SubprocessError,  # git could not say which commit is running
+    ) as error:
+        print(f"demo {args.command} REFUSED: {error}", file=sys.stderr)
+        return EXIT_REFUSED
+    except KeyboardInterrupt:
+        print(f"demo {args.command}: interrupted; run it again", file=sys.stderr)
+        return EXIT_INTERRUPTED
+
+
+def _runs(args: argparse.Namespace, runner: run.Runner) -> int:
+    demo_dir, splitter_file = runner.demo_dir, runner.splitter_file
+    if args.command == "run-submit":
+        runner.submit(
+            args.run,
+            args.stage,
+            kind=args.kind,
+            trials=args.trials,
+            effort=args.effort,
+            judgment_max_tokens=args.judgment_max_tokens,
+            explanation_max_tokens=args.explanation_max_tokens,
+            judgment_prompt=args.judgment_prompt,
+            explanation_prompt=args.explanation_prompt,
+            limit=args.limit,
+            dry_run=args.dry_run,
+        )
+    elif args.command == "run-collect":
+        runner.collect(args.run)
+    elif args.command == "records":
+        pinned = build.load(demo_dir)
+        found = runfiles.evaluate(demo_dir, pinned.run_id, runner.inputs(demo_dir, splitter_file))
+        build.check_run(pinned, found.run, found.explanation_pin)
+        built = records.build_records(found, review.states(demo_dir, found))
+        count = records.write_records(demo_dir, built)
+        print(f"demo records: wrote {count} trials under {records.folder(demo_dir)}")
+    else:
+        found = runfiles.evaluate(demo_dir, args.run, runner.inputs(demo_dir, splitter_file))
+        if args.command == "run-report":
+            print(f"demo run-report: wrote {report.write_report(demo_dir, found)}")
+        else:
+            written = review.write_sheets(demo_dir, found)
+            folder = review.sheet_path(demo_dir, args.run, "x").parent
+            print(f"demo review-sheets: wrote {len(written)} sheets under {folder}")
+    return EXIT_OK
 
 
 def _run(

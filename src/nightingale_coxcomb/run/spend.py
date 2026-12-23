@@ -35,6 +35,12 @@ without a terminal.
 records at the price file's price, rounded **up** to the cent, and appended to the line the caller names
 (line 1 for the skeleton, the pilot and the rehearsal; line 2 for the official arms), one row per command or
 Batch.
+
+**The demo's lines** (Phase 5 Part B doc §10.1): **line 5** (development) is checked by the true worst case,
+as line 1 is. **Line 6** (the Sonnet rehearsal and build) is checked by the worst case for a rehearsal
+(``projected`` None) and by the caller's projection for a build. The three money checks are the worst case
+on every line. The demo's replies are not ``ReplyRecord``s, so ``charge_of`` and ``record_amount`` hold the
+charge's arithmetic and ledger rules for both.
 """
 
 from __future__ import annotations
@@ -67,7 +73,11 @@ ORGANIZATION_LIMIT = Decimal("20")
 PROVIDER = "anthropic"
 LINE = "1"  # the skeleton, the pilot and the Phase 3 rehearsal (planning/03 §4)
 OFFICIAL_LINE = "2"  # the official Claude arms and the extra Haiku runs (planning/03 §4)
-LINES = (LINE, OFFICIAL_LINE)  # the lines this module checks and charges
+LINES = (LINE, OFFICIAL_LINE)  # the benchmark's lines
+DEMO_DEV_LINE = "5"  # demo prompt development (planning/03 §4)
+DEMO_BUILD_LINE = "6"  # the demo's Sonnet rehearsal and build (planning/03 §4)
+DEMO_LINES = (DEMO_DEV_LINE, DEMO_BUILD_LINE)
+CHECKED_LINES = (*LINES, *DEMO_LINES)  # every line this module checks and charges
 PROJECTION_HEADROOM = Decimal("1.5")  # planning/03 §4.1: the pilot's cost per call x calls x 1.5
 INPUT_MARGIN = Decimal("1.05")  # the count is an estimate: the worst case pads it by 5 %...
 INPUT_PAD = 100  # ...and by 100 tokens (§9 item 5)
@@ -123,7 +133,9 @@ class Figures:
     model: str
     line: str
     worst: Decimal
-    projected: Decimal | None  # line 2's projection; None for line 1
+    projected: (
+        Decimal | None
+    )  # line 2's or a build's projection; None where the worst case is checked
     line_room: Decimal
     balance: Decimal | None
     workspace_room: Decimal
@@ -386,11 +398,12 @@ def authorize(
     ``pricing.PriceError`` (no price for the model). **Nothing is sent by this function in any case**: it
     only reads the ledger, and appends the two reading rows if a fresh reading was due and typed.
     """
-    if line not in LINES:
+    if line not in CHECKED_LINES:
         raise SpendRefused(
-            f"line {line!r} is refused: only lines {' and '.join(LINES)} are checked here. Nothing was sent"
+            f"line {line!r} is refused: only lines {' and '.join(LINES)} are checked here, and lines "
+            f"{' and '.join(DEMO_LINES)} for the demo. Nothing was sent"
         )
-    if (line == OFFICIAL_LINE) != (projected is not None):
+    if line != DEMO_BUILD_LINE and (line == OFFICIAL_LINE) != (projected is not None):
         raise SpendRefused(
             f"line {line}'s check needs {'a' if line == OFFICIAL_LINE else 'no'} projection: "
             "this is a bug in the caller. Nothing was sent"
@@ -453,10 +466,17 @@ def authorize(
             "reply runs to its full max_tokens (planning/03 §4.1)."
         )
     else:
-        say(
-            f"Line {line}'s check is the projection (planning/03 §4.1): the pilot's cost per call x "
-            f"{len(counted)} requests x {PROJECTION_HEADROOM}. The worst case governs the three money checks."
-        )
+        if line == DEMO_BUILD_LINE:
+            say(
+                f"Line {line}'s check is the projection (planning/03 §4.1): the rehearsal's measured cost x "
+                f"this build's size x {PROJECTION_HEADROOM}. The worst case governs the three money checks."
+            )
+        else:
+            say(
+                f"Line {line}'s check is the projection (planning/03 §4.1): the pilot's cost per call x "
+                f"{len(counted)} requests x {PROJECTION_HEADROOM}. The worst case governs the three money "
+                "checks."
+            )
         say(f"Projection     {_usd(projected)}")
     say(
         f"Worst case     {_usd(worst)}   (counted input x 1.05 + 100, plus max_tokens, per request)"
@@ -558,7 +578,11 @@ def billed_tokens(record: ReplyRecord) -> tuple[int, int]:
     reply = record.reply
     if reply is None:
         raise ValueError("a 'no reply' record has no usage")
-    usage = reply.get("usage")
+    return usage_tokens(reply.get("usage"))
+
+
+def usage_tokens(usage: Any) -> tuple[int, int]:
+    """(input tokens, output tokens) from a reply's ``usage`` object; ``ValueError`` if unreadable."""
     if not isinstance(usage, Mapping):
         raise ValueError(f"the reply has no usage object (found {usage!r})")
     billed_in = (
@@ -569,36 +593,35 @@ def billed_tokens(record: ReplyRecord) -> tuple[int, int]:
     return billed_in, _count(usage, "output_tokens", required=True)
 
 
-def charge_for(records: Iterable[ReplyRecord], prices: pricing.PriceFile) -> Charge:
-    """The charge for these saved replies. A "no reply" record costs nothing (an error is not billed).
+@dataclass(frozen=True)
+class Billed:
+    """One billed reply as the charge needs it: its ID, the model asked, the price mode and its ``usage``."""
 
-    A record whose usage cannot be read, or whose input passes the price file's prompt-length tier (so the
-    price on file is not the one it was billed at), is listed in ``unreadable`` and left out of the amount.
-    The amount is the exact total, rounded **up** to the cent once.
+    request_id: str
+    model: str
+    mode: pricing.Mode
+    usage: Any
+
+
+def charge_of(billed: Iterable[Billed], prices: pricing.PriceFile) -> Charge:
+    """The charge for these billed replies. A reply whose usage cannot be read, or whose input passes the
+    price file's prompt-length tier (so the price on file is not the one it was billed at), is listed in
+    ``unreadable`` and left out of the amount. The amount is the exact total, rounded **up** to the cent once.
     """
     total = Decimal(0)
     replies = tokens_in = tokens_out = 0
     unreadable: list[str] = []
-    for record in sorted(records, key=lambda r: r.request_id):
-        if record.outcome == "no reply":
-            continue
-        provenance = record.provenance
-        if provenance.backend == "ollama":
-            raise ValueError(
-                f"{record.request_id}: a local reply costs nothing and is never charged"
-            )
-        model = provenance.requested_model
+    for item in sorted(billed, key=lambda b: b.request_id):
         try:
-            billed_in, billed_out = billed_tokens(record)
-            tier = prices.for_model(model).max_prompt_tokens
+            billed_in, billed_out = usage_tokens(item.usage)
+            tier = prices.for_model(item.model).max_prompt_tokens
             if billed_in > tier:
                 raise ValueError(
                     f"{billed_in:,} input tokens passes the price file's {tier:,} tier"
                 )
-            mode: pricing.Mode = "batch" if provenance.backend == "anthropic-batch" else "standard"
-            total += pricing.cost(prices.rates(model, mode), billed_in, billed_out)
+            total += pricing.cost(prices.rates(item.model, item.mode), billed_in, billed_out)
         except (ValueError, pricing.PriceError) as error:
-            unreadable.append(f"{record.request_id} ({error})")
+            unreadable.append(f"{item.request_id} ({error})")
             continue
         replies += 1
         tokens_in += billed_in
@@ -606,6 +629,24 @@ def charge_for(records: Iterable[ReplyRecord], prices: pricing.PriceFile) -> Cha
     return Charge(
         pricing.round_up_to_cent(total), replies, tokens_in, tokens_out, tuple(unreadable)
     )
+
+
+def charge_for(records: Iterable[ReplyRecord], prices: pricing.PriceFile) -> Charge:
+    """The charge for these saved replies. A "no reply" record costs nothing (an error is not billed)."""
+    billed: list[Billed] = []
+    for record in records:
+        if record.outcome == "no reply":
+            continue
+        provenance = record.provenance
+        if provenance.backend == "ollama":
+            raise ValueError(
+                f"{record.request_id}: a local reply costs nothing and is never charged"
+            )
+        mode: pricing.Mode = "batch" if provenance.backend == "anthropic-batch" else "standard"
+        reply = record.reply
+        usage = None if reply is None else reply.get("usage")
+        billed.append(Billed(record.request_id, provenance.requested_model, mode, usage))
+    return charge_of(billed, prices)
 
 
 def _names_batch(note: str, batch_id: str) -> bool:
@@ -632,7 +673,29 @@ def record_charge(
     line: str = LINE,
 ) -> ledger.Row | None:
     """Item 7: append this command's charge to ``line`` (line 1 unless named), one row. Returns the row, or
-    None if none was added.
+    None if none was added. See ``record_amount``.
+    """
+    return record_amount(
+        ledger_path=ledger_path,
+        today=today,
+        charge=charge_for(records, prices),
+        run_id=run_id,
+        batch_id=batch_id,
+        line=line,
+    )
+
+
+def record_amount(
+    *,
+    ledger_path: Path,
+    today: date,
+    charge: Charge,
+    run_id: str,
+    batch_id: str | None = None,
+    line: str,
+    collect_command: str = "batch-collect",
+) -> ledger.Row | None:
+    """Append a computed charge to ``line``, one row. Returns the row, or None if none was added.
 
     No row is added when no readable reply was billed (nothing to charge), or, for a Batch, when the ledger
     already holds a charge whose note names ``batch_id``. **The readable replies are charged first; then, if
@@ -641,9 +704,11 @@ def record_charge(
     appended to while billed replies are waiting to be charged, ``ChargeNotRecorded`` carries the amount
     and the row to add by hand.
     """
-    if line not in LINES:
-        raise ValueError(f"line {line!r}: only lines {' and '.join(LINES)} are charged here")
-    charge = charge_for(records, prices)
+    if line not in CHECKED_LINES:
+        raise ValueError(
+            f"line {line!r}: only lines {' and '.join(LINES)} are charged here, and lines "
+            f"{' and '.join(DEMO_LINES)} for the demo"
+        )
     row: ledger.Row | None = None
     note = (
         f"run {run_id}; {charge.replies} billed {_plural(charge.replies)}, "
@@ -680,7 +745,7 @@ def record_charge(
             )
         ).rstrip("\n")
         again = (
-            " Or fix the ledger and run batch-collect again: it charges a Batch the ledger does not "
+            f" Or fix the ledger and run {collect_command} again: it charges a Batch the ledger does not "
             "name, and this row names it, so doing both never charges twice."
             if batch_id is not None
             else " Running the command again will NOT add it: those replies are now saved."

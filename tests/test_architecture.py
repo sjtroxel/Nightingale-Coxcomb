@@ -140,6 +140,14 @@ STDLIB_ONLY = (
     "demo/sample.py",
     "demo/splitter.py",
     "demo/splitter_score.py",
+    # Added 2026-12-23 (Phase 5 Part B step 2). Not listed: ``inputs.py``, which reads stories.py, and the
+    # modules that import it (``runfiles.py``, ``run.py``, ``records.py``, ``review.py``, ``report.py``).
+    "demo/roles.py",
+    "demo/requests.py",
+    "demo/judgments.py",
+    "demo/explanations.py",
+    "demo/reading.py",
+    "demo/build.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py", "testset/notes.py", "testset/criteria.py"}

@@ -107,8 +107,8 @@ answers, committed with reasons, and why every line stays on the page whatever i
 **As built, 2026-12-23.** Two readings settled while writing it. An **inclusion-list** line that forbids something
 ("resistant NHL will not be eligible") is judged as what it says; only an exclusion-list line that *asks for* something is
 `against_list`. And a lead-in whose bullets are its whole definition ("bulky tumor is defined as") is an introduction, not
-a requirement. **`unclear` is new, and goes past what D1 approved:** NCT07357519 has three such lines, and judged as
-written, "Prior therapies" could have told Jess's family that her chemo stands in the way. *His to confirm at his look.*
+a requirement. **`unclear` is new, and goes past what D1 approved** (*he confirmed it 12/23*)**:** NCT07357519 has three such lines, and judged as
+written, "Prior therapies" could have told Jess's family that her chemo stands in the way.
 The silence key is `demo/development/silence-key.json`; the test is `tests/demo/test_roles.py`.
 
 ## 5. The judgment call (step 3)
@@ -367,15 +367,17 @@ Each has my recommendation first, and why.
 - **The four site labels stay as they are** (`planning/06` §4.2). D4 uses one of them; it adds none.
 - **The review sheet is Markdown**, not a small web page. It is less pleasant to read and needs almost no code.
 - **Everything goes by Batch**, development included, so there is one path to test.
-- **`benchmark/prices.toml` gets today's date** at step 2; its figures were re-read this morning and did not change.
+- ~~**`benchmark/prices.toml` gets today's date** at step 2; its figures were re-read this morning and did not change.~~
+  *Not done (12/23, §18a):* many tests load the committed file at a fixed earlier date, which the loader then refuses. The
+  file dated 12/10 is accepted **through 2027-01-09**; it only has to change if a paid call is wanted after that.
 
 ## 18. Order of work
 
 | Step | What | Who | His commit |
 |---|---|---|---|
 | 0 `[done 12/23]` | He takes D1-D8; the amendments and patches (§3) | him; Opus | with step 1 |
-| 1 `[built 12/23; his look and commit next]` | `demo/roles.json` for the 32 shown and 8 development trials, and its test; the silence key; he looks over the roles | Opus; him | yes, **before any prompt** |
-| 2 | The code: requests, checks, records, sheets, runner, the spend lines, tests on fakes; `prices.toml`'s date | **Sonnet from a `scratch/` prompt; Opus reviews** | yes |
+| 1 `[done 12/23]` | `demo/roles.json` for the 32 shown and 8 development trials, and its test; the silence key; he looks over the roles | Opus; him | yes, **before any prompt** |
+| 2 `[built and reviewed 12/23; his commit next]` | The code: requests, checks, records, sheets, runner, the spend lines, tests on fakes; `prices.toml`'s date | **Sonnet from a `scratch/` prompt; Opus reviews** | yes |
 | 3 | The judgment prompt, developed on Haiku | Opus; his yes per Batch | with step 4 |
 | 4 | The explanation prompt, developed on Haiku; the reading-level comparison | Opus; his yes per Batch | yes |
 | 5 | The Sonnet rehearsal; he reads about 20 explanations; `build.toml` | Opus; him | yes, before the build |
@@ -389,6 +391,25 @@ from here (Part A's D8).
 **The calendar:** Part A's §16 gives this part 4-6 days, landing 12/26-12/28, for a v1.0 between 1/05 and 1/13 against the
 1/17 target. *Still an estimate.* His read is the longest piece, and the likeliest to run over the holidays; that costs
 little, because Phase 6 does not wait for it to finish, only to close.
+
+### 18a. Step 2 as built, 2026-12-23
+
+Built by Sonnet from a `scratch/` prompt, reviewed by Opus. **No call was made, no prompt text exists, $0 spent.** Every
+module of §10.1, and four it did not name: `inputs.py` (stories and titles), `runfiles.py` (reads and checks a run's
+folder), `build.py` (`build.toml`), `report.py` (the development report). Commands: `run-submit`, `run-collect`,
+`run-report`, `review-sheets`, `records`.
+
+- **Built over the real trials with a placeholder prompt:** 79 judgment calls for the 32 shown trials (869 lines) and 19 for
+  the eight development trials (239 lines), each line asked about exactly once.
+- **What the review changed:** a send that did not finish now says to look in the Console before the yes, because the API may
+  have taken it; the build's first yes shows the projection for both stages, since the explanations come out of the same
+  cap; `demo-check` reads the sheets before any record exists; a sheet survives what an editor does to line ends.
+- **Known and accepted:** the process being killed between the API taking a Batch and its ID being saved is the benchmark
+  runner's gap too, and no file can close it. An error that is our request's fault stops the run for good.
+- **The runner reaches one test-set module,** `testset.trial_info`, through Part A's locked `known_answer.py`. It reads NIH's
+  trial file and holds no patient; a test holds it to that one.
+- **`max_tokens`:** the defaults are §10.2's 6,000 and 800. Development passes 16,000 and 4,000 instead, because a cut-off
+  reply is final (D8), Haiku may think at length, and at $0.25 a million tokens the room costs almost nothing.
 
 ## 19. Definition of done (this part's share of the scope doc's)
 

@@ -2,7 +2,29 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-23, ~5 AM (PHASE 5 PART B APPROVED; STEPS 0-1 BUILT)
+## START HERE — where things stand, 2026-12-23, ~6 AM (PHASE 5 PART B: STEPS 0-2 BUILT; FIRST PAID CALL NEXT)
+
+> **Step 2, the code, is built and reviewed** (Sonnet built, Opus reviewed). **This block rides in its commit; read that
+> commit's CI first.** Requests, checks, runner, records, review sheets, reading level: `src/nightingale_coxcomb/demo/`, as
+> built in `docs/phases/phase-5-demo-part-b-IMPLEMENTATION.md` §18a. **Nothing sent, no prompt written;** spend **$8.31 of
+> $30**, Console $7.69 on 12/23.
+>
+> **Next: step 3.** Opus writes the judgment prompt (`demo/prompts/judgment-v1/`), a dry run, then **the first paid call**:
+> two Haiku requests on line 5, under a cent, to prove that effort and the fixed reply format work together in a Batch. His
+> key and his typed yes.
+>
+> **The price file is still dated 12/10** and is refused after **2027-01-09**; re-dating it breaks many tests (§18a), so it
+> waits unless a paid call is wanted after that.
+>
+> **Confirmed by him, 12/23:** the role `unclear`, added past D1 for three lines of NCT07357519 the record cuts off (doc §4).
+>
+> **The 1/17 target is kept.** His read is the longest piece, roughly 7 to 10 hours (*estimated*); Phase 6 can start
+> beside it.
+>
+> **Open, his:** the README's status line and `SELECTION_WORDS`, to re-read in his own words by Phase 6-7; the four
+> questions at the end of `docs/demo-explained.md`.
+
+## 2026-12-23, ~5 AM — Phase 5 Part B approved, steps 0-1 (the START HERE block as it stood)
 
 > **Part B's IMPLEMENTATION doc is approved** (his, 12/23 ~4:35 AM; D1-D8 all as recommended):
 > `docs/phases/phase-5-demo-part-b-IMPLEMENTATION.md`. **This block rides in the commit of steps 0 and 1; read that commit's

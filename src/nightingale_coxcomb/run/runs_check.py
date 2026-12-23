@@ -1,12 +1,12 @@
-"""``runs-check``: no record under ``benchmark/runs/`` was ever modified, deleted or retyped in git.
+"""``runs-check``: no record under ``benchmark/runs/`` or ``demo/runs/`` was ever modified, deleted or
+retyped in git.
 
 Records are write-once on disk (``run/store.py``); this is the same rule held in the repository
 (Phase 1 IMPLEMENTATION doc §5, scope decision 7), and it is part of ``make check``, so CI runs it:
 
-- **History:** ``git log --no-renames --diff-filter=DMT --name-only --format= -- benchmark/runs/``. Any path
-  it lists is a failure. ``--no-renames`` makes a rename show as a deletion, which it is for a write-once
-  record.
-- **Working tree:** ``git diff --no-renames --diff-filter=DMT --name-only HEAD -- benchmark/runs/`` (staged or
+- **History:** ``git log --no-renames --diff-filter=DMT --name-only --format=`` over both folders. Any path it
+  lists is a failure. ``--no-renames`` makes a rename show as a deletion, which it is for a write-once record.
+- **Working tree:** ``git diff --no-renames --diff-filter=DMT --name-only HEAD`` over both folders (staged or
   not). Any path is a failure: a committed record modified, deleted or retyped since ``HEAD``. New records,
   untracked or staged, are fine: adding is what a run does (without the filter a staged addition failed
   ``make check`` until committed; found and fixed 2026-12-08). ``--no-renames`` as above: an uncommitted
@@ -28,7 +28,8 @@ EXIT_OK = 0
 EXIT_FAILED = 1
 EXIT_ERROR = 2
 
-RUNS = "benchmark/runs/"
+# The demo's runs (added 2026-12-23, Phase 5 Part B) are records under the same rule.
+RUNS = ("benchmark/runs/", "demo/runs/")
 
 
 class GitError(Exception):
@@ -59,14 +60,14 @@ def check(cwd: Path) -> tuple[int, list[str]]:
         return EXIT_OK, ["runs-check: no commits yet, nothing to check"]
 
     code, out = _git(
-        ["log", "--no-renames", "--diff-filter=DMT", "--name-only", "--format=", "--", RUNS], cwd
+        ["log", "--no-renames", "--diff-filter=DMT", "--name-only", "--format=", "--", *RUNS], cwd
     )
     if code != 0:
         raise GitError(f"git log failed: {out.strip()}")
     in_history = _lines(out)
 
     code, out = _git(
-        ["diff", "--no-renames", "--diff-filter=DMT", "--name-only", "HEAD", "--", RUNS], cwd
+        ["diff", "--no-renames", "--diff-filter=DMT", "--name-only", "HEAD", "--", *RUNS], cwd
     )
     if code != 0:
         raise GitError(f"git diff failed: {out.strip()}")
@@ -82,7 +83,7 @@ def check(cwd: Path) -> tuple[int, list[str]]:
     if problems:
         return EXIT_FAILED, problems
 
-    code, out = _git(["ls-files", "--", RUNS], cwd)
+    code, out = _git(["ls-files", "--", *RUNS], cwd)
     if code != 0:
         raise GitError(f"git ls-files failed: {out.strip()}")
     tracked = len(_lines(out))
@@ -103,7 +104,7 @@ def run(cwd: Path) -> int:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m nightingale_coxcomb.run.runs_check",
-        description="Fail if any record under benchmark/runs/ was ever modified or deleted in git.",
+        description="Fail if any record under benchmark/runs/ or demo/runs/ was modified or deleted.",
     )
     parser.add_argument("--repo", type=Path, default=Path(), help="the repository (default: .)")
     return run(parser.parse_args(argv).repo)

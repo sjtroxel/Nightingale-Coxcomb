@@ -19,14 +19,20 @@ from pathlib import Path
 
 from nightingale_coxcomb.demo import (
     DemoError,
+    build,
     ctgov,
     known_answer,
+    records,
+    review,
+    roles,
+    runfiles,
     sample,
     selection,
     splitter,
     splitter_score,
     stories,
 )
+from nightingale_coxcomb.demo.inputs import load_inputs
 from nightingale_coxcomb.demo.settings import Settings, load_settings
 
 
@@ -268,6 +274,65 @@ def _derived(
     return lines
 
 
+def _roles(demo_dir: Path, splitter_file: Path) -> list[Line]:
+    if not (demo_dir / "roles.json").exists():
+        return [Line(True, "roles.json: not written yet")]
+    try:
+        _, trials = roles.load_trials(demo_dir, splitter_file)
+    except (DemoError, OSError) as error:
+        return [Line(False, f"roles.json: {error}")]
+    return [Line(True, f"roles.json: well formed, {len(trials)} trials")]
+
+
+def _runs(demo_dir: Path) -> list[Line]:
+    folder = demo_dir / "runs"
+    found = sorted(folder.iterdir()) if folder.is_dir() else []
+    if not found:
+        return [Line(True, "runs: not written yet")]
+    lines = []
+    for path in found:
+        try:
+            if not path.is_dir():
+                raise runfiles.RunError("not a run's folder")
+            runfiles.check_folder(path)
+        except (DemoError, OSError) as error:
+            lines.append(Line(False, f"runs/{path.name}: {error}"))
+        else:
+            lines.append(Line(True, f"runs/{path.name}: files parse, hashes and IDs agree"))
+    return lines
+
+
+def _records(demo_dir: Path, splitter_file: Path) -> list[Line]:
+    if not build.path_of(demo_dir).exists():
+        if records.folder(demo_dir).exists():
+            return [Line(False, "records: exist and there is no build.toml")]
+        return [Line(True, "records and sheets: not written yet (no build.toml)")]
+    try:
+        pinned = build.load(demo_dir)
+        if not (demo_dir / "runs" / pinned.run_id / "run.json").exists():
+            if records.folder(demo_dir).exists():
+                return [Line(False, "records: exist and build.toml's run does not")]
+            return [Line(True, "records and sheets: not written yet (the build has not run)")]
+        found = runfiles.evaluate(demo_dir, pinned.run_id, load_inputs(demo_dir, splitter_file))
+        build.check_run(pinned, found.run, found.explanation_pin)
+        written = records.folder(demo_dir).exists()
+        if not found.complete:
+            if written or (demo_dir / "review" / pinned.run_id).exists():
+                return [Line(False, "records or sheets: exist and the build run is not complete")]
+            return [Line(True, "records and sheets: not written yet (the build is not complete)")]
+        sheets = review.states(demo_dir, found)
+        if not written:
+            return [
+                Line(True, f"sheets: {len(sheets)} pass the reader"),
+                Line(True, "records: not written yet"),
+            ]
+        wanted = records.build_records(found, sheets)
+    except (DemoError, OSError) as error:
+        return [Line(False, f"records: {error}")]
+    lines = [Line(True, f"sheets: {len(sheets)} pass the reader")]
+    return lines + _folder(demo_dir, "records", {f"{n}.json": body for n, body in wanted.items()})
+
+
 def run(
     demo_dir: Path,
     load: Callable[[Path], Settings] = load_settings,
@@ -288,6 +353,9 @@ def run(
     for story in settings.stories:
         lines += _story(demo_dir, story.id)
     lines += _unknown_folders(demo_dir, settings)
+    lines += _roles(demo_dir, splitter_file)
+    lines += _runs(demo_dir)
+    lines += _records(demo_dir, splitter_file)
     return lines
 
 

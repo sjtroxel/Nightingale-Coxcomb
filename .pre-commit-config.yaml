@@ -51,9 +51,11 @@ repos:
       # Added 2026-12-21 (Phase 5 Part A step 4a, IMPLEMENTATION doc §8.2): the demo's ClinicalTrials.gov snapshot is
       # committed raw and write-once, about 14 MB in all with one condition's page near 8 MB, so it alone is exempt
       # from the size limit. tests/test_precommit_config.py keeps this exclusion in place.
+      # 2026-12-23 (Phase 5 Part B step 2): demo/runs/ too, for the same reason. Its request files hold every body
+      # of a Batch, raw and write-once.
       - id: check-added-large-files
         args: [--maxkb=1024]
-        exclude: ^demo/snapshot/
+        exclude: ^demo/(snapshot|runs)/
       - id: check-merge-conflict
       - id: check-toml
       - id: check-yaml
