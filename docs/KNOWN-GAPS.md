@@ -2,7 +2,35 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-23, ~4:30 PM (PHASE 5 PART B, STEP 5 DONE; THE BUILD NEXT)
+## START HERE — where things stand, 2026-12-23, ~5:45 PM (PHASE 5 PART B, STEP 6: THE BUILD IS IN; THE READS NEXT)
+
+> **`build-1` is collected:** 879 rules judged, 863 explained, **$3.44** against $5.90 planned. Spend **$13.07 of $30**. Findings are in
+> the Part B doc §18c. **This block rides in the commit of the build; read that commit's CI first.**
+>
+> **No explanation:** 16 rules whose judgment failed a check, and one explanation with a never word. None is asked again (D8).
+>
+> **Opus has read all 863.** The one fault that runs across trials: **"only one has to fit" said of rules that must all be met**, nine
+> times where it matters. No code check covers it, and the record's `option` field has it too, so **no Phase 6 page may use that field
+> to say so**.
+>
+> **His to decide:** what the site does with **a label** Claude thinks is wrong (seven, §18c). §11.1 covers only explanations.
+>
+> **Next, in order:** (1) `records.py`, the sheets and `demo-check` changed to record which kind of read each card had, never a
+> model's as a person's (§11.1 item 5); (2) GPT-6.2 Sol's read of every explanation through `review.py`, about $1.20 of line 6, his
+> yes first, with the "only one has to fit" fault named in its brief or planted; (3) his 20, seed 20261223, and the disputed ones.
+>
+> **From 12/24 the runner asks for the Console's balance and month's spend.** The price file is refused after **2027-01-09**.
+>
+> **Reading level is above target:** SMOG 7.7 to 10.9 by trial, target 8 (`planning/06` §9). Published either way.
+>
+> **For Phase 6:** a trial with a donor list asks "Would Jess need a donor for this trial?" on some 17 rules in a row.
+>
+> **The 1/17 target is kept.** Phase 6 can start beside the reads.
+>
+> **Open, his:** the README's status line and `SELECTION_WORDS`, to re-read in his own words by Phase 6-7; the four
+> questions at the end of `docs/demo-explained.md`.
+
+## 2026-12-23, ~4:30 PM — Phase 5 Part B, step 5 done (the START HERE block as it stood)
 
 > **The Sonnet rehearsal is done and steady:** all 58 labels came back the same twice, and Claude agreed with each. Haiku was
 > tried for the explanations to save about $4; it turned one rule backwards, no code check caught it, and **he chose

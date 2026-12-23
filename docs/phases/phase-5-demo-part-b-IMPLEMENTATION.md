@@ -533,6 +533,60 @@ higher, the stricter side. Run in a throwaway environment, since deleted.
 
 Each version's reasons are in `demo/prompts/CHANGES.md`.
 
+### 18c. Step 6 as it goes: `build-1`
+
+**Judgments, 2026-12-23, $0.98:** 79 replies of 79, none cut off, 869 lines. Checked by Claude before any explanation was sent:
+every label that says more than "the story doesn't say" (301), and the 242 of the 562 silent ones that cite a sentence, each
+with its reason; the other 320 by the start of the rule only.
+
+- **16 lines failed a check and get no label** (D8). Eleven are one call, NCT04978727's exclusion list: the model put the lead-in
+  into two quotes, then left out nine lines. The other five are small misquotes, one of them on that trial's inclusion list. 863
+  explanations are left to send, not 879.
+- **No rule is called met on a number the story does not give.**
+- **Seven labels look wrong, for the reads to settle:**
+  - NCT05096481, positions 10 and 11: a wait after radiation called "doesn't seem to apply" because Sam's has not started, though it
+    starts within days. The kind `rehearsal-3` showed.
+  - NCT07573111, positions 3 and 7: both reason that a transplant is "not plausible" for Nora. The story does not mention one, so both
+    should be "the story doesn't say".
+  - NCT06465199, position 34: "doesn't seem to apply" because no disease in the brain is mentioned. Silence read as "no".
+  - NCT07172958, positions 28 and 54: weeks since the last chemo, "the story doesn't say", though Jess is on chemo now. The same kind of
+    rule for Nora (NCT03125642, position 48) came back "may stand in the way".
+
+**Explanations, Batch 1, 2026-12-23: 100 sent, $0.30.** The first six trials, the sixth in part. Read in full by Claude.
+
+- **Caching works:** 97 of 100 calls read the instructions back from the cache, so a call cost $0.0030, not $0.0055.
+- None failed a check, no rule is told backwards, and nothing false about a child was found. (The "only one has to fit" fault below
+  was missed on this first read; two of its milder cases are in this Batch.)
+- **For the reads:** two badly aimed questions, both in NCT03125642: position 22, "Has Nora had any other cancer besides leukemia?",
+  and position 48, "How long has Nora been off chemo", when she is on it. NCT01356290 position 2 does not say that its stratum is
+  marked completed. "The full rule lists more" still appears where there is no more (NCT03125642, position 51).
+
+**Explanations, Batches 2 and 3, 2026-12-23: 400 sent, $1.08, then 363 sent, $1.08.** All 863 are in. **The build cost $3.44**
+against the $5.90 planned; the project is at **$13.07 of $30**. The last Batch cost about as much as the larger one before it
+because its replies were longer (418 output tokens a call against 355); caching worked the same in both.
+
+**Code checks on all 863:** one failed, NCT07477457 position 32 ("rule out", a never word), so it is not shown. None was cut off. 13
+warnings of a number not in the sources, each looked at and harmless ("15" for "fifteen"). Median 54 words; SMOG 7.7 to 10.9 by
+trial against the target of 8.
+
+**Opus's read of all 863 is done** (§11.1 item 1). No limit, number or waiting time was found told backwards. One fault runs across
+trials:
+
+- **"Only one has to fit" is said of rules that must all be met.** The judgment call marks a line as one of several options, the
+  explanation repeats it, and no code check covers it. All 212 lines so marked were checked against their headings and lead-ins.
+  - **Nine where it matters**, because the child could be in that group or the rule stands alone: NCT07477457 positions 6, 12, 13 and
+    15 (one cohort's whole list; Jess seems to fit that cohort for 12, 13 and 15); NCT05096481 positions 10 and 11, and NCT04978727
+    positions 59 and 60 (two waits after two kinds of radiation); NCT06528496 position 3. **Claude calls these serious: under §11.1
+    item 2 they would not be shown.**
+  - **About 17 milder ones**, where the group is not the child's and the label is right: the rule is required inside that group
+    (NCT04978727, NCT05096481, NCT06465199, NCT06013423). Two more, NCT01853631 positions 4 and 14, have their choices inside one line.
+  - **For Phase 6:** the record's `option` field has the same fault. No page may say "only one has to fit" from it.
+- **Smaller, for the reads:** NCT07698899 position 39 lists Sam's headaches and double vision, which were before surgery, as if they
+  were now, beside a rule on fluid in the brain. NCT06323044 position 5 says the child must speak English or Spanish, in a trial whose
+  other rules are about the parent. NCT07188532 position 16 and NCT07390539 positions 70 and 71 say "only one has to fit" of an
+  exclusion, which reads as comfort. NCT06528496 position 6 adds "not yet standard". NCT07573111 position 9 asks about either of two
+  medicines where the rule says both.
+
 ## 19. Definition of done (this part's share of the scope doc's)
 
 1. **Every rule and lead-in of the 32 trials is in a record**, with an explanation, a role that explains why it has none,
