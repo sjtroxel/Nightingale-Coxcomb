@@ -2,11 +2,11 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-23, ~4 PM (PHASE 5 PART B, STEP 5: `explanation-v5` WRITTEN; REHEARSAL-3 NEXT)
+## START HERE — where things stand, 2026-12-23, ~4:30 PM (PHASE 5 PART B, STEP 5 DONE; THE BUILD NEXT)
 
 > **The Sonnet rehearsal is done and steady:** all 58 labels came back the same twice, and Claude agreed with each. Haiku was
 > tried for the explanations to save about $4; it turned one rule backwards, no code check caught it, and **he chose
-> Sonnet for both** (Part B doc §10.5, §18b). Spend **$9.23 of $30**; no top-up needed.
+> Sonnet for both** (Part B doc §10.5, §18b). Spend **$9.63 of $30**.
 >
 > **Built for it:** line 6's cap is $8.50 and line 2's $9.50 (total unchanged); the build's explanation calls ask for prompt
 > caching, and the ledger prices cached tokens. **One build, no second.**
@@ -14,17 +14,18 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > **An outside model read the rehearsal in his place (his, 12/23):** GPT-6.2 Sol, $0.09;
 > `docs/phases/evidence/phase-5/rehearsal-review-resolutions.md`. Its good findings are in **`explanation-v5`**.
 >
-> **Next, in order:** (1) `rehearsal-3`, Sonnet with v5 on the same two trials, about $0.35 (line 6, his yes twice); (2)
-> `demo/build.toml` (`max_tokens` 6,000 and 1,600, §10.5); (3) his decision on the read, below; (4) step 6, the build:
-> judgments, then the explanations in several Batches with `--limit`, his yes for each.
+> **Next: step 6, the build** (`demo/build.toml`, `scratch/send.sh`), about $5.90: judgments, then the explanations in Batches with
+> `--limit`, his yes for each. **`rehearsal-3` tried v5 and it holds** (doc §18b); prompt work is over. He is adding $5 to the
+> Anthropic balance first.
 >
-> **OPEN, before the build: who reads the 879.** He will not read them all (12/23) and wants an outside model in that role. That
-> changes the scope doc's DoD 6, Part B's D7 and §19 item 3, and `planning/04` §3.2, so it needs a dated patch he approves. As
-> discussed: Opus and an outside model read every one, he reads what they flag and a small sample, and **the site says
-> exactly that**. The outside read of all 879 is about $1.20 at this rehearsal's rate, which would take the project past
-> the $15 re-plan point.
+> **His two decisions, 12/23:** the project may go past $15, to about $17.20 (`planning/03` §4); and **two models read all the
+> explanations while he reads the disputed ones and 20 at random** (Part B doc §11.1). The site must say exactly that.
 >
-> **The Opus read after the build looks for reversed rules on purpose** (§10.5).
+> **Code still to write, before any record:** `records.py`, the sheets and `demo-check` still treat his signature as the read of a
+> whole trial. They must record which kind of read each card had, and never a model's as a person's (§11.1 item 5).
+>
+> **The Opus read after the build looks on purpose for** reversed rules (§10.5), waiting-time rules about a planned treatment, and
+> anything said about treatment the child has or has not had (§18b).
 >
 > **From 12/24 the runner asks for the Console's balance and month's spend.** The price file is refused after
 > **2027-01-09**.
@@ -33,8 +34,7 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >
 > **For Phase 6:** a trial with a donor list asks "Would Jess need a donor for this trial?" on some 17 rules in a row.
 >
-> **The 1/17 target is kept.** His read of the build is the longest piece, roughly 7 to 10 hours (*estimated*); Phase 6
-> can start beside it.
+> **The 1/17 target is kept.** Phase 6 can start beside the reads.
 >
 > **Open, his:** the README's status line and `SELECTION_WORDS`, to re-read in his own words by Phase 6-7; the four
 > questions at the end of `docs/demo-explained.md`.

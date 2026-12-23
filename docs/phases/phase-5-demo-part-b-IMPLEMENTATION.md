@@ -289,12 +289,40 @@ prove it has none in 879: **the Opus read (§11) looks for reversed rules on pur
   12/23). In a Batch, hits are "best-effort", 30% to 98% by the docs, so this *might* save from about $0.30 to about $2.20.
   The projection assumes no saving, and the worst case prices every token as written. The ledger charges cached tokens at
   their own prices.
-- **`max_tokens`: 6,000 for judgments, 1,600 for explanations.** §10.2's rule would give judgments 3,600, from a rehearsal
-  whose largest call held 16 lines. The build's hold up to 25, and at the rehearsal's 146 tokens a line one could need about
-  3,700. A cut-off reply is final, and unused room costs nothing. Explanations are one line each, so the rule stands.
+- **`max_tokens`: 10,000 for judgments, 2,000 for explanations** (*6,000 and 1,600 until `rehearsal-3`*). The rehearsals'
+  largest call held 16 lines and once took 257 tokens a line; the build's hold up to 25. At 1.5 times that, one could need
+  about 9,600. A cut-off reply is final, and unused room costs nothing. Explanations: 1.5 times the longest, 1,280.
+- **Re-measured on `rehearsal-3`:** v5 is a longer prompt, so an explanation costs $0.0055 without caching, about $4.88 for 879,
+  and judging about $1.00. **The build is about $5.90, not $5.20.** It takes the project past the
+  $15 re-plan point; he approved that on 12/23 (`planning/03` §4). All the explanations at 1.5 times would not fit line 6's
+  room at once; each Batch is checked on its own, and the measured cost fits with about $1.80 to spare.
 - **The explanations go in several Batches** (`--limit`), because their worst case together is over the balance. No top-up.
 
 ## 11. The read (step 7; D7)
+
+> **CHANGED 2026-12-23 ~4:15 PM (his, before the build): §11.1 replaces "he reads every explanation".** He judged 879 too many to
+> read, and asked for an outside model in that role. The rest of this section stands where §11.1 does not change it.
+
+### 11.1 Two models read every explanation; he reads some
+
+1. **Opus reads every one**, as below, and **GPT-6.2 Sol reads every one**, through `review.py`, with the rehearsal's brief: beside
+   the rule, its headings, the label and the whole story. About $1.20 (*estimated*), line 6. A few known mistakes are
+   planted in what it is sent, and how many it catches is published.
+2. **Every finding is checked against the rule and the story** by Claude. **A serious one that holds means the explanation is not
+   shown:** the card has the rule and "no explanation is available for this rule". Nothing is rewritten or asked again (D8).
+3. **He reads** the ones where the two models disagree on something serious or Claude is unsure, **and 20 drawn at random, five a
+   story**, by the seed 20261223, fixed here before the build. He answers fine or not fine. "Not sure" counts as no.
+4. **If more than one of his 20 is not fine**, the read has missed too much: nothing is published until he and Claude decide what
+   to do.
+5. **The site says exactly this:** a model wrote the explanations, code and two other models checked them, and a person read only
+   so many of so many. **A model's read is never recorded or described as a person's**; the records say which kind each card
+   had. `records.py` and the sheets change to match, before any record is written. The wording on the page is his.
+
+**What is given up:** a person reading every word a family may see, the check `planning/04` §3.1 says none replaces. What still
+stands: the stories are made up, the trial's own rule is always beside its explanation, and the page says who read what.
+Opus and Sonnet come from the same company, so only the outside read is independent of the writer.
+
+### 11.2 As approved with the doc
 
 - **First, Opus reads every record** in fresh sessions, looking for three things: an explanation that says something the
   rule doesn't, a cited sentence that doesn't support its label, and wording a parent could take as a verdict. It writes
@@ -419,9 +447,9 @@ Each has my recommendation first, and why.
 | 2 `[done 12/23, `cb7772b`]` | The code: requests, checks, records, sheets, runner, the spend lines, tests on fakes; `prices.toml`'s date | **Sonnet from a `scratch/` prompt; Opus reviews** | yes |
 | 3 `[done 12/23: judgment-v5]` | The judgment prompt, developed on Haiku | Opus; his yes per Batch | with step 4 |
 | 4 `[done 12/23: explanation-v4]` | The explanation prompt, developed on Haiku; the reading-level comparison | Opus; his yes per Batch | yes |
-| 5 | The Sonnet rehearsal; he reads about 20 explanations; `build.toml` | Opus; him | yes, before the build |
+| 5 `[done 12/23]` | The Sonnet rehearsals; an outside model read the explanations in his place; `build.toml` | Opus; GPT-6.2 Sol; him | yes, before the build |
 | 6 | **The build**: two Batches, the checks, the records | his yes, twice | yes |
-| 7 | Opus's read; rebuild or not; **then his read** | fresh Opus; him | as he goes |
+| 7 | Opus's read and the outside model's; **then his, of §11.1's part** (*changed 12/23*) | fresh Opus; GPT-6.2 Sol, his yes; him | as he goes |
 | 8 | The figures, the explanation's second half, the audit, Phase 5's close | Opus; him | the close |
 
 **While he reads**, Phase 6 can start: the previews use made-up records, and its results and methods pages need nothing
@@ -486,6 +514,19 @@ moment. What was taken is in `docs/phases/evidence/phase-5/rehearsal-review-reso
 **`rehearsal-3` tries v5 before the build**, on the same two trials, because a build's prompt cannot be changed once its
 first explanation is sent.
 
+**`rehearsal-3`, $0.40, both stages read in full by Claude.**
+
+- **Labels:** 57 of 58 as in both earlier rounds. The one that moved: "at least 6 weeks following craniospinal radiation" came
+  back "not applicable" because Sam's radiation has not started, though it starts within days. **For the Opus read: every
+  waiting-time rule about a treatment the story says is planned.** The prompt is not changed for one slip in 174.
+- **One judgment reply took 4,109 tokens for 16 lines** (2,342 was the longest before), so the build's limit is raised (§10.5).
+- **Explanations, v5:** none failed; median 54.5 words, max 71; SMOG 9.3 and 9.5. No rule told backwards. Options, birth
+  control and enrollment deadlines now read as the rules do, and "strong" and "dangerous" are gone.
+- **Left, for the reads to catch:** one false statement about Sam ("first treatment has not begun", when he has had surgery);
+  "The full rule lists more" on three rules that have no more; CAR therapy still "a child's own" cells; old headaches still
+  brought up on the rule about pressure now; and one odd line ("the story calls him a boy's name").
+- **Prompt work stops here.** v5 is the build's (`demo/build.toml`).
+
 **Reading level against `textstat` 0.7.13 (§8.3), 2026-12-23,** on the 373 whole explanations of `dev-3` and `dev-4`:
 Flesch-Kincaid medians 7.30 (ours) and 6.90 (theirs), then 6.88 and 6.53. Both are within half a grade, and ours reads
 higher, the stricter side. Run in a throwaway environment, since deleted.
@@ -497,7 +538,8 @@ Each version's reasons are in `demo/prompts/CHANGES.md`.
 1. **Every rule and lead-in of the 32 trials is in a record**, with an explanation, a role that explains why it has none,
    or "no explanation is available" (scope DoD 5).
 2. **Every record passed its checks or is marked**, and `demo-check` rebuilds all of them from the saved replies.
-3. **Every explanation that will be shown was read by him**, and the count is recorded (scope DoD 6).
+3. ~~Every explanation that will be shown was read by him~~ **Every explanation that will be shown was read by Opus and by the
+   outside model, and by him where §11.1 says**, and both counts are recorded (scope DoD 6, *as patched 2026-12-23*).
 4. **No label but "the story doesn't say" stands without a cited sentence**, proved by a test over the records.
 5. **Spend is inside lines 5 and 6** by the ledger, and §13's figures are published (scope DoD 7).
 6. **`make check` and CI are green**, the word check runs over every explanation, and the explanation's second half exists

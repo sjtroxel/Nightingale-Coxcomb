@@ -235,15 +235,19 @@ Listed in the order the money is spent. "Cap" is the most this line may spend be
 | 3 | Teacher answers, 3,000 calls (*now an open-weights teacher, `04` §2.1; re-priced in `05`*) | $1.33 | $3.00 |
 | 4 | Fine-tune GPU | $3.00 | $5.00 |
 | 5 | Demo prompt development on Haiku 5.5 | $0.50 | $0.50 |
-| 6 | Demo, the Sonnet 5.5 rehearsal ($0.41, spent 2026-12-23) and **one** build (*was two builds, capped at $5.00*) | $5.62 | $8.50 |
+| 6 | Demo, the Sonnet 5.5 rehearsals ($0.81, spent 2026-12-23), **one** build, and the outside read of its explanations (*was two builds, capped at $5.00*) | $7.91 | $8.50 |
 | 7 | **Outside reviews, pre-tag and pre-launch**: a review of the filled `07` before `eval-v1` (at most $0.25, Phase 2.5), then the pre-launch review (`05` Phase 7), via OpenRouter | $1.00 | $1.25 |
-| | **Total** | **about $14.80** (*2026-12-23, lines 0-5 as spent; was about $15.11, $16.20, and $21.47 before that*) | **$29.97** |
+| | **Total** | **about $17.20** (*2026-12-23, lines 0-5 as spent; was about $15.11, $16.20, and $21.47 before that*) | **$29.97** |
 
 **What changed on 2026-12-23 (his choice of Sonnet for the demo's explanations; Phase 5 Part B doc §10.5):** one build
 measures at about $5.20, not the $2.55 this doc guessed, because every explanation call carries the same long
 instructions. Line 6's cap goes from $5.00 to **$8.50** and line 2's from $13.00 to **$9.50**. Line 2 is finished at
-$3.00, so no planned work loses room, and the caps still total $29.97. Spent so far: $9.14. With the build and the
-pre-launch review the project ends near $14.80, under the $15 re-plan point by little. There is no second build.
+$3.00, so no planned work loses room, and the caps still total $29.97. There is no second build.
+
+**The $15 re-plan point, taken 2026-12-23 before it was reached (his).** Spent: **$9.63**. Re-measured on the last rehearsal, the
+build is about $5.90, which ends near $15.50. He approved going past $15 for three things: the build, an outside model's read
+of every explanation (about $1.20, line 6), and the pre-launch review (about $0.43, line 7). **That ends near $17.20.** The
+$30 limit and every cap stand.
 
 **What changed on 2026-12-03 (his decision, `08` §5 item 3):** every outside review counts inside the $30, today's
 $0.97 included, so there is one total to watch rather than two. To make room: the pilot's cap drops from $1.50 to

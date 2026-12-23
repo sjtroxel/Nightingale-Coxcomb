@@ -34,6 +34,7 @@
 >    even with a sentence cited; and that which lines are judged was decided by reading, with the list published.
 > 4. **An explanation shows only if its trial is signed as read**; a trial not yet read shows its rules with "no
 >    explanation is available for this rule".
+>    *Patched 2026-12-23:* what makes an explanation showable is now Part B doc §11.1's reads, not a signed trial.
 >
 > **The eighth scope doc of the series.** Phase 7's follows, then the calendar check. This phase's IMPLEMENTATION docs
 > are written and approved immediately before each part is built.
@@ -100,7 +101,8 @@ every number on the results page from the published files.
 6. **"A person has read every page" is a large read, and Phase 5 has already done part of it.** *Estimated, not
    measured:* four stories with up to 8 trials each is up to 32 trial pages, or 40 with a fifth story. Each page has
    15 to 30 rule cards (Phase 5 finding 4's estimate), on top of the home, story, help, about, results and methods pages. Phase
-   5's read already covers every explanation's text (its decision 5). **This phase's read is of each page as a page:**
+   5's read already covers every explanation's text (its decision 5; *patched 2026-12-23: two models read all of it, he
+   reads a stated part, and the site says so, Part B doc §11.1*). **This phase's read is of each page as a page:**
    - the notice is present;
    - the labels are right;
    - the group headings are where they belong;

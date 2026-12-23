@@ -237,7 +237,9 @@ In two parts, each with its own IMPLEMENTATION doc (decision 2).
    failures are recorded.
 5. **Every rule of every judged trial is in a demo record,** with its explanation or "no explanation is available";
    every record has passed its checks or is marked (`planning/08` H1).
-6. **Every explanation a family can see was read by a person** (decision 5), and the count read is recorded.
+6. ~~Every explanation a family can see was read by a person~~ (decision 5), and the count read is recorded. ***Patched
+   2026-12-23 (his):*** every explanation a family can see was read by two models, one of them from another company, and by a
+   person for a stated part; the site says so, with the counts (Part B doc §11.1).
 7. **The spend stayed inside lines 5 and 6,** by the ledger, and `planning/07` §12's figures are computed.
 8. **`make check` and CI are green,** the word check runs over every story and explanation, and the plain-English
    explanation exists.

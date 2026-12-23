@@ -12,6 +12,7 @@
 - **Patched 2026-12-06 (his, the calendar check):** §6.1, the target is 2027-01-17 (`05` §5.1).
 - **Patched 2026-12-06 (his, Phase 7 scope doc decision 5):** §3.5, a GitHub issue is public, so issues sit behind a
   form that asks for no child's details.
+- **Patched 2026-12-23 (his, Phase 5 Part B doc §11.1):** §3.2, two models read every explanation and a person reads a stated part.
 - **Patched 2026-12-21 (his, Phase 5 Part A IMPLEMENTATION doc D1):** §3.3, the splitter's known answer is today's
   records that still hold NIH's split text word for word, scored once on a held-out half.
 - **Read after:** `03-COST-MODEL`. **Read before:** `05-EVOLUTION-PLAN`.
@@ -276,7 +277,10 @@ the pediatric stories carry no physician labels, so nothing scores them (`00` §
   the snapshot shows the real count. *Patched 2026-12-06 (his, Phase 5 scope doc decision 5):* **an explanation no
   person has read is not shown**; its card shows the rule, "no explanation is available for this rule" and the
   standing question, the same form as a failed check. How many he reads sets how many rules carry an explanation,
-  never whether an unread one reaches a family.
+  never whether an unread one reaches a family. *Patched 2026-12-23 (his, Phase 5 Part B doc §11.1), replacing the 12/06
+  patch:* the build has about 879. **Two models read every one**, Opus and one from another company; a serious finding that
+  holds removes the explanation; he reads the disputed ones and 20 drawn at random; and **the site says who read what, with
+  the counts.** The remaining risk is larger than under the 12/06 rule, and is accepted knowingly.
 - **"Not validated on children" on every pediatric page** (`00` §7, already planned).
 
 **Owner:** `06` (review), `02` §2.6 (the label check).
