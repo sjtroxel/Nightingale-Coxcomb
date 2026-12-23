@@ -21,6 +21,8 @@
 - **Patched 2026-12-21 (his, Phase 5 Part A IMPLEMENTATION doc D9 (a)):** §7, ClinicalTrials.gov's linking page asks
   sites not to make static copies of studies; the demo keeps its dated copy, so the story page leads with the live
   search, the trial page shows the data's processing date, and the methods page states the request and why.
+- **Patched 2026-12-23 (his, Phase 5 Part B IMPLEMENTATION doc D1, D2 and D4):** §4.2, the evidence rule covers every
+  label, alternatives, and lines shown without a label; §9, the reading-level code is this repo's own.
 - **Read after:** `05-EVOLUTION-PLAN`. **Read before:** `07-EVAL-SPEC`.
 - **What it settles:** who reads the site and what each needs first; the tone; the words used and the words never
   used; how the patient stories are made; what every surface may claim; the visual direction; the reading-level
@@ -120,6 +122,18 @@ model using NIH's prompt learns that habit. Mapped straight across, a parent cou
 evidence. Without one, the rule is shown as **"The story doesn't say. Ask the care team."** This is a check in code on
 the evidence sentence IDs the prompt already returns (`02` §2.6, step 6), and the count of labels changed this way is
 published (`07` §12).
+
+*Patched 2026-12-23 (his, Phase 5 Part B IMPLEMENTATION doc):*
+
+- **The evidence rule covers every label (D2).** "May stand in the way" and "Doesn't seem to apply to this story" also
+  need a cited sentence, or the rule is shown as "The story doesn't say. Ask the care team." *Measured:* Sonnet 5.5 gave
+  14 "may stand in the way" labels with no sentence on the benchmark; the physicians had "not enough information" on all 14.
+- **Alternatives (D4).** Where a trial lists several things and any one is enough, and the story fits one, the others read
+  "Doesn't seem to apply to this story", and the explanation says that only one has to fit. If the story fits none, each
+  is judged as it stands.
+- **Lines without a label (D1).** A note, an exception, or a list that says "None" is shown in its place, in the trial's
+  words, with no label. A line that reads as the opposite of the list it is on, or that the record cuts off, gets "The
+  story doesn't say. Ask the care team."
 
 ### 4.3 Terms that need a plain definition at first use
 
@@ -262,7 +276,8 @@ poorly. So a formula is a guardrail, not proof that a page is clear.
   (*patched 2026-12-03, `08` M10*): SMOG was built for samples of 30 sentences and cannot score a two-sentence
   explanation, so **Flesch-Kincaid is measured on each explanation and SMOG on each trial page's explanations pooled.**
   The library is chosen in Phase 5 (`textstat` is the obvious candidate; its exact behaviour on short text is *not yet
-  checked*).
+  checked*). *Patched 2026-12-23:* checked, and **not used**: it downloads a dictionary on first use and miscounts
+  sentences around numbers. Both formulas are a short module of this repo's own, compared once with `textstat`'s.
 - **Target: a median at or below grade 8 on SMOG across trial pages** (roughly grade 6 on Flesch-Kincaid, given the
   usual gap), with the whole distribution published on the methods page. A trial page above grade 10 on SMOG, or a
   single explanation above grade 8 on Flesch-Kincaid (about grade 10 on SMOG, given the gap), is flagged for rewording.

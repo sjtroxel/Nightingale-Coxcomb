@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "splitter_version": "v3",
+  "read_on": "2026-12-23",
+  "read_by": "Claude (Opus 5.6), every line, before any prompt was written",
+  "roles": {
+    "rule": "The default, not listed: an innermost bullet. Judged and explained.",
+    "requirement": "A lead-in that states something about the child that the lines under it do not. A disease name alone, a topic, or an introduction to a list is not one. Judged and explained, on a card of its own.",
+    "note": "A line that explains, defines or makes an exception to another line, or asks nothing of the child. Shown in its place, with no label.",
+    "none": "The list says it has no rules. Shown, with no label.",
+    "against_list": "An exclusion-list line whose own words ask for something (\"must sign consent\"), so the list reverses it. Not judged: code gives it \"The story doesn't say. Ask the care team.\" An inclusion-list line that forbids something is judged as what it says.",
+    "unclear": "The record gives only a topic or a cut-off sentence, so nobody can tell what it asks. Not judged: code gives it \"The story doesn't say. Ask the care team.\""
+  },
+  "trials": {
+    "NCT00588068": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 8,
+          "role": "none",
+          "reason": "the exclusion list says None"
+        }
+      ]
+    },
+    "NCT01109394": {
+      "use": "development",
+      "lines": []
+    },
+    "NCT01356290": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT01853631": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 30,
+          "role": "against_list",
+          "reason": "asks for no history of other cancer, on the exclusion list"
+        }
+      ]
+    },
+    "NCT02013336": {
+      "use": "development",
+      "lines": []
+    },
+    "NCT02508038": {
+      "use": "development",
+      "lines": [
+        {
+          "position": 5,
+          "role": "requirement",
+          "reason": "states the donor and timing rule for blood cancers"
+        },
+        {
+          "position": 47,
+          "role": "note",
+          "reason": "an order of preference among donors"
+        }
+      ]
+    },
+    "NCT02990572": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT03125642": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 10,
+          "role": "note",
+          "reason": "lists the high-risk features the line above refers to"
+        },
+        {
+          "position": 28,
+          "role": "note",
+          "reason": "guidance on when radiation is given; asks nothing of the child"
+        }
+      ]
+    },
+    "NCT03442465": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT04065399": {
+      "use": "development",
+      "lines": [
+        {
+          "position": 10,
+          "role": "requirement",
+          "reason": "states active relapsed or refractory leukemia"
+        },
+        {
+          "position": 25,
+          "role": "requirement",
+          "reason": "states a 7-day wait after steroids"
+        },
+        {
+          "position": 27,
+          "role": "requirement",
+          "reason": "states a 14-day wait after other leukemia treatment; the lines under it are its exceptions"
+        },
+        {
+          "position": 28,
+          "role": "note",
+          "reason": "an exception to the waiting time"
+        },
+        {
+          "position": 29,
+          "role": "note",
+          "reason": "an exception to the waiting time"
+        },
+        {
+          "position": 30,
+          "role": "note",
+          "reason": "an exception to the waiting time"
+        },
+        {
+          "position": 50,
+          "role": "note",
+          "reason": "says other criteria may apply; names none"
+        }
+      ]
+    },
+    "NCT04195633": {
+      "use": "development",
+      "lines": [
+        {
+          "position": 6,
+          "role": "requirement",
+          "reason": "states high-grade lymphoma in response; the line under it is a definition"
+        },
+        {
+          "position": 7,
+          "role": "note",
+          "reason": "defines remission or response for the line above it"
+        },
+        {
+          "position": 8,
+          "role": "requirement",
+          "reason": "states low-grade lymphoma in response; the lines under it are definitions"
+        },
+        {
+          "position": 9,
+          "role": "note",
+          "reason": "defines remission or response for the line above it"
+        },
+        {
+          "position": 10,
+          "role": "note",
+          "reason": "defines remission or response for the line above it"
+        },
+        {
+          "position": 11,
+          "role": "requirement",
+          "reason": "states large cell lymphoma in response; the line under it is a definition"
+        },
+        {
+          "position": 12,
+          "role": "note",
+          "reason": "defines remission or response for the line above it"
+        },
+        {
+          "position": 13,
+          "role": "requirement",
+          "reason": "names lymphomas in response; the lines under it are definitions"
+        },
+        {
+          "position": 14,
+          "role": "note",
+          "reason": "defines remission or response for the line above it"
+        },
+        {
+          "position": 15,
+          "role": "note",
+          "reason": "defines remission or response for the line above it"
+        },
+        {
+          "position": 16,
+          "role": "requirement",
+          "reason": "states Hodgkin lymphoma in response; the line under it is a definition"
+        },
+        {
+          "position": 17,
+          "role": "note",
+          "reason": "defines remission or response for the line above it"
+        },
+        {
+          "position": 22,
+          "role": "requirement",
+          "reason": "states no need for oxygen, which the lines under it do not"
+        },
+        {
+          "position": 29,
+          "role": "requirement",
+          "reason": "states kidney function limits"
+        },
+        {
+          "position": 40,
+          "role": "note",
+          "reason": "an order of preference among donors"
+        },
+        {
+          "position": 42,
+          "role": "note",
+          "reason": "an order of preference among donors"
+        },
+        {
+          "position": 43,
+          "role": "note",
+          "reason": "an order of preference among donors"
+        },
+        {
+          "position": 44,
+          "role": "note",
+          "reason": "an order of preference among donors"
+        }
+      ]
+    },
+    "NCT04696029": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 3,
+          "role": "requirement",
+          "reason": "states a confirmed medulloblastoma diagnosis with molecular grouping"
+        }
+      ]
+    },
+    "NCT04897321": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 3,
+          "role": "note",
+          "reason": "a footnote to the heading above it"
+        },
+        {
+          "position": 25,
+          "role": "note",
+          "reason": "the first half of a sentence; the limit is in the next line"
+        }
+      ]
+    },
+    "NCT04978727": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 2,
+          "role": "requirement",
+          "reason": "states a tumor that is progressive or recurrent; the lines under it only name tumor types"
+        },
+        {
+          "position": 10,
+          "role": "requirement",
+          "reason": "states a newly diagnosed typical DIPG"
+        },
+        {
+          "position": 11,
+          "role": "note",
+          "reason": "a note on typical DIPG with a biopsy"
+        },
+        {
+          "position": 22,
+          "role": "note",
+          "reason": "says what is not required and does not affect joining"
+        },
+        {
+          "position": 23,
+          "role": "requirement",
+          "reason": "states progressive or recurrent disease; the lines under it only name tumor types"
+        },
+        {
+          "position": 31,
+          "role": "note",
+          "reason": "a note that one group is full"
+        },
+        {
+          "position": 32,
+          "role": "requirement",
+          "reason": "states a newly diagnosed DIPG and a window after radiation"
+        },
+        {
+          "position": 33,
+          "role": "requirement",
+          "reason": "states a typical DIPG on MR imaging"
+        },
+        {
+          "position": 34,
+          "role": "note",
+          "reason": "a note on typical DIPG with a biopsy"
+        },
+        {
+          "position": 45,
+          "role": "requirement",
+          "reason": "states recovery from earlier treatment; the lines under it give the waiting times"
+        },
+        {
+          "position": 52,
+          "role": "requirement",
+          "reason": "states a 7-day wait after a biologic or investigational agent"
+        },
+        {
+          "position": 61,
+          "role": "requirement",
+          "reason": "states completed radiation, its window and no progression"
+        },
+        {
+          "position": 75,
+          "role": "note",
+          "reason": "a note on how kidney function may be measured"
+        },
+        {
+          "position": 89,
+          "role": "requirement",
+          "reason": "states the live-vaccine rule; the line under it gives examples"
+        },
+        {
+          "position": 90,
+          "role": "note",
+          "reason": "gives examples of live vaccines"
+        },
+        {
+          "position": 107,
+          "role": "requirement",
+          "reason": "states the autoimmune disease rule; the lines under it are its exceptions"
+        },
+        {
+          "position": 108,
+          "role": "note",
+          "reason": "an exception to the autoimmune disease rule"
+        },
+        {
+          "position": 109,
+          "role": "note",
+          "reason": "an exception to the autoimmune disease rule"
+        }
+      ]
+    },
+    "NCT05096481": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 3,
+          "role": "requirement",
+          "reason": "states recurrent, progressive or refractory medulloblastoma"
+        },
+        {
+          "position": 8,
+          "role": "requirement",
+          "reason": "states prior treatment including radiation, with an exception by age"
+        },
+        {
+          "position": 23,
+          "role": "requirement",
+          "reason": "states a kidney function limit the age table under it does not carry"
+        },
+        {
+          "position": 41,
+          "role": "requirement",
+          "reason": "states a newly diagnosed high-grade glioma, and that the group is closed"
+        },
+        {
+          "position": 44,
+          "role": "requirement",
+          "reason": "states a newly diagnosed DIPG"
+        },
+        {
+          "position": 49,
+          "role": "requirement",
+          "reason": "states which earlier treatment is allowed"
+        },
+        {
+          "position": 60,
+          "role": "requirement",
+          "reason": "states a kidney function limit the age table under it does not carry"
+        },
+        {
+          "position": 77,
+          "role": "against_list",
+          "reason": "asks for willingness to use birth control, on the exclusion list"
+        }
+      ]
+    },
+    "NCT05400603": {
+      "use": "development",
+      "lines": [
+        {
+          "position": 5,
+          "role": "requirement",
+          "reason": "states high-risk neuroblastoma"
+        },
+        {
+          "position": 9,
+          "role": "note",
+          "reason": "a note on who the neuroblastoma lines leave out"
+        },
+        {
+          "position": 15,
+          "role": "requirement",
+          "reason": "states recovery from earlier treatment"
+        }
+      ]
+    },
+    "NCT05857969": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT06000787": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT06013423": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 7,
+          "role": "requirement",
+          "reason": "states first complete remission; the lines under it only list the risk features"
+        },
+        {
+          "position": 13,
+          "role": "requirement",
+          "reason": "states second or later remission; the only line under it is a note"
+        },
+        {
+          "position": 14,
+          "role": "note",
+          "reason": "a note on what still counts as remission"
+        },
+        {
+          "position": 20,
+          "role": "requirement",
+          "reason": "states high risk of relapse, which the lines under it do not"
+        },
+        {
+          "position": 33,
+          "role": "note",
+          "reason": "how the cord blood is chosen; asks nothing of the child"
+        }
+      ]
+    },
+    "NCT06057948": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 5,
+          "role": "requirement",
+          "reason": "states organ toxicity of grade 3 or less; the lines under it add two blood counts"
+        }
+      ]
+    },
+    "NCT06172296": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 4,
+          "role": "requirement",
+          "reason": "states a confirmed neuroblastoma or nodular ganglioneuroblastoma"
+        },
+        {
+          "position": 5,
+          "role": "requirement",
+          "reason": "states newly diagnosed, high-risk disease"
+        },
+        {
+          "position": 11,
+          "role": "requirement",
+          "reason": "states no earlier cancer treatment; the lines under it are its exceptions"
+        },
+        {
+          "position": 12,
+          "role": "note",
+          "reason": "an exception to the rule on earlier treatment"
+        },
+        {
+          "position": 13,
+          "role": "note",
+          "reason": "an exception to the rule on earlier treatment"
+        },
+        {
+          "position": 14,
+          "role": "note",
+          "reason": "an exception to the rule on earlier treatment"
+        },
+        {
+          "position": 24,
+          "role": "requirement",
+          "reason": "is itself a row of the creatinine table"
+        },
+        {
+          "position": 25,
+          "role": "note",
+          "reason": "says where the creatinine table comes from"
+        },
+        {
+          "position": 27,
+          "role": "requirement",
+          "reason": "states a kidney function limit"
+        },
+        {
+          "position": 28,
+          "role": "note",
+          "reason": "a note on how kidney function may be measured"
+        },
+        {
+          "position": 30,
+          "role": "requirement",
+          "reason": "states a liver test limit"
+        },
+        {
+          "position": 31,
+          "role": "note",
+          "reason": "a note on the liver test limit"
+        },
+        {
+          "position": 32,
+          "role": "requirement",
+          "reason": "states a heart function limit; the line under it is the other way to meet it"
+        },
+        {
+          "position": 45,
+          "role": "against_list",
+          "reason": "asks for signed consent, on the exclusion list"
+        },
+        {
+          "position": 46,
+          "role": "against_list",
+          "reason": "asks that study requirements be met, on the exclusion list"
+        }
+      ]
+    },
+    "NCT06235125": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 21,
+          "role": "against_list",
+          "reason": "asks for contraception and calls itself an inclusion criterion, on the exclusion list"
+        }
+      ]
+    },
+    "NCT06323044": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT06395103": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT06465199": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 2,
+          "role": "requirement",
+          "reason": "states an age limit at diagnosis"
+        },
+        {
+          "position": 7,
+          "role": "requirement",
+          "reason": "states a diagnosis confirmed by pathology; the lines under it name tumor types"
+        },
+        {
+          "position": 15,
+          "role": "requirement",
+          "reason": "defines relapsed and refractory disease, which the lines under it rely on"
+        },
+        {
+          "position": 35,
+          "role": "requirement",
+          "reason": "states recovery from earlier chemotherapy; the lines under it give the waiting times"
+        }
+      ]
+    },
+    "NCT06514898": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT06528496": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT06529575": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT06796543": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT07085325": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 7,
+          "role": "note",
+          "reason": "says what will not keep someone out; asks nothing of the child"
+        }
+      ]
+    },
+    "NCT07087002": {
+      "use": "development",
+      "lines": [
+        {
+          "position": 2,
+          "role": "requirement",
+          "reason": "states a confirmed medulloblastoma or other CNS embryonal tumor"
+        },
+        {
+          "position": 13,
+          "role": "requirement",
+          "reason": "states recovery from earlier treatment"
+        }
+      ]
+    },
+    "NCT07172958": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT07188532": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 10,
+          "role": "requirement",
+          "reason": "states the rule on investigational agents; the line under it is a note"
+        },
+        {
+          "position": 11,
+          "role": "note",
+          "reason": "a note on joining another trial"
+        }
+      ]
+    },
+    "NCT07242963": {
+      "use": "development",
+      "lines": [
+        {
+          "position": 9,
+          "role": "note",
+          "reason": "repeats that the inclusion list must be met"
+        }
+      ]
+    },
+    "NCT07357519": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 4,
+          "role": "requirement",
+          "reason": "states measurable or evaluable disease, and when the sponsor must approve"
+        },
+        {
+          "position": 16,
+          "role": "unclear",
+          "reason": "only a topic; the record gives no limit"
+        },
+        {
+          "position": 27,
+          "role": "unclear",
+          "reason": "only a topic; the record does not say which treatments or tests"
+        },
+        {
+          "position": 28,
+          "role": "unclear",
+          "reason": "cut off in the record"
+        }
+      ]
+    },
+    "NCT07390539": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 2,
+          "role": "requirement",
+          "reason": "states a confirmed CNS embryonal tumor or recurrent ependymoma"
+        },
+        {
+          "position": 11,
+          "role": "requirement",
+          "reason": "states a confirmed CNS embryonal tumor or recurrent ependymoma"
+        },
+        {
+          "position": 20,
+          "role": "requirement",
+          "reason": "states evaluable disease in the central nervous system"
+        },
+        {
+          "position": 28,
+          "role": "note",
+          "reason": "a note on how leptomeningeal disease is counted"
+        },
+        {
+          "position": 48,
+          "role": "requirement",
+          "reason": "states the kidney function rule"
+        },
+        {
+          "position": 49,
+          "role": "requirement",
+          "reason": "carries three rows of the creatinine table itself"
+        },
+        {
+          "position": 52,
+          "role": "requirement",
+          "reason": "is itself a row of the creatinine table"
+        },
+        {
+          "position": 83,
+          "role": "note",
+          "reason": "an exception to the steroid rule"
+        }
+      ]
+    },
+    "NCT07477457": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 3,
+          "role": "requirement",
+          "reason": "states a new diagnosis of metastatic high-risk osteosarcoma"
+        },
+        {
+          "position": 8,
+          "role": "requirement",
+          "reason": "states a complete response and then a relapse"
+        }
+      ]
+    },
+    "NCT07573111": {
+      "use": "shown",
+      "lines": []
+    },
+    "NCT07698899": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 3,
+          "role": "requirement",
+          "reason": "states a confirmed tumor known to express B7-H3"
+        },
+        {
+          "position": 4,
+          "role": "note",
+          "reason": "only a topic; the rule itself is the next line"
+        },
+        {
+          "position": 5,
+          "role": "requirement",
+          "reason": "states recurrent or refractory disease in the central nervous system"
+        },
+        {
+          "position": 16,
+          "role": "requirement",
+          "reason": "states a waiting time after targeted therapy; the lines under it are about other things"
+        },
+        {
+          "position": 23,
+          "role": "requirement",
+          "reason": "states a platelet limit for some patients"
+        },
+        {
+          "position": 25,
+          "role": "note",
+          "reason": "the title of the creatinine table; the limits are in the lines after it"
+        },
+        {
+          "position": 31,
+          "role": "note",
+          "reason": "says where the creatinine table comes from"
+        },
+        {
+          "position": 34,
+          "role": "requirement",
+          "reason": "states willingness to have an existing shunt changed"
+        },
+        {
+          "position": 37,
+          "role": "note",
+          "reason": "a test the trial will do; asks nothing of the child"
+        },
+        {
+          "position": 42,
+          "role": "against_list",
+          "reason": "asks for a negative pregnancy test, on the exclusion list"
+        },
+        {
+          "position": 44,
+          "role": "against_list",
+          "reason": "asks for low organ toxicity, on the exclusion list"
+        }
+      ]
+    },
+    "NCT07932808": {
+      "use": "shown",
+      "lines": [
+        {
+          "position": 10,
+          "role": "note",
+          "reason": "defines the bone marrow response the line above refers to"
+        }
+      ]
+    }
+  }
+}

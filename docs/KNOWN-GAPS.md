@@ -2,7 +2,35 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-22 ~5:15 PM (PHASE 5 PART A CLOSED; PART B's DOC NEXT)
+## START HERE — where things stand, 2026-12-23, ~5 AM (PHASE 5 PART B APPROVED; STEPS 0-1 BUILT)
+
+> **Part B's IMPLEMENTATION doc is approved** (his, 12/23 ~4:35 AM; D1-D8 all as recommended):
+> `docs/phases/phase-5-demo-part-b-IMPLEMENTATION.md`. **This block rides in the commit of steps 0 and 1; read that commit's
+> CI first.** Step 0: the amendments and patches (the Phase 5 and 6 scope docs, `planning/02`, `planning/06`). Step 1:
+> `demo/roles.json` (869 lines judged, 879 explained, in the 32 shown trials), the silence key for the eight development
+> trials, and `tests/demo/test_roles.py`. **No prompt exists yet and nothing has been spent on Part B;** spend **$8.31 of
+> $30**, Console $7.69 on 12/23.
+>
+> **Next: step 2, the code** (the doc's §10.1, §18), free: Opus writes a `scratch/` prompt, Sonnet builds, Opus reviews. No
+> prompt text is written until the roles are committed. Step 3 is the first paid call (Haiku, line 5), and waits for his
+> typed yes.
+>
+> **Added past D1, his to confirm:** the role `unclear`, for three lines of NCT07357519 the record cuts off (doc §4).
+>
+> **What Part B found that Part A did not name:** many rules are alternatives ("one of the following"), and judged one at
+> a time they mislead (D4); 48 lead-ins are requirements, not 30 (D1); some "rules" are exceptions or notes, and judging
+> them reverses them (D1); NIH's prompt itself tells the model to read silence as "no" (D3).
+>
+> **Checked live 12/23:** prices unchanged (the runner refuses its file after 2027-01-09; step 2 re-dates it); Sonnet 5.5
+> and Haiku 5.5 active. Sonnet 5.6 exists at the same price; the demo stays on 5.5.
+>
+> **The 1/17 target is kept.** His read is the longest piece, roughly 7 to 10 hours (*estimated*); Phase 6 can start
+> beside it.
+>
+> **Open, his:** the README's status line and `SELECTION_WORDS`, to re-read in his own words by Phase 6-7; the four
+> questions at the end of `docs/demo-explained.md`.
+
+## 2026-12-22 ~5:15 PM — Phase 5 Part A closed (the START HERE block as it stood)
 
 > **Part A is closed.** **This block rides in the close commit (steps 7 and 8 together); read that commit's CI first.**
 > DoD 1-6 met (Part A doc §17a). 721 studies, 32 sampled, 8 a story; every split read (`demo/split-read.md`), **no rule on

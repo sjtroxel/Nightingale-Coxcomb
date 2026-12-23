@@ -1,0 +1,427 @@
+# Phase 5 — The Demo, Part B (the judgments, the explanations, the builds, his read): IMPLEMENTATION
+
+> **APPROVED 2026-12-23 ~4:35 AM (his), D1-D8 all as recommended (§16).** Drafted the same morning (Opus). Each paid
+> Batch still waits for his typed yes. Written from the approved scope doc `phase-5-demo.md`
+> (Delivers 8-17, decisions 4-5, its amendments); Part A's IMPLEMENTATION doc (§14 what this part cannot change, §21
+> what it starts from); `planning/02` §2.6; `planning/03` §3.3 and §4; `planning/04` §3; `planning/05` §4.4;
+> `planning/06`; `planning/07` §12; the Phase 6 scope doc; the 32 split files and the four stories; and the code this
+> part builds on (`run/spend.py`, `run/backends.py`, `run/store.py`, `wording.py`). Facts marked live were checked this
+> morning (§2).
+> Each step is marked `[done]` with its date when it lands. It may turn out wrong; it may not be silently wrong.
+
+**The point of this part, in one line:** judge every rule of the 32 sampled trials against its made-up story, throw out
+in code any label with nothing in the story behind it, explain each one in plain words, and show a family only the
+explanations that passed the checks and that he has read.
+
+## 1. What this part delivers
+
+Scope Delivers 8-15 and the second half of 17 (16 was closed by its own rule):
+
+- **a committed list of which lines are judged** (`demo/roles.json`), made before any model call (§4);
+- **the judgment prompt and its checks in code** (§5, §6);
+- **the explanation prompt and its checks in code** (§7, §8);
+- **development on trials no visitor sees**, on Haiku 5.5, then one small Sonnet 5.5 rehearsal (§9);
+- **the Sonnet 5.5 build by Batch**, inside line 6 (§10);
+- **the review sheets and his read** (§11);
+- **the demo records** Phase 6 reads (§12) and **the published figures** (§13);
+- **the second half of `docs/demo-explained.md`** (§14).
+
+**Cost: about $3.10 to $3.50 estimated** (§10.2), against caps of $0.50 (line 5) and $5.00 (line 6).
+
+## 2. Facts checked 2026-12-23
+
+| Fact | What was found | How |
+|---|---|---|
+| Prices | **Unchanged since 12/10.** Batch, per million tokens in / out: Haiku 5.5 $0.05 / $0.25 (prompts to 100,000 tokens), Sonnet 5.5 $1 / $5 | Anthropic's pricing page, live |
+| Sonnet 5.5 and Haiku 5.5 | Both **active**; retirement not sooner than 2027-09-28 and 2027-10-07 | the model deprecations page, live |
+| **Sonnet 5.6 exists**, at Sonnet 5.5's price | Listed in the Console as new; retirement not sooner than 2027-12-21. **This part stays on 5.5** (§17) | the same pages; his Console |
+| Fixed-format replies ("structured outputs") | Available on both models and in Batches. On 5.5 models, fields come back in the schema's order; a label's **capital letters may differ** from the schema's; the number of items in a list cannot be enforced | the structured outputs pages, live |
+| The Anthropic balance | **$7.69**, against $7.68 by the ledger. Organization spend this month $3.21 of $20, resets January 1 | his Console, ~4:15 AM |
+| Project spend | $8.31 of $30; nothing yet on lines 5 and 6 | the ledger |
+| What there is to judge | **861 rules, 140 lead-ins**: leukemia 143 rules, medulloblastoma 347, neuroblastoma 175, osteosarcoma 196. A rule's median is 93 characters, the longest 758. The largest single list holds 69 rules (NCT04978727, inclusion) | the split files |
+| Sonnet's reply length on the benchmark | 62 output tokens a rule, almost no thinking | `eval-v1-sonnet`, 1,094 rules |
+| `textstat` 0.7.13 | **Not used** (§8.3). On first use it downloads a dictionary from the network without saying so, and it counts "1.73 m2" as a sentence end. *Its download in this morning's test was removed* | run in a scratch environment |
+
+**What the benchmark says about labels with no sentence behind them** (Sonnet 5.5, adult notes, 959 judgments; read from
+the committed replies through the frozen scoring code, nothing written):
+
+| Sonnet's label, in the site's words | Cites a sentence? | Count | Physicians agreed | Physicians said "not enough information" |
+|---|---|---|---|---|
+| Doesn't seem to stand in the way | yes | 453 | 377 | 61 |
+| Doesn't seem to stand in the way | **no** | 233 | 184 | 44 |
+| May stand in the way | yes | 68 | 27 | 31 |
+| May stand in the way | **no** | 14 | **0** | **14** |
+| Doesn't seem to apply | yes | 35 | 27 | 1 |
+| Doesn't seem to apply | **no** | 11 | 7 | 3 |
+
+Two things follow. An uncited "may stand in the way" was never right (D2). And **even a cited one was right only 27 times
+in 68**, so it is the site's least reliable label, and the methods page should say so (§15).
+
+## 3. What writing this doc found
+
+1. **Many rules are alternatives, and judging them one at a time misleads.** NCT04978727 lists medulloblastoma,
+   glioblastoma, astrocytoma and four more as "one of the following". Sam has medulloblastoma. Judged alone, each of the
+   other six "may stand in the way", though only one has to fit. Creatinine tables by age and rules for another cohort
+   do the same. At least 49 rules sit under an explicit "one of the following". Part A's §21 did not name this. D4.
+2. **More lead-ins state a requirement than Part A counted.** §21 said about 30 of 140. Read this morning one by one
+   against a written test (§4), it is **about 50**. D1.
+3. **Some "rules" are not rules, and judging them can reverse them.** NCT04978727 excludes autoimmune disease "with the
+   exception of" vitiligo; judged alone on the exclusion list, vitiligo would "stand in the way" when the trial says the
+   opposite. About 20 lines are exceptions, notes ("Note: Estimated GFR ... not acceptable") or the word "None". D1.
+4. **NIH's prompt tells the model to do what the demo must not.** It says to use "not enough information" as little as
+   possible, because "if the note does not mention a medically important fact, you can assume that the fact is not
+   true". That is reasonable for a doctor's note and wrong for a parent's story. The evidence rule catches fewer than
+   half of the results (44 of 105). The fix belongs in the prompt. D3.
+5. **The label-match check is weaker than it sounds.** The explanation repeats the label it was given, and code compares
+   the two. That proves the label was copied, not that the sentences agree with it. Only a reader can check that (§11).
+6. **The runner cannot spend on lines 5 and 6 yet.** `spend.authorize` refuses any line but 1 and 2, and the backends
+   accept only benchmark patients. Both are right as they stand; §10.1 has the additions.
+
+**Applied 2026-12-23 on his approval (step 0):** a dated amendment block to the scope doc (D1-D8); patches to `planning/06` §4.2 (D2,
+D4) and §9 (§8.3), and `planning/02` §2.6 steps 5-6 (D1-D4), each with its status line; and an amendment to the Phase 6
+scope doc (§15). **`planning/07` is not patched:** it is hashed by the lock, and its §12 stays true. What this part adds
+to §12's figures is published beside them.
+
+## 4. Which lines are judged: `demo/roles.json` (step 1; D1)
+
+Part A's D3 judges the innermost bullets. The split files do not change. This file sits beside them and gives a role to
+every line that differs from the default. **Claude reads all 1,001 lines and writes it before any prompt exists; he looks
+it over; it is committed and hashed before the first model call.** Each entry has the trial, the position, the role and a
+short reason, so anyone can disagree with one.
+
+| Role | The test | What happens to it | How many (shown trials) |
+|---|---|---|---|
+| *(default)* rule | an innermost bullet | judged, explained | 821 |
+| `requirement` | a lead-in that, by itself, states something about the child that its bullets do not ("Patients must have a diagnosis of medulloblastoma that is recurrent ..."). A topic or an introduction ("Organ function:") is not one | judged, explained, on a card of its own | 48 |
+| `note` | explains, defines or makes an exception to another line, or asks nothing of the child | shown in its place. No label, no explanation | 29 |
+| `none` | the list says it has no rules ("None") | shown. No label | 1 |
+| `against_list` | reads as the opposite of the list it is on ("must sign a written informed consent", as an exclusion) | **not judged.** Code gives it "The story doesn't say. Ask the care team."; its explanation says the wording and the list don't seem to agree | 7 |
+| `unclear` (*added at step 1*) | the record gives only a topic or a cut-off sentence ("Prior therapies or diagnostics") | **not judged.** The same label from code; its explanation says the record doesn't say what the rule asks | 3 |
+
+So **869 lines are judged and 879 get an explanation** (*counted at step 1; the draft's estimate was about 890*). A test fails
+if a position does not exist, a `requirement` is not a lead-in, or a line has two roles.
+
+**The cost of this:** a person's reading, not code, decides what gets a label. That is why it is fixed before any model
+answers, committed with reasons, and why every line stays on the page whatever its role.
+
+**As built, 2026-12-23.** Two readings settled while writing it. An **inclusion-list** line that forbids something
+("resistant NHL will not be eligible") is judged as what it says; only an exclusion-list line that *asks for* something is
+`against_list`. And a lead-in whose bullets are its whole definition ("bulky tumor is defined as") is an introduction, not
+a requirement. **`unclear` is new, and goes past what D1 approved:** NCT07357519 has three such lines, and judged as
+written, "Prior therapies" could have told Jess's family that her chemo stands in the way. *His to confirm at his look.*
+The silence key is `demo/development/silence-key.json`; the test is `tests/demo/test_roles.py`.
+
+## 5. The judgment call (step 3)
+
+### 5.1 What is sent
+
+- **One call per trial per list, at most 25 judged lines.** A longer list is cut between groups, never inside one unless
+  the group alone passes 25. The benchmark's largest call held 29 rules, so no call here is larger than what was
+  measured. *Estimated:* about 80 calls.
+- **What each call holds:** the numbered story; the trial's title and conditions; **the whole list as an outline** with
+  its headings, lead-ins and notes, so the model can see what is an alternative to what; and the positions to judge.
+- **No consent sentence** (Part A D6) and no fact that is not in the story.
+
+### 5.2 What the prompt must say
+
+Two system prompts, inclusion and exclusion, as NIH's are, with NIH's labels ("included", "not excluded" and the rest).
+**Code turns those into the site's four labels**, so the model never handles the double negative. It must say:
+
+1. **Silence is "not enough information"** (D3), with examples of what parents leave out: lab values, doses, infections,
+   allergies, pregnancy. NIH's line to the contrary is dropped.
+2. A label other than "not enough information" names the story sentences it rests on.
+3. **Alternatives** (D4): if any one of several lines is enough and the story fits another of them, or the line is for a
+   group or age the story's child is plainly not in, the label is "not applicable", with the sentence that shows it. **If
+   the story fits none of the alternatives, each is judged as it stands**, so a trial for relapsed disease still says so.
+4. What the timing flag means: the rule turns on how long ago something happened, or on something that can change.
+
+### 5.3 What comes back
+
+A fixed JSON format, one item per position, fields in this order so the reason comes before the label: `position`,
+`quote` (the whole line, copied), `reason` (one or two sentences, kept in the record, never shown), `sentences`, `label`,
+`timing`, `option`.
+
+## 6. The judgment checks, in code (step 3)
+
+In this order. A line that fails 1-4 gets **no label and no explanation**; its card shows the rule, "no explanation is
+available for this rule", and the standing question.
+
+1. **The reply is whole:** it finished, parses, came from the model asked, and has each position once. A position
+   missing or repeated fails alone, not the whole call.
+2. **The label belongs to the list**, compared without regard to capitals (§2).
+3. **The quote is this line's own text**, word for word after spacing is evened out. Stricter than `07` §12's "in the
+   trial record": a rule quoted from elsewhere in the trial means the wrong rule was judged.
+4. **Every cited sentence exists** in the story.
+5. **The evidence rule (D2):** any label but "not enough information" with no cited sentence becomes **"The story doesn't
+   say. Ask the care team."** The original is kept, and the changes are counted by label.
+6. **A warning, not a failure:** every judged line under one lead-in came back "not applicable". Either the alternatives
+   rule went wrong or the trial has a group the split does not show. It is marked on the sheet (§11).
+
+## 7. The explanation call (step 4)
+
+- **One call per line (D5)**, only after its judgment has passed §6.
+- **It sees only:** the line, its headings and lead-ins, and which list it is on; the final label in the site's words;
+  the cited sentences in full; the timing and option flags; and the story's first sentence, so it knows the child's name.
+  **It never sees the judgment's `reason`**, which no check has verified, nor the rest of the story.
+- **It returns** four fields: `label` (repeated back), `means` (what the rule means, one or two sentences), `story` (what
+  the story says about it, one or two), and `ask` (one question for the care team, or empty). `ask` is required when the
+  label is "may stand in the way" or "the story doesn't say", or the timing flag is on.
+- **The prompt must say:** plain words, about a sixth-grade level; the child by name, never "the patient"; the trial's own
+  numbers; no advice, no odds, no comfort and no alarm; `planning/06` §4.1's words are never used, with the wording to
+  use instead (a "matched donor" is "a donor whose tissue type is close"); a timing rule is one that may be met later; an
+  option is "one of several, and only one has to fit".
+
+## 8. The explanation checks, in code (step 4)
+
+### 8.1 Failures: the explanation is not shown
+
+The reply is whole; the label matches the judgment's; `ask` is there when §7 requires it; **no "never" word**
+(`wording.check`; its rule about the first "trial" on a page is Phase 6's).
+
+### 8.2 Warnings: marked on the sheet for him
+
+A number that is in neither the rule nor the cited sentences; Flesch-Kincaid above grade 8; more than 80 words; "the
+patient". These can be fine, so he decides.
+
+### 8.3 Reading level
+
+**Our own short module, standard library only**, for Flesch-Kincaid per explanation and SMOG per trial page, so CI can
+recompute both with nothing to download. Its syllable counts are compared once with `textstat`'s on the development
+explanations. If the two medians differ by more than half a grade, ours is fixed before the build. The target stays
+`planning/06` §9's: a median at or below grade 8 on SMOG across trial pages, with the whole spread published.
+
+## 9. Development, on trials nobody is shown (steps 3-5; D6)
+
+- **The trials:** for each story, the two passed trials that come next in Part A's draw order after the eight shown:
+  NCT04065399, NCT04195633; NCT07242963, NCT07087002; NCT02013336, NCT01109394; NCT02508038, NCT05400603. They hold 242
+  rules. No one chose them, and the prompts are never tuned on a page a family will read, so the build's check counts are
+  a first look.
+- **The silence key, before the first call:** Opus marks, for each of those lines, whether the story says anything that
+  bears on it. It is Claude's reading and is **never published as an accuracy figure**. Its one use is to count
+  reassuring labels on lines where the story is silent, which is the mistake this part exists to prevent.
+- **On Haiku 5.5 by Batch:** the first Batch is two requests, to prove the format is accepted with our settings. Then
+  rounds on one trial a story, then all eight. Each prompt change is a new version file with a line saying why.
+- **The rehearsal on Sonnet 5.5:** NCT07087002 and NCT02013336 (56 rules), judged and explained. Haiku and Sonnet do not
+  behave alike (Haiku thinks at length; Sonnet hardly at all), so the build model is tried before the build. It also
+  measures the cost per line that §10.2's check needs.
+- **Ready to build means:** every reassuring label on a silent line has been read, and led to a prompt fix or a
+  corrected key; no whole call failed; and he has read about 20 rehearsal explanations and says they are right for the
+  reader. No percentage is set, because Part A's 98% trigger showed how a number picked in advance can miss the point.
+
+## 10. The build (step 6)
+
+### 10.1 The runner
+
+- **New code in `src/nightingale_coxcomb/demo/`:** `roles.py`, `requests.py`, `judgments.py`, `explanations.py`,
+  `reading.py`, `records.py`, `review.py`, `run.py`. Only `run.py` talks to the API, through the client
+  `run/backends.py` already makes. Nothing in `instrument/` changes, so the locks stay green.
+- **It can only read `demo/`.** A test fails if it imports the test set or opens a benchmark patient.
+- **`run/spend.py` learns lines 5 and 6** and changes nothing for 1 and 2. Line 5 and the rehearsal are checked by true
+  worst case against their line. The build is checked by projection (the rehearsal's cost per line x lines x 1.5). Every
+  Batch's worst case is still checked against the balance and both monthly limits, and each waits for his typed yes.
+- **Saved before it is read:** `demo/runs/<run>/` holds, per Batch, the requests as sent, the replies as returned and the
+  provenance, each file written once. `runs-check` is widened to cover it. One file per Batch, not per request, because a
+  build is about 970 requests.
+- **`demo/build.toml`** names the run the site uses, its model, effort (`high`, the benchmark's), `max_tokens`, and the
+  hashes of the prompts, roles, stories and splits.
+- **`make demo-check`, already in CI, also rebuilds every record** from the saved replies and fails on any difference.
+
+### 10.2 What it should cost
+
+*Estimated* from the benchmark's 62 tokens a rule, plus the quote, at Batch prices:
+
+| Piece | Calls | Estimate | Line |
+|---|---|---|---|
+| Haiku development, about four rounds | up to 1,000 | $0.40 | 5 (cap $0.50) |
+| Sonnet rehearsal, 56 rules | about 60 | $0.20 | 6 |
+| **Build: judgments** | about 80 | $0.85 | 6 |
+| **Build: explanations** | about 890 | $1.70-2.00 | 6 |
+| **Line 6 with one build** | | **about $2.75-3.05** | cap $5.00 |
+
+After it, the project stands at about $11.50 of $30, under the $15 re-plan point.
+
+**Worst cases against the balance:** all judgments at 6,000 tokens a reply is about $2.65; all explanations at 800 is about
+$4.90, against about $6.20 left by then. It fits. If the rehearsal calls for a higher `max_tokens`, the explanations go
+in two Batches. The final `max_tokens` is 1.5 times the longest rehearsal reply, rounded up to the next 100.
+
+### 10.3 The order
+
+Judgments for all 32 trials in one Batch; §6's checks; then the explanations in a second. Two yeses. **A line that fails
+is not asked again (D8).**
+
+### 10.4 A second build
+
+By the scope doc's rule, only if the first cost $2.50 or less. **The estimate is above that, so plan on one build.** That
+is why development is on Haiku and the rehearsal comes first. **Whether to rebuild is decided before he starts reading**,
+because a rebuild would throw his read away.
+
+## 11. The read (step 7; D7)
+
+- **First, Opus reads every record** in fresh sessions, looking for three things: an explanation that says something the
+  rule doesn't, a cited sentence that doesn't support its label, and wording a parent could take as a verdict. It writes
+  marks on the sheets and changes nothing. It is Claude checking Claude, so it never counts as the read.
+- **The sheets:** one Markdown file per trial, `demo/review/<run>/<NCT ID>.md`. For each line, in the trial's order: the
+  rule with its headings and lead-ins, its list, the label (and what it was, if the evidence rule changed it), **the
+  cited sentences in full**, the explanation, and any warning or Opus mark.
+- **He asks three questions of each:** Does it say what the rule says? Does the sentence support the label? Would it
+  frighten or comfort someone wrongly? **"Not sure" counts as no.**
+- **He writes only exceptions:** an `x` beside anything that should not be shown, with a word on why if he likes. At the
+  bottom of each trial he fills in `Read by:` and the date. **That line is what makes the trial's explanations
+  showable.** An unsigned trial shows its rules with "no explanation is available for this rule".
+- **Order:** leukemia, neuroblastoma, osteosarcoma, then medulloblastoma, the longest by far (347 of the 861
+  rules). He can stop anywhere, and what is unread is simply not shown.
+- **How long:** *estimated,* 90,000 to 100,000 words with the rules and cited sentences included, so **roughly 7 to 10
+  hours**, best spread over several days. The first signed trial gives a real rate.
+
+**What his read cannot do:** he is not a clinician, and neither is Claude. It catches an explanation that departs from the
+rule's words or the story's. It may not catch a medical subtlety. The site already says no doctor has checked these.
+
+## 12. The demo record (what Phase 6 reads)
+
+`demo/records/<NCT ID>.json`, one per sampled trial, with a schema version. **Header:** the story and its version, the NCT
+ID and title, the snapshot date, the model, and the hashes of the prompts, roles and split. **Then one entry for every rule
+and lead-in, in the trial's order:**
+
+- position, kind, role and list, the text, and the positions of its headings and lead-ins;
+- the judgment: the model's label, its reason, the cited sentences, the flags, **the site's label**, and whether the
+  evidence rule changed it;
+- the explanation's three parts;
+- each check's result and each warning; the reading level;
+- `read_by_person`, `shown`, and, when not shown, why.
+
+`shown` is true only if every check passed, the trial is signed, and he left no `x`. A test proves that every rule and
+lead-in in a split file is in its record exactly once.
+
+## 13. What this part publishes
+
+Added to `demo/summary.json` and `docs/phases/evidence/phase-5/part-b-figures.md`:
+
+- **`planning/07` §12's figures:** the quote, label-match and evidence shares; reading level with its spread; how many
+  explanations a person read, of how many;
+- **beside them:** the evidence rule's changes by original label; lines by role; failures by check; labels by story, for
+  the methods page only, **never beside a trial** (Phase 6 decision 2); `x` marks; cost and tokens.
+
+**No accuracy figure.** The demo has no answer key, and the development key does not become one.
+
+## 14. The plain-English explanation
+
+The second half of `docs/demo-explained.md`, written as the part goes: why a story's silence is not reassurance; why the
+label is settled and checked before the explanation is written; what the checks can and cannot catch; what a reading-level
+formula measures. Three or four questions at the end, as in the first half.
+
+## 15. Carried to Phase 6 (amended on approval)
+
+- **Fixed strings that are his to write:** a note's place on the page; the `against_list` line; "one of several, and only
+  one has to fit"; "the trial lists no rules here".
+- **A requirement lead-in gets its own card** and still appears above its bullets.
+- **The methods page says:** the benchmark's Sonnet score was measured with NIH's prompt on adult notes, and the demo uses
+  a different prompt (D3), so **that score does not describe the demo**; "may stand in the way" was right 27 times in 68
+  on the benchmark even with a sentence cited; which lines are judged was decided by reading, with the list published.
+
+## 16. Decisions for him (**taken 2026-12-23: (a) on all eight**)
+
+Each has my recommendation first, and why.
+
+1. **D1: which lines get a label** (§3 items 2-3, §4).
+   - (a) **Recommended: the roles file.** Lead-ins that state a requirement are judged. Notes and exceptions are shown
+     without a label. Lines that read against their list get "the story doesn't say". It fixes the clearest hole Part A
+     found and stops exceptions from being judged backwards. The cost is about 50 more cards, and that a reading decides.
+   - (b) Judge the innermost bullets only, as now. Simpler, but the page would say nothing about "must be recurrent", the
+     rule that matters most for Sam in that trial.
+2. **D2: how far the evidence rule goes** (§2's table, §6).
+   - (a) **Recommended: every label needs a sentence**, or it becomes "the story doesn't say". Uncited "may stand in the
+     way" was wrong 14 times out of 14.
+   - (b) Only the reassuring label, as `planning/06` §4.2 has it now.
+3. **D3: the demo's prompt says silence means "the story doesn't say"** (§3 item 4).
+   - (a) **Recommended: yes, and drop NIH's line that says the opposite.** It is the direct cause of the problem the
+     evidence rule only half catches. The cost: the benchmark's score no longer describes the demo's prompt, and the site
+     must say so.
+   - (b) Keep NIH's wording and rely on the evidence rule and his read.
+4. **D4: alternatives** (§3 item 1, §5.2).
+   - (a) **Recommended: when the story fits one of several options, the others read "Doesn't seem to apply to this
+     story"**, and the explanation says only one has to fit. The risk is a model that uses it too freely, so it needs a
+     cited sentence and §6's warning looks for it.
+   - (b) Judge each option alone. Sam's page would then say six tumor types he doesn't have "may stand in the way".
+5. **D5: one explanation call per rule, or one per group of rules.**
+   - (a) **Recommended: per rule**, about $1.70-2.00. Each explanation can use only its own sentences, so a fact from one
+     rule cannot slip into another's.
+   - (b) Per group of up to 25, about $0.95. That leaves room for a second build, but gives up that guarantee, and no
+     check in code would catch a slip.
+6. **D6: develop on eight trials nobody is shown, then rehearse on Sonnet** (§9).
+   - (a) **Recommended: yes.** About $0.20 more, and the published check counts stay honest.
+   - (b) Develop on the shown trials, as the scope doc allows. It fits those pages better and flatters the counts.
+7. **D7: how he reads** (§11).
+   - (a) **Recommended: one sheet per trial, `x` only what is wrong, sign each trial.** Opus reads first and marks what to
+     look at.
+   - (b) The same, but he reads **before** seeing Opus's marks. More independent, and slower.
+   - (c) A tick on each of about 890 lines. A stronger record, and a lot of ticking.
+8. **D8: a line that fails a check** (§10.3).
+   - (a) **Recommended: it is not asked again.** Its card shows the rule and "no explanation is available for this rule".
+     Asking until something passes would make the published counts mean less.
+   - (b) One retry, counted and published.
+
+## 17. Smaller choices (any of them his to overrule)
+
+- **Sonnet 5.5, not 5.6.** 5.5 is his decision and the model the benchmark measured. 5.6 costs the
+  same, and nothing here has measured it.
+- **The four site labels stay as they are** (`planning/06` §4.2). D4 uses one of them; it adds none.
+- **The review sheet is Markdown**, not a small web page. It is less pleasant to read and needs almost no code.
+- **Everything goes by Batch**, development included, so there is one path to test.
+- **`benchmark/prices.toml` gets today's date** at step 2; its figures were re-read this morning and did not change.
+
+## 18. Order of work
+
+| Step | What | Who | His commit |
+|---|---|---|---|
+| 0 `[done 12/23]` | He takes D1-D8; the amendments and patches (§3) | him; Opus | with step 1 |
+| 1 `[built 12/23; his look and commit next]` | `demo/roles.json` for the 32 shown and 8 development trials, and its test; the silence key; he looks over the roles | Opus; him | yes, **before any prompt** |
+| 2 | The code: requests, checks, records, sheets, runner, the spend lines, tests on fakes; `prices.toml`'s date | **Sonnet from a `scratch/` prompt; Opus reviews** | yes |
+| 3 | The judgment prompt, developed on Haiku | Opus; his yes per Batch | with step 4 |
+| 4 | The explanation prompt, developed on Haiku; the reading-level comparison | Opus; his yes per Batch | yes |
+| 5 | The Sonnet rehearsal; he reads about 20 explanations; `build.toml` | Opus; him | yes, before the build |
+| 6 | **The build**: two Batches, the checks, the records | his yes, twice | yes |
+| 7 | Opus's read; rebuild or not; **then his read** | fresh Opus; him | as he goes |
+| 8 | The figures, the explanation's second half, the audit, Phase 5's close | Opus; him | the close |
+
+**While he reads**, Phase 6 can start: the previews use made-up records, and its results and methods pages need nothing
+from here (Part A's D8).
+
+**The calendar:** Part A's §16 gives this part 4-6 days, landing 12/26-12/28, for a v1.0 between 1/05 and 1/13 against the
+1/17 target. *Still an estimate.* His read is the longest piece, and the likeliest to run over the holidays; that costs
+little, because Phase 6 does not wait for it to finish, only to close.
+
+## 19. Definition of done (this part's share of the scope doc's)
+
+1. **Every rule and lead-in of the 32 trials is in a record**, with an explanation, a role that explains why it has none,
+   or "no explanation is available" (scope DoD 5).
+2. **Every record passed its checks or is marked**, and `demo-check` rebuilds all of them from the saved replies.
+3. **Every explanation that will be shown was read by him**, and the count is recorded (scope DoD 6).
+4. **No label but "the story doesn't say" stands without a cited sentence**, proved by a test over the records.
+5. **Spend is inside lines 5 and 6** by the ledger, and §13's figures are published (scope DoD 7).
+6. **`make check` and CI are green**, the word check runs over every explanation, and the explanation's second half exists
+   (scope DoD 8).
+
+## 20. Deliberately not in this part
+
+Any page, card or fixed string (Phase 6); any accuracy claim about the demo; the local model in the demo (closed by its
+rule); a new snapshot or a changed story; a second model reading each explanation back to guess its label (it would test
+what §3 item 5 says code cannot, but his read and Opus's cover it); a Spanish version.
+
+## 21. What is uncertain, named
+
+- **Whether Haiku's behavior predicts Sonnet's.** The rehearsal is there because it may not.
+- **Whether the new silence instruction overcorrects**, so that nearly everything reads "the story doesn't say". That is
+  the safe direction, but a page of nothing else helps no one. The rehearsal shows it.
+- **How many cards end with "no explanation".** Unknown until the build. If the word check causes many, the prompt was
+  wrong, and that should show in development.
+- **Effort and the fixed format in one Batch request:** each is documented; the two together are untested here until §9's
+  first two requests.
+- **Every cost in §10.2**, until the rehearsal; and **his reading time**.
+
+## Sources checked live 2026-12-23
+
+- `platform.claude.com/docs/en/`: `about-claude/pricing`; `about-claude/model-deprecations`;
+  `build-with-claude/structured-outputs`, with its `earlier-models` and `schema-rules` pages.
+- PyPI's record for `textstat` 0.7.13, and the package itself in a scratch environment.
+- In the repo: the 32 split files, the four stories, `demo/sample/`, the snapshot through the locked splitter (counts for
+  the eight development trials), and `eval-v1-sonnet`'s replies through the frozen scoring code (read only).

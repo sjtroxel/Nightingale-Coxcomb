@@ -24,6 +24,17 @@
 > methods page states the request, quoted, and why the demo still copies**, with the complete description of how the
 > text was modified (the Terms' fourth condition).
 >
+> **Amended 2026-12-23, from Phase 5 Part B's IMPLEMENTATION doc (his D1-D4 and D7; no decision here changes):**
+> 1. **Lines without a label.** A note, an exception or "None" is shown in its place in the trial's words, with no label
+>    and no explanation. A lead-in that states a requirement gets its own card and still appears above its bullets.
+> 2. **Fixed strings that are his to write:** where a note sits; the line for a rule that reads against its list; "one of
+>    several, and only one has to fit"; "the trial lists no rules here".
+> 3. **The methods page says** that the benchmark's Sonnet score was measured with NIH's prompt on adult notes and **does
+>    not describe the demo**, whose prompt differs; that "may stand in the way" was right 27 times in 68 on the benchmark
+>    even with a sentence cited; and that which lines are judged was decided by reading, with the list published.
+> 4. **An explanation shows only if its trial is signed as read**; a trial not yet read shows its rules with "no
+>    explanation is available for this rule".
+>
 > **The eighth scope doc of the series.** Phase 7's follows, then the calendar check. This phase's IMPLEMENTATION docs
 > are written and approved immediately before each part is built.
 

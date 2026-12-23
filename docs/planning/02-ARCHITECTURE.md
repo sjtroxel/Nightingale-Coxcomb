@@ -10,6 +10,9 @@
 - **Patched 2026-12-21 (his, Phase 5 Part A IMPLEMENTATION doc D2, D3, D4 and D5):** §2.6 step 2, the condition rule
   defined by NLM's index, and a fourth hard rule (a trial whose rules cannot be placed is set aside); step 4, what one
   rule is (an innermost bullet with its lead-ins) and headings quoted, never interpreted.
+- **Patched 2026-12-23 (his, Phase 5 Part B IMPLEMENTATION doc D1-D5):** §2.6 step 5, which lines are judged, silence and
+  alternatives; step 6, the evidence rule covers every label; step 7, one call per line; step 8, the reading-level code;
+  the call count and cost of a build.
 - **Reads with:** `00` §4 (principles), §5 (the measurement), §6 (the demo); `01` (the sources).
 - **Shape in one line:** one Python pipeline with swappable model backends produces two sets of static JSON, the
   benchmark results and the demo, and a static site reads them. **No server and no model call per visitor.**
@@ -138,16 +141,23 @@ For each made-up patient story (`00` §6):
 5. **Judge each rule,** with the same prompt shape as the benchmark. The judgment is structured: label, the cited
    story sentence IDs, the rule quoted back, and whether the rule is about **timing** ("at least 7 days since the
    last chemotherapy"; `08` M8).
+   *Patched 2026-12-23 (his, Phase 5 Part B IMPLEMENTATION doc D1, D3 and D4):* **which lines are judged is a committed
+   list**, `demo/roles.json`, written before any prompt: innermost bullets, and lead-ins that state a requirement of
+   their own; notes, exceptions and "None" are shown without a label. **Silence is "not enough information"**, against
+   NIH's own instruction, so the benchmark's score does not describe this prompt. **Where any one of several lines is
+   enough** and the story fits another, the line is "not applicable".
 6. **Check the judgment in code, before anything is written for a parent** (claims first, prose second, as Musical
    Mycelium's grounding rule required, `08` §8 A6): the quote matches the trial's text word for word; the label is
    valid for the rule type; **a "doesn't seem to stand in the way" judgment cites at least one story sentence, or it
    is shown as "the story doesn't say; ask the care team"** (`08` H2), because the benchmark's labels teach that a
-   story's silence on an exclusion rule means "not excluded".
+   story's silence on an exclusion rule means "not excluded". *Patched 2026-12-23 (his, D2):* **every label but "the
+   story doesn't say" needs a cited sentence**, or it becomes that one.
 7. **Explain each checked rule in plain words.** A second call sees only the checked judgment, the rule's text and
    the cited sentences, and writes what the rule means, what the story says, and what to ask the care team (for a
-   timing rule: "when would this rule be met?").
+   timing rule: "when would this rule be met?"). *Patched 2026-12-23 (his, D5):* one call per line, so an explanation
+   cannot draw on another line's facts.
 8. **Check the explanation in code:** its label matches the judgment (`04` §3.2), and its reading level is measured
-   (Flesch-Kincaid per explanation, SMOG per trial page, `06` §9).
+   (Flesch-Kincaid per explanation, SMOG per trial page, `06` §9; *2026-12-23:* by a short module of this repo's own).
 9. **Every rule is always shown, in the trial's own text as the splitter cut it, never as a model's quotation**
    (`08` H1). If a check fails, the rule is still shown, with the words "no explanation is available for this rule"
    and the standing question for the care team. A record that fails is kept and marked (`05` §4.4), never dropped:
@@ -155,7 +165,8 @@ For each made-up patient story (`00` §6):
 
 **The demo runs on Sonnet 5.5** (his decision, 2026-12-01). The reader is a worried parent, so the demo
 uses a strong model; it is about 120 calls per full build, **about $1.35-4.35 per build by batch** (measured in
-`03` §3.3, which corrected an earlier "roughly a dollar"). Prompts are developed on Haiku 5.5, and only the final
+`03` §3.3, which corrected an earlier "roughly a dollar"; *patched 2026-12-23:* with one explanation call per line, about
+970 calls and an estimated $2.55-2.85, so plan on one build). Prompts are developed on Haiku 5.5, and only the final
 builds run on Sonnet. The local model takes over only if it clears a bar published in advance in `07`.
 
 ### 2.7 The site

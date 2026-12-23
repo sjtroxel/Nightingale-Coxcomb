@@ -47,6 +47,28 @@
 > and never edited again (`benchmark/deviations-eval-v1.md`), and its splitter line, "its score against NIH's split
 > trials (`04` §3.3)", stays true under D1.
 >
+> **Amended 2026-12-23, at Part B's IMPLEMENTATION doc (his D1-D8, all as recommended; that doc's §2 and §3 have the
+> measurements and the reasons):**
+> 1. **Delivers 8, which lines are judged (D1).** A committed list, `demo/roles.json`, written before any prompt: a lead-in
+>    that states a requirement of its own is judged too; a note, an exception or "None" is shown without a label; a line
+>    that reads against its list, or that the record cuts off, is not judged and reads "the story doesn't say".
+> 2. **Delivers 9, the evidence rule (D2)** covers every label, not only the reassuring one: any label but "the story
+>    doesn't say" cites a story sentence or becomes it.
+> 3. **Delivers 8, the prompt (D3)** has NIH's shape and labels but not its instruction to read silence as "no". So the
+>    benchmark's score does not describe the demo's prompt, and the site says so.
+> 4. **Delivers 8, alternatives (D4).** Where any one of several lines is enough and the story fits another of them, the
+>    line reads "Doesn't seem to apply to this story", and its explanation says only one has to fit.
+> 5. **Delivers 10, one explanation call per line (D5).**
+> 6. **Delivers 8 and 10, development (D6)** is on eight trials no visitor sees, the next two in each story's draw order,
+>    then a small Sonnet 5.5 rehearsal on line 6. Not on the shown trials.
+> 7. **Delivers 14, the read (D7):** one sheet per trial; he marks only what should not be shown and signs each trial; Opus
+>    reads first, which never counts as the read.
+> 8. **Delivers 12, a line that fails a check is not asked again (D8).**
+> 9. **Delivers 11, reading level:** a short module of the project's own, not `textstat`.
+>
+> Patches the same day: `planning/02` §2.6 steps 5-8 and its cost line; `planning/06` §4.2 and §9; an amendment to the
+> Phase 6 scope doc. `planning/07` is not patched, for the reason above.
+>
 > **The seventh scope doc of the series.** Phases 6 and 7 follow, then the calendar check. This phase's IMPLEMENTATION
 > docs are written and approved immediately before each part is built.
 
