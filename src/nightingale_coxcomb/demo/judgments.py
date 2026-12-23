@@ -14,6 +14,7 @@ Standard library only.
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from typing import Any
@@ -45,6 +46,9 @@ SITE_LABEL: Mapping[tuple[str, str], str] = {
     ("exclusion", NOT_ENOUGH): NOT_SAID,
     ("exclusion", NOT_APPLICABLE): DOES_NOT_APPLY,
 }
+# The trial's own list mark at the front of a line: "4.", "b)", "(iii)". A model often leaves it out of a
+# quote, and the words after it still say which line was judged (Part B doc §6 item 3, as changed 12/23).
+_OWN_NUMBER = re.compile(r"^\(?(?:[0-9]{1,3}|[A-Za-z]|[ivxIVX]{1,5})[.)]\s+(?=\S)")
 _ITEM_KEYS = ("position", "quote", "reason", "sentences", "label", "timing", "option")
 
 
@@ -136,6 +140,12 @@ def _items(value: Any) -> list[Mapping[str, Any]] | None:
     return lines
 
 
+def _is_the_line(quote: str, text: str) -> bool:
+    """The line's own words, once spaces are evened out, with or without the trial's own "4." in front."""
+    given, wanted = roles.evened(quote), roles.evened(text)
+    return given == wanted or given == _OWN_NUMBER.sub("", wanted, count=1)
+
+
 def judge_line(
     item: Mapping[str, Any], line: roles.Line, section: str, story_length: int
 ) -> Judged:
@@ -150,7 +160,7 @@ def judge_line(
     if canonical is None:
         return failed(f"label: not one of the {section} list's labels")
     quote = item.get("quote")
-    if not isinstance(quote, str) or roles.evened(quote) != roles.evened(line.text):
+    if not isinstance(quote, str) or not _is_the_line(quote, line.text):
         return failed("quote: not this line's own text")
     sentences = item.get("sentences")
     if not isinstance(sentences, list):

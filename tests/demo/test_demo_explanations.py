@@ -76,6 +76,7 @@ def test_a_blank_part_fails(part: str) -> None:
         (requests.NOT_IN_THE_WAY, True, True),
         (requests.NOT_IN_THE_WAY, False, False),
         (requests.DOES_NOT_APPLY, False, False),
+        (requests.DOES_NOT_APPLY, True, False),
     ],
 )
 def test_when_a_question_is_needed(label: str, timing: bool, needed: bool) -> None:

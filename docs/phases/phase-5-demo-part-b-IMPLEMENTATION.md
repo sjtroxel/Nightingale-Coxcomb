@@ -151,6 +151,9 @@ available for this rule", and the standing question.
 2. **The label belongs to the list**, compared without regard to capitals (§2).
 3. **The quote is this line's own text**, word for word after spacing is evened out. Stricter than `07` §12's "in the
    trial record": a rule quoted from elsewhere in the trial means the wrong rule was judged.
+   *Changed 12/23, in development:* a quote may leave out the trial's own number at the front ("4.", "b)"). Haiku dropped it
+   from the same nine lines in two rounds, told not to in the second; about a quarter of the shown rules start with one, and
+   the words after it still say which rule was judged. Nothing else may differ.
 4. **Every cited sentence exists** in the story.
 5. **The evidence rule (D2):** any label but "not enough information" with no cited sentence becomes **"The story doesn't
    say. Ask the care team."** The original is kept, and the changes are counted by label.
@@ -163,9 +166,14 @@ available for this rule", and the standing question.
 - **It sees only:** the line, its headings and lead-ins, and which list it is on; the final label in the site's words;
   the cited sentences in full; the timing and option flags; and the story's first sentence, so it knows the child's name.
   **It never sees the judgment's `reason`**, which no check has verified, nor the rest of the story.
+  *(Changed 2026-12-23, after `dev-3`: from `explanation-v2` it sees **the whole story**, with the cited sentences in a slot
+  of their own. Shown only a part, it told readers the story "does not mention any chemotherapy" when it does. Still never
+  the `reason`.)*
 - **It returns** four fields: `label` (repeated back), `means` (what the rule means, one or two sentences), `story` (what
   the story says about it, one or two), and `ask` (one question for the care team, or empty). `ask` is required when the
-  label is "may stand in the way" or "the story doesn't say", or the timing flag is on.
+  label is "may stand in the way" or "the story doesn't say", or the timing flag is on. *(Changed 2026-12-23: the timing
+  flag asks for no question when the label is "doesn't seem to apply"; it made the model ask whether another illness's
+  rule could come to apply to the child.)*
 - **The prompt must say:** plain words, about a sixth-grade level; the child by name, never "the patient"; the trial's own
   numbers; no advice, no odds, no comfort and no alarm; `planning/06` §4.1's words are never used, with the wording to
   use instead (a "matched donor" is "a donor whose tissue type is close"); a timing rule is one that may be met later; an
@@ -180,7 +188,7 @@ The reply is whole; the label matches the judgment's; `ask` is there when §7 re
 
 ### 8.2 Warnings: marked on the sheet for him
 
-A number that is in neither the rule nor the cited sentences; Flesch-Kincaid above grade 8; more than 80 words; "the
+A number that is in neither the rule nor the story *(2026-12-23; first written as the cited sentences)*; Flesch-Kincaid above grade 8; more than 80 words; "the
 patient". These can be fine, so he decides.
 
 ### 8.3 Reading level
@@ -239,6 +247,12 @@ explanations. If the two medians differ by more than half a grade, ours is fixed
 | **Line 6 with one build** | | **about $2.75-3.05** | cap $5.00 |
 
 After it, the project stands at about $11.50 of $30, under the $15 re-plan point.
+
+***Corrected 2026-12-23, after `dev-5`: the explanations were estimated too low.*** The prompt is now about 3,300 input
+tokens a call, almost all of it the same instructions sent about 880 times: about $2.90 of input alone. Re-estimated from
+`dev-5`'s counts, **one build is about $4.35 if Sonnet hardly thinks, and up to about $9.50 if it thinks as long as Haiku**.
+The runner checks 1.5 times the projection against line 6's room, so **even the lower figure would be refused**. The rehearsal
+gives the real cost per line; then he decides between a higher cap for line 6 and fewer, larger calls.
 
 **Worst cases against the balance:** all judgments at 6,000 tokens a reply is about $2.65; all explanations at 800 is about
 $4.90, against about $6.20 left by then. It fits. If the rehearsal calls for a higher `max_tokens`, the explanations go
@@ -377,9 +391,9 @@ Each has my recommendation first, and why.
 |---|---|---|---|
 | 0 `[done 12/23]` | He takes D1-D8; the amendments and patches (§3) | him; Opus | with step 1 |
 | 1 `[done 12/23]` | `demo/roles.json` for the 32 shown and 8 development trials, and its test; the silence key; he looks over the roles | Opus; him | yes, **before any prompt** |
-| 2 `[built and reviewed 12/23; his commit next]` | The code: requests, checks, records, sheets, runner, the spend lines, tests on fakes; `prices.toml`'s date | **Sonnet from a `scratch/` prompt; Opus reviews** | yes |
-| 3 | The judgment prompt, developed on Haiku | Opus; his yes per Batch | with step 4 |
-| 4 | The explanation prompt, developed on Haiku; the reading-level comparison | Opus; his yes per Batch | yes |
+| 2 `[done 12/23, `cb7772b`]` | The code: requests, checks, records, sheets, runner, the spend lines, tests on fakes; `prices.toml`'s date | **Sonnet from a `scratch/` prompt; Opus reviews** | yes |
+| 3 `[done 12/23: judgment-v5]` | The judgment prompt, developed on Haiku | Opus; his yes per Batch | with step 4 |
+| 4 `[done 12/23: explanation-v4]` | The explanation prompt, developed on Haiku; the reading-level comparison | Opus; his yes per Batch | yes |
 | 5 | The Sonnet rehearsal; he reads about 20 explanations; `build.toml` | Opus; him | yes, before the build |
 | 6 | **The build**: two Batches, the checks, the records | his yes, twice | yes |
 | 7 | Opus's read; rebuild or not; **then his read** | fresh Opus; him | as he goes |
@@ -410,6 +424,34 @@ folder), `build.py` (`build.toml`), `report.py` (the development report). Comman
   trial file and holds no patient; a test holds it to that one.
 - **`max_tokens`:** the defaults are §10.2's 6,000 and 800. Development passes 16,000 and 4,000 instead, because a cut-off
   reply is final (D8), Haiku may think at length, and at $0.25 a million tokens the room costs almost nothing.
+
+### 18b. Step 3 as it goes: the judgment prompt on Haiku
+
+| Run | Prompt | Lines | Charged | What it showed |
+|---|---|---|---|---|
+| `dev-1` | v1 | 115, four trials | $0.03 | Effort and the fixed format work together in a Batch. Silence held. **One dangerous error:** a rule about a second cancer was read as Nora's own leukemia. A fifteen-year-old's age was taken as proof she is not pregnant. Nine quotes failed for a missing "1." |
+| `dev-2` | v2 | 239, all eight | $0.03 | Those errors gone, on trials the prompt had not seen as well. New: relapsed-only lines came back "not enough information" for a child just diagnosed; "histologically confirmed" was called unknown. The silence key was corrected on two lines (its file says which). One reply used 15,400 of its 16,000 tokens |
+| `dev-3` | v3 | 239, all eight | $0.03 | Six labels changed from `dev-2`, all six intended; no failed line, no silent line with another label. **Step 3's prompt is v3**, until the Sonnet rehearsal |
+| `dev-4` | v4 | 135, four trials | $0.02 | Its one new sentence worked: no line about returned cancer is marked as timing. **But six silent lines came back "not applicable"** (treatments the story does not mention), where `dev-3` had none under nearly the same prompt, and 12 labels moved in all. So one clean round does not prove a prompt; the rehearsal should measure how steady Sonnet is. v5 says an unmentioned treatment is unknown |
+| `dev-5` | v5 | 194, seven trials | $0.03 | All six back to "not enough information"; no failed line. Two silent lines were flagged, neither reassuring. **One slip toward reassurance:** Nora's "blasts ≥5%" called met with no number in the story, which the prompt already forbids. Of 135 lines judged in `dev-3`, `dev-4` and `dev-5`, 120 kept one label throughout, under slightly different prompts |
+
+**Step 3's prompt is v5.** Haiku development stops here (he and Claude set that limit, 12/23): what is left looks like the model
+varying, not a gap in the prompt, so the question is how Sonnet does. **The rehearsal's judgments are run twice** to
+measure that, a small addition to §9.
+
+**Step 4, the explanation prompt on Haiku.** A new explanation prompt needs a new run, which judges first.
+
+| Run | Prompt | Lines | Charged | What it showed |
+|---|---|---|---|---|
+| `dev-3` | explanation v1 | 239, all eight | $0.09 | Read in full by Claude. Ten failed on never words, all in harmless senses ("fight germs", "arms or legs"). About 100 ran past 80 words. **Two dangerous kinds:** false statements that the story "does not mention" something it does, because the model was shown only part of it; and a question that hinted a rule for returned cancer might be met after Sam's treatment. About 70 filled a silent answer with the child's age or home |
+| `dev-4` | explanation v2 | 135, four trials | $0.06 | Read in full by Claude. Two failed: "matching", and one reply cut off at 3,500 tokens. Median 53 words (75 before), one over 80. No false "does not mention" and no hint of a return found. Left: a few badly aimed questions ("Is Jess pregnant?") and hints of tests the story does not have. SMOG by trial 8.5 to 9.3, still above the target of 8 |
+| `dev-5` | explanation v3 | 194, seven trials | $0.09 | Read in full by Claude. **None failed a check.** Median 52 words; longest reply 3,094 tokens. SMOG by trial 8.3 to 10.0. One false statement about a child: Jess's "remaining" bone cancer. A few smaller slips; `CHANGES.md` lists them. v4 repairs them and is first tried in the rehearsal |
+
+**Reading level against `textstat` 0.7.13 (§8.3), 2026-12-23,** on the 373 whole explanations of `dev-3` and `dev-4`:
+Flesch-Kincaid medians 7.30 (ours) and 6.90 (theirs), then 6.88 and 6.53. Both are within half a grade, and ours reads
+higher, the stricter side. Run in a throwaway environment, since deleted.
+
+Each version's reasons are in `demo/prompts/CHANGES.md`.
 
 ## 19. Definition of done (this part's share of the scope doc's)
 

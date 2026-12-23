@@ -423,9 +423,9 @@ def judgment_calls(
     return built
 
 
-def sources_of(trial: roles.Trial, line: roles.Line, cited: Sequence[str], first: str) -> list[str]:
+def sources_of(trial: roles.Trial, line: roles.Line, story: Sequence[str]) -> list[str]:
     """What an explanation was given: its numbers may come from these."""
-    return [line.text, *requests.above(trial, line), *cited, first]
+    return [line.text, *requests.above(trial, line), *story]
 
 
 def explanation_calls(
@@ -452,7 +452,7 @@ def explanation_calls(
                     cited=[sentences[i] for i in result.sentences],
                     timing=result.timing,
                     option=result.option,
-                    first_sentence=sentences[0],
+                    story=sentences,
                     prompt=prompt,
                     model=run["model"],
                     effort=run["effort"],
@@ -546,9 +546,7 @@ def evaluate(demo_dir: Path, run_id: str, inputs: Inputs) -> Evaluation:
                 model=run["model"],
                 label=result.label,
                 timing=result.timing,
-                sources=sources_of(
-                    trial, line, [sentences[i] for i in result.sentences], sentences[0]
-                ),
+                sources=sources_of(trial, line, sentences),
             )
     elif explanation_state.batches:
         raise RunError(f"run {run_id}: has explanations without every judgment or their prompt")

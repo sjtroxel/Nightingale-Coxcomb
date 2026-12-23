@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from nightingale_coxcomb import wording
 from nightingale_coxcomb.demo import reading
 from nightingale_coxcomb.demo.judgments import whole_reply
-from nightingale_coxcomb.demo.requests import MAY_BE_IN_THE_WAY, NOT_SAID
+from nightingale_coxcomb.demo.requests import DOES_NOT_APPLY, MAY_BE_IN_THE_WAY, NOT_SAID
 
 PARTS = ("label", "means", "story", "ask")
 MAX_WORDS = 80
@@ -65,7 +65,7 @@ def check_explanation(
     sources: Sequence[str],
 ) -> Explained:
     """``label`` is the judgment's site label; ``sources`` are the texts its numbers may come from: the
-    line, its headings and lead-ins, the cited sentences and the story's first sentence."""
+    line, its headings and lead-ins, and the story."""
     value, why = whole_reply(reply, model)
     if why is not None:
         return Explained(position, (why,))
@@ -83,7 +83,9 @@ def check_explanation(
         failures.append("means: blank")
     if not story:
         failures.append("story: blank")
-    if not ask and (label in (MAY_BE_IN_THE_WAY, NOT_SAID) or timing):
+    # Timing asks for a question only where the rule applies: "could a result change that?" about another
+    # illness's rule is a question no family should be handed (dev-3).
+    if not ask and (label in (MAY_BE_IN_THE_WAY, NOT_SAID) or (timing and label != DOES_NOT_APPLY)):
         failures.append("ask: blank where a question is needed")
     together = "\n".join(part for part in (means, story, ask) if part)
     failures += [f'never word "{term}"' for term in never_words(together, f"line {position}")]

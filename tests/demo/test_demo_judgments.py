@@ -123,6 +123,27 @@ def test_the_quote_is_compared_once_whitespace_is_evened() -> None:
     assert result.lines[8].passed
 
 
+@pytest.mark.parametrize(
+    ("text", "quote", "same"),
+    [
+        ("4. Age of 1 year or more", "Age of 1 year or more", True),
+        ("4. Age of 1 year or more", "4. Age of 1 year or more", True),
+        ("b) Hepatitis B or C.", "Hepatitis B or C.", True),
+        ("(iii) No infection", "No infection", True),
+        ("4. Age of 1 year or more", "5. Age of 1 year or more", False),
+        ("4. Age of 1 year or more", "Age of 1 year", False),
+        ("1. 2. Two marks", "Two marks", False),
+        ("1.5 mg a day or less", "5 mg a day or less", False),
+        ("No infection", "infection", False),
+        ("4. ", "", False),
+    ],
+)
+def test_a_quote_may_leave_out_only_the_trials_own_number(
+    text: str, quote: str, same: bool
+) -> None:
+    assert judgments._is_the_line(quote, text) is same
+
+
 def test_cited_sentences_lose_duplicates_and_keep_their_order() -> None:
     result = check(items(good(3, sentences=[2, 0, 2])), call(positions=(3,)))
     assert result.lines[3].sentences == (2, 0)

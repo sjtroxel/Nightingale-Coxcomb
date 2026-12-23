@@ -2,7 +2,40 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-23, ~6 AM (PHASE 5 PART B: STEPS 0-2 BUILT; FIRST PAID CALL NEXT)
+## START HERE — where things stand, 2026-12-23, ~12:30 PM (PHASE 5 PART B: STEPS 3-4 DONE; THE SONNET REHEARSAL NEXT)
+
+> **Both prompts are developed:** `judgment-v5` and `explanation-v4` (`demo/prompts/CHANGES.md` says why each version
+> exists). Five Haiku rounds, `demo/runs/dev-1` to `dev-5`, **$0.38 of line 5's $0.50**; what each showed is in the Part B
+> doc §18b. **This block rides in the commit of steps 3 and 4; read that commit's CI first.** Spend about **$8.69 of $30**.
+>
+> **Next: step 5, the Sonnet 5.5 rehearsal** on NCT07087002 and NCT02013336 (line 6, his key and his yes). The judgments
+> run **twice**, to measure how steady Sonnet is, because Haiku's labels moved between rounds. Then he reads about 20
+> explanations, and `demo/build.toml` is written.
+>
+> **Watch for in the rehearsal:** a number the story never gives called met; silence read as "no"; any word that some
+> cancer is left after surgery; any hint that cancer might come back. `explanation-v4` has not been run on any model yet.
+>
+> **His decision after the rehearsal: how to pay for the build.** It is now estimated at $4.35 or more, and the runner would
+> refuse it under line 6's $5.00 cap (doc §10.2, corrected 12/23).
+>
+> **Two design changes to the approved doc, 12/23, his yes:** the explanation call sees the whole story (§7), and a rule
+> that does not apply needs no question. Also: a quote may leave out the trial's own list number (§6).
+>
+> **From 12/24 the runner asks for the Console's balance and month's spend** (its last reading is 12/16). The price file is
+> refused after **2027-01-09**.
+>
+> **Reading level is above target:** SMOG 8.3 to 10.0 by trial, target 8 (`planning/06` §9). The medical words kept on
+> purpose are much of it. Published either way.
+>
+> **For Phase 6:** a trial with a donor list asks "Would Jess need a donor for this trial?" on some 17 rules in a row.
+>
+> **The 1/17 target is kept.** His read is the longest piece, roughly 7 to 10 hours (*estimated*); Phase 6 can start
+> beside it.
+>
+> **Open, his:** the README's status line and `SELECTION_WORDS`, to re-read in his own words by Phase 6-7; the four
+> questions at the end of `docs/demo-explained.md`.
+
+## 2026-12-23, ~6 AM — Phase 5 Part B, step 2 built (the START HERE block as it stood)
 
 > **Step 2, the code, is built and reviewed** (Sonnet built, Opus reviewed). **This block rides in its commit; read that
 > commit's CI first.** Requests, checks, runner, records, review sheets, reading level: `src/nightingale_coxcomb/demo/`, as

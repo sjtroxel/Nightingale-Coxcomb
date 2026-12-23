@@ -4,9 +4,10 @@
 this module only fills its ``user.txt`` slots. A slot's value is put in as it is and never read again, because
 a trial's rule may hold braces.
 
-**The explanation request is built from one line and nothing else.** Its builder is not given the judgment's
-``reason`` (no check has verified it) or the story, only the cited sentences and the story's first one, so
-neither can reach the request.
+**The explanation request is built from one line and the story.** Its builder is not given the judgment's
+``reason`` (no check has verified it), so that cannot reach the request. It is given the whole story since
+``explanation-v2``: shown only the cited sentences, the model said the story "does not mention" things it
+does mention (``dev-3``, 2026-12-23). The cited sentences stay in a slot of their own.
 
 Standard library only.
 """
@@ -62,8 +63,12 @@ SLOTS = {
         "option",
         "note",
         "first_sentence",
+        "story",
     ),
 }
+# How a prompt shows the story: its first sentence only (``explanation-v1``), or all of it (v2 on).
+# A prompt must have at least one of them.
+STORY_SLOTS = frozenset(("first_sentence", "story"))
 NOTES = {
     roles.AGAINST_LIST: "The rule's wording and the list it is on do not seem to agree.",
     roles.UNCLEAR: "The record does not say what this rule asks.",
@@ -140,6 +145,8 @@ def load_prompt(demo_dir: Path, stage: str, version: str) -> Prompt:
 def _check_slots(template: str, stage: str, where: str) -> None:
     found = set(_SLOT.findall(template))
     wanted = set(SLOTS[stage])
+    if stage == EXPLANATION and found & STORY_SLOTS:
+        wanted -= STORY_SLOTS - found
     if found != wanted:
         raise RequestError(
             f"{where}: user.txt is missing the slots {sorted(wanted - found)} and names unknown ones "
@@ -340,13 +347,13 @@ def explanation_call(
     cited: Sequence[str],
     timing: bool,
     option: bool,
-    first_sentence: str,
+    story: Sequence[str],
     prompt: Prompt,
     model: str,
     effort: str,
     max_tokens: int,
 ) -> Call:
-    """One line's explanation. It is given no judgment ``reason`` and no uncited sentence but the first."""
+    """One line's explanation. It is given the story, and never the judgment's ``reason``."""
     if label not in SITE_LABELS:
         raise RequestError(
             f"{trial.nct_id} position {line.position}: {label!r} is not a site label"
@@ -363,7 +370,8 @@ def explanation_call(
         "timing": "yes" if timing else "no",
         "option": "yes" if option else "no",
         "note": NOTES.get(line.role or "", NO_NOTE),
-        "first_sentence": first_sentence,
+        "first_sentence": story[0],
+        "story": "\n".join(story),
     }
     request = body(
         model=model,

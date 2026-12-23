@@ -42,3 +42,12 @@ date,kind,provider,line,amount_usd,source,note
 2026-12-18,balance,gpu,,7.14,"RunPod console, Billing",after Part 2 rental A; spend rate $0.000/hr; no pod listed
 2026-12-20,charge,gpu,4,0.70,"RunPod console, balance difference","Part 2 rental B (IMPLEMENTATION doc §8): community RTX 3090, $0.22/hr + $0.011/hr disk, about 8:12-11:12 AM; the memory probe, then the training (525 steps, 3 epochs, epoch 2 kept) and the merge; deleted by pod.sh _fire 0 (HTTP 204); includes $0.02 gone before the deploy (balance $7.12 at 8:07 AM against the 12/18 row's $7.14), unexplained"
 2026-12-20,balance,gpu,,6.44,"RunPod console, Billing",after Part 2 rental B; spend rate $0.000/hr; no pod listed
+2026-12-23,charge,anthropic,5,0.01,"runner, billed usage","run dev-1; 2 billed replies, 5812 input and 4486 output tokens; batch msgbatch_01RQ6d4M6K4WS47uHKX8D9tg"
+2026-12-23,charge,anthropic,5,0.02,"runner, billed usage","run dev-1; 7 billed replies, 28123 input and 37294 output tokens; batch msgbatch_01WDy5ygdzHAwAnnA2m41YAe"
+2026-12-23,charge,anthropic,5,0.03,"runner, billed usage","run dev-2; 19 billed replies, 79925 input and 91044 output tokens; batch msgbatch_0198LAhPRGzqnd6rTYb4iYCK"
+2026-12-23,charge,anthropic,5,0.03,"runner, billed usage","run dev-3; 19 billed replies, 84012 input and 86624 output tokens; batch msgbatch_01MNH1RWGKTzLXakp7P52dze"
+2026-12-23,charge,anthropic,5,0.09,"runner, billed usage","run dev-3; 239 billed replies, 514879 input and 227890 output tokens; batch msgbatch_015WyAYJq2gqTDA225LStSE3"
+2026-12-23,charge,anthropic,5,0.02,"runner, billed usage","run dev-4; 9 billed replies, 40458 input and 52585 output tokens; batch msgbatch_01ANd6P7BXQ8dz9yUfUbGuWL"
+2026-12-23,charge,anthropic,5,0.06,"runner, billed usage","run dev-4; 135 billed replies, 411348 input and 152904 output tokens; batch msgbatch_01AqnZ3xhGmywfVvXZA1kTyf"
+2026-12-23,charge,anthropic,5,0.03,"runner, billed usage","run dev-5; 16 billed replies, 71934 input and 69662 output tokens; batch msgbatch_01BoEr1JFsHZ1Q4DkdU3t7xj"
+2026-12-23,charge,anthropic,5,0.09,"runner, billed usage","run dev-5; 194 billed replies, 644398 input and 208978 output tokens; batch msgbatch_01PenhFePXdKmttJSh6TgnCq"

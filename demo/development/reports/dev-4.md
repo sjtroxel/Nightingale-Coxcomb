@@ -1,0 +1,635 @@
+# Run dev-4 (development, claude-haiku-5-5)
+
+The silence key is one reading by Claude of whether each story says anything about each line. **It is not an accuracy figure** and is never published as one.
+
+Trials: NCT02508038, NCT04065399, NCT05400603, NCT07242963. Judgment prompt v4.
+
+## Silent lines with a label other than "not enough information" (before the evidence rule)
+
+- NCT04065399 position 20 (inclusion): "not applicable"
+  - line: 8. Stem Cell Infusion: At least 60 days must have elapsed from hematopoietic stem cell transplant and at least 4 weeks must have elapsed from donor lymphocyte infusion.
+  - quote: 8. Stem Cell Infusion: At least 60 days must have elapsed from hematopoietic stem cell transplant and at least 4 weeks must have elapsed from donor lymphocyte infusion.
+  - reason: The story says she is in the first phase of treatment for a diagnosis made three weeks ago, so she has had no earlier transplant, and this timing rule does not apply to her.
+  - cites: 8. They told us it's B-cell ALL and that she's standard risk. / 9. She's in the first phase of treatment now, which they call induction.
+- NCT04065399 position 21 (inclusion): "not applicable"
+  - line: 9. Immunotherapy: At least 42 days since prior immunotherapy, including tumor vaccines, and at least 21 days since receipt of chimeric antigen receptor therapy or other modified T or NK cell therapy.
+  - quote: 9. Immunotherapy: At least 42 days since prior immunotherapy, including tumor vaccines, and at least 21 days since receipt of chimeric antigen receptor therapy or other modified T or NK cell therapy.
+  - reason: The story says she is in the first phase of treatment, so she has had no earlier immunotherapy or cell therapy, and this timing rule does not apply to her.
+  - cites: 8. They told us it's B-cell ALL and that she's standard risk. / 9. She's in the first phase of treatment now, which they call induction.
+- NCT05400603 position 16 (inclusion): "not applicable"
+  - line: Prior dinutuximab therapy is allowed regardless of prior response or progression on dinutuximab
+  - quote: Prior dinutuximab therapy is allowed regardless of prior response or progression on dinutuximab
+  - reason: This line only permits prior dinutuximab and applies only to a child who had it. Sentence 8 names her chemo drugs as methotrexate, doxorubicin and cisplatin, and sentence 3 shows osteosarcoma rather than neuroblastoma, so the line does not apply.
+  - cites: 3. She had an X-ray, then an MRI, then a biopsy, and it turned out to be osteosarcoma, a bone cancer in her thighbone. / 8. The drugs they've named are methotrexate, doxorubicin and cisplatin.
+- NCT05400603 position 17 (inclusion): "not applicable"
+  - line: Prior temozolomide therapy is allowed
+  - quote: Prior temozolomide therapy is allowed
+  - reason: This line only permits prior temozolomide and applies only to a child who had it. Sentence 8 names her chemo drugs, which do not include temozolomide, so the line does not apply.
+  - cites: 8. The drugs they've named are methotrexate, doxorubicin and cisplatin.
+- NCT05400603 position 18 (inclusion): "not applicable"
+  - line: Prior zoledronate is allowed
+  - quote: Prior zoledronate is allowed
+  - reason: This line only permits prior zoledronate and applies only to a child who had it. The story does not mention zoledronate, and sentence 8 names her chemo drugs without it, so the line does not apply.
+  - cites: 8. The drugs they've named are methotrexate, doxorubicin and cisplatin.
+- NCT05400603 position 19 (inclusion): "not applicable"
+  - line: Prior dinutuximab/temozolomide/irinotecan chemoimmunotherapy is allowed
+  - quote: Prior dinutuximab/temozolomide/irinotecan chemoimmunotherapy is allowed
+  - reason: This line only permits prior dinutuximab, temozolomide and irinotecan chemoimmunotherapy and applies only to a child who had it. Sentence 8 names her chemo drugs, which do not include these, so the line does not apply.
+  - cites: 8. The drugs they've named are methotrexate, doxorubicin and cisplatin.
+
+## Counts by label
+
+- Doesn't seem to stand in the way: 7
+- May stand in the way: 10
+- The story doesn't say. Ask the care team.: 95
+- Doesn't seem to apply to this story: 23
+- the model said included: 5
+- the model said not applicable: 23
+- the model said not enough information: 95
+- the model said not excluded: 2
+- the model said not included: 10
+
+## Whole calls that failed
+
+None.
+
+## Failed lines
+
+None.
+
+## Changed by the evidence rule
+
+None.
+
+## Warnings
+
+- NCT02508038 position 6: every judged line under position 5 is 'not applicable'
+- NCT02508038 position 7: every judged line under position 5 is 'not applicable'
+- NCT02508038 position 8: every judged line under position 5 is 'not applicable'
+- NCT02508038 position 9: every judged line under position 5 is 'not applicable'
+- NCT02508038 position 10: every judged line under position 5 is 'not applicable'
+- NCT02508038 position 11: every judged line under position 5 is 'not applicable'
+- NCT02508038 position 12: every judged line under position 5 is 'not applicable'
+- NCT02508038 position 18: every judged line under position 17 is 'not applicable'
+- NCT02508038 position 19: every judged line under position 17 is 'not applicable'
+
+## Judgment requests with no final outcome
+
+None.
+
+## Items for positions never asked about
+
+None.
+
+## Explanations (prompt v2)
+
+- NCT02508038 position 2: The story doesn't say. Ask the care team. (grade 8.8)
+  - warnings: Flesch-Kincaid grade 8.8, above 8
+  - means: The trial asks whether a donor is available who shares half of the tissue type (haploidentical, a term the trial uses).
+  - story: The story doesn't say whether Jess has a donor or a transplant planned. It describes only chemo, surgery and rehabilitation.
+  - ask: Is a donor who shares half of Jess's tissue type available, and is a transplant planned?
+- NCT02508038 position 3: Doesn't seem to stand in the way (grade 7.6)
+  - means: The trial includes children with a blood cancer or a solid tumor, which is a cancer that forms a lump rather than blood.
+  - story: Jess has osteosarcoma, a bone cancer in her thighbone, found by biopsy. That bone cancer is a solid tumor, so this rule fits her story.
+- NCT02508038 position 4: The story doesn't say. Ask the care team. (grade 7.6)
+  - means: A child with more than one cancer, whether a blood cancer or a solid tumor, can be in the trial.
+  - story: Jess has osteosarcoma in her thighbone. The story doesn't mention any second cancer.
+  - ask: Does Jess have any cancer other than the osteosarcoma?
+- NCT02508038 position 5: Doesn't seem to apply to this story (grade 6.9)
+  - means: This is one of several options, and only one has to fit. It is for patients with a blood or bone marrow cancer who may need a stem cell transplant from a donor.
+  - story: Jess has osteosarcoma, a bone cancer in her thighbone, not a blood or bone marrow cancer.
+- NCT02508038 position 6: Doesn't seem to apply to this story (grade 6.8)
+  - means: This rule is for acute myeloid leukemia (AML), a blood cancer, that came back or did not respond to treatment. Under 20% of bone marrow cells can be blasts (abnormal young cells). One of several options; only one has to fit.
+  - story: Jess has osteosarcoma, a bone cancer in her thighbone, not a blood cancer. Nothing in the story describes leukemia.
+- NCT02508038 position 7: Doesn't seem to apply to this story (grade 8.2)
+  - warnings: Flesch-Kincaid grade 8.2, above 8
+  - means: This rule is for children with acute lymphoblastic leukemia (ALL), a blood cancer, that came back or did not respond to treatment, and for whom a transplant is judged the right step. It is one of several options, and only one has to fit.
+  - story: Jess has osteosarcoma, a bone cancer in her thigh, not a blood cancer. The story never mentions leukemia or any blood cancer.
+- NCT02508038 position 8: Doesn't seem to apply to this story (grade 9.3)
+  - warnings: Flesch-Kincaid grade 9.3, above 8
+  - means: One of several options; only one has to fit. It covers a child whose Hodgkin lymphoma came back and who cannot reach a second remission or very good partial response (VGPR), so cannot have a transplant using her own stem cells (auto-HSCT).
+  - story: Jess has osteosarcoma, a bone cancer in her thighbone, not Hodgkin lymphoma. The story doesn't mention lymphoma or any transplant.
+- NCT02508038 position 9: Doesn't seem to apply to this story (grade 7.4)
+  - warnings: says "the patient"
+  - means: This is one of several options, and only one has to fit. It covers Hodgkin lymphoma, a blood cancer, that has come back after a stem cell transplant using the patient's own cells (auto-HSCT).
+  - story: Jess has osteosarcoma, a bone cancer in her thigh, not Hodgkin lymphoma. The story mentions no stem cell transplant.
+- NCT02508038 position 10: Doesn't seem to apply to this story (grade 6.8)
+  - means: This is for a child whose lymphoma, a cancer of the lymph system, came back or did not respond to first treatment, and who cannot have a stem cell transplant using her own cells (auto-HSCT). The full rule lists more.
+  - story: Jess has osteosarcoma, a bone cancer in her thighbone, not lymphoma. This is one of several options, and only one has to fit.
+- NCT02508038 position 11: Doesn't seem to apply to this story (grade 7.2)
+  - means: This is for non-Hodgkin lymphoma that came back after an auto-HSCT, a stem cell transplant using the child's own cells. This is one of several options, and only one has to fit.
+  - story: Jess has osteosarcoma, a bone cancer in her thighbone, not lymphoma. The story doesn't mention a stem cell transplant.
+- NCT02508038 position 12: Doesn't seem to apply to this story (grade 8.6)
+  - warnings: Flesch-Kincaid grade 8.6, above 8
+  - means: The trial lists blood and bone marrow conditions, such as myelodysplastic syndrome and myeloproliferative syndrome. This is one of several options, and only one has to fit.
+  - story: Jess has osteosarcoma, a bone cancer in her thighbone. It is not a blood or bone marrow condition, so this option doesn't fit her.
+- NCT02508038 position 14: The story doesn't say. Ask the care team. (grade -)
+  - FAILED: the reply stopped with 'max_tokens', not 'end_turn'
+- NCT02508038 position 16: Doesn't seem to apply to this story (grade 9.6)
+  - warnings: Flesch-Kincaid grade 9.6, above 8
+  - means: This is one of several options, and only one has to fit. It is for children with neuroblastoma, a nerve cancer, that is high risk and has come back or stopped responding (relapsed or refractory).
+  - story: Jess's biopsy showed osteosarcoma, a bone cancer in her thighbone, not neuroblastoma.
+- NCT02508038 position 18: Doesn't seem to apply to this story (grade 6.1)
+  - means: One of several options; only one has to fit. It is for soft tissue sarcoma that has come back or did not respond to treatment (refractory), and has spread.
+  - story: Jess has osteosarcoma, a bone cancer, not a soft tissue sarcoma. Her scans showed no spread.
+- NCT02508038 position 19: Doesn't seem to apply to this story (grade 10.8)
+  - warnings: Flesch-Kincaid grade 10.8, above 8
+  - means: For children with certain soft tissue sarcomas, like rhabdomyosarcoma or Ewing sarcoma, in first complete remission with very high-risk features (under 20% survival with conventional therapy). One of several options; only one has to fit.
+  - story: Jess has osteosarcoma, a bone cancer in her thighbone, not a soft tissue sarcoma. So this rule is for a different kind of cancer.
+- NCT02508038 position 21: The story doesn't say. Ask the care team. (grade 6.8)
+  - means: The trial can include children whose cancer did not fully go away after first treatment (complete response, or CR). This is one of several options, and only one has to fit.
+  - story: Jess had chemo first, then surgery. The story doesn't say whether her tumor fully went away.
+  - ask: Did Jess's tumor show a complete response after her first chemo and surgery?
+- NCT02508038 position 22: May stand in the way (grade 4.3)
+  - means: The cancer has come back, has spread to the lungs or bones, and did not go away with surgery or chemo. This is one of several options; only one must fit.
+  - story: Jess's cancer was first found a couple of months ago. Scans showed no spread, and chemo now aims to kill any cells left.
+  - ask: Is this trial only for cancer that has come back?
+- NCT02508038 position 23: The story doesn't say. Ask the care team. (grade 4.3)
+  - means: A Karnofsky or Lansky score rates how well a person manages daily life. The trial wants a score of 60 or higher.
+  - story: The story gives no score for Jess. It says she is back at school part time, uses crutches less each week, and gets worn out after chemo.
+  - ask: What Karnofsky or Lansky score would Jess's team give her right now?
+- NCT02508038 position 24: The story doesn't say. Ask the care team. (grade 5.9)
+  - means: The trial asks for a life expectancy of at least 3 months (≥ 3 months), meaning the team expects the child to live that long.
+  - story: The story doesn't say how long Jess is expected to live. It describes her surgery, chemo and recovery, but not her outlook.
+  - ask: How does the trial team decide on this rule?
+- NCT02508038 position 25: May stand in the way (grade 7.6)
+  - means: Side effects from earlier chemo, immunotherapy or radiation must have fully cleared before the child starts the trial.
+  - story: Jess is back on chemo, and each round leaves her worn out. The story doesn't say she has fully recovered from her earlier treatment.
+  - ask: How does the trial team decide when side effects from earlier treatment have fully cleared?
+- NCT02508038 position 26: The story doesn't say. Ask the care team. (grade 4.5)
+  - means: A child can start the trial no earlier than 3 months after a stem cell transplant (HSCT).
+  - story: The story doesn't say whether Jess has had a stem cell transplant. It describes chemo and surgery only.
+  - ask: Has Jess ever had a stem cell transplant?
+- NCT02508038 position 27: The story doesn't say. Ask the care team. (grade 4.2)
+  - means: A kidney test (GFR) that measures how well the kidneys filter blood. The result must be 60 or higher, in ml/min/1.73m2.
+  - story: The story doesn't say what Jess's kidney test showed.
+  - ask: What was Jess's most recent kidney filtration (GFR) result?
+- NCT02508038 position 28: The story doesn't say. Ask the care team. (grade 6.0)
+  - means: A blood test for bilirubin, a substance the liver handles, must show less than 3 mg/dL. This is the trial's own unit.
+  - story: The story doesn't say what Jess's bilirubin level is, or whether her blood has been checked for it.
+  - ask: What was Jess's most recent total bilirubin level?
+- NCT02508038 position 29: The story doesn't say. Ask the care team. (grade 4.7)
+  - means: A liver blood test called ALT must be no higher than 5 times the upper limit of normal for the child's age.
+  - story: The story doesn't say what Jess's ALT liver test showed.
+  - ask: What was Jess's most recent ALT liver test result?
+- NCT02508038 position 30: The story doesn't say. Ask the care team. (grade 5.1)
+  - means: The heart must push out more than 40% of its blood each time it squeezes (ejection fraction), shown on a MUGA scan or echocardiogram.
+  - story: The story doesn't say what Jess's heart scan showed. It mentions no heart tests at all.
+  - ask: What did Jess's most recent heart scan show for ejection fraction?
+- NCT02508038 position 31: The story doesn't say. Ask the care team. (grade 5.6)
+  - means: The trial asks that the child is not short of breath while resting (dyspnea, trouble breathing).
+  - story: The story doesn't say whether Jess has trouble breathing, even when she is sitting or lying still.
+  - ask: Does Jess have shortness of breath while she is resting?
+- NCT02508038 position 32: The story doesn't say. Ask the care team. (grade 4.7)
+  - means: The trial asks that a child does not need extra oxygen to breathe. This is a rule the trial team checks.
+  - story: The story never mentions oxygen or Jess's breathing. It doesn't say whether she needs extra oxygen.
+  - ask: Does Jess need extra oxygen to breathe right now?
+- NCT02508038 position 33: The story doesn't say. Ask the care team. (grade 3.1)
+  - means: If a lung test called DLCO is done, it must show more than 50%. DLCO measures how well the lungs pass oxygen into the blood.
+  - story: The story doesn't say whether Jess had a lung test, or what it showed.
+  - ask: Has Jess had a lung test called DLCO, and what was the result?
+- NCT02508038 position 34: The story doesn't say. Ask the care team. (grade 8.8)
+  - warnings: Flesch-Kincaid grade 8.8, above 8
+  - means: The trial can't include a child with severe nerve damage in the hands or feet, signs of brain white-matter damage, or an active brain or spinal infection.
+  - story: The story doesn't say whether Jess has nerve damage, brain changes or an infection.
+  - ask: Does Jess have severe nerve damage, brain changes or an active brain or spinal infection now?
+- NCT02508038 position 35: The story doesn't say. Ask the care team. (grade 9.6)
+  - warnings: Flesch-Kincaid grade 9.6, above 8
+  - means: A child with a seizure disorder can be in the trial if seizures are well controlled on anti-seizure medicine.
+  - story: The story doesn't say whether Jess has a seizure disorder or takes medicine for seizures.
+  - ask: Does Jess have a seizure disorder that is controlled with anti-seizure medicine?
+- NCT02508038 position 36: The story doesn't say. Ask the care team. (grade 7.0)
+  - means: This applies to anyone who could become pregnant. That person needs a negative pregnancy test and must be willing to use effective birth control.
+  - story: The story doesn't mention a pregnancy test or birth control for Jess.
+  - ask: Would Jess need a pregnancy test and birth control under this trial's rule?
+- NCT02508038 position 37: The story doesn't say. Ask the care team. (grade 6.2)
+  - means: Someone must agree to take part in the trial after learning about it. For a child, a parent or legal guardian gives that agreement.
+  - story: The story doesn't say whether Jess's parents have agreed to a trial. It describes her treatment, but not whether she is in a trial.
+  - ask: Will Jess's parents be asked to give consent before she joins this trial?
+- NCT02508038 position 39: The story doesn't say. Ask the care team. (grade 4.1)
+  - means: Donors must be at least 18 years old and no older than 65.
+  - story: This rule is about a donor, not Jess. The story is about Jess, who is fifteen, and never mentions a donor.
+  - ask: Will Jess need a donor for this trial, and what age must that donor be?
+- NCT02508038 position 40: The story doesn't say. Ask the care team. (grade 6.3)
+  - means: The trial asks that a donor be in good general health, as judged by a medical provider. This rule is about a donor, not about Jess.
+  - story: Jess's story never mentions a donor, so it says nothing about a donor's health.
+  - ask: How does the trial team judge a donor's general health?
+- NCT02508038 position 43: The story doesn't say. Ask the care team. (grade 4.8)
+  - means: A donor must be free from signs or risk of infection from germs spread between people. The rule is about the donor, not Jess.
+  - story: The story mentions no donor or donor screening. So it doesn't say whether any donor is part of Jess's care.
+  - ask: How does the trial team check a donor for these infections?
+- NCT02508038 position 44: The story doesn't say. Ask the care team. (grade 6.7)
+  - means: This rule is about a donor, not Jess. The donor must be free of germs that could pass from animal cells or tissue into a person (xenotransplantation).
+  - story: The story doesn't mention a donor or any donor screening tests.
+  - ask: Does this donor rule apply to Jess, or only to the donor?
+- NCT02508038 position 45: The story doesn't say. Ask the care team. (grade 4.6)
+  - means: This rule is about a donor, not Jess. A donor's tests for certain germs that spread between people must be negative or nonreactive. The full rule lists more.
+  - story: The story doesn't mention a donor or donor cells or tissue.
+  - ask: Does this trial use donor cells or tissue for Jess?
+- NCT02508038 position 46: The story doesn't say. Ask the care team. (grade 4.3)
+  - means: This rule is about a donor, not Jess. The donor must share half of the tissue type (HLA), shown by HLA typing.
+  - story: The story doesn't mention a donor for Jess, so it doesn't say whether one is part of her care.
+  - ask: Does Jess's treatment plan include a donor?
+- NCT02508038 position 49: The story doesn't say. Ask the care team. (grade 7.0)
+  - means: This rule is about a donor, not Jess. It asks for a blood test for hepatitis B, a virus that affects the liver.
+  - story: The story doesn't say whether Jess will have a donor, or whether any donor was tested for hepatitis B.
+  - ask: What hepatitis B test does this trial require of donors?
+- NCT02508038 position 50: The story doesn't say. Ask the care team. (grade 6.1)
+  - means: A donor must test negative for hepatitis B core antibody (Anti-HBc), a blood test. This rule is about the donor, not the child.
+  - story: The story doesn't mention a donor or any hepatitis B test. It doesn't say what Jess's blood tests showed.
+  - ask: How close to treatment must the donor's Anti-HBc test be done?
+- NCT02508038 position 51: The story doesn't say. Ask the care team. (grade 9.2)
+  - warnings: Flesch-Kincaid grade 9.2, above 8
+  - means: A donor's blood test for hepatitis C antibodies (Anti-HCV) must be negative. The rule is about the donor, not Jess.
+  - story: The story doesn't mention a donor or any hepatitis C test.
+  - ask: Does this trial require a donor's hepatitis C antibody test before treatment?
+- NCT02508038 position 52: The story doesn't say. Ask the care team. (grade 7.0)
+  - means: This rule is about a donor, not Jess. The donor must test negative for HIV-1 and HIV-2 antibodies, which are proteins the body makes against HIV.
+  - story: The story doesn't mention a donor or any HIV test, for Jess or anyone else.
+  - ask: When does the trial test a donor for HIV antibodies?
+- NCT02508038 position 53: The story doesn't say. Ask the care team. (grade 6.5)
+  - means: A donor must show no HTLV I/II antibodies, which are signs the body has met two viruses that can spread between people.
+  - story: The story doesn't mention a donor or any blood test for these viruses. It is about Jess's own care.
+  - ask: What does the HTLV I/II antibody test involve for a donor in this trial?
+- NCT02508038 position 54: The story doesn't say. Ask the care team. (grade 6.5)
+  - means: A donor must test negative on an RPR blood test for syphilis. This rule is about the donor, not about Jess.
+  - story: The story is about Jess, not a donor, and it doesn't mention any syphilis test.
+  - ask: Does this trial require donors to test negative on an RPR test for syphilis?
+- NCT02508038 position 55: The story doesn't say. Ask the care team. (grade 4.4)
+  - means: This is about a donor, not the child. The donor must test negative for CMV, a common virus. The trial calls this test "Capture CMV".
+  - story: The story never mentions a donor, so it doesn't say what any donor's CMV test showed for Jess.
+  - ask: What does the trial's CMV test ask of a donor?
+- NCT02508038 position 56: The story doesn't say. Ask the care team. (grade 6.8)
+  - means: A donor must test negative for hepatitis B, hepatitis C and HIV, using PCR blood tests (tests that look for the virus's genetic material). This rule is about the donor.
+  - story: This rule is about a donor, not Jess. The story doesn't mention a donor or any of these virus tests.
+  - ask: Does this donor rule apply to Jess, or only to a donor?
+- NCT02508038 position 57: The story doesn't say. Ask the care team. (grade 7.6)
+  - means: This is about the donor, not Jess. The donor must test negative on a nucleic acid test (NAT) for West Nile virus, which looks for the virus's genetic material.
+  - story: The story describes Jess's cancer and treatment, but it doesn't mention a donor or any West Nile virus test.
+  - ask: When must a donor's West Nile virus test be done before a donation?
+- NCT02508038 position 58: The story doesn't say. Ask the care team. (grade 4.6)
+  - means: A donor must test negative for Chagas disease (T. cruzi) on the trial's EIA test. This is about donor testing.
+  - story: This rule is about a donor, not Jess. The story doesn't say whether Jess will have a donor or what any donor was tested for.
+  - ask: Would Jess need a donor for this trial?
+- NCT02508038 position 60: The story doesn't say. Ask the care team. (grade 4.9)
+  - means: The trial can't include a child who is pregnant or breast-feeding. This is one of the trial's exclusion rules.
+  - story: The story doesn't say whether Jess is pregnant or breast-feeding. It gives her age, fifteen, and her treatment, but nothing on this point.
+  - ask: Is Jess pregnant or breast-feeding?
+- NCT02508038 position 61: The story doesn't say. Ask the care team. (grade 6.8)
+  - means: This trial can't include children who have HIV infection, a virus that weakens the body's defenses against germs.
+  - story: The story doesn't say whether Jess has HIV. It also doesn't mention any other infection that weakens her immune system.
+  - ask: Has Jess had an HIV test as part of her care?
+- NCT02508038 position 62: The story doesn't say. Ask the care team. (grade 6.5)
+  - means: The trial can't include children who have heart failure, or an irregular heart rhythm that is not controlled.
+  - story: The story doesn't say anything about Jess's heart, how well it pumps, or its rhythm.
+  - ask: Does Jess have heart failure or an uncontrolled heart rhythm problem?
+- NCT02508038 position 63: The story doesn't say. Ask the care team. (grade 7.6)
+  - means: The trial can't include a child with a serious infection that is still active and not under control.
+  - story: The story doesn't say whether Jess has an infection now. It doesn't mention fever or infection treatment.
+  - ask: Does Jess have a serious infection right now that isn't under control?
+- NCT02508038 position 64: The story doesn't say. Ask the care team. (grade 7.4)
+  - means: The trial can't include children who have had an organ from another person transplanted into them (an allograft). This is a rule about past transplants.
+  - story: The story doesn't say whether Jess has ever had an organ transplant from another person. It only describes her bone cancer and its treatment.
+  - ask: Has Jess ever had an organ transplant from another person?
+- NCT02508038 position 65: The story doesn't say. Ask the care team. (grade 9.4)
+  - warnings: Flesch-Kincaid grade 9.4, above 8
+  - means: The trial can't include a child with a serious illness unrelated to cancer or its treatment that is expected to greatly raise the risk of a stem cell transplant (HSCT).
+  - story: The story doesn't say whether Jess has any illness apart from her bone cancer.
+  - ask: Does Jess have any other serious illness that could raise the risk of a stem cell transplant?
+- NCT02508038 position 66: The story doesn't say. Ask the care team. (grade 7.4)
+  - means: The trial can't include a child whose condition, in the study doctor's view, could get in the way of following the study.
+  - story: Jess is back at school part time and gets worn out after chemo. The story doesn't say whether this affects her ability to follow the study.
+  - ask: Would the study doctor see Jess's tiredness after chemo as getting in the way?
+- NCT02508038 position 67: The story doesn't say. Ask the care team. (grade 10.2)
+  - warnings: Flesch-Kincaid grade 10.2, above 8
+  - means: The trial can't include a child in another clinical study from screening (the checks before the trial starts) through Day 100, unless the study doctor judges that it wouldn't interfere with this trial's results.
+  - story: The story doesn't say whether Jess is in any other clinical study.
+  - ask: Is Jess in any other clinical study right now?
+- NCT02508038 position 69: The story doesn't say. Ask the care team. (grade 4.8)
+  - means: This rule is about donors, not the child. It keeps out female donors who are breastfeeding (lactating).
+  - story: The story doesn't mention a donor, or whether one is part of Jess's care or her trial.
+  - ask: Will Jess have a donor in this trial?
+- NCT02508038 position 70: The story doesn't say. Ask the care team. (grade 5.1)
+  - means: The trial can't include a female donor who is pregnant. This rule is about donors, not the child.
+  - story: The story is about Jess and never mentions a donor. It doesn't say whether any donor is pregnant.
+  - ask: How does the trial team check whether a donor is pregnant?
+- NCT04065399 position 2: The story doesn't say. Ask the care team. (grade 6.2)
+  - means: The child must have active acute leukemia: at least 5% blasts in the bone marrow, or blasts back in the blood, as NCCN guidelines define it.
+  - story: Nora has ALL, found three weeks ago, and her bone marrow was sampled. The story doesn't say what it showed.
+  - ask: What share of Nora's bone marrow cells were blasts in her diagnosis sample?
+- NCT04065399 position 4: The story doesn't say. Ask the care team. (grade 10.4)
+  - warnings: Flesch-Kincaid grade 10.4, above 8
+  - means: Participants in this group must not take strong CYP3A4 inhibitor or inducer drugs (drugs that change how fast the body breaks down other medicines), or fluconazole, an antifungal. One of several options; only one has to fit.
+  - story: The story doesn't name Nora's medicines, so it doesn't say whether she takes any of these.
+  - ask: Is Nora taking any strong CYP3A4 inhibitor or inducer drugs, or fluconazole?
+- NCT04065399 position 5: The story doesn't say. Ask the care team. (grade 13.2)
+  - warnings: Flesch-Kincaid grade 13.2, above 8
+  - means: Group B is for children taking one of four antifungal medicines to prevent fungal infections: itraconazole, ketoconazole, posaconazole or voriconazole. It is one of several options; only one has to fit.
+  - story: The story doesn't say whether Nora takes any antifungal medicine.
+  - ask: Is Nora taking any of these antifungal medicines to prevent fungal infections?
+- NCT04065399 position 6: The story doesn't say. Ask the care team. (grade 8.9)
+  - warnings: Flesch-Kincaid grade 8.9, above 8
+  - means: This is one of several groups in the trial, and only one has to fit. Children in this group get revumenib together with cobicistat, both medicines.
+  - story: The story names chemo as Nora's treatment now. It doesn't mention revumenib or cobicistat, so we can't tell whether she gets either.
+  - ask: Would Nora's treatment plan include revumenib together with cobicistat?
+- NCT04065399 position 7: The story doesn't say. Ask the care team. (grade 11.8)
+  - warnings: Flesch-Kincaid grade 11.8, above 8
+  - means: This group is for children taking fluconazole, an antifungal medicine the trial calls a moderate CYP3A4 inhibitor. One of several options.
+  - story: The story doesn't say whether Nora takes fluconazole or any other antifungal medicine.
+  - ask: Is Nora taking fluconazole now?
+- NCT04065399 position 8: The story doesn't say. Ask the care team. (grade 8.5)
+  - warnings: Flesch-Kincaid grade 8.5, above 8
+  - means: Children in this group take no weak, moderate or strong CYP3A4 inhibitors or inducers, medicines that change how the body breaks down other drugs. This is one of several options, and only one has to fit.
+  - story: The story doesn't say whether Nora takes any other medicines that do this. Medicines can change during treatment, so this may shift over time.
+  - ask: Is Nora taking any medicine that is a CYP3A4 inhibitor or inducer?
+- NCT04065399 position 9: The story doesn't say. Ask the care team. (grade 13.0)
+  - warnings: Flesch-Kincaid grade 13.0, above 8
+  - means: Group F is for children taking isavuconazole, an antifungal medicine given to prevent fungal infections. It is one of several groups; only one has to fit.
+  - story: The story doesn't say whether Nora takes any antifungal medicine to prevent infection.
+  - ask: Is Nora taking isavuconazole or another antifungal medicine to prevent fungal infections?
+- NCT04065399 position 10: May stand in the way (grade 6.4)
+  - means: A child whose acute leukemia has come back or stopped responding to treatment. One of several options; only one has to fit.
+  - story: Nora's leukemia was just found, and she is in her first treatment phase. Her story doesn't say it has come back or stopped responding.
+  - ask: Is this trial only for leukemia that has come back or stopped responding to treatment?
+- NCT04065399 position 11: May stand in the way (grade 6.0)
+  - means: This group is for ALL that has come back (relapsed) or not responded to treatment, with a KMT2A gene change (rearrangement). This is one of several options; only one has to fit.
+  - story: Nora's leukemia was just found, and she is in her first treatment phase. The story doesn't say it has come back or stopped responding.
+  - ask: Is this group only for leukemia that has come back or stopped responding?
+- NCT04065399 position 12: May stand in the way (grade 5.6)
+  - means: Acute myeloid leukemia (AML) that has come back or stopped responding, with a KMT2A gene change (a term the trial uses). One of several options; only one has to fit.
+  - story: Nora has ALL, not AML, and her leukemia was just found. She is in induction, her first treatment phase.
+  - ask: Is this cohort only for AML that has come back or stopped responding?
+- NCT04065399 position 13: May stand in the way (grade 3.9)
+  - means: This group is for AML (a blood cancer) that has come back or not responded to treatment, with an NPM1 gene change. It is one of several options; only one has to fit.
+  - story: Nora has B-cell ALL, not AML, and she is in her first treatment. The story doesn't mention NPM1.
+  - ask: Is this group only for AML, and not for ALL?
+- NCT04065399 position 14: May stand in the way (grade 5.6)
+  - means: For acute leukemia that has come back or stopped responding, with a gene change such as KMT2A, NPM1 or NUP98. One of several options; only one must fit.
+  - story: Nora's leukemia was just found and she is in her first treatment phase. The story doesn't say if she has one of these gene changes.
+  - ask: Is this group only for leukemia that has come back or stopped responding?
+- NCT04065399 position 15: The story doesn't say. Ask the care team. (grade 3.5)
+  - means: The child's white blood cell count must be under 25,000 per microliter when she starts the trial. Lowering it first with treatment is allowed.
+  - story: The story doesn't say Nora's white blood cell count. It says her counts will be watched after this first month.
+  - ask: What is Nora's white blood cell count right now?
+- NCT04065399 position 16: Doesn't seem to stand in the way (grade 5.5)
+  - means: The trial is for boys and girls at least 30 days old. Some drug combinations also need a weight of 35 kilograms (kg) or more, and one group needs people 18 years or older weighing 40 kg or more.
+  - story: Nora is four years old, so she is well past 30 days old.
+- NCT04065399 position 17: The story doesn't say. Ask the care team. (grade 4.6)
+  - means: A rating of how active a child is and how well she cares for herself. The trial asks for an ECOG score of 0-2, or a Karnofsky or Lansky score of 50 or higher.
+  - story: Nora is tired, eating less, and home from preschool. The story doesn't give her score.
+  - ask: What performance status score did the team give Nora?
+- NCT04065399 position 18: The story doesn't say. Ask the care team. (grade 5.2)
+  - means: Side effects from earlier treatment must be grade 1 or less (mild) before starting. Grade 2 nerve damage and hair loss are exceptions. Phase 1 and Phase 2 Cohorts 2A-2C only.
+  - story: The story doesn't say whether Nora's treatment side effects have settled.
+  - ask: Have Nora's treatment side effects settled to grade 1 or less?
+- NCT04065399 position 19: The story doesn't say. Ask the care team. (grade 8.7)
+  - warnings: Flesch-Kincaid grade 8.7, above 8
+  - means: It asks for at least 60 days since whole-body radiation (TBI), brain and spine radiation, or 50% or more of the pelvis. For small palliative radiation (to ease symptoms), at least 14 days.
+  - story: The story doesn't mention any radiation for Nora, so it doesn't say whether she has had any.
+  - ask: Has Nora had any radiation therapy, and if so, when?
+- NCT04065399 position 20: Doesn't seem to apply to this story (grade 6.5)
+  - means: This is for children who have had a stem cell transplant or a donor lymphocyte infusion (immune cells from a donor). It needs 60 days after the transplant and 4 weeks after the infusion.
+  - story: Nora is in her first treatment phase, induction. The story doesn't mention a transplant or donor cells.
+- NCT04065399 position 21: Doesn't seem to apply to this story (grade 8.6)
+  - warnings: Flesch-Kincaid grade 8.6, above 8
+  - means: This rule is about immunotherapy a child had before the trial, such as tumor vaccines. It asks for 42 days since that, or 21 days since CAR-T or similar cell therapy.
+  - story: Nora's story describes only chemo, given during induction, the first phase. It mentions no earlier immunotherapy.
+- NCT04065399 position 22: May stand in the way (grade 7.1)
+  - means: A child must have finished leukemia treatment at least 14 days ago, or 5 half-lives, whichever is shorter. Half-lives is a term the trial uses.
+  - story: Nora is in the first phase of treatment, induction, so her leukemia treatment is still underway. The story doesn't say when it will end.
+  - ask: When does the trial start counting the 14 days after leukemia treatment ends?
+- NCT04065399 position 23: The story doesn't say. Ask the care team. (grade 6.8)
+  - means: The trial asks for the last short-acting growth factor dose at least 7 days before starting, and 14 days for a long-acting one. Growth factors are medicines that boost blood cell counts.
+  - story: The story doesn't say whether Nora has had any growth factor medicine, or when her last dose was.
+  - ask: Has Nora had any growth factor medicine, and when was her last dose?
+- NCT04065399 position 24: The story doesn't say. Ask the care team. (grade 7.4)
+  - means: A child who has finished certain biologic cancer drugs must wait at least 90 days, or 5 half-lives (a trial term), whichever is shorter.
+  - story: The story doesn't say whether Nora has had a biologic cancer drug, or when. She is now in her first treatment phase.
+  - ask: Has Nora had any biologic cancer drug, and when did she finish it?
+- NCT04065399 position 25: The story doesn't say. Ask the care team. (grade 8.8)
+  - FAILED: never word "match"
+  - warnings: Flesch-Kincaid grade 8.8, above 8
+  - means: The trial asks that a child has had no steroid medicine (glucocorticoid) for at least 7 days. Doses matching the body's normal levels, or steroids meant to lower cancer cells (cytoreductive), are exceptions.
+  - story: The story doesn't say whether Nora has had steroid medicine, or when.
+  - ask: Has Nora had any steroid medicine in the past 7 days?
+- NCT04065399 position 27: The story doesn't say. Ask the care team. (grade 6.0)
+  - warnings: 81 words, more than 80
+  - means: The trial asks that 14 days pass since any other trial drug or approved leukemia treatment. The full rule lists exceptions not shown here. It applies only to Phase 2 Cohort 2D. This is one of several options, and only one has to fit.
+  - story: Nora is in induction, the first treatment phase, which includes chemo put into her spinal fluid. The story doesn't say when her treatment started or which drugs she has had.
+  - ask: When did Nora's first leukemia treatment start?
+- NCT04065399 position 31: The story doesn't say. Ask the care team. (grade 5.1)
+  - means: Her organs must be working well enough for the trial.
+  - story: The story doesn't say how Nora's organs are working. It mentions blood counts, but not tests of her organs.
+  - ask: What tests show whether Nora's organs are working well enough for this trial?
+- NCT04065399 position 32: Doesn't seem to apply to this story (grade 5.8)
+  - means: People who could become pregnant must agree to use a highly effective birth control method. This runs from the start of the trial through 120 days after the last study drug dose.
+  - story: Nora is four. The rule is about people who could become pregnant, and the story does not suggest that applies to her.
+- NCT04065399 position 35: Doesn't seem to stand in the way (grade 8.1)
+  - warnings: Flesch-Kincaid grade 8.1, above 8
+  - means: A child with active acute promyelocytic leukemia (APL), a kind of blood cancer, can't be in this trial.
+  - story: Nora has B-cell ALL, a different kind of leukemia, and is standard risk. The story doesn't mention APL.
+- NCT04065399 position 36: Doesn't seem to stand in the way (grade 9.2)
+  - warnings: Flesch-Kincaid grade 9.2, above 8
+  - means: This applies only to Phase 2 Cohorts 2A-2C. It covers leukemia that has come back only outside the bone marrow (extramedullary relapse), so a child with that cannot be in those cohorts.
+  - story: Nora's leukemia was found three weeks ago, and she is in her first treatment, induction. The story describes no earlier remission and no return of the leukemia.
+- NCT04065399 position 37: The story doesn't say. Ask the care team. (grade 5.8)
+  - means: The trial can't include a child with active leukemia in the brain or spinal cord. Doctors check by looking at spinal fluid cells (blasts) or on scans.
+  - story: Nora had spinal taps to check her spinal fluid, and the story doesn't say what they showed.
+  - ask: What did Nora's spinal fluid test show?
+- NCT04065399 position 38: The story doesn't say. Ask the care team. (grade 5.3)
+  - means: The trial can't include a child with HIV that shows on a viral load test within the past 6 months. A child with known HIV antibodies must have that test before starting the trial.
+  - story: The story doesn't say whether Nora has had an HIV test or what it showed.
+  - ask: Has Nora had an HIV viral load test, and what did it show?
+- NCT04065399 position 39: The story doesn't say. Ask the care team. (grade 8.2)
+  - warnings: Flesch-Kincaid grade 8.2, above 8
+  - means: The trial can't include children who have hepatitis B or hepatitis C. These are two liver infections caused by viruses.
+  - story: The story doesn't say whether Nora has hepatitis B or C.
+  - ask: Has Nora had a test for hepatitis B or hepatitis C?
+- NCT04065399 position 40: Doesn't seem to apply to this story (grade 5.2)
+  - means: The trial can't include women who are pregnant or breastfeeding a baby. The rule is about women, not young girls.
+  - story: Nora is four years old, so this rule is for grown women and doesn't seem to apply to her.
+- NCT04065399 position 42: The story doesn't say. Ask the care team. (grade 7.6)
+  - means: The trial can't include a child who had a heart attack, serious heart failure, a stroke or a mini-stroke in the 6 months before starting.
+  - story: The story doesn't say whether Nora has had any heart problems or a stroke in the past six months.
+  - ask: Has Nora had any heart problems or a stroke in the last six months?
+- NCT04065399 position 43: The story doesn't say. Ask the care team. (grade 5.3)
+  - means: The trial can't include children whose heart tracing (ECG) shows a QTc, a heart rhythm measure, above 450 milliseconds.
+  - story: The story doesn't say what Nora's heart tracing showed. It doesn't mention her QTc at all.
+  - ask: What was Nora's most recent QTc on her heart tracing?
+- NCT04065399 position 45: The story doesn't say. Ask the care team. (grade 9.8)
+  - warnings: Flesch-Kincaid grade 9.8, above 8
+  - means: The trial can't include children with an upper digestive problem that could affect taking pills, such as gastric bypass or gastroparesis.
+  - story: Nora isn't eating much now. The story doesn't say whether she has any upper digestive problem.
+  - ask: Does Nora have any upper digestive problem, such as gastroparesis?
+- NCT04065399 position 46: The story doesn't say. Ask the care team. (grade 7.2)
+  - means: The trial can't include children with cirrhosis (scarring of the liver) that has a Child-Pugh score of B or C. Child-Pugh is a term the trial uses.
+  - story: The story doesn't mention Nora's liver or any liver tests, so it doesn't say whether she has cirrhosis.
+  - ask: What is Nora's Child-Pugh score, if she has liver scarring?
+- NCT04065399 position 47: The story doesn't say. Ask the care team. (grade 7.0)
+  - means: Children who have had a transplant can't have signs of graft-versus-host disease (donor cells attacking the body) in the 4 weeks before starting the trial.
+  - story: The story doesn't mention a transplant. It describes Nora's first phase of chemo, called induction.
+  - ask: Is a transplant part of Nora's treatment plan?
+- NCT04065399 position 48: The story doesn't say. Ask the care team. (grade 7.2)
+  - means: The trial can't include a child who had another cancer in the past 2 years. Some skin cancers and some slow-growing lymphomas are exceptions.
+  - story: The story names Nora's leukemia (ALL) and no other cancer. It doesn't say whether she has had any other cancer.
+  - ask: Has Nora had any other cancer in the past two years, apart from the leukemia?
+- NCT04065399 position 49: The story doesn't say. Ask the care team. (grade 7.7)
+  - means: The trial can't include children who need medicines that can affect the heart's rhythm (QT interval). Standard supportive drugs, like ondansetron, are an exception. The full rule lists more.
+  - story: Nora's story mentions induction and chemo put into her spinal fluid, but doesn't list her other medicines.
+  - ask: Does Nora take any medicine that can affect the heart's rhythm?
+- NCT05400603 position 2: Doesn't seem to stand in the way (grade 2.4)
+  - means: A child must be at least 12 months old when starting the trial.
+  - story: Jess is fifteen years old, so she meets this age rule.
+- NCT05400603 position 3: Doesn't seem to stand in the way (grade 12.0)
+  - warnings: Flesch-Kincaid grade 12.0, above 8
+  - means: The trial asks for the cancer to be confirmed under a microscope (histological confirmation) at first diagnosis. Osteosarcoma is one of the accepted types.
+  - story: Jess's biopsy at her first diagnosis showed osteosarcoma, a bone cancer in her thighbone.
+- NCT05400603 position 5: Doesn't seem to apply to this story (grade 8.0)
+  - warnings: Flesch-Kincaid grade 8.0, above 8
+  - means: The rule is for children with high-risk neuroblastoma, a cancer of nerve tissue, whose cancer has not responded to treatment, has come back, or keeps growing. Only one of several options has to fit. The full rule lists more.
+  - story: Jess has osteosarcoma, a bone cancer in her thighbone, not neuroblastoma. The story never mentions neuroblastoma.
+- NCT05400603 position 6: Doesn't seem to apply to this story (grade 7.4)
+  - means: This is one of several options, and only one has to fit. It is for neuroblastoma, a nerve cancer, that has come back (relapse) after the first strong chemo course.
+  - story: Jess has osteosarcoma, a bone cancer in her thighbone, not neuroblastoma. This option is for a nerve cancer, so it doesn't fit her story.
+- NCT05400603 position 7: Doesn't seem to apply to this story (grade 9.0)
+  - warnings: Flesch-Kincaid grade 9.0, above 8
+  - means: The trial is for a child whose neuroblastoma (a cancer that starts in nerve cells) is getting worse for the first time during strong, multi-drug first treatment.
+  - story: Jess has osteosarcoma, a bone cancer in her thighbone, so this rule is about a different cancer. This is one of several options, and only one has to fit.
+- NCT05400603 position 8: Doesn't seem to apply to this story (grade 8.4)
+  - warnings: Flesch-Kincaid grade 8.4, above 8
+  - means: This rule is for children with neuroblastoma, a cancer of nerve cells, that has not fully responded to at least 4 rounds of strong chemotherapy. It is one of several options, and only one has to fit.
+  - story: Jess has osteosarcoma, a bone cancer in her thighbone, not neuroblastoma. So this rule is written for a different cancer.
+- NCT05400603 position 10: May stand in the way (grade 7.4)
+  - means: The trial is for osteosarcoma that has come back, or that did not respond to standard treatment. It is one of several options, and only one has to fit.
+  - story: Jess's cancer was found only a couple of months ago. Her treatment so far is the standard kind: chemo, surgery, then chemo again.
+  - ask: Is this trial only for osteosarcoma that has come back or stopped responding to treatment?
+- NCT05400603 position 12: The story doesn't say. Ask the care team. (grade 7.4)
+  - means: The cancer must be measurable or checkable on scans, scored by a set method (RECIST v1.1 for osteosarcoma).
+  - story: Jess had chemo, then surgery six weeks ago, and is back on chemo. The story doesn't say whether her cancer shows on scans.
+  - ask: Can Jess's cancer be measured on scans under this trial's RECIST rule?
+- NCT05400603 position 13: The story doesn't say. Ask the care team. (grade 3.3)
+  - warnings: a number that is in none of its sources: 15
+  - means: Jess is 15, so the Lansky score applies, which is for ages 16 and under. It must be at least 50.
+  - story: The story doesn't give Jess's Lansky score. It says she is back at school part time, uses her crutches less each week, and is worn out for days after chemo.
+  - ask: What is Jess's current Lansky score?
+- NCT05400603 position 15: The story doesn't say. Ask the care team. (grade 8.2)
+  - warnings: Flesch-Kincaid grade 8.2, above 8
+  - means: Before the trial starts, a child must have fully recovered from short-term side effects of earlier chemo, immunotherapy or radiation.
+  - story: Jess is back on chemo, and the days after a round leave her worn out. The story doesn't say if she has recovered from earlier treatment.
+  - ask: Has Jess fully recovered from the side effects of her earlier treatment?
+- NCT05400603 position 16: Doesn't seem to apply to this story (grade 9.3)
+  - warnings: Flesch-Kincaid grade 9.3, above 8
+  - means: A child who has had the drug dinutuximab before can still be in the trial, whether or not it worked.
+  - story: Jess's named drugs are methotrexate, doxorubicin and cisplatin, not dinutuximab. This rule is about children who have had dinutuximab, so it doesn't seem to apply to Jess.
+- NCT05400603 position 17: Doesn't seem to apply to this story (grade 7.0)
+  - means: A child who has already had temozolomide, a chemo drug, can still be in the trial. The rule allows this; it does not ask for it.
+  - story: Jess's named chemo drugs are methotrexate, doxorubicin and cisplatin. Temozolomide is not on that list, so this rule doesn't seem to apply to her.
+- NCT05400603 position 18: Doesn't seem to apply to this story (grade 9.7)
+  - warnings: Flesch-Kincaid grade 9.7, above 8
+  - means: A child who has already had zoledronate, a drug, can still be in this trial. It is about earlier treatment, not a requirement.
+  - story: The story names methotrexate, doxorubicin and cisplatin for Jess, and never mentions zoledronate.
+- NCT05400603 position 19: Doesn't seem to apply to this story (grade 14.2)
+  - warnings: Flesch-Kincaid grade 14.2, above 8
+  - means: A child who has already had dinutuximab, temozolomide and irinotecan (a mix of chemotherapy and immune treatment) can still be in the trial.
+  - story: Jess's chemo drugs are methotrexate, doxorubicin and cisplatin, not these three, so this rule is about a different treatment.
+- NCT05400603 position 20: The story doesn't say. Ask the care team. (grade 7.1)
+  - means: The trial can't include children who have had T cell therapy before. T cell therapy is a treatment that uses the body's immune cells.
+  - story: The story lists Jess's chemo drugs: methotrexate, doxorubicin and cisplatin. It doesn't say whether Jess has had T cell therapy.
+  - ask: Has Jess ever had T cell therapy?
+- NCT05400603 position 22: The story doesn't say. Ask the care team. (grade 9.3)
+  - warnings: Flesch-Kincaid grade 9.3, above 8
+  - means: Blood counts must be at least 750 neutrophils per microliter (white cells that protect against germs) and 75,000 platelets per microliter (clotting cells), with no transfusions.
+  - story: The story doesn't give Jess's neutrophil or platelet counts, or say whether she has needed transfusions.
+  - ask: Are Jess's current neutrophil and platelet counts high enough for this rule?
+- NCT05400603 position 23: The story doesn't say. Ask the care team. (grade 5.0)
+  - means: Jess's kidneys must work well enough. A kidney blood test (creatinine) must be at or below 1.5 times the upper limit of normal for her age (ULN).
+  - story: The story doesn't say what Jess's kidney tests showed. It describes scans and chemo, but no kidney blood test.
+  - ask: What did Jess's most recent kidney blood test (creatinine) show?
+- NCT05400603 position 24: The story doesn't say. Ask the care team. (grade 5.6)
+  - means: Jess's liver blood tests must fall within limits. Total bilirubin (a substance the liver clears) must be no higher than 1.5 x ULN (upper limit of normal) for age. ALT (a liver enzyme) must be no higher than 135 U/L.
+  - story: The story doesn't say what Jess's liver blood tests showed.
+  - ask: What were Jess's most recent bilirubin and ALT results?
+- NCT05400603 position 25: The story doesn't say. Ask the care team. (grade 7.5)
+  - means: The heart must pump well on a test: ejection fraction (blood pushed out per squeeze) at least 55%, by echo or MUGA scan, or fractional shortening at least 27% by echo.
+  - story: The story doesn't say whether Jess has had a heart test, such as an echo or MUGA scan.
+  - ask: Has Jess had an echo or MUGA scan, and what did it show?
+- NCT05400603 position 26: The story doesn't say. Ask the care team. (grade 3.2)
+  - means: Her lungs must work normally. She must have no shortness of breath at rest and no trouble with exercise.
+  - story: Jess feels worn out for days after chemo. The story doesn't say how her breathing is, or what her lung tests showed.
+  - ask: What did Jess's most recent lung function test show?
+- NCT05400603 position 28: The story doesn't say. Ask the care team. (grade 7.0)
+  - means: The trial can't include children who have already had T cell therapy, a treatment built on the body's immune cells.
+  - story: The story doesn't say whether Jess has ever had T cell therapy. It describes her X-rays, scans, chemo and surgery, but no T cell treatment.
+  - ask: Has Jess ever had T cell therapy?
+- NCT05400603 position 29: The story doesn't say. Ask the care team. (grade 9.8)
+  - warnings: Flesch-Kincaid grade 9.8, above 8
+  - means: The trial can't include anyone who is pregnant, breast feeding, or unwilling to use effective contraception (birth control) during the study.
+  - story: The story doesn't say whether Jess is pregnant or breastfeeding, or whether she uses birth control.
+  - ask: Does the trial team test for pregnancy, and what birth control do they require?
+- NCT05400603 position 30: The story doesn't say. Ask the care team. (grade 5.6)
+  - means: The trial can't include a child whom the study doctor thinks may not keep up with its safety checks.
+  - story: Jess is back at school part time and uses her crutches less each week. The story doesn't say whether she can keep up with the study's safety checks.
+  - ask: Does the trial team think Jess can keep up with the study's safety checks?
+- NCT05400603 position 31: The story doesn't say. Ask the care team. (grade 4.1)
+  - means: The trial can't include children with active cancer in the brain or spinal cord (central nervous system). Children with past nervous system cancer need a brain scan at sign-up. The full rule lists more.
+  - story: Jess's scans showed no sign her cancer had spread. The story doesn't say whether she has had brain or spinal scans.
+  - ask: Did Jess have brain or spinal cord scans, and what did they show?
+- NCT05400603 position 32: The story doesn't say. Ask the care team. (grade 6.7)
+  - means: The trial can't include children who have had a donor stem cell transplant (allogeneic) before.
+  - story: The story doesn't mention a stem cell transplant for Jess, so it doesn't say whether she has had one.
+  - ask: Has Jess ever had a donor stem cell transplant?
+- NCT05400603 position 33: The story doesn't say. Ask the care team. (grade 8.8)
+  - warnings: Flesch-Kincaid grade 8.8, above 8
+  - means: The trial can't include patients who are on hemodialysis, a treatment that filters the blood when the kidneys don't work well.
+  - story: The story doesn't say whether Jess is on hemodialysis or how her kidneys are working.
+  - ask: Is Jess on hemodialysis now, or is it planned for her?
+- NCT05400603 position 34: The story doesn't say. Ask the care team. (grade 6.3)
+  - means: The trial can't include children with an infection that is active or not under control. The full rule lists more.
+  - story: The story doesn't say whether Jess has an infection now, or a fever during her chemo.
+  - ask: Does Jess have any active or uncontrolled infection right now?
+- NCT05400603 position 35: The story doesn't say. Ask the care team. (grade 9.3)
+  - warnings: Flesch-Kincaid grade 9.3, above 8
+  - means: The trial can't include children who already know they have HIV, hepatitis B or hepatitis C. Testing for them isn't needed without signs or suspicion.
+  - story: The story doesn't mention HIV, hepatitis B or hepatitis C for Jess.
+  - ask: Does Jess have any known history of HIV, hepatitis B or hepatitis C?
+- NCT05400603 position 36: The story doesn't say. Ask the care team. (grade 6.5)
+  - means: The trial can't include children with a serious problem in a major organ system that would make the treatment too hard to handle.
+  - story: Jess feels worn out for days after chemo. The story doesn't say how her organs are working.
+  - ask: Do Jess's recent tests show her major organs are working well enough for this treatment?
+- NCT05400603 position 37: The story doesn't say. Ask the care team. (grade 9.6)
+  - warnings: Flesch-Kincaid grade 9.6, above 8
+  - means: The trial can't include children who had to stop dinutuximab for good because of side effects (toxicity).
+  - story: Jess's story names methotrexate, doxorubicin and cisplatin. It doesn't say whether she has had dinutuximab.
+  - ask: Has Jess ever had dinutuximab, and was it stopped for side effects?
+- NCT05400603 position 38: The story doesn't say. Ask the care team. (grade 6.8)
+  - means: The trial can't include children whose heart rhythm problems (arrhythmias) are serious and not under control.
+  - story: The story doesn't say whether Jess has any heart rhythm problems, or what her heart tests showed.
+  - ask: What did Jess's most recent heart tests show about her heart rhythm?
+- NCT05400603 position 39: The story doesn't say. Ask the care team. (grade 8.4)
+  - warnings: Flesch-Kincaid grade 8.4, above 8
+  - means: The trial can't include children who have had myocarditis (swelling of the heart muscle) in the past.
+  - story: The story doesn't say whether Jess has ever had myocarditis or any other heart problem.
+  - ask: Has Jess ever had myocarditis, or swelling of the heart muscle?
+- NCT05400603 position 40: The story doesn't say. Ask the care team. (grade 6.9)
+  - means: The trial can't include a child who got any live vaccine (one made with weakened germs) in the 30 days before starting the trial.
+  - story: The story doesn't say whether Jess has had any vaccines in the last 30 days.
+  - ask: Has Jess had any live vaccines in the 30 days before she starts the trial?
+- NCT07242963 position 3: Doesn't seem to stand in the way (grade 2.5)
+  - means: A child must be at least 3 and at most 50 years of age when the cancer is first diagnosed. The rule is about the child's age.
+  - story: Sam is nine, which is inside that age range.
+- NCT07242963 position 4: The story doesn't say. Ask the care team. (grade 6.7)
+  - means: The trial asks for SHH medulloblastoma, a type shown by the tumor's cells under a microscope (histologic) or by its genes (molecular). This is checked at first diagnosis or at relapse.
+  - story: The story says Sam has medulloblastoma. It does not say which type it is or how the tumor was tested.
+  - ask: Has Sam's tumor been tested to show it is the SHH type?
+- NCT07242963 position 5: May stand in the way (grade 7.5)
+  - means: The cancer must have come back, stopped responding to treatment, or grown after treatment.
+  - story: Sam's only treatment so far is surgery, about four weeks ago, and radiation hasn't started. The story doesn't describe the tumor returning or growing.
+  - ask: Is this trial only for cancer that has come back?
+- NCT07242963 position 6: The story doesn't say. Ask the care team. (grade 6.5)
+  - means: The trial asks for a saved piece of the tumor, to test for something called the U1 mutation.
+  - story: Sam had surgery about four weeks ago, and the surgeon removed all of the visible tumor. The story doesn't say whether a tumor sample was saved.
+  - ask: Was a sample of Sam's tumor saved for U1 testing?
+- NCT07242963 position 7: The story doesn't say. Ask the care team. (grade 5.6)
+  - means: Biological parents of a child in Group 1 or 2 can be in Group 3. This is one of several options, and only one has to fit.
+  - story: The story doesn't say which group Sam would be in, or whether Sam's parents are his biological parents.
+  - ask: Which trial group would Sam be placed in?

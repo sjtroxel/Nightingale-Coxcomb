@@ -204,7 +204,9 @@ def test_an_effort_or_limit_that_is_not_allowed_is_refused() -> None:
 # --- the explanation request ---------------------------------------------------------------
 
 
-def test_the_reason_and_uncited_sentences_never_reach_an_explanation(tmp_path: Path) -> None:
+def test_the_reason_never_reaches_an_explanation_and_the_story_has_its_own_slot(
+    tmp_path: Path,
+) -> None:
     a_trial = trial(NCT, roles.DEVELOPMENT)
     sentences = ("FIRST-SENTENCE here.", "CITED-ONE here.", "UNCITED-SECRET here.")
     judged = judgments.Judged(
@@ -222,19 +224,48 @@ def test_the_reason_and_uncited_sentences_never_reach_an_explanation(tmp_path: P
         cited=[sentences[i] for i in judged.sentences],
         timing=True,
         option=False,
-        first_sentence=sentences[0],
+        story=sentences,
         prompt=prompts(tmp_path)[1],
         model="claude-haiku-5-5",
         effort="high",
         max_tokens=100,
     )
     text = str(call.body)
-    assert "UNCHECKED-REASON" not in text and "UNCITED-SECRET" not in text
+    assert "UNCHECKED-REASON" not in text
+    # This prompt shows the first sentence only, as explanation-v1 does: the rest is not slipped in.
+    assert "UNCITED-SECRET" not in text
     user = call.body["messages"][0]["content"]
     assert "above=Patients must have a pretend illness:" in user
     assert "sentences=CITED-ONE here." in user and "first=FIRST-SENTENCE here." in user
     assert "timing=yes" in user and "option=no" in user and "note=(none)" in user
     assert call.request_id == f"e-{NCT}-3"
+
+
+def test_an_explanation_prompt_shows_the_first_sentence_or_the_story_and_must_show_one(
+    tmp_path: Path,
+) -> None:
+    prompts(tmp_path)
+    user = tmp_path / "prompts" / "explanation-v1" / "user.txt"
+    text = user.read_text()
+    user.write_text(text.replace("first={first_sentence}", "story={story}"))
+    a_trial = trial(NCT, roles.DEVELOPMENT)
+    call = requests.explanation_call(
+        trial=a_trial,
+        line=a_trial.line(3),
+        label=requests.NOT_SAID,
+        cited=[],
+        timing=False,
+        option=False,
+        story=("One.", "Two {line}."),
+        prompt=requests.load_prompt(tmp_path, "explanation", "v1"),
+        model="claude-haiku-5-5",
+        effort="high",
+        max_tokens=100,
+    )
+    assert "story=One.\nTwo {line}." in call.body["messages"][0]["content"]
+    user.write_text(text.replace("first={first_sentence}", ""))
+    with pytest.raises(requests.RequestError, match="missing the slots"):
+        requests.load_prompt(tmp_path, "explanation", "v1")
 
 
 def test_coded_lines_carry_their_note_and_no_sentences(tmp_path: Path) -> None:
@@ -246,7 +277,7 @@ def test_coded_lines_carry_their_note_and_no_sentences(tmp_path: Path) -> None:
         cited=[],
         timing=False,
         option=False,
-        first_sentence=SENTENCES[0],
+        story=SENTENCES,
         prompt=prompts(tmp_path)[1],
         model="claude-haiku-5-5",
         effort="high",
