@@ -1,0 +1,383 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for people diagnosed with any subtype of medulloblastoma at ages 3 to 22. It also includes ages 22 to 44 if the subtype is SHH (sonic hedgehog).",
+        "story": "Sam is nine. His brain MRI found a tumor, and the team told the family it is medulloblastoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "Sam is nine and was told he has medulloblastoma, so he fits the first age band (3 to 22) for any subtype. The second band is an option that does not apply.",
+        "sentences": [
+          0,
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.53,
+      "role": "rule",
+      "shown": false,
+      "text": "Diagnosis of any subtype of medulloblastoma between the ages of 3 to 22 years or between the ages of 22 to 44 years with the sonic hedgehog (SHH) subtype of medulloblastoma",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Will Sam's radiation follow the SJMB12 plan?",
+        "means": "The trial asks that radiation be given on or according to a plan called SJMB12, which is a term the trial uses.",
+        "story": "Radiation to Sam's brain and spine is set to start in the next few days. The story doesn't say whether it follows SJMB12."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Radiation is planned soon, but the story does not say whether it will follow the SJMB12 protocol, and it has not started yet.",
+        "sentences": [
+          11
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.82,
+      "role": "rule",
+      "shown": false,
+      "text": "Radiotherapy on or according to the SJMB12 protocol",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Where will Sam's radiation be given?",
+        "means": "This trial asks that a child has had radiation treatment (radiotherapy) at St. Jude Children's Research Hospital.",
+        "story": "Sam's radiation to his brain and spine is supposed to start in the next few days. The story doesn't say where he will have it."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Radiation has not started yet, and the story does not say where it will be given, so we cannot tell whether it will be at St. Jude.",
+        "sentences": [
+          11
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.85,
+      "role": "rule",
+      "shown": false,
+      "text": "Received radiotherapy at St. Jude Children's Research Hospital",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask for children who started radiation 5 or more years ago?",
+        "means": "This trial is for children who started radiation therapy 5 or more years ago and have had no sign the disease has grown.",
+        "story": "Sam's radiation to his brain and spine is supposed to start in the next few days. So 5 years have not passed since it began."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "Radiation has not started yet, so he is not 5 or more years from starting it.",
+        "sentences": [
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.44,
+      "role": "rule",
+      "shown": false,
+      "text": "5 or more years since the initiation of radiation therapy and who did not have evidence of disease progression",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "When would Sam and his parents be asked to give consent and assent for this trial?",
+        "means": "A parent or guardian, or a legal representative, must give permission. A child who is old enough to understand must also agree.",
+        "story": "The story doesn't say whether Sam's parents have been asked for permission, or whether Sam has been asked to agree."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether consent or assent has been given for this study.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.36,
+      "role": "rule",
+      "shown": false,
+      "text": "Provision of informed consent by participant/guardian or legal representative; Assent by minor participant",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 7,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Participants may choose to complete all or a subset of the proposed assessments; refusal to participate in some aspects of the study will not preclude participant inclusion",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What does finishing sign-up for SJLIFE involve for Sam?",
+        "means": "Children in this trial must also finish signing up for SJLIFE. SJLIFE is a term the trial uses.",
+        "story": "The story doesn't mention SJLIFE. It doesn't say whether Sam has signed up for it."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention SJLIFE enrollment.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.98,
+      "role": "rule",
+      "shown": false,
+      "text": "Participants must also complete enrollment on SJLIFE",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has the trial team given us the consent form to read and sign for Sam?",
+        "means": "The trial can't include children whose parent or legal guardian is unwilling or unable to give written consent. Consent means agreeing in writing after the trial has been explained.",
+        "story": "The story doesn't say whether Sam's parents have been asked to give written consent, or what they have decided."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line asks whether the child or guardian is unwilling or unable to give written consent. The story says nothing about consent or willingness.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 10,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.16,
+      "role": "rule",
+      "shown": false,
+      "text": "Participants or their legal guardian/representative are unwilling or unable to provide written informed consent.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include children whose medulloblastoma has come back, or has not responded, during or after treatment.",
+        "story": "Sam's medulloblastoma was just found. He had surgery four weeks ago, and radiation and chemo are about to start."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "not excluded",
+        "reason": "The child was diagnosed and had surgery about four weeks ago, and radiation and chemo have not yet started. So there is no relapse or refractory disease after treatment, and the line does not exclude him.",
+        "sentences": [
+          3,
+          4,
+          11
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 11,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.31,
+      "role": "rule",
+      "shown": false,
+      "text": "Participants who had relapsed or refractory disease during or following completion of treatment for medulloblastoma",
+      "warnings": [
+        "Flesch-Kincaid grade 9.3, above 8"
+      ]
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT07085325",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 8,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 8,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "694324d2eeaa52c84b765fd56af3ad40455f2b07a0d3fe2b0205e7c125fcf626",
+  "story": {
+    "id": "medullo",
+    "sha256": "a722fb48e1faf66542feeb1659387fd3dc52aee9d6e9ff8a079c1897deddfa7f",
+    "version": "v1"
+  },
+  "title": "CSIMEMPHIS: Long-term Follow-up of Medulloblastoma Survivors That Received Craniospinal Irradiation"
+}

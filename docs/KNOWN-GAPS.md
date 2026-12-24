@@ -2,10 +2,13 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-23, ~5:45 PM (PHASE 5 PART B, STEP 6: THE BUILD IS IN; THE READS NEXT)
+## START HERE — where things stand, 2026-12-23, ~6:00 PM (PHASE 5 PART B, STEP 6 DONE; THE OUTSIDE READ NEXT)
 
-> **`build-1` is collected:** 879 rules judged, 863 explained, **$3.44** against $5.90 planned. Spend **$13.07 of $30**. Findings are in
-> the Part B doc §18c. **This block rides in the commit of the build; read that commit's CI first.**
+> **`build-1` is in:** 879 rules judged, 863 explained, **$3.44** against $5.90 planned (`39ca36a`, CI green). Spend **$13.07 of $30**.
+> Findings: Part B doc §18c.
+>
+> **The records code is built, and the 32 records are written** (`demo/records/`, doc §18d). **Nothing in them is shown yet:** that
+> waits for the outside read and his 20. **This block rides in that commit; read its CI first.**
 >
 > **No explanation:** 16 rules whose judgment failed a check, and one explanation with a never word. None is asked again (D8).
 >
@@ -13,11 +16,13 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > times where it matters. No code check covers it, and the record's `option` field has it too, so **no Phase 6 page may use that field
 > to say so**.
 >
-> **His to decide:** what the site does with **a label** Claude thinks is wrong (seven, §18c). §11.1 covers only explanations.
+> **Decided, his, 12/23:** a wrong **label** is handled like a wrong explanation: the card shows the trial's rule, with no label and no
+> explanation (§11.1 item 2). Seven look wrong so far (§18c).
 >
-> **Next, in order:** (1) `records.py`, the sheets and `demo-check` changed to record which kind of read each card had, never a
-> model's as a person's (§11.1 item 5); (2) GPT-6.2 Sol's read of every explanation through `review.py`, about $1.20 of line 6, his
-> yes first, with the "only one has to fit" fault named in its brief or planted; (3) his 20, seed 20261223, and the disputed ones.
+> **Next, in order:** (1) GPT-6.2 Sol's read of every explanation, **set up and not sent** (doc §18e): he runs
+> `bash scratch/build_review.sh`, cap $1.60 of line 6; (2) its findings
+> checked and settled in `demo/review/build-1/reads.toml`, with Opus's 14; (3) `review-sheets` makes his 20 (yes or no, no notes), and a
+> second sheet if any card is disputed; (4) `records` again, then step 8.
 >
 > **From 12/24 the runner asks for the Console's balance and month's spend.** The price file is refused after **2027-01-09**.
 >

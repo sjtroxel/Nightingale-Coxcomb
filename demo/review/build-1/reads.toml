@@ -1,0 +1,123 @@
+# Which model read which explanations of build-1, and what its read took off the site (Part B doc 11.1).
+# Written by Claude. A person's read is never here: it is a filled-in sheet beside this file.
+# The findings below are Opus's. Each is settled once the outside model has read too.
+
+schema_version = 1
+
+[[model_read]]
+reader = "opus"
+date = "2026-12-23"
+evidence = "docs/phases/phase-5-demo-part-b-IMPLEMENTATION.md, section 18c"
+not_read = []
+
+[[finding]]
+nct_id = "NCT04978727"
+position = 59
+fault = "explanation"
+found_by = ["opus"]
+outcome = "withhold"
+why = "Says only one has to fit, of two waits after two kinds of radiation: a child who had both must meet both."
+
+[[finding]]
+nct_id = "NCT04978727"
+position = 60
+fault = "explanation"
+found_by = ["opus"]
+outcome = "withhold"
+why = "Says only one has to fit, of two waits after two kinds of radiation: a child who had both must meet both."
+
+[[finding]]
+nct_id = "NCT05096481"
+position = 10
+fault = "label"
+found_by = ["opus"]
+outcome = "withhold"
+why = "Radiation starts within days, so the wait after it is not a rule that does not apply. The explanation also says only one of the two waits has to fit."
+
+[[finding]]
+nct_id = "NCT05096481"
+position = 11
+fault = "label"
+found_by = ["opus"]
+outcome = "withhold"
+why = "Radiation starts within days, so the wait after it is not a rule that does not apply. The explanation also says only one of the two waits has to fit."
+
+[[finding]]
+nct_id = "NCT06465199"
+position = 34
+fault = "label"
+found_by = ["opus"]
+outcome = "withhold"
+why = "Rests on the story not mentioning cancer in the brain or spinal cord: silence read as no."
+
+[[finding]]
+nct_id = "NCT06528496"
+position = 3
+fault = "explanation"
+found_by = ["opus"]
+outcome = "withhold"
+why = "Says only one has to fit, of a rule that stands alone and must be met."
+
+[[finding]]
+nct_id = "NCT07172958"
+position = 28
+fault = "label"
+found_by = ["opus"]
+outcome = "withhold"
+why = "Jess is on chemo now, so a wait since the last chemo may stand in the way; the label says the story is silent."
+
+[[finding]]
+nct_id = "NCT07172958"
+position = 54
+fault = "label"
+found_by = ["opus"]
+outcome = "withhold"
+why = "Jess is on chemo now, so a wait since the last chemo may stand in the way; the label says the story is silent."
+
+[[finding]]
+nct_id = "NCT07477457"
+position = 6
+fault = "explanation"
+found_by = ["opus"]
+outcome = "withhold"
+why = "Says only one has to fit, of a rule that must be met with the others in its list."
+
+[[finding]]
+nct_id = "NCT07477457"
+position = 12
+fault = "explanation"
+found_by = ["opus"]
+outcome = "withhold"
+why = "Says only one has to fit, of a rule that must be met with the others in its list."
+
+[[finding]]
+nct_id = "NCT07477457"
+position = 13
+fault = "explanation"
+found_by = ["opus"]
+outcome = "withhold"
+why = "Says only one has to fit, of a rule that must be met with the others in its list."
+
+[[finding]]
+nct_id = "NCT07477457"
+position = 15
+fault = "explanation"
+found_by = ["opus"]
+outcome = "withhold"
+why = "Says only one has to fit, of a rule that must be met with the others in its list."
+
+[[finding]]
+nct_id = "NCT07573111"
+position = 3
+fault = "label"
+found_by = ["opus"]
+outcome = "withhold"
+why = "The story does not mention a transplant; the label rests on one being implausible."
+
+[[finding]]
+nct_id = "NCT07573111"
+position = 7
+fault = "label"
+found_by = ["opus"]
+outcome = "withhold"
+why = "The story does not mention a transplant; the label rests on one being implausible."

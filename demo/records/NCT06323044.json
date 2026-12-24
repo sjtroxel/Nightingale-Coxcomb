@@ -1,0 +1,319 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This rule is about a parent. The trial asks for a parent of a child who has been diagnosed with acute lymphoblastic leukemia (ALL).",
+        "story": "Nora has B-cell ALL, which her team diagnosed three weeks ago. That fits a parent of a child with ALL."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The story is told by a parent of Nora, who was diagnosed with ALL (B-cell ALL, standard risk).",
+        "sentences": [
+          0,
+          8
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.6,
+      "role": "rule",
+      "shown": false,
+      "text": "Parent of a child diagnosed with acute lymphoblastic leukemia (ALL)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children who are at least 365 days old and under 19 years old when they start the trial.",
+        "story": "Nora is four, which is within that age range."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "Nora is four, which is within one year to under 19 years.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.54,
+      "role": "rule",
+      "shown": false,
+      "text": "Child patient age 365 days to < 19 years at time of study entry.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Will Nora's treatment include 6-MP by mouth or NG tube, and when?",
+        "means": "This trial is for children whose treatment includes 6-mercaptopurine (6-MP), a chemo medicine given by mouth or through a feeding tube in the nose (NG tube).",
+        "story": "Nora is in the first phase, called induction, and gets chemo in her spinal fluid. The story doesn't say if her treatment includes 6-MP."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story describes induction with intrathecal chemo but does not name 6-MP or say whether her therapy will include it; drug names are not given.",
+        "sentences": [
+          9,
+          10,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.96,
+      "role": "rule",
+      "shown": false,
+      "text": "Parent's child patient's therapy must include 6-mercaptopurine (6-MP) administered orally or by nasogastric (NG) tube.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial's language rule apply to a child of Nora's age, and what does it ask?",
+        "means": "This trial is for children who can speak English or Spanish well.",
+        "story": "The story doesn't say what language Nora speaks. She is four."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story is written in English but does not state the parent's verbal fluency in English or Spanish.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.65,
+      "role": "rule",
+      "shown": false,
+      "text": "Verbal fluency in English, or Spanish",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial need a parent to have a smartphone or computer with Internet?",
+        "means": "This trial asks that a parent has a smartphone or a computer with an Internet connection.",
+        "story": "The story doesn't say whether Nora's parent has a smartphone or a computer with Internet."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says nothing about the parent's smartphone, computer or internet access.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.88,
+      "role": "rule",
+      "shown": false,
+      "text": "Parent has a smartphone or computer access with an Internet connection.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.9, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does this trial handle the consent form for a four-year-old like Nora?",
+        "means": "The participant must understand this is a research study. A written consent form, approved by an ethics review board, must be signed before any procedure done for the study.",
+        "story": "The story doesn't mention a consent form or any study procedures for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention consent or any study form being signed.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 7,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.44,
+      "role": "rule",
+      "shown": false,
+      "text": "Participant must understand the investigational nature of this study and sign an Independent Ethics Committee/Institutional Review Board approved written informed consent form prior to receiving any study related procedure.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.4, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What does the trial ask of Nora's parent in order to follow the protocol?",
+        "means": "The trial can't include children whose parent is unwilling or unable to follow the trial's protocol requirements. The rule is about the parent.",
+        "story": "The story doesn't say what the protocol requires of Nora's parent, or whether any of it is a problem."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line asks whether the parent is unwilling or unable to follow the protocol. The story says nothing about the parent's willingness or ability to follow study requirements, so it is not settled.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.83,
+      "role": "rule",
+      "shown": false,
+      "text": "Parent is unwilling or unable to follow protocol requirements.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.8, above 8"
+      ]
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT06323044",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 7,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 7,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "abebc001399e4c53674ba304a68582b6296175490692ebd3c21f18594f6927b2",
+  "story": {
+    "id": "all",
+    "sha256": "10d50f8fc58bfc21226284541e0bc6048bb5b0df0f874fd83b7686683ee9525d",
+    "version": "v1"
+  },
+  "title": "MedSupport Intervention to Identify and Address Barriers to Pediatric Medication Adherence"
+}

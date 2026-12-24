@@ -22,6 +22,7 @@ from nightingale_coxcomb.demo import (
     build,
     ctgov,
     known_answer,
+    reads,
     records,
     review,
     roles,
@@ -306,31 +307,30 @@ def _records(demo_dir: Path, splitter_file: Path) -> list[Line]:
     if not build.path_of(demo_dir).exists():
         if records.folder(demo_dir).exists():
             return [Line(False, "records: exist and there is no build.toml")]
-        return [Line(True, "records and sheets: not written yet (no build.toml)")]
+        return [Line(True, "records and reads: not written yet (no build.toml)")]
     try:
         pinned = build.load(demo_dir)
         if not (demo_dir / "runs" / pinned.run_id / "run.json").exists():
             if records.folder(demo_dir).exists():
                 return [Line(False, "records: exist and build.toml's run does not")]
-            return [Line(True, "records and sheets: not written yet (the build has not run)")]
+            return [Line(True, "records and reads: not written yet (the build has not run)")]
         found = runfiles.evaluate(demo_dir, pinned.run_id, load_inputs(demo_dir, splitter_file))
         build.check_run(pinned, found.run, found.explanation_pin)
         written = records.folder(demo_dir).exists()
         if not found.complete:
             if written or (demo_dir / "review" / pinned.run_id).exists():
-                return [Line(False, "records or sheets: exist and the build run is not complete")]
-            return [Line(True, "records and sheets: not written yet (the build is not complete)")]
-        sheets = review.states(demo_dir, found)
+                return [Line(False, "records or reads: exist and the build run is not complete")]
+            return [Line(True, "records and reads: not written yet (the build is not complete)")]
+        reading = review.load(demo_dir, found)
+        models = ", ".join(reads.MODELS[key] for key in reading.models.models) or "no model yet"
+        person = len(reading.signed)
+        read = Line(True, f"reads: by {models}; sheets signed by a person: {person}")
         if not written:
-            return [
-                Line(True, f"sheets: {len(sheets)} pass the reader"),
-                Line(True, "records: not written yet"),
-            ]
-        wanted = records.build_records(found, sheets)
+            return [read, Line(True, "records: not written yet")]
+        wanted = records.build_records(found, reading)
     except (DemoError, OSError) as error:
         return [Line(False, f"records: {error}")]
-    lines = [Line(True, f"sheets: {len(sheets)} pass the reader")]
-    return lines + _folder(demo_dir, "records", {f"{n}.json": body for n, body in wanted.items()})
+    return [read, *_folder(demo_dir, "records", {f"{n}.json": b for n, b in wanted.items()})]
 
 
 def run(

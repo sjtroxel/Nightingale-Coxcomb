@@ -1,0 +1,362 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial asks that neuroblastoma (NB) was confirmed by tissue study, by bone marrow spread plus high urine chemicals (catecholamines), or by a positive MIBG scan.",
+        "story": "Lily had a tumor biopsy, urine tests, an MIBG scan and a bone marrow biopsy. Her cancer was neuroblastoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The story says she had a tumor biopsy, bone marrow biopsy, urine tests and an MIBG scan, and the diagnosis was neuroblastoma, which meets the diagnosis line.",
+        "sentences": [
+          3,
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 10.19,
+      "role": "rule",
+      "shown": false,
+      "text": "Diagnosis of NB as defined by histopathology, BM metastases plus high urine catecholamine levels, or positivity in MIBG scan.",
+      "warnings": [
+        "Flesch-Kincaid grade 10.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children with high-risk neuroblastoma (HR-NB): MYCN-amplified stage L2/M/MS at any age, or stage M in children over 18 months old.",
+        "story": "Lily was four when neuroblastoma was found, and it had already spread to her bones. Her team called it high-risk."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "She has high-risk neuroblastoma that had spread to bones (stage M) and was diagnosed at age four, which is over 18 months, so the stage M over 18 months part fits.",
+        "sentences": [
+          1,
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.15,
+      "role": "rule",
+      "shown": false,
+      "text": "HR-NB, defined as MYCN-amplified stage L2/M/MS at any age and stage M in patients >18 months old.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How many cycles of Lily's earlier chemo would the trial count for this rule?",
+        "means": "The trial asks that a child has had no more than one earlier cycle of chemotherapy for high-risk neuroblastoma (HR-NB).",
+        "story": "Lily's first treatment started with chemo. Next came high-dose chemo and a stem cell transplant."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "She had a full first treatment including chemo, high-dose chemo and transplant over about a year and a half, which is clearly more than one cycle of HR-NB chemotherapy.",
+        "sentences": [
+          5,
+          6,
+          7
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.25,
+      "role": "rule",
+      "shown": false,
+      "text": "No more than one prior cycle of HR-NB chemotherapy",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children who are younger than 19 years old.",
+        "story": "Lily is six, almost seven, so her age fits this rule."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "She is six, so under 19.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.77,
+      "role": "rule",
+      "shown": false,
+      "text": "Age <19 years.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Who signs the consent form for Lily, and when would the care team go over it with the family?",
+        "means": "This trial asks for a signed form showing that the family knows the treatment is still being tested and is not yet standard.",
+        "story": "The story doesn't say anything about a consent form for this trial."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether any consent form has been signed.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.6,
+      "role": "rule",
+      "shown": false,
+      "text": "Signed informed consent indicating awareness of the investigational nature of this treatment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What do Lily's latest kidney, heart, liver, and lung checks show?",
+        "means": "The trial can't include children with grade 3 or worse problems in major organs, such as kidneys, heart, liver, lungs, or gut. The full rule lists more.",
+        "story": "Lily has some bone pain and gets tired, but still goes to first grade most days. The story doesn't mention her organ test results."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line asks about grade 3 or worse organ dysfunction or toxicity. The story mentions bone pain and tiredness, but gives no organ function results or severe toxicity, and says she attends school most days. It does not settle the question.",
+        "sentences": [
+          12
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.47,
+      "role": "rule",
+      "shown": false,
+      "text": "Severe dysfunction of major organs, i.e., renal, cardiac, hepatic, neurologic, pulmonary, hematologic, or gastrointestinal toxicity >/= to grade 3\n\n  °Organ dysfunction due to direct effects of primary tumor or metastatic disease, or due to paraneoplastic syndromes associated with neuroblastoma, will not be considered in exclusion criteria. Similarly, complications of interventions to control above direct effects (e.g., steroid- induced hyperglycemia or hypertension) will also not be considered in exclusion criteria",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What does this trial's plan require of Lily and her family?",
+        "means": "The trial can't include children who are unable to follow the requirements of the trial's plan (the protocol).",
+        "story": "Lily has some bone pain and tiredness, but she still goes to first grade most days. The story doesn't say what this trial's plan asks of her."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether she or her family can follow the protocol. She attends school most days, but that does not show ability to comply.",
+        "sentences": [
+          12
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.52,
+      "role": "rule",
+      "shown": false,
+      "text": "Inability to comply with protocol requirements",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include anyone who is pregnant. The rule is for people who are old enough now to become pregnant.",
+        "story": "Lily is six, almost seven. Because of her age, this rule doesn't seem to apply to her."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Lily is six, so she is too young to be pregnant. The line does not apply to her.",
+        "sentences": [
+          0
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 10,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.57,
+      "role": "rule",
+      "shown": false,
+      "text": "Pregnancy",
+      "warnings": []
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT06528496",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 8,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 8,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "6bae28998e3a65822135195c71db7fde24bfb7455591fa8a197adcb24bce0e4e",
+  "story": {
+    "id": "nb",
+    "sha256": "a7c524ed39523be5d3a47c09acb5f656542bb8a966f02894afe0e9e7fa414387",
+    "version": "v1"
+  },
+  "title": "N10: A Study of Reduced Chemotherapy and Monoclonal Antibody (mAb)-Based Therapy in Children With Neuroblastoma"
+}

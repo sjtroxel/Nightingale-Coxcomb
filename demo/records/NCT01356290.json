@@ -1,0 +1,931 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this trial option only for medulloblastoma that has come back or grown?",
+        "means": "This option is for children whose medulloblastoma has come back or grown (relapsed or progressive). It is one of several options, and only one has to fit.",
+        "story": "Sam's medulloblastoma was just found, and he had surgery about four weeks ago. Radiation and chemo are due to start soon."
+      },
+      "headings": [
+        1
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This stratum is for relapsed or progressive medulloblastoma, and the story describes a child newly diagnosed about a month ago, with treatment not yet started, so it conflicts. This is one of several strata, and the story fits none of them, so I judged it as it stands.",
+        "sentences": [
+          3,
+          4,
+          11
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.74,
+      "role": "rule",
+      "shown": false,
+      "text": "Stratum I: Relapsed or progressive medulloblastoma - completed",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children whose ependymoma has come back or grown, with at least one site of untreated recurrent disease.",
+        "story": "Sam's tumor is a medulloblastoma, not an ependymoma."
+      },
+      "headings": [
+        1
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This stratum is for ependymoma. Sam has medulloblastoma, which is a different tumor, so the stratum does not apply to him. It is one of several strata.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.74,
+      "role": "rule",
+      "shown": false,
+      "text": "Stratum II: Relapsed or progressive ependymoma (at least one site of untreated recurrent disease)",
+      "warnings": [
+        "Flesch-Kincaid grade 8.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children with ATRT (a kind of brain tumor) that has come back or grown, with at least one untreated spot.",
+        "story": "Sam's tumor was found on an MRI, and the team called it medulloblastoma, not ATRT."
+      },
+      "headings": [
+        1
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This stratum is for ATRT. Sam's tumor is medulloblastoma, so the stratum does not apply. It is one of several strata.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.31,
+      "role": "rule",
+      "shown": false,
+      "text": "Stratum III: Relapsed or progressive ATRT (at least one site of untreated recurrent disease)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this trial option only for medulloblastoma that has come back or grown?",
+        "means": "This is one of several options, and only one has to fit. This option is for children whose medulloblastoma has come back or grown, with at least one site of untreated recurrent disease.",
+        "story": "Sam's medulloblastoma was found about a month ago. Surgery removed all the tumor that could be seen, and scans showed no spread. Radiation and chemo are still to start."
+      },
+      "headings": [
+        1
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This stratum requires relapsed or progressive medulloblastoma. Sam was newly diagnosed and had surgery four weeks ago, with radiation not yet begun, so there is no relapse or progression. This conflicts with the line.",
+        "sentences": [
+          3,
+          4,
+          5,
+          11
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.22,
+      "role": "rule",
+      "shown": false,
+      "text": "Stratum IV: Relapsed or progressive medulloblastoma (at least one site of untreated recurrent disease)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this option only for tumors that have come back or grown?",
+        "means": "This is one of several options, and only one has to fit. This option is for a brain or spinal cord (CNS) tumor that has come back or grown, or for other groups the rule names, including adults.",
+        "story": "Sam's medulloblastoma was found recently. He had surgery about four weeks ago, and radiation is set to start in the next few days."
+      },
+      "headings": [
+        1
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This stratum requires relapsed or progressive CNS tumor, and Sam's tumor is newly diagnosed and has not yet had treatment beyond surgery. This conflicts with the line.",
+        "sentences": [
+          3,
+          4,
+          11
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.43,
+      "role": "rule",
+      "shown": false,
+      "text": "Stratum V: Relapsed or progressive CNS tumor of various histologies or patients with exclusion criteria or adult patients (explorative)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Sam's tumor had a methylation test to confirm its medulloblastoma group?",
+        "means": "For one part of the trial (Stratum IV), the medulloblastoma group must be confirmed by a methylation test. The trial also names raw data from it (IDAT). The full rule lists more.",
+        "story": "The team told the family Sam's tumor is called medulloblastoma. The story doesn't mention a methylation test."
+      },
+      "headings": [
+        1
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The team named medulloblastoma as his diagnosis, but the story says nothing about methylation testing or IDAT data.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 7,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.72,
+      "role": "rule",
+      "shown": false,
+      "text": "Histological confirmation at diagnosis or relapse Stratum IV: Confirmation of the medulloblastoma group by methylation; IDAT (Intensity Data; raw data of methylation array)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for girls and boys from 0 up to under 20 years old, counted at the time of the first diagnosis.",
+        "story": "Sam is nine, which is within that age range."
+      },
+      "headings": [
+        1
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "Sam is nine and a boy, so he fits an age range of 0 to under 20 at diagnosis.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.03,
+      "role": "rule",
+      "shown": false,
+      "text": "Female or male, aged from 0 to <20 years (at time of original diagnosis)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What do Sam's latest liver, kidney, white blood cell and platelet tests show?",
+        "means": "Children must have organ and bone marrow function within set limits. These cover a liver test (ALT), a kidney test (creatinine), white blood cells and platelets. The full rule lists more.",
+        "story": "The story doesn't mention any blood tests for Sam's liver, kidneys, white blood cells or platelets."
+      },
+      "headings": [
+        1
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no lab values for liver, kidney or blood counts.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.61,
+      "role": "rule",
+      "shown": false,
+      "text": "Participants must have normal organ and bone marrow function (ALT <5x institutional upper limit of normal, creatinine <1.5x institutional upper limit of normal for age, WBC >1000/mm3, platelets > 20,000/mm3. Patients with values less than WBC 2000/mm3 or platelets 50,000/mm3 will require initiation of treatment with etoposide and cyclophosphamide at a lower starting dose as defined within the protocol",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Sam's Lansky play scale score right now?",
+        "means": "The trial asks for a score of 50 or more on a scale of daily activity. For children under 12, it uses the Lansky play scale, at 50% or more.",
+        "story": "Sam is tired, still wobbly, and not back at school. He likes Lego when he has energy. The story doesn't say what his Lansky score is."
+      },
+      "headings": [
+        1
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Sam is home, tired, and not back at school, with some trouble with speech and walking, but no Lansky score or enough detail to judge a play scale of 50% or more.",
+        "sentences": [
+          8,
+          9,
+          10,
+          13
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 10,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.52,
+      "role": "rule",
+      "shown": false,
+      "text": "Karnofsky performance status ≥50. For infants and children less than 12 years of age, the Lansky play scale ≥50% will be used",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has a consent form for this trial been given to Sam's family yet?",
+        "means": "The trial asks for written permission (informed consent) from the child's legal guardian, or from the patient, before the child starts.",
+        "story": "The story doesn't say whether anyone has signed a consent form for Sam."
+      },
+      "headings": [
+        1
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether anyone has signed a consent form.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 11,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.84,
+      "role": "rule",
+      "shown": false,
+      "text": "Written informed consent of patients and / or legal guardian",
+      "warnings": [
+        "says \"the patient\""
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam have a shunt for draining fluid from his head?",
+        "means": "The trial can't include children who depend on a shunt, a tube that drains fluid from the head to the belly. The rule says they can be in Stratum V, a term the trial uses.",
+        "story": "The story doesn't mention a shunt for Sam."
+      },
+      "headings": [
+        12
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line asks about shunt dependency. The story mentions hydrocephalus-type symptoms before surgery but says nothing about a shunt.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 13,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.53,
+      "role": "rule",
+      "shown": false,
+      "text": "VP- or subdural peritoneal shunt dependency (can be included in Stratum V)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Are temozolomide or irinotecan part of Sam's planned chemo?",
+        "means": "The trial can't include children who have already had the chemo medicines temozolomide and irinotecan. Stratum V, a part of the trial, can include them.",
+        "story": "The story says Sam will have chemo during and after radiation. It doesn't name the medicines."
+      },
+      "headings": [
+        12
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story names planned radiation and chemo but not which drugs, and does not say he had temozolomide or irinotecan. Newly diagnosed, with surgery four weeks ago and no other treatment mentioned, but prior drug use is not ruled out.",
+        "sentences": [
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 14,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.08,
+      "role": "rule",
+      "shown": false,
+      "text": "Prior treatment with temozolomide/irinotecan (can be included in Stratum V)",
+      "warnings": [
+        "Flesch-Kincaid grade 9.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does the trial check for an infection before Sam starts?",
+        "means": "The trial can't include children who have an infection now. It also can't include anyone who is pregnant or breast-feeding.",
+        "story": "The story doesn't mention any infection for Sam."
+      },
+      "headings": [
+        12
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "At nine he is too young to be pregnant or breast feeding, but the line also covers active infection, which the story does not mention. Not settled.",
+        "sentences": [
+          0
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 15,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.75,
+      "role": "rule",
+      "shown": false,
+      "text": "Active infection, pregnancy or breast feeding",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include children who have had treatment for a current relapse, which is cancer that has come back. Surgery before MEMMAT treatment is allowed. The full rule lists more.",
+        "story": "Sam's tumor was found on an MRI, and he then had surgery. Radiation is planned. The story describes no cancer that has come back."
+      },
+      "headings": [
+        12
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "The line is about treatment for a current relapse. He was just diagnosed and is in first-line treatment, so there is no relapse and this line does not apply.",
+        "sentences": [
+          3,
+          4,
+          11
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 16,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.5,
+      "role": "rule",
+      "shown": false,
+      "text": "Treatment for current relapse (surgery may be performed before MEMMAT treatment; patients with sites of disease not irradiated are still eligible for the protocol)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam have any known allergy or reaction to the drugs in this trial's plan?",
+        "means": "The trial can't include children who are known to be hypersensitive (allergic or badly reactive) to any of the drugs in the trial's plan.",
+        "story": "The story doesn't mention any allergy or bad reaction Sam has had to a medicine."
+      },
+      "headings": [
+        12
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any allergies or drug hypersensitivity.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 17,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.13,
+      "role": "rule",
+      "shown": false,
+      "text": "Known hypersensitivity to any of the drugs in the protocol",
+      "warnings": [
+        "Flesch-Kincaid grade 9.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam have an active peptic ulcer, or has the team checked for one?",
+        "means": "The trial can't include children who have an active peptic ulcer, a sore in the lining of the stomach or the first part of the gut.",
+        "story": "The story doesn't mention a stomach ulcer or any stomach problem for Sam."
+      },
+      "headings": [
+        12
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention a peptic ulcer. Vomiting was attributed to the tumor, but nothing about ulcers is said.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 18,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.33,
+      "role": "rule",
+      "shown": false,
+      "text": "Active peptic ulcer",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam have any heart or blood vessel disease that standard treatment does not control?",
+        "means": "The trial can't include children who have significant heart or blood vessel disease that standard treatment does not control, such as high blood pressure (systemic hypertension).",
+        "story": "The story doesn't mention Sam's heart or blood pressure."
+      },
+      "headings": [
+        12
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says nothing about heart or blood pressure problems.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 19,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.08,
+      "role": "rule",
+      "shown": false,
+      "text": "Any significant cardiovascular disease not controlled by standard therapy e.g. systemic hypertension",
+      "warnings": [
+        "Flesch-Kincaid grade 9.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does the care team expect Sam to need any more planned major surgery during the study treatment?",
+        "means": "The trial can't include children who are expected to need major surgery that can be planned ahead, during the study treatment.",
+        "story": "Sam had surgery about four weeks ago. Radiation and chemo are due to start soon. The story doesn't say whether more surgery is planned."
+      },
+      "headings": [
+        12
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story describes surgery already done and planned radiation and chemo, but does not say whether further major surgery is expected.",
+        "sentences": [
+          4,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 20,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.33,
+      "role": "rule",
+      "shown": false,
+      "text": "Anticipation of the need for major elective surgery during the course of the study treatment",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does the trial team count Sam's speech and balance trouble after surgery under this rule?",
+        "means": "The trial can't include children who have a disease or condition that makes the trial's treatment unsafe to use, or puts the child at unacceptable risk of treatment-related problems.",
+        "story": "Sam had trouble speaking and was wobbly after surgery. Both have improved a little. The story doesn't say whether the trial team sees this as a risk."
+      },
+      "headings": [
+        12
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story describes post-surgery speech and balance trouble, but it does not show a condition that contraindicates the study treatment. This is a clinical judgment the story does not settle.",
+        "sentences": [
+          7,
+          8,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 21,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.9,
+      "role": "rule",
+      "shown": false,
+      "text": "Any disease or condition that contraindicates the use of the study medication/treatment or places the patient at an unacceptable risk of experiencing treatment-related complications",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How is Sam's surgical wound healing?",
+        "means": "The trial can't include children who have a surgical wound that is not healing.",
+        "story": "Sam had surgery about four weeks ago. The story doesn't say how his surgical wound is healing."
+      },
+      "headings": [
+        12
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "He had surgery four weeks ago, but the story does not say how the wound is healing.",
+        "sentences": [
+          4
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 22,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.56,
+      "role": "rule",
+      "shown": false,
+      "text": "Non-healing surgical wound",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam have any broken bone that the trial would count as not healed?",
+        "means": "The trial can't include children who have a broken bone that has not healed in a satisfactory way.",
+        "story": "The story doesn't mention any broken bone for Sam."
+      },
+      "headings": [
+        12
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any bone fracture.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 23,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.14,
+      "role": "rule",
+      "shown": false,
+      "text": "A bone fracture that has not satisfactorily healed",
+      "warnings": []
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT01356290",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 21,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 21,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "65fb485750bd4a4f7a3509291c8f273c9a228fbc7f8c36f11b61f01803af0d5a",
+  "story": {
+    "id": "medullo",
+    "sha256": "a722fb48e1faf66542feeb1659387fd3dc52aee9d6e9ff8a079c1897deddfa7f",
+    "version": "v1"
+  },
+  "title": "Antiangiogenic Therapy for Children With Recurrent Medulloblastoma, Ependymoma, ATRT and Rare CNS Tumors"
+}

@@ -1,0 +1,2447 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for people who were 26 years old or younger when they were diagnosed.",
+        "story": "Lily was four when the lump was found and neuroblastoma was diagnosed. That is under 26."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "Lily was diagnosed at about four, which is well under 26 years.",
+        "sentences": [
+          0,
+          1,
+          4
+        ],
+        "timing": false
+      },
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.16,
+      "role": "requirement",
+      "shown": false,
+      "text": "1. Age:\n\n   All participants : Must be a maximum of 26 years of age at diagnosis",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 3,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Age at enrollment by Phase:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Which phase of the trial would Lily start in?",
+        "means": "This is one of several options, and only one has to fit. In the first safety step, the first three children are 12 or older at the start. The next three are 6 or older.",
+        "story": "Lily is six, almost seven. The story doesn't say which phase of the trial she would start in."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This is a phase option. Lily is six, so she would fit only the ≥6 safety run-in group, not the ≥12 group; which phase she would enter is not stated.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.48,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Safety Run-in (Dose level 1)-The first three (3) participants enrolled will be ≥ 12 years of age at enrollment. Once evaluated for safety by DSMB, we will move on to the next three (3) participants enrolled who will be ≥6 years of age at enrollment. Once evaluated for safety by DSMB, we will move on to the Phase I.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children who were 26 years old or younger when diagnosed.",
+        "story": "Lily was four when a lump in her belly was felt, and she is six now. Both ages are under 26."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "This is a phase option. Lily was diagnosed at four, so she meets the age limit for this phase.",
+        "sentences": [
+          0,
+          1
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.06,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Phase I and II: ≤ 26 years of age at diagnosis.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 6,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "2. Pathology",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "Children in this trial must have the type of tumor confirmed by lab study of tissue (pathology). The rule makes an exception for DIPG, a term the trial uses.",
+        "story": "Lily had a biopsy of the tumor, and it showed neuroblastoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The team told the family it was neuroblastoma, which is one of the listed tumor types and counts as confirmed (biopsy was done). Whether it is relapsed/refractory is judged on the sub-lines.",
+        "sentences": [
+          3,
+          4
+        ],
+        "timing": false
+      },
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        6
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 7,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.61,
+      "role": "requirement",
+      "shown": false,
+      "text": "All participants must have a confirmed pathologic diagnosis of tumor type (except for DIPG):",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This option is for children whose tumor is neuroblastoma that has come back or has not responded to treatment. Only one option in the list has to fit.",
+        "story": "Lily's tumor was neuroblastoma. A routine MIBG scan and urine test showed the cancer had come back in her bones."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "Lily has neuroblastoma that came back in her bones after high-risk treatment, which is relapsed disease. This is one of the tumor options and it fits.",
+        "sentences": [
+          4,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6,
+        7
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.05,
+      "role": "rule",
+      "shown": false,
+      "text": "Relapsed/refractory Neuroblastoma (NB)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children whose tumor is embryonal tumor with multilayer rosettes (ETMR) that has come back or not responded.",
+        "story": "Lily's tumor was neuroblastoma, so this option is for a different kind of tumor."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Option for a different tumor; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6,
+        7
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.6,
+      "role": "rule",
+      "shown": false,
+      "text": "Relapsed/refractory Embryonal tumor with multilayer rosettes (ETMR)",
+      "warnings": [
+        "Flesch-Kincaid grade 8.6, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children whose tumor is a relapsed or refractory atypical teratoid rhabdoid tumor (ATRT).",
+        "story": "Lily's cancer was found to be neuroblastoma. The story does not mention ATRT."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Option for a different tumor; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6,
+        7
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 10,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.61,
+      "role": "rule",
+      "shown": false,
+      "text": "Relapsed/refractory Atypical teratoid rhabdoid tumor (ATRT)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children with newly diagnosed DIPG, a brain stem tumor. A scan can be enough to diagnose it.",
+        "story": "Lily's cancer is neuroblastoma, which has spread to her bones. The story doesn't mention DIPG."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Option for DIPG; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6,
+        7
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 11,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.36,
+      "role": "rule",
+      "shown": false,
+      "text": "Newly diagnosed Diffuse Intrinsic Pontine Glioma (DIPG)- radiologic diagnosis acceptable",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children whose tumor is relapsed or refractory Ewing Sarcoma (EWS).",
+        "story": "Lily's cancer is neuroblastoma, not Ewing Sarcoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Option for a different tumor; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6,
+        7
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 12,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.72,
+      "role": "rule",
+      "shown": false,
+      "text": "Relapsed/refractory Ewing Sarcoma (EWS)",
+      "warnings": [
+        "Flesch-Kincaid grade 8.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children whose tumor is a relapsed or refractory osteosarcoma (a bone cancer).",
+        "story": "Lily's cancer was neuroblastoma, which had spread to her bones. The story doesn't describe it as osteosarcoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Option for a different tumor; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6,
+        7
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 13,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.73,
+      "role": "rule",
+      "shown": false,
+      "text": "Relapsed/refractory Osteosarcoma (OST)",
+      "warnings": [
+        "Flesch-Kincaid grade 8.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Would Lily need new staging tests within the 28 day screening period before the first dose?",
+        "means": "Before the first dose of study drug, the trial needs disease staging (tests that show where the cancer is). These happen within a 28 day screening period.",
+        "story": "Lily had an MIBG scan and urine test about two months ago. The story doesn't say whether any staging has been done in the 28 day screening period."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether staging has been done in a screening window; this has not happened yet as far as we are told.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 14,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.73,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Tumor assessment:\n\n   Disease staging must be performed at baseline during the 28 day screening period prior to first dose of study drug.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children with high-risk neuroblastoma that came back after standard treatment, or that did not go away with it.",
+        "story": "Lily's neuroblastoma was high-risk. She had chemo, surgery, a stem cell transplant, radiation and dinutuximab. A routine scan then showed the cancer had come back in her bones."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "Lily had high-risk neuroblastoma, full upfront therapy (chemo, surgery, transplant, radiation, dinutuximab), and then a relapse in bones. This is relapsed high-risk disease; remission before relapse is not stated explicitly but the relapse after completed therapy fits.",
+        "sentences": [
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 15,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.16,
+      "role": "requirement",
+      "shown": false,
+      "text": "4. Disease Status:\n\n   Relapsed or Refractory Neuroblastoma Relapsed disease defined as: High-risk neuroblastoma that was previously in remission after standard therapy (at least 4 cycles of aggressive multi-drug induction chemotherapy, with or without radiation, surgery, and immunotherapy, or according to a standard high-risk treatment/neuroblastoma protocol).\n\n   Refractory disease defined as: High-risk neuroblastoma that 1) failed to achieve CR after at least 4 cycles of aggressive multi-drug induction chemotherapy with or without radiation and surgery, followed by immunotherapy, or according to a standard high-risk treatment/neuroblastoma protocol, or 2) progression during upfront therapy or 3) with disease remaining after standard immunotherapy.\n\n   Eligible NB participants may have active disease or no active disease.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        15
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 16,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "NB participants with no active disease need to meet the following criteria:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This option is for children with no active disease. The first dose of study drug must come within 60 days of the most recent therapy. It is one of several options; only one has to fit.",
+        "story": "A scan and urine test about two months ago showed Lily's cancer had come back in her bones. So this option does not seem to be for her."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This applies to children with no active disease. Lily's cancer has come back in her bones and is active, so this does not apply.",
+        "sentences": [
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        15,
+        16
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 17,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.71,
+      "role": "rule",
+      "shown": false,
+      "text": "Timing from prior therapy: Enrollment (first dose of study drug) no later than 60 days from most recent therapy.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        15
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 18,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "NB participants with active disease need to meet the following criteria:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Lily had a treatment for her relapse, and what do her scans show on it?",
+        "means": "For children with active disease, this trial asks that they have had at least one recent treatment for the relapse and be stable (SD) or better on it.",
+        "story": "Lily's cancer came back in her bones about two months ago. The team talked about treatment choices. The story doesn't say whether she has started one."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Lily has active disease, but the story only lists treatments discussed and does not say she has received any treatment for the relapse or that she is stable on it.",
+        "sentences": [
+          9,
+          10,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        15,
+        18
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 19,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.55,
+      "role": "rule",
+      "shown": false,
+      "text": "Received at least one recent treatment for their relapse/refractory disease and is stable (SD) or better on this treatment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Have Lily's lungs, liver and brain been checked for disease?",
+        "means": "For children with active disease, this trial asks that no organs have disease, including the lungs, liver or brain.",
+        "story": "The story says Lily's cancer came back in her bones. It doesn't say whether any organs have disease."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The relapse is in her bones; the story says nothing about disease in organs such as lungs, liver or brain.",
+        "sentences": [
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        15,
+        18
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 20,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.81,
+      "role": "rule",
+      "shown": false,
+      "text": "Participants must not have disease in any organs (including lungs, liver, or brain).",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This option is for children with ETMR or ATRT (terms the trial uses for certain tumors) that came back or grew after standard treatment. Only one option has to fit.",
+        "story": "Lily's cancer is neuroblastoma, which is a different cancer from the ones this option names."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is for ETMR/ATRT; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        15
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 21,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.57,
+      "role": "rule",
+      "shown": false,
+      "text": "Relapsed or refractory ETMR/ATRT Participants that have relapsed following standard of care therapy or having progressed during standard of care therapy and non-responsive/progressive to accepted curative therapy, including up-front chemotherapy and radiation and/or high-dose chemotherapy with stem cell rescue.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        15
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 22,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "ETMR/ATRT participants with no active disease need to meet the following criteria:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. It is for children with ETMR or ATRT and no active disease. The first dose of study drug must come no later than 60 days from the most recent therapy.",
+        "story": "Lily's cancer is neuroblastoma, not ETMR or ATRT. So this option is for other children."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is for ETMR/ATRT participants; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        15,
+        22
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 23,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.0,
+      "role": "rule",
+      "shown": false,
+      "text": "Timing from prior therapy: Enrollment (first dose of study drug) no later than 60 days from most recent therapy.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        15
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 24,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "ETMR/ATRT participants with active disease need to meet the following criteria:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. It is for children with ETMR or ATRT and active disease. They need a recent treatment for relapsed or refractory disease, and the disease is stable (SD) or better.",
+        "story": "Lily's cancer is neuroblastoma, not ETMR or ATRT. So this option is for other children."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is for ETMR/ATRT participants; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        15,
+        24
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 25,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.06,
+      "role": "rule",
+      "shown": false,
+      "text": "Received at least one recent treatment for their relapse/refractory disease and is stable (SD) or better on this treatment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children with newly diagnosed DIPG, a brain tumor. They start more than 30 days, and no more than 60 days, after standard radiation.",
+        "story": "Lily's cancer is neuroblastoma that had spread to her bones. It is not DIPG."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is for DIPG; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        15
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 26,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.02,
+      "role": "rule",
+      "shown": false,
+      "text": "Newly Diagnosed Diffuse Intrinsic Pontine Glioma (DIPG) Participants with DIPG to start greater than 30 days, and no longer than 60 days, after standard of care radiation therapy.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children with newly found DIPG, a tumor in the brain stem.",
+        "story": "Lily has neuroblastoma, which had spread to her bones. That is a different cancer from DIPG."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is for DIPG; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        15
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 27,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.79,
+      "role": "rule",
+      "shown": false,
+      "text": "Participants with newly-diagnosed typical DIPG, defined as tumors with a pontine epicenter and diffuse involvement of the pons on at least 1 axial T2-weighted image, are eligible. No histologic confirmation is required. Participants with metastatic disease are not eligible. Participants with a biopsy and no evidence of H3K27m mutations are eligible as long as they meet radiographic criteria. Participants with H3K27m altered DMG outside of the brainstem are not eligible. Participants with progression or recurrence after initial standard of care radiation are ineligible.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This option is for children whose cancer is Ewing sarcoma or osteosarcoma and has come back or grown after standard treatment. Only one of the trial's several options has to fit.",
+        "story": "Lily's cancer is neuroblastoma, which has spread to her bones. The story does not say she has Ewing sarcoma or osteosarcoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is for Ewing sarcoma and osteosarcoma; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        15
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 28,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.0,
+      "role": "rule",
+      "shown": false,
+      "text": "Relapsed or refractory Ewing sarcoma and osteosarcoma Participants that have relapsed following standard of care therapy or having progressed during standard of care therapy. Standard of care therapy for Ewing sarcoma and osteosarcoma includes multi-agent chemotherapy with local control consisting of either surgery or radiation therapy.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.0, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        15
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 29,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "EWS/OST Participants with no active disease need to meet the following criteria:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This option is for children in the group the trial calls EWS/OST who have no active disease. Their first dose of study drug must come within 60 days of their most recent therapy. Only one option has to fit.",
+        "story": "Lily has neuroblastoma, so this option doesn't seem to be for her."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is for EWS/OST participants; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        15,
+        29
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 30,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.59,
+      "role": "rule",
+      "shown": false,
+      "text": "Timing from prior therapy: Enrollment (first dose of study drug) no later than 60 days from most recent therapy.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        15
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 31,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "EWS/OST Participants with active disease need to meet the following criteria:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. It is for children in the trial's EWS/OST group who have active disease. They need a recent treatment for relapsed or refractory disease and must be stable (SD) or better on it.",
+        "story": "Lily has neuroblastoma, and it was called high-risk. This rule sits under the EWS/OST group, which is a different group from hers."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is for EWS/OST participants; Lily has neuroblastoma.",
+        "sentences": [
+          4
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        15,
+        31
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 32,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.03,
+      "role": "rule",
+      "shown": false,
+      "text": "Received at least one recent treatment for their relapse/refractory disease and is stable (SD) or better on this treatment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does the trial check that Lily can swallow capsules?",
+        "means": "This trial asks that children be able to swallow capsules.",
+        "story": "The story says Lily had isotretinoin and then took eflornithine. It doesn't say whether she can swallow capsules."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She took eflornithine before, but the story does not say whether she can swallow capsules.",
+        "sentences": [
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 33,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.75,
+      "role": "rule",
+      "shown": false,
+      "text": "5. Participants must be able to swallow capsules.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This rule is for children with cancer in the brain or spinal cord (CNS disease) who take steroids now. Their dose must be steady for at least one week, and fluid buildup in the brain (hydrocephalus) must not be getting worse.",
+        "story": "Lily's neuroblastoma spread to her bones and came back in her bones. The story doesn't mention cancer in her brain or spinal cord."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Lily's disease is in her bones, with no CNS disease mentioned, so this line for children with CNS disease does not apply.",
+        "sentences": [
+          4,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the label wrong",
+      "position": 34,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.69,
+      "role": "rule",
+      "shown": false,
+      "text": "6. Participants with CNS disease currently taking steroids must have been on a stable dose of steroids for at least one week and must not have progressive hydrocephalus at enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What recovery and wait time after chemo does this trial ask for Lily?",
+        "means": "The trial asks that children have fully recovered from the short-term harmful effects of all earlier chemo. The rule also names timelines, which are not shown here.",
+        "story": "Lily has had chemo before, including high-dose chemo. The story doesn't say how she has recovered from it."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks for recovery from acute toxic effects of prior chemo within timelines. The story gives no current recovery status or timing of the latest therapy.",
+        "sentences": [
+          9,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 35,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.04,
+      "role": "requirement",
+      "shown": false,
+      "text": "7. Participants must have fully recovered from the acute toxic effects of all prior anti- cancer chemotherapy and be within the following timelines:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "When did Lily last have chemo that lowers blood counts?",
+        "means": "The trial asks for no chemo that lowers blood counts (myelosuppressive) in the 2 weeks before sign-up. The wait is 6 weeks after a nitrosourea, a kind of chemo.",
+        "story": "The story says Lily's cancer came back about two months ago. It doesn't say whether she has had chemo since then."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Needs no myelosuppressive chemo in the last 2 weeks. The story says relapse was found two months ago, but not what treatment she has had since.",
+        "sentences": [
+          9,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 36,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.81,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Myelosuppressive chemotherapy: Must not have received within 2 weeks of enrollment onto this study (6 weeks if prior nitrosourea).",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does the 7-day wait apply to any medicine Lily has taken, such as eflornithine?",
+        "means": "The trial asks for at least 7 days after a child finishes a small molecule inhibitor, a kind of cancer medicine. Some of these medicines need a longer wait.",
+        "story": "Lily took eflornithine after dinutuximab and isotretinoin. The story doesn't say when she stopped it, or whether any of her medicines is a small molecule inhibitor."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether she has had a small molecule inhibitor or when. Eflornithine is not clearly such an inhibitor, and no recent treatment is described.",
+        "sentences": [
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 37,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.97,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Small Molecule Inhibitor (anti-neoplastic agent): At least 7 days since the completion of therapy with a small molecule inhibitor. For agents that have known adverse events occurring beyond 7 days after administration, this period must be extended beyond the time during which adverse events are known to occur. The duration of this interval must be discussed with the Study Chair.",
+      "warnings": [
+        "Flesch-Kincaid grade 10.0, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "When did Lily last get dinutuximab or any other immunotherapy?",
+        "means": "Children need at least 4 weeks since any immunotherapy, such as tumor vaccines or CAR-T cells. For anti-GD2 antibodies like dinutuximab, the wait is at least 2 weeks.",
+        "story": "Lily had dinutuximab as part of her first treatment. The story doesn't say when her last dose was, or whether she has had other immunotherapy since."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She had dinutuximab as part of first treatment, but the story does not say when it ended or whether she has had other immunotherapy since relapse.",
+        "sentences": [
+          8,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 38,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.68,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Immunotherapy: At least 4 weeks since the completion of any type of immunotherapy, e.g. tumor vaccines, CAR-T cells except for anti-GD2 Monoclonal antibodies (ex. naxitamab, dinutuximab, etc.) which should be at least 2 weeks since prior treatment with a monoclonal antibody.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has it been at least 14 days since Lily's last radiation treatment?",
+        "means": "The trial asks for at least 14 days since the last radiation treatment. Radiation given to ease symptoms at a site the trial isn't targeting is an exception. The full rule lists more.",
+        "story": "Lily had radiation as part of her first treatment. The story doesn't say when her last radiation was."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She had radiation during first treatment, which ended long ago, but the story does not say whether she has had radiation since relapse. The DIPG part does not apply to her.",
+        "sentences": [
+          5,
+          7,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 39,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.11,
+      "role": "rule",
+      "shown": false,
+      "text": "4. XRT: At least 14 days since the last treatment except for radiation delivered with palliative intent to a non-target site.\n\n      Note: Participants with DIPG will be required to have had up front standard of care radiation. As above, participants with DIPG must be between 30-60 days post initial up- front radiation therapy.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 40,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "5. Stem Cell Transplant:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Did Lily's transplant use donor cells, so that this rule applies to her?",
+        "means": "After a transplant with a donor's cells (allogeneic), the trial asks for no sign of active graft vs. host disease. That is when donor cells attack the body.",
+        "story": "Lily had a stem cell transplant. The story doesn't say whether the cells came from a donor, or whether she has graft vs. host disease."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She had a stem cell transplant, but the story does not say whether it was allogeneic. High-dose chemo with stem cell transplant in neuroblastoma is usually autologous, but the story does not state it.",
+        "sentences": [
+          7
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35,
+        40
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 41,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.65,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Allogeneic: No evidence of active graft vs. host disease",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does the date of Lily's transplant meet the trial's 45-day wait?",
+        "means": "The trial asks that at least 45 days have passed since a stem cell transplant. This holds whether the cells came from a donor or from the child.",
+        "story": "Lily had a stem cell transplant early in her first treatment. The antibody dinutuximab, isotretinoin and eflornithine came after it."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "She had a transplant as part of first treatment, which took about a year and a half and ended before the relapse found two months ago, and she then received dinutuximab, isotretinoin and eflornithine. So well over 45 days have passed since the transplant.",
+        "sentences": [
+          5,
+          7,
+          8,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35,
+        40
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 42,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.21,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Allo/Auto: ≥ 45 days must have elapsed since transplant.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "quote: not this line's own text"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": null,
+        "model_label": null,
+        "reason": "MIBG therapy was only discussed as an option. The story does not say she has received it.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the judgment failed a check",
+      "position": 43,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "rule",
+      "shown": false,
+      "text": "6. MIBG Therapy: At least 6 weeks since treatment with MIBG therapy.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Lily's current Lansky performance score?",
+        "means": "This trial is for children whose Lansky or Karnofsky score is 60 or higher. These are scores that rate how well a person can do daily activities.",
+        "story": "Lily has some bone pain and gets tired, but she still goes to first grade most days. The story doesn't give her score."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No score is given. She has some bone pain and tiredness but attends first grade most days, which suggests good function, but no score is stated.",
+        "sentences": [
+          12
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 44,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.59,
+      "role": "rule",
+      "shown": false,
+      "text": "8. Participants must have a Lansky or Karnofsky Performance Scale score of >/= 60",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 45,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "9. Participants must have adequate organ function at the time of enrollment:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Lily's current ANC, and has she had G-CSF or Neulasta recently?",
+        "means": "The trial asks for blood counts to have recovered. One type of white blood cell (ANC) must be 750/μL or higher, without help from growth-factor shots (G-CSF, Neulasta).",
+        "story": "The story doesn't say what Lily's ANC is now, or whether she has had these shots."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No blood counts are mentioned in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        45
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 46,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.14,
+      "role": "rule",
+      "shown": false,
+      "text": "Hematological: Hematological recovery as defined by ANC ≥750/μL (unsupported- >24 hrs off G-CSF and 7 days off neulasta)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Lily's most recent AST and ALT liver blood tests show?",
+        "means": "The trial asks for liver blood tests (AST and ALT) below 10x the upper limit of normal, checked at sign-up.",
+        "story": "The story doesn't mention any liver tests for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No liver tests are mentioned in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        45
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 47,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.14,
+      "role": "rule",
+      "shown": false,
+      "text": "Liver: Adequate liver function as defined by AST and ALT <10x upper limit of normal",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        45
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 48,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Cardiac: all participants must have:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Lily need a troponin blood test, and when would it be done?",
+        "means": "This trial asks for a normal result on a blood test called cardiac troponin, which is a heart test. It is one of the heart checks.",
+        "story": "The story doesn't mention a troponin test or any heart test for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No troponin result is given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        45,
+        48
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 49,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.14,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Normal serum Cardiac Troponin Concentration",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Lily had a BNP blood test, and would it be needed for this trial?",
+        "means": "The trial asks for a normal BNP level, a blood test (B-type natriuretic peptide) that is part of checking the heart.",
+        "story": "The story doesn't mention a BNP test or any heart test for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No BNP result is given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        45,
+        48
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 50,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.67,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Normal BNP (B-type natriuretic peptide) Level",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Lily had an EKG, and does this trial need a new one?",
+        "means": "This trial asks for a heart tracing (EKG) with a QTcF of 470 msec or less, or an EKG with no significant findings. QTcF is a term for a heart-rhythm measurement.",
+        "story": "The story doesn't mention a heart test for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No EKG or QTcF result is given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        45,
+        48
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 51,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.94,
+      "role": "rule",
+      "shown": false,
+      "text": "3. A QTcF ≤ 470 msec (or EKG with no significant findings)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        45,
+        48
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 52,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "4. Normal ECHO defined as:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Lily need a new heart ultrasound (echocardiogram) before starting this trial?",
+        "means": "The trial asks for a normal heart ultrasound (echocardiogram). It needs a shortening fraction of 27% or more, or an ejection fraction of 50% or more. The ejection fraction can also come from a radionuclide angiogram, a heart scan.",
+        "story": "The story doesn't mention a heart test for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No echocardiogram result is given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        45,
+        48,
+        52
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 53,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.76,
+      "role": "rule",
+      "shown": false,
+      "text": "i. Shortening fraction of ≥ 27% by echocardiogram, or ii. Ejection fraction of ≥ 50% by echocardiogram or radionuclide angiogram",
+      "warnings": [
+        "Flesch-Kincaid grade 8.8, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        45
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 54,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Renal: Participants must have adequate renal function defined as:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Lily's most recent kidney function (eGFR) result?",
+        "means": "This option is for children under 17. Kidney function (eGFR), worked out from height and a blood test (creatinine) or by a radioisotope test, must be 70 or higher mL/min/1.73 m2. Only one option has to fit.",
+        "story": "Lily is six, so this age group fits her. The story doesn't mention a kidney test."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She is six, so this age band applies, but no kidney function result is given.",
+        "sentences": [
+          0
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        45,
+        54
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 55,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.98,
+      "role": "rule",
+      "shown": false,
+      "text": "1. For participants < 17 years old: estimated Glomerular Filtration rate (eGFR) as calculated from the Bedside Schwartz equation (in units of mL/min/1.73 m2) or via radioisotope GFR of ≥ 70 mL/min/1.73 m2. The Bedside Schwartz equation is: [(0.413) X (Height in cm)] / SCr",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several kidney options, and only one has to fit. This option is for participants 17 years old or older, using a kidney filtering measure (eGFR) of at least 70 mL/min/1.73 m2.",
+        "story": "Lily is six, almost seven, so she is younger than 17. This option is for an older age group."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is the option for participants 17 or older. She is six, so the other age band applies and this one does not.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        45,
+        54
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 56,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.1,
+      "role": "rule",
+      "shown": false,
+      "text": "2. For participants ≥17 years old: estimated Glomerular Filtration rate (eGFR) as calculated from the Cockcroft and Gault formula (in units of mL/min/1.73 m2) or via radioisotope GFR of ≥ 70 mL/min/1.73 m2. The Cockcroft and Gault formula is: [(140-age) x (Wt in kg) x (0.85 if female)] / (72 x SCr)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "Children who are old enough to become pregnant must have a negative pregnancy test and agree to birth control. Those who are breast-feeding must agree to stop.",
+        "story": "Lily is six, almost seven. This rule is for older children and adults, not for a child her age."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "She is six, too young to be pregnant, of childbearing potential or breast-feeding, so this line does not apply.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 57,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.57,
+      "role": "rule",
+      "shown": false,
+      "text": "10. Participants of childbearing potential must have a negative pregnancy test. Participants of childbearing potential must agree to use an effective birth control method. Participants who are lactating must agree to stop breast-feeding.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What consent forms would Lily's family need to sign for this trial?",
+        "means": "Before a child starts, the trial needs written permission, called informed consent. It comes from the child's legal representative, following hospital and FDA guidelines.",
+        "story": "The story doesn't mention consent or any consent forms for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether any consent has been signed.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 58,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.32,
+      "role": "rule",
+      "shown": false,
+      "text": "11. Written informed consent in accordance with institutional and FDA guidelines must be obtained from all participants (or participants' legal representative).",
+      "warnings": [
+        "Flesch-Kincaid grade 8.3, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Lily's body surface area now?",
+        "means": "The trial can't include children whose body surface area (BSA) is under 0.25 m2. BSA is a measure of body size.",
+        "story": "Lily is six, almost seven. The story doesn't give her height or weight."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line excludes a body surface area under 0.25 m2. A six-year-old's BSA is not stated, and a child of six is very unlikely to be that small, but the story gives no measurement.",
+        "sentences": [
+          0
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 60,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.16,
+      "role": "rule",
+      "shown": false,
+      "text": "1. BSA of <0.25 m2",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is Lily getting any medicine now that this trial counts as an investigational drug?",
+        "means": "The trial can't include children who are currently getting another investigational drug, which is a medicine still being tested.",
+        "story": "Lily's team talked about clinical trials, including one of CAR T-cell therapy. The story doesn't say whether Lily is getting an investigational drug now."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says only that clinical trials were discussed as options. It does not say she is currently receiving an investigational drug.",
+        "sentences": [
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 61,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 11.7,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Investigational Drugs: Participants who are currently receiving another investigational drug are excluded from participation.",
+      "warnings": [
+        "Flesch-Kincaid grade 11.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is Lily getting any anti-cancer medicine now, and have her blood counts fully recovered from chemo?",
+        "means": "The trial can't include children who are currently getting other anti-cancer medicines. It also asks that blood counts and bone marrow have fully recovered from earlier chemo.",
+        "story": "Lily's cancer came back in her bones about two months ago. Her team talked about treatment options, but the story doesn't say if she is getting any now."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Treatments for the relapse are only being discussed, and the story does not say whether she is now on anticancer drugs. Her blood count recovery from prior chemo is also not given.",
+        "sentences": [
+          9,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 62,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.73,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Anti-cancer Agents: Participants who are currently receiving other anticancer agents are not eligible. Participants must have fully recovered from the hematological and bone marrow suppression effects of prior chemotherapy.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Lily have any infection now that the trial doctor would call uncontrolled?",
+        "means": "The trial can't include children who have an uncontrolled infection. They can be in the trial once the trial doctor judges the infection well controlled.",
+        "story": "The story doesn't mention any infection for Lily now."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any infection.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 63,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.07,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Infection: Participants who have an uncontrolled infection are not eligible until the infection is judged to be well controlled in the opinion of the investigator.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What does the safety monitoring in this trial ask of Lily and her family?",
+        "means": "The trial can't include children whom the investigator thinks may not be able to follow the study's safety monitoring, or may follow it poorly.",
+        "story": "The story doesn't speak to this rule. It doesn't say what the safety monitoring involves for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This depends on the investigator's opinion about compliance. The story does not address it.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 64,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.3,
+      "role": "rule",
+      "shown": false,
+      "text": "5. Participants who, in the opinion of the investigator, may not be able to comply with the safety monitoring requirements of the study, or in whom compliance is likely to be suboptimal, should be excluded.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.3, above 8"
+      ]
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT06465199",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 48,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 48,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "ed7bec721a871a188a170e5c2e41f160d1f656f07392f9fcd5dda3a7180fd4ef",
+  "story": {
+    "id": "nb",
+    "sha256": "a7c524ed39523be5d3a47c09acb5f656542bb8a966f02894afe0e9e7fa414387",
+    "version": "v1"
+  },
+  "title": "Eflornithine (DFMO) and AMXT 1501 for Neuroblastoma, CNS Tumors, and Sarcomas"
+}

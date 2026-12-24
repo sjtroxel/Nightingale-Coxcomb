@@ -1,0 +1,1290 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this trial option only for osteosarcoma that has already spread?",
+        "means": "This is one of several options; only one has to fit. It is for children newly diagnosed with high-risk osteosarcoma that has spread.",
+        "story": "Jess's biopsy showed osteosarcoma. Her scans showed no sign that it had spread."
+      },
+      "headings": [
+        2
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "Cohort 1 needs newly diagnosed metastatic high-risk osteosarcoma. The story says scans showed no spread, which conflicts with this. Cohorts are options.",
+        "sentences": [
+          3,
+          4
+        ],
+        "timing": false
+      },
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.66,
+      "role": "requirement",
+      "shown": false,
+      "text": "1. For study entry, the suspected diagnosis of osteosarcoma may be based on clinical judgement. Biopsy confirmation is required for treatment but as this protocol has biologic aims from serial tumor samples, some patients will be enrolled prior to open biopsy. Patients must have a histologic new diagnosis of metastatic high-risk osteosarcoma to start OstEvo systemic therapy. For purposes of this protocol, newly diagnosed, high-risk metastatic osteosarcoma includes:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this trial only for osteosarcoma that has already spread?",
+        "means": "This is one of several options; only one has to fit. This option is for children with at least 1 spot of cancer that has spread outside the lungs (extrapulmonary metastasis), shown on a scan.",
+        "story": "Scans, including a CT scan and a bone scan, showed no sign that Jess's cancer had spread."
+      },
+      "headings": [
+        2
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The line asks for at least one extrapulmonary metastasis. CT and bone scans showed no sign of spread. This is one of several alternative ways to qualify.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        3
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.58,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Having at least 1 extrapulmonary metastasis, radiographic confirmation of metastasis is adequate, and/or",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this option only for cancer that had already spread at diagnosis?",
+        "means": "This is one of several options, and only one has to fit. It is for children whose cancer had already spread (metastases) at diagnosis, and surgery can't remove the spread. The trial's investigator decides.",
+        "story": "Jess's CT scan and bone scan showed no sign that her cancer had spread. She had limb-sparing surgery about six weeks ago."
+      },
+      "headings": [
+        2
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The line asks for unresectable metastases at diagnosis. The story reports no spread, and the tumor was removed by limb-sparing surgery. This is one of several alternative ways to qualify.",
+        "sentences": [
+          4,
+          6
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        3
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.22,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Unresectable metastases at diagnosis as determined by the investigator",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does the trial count the 29 days for Jess's chemo?",
+        "means": "This is one of several options, and only one has to fit. A child must start the trial before day 29 after chemo began. One standard MAP chemo cycle before is acceptable.",
+        "story": "Jess had chemo first, then surgery about six weeks ago. Now she is on chemo again."
+      },
+      "headings": [
+        2
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "Cohort 1 needs enrollment before day 29 of chemotherapy. She had chemo before surgery about six weeks ago and is now on more chemo, so chemo began well over 29 days ago. Cohorts are options.",
+        "sentences": [
+          5,
+          6,
+          7
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.05,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Patients may have started systemic conventional chemotherapy but must enroll on this study prior to day 29 of chemotherapy initiation. Having received a single standard MAP cycle (AP x 1 and HDMTX up to 2 times) of chemotherapy prior to enrollment is acceptable",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this option only for osteosarcoma that has come back and spread?",
+        "means": "This is one of several options, and only one has to fit. It is for children whose osteosarcoma vanished on scans after first treatment, then came back and spread. The full rule lists more.",
+        "story": "Scans showed no sign that Jess's cancer had spread. She is now having chemo after her surgery."
+      },
+      "headings": [
+        7
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "Cohort 2 needs a relapse after a complete response. She is still in her first course of treatment with no spread, so this conflicts. Cohorts are options.",
+        "sentences": [
+          4,
+          7
+        ],
+        "timing": false
+      },
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.17,
+      "role": "requirement",
+      "shown": false,
+      "text": "1. Patients must have achieved a radiographically confirmed complete response as determined by the investigator from initial therapy and then relapsed with metastatic high-risk osteosarcoma. No strict size criteria of pulmonary or additional nodules for eligibility are required. For purposes of this protocol, relapsed, metastatic, high-risk osteosarcoma includes:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this option only for children whose osteosarcoma has come back after treatment?",
+        "means": "This is one of several options, and only one has to fit. It is for children whose osteosarcoma has come back and spread, after a complete response to first treatment.",
+        "story": "Jess's scans showed no sign her cancer had spread. Her current chemo is meant to kill any cancer cells that are left."
+      },
+      "headings": [
+        7
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "These are relapse scenarios. The story describes a first course of treatment with no known spread and no relapse. Cohorts are options.",
+        "sentences": [
+          4,
+          7
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        8
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.54,
+      "role": "rule",
+      "shown": false,
+      "text": "a. First relapse within 24 months of start of first chemotherapy or b. First relapse involving more than one lung nodule, or the lung and any extrapulmonary sites or c. First relapse with pleural disruption at relapse as determined by the investigator which can be determined by CT scan and/or d. Multiply relapsed patients are eligible provided the current relapse is in the context of a radiographically confirmed complete response on the scans preceding the relapse making them potentially eligible for OstEvo 2. Patients may have received only a single cycle of ifosfamide-containing conventional chemotherapy ever and included for the relapse making them eligible for OstEvo, but must enroll on this study prior to day 22 of the first cycle post-relapse",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. It is for children with newly diagnosed osteosarcoma who don't fit Cohort 1 or Cohort 2.",
+        "story": "Jess's biopsy showed osteosarcoma, a bone cancer in her thighbone. Scans showed no sign that it had spread."
+      },
+      "headings": [
+        10
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "She was newly diagnosed with osteosarcoma and has no known metastasis or relapse, so she does not fit Cohort 1 or 2. Cohorts are options.",
+        "sentences": [
+          3,
+          4,
+          7
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 11,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.85,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Patients with newly diagnosed osteosarcoma who are not eligible for Cohorts 1 or 2.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Did Jess's biopsy leave enough material for the trial's research?",
+        "means": "This option is for children whose first biopsy (a small piece of tissue taken to test) did not give enough material for the trial's research. It is one of several options, and only one has to fit.",
+        "story": "Jess had a biopsy that showed osteosarcoma. The story doesn't say whether it gave enough material for research."
+      },
+      "headings": [
+        10
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether the biopsy had enough material for research.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 12,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.36,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Diagnostic biopsy has insufficient material for research.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.4, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is Jess in the MSK IRB 12-245 research study?",
+        "means": "In Cohort 3, this option is for children in a research study that collects body samples (MSK IRB 12-245), with cancer surgery planned at MSK. It is one of several options, and only one has to fit.",
+        "story": "Jess had limb-sparing surgery about six weeks ago. The story doesn't say where it was done, or whether Jess is in that study."
+      },
+      "headings": [
+        10
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention this protocol or where surgery is planned. Her surgery has already happened.",
+        "sentences": [
+          6
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 13,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.55,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Must be enrolled on MSK IRB 12-245, biospecimen research protocol, with oncologic surgeries planned to be performed at MSK.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Would an orthopedic surgeon need to assess a research biopsy for Jess in this trial?",
+        "means": "This option is for children in Cohort 3 only. An orthopedic (bone) surgeon must judge that a research biopsy will not raise the risk of the cancer coming back in the same place.",
+        "story": "The story doesn't mention a research biopsy or a surgeon's view of one for Jess."
+      },
+      "headings": [
+        10
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says nothing about a surgeon's assessment of a research biopsy.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 14,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.35,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Orthopedic surgeon assessment is that a research biopsy will not increase the risk of local recurrence.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.3, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does the research biopsy have to come before any chemotherapy, including chemo Jess already had?",
+        "means": "This is one of several options; only one has to fit. Cohort 3 asks for the child's agreement and a parent's consent to one research biopsy before chemotherapy starts. The full rule lists more.",
+        "story": "Jess had chemo first, to make the tumor smaller. The story doesn't mention a research biopsy."
+      },
+      "headings": [
+        10
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say anyone has agreed to a research biopsy. She has already had chemo, which may make the pre-chemo timing impossible, but the story does not settle this.",
+        "sentences": [
+          5
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 15,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.7,
+      "role": "rule",
+      "shown": false,
+      "text": "5. Patients must be willing to assent, and consenting party must consent to the single research biopsy prior to the initiation of chemotherapy. Patients over 18 must consent to research biopsies at study entry.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "For this part of the trial, children must be older than 6 and younger than 50 when they are signed up.",
+        "story": "Jess is fifteen, which is within that age range."
+      },
+      "headings": [
+        16
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "She is fifteen, which is within the required age range.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 17,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.42,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Age: Patient must be > 6 and < 50 years of age at the time of study enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is Cohort 1 or 2 only for osteosarcoma that has spread?",
+        "means": "For Cohorts 1 and 2, the trial is for children whose osteosarcoma has spread (metastatic) and is high-risk. It also points to cohort criteria listed elsewhere.",
+        "story": "Jess's CT scan and bone scan showed no sign that her osteosarcoma had spread."
+      },
+      "headings": [
+        16
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The line requires metastatic high-risk osteosarcoma. Scans showed no sign of spread, so this conflicts.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 18,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.59,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Disease Status: Metastatic high-risk osteosarcoma with cohort specific criteria above",
+      "warnings": [
+        "Flesch-Kincaid grade 8.6, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Jess's most recent Lansky score?",
+        "means": "For cohorts 1 and 2 only. Children under 16 need a Lansky score above 50, a rating of daily activity, within 28 days before being signed up.",
+        "story": "Jess is 15. She is at school part time and uses her crutches a little less each week. The story doesn't give her Lansky score."
+      },
+      "headings": [
+        16
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No performance score is given. She is back at school part time but this does not give a Lansky score.",
+        "sentences": [
+          10,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 19,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.45,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Performance Level: Karnofsky ≥ 50% for patients > 16 years of age and Lansky > 50 for patients < 16 years of age within 28 days prior to enrollment.",
+      "warnings": [
+        "a number that is in none of its sources: 15"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Can Jess swallow tablets and capsules whole, or does the trial allow another form?",
+        "means": "Children must be able to swallow pills or capsules whole when no liquid form is sold or the protocol doesn't say a tablet may be dissolved. This applies to Cohorts 1 and 2 only.",
+        "story": "The story doesn't say whether Jess can swallow pills or capsules whole."
+      },
+      "headings": [
+        16
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether she can swallow tablets or capsules.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 20,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.98,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Oral Medications: Patients must be able to swallow oral medications as whole tablets/capsule form if a commercially available oral suspension is not available or if tablet dissolution is not stated in the protocol.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [
+        16
+      ],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 21,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "5. Organ Function Requirements:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [
+        16
+      ],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        21
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 22,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "1. Adequate Hematologic function, defined as:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What do Jess's latest blood, kidney, liver and heart tests show?",
+        "means": "The trial asks that blood counts, kidney tests, liver tests and a heart rhythm test (QTc) fall within set limits. The full rule lists more.",
+        "story": "The story doesn't mention any blood, kidney, liver or heart test results for Jess."
+      },
+      "headings": [
+        16
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no blood counts, kidney or liver values, or heart findings.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        21,
+        22
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 23,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.62,
+      "role": "rule",
+      "shown": false,
+      "text": "i. Absolute neutrophil count > 250 cells/mcL ii. Platelet count > 50,000/mcL b. Adequate Renal Function, defined as: i. May use creatinine clearance (estimated or by cystatin C) or radioisotope GFR > 70 mL/min/1.73m2 or estimated GFR (eGFR) in pediatric patients ii. A serum creatinine based on age/sex (use the Schwartz formula for estimating GFR) c. Adequate Liver Function, defined as: i. Total bilirubin < 1.5 x ULN for age ii. AST and ALT < 3 x ULN for age d. Adequate Cardiac Function, defined as: i. No history of congenital prolonged QTc syndrome ii. Correct QT (using Fridericia's correction [QTcF]) interval < 480 msec.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask for a heart test, such as an echocardiogram or MUGA scan, for Jess?",
+        "means": "This rule is for Cohorts 1 and 2. It asks for a heart test (echocardiogram or MUGA scan) showing the heart pumps at more than 55 %. It also asks for written consent and assent. The full rule lists more.",
+        "story": "The story doesn't mention a heart test or any consent forms for Jess."
+      },
+      "headings": [
+        16
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no heart ejection fraction result and does not say whether anyone is willing to assent or consent.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 24,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.8,
+      "role": "rule",
+      "shown": false,
+      "text": "1. QTcF = QT / RR(0.33), where RR = 60 / heart rate in bpm iii. Left ventricular ejection fraction (LVEF) > 55 % on echocardiogram or MUGA 6. Assent and Consent: Patients at least 7 years old and less than 18 years old must be willing to assent, and consenting party must consent to research biopsies in Cohort 1. Patients 18 years and older must consent to research biopsies at study entry. All patients and/or their parents or legal guardians must have the ability to understand and the willingness to sign a written informed consent or assent document.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is the tissue from Jess's biopsy enough for this trial?",
+        "means": "For Cohorts 1 and 2, the trial asks for enough biopsy tumor tissue, or a research biopsy before treatment. It also requires research biopsies after cycles 1 and 2, done by surgery that opens the chest (thoracotomy).",
+        "story": "Jess had a biopsy that showed osteosarcoma. The story doesn't say whether that tissue is enough for this rule."
+      },
+      "headings": [
+        16
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says she had a biopsy but not whether tissue is adequate or whether she would agree to research biopsies.",
+        "sentences": [
+          3
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 25,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.05,
+      "role": "rule",
+      "shown": false,
+      "text": "7. Tumor Tissue: Patients must have adequate biopsy tumor tissue, or the patient is willing to undergo a pretreatment research biopsy. A research biopsy following cycles 1 and 2 of treatment done with the thoracotomy procedure will be required. Availability of these paired biopsies will be informative to understanding mechanisms of response and resistance to initial therapy in osteosarcoma and may benefit future patients with this rare cancer.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.0, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is Jess on MSK IRB 12-245, and does this rule apply to her cohort?",
+        "means": "For Cohorts 1 and 2 only, children must be signed up on a research study that collects biospecimens (samples), MSK IRB 12-245. Their cancer surgeries must be planned at MSK.",
+        "story": "The story doesn't say whether Jess is on that study. It doesn't say where her surgery was done or is planned."
+      },
+      "headings": [
+        16
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention this biospecimen protocol or where surgery is planned.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 26,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.82,
+      "role": "rule",
+      "shown": false,
+      "text": "8. Concurrent Study Enrollment: Must be enrolled on MSK IRB 12-245, biospecimen research protocol, with oncologic surgeries planned to be performed at MSK.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask for a pregnancy test or birth control talk for a 15-year-old like Jess?",
+        "means": "Participants who are old enough to become pregnant must agree to use birth control, or abstinence, during treatment and for 12 months after it ends. They must tell their doctor right away about a pregnancy or a suspected one.",
+        "story": "Jess is fifteen. The story doesn't say whether this rule applies to her."
+      },
+      "headings": [
+        16
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She is fifteen, so the story does not tell us about pregnancy, child-bearing potential or willingness to use contraception.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 27,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.89,
+      "role": "rule",
+      "shown": false,
+      "text": "9. Pregnancy or Breast Feeding: The effects of the chemotherapeutic agents in OstEvo on the developing human fetus are unknown. For this reason and because OstEvo agents as well as other therapeutic agents used in this trial are known to be teratogenic, participants of child-bearing potential must agree to use adequate contraception (hormonal or barrier method of birth control; abstinence) during study therapy and for 12 months following the completion of study therapy. Should a participant become pregnant or suspect pregnancy while participating in this study, they should inform their treating physician immediately.",
+      "warnings": [
+        "a number that is in none of its sources: 15"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What does this trial ask of Jess about contraception?",
+        "means": "The trial asks anyone old enough now to become pregnant or father a child to use birth control until 12 months after chemotherapy ends. Children must also be willing and able to follow the plan.",
+        "story": "Jess is fifteen. The story doesn't say whether this rule applies to her."
+      },
+      "headings": [
+        16
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She is fifteen, so the story says nothing about childbearing potential or contraception. It also does not say whether she is willing and able to follow the protocol.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 28,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.66,
+      "role": "rule",
+      "shown": false,
+      "text": "10. Contraception: Women of childbearing potential should adhere to contraception from enrollment through 12 months after completion of systemic chemotherapy administration. Men who are sexually active with women of childbearing potential should adhere to contraception from enrollment through 12 months after completion- of systemic chemotherapy administration 11. Protocol Adherence: Patient is willing and able to comply with the protocol for the duration of the study including undergoing treatment and scheduled visits and evaluations.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Are any of Jess's current chemo drugs counted as investigational agents under this rule?",
+        "means": "For Cohorts 1 and 2, the trial can't include children who are getting any other investigational agent (a treatment still being tested) for osteosarcoma.",
+        "story": "Jess is on chemo with methotrexate, doxorubicin and cisplatin. The story doesn't say whether any of these is an investigational agent for her."
+      },
+      "headings": [
+        30
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line excludes children on other investigational agents. The story names only standard chemo drugs (methotrexate, doxorubicin, cisplatin) and does not mention any investigational agent, so it is not settled.",
+        "sentences": [
+          7,
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 31,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 12.22,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Patients who are receiving any other investigational agents for osteosarcoma therapy are ineligible.",
+      "warnings": [
+        "Flesch-Kincaid grade 12.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "never word \"ruled out\"",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess have any infection or condition that would rule out a part of OstEvo therapy?",
+        "means": "The trial can't include children who have an uncontrolled long-lasting or current infection, or another condition that makes any part of the OstEvo treatment unsafe to give.",
+        "story": "The story doesn't mention an infection. It doesn't say whether Jess has any condition that could affect the OstEvo treatment."
+      },
+      "headings": [
+        30
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says nothing about infections or conditions that would contraindicate the therapy.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the explanation failed a check",
+      "position": 32,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": 10.22,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Patient with an uncontrolled chronic or active infection or another condition where any component of OstEvo therapy would be contraindicated.",
+      "warnings": [
+        "Flesch-Kincaid grade 10.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess have any history of heart disease that this rule covers?",
+        "means": "The trial can't include children with a history of heart disease, such as uncontrolled high blood pressure in the past 12 months, ongoing heart rhythm problems, unstable angina, symptomatic heart failure, or a prior heart attack. The full rule lists more.",
+        "story": "The story doesn't mention Jess's heart or any heart tests. It names the chemo drugs doxorubicin and cisplatin."
+      },
+      "headings": [
+        30
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any heart disease or heart history.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 33,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.06,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Patients with a history of heart disease including, but not limited to: uncontrolled hypertension within 12 months prior to enrollment; ongoing cardiac dysrhythmias ≥ grade 2 or atrial fibrillation of any grade; unstable angina, symptomatic congestive heart failure, or prior myocardial infarction.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Would Jess's current chemo count as additional medicines under this rule?",
+        "means": "In Cohorts 1 and 2, the trial can't include children getting additional medicines to treat cancer. Cannabis-based and other alternative medicines don't count against this.",
+        "story": "Jess is having chemo with methotrexate, doxorubicin and cisplatin. The story doesn't say if these count as additional."
+      },
+      "headings": [
+        30
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She is receiving chemotherapy (methotrexate, doxorubicin, cisplatin) to treat cancer, but that is the standard chemo the trial adds to. The story does not say whether she gets any additional cancer medicines beyond it.",
+        "sentences": [
+          7,
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 34,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 10.26,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Patients must not be receiving any additional medicines being given for the specific purpose of treating cancer. Alternative medications including, but not limited to cannabis-based products would not be a reason for exclusion.",
+      "warnings": [
+        "Flesch-Kincaid grade 10.3, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess have any condition that could affect how her gut absorbs medicines taken by mouth?",
+        "means": "For Cohorts 1 and 2 only: the trial can't include children who have a medical or surgical condition that would affect how the gut absorbs medicines taken by mouth.",
+        "story": "The story doesn't say whether Jess has any such condition."
+      },
+      "headings": [
+        30
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any gastrointestinal or absorption problems or surgeries.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 35,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.8,
+      "role": "rule",
+      "shown": false,
+      "text": "5. Patients with any medical or surgical conditions that would interfere with gastrointestinal absorption of oral agents.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.8, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Jess ever had radiation treatment to her heart?",
+        "means": "The trial can't include children who have had radiation treatment aimed at the heart. This rule is under Cohorts 1 and 2 only.",
+        "story": "The story doesn't mention radiation to Jess's heart. It names her chemo drugs and her surgery, but no radiation."
+      },
+      "headings": [
+        30
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any radiation, including to the heart.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 36,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.44,
+      "role": "rule",
+      "shown": false,
+      "text": "6. Patients may not have received prior cardiac irradiation.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Jess ever been in the OstEvo trial?",
+        "means": "For Cohort 2 only, the trial can't include children who have already been in a trial called OstEvo.",
+        "story": "The story doesn't mention OstEvo or any earlier trial for Jess."
+      },
+      "headings": [
+        37
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether she was previously enrolled in OstEvo. She is newly diagnosed and on first-line chemo, but that does not rule out prior enrollment.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 38,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.04,
+      "role": "rule",
+      "shown": false,
+      "text": "5. Patients must not have previously been enrolled in OstEvo",
+      "warnings": [
+        "Flesch-Kincaid grade 8.0, above 8"
+      ]
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT07477457",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 27,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 27,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "16f2429dee201a46d7d9e23f2a9d0081b87786c88d5ff1840a9a874c72e230c8",
+  "story": {
+    "id": "osteo",
+    "sha256": "84d558bf2cde5f73d1185fc3138a436d3264077e2c323e323d50497f9e73cfd7",
+    "version": "v1"
+  },
+  "title": "A Study of Gefitinib, Trametinib, Disulfiram, and Sunitinib in Addition to Standard Chemotherapy in People With Osteosarcoma"
+}

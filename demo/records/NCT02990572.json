@@ -1,0 +1,199 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for Amish and Mennonite men and women age 18 or older.",
+        "story": "Nora is four, so this option is for adults and not for her."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This line is for adults 18 or older; Nora is four, so it is for a different group. It is one of two age-based options, and the child option is the one that fits.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.21,
+      "role": "rule",
+      "shown": false,
+      "text": "Amish and Mennonite men and women age 18 or older",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Nora's family belong to the Amish or Mennonite community for this option?",
+        "means": "This is one of several options, and only one has to fit. This option is for Amish and Mennonite children, with a parent's permission.",
+        "story": "The story doesn't say whether Nora is Amish or Mennonite. It says she is four and has ALL."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This line is for Amish or Mennonite children with parental permission. Nora is a child, but the story does not say she is Amish or Mennonite, only that they live in the Midwest, and it says nothing about permission.",
+        "sentences": [
+          0,
+          1
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.94,
+      "role": "rule",
+      "shown": false,
+      "text": "Amish and Mennonite children with the permission of a parent",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include Amish and Mennonite men and women who are age 18 or older and do not speak English.",
+        "story": "This rule is about adults. Nora is four, so the rule is for a different age group than hers."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "The line is for Amish or Mennonite adults aged 18 or older who do not speak English. Nora is four, so she is plainly not in that group.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.25,
+      "role": "rule",
+      "shown": false,
+      "text": "Amish and Mennonite men and woman age 18 or older who do not speak English",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does this rule decide who can be in the trial?",
+        "means": "This rule names people who are not Amish or Mennonite. It sits on the list of what the trial can't include, and the wording is unusual.",
+        "story": "The story doesn't say whether Nora's family is Amish or Mennonite."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line excludes anyone who is not Amish or Mennonite. The story says only that the family lives in the Midwest and says nothing about Amish or Mennonite background, so it is unknown.",
+        "sentences": [
+          1
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.05,
+      "role": "rule",
+      "shown": false,
+      "text": "Those who are not Amish or Mennonite",
+      "warnings": []
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT02990572",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 4,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 4,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "b89210d1f4d7bafd51f8b9e94f309cf0ae0c4a3f0449f7e8dacebf1b7e1dfe64",
+  "story": {
+    "id": "all",
+    "sha256": "10d50f8fc58bfc21226284541e0bc6048bb5b0df0f874fd83b7686683ee9525d",
+    "version": "v1"
+  },
+  "title": "Amish/Mennonite Research Contact Registry"
+}

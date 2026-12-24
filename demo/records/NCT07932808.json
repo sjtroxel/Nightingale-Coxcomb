@@ -1,0 +1,1106 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 2,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Age",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children who were 21 years old or younger when they were diagnosed with high-risk neuroblastoma.",
+        "story": "Lily was four when the lump was found. The story says her neuroblastoma was high-risk, so she was well under 21 then."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The line asks for age 21 or younger at high-risk neuroblastoma diagnosis. She was four when diagnosed as high-risk.",
+        "sentences": [
+          1,
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.72,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Participants must be age ≤ 21 years at High-Risk NB diagnosis",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children who are older than 12 months when they are signed up.",
+        "story": "Lily is six, almost seven. That is well past 12 months."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The line asks for age over 12 months at enrollment. She is six, almost seven.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 2.34,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Participants must be >12 months of age at enrollment. Diagnosis",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children whose neuroblastoma was confirmed by a tissue test and called high-risk when first found. Children first called lower-risk who later became high-risk can also be in the trial.",
+        "story": "Lily had a biopsy of the tumor. It was neuroblastoma, and it was called high-risk."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The team told the family she has neuroblastoma, confirmed by biopsy, and that it was high-risk with spread to bone.",
+        "sentences": [
+          3,
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.28,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Participants must have a pathologically confirmed diagnosis of neuroblastoma and classified as high risk by the criteria used by COG or SIOPEN at the time of diagnosis.\n\n     Exception: patients who are initially diagnosed as non high-risk neuroblastoma, but later converted to high-risk neuroblastoma are also eligible.\n\n     Prior Therapy",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "quote: not this line's own text"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": null,
+        "model_label": null,
+        "reason": "She completed induction chemo and surgery, but the story does not give the number of cycles. The trial is for enrollment after upfront induction. Her cancer has since relapsed after full treatment, so fit is unclear.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the judgment failed a check",
+      "position": 6,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Participants must have completed standard induction therapy for initial diagnosis of high-risk neuroblastoma (5-7 cycles of induction chemotherapy with or without anti-GD2 antibody as per section 4.2, may include an additional cycle of therapy given prior to starting HRNB induction), and local control (surgery). Participants will enroll after completion of upfront induction therapy.\n\n     Disease Response",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 7,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "5. Participants must have a disease response by revised 2017 International Neuroblastoma Response Criteria (INRC) at the end of standard 5-7 cycles of Induction of GEIR:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Lily's INRC response score at the end of her induction treatment?",
+        "means": "This is one of several options, and only one has to fit. This option is for children whose INRC response score was PR or better after 5-7 cycles of induction (GEIR), terms the trial uses.",
+        "story": "The story doesn't say what Lily's INRC response score was at the end of her induction treatment."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This is an option for response at end of induction. The story gives no INRC response at the end of induction. It is one of several options.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        7
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.45,
+      "role": "rule",
+      "shown": false,
+      "text": "Overall INRC Response ≥PR or",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Lily's disease response at the end of induction, by the trial's INRC measures?",
+        "means": "This is one of several options, and only one has to fit. It asks for set levels of response in the main tumor, bone and bone marrow at the end of 5-7 cycles of induction (GEIR, a term the trial uses).",
+        "story": "The story doesn't say what Lily's response was at the end of induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This is an alternative response option. The story gives no end-of-induction response by site.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        7
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.55,
+      "role": "rule",
+      "shown": false,
+      "text": "Primary tumor ≥SD, AND soft tissue/metastatic bone ≥PR, AND bone marrow ≥MD*",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        7
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 10,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Includes bone marrow response of minimal disease or complete response. Timing",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Which of Lily's earlier treatment counts as the last induction cycle for this 45-day rule?",
+        "means": "Treatment in this trial must start within 45 days of the last day of the last induction cycle, a term the trial uses.",
+        "story": "Lily's first treatment took about a year and a half. Her cancer was found again about two months ago. That may be more than 45 days after her last cycle."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The story says her first treatment took about a year and a half and the cancer came back about two months ago. Starting this therapy within 45 days after induction is therefore not possible.",
+        "sentences": [
+          5,
+          7,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 11,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.68,
+      "role": "rule",
+      "shown": false,
+      "text": "6. Start of therapy to occur ≤ 45 days after completion of last induction cycle (from last day of cycle).\n\n     Organ Function Requirements",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Lily's ANC now, without G-CSF or pegylated filgrastim support?",
+        "means": "Blood counts must have recovered: ANC (germ-protecting white blood cells) at least 750/μL. G-CSF and pegylated filgrastim raise that count, so the child must be over 24 hours off G-CSF and 7 days off pegylated filgrastim.",
+        "story": "The story doesn't mention Lily's blood counts."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no blood counts.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 12,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.22,
+      "role": "rule",
+      "shown": false,
+      "text": "7. Hematological: Hematological recovery as defined by ANC ≥750/μL (unsupported- >24 hrs off G-CSF and 7 days off pegylated filgrastim).",
+      "warnings": [
+        "Flesch-Kincaid grade 8.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 13,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "8. Renal: Participants must have adequate renal function defined:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Lily's most recent kidney function (eGFR) result?",
+        "means": "This is one of several options, and only one has to fit. For children under 17, kidney function (eGFR) must be 70 mL/min/1.73 m2 or higher. It is worked out from height and a blood test (creatinine), or from a radioisotope test.",
+        "story": "Lily is six, almost seven, so this option is for her age. The story doesn't mention a kidney test or its result."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She is six, so this age band fits her. The story gives no kidney function.",
+        "sentences": [
+          0
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        13
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 14,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.8,
+      "role": "rule",
+      "shown": false,
+      "text": "For participants < 17 years old: estimated Glomerular Filtration rate (eGFR) as calculated from the Bedside Schwartz equation (in units of mL/min/1.73 m2) or via radioisotope GFR of ≥ 70 mL/min/1.73 m2. The Bedside Schwartz equation is: [(0.413) X (Height in cm)] / SCr",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This option is for participants 17 years old or older. It sets a kidney function level (eGFR, or radioisotope GFR) of at least 70 mL/min/1.73 m2. Only one of several options has to fit.",
+        "story": "Lily is six, almost seven. The story shows she is younger than 17."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This option is for participants 17 or older. She is six.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        13
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 15,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.09,
+      "role": "rule",
+      "shown": false,
+      "text": "For participants ≥17 years old: estimated Glomerular Filtration rate (eGFR) as calculated from the Cockcroft and Gault formula (in units of mL/min/1.73 m2) or via radioisotope GFR of ≥ 70 mL/min/1.73 m2. The Cockcroft and Gault formula is: [(140-age) x (Wt in kg) x (0.85 if female)] / (72 x SCr)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 16,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "9. Cardiac: Adequate cardiac function defined as:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Would Lily need a heart test to show her shortening fraction?",
+        "means": "This is one of several options, and only one has to fit. This option is for children whose shortening fraction is 28% or more. It is a heart measure of how much the heart squeezes.",
+        "story": "The story doesn't mention a heart test for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no heart function results. This is one of two options.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        16
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 17,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.58,
+      "role": "rule",
+      "shown": false,
+      "text": "Shortening fraction of ≥28%, or",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Lily had a heart test that measures ejection fraction?",
+        "means": "One way to show the heart works well: it pumps out at least 50% of its blood with each squeeze (ejection fraction). This is one of several options; only one has to fit.",
+        "story": "The story doesn't mention a heart test for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no heart function results. This is one of two options.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        16
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 18,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.91,
+      "role": "rule",
+      "shown": false,
+      "text": "Ejection fraction of ≥50%",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 19,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "10. Liver: Adequate liver function defined as:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Lily's most recent total bilirubin result, and is it within this limit?",
+        "means": "This trial asks for a liver blood test called total bilirubin. The result must be no more than 1.5 times the upper limit of normal for the child's age.",
+        "story": "The story doesn't mention a liver test or a bilirubin result for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no bilirubin value.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        19
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 20,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.57,
+      "role": "rule",
+      "shown": false,
+      "text": "Total bilirubin ≤ 1.5 x upper limit of normal (ULN) for age",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Lily's most recent ALT liver blood test result?",
+        "means": "This is a liver blood test (ALT, also called SGPT). The result must be under 10 times the upper limit of normal for the child's age.",
+        "story": "The story doesn't mention a liver blood test for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no ALT value.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        19
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 21,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.8,
+      "role": "rule",
+      "shown": false,
+      "text": "ALT (SGPT) < 10 x upper limit of normal (ULN) for age",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This rule is for trial participants who are past puberty. They must be willing to use a highly effective birth control method (under 1% failure per year) until 6 months after treatment stops. Those who are breast-feeding must agree to stop.",
+        "story": "Lily is six, almost seven. The story gives no sign she is past puberty."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is for post-pubertal participants. She is six, so it does not apply.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 22,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.08,
+      "role": "rule",
+      "shown": false,
+      "text": "11. Post-pubertal study participants must be willing to use a highly effective contraceptive method (i.e., achieves a failure rate of <1% per year when used consistently and correctly) from the time of informed consent (and assent, as applicable) until 6 months after study treatment discontinuation. Participants who are lactating must agree to stop breast-feeding.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What consent and assent steps would this trial ask for with Lily and her family?",
+        "means": "Children or their legal guardians must sign a written consent form. Assent, a child's own agreement, is sought when appropriate, following local guidelines.",
+        "story": "The story doesn't mention a consent form or whether Lily would be asked for her assent."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether anyone has signed consent.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 23,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.03,
+      "role": "rule",
+      "shown": false,
+      "text": "12. Informed Consent: All participants and/or legal guardians must sign informed written consent. Assent, when appropriate, will be obtained according to institutional guidelines and applicable local regulations.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.0, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does the trial decide if Lily's cancer grew after cycle 4 of her first chemo?",
+        "means": "The trial can't include children under 1 year old. It also can't include children whose cancer grew (progressive disease) at any time after cycle 4 of the first chemo (induction).",
+        "story": "Lily is six, so the age part does not apply. The story doesn't say whether her cancer grew during that first chemo. The cancer came back in her bones about two months ago."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line has two parts: age under 1 year and progressive disease after cycle 4 of induction. Lily is six, so the age part does not apply. The story says her cancer came back about two months ago on a routine scan after completing treatment, but it does not say whether there was progression during induction.",
+        "sentences": [
+          0,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 25,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.57,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Participants who are less than 1 year of age 2. Participants that had progressive disease (PD) at any time post cycle 4 during upfront induction therapy.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Did Lily need extra treatment after Induction to get an adequate response?",
+        "means": "The trial can't include children who needed extra treatment after standard Induction (5-7 cycles) to get an adequate response. Induction is a term the trial uses.",
+        "story": "Lily's first treatment began with chemo and surgery, then more treatment followed. The story doesn't say whether any of it was extra treatment after Induction for response."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story describes her first treatment in broad terms but does not say whether she needed extra therapy after induction to reach an adequate response.",
+        "sentences": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 26,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.63,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Participants who required additional therapy after the end of standard Induction (5-7 cycles) to achieve adequate response.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.6, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is any medicine Lily gets now counted as investigational by this trial?",
+        "means": "The trial can't include children who are currently getting another investigational drug. That is a medicine still being tested.",
+        "story": "Lily's team talked about clinical trials, including one of CAR T-cell therapy. The story doesn't say whether Lily is getting an investigational drug now."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The team discussed clinical trials as possible options, but the story does not say she is currently receiving an investigational drug.",
+        "sentences": [
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 27,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 10.8,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Investigational Drugs: Participants who are currently receiving another investigational drug are excluded from participation.",
+      "warnings": [
+        "Flesch-Kincaid grade 10.8, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Which of Lily's current treatments, if any, would count as other anticancer agents here?",
+        "means": "The trial can't include children who are currently receiving other anticancer medicines. Blood and bone marrow must also have fully recovered from the effects of earlier chemo.",
+        "story": "Lily's first treatment took about a year and a half. The team talked about other treatments. The story doesn't say if she is getting one now, or how her blood and bone marrow are."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Her first treatment ended and options for the relapse were only discussed. The story does not say whether she is now receiving anticancer drugs or whether her blood counts have recovered.",
+        "sentences": [
+          5,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 28,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.38,
+      "role": "rule",
+      "shown": false,
+      "text": "5. Anti-cancer Agents: Participants who are currently receiving other anticancer agents are not eligible. Participants must have fully recovered from the hematological and bone marrow suppression effects of prior chemotherapy.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Lily have any infection now that the trial team would call uncontrolled?",
+        "means": "The trial can't include children who have an uncontrolled infection. They can be in it once the trial's investigator judges the infection well controlled.",
+        "story": "The story doesn't mention any infection in Lily now."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any infection.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 29,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.39,
+      "role": "rule",
+      "shown": false,
+      "text": "6. Infection: Participants who have an uncontrolled infection are not eligible until the infection is judged to be well controlled in the opinion of the investigator.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.4, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does the trial team decide whether a child can follow the safety monitoring requirements?",
+        "means": "The trial can't include children whom the investigator thinks may not be able to follow the safety monitoring requirements, or may follow them poorly.",
+        "story": "The story doesn't say how the trial team would see Lily on this rule."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This depends on the investigator's opinion. The story does not say anything about her ability to comply with the monitoring requirements.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 30,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 10.89,
+      "role": "rule",
+      "shown": false,
+      "text": "7. Participants who, in the opinion of the investigator, may not be able to comply with the safety monitoring requirements of the study, or in whom compliance is likely to be suboptimal, should be excluded.",
+      "warnings": [
+        "Flesch-Kincaid grade 10.9, above 8"
+      ]
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT07932808",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 21,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 21,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "a5699feb9c5db3f8eadaf9c43e44a401aaa7679e47155ff7b0df8b47d6647c4e",
+  "story": {
+    "id": "nb",
+    "sha256": "a7c524ed39523be5d3a47c09acb5f656542bb8a966f02894afe0e9e7fa414387",
+    "version": "v1"
+  },
+  "title": "Naxitamab Enabled Transplant-Free Study in High-Risk Neuroblastoma"
+}

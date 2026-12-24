@@ -1,25 +1,52 @@
 """``demo/records/<NCT ID>.json``: what Phase 6 reads (Part B doc §12).
 
-One entry for **every rule and lead-in** of the trial, whatever its role or outcome. ``shown`` is true only
-with every check passed, the trial signed and no mark; otherwise ``not_shown_because`` is one of a fixed list.
+One entry for **every rule and lead-in** of the trial, whatever its role or outcome. ``shown`` is about the
+explanation, ``label_shown`` about the label, and ``not_shown_because`` is one of a fixed list. Nothing is
+shown until every read of §11.1 is finished. ``read_by`` keeps the models that read a card apart from whether
+a person did.
+
+**The model's ``option`` flag is left out on purpose:** the build's read found it wrong on rules that must all
+be met (§18c), so no page may be built on it. It stays in the raw replies.
 """
 
 from __future__ import annotations
 
+import json
+from collections import Counter
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from nightingale_coxcomb.demo import DemoError, requests, review, roles, runfiles, to_json_bytes
+from nightingale_coxcomb.demo import (
+    DemoError,
+    reads,
+    requests,
+    review,
+    roles,
+    runfiles,
+    to_json_bytes,
+)
 
 SCHEMA_VERSION = 1
 
 BY_ROLE = "its role asks for no explanation"
 BY_JUDGMENT = "the judgment failed a check"
 BY_EXPLANATION = "the explanation failed a check"
-BY_MARK = "marked do not show"
-BY_UNREAD = "the trial has not been read"
-NOT_SHOWN = (BY_ROLE, BY_JUDGMENT, BY_EXPLANATION, BY_MARK, BY_UNREAD)
+BY_LABEL = "a read found the label wrong"
+BY_READER = "a read found the explanation wrong"
+BY_PERSON = "a person found the card not fine"
+BY_HOLD = "too many of the random cards were not fine"
+BY_UNREAD = "the reads are not finished"
+NOT_SHOWN = (
+    BY_ROLE,
+    BY_JUDGMENT,
+    BY_LABEL,
+    BY_EXPLANATION,
+    BY_READER,
+    BY_PERSON,
+    BY_HOLD,
+    BY_UNREAD,
+)
 
 
 class RecordError(DemoError):
@@ -30,7 +57,7 @@ def _line(
     found: runfiles.Evaluation,
     nct_id: str,
     line: roles.Line,
-    sheet: review.SheetState | None,
+    reading: review.Reading,
 ) -> dict[str, Any]:
     result = found.results[nct_id].get(line.position)
     explanation = found.explained[nct_id].get(line.position)
@@ -43,25 +70,34 @@ def _line(
             "reason": reason if isinstance(reason, str) else None,
             "sentences": list(result.sentences),
             "timing": result.timing,
-            "option": result.option,
             "label": result.label,
             "changed": result.changed,
         }
     parts = None
     if explanation is not None and explanation.means is not None:
         parts = {"means": explanation.means, "story": explanation.story, "ask": explanation.ask}
-    carried = line.judged or line.coded
-    signed = sheet is not None and sheet.signed
-    marked = sheet is not None and line.position in sheet.marked
-    if not carried:
+    card = (nct_id, line.position)
+    readable = explanation is not None and explanation.passed
+    models = reading.models.read_by(card) if readable else ()
+    finding = reading.models.findings.get(card)
+    withheld = finding is not None and finding.outcome == reads.WITHHOLD
+    answer = reading.person_answer(card)
+    ready = reading.finished and len(models) == len(reads.MODELS)
+    if not (line.judged or line.coded):
         why = BY_ROLE
     elif result is None or not result.passed:
         why = BY_JUDGMENT
-    elif explanation is None or not explanation.passed:
+    elif withheld and finding is not None and finding.fault == reads.LABEL:
+        why = BY_LABEL
+    elif not readable:
         why = BY_EXPLANATION
-    elif marked:
-        why = BY_MARK
-    elif not signed:
+    elif withheld:
+        why = BY_READER
+    elif answer is False:
+        why = BY_PERSON
+    elif reading.held:
+        why = BY_HOLD
+    elif not ready:
         why = BY_UNREAD
     else:
         why = None
@@ -91,29 +127,47 @@ def _line(
             if explanation is None or explanation.grade is None
             else round(explanation.grade, 2)
         ),
-        "read_by_person": signed and carried and explanation is not None and explanation.passed,
+        "read_by": {"models": list(models), "person": answer is not None},
         "shown": why is None,
+        # A wrong explanation leaves its label standing, once the reads that checked the label are finished.
+        "label_shown": why is None or (why == BY_READER and ready and not reading.held),
         "not_shown_because": why,
     }
 
 
-def build_records(
-    found: runfiles.Evaluation, sheets: Mapping[str, review.SheetState]
-) -> dict[str, bytes]:
+def _reads(reading: review.Reading, nct_id: str, readable: list[reads.Card]) -> dict[str, Any]:
+    """Who read this trial's explanations: the models by name and count, and a person apart from them."""
+    mine = [card for card in readable if card[0] == nct_id]
+    return {
+        "explanations": len(mine),
+        "models": [
+            {
+                "name": reads.MODELS[key],
+                "date": read.date,
+                "explanations": sum(card not in read.not_read for card in mine),
+            }
+            for key, read in sorted(reading.models.models.items())
+        ],
+        "person": [
+            {"by": sheet.read_by, "date": sheet.date, "explanations": count}
+            for sheet in reading.signed
+            if (count := sum(card in sheet.answers for card in mine))
+        ],
+    }
+
+
+def build_records(found: runfiles.Evaluation, reading: review.Reading) -> dict[str, bytes]:
     """``NCT ID -> bytes`` for every trial of a complete run."""
     run = found.run
     if not found.complete:
         raise RecordError(f"run {run['run_id']}: not every request has a final outcome yet")
+    readable = reads.cards(found)
     built = {}
     for nct_id in run["trials"]:
         trial = found.inputs.trials[nct_id]
         story = found.inputs.stories[trial.story_id]
-        sheet = sheets.get(nct_id)
-        read = None
-        if sheet is not None and sheet.signed:
-            read = {"by": sheet.read_by, "date": sheet.date}
         lines = [
-            _line(found, nct_id, line, sheet)
+            _line(found, nct_id, line, reading)
             for line in trial.lines
             if line.role is not None  # every rule and lead-in; headings are not lines of their own
         ]
@@ -132,11 +186,21 @@ def build_records(
                 },
                 "roles_sha256": run["roles_sha256"],
                 "split_sha256": run["splits"][nct_id],
-                "read": read,
+                "reads": _reads(reading, nct_id, readable),
                 "lines": lines,
             }
         )
     return built
+
+
+def tally(built: Mapping[str, bytes]) -> dict[str, int]:
+    """How many lines are shown, and how many are not for each reason, over every trial."""
+    counts = Counter(
+        line["not_shown_because"] or "shown"
+        for body in built.values()
+        for line in json.loads(body)["lines"]
+    )
+    return {key: counts[key] for key in ("shown", *NOT_SHOWN) if counts[key]}
 
 
 def folder(demo_dir: Path) -> Path:

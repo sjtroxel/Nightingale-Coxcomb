@@ -1,0 +1,524 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Nora's weight now, and is it at least 10 kg?",
+        "means": "This trial is for children who weigh 10 kg or more.",
+        "story": "Nora is four, but the story doesn't say how much she weighs."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line needs a weight of at least 10 kg. The story gives her age (four) but no weight, and we should not guess weight from age.",
+        "sentences": [
+          0
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 2.78,
+      "role": "rule",
+      "shown": false,
+      "text": "Weight >/= 10 kg",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial need a child to have already had a stem cell transplant?",
+        "means": "This trial is for children who have already had a stem cell transplant for high-risk cancer. The donor's tissue type (HLA) is partly close, and the child's blood counts have recovered. The full rule lists more.",
+        "story": "Nora's leukemia was found three weeks ago. She is in the first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The line needs a prior partially matched donor stem cell transplant with engraftment. She was diagnosed three weeks ago and is in first-phase induction treatment, so a transplant followed by engraftment is not plausible; this conflicts with the line.",
+        "sentences": [
+          0,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the label wrong",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.79,
+      "role": "rule",
+      "shown": false,
+      "text": "Have received HLA-partially matched related or unrelated donor ab-depleted hematopoietic stem cell transplant (HSCT) for high-risk malignant disease and has achieved myeloid and platelet engraftment",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Nora's Lansky score right now?",
+        "means": "This trial is for children whose Lansky/Karnofsky score is above 60. It is a score for how well a child can do everyday activities.",
+        "story": "Nora is tired, isn't eating much, and is home from preschool. The story doesn't say what her score is."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line needs a performance score above 60. The story says she is tired, eating little and home from preschool, but gives no score and we should not guess one.",
+        "sentences": [
+          12
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.82,
+      "role": "rule",
+      "shown": false,
+      "text": "Lanksy/Karnofsky score > 60",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial asks children who are old enough now to become pregnant or father a child to agree to use birth control.",
+        "story": "Nora is four years old, so this rule is not about her."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This line is about contraception for those who can become pregnant. Nora is four, so she is too young to be of childbearing potential and the line does not apply.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.31,
+      "role": "rule",
+      "shown": false,
+      "text": "Participants of childbearing potential must agree to use contraception to prevent pregnancy",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include children with active acute graft versus host disease (aGVHD) of Grade II needing more than 0.5 mg/kg methylprednisolone, or any Grade III/IV. It is a problem that can follow a donor cell transplant.",
+        "story": "Nora is four and in induction, her first phase of treatment for ALL. The story mentions no transplant."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "The line concerns graft versus host disease after a transplant. The story says Nora was just diagnosed and is in first induction treatment, so a transplant is not plausible and the line does not apply, though no transplant is stated directly.",
+        "sentences": [
+          0,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "a read found the label wrong",
+      "position": 7,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.94,
+      "role": "rule",
+      "shown": false,
+      "text": "Active Grade II acute graft versus host disease (aGVHD) requiring > 0.5 mg/kg methylprednisolone or any diagnosis of Grade III/IV aGVHD",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Which tests will the team use to check Nora for the conditions this rule lists?",
+        "means": "The trial can't include children who have significant heart, lung, kidney, liver, stomach and bowel, nerve or immune system disease that could make taking part unsafe.",
+        "story": "The story doesn't say whether Nora has any of these conditions. It does not mention tests of these organs."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story describes leukemia symptoms but says nothing about organ disease in the heart, lungs, kidneys, liver, gut, nervous system or immune system.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.37,
+      "role": "rule",
+      "shown": false,
+      "text": "Significant cardiac, pulmonary, renal, hepatic, GI, neurological or immunological disease that could compromise safe participation",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Nora have any known allergy to amoxicillin or gentamycin?",
+        "means": "The trial can't include children who are known to be allergic or sensitive to both amoxicillin and gentamycin, or who cannot tolerate both. These are two antibiotics.",
+        "story": "The story doesn't mention any allergies or medicine reactions for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any allergies or drug intolerances.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 11.21,
+      "role": "rule",
+      "shown": false,
+      "text": "Known allergies, hypersensitivity or intolerance to both amoxicillin and gentamycin",
+      "warnings": [
+        "Flesch-Kincaid grade 11.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Nora have any implanted device that this rule covers?",
+        "means": "The trial can't include children who have certain implanted devices, such as pacemakers, artificial heart valves, prosthetic joints, or orthopedic plates or screws. The full rule lists more.",
+        "story": "The story doesn't mention any implanted device for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any implanted devices.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 10,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.08,
+      "role": "rule",
+      "shown": false,
+      "text": "Implanted medical devices with high potential for bacterial seeding, including pacemakers, artificial cardiac valves, prosthetic joints, orthopedic plates or screws, atrial appendage or inferior vena cava devices for thrombosis prevention",
+      "warnings": [
+        "Flesch-Kincaid grade 9.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Would Nora's planned treatment fall within 21 days of the trial's planned dosing?",
+        "means": "The trial can't include children who have planned anti-leukemic therapy (treatment aimed at the leukemia) within 21 days of planned dosing.",
+        "story": "Nora is in induction, the first phase of treatment, which includes chemo in her spinal fluid. The story doesn't say what treatment is planned next, or when trial dosing would be."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Nora is in induction and treatment comes in phases, so more anti-leukemic therapy is planned. The story does not say when the trial dosing would happen, so overlap within 21 days is not settled.",
+        "sentences": [
+          9,
+          10,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 11,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.54,
+      "role": "rule",
+      "shown": false,
+      "text": "Planned anti-leukemic therapy within 21 days of planned dosing",
+      "warnings": [
+        "Flesch-Kincaid grade 8.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Nora had any TNF alpha or PI3K inhibitor medicine in the 60 days before screening?",
+        "means": "The trial can't include children who used a TNF alpha inhibitor or a PI3K inhibitor (kinds of medicine) within 60 days before screening.",
+        "story": "The story says Nora's treatment includes chemo put into her spinal fluid. It doesn't say whether she has had either kind of medicine."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story names only chemo into the spinal fluid and does not list her full medicines, so TNF or PI3K inhibitor use is not stated.",
+        "sentences": [
+          10
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 12,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.49,
+      "role": "rule",
+      "shown": false,
+      "text": "Use of tumor necrosis factor (TNF) a or phosphatidylinositol 3-kinase (PI3K) inhibitors within 60 days of screening",
+      "warnings": [
+        "Flesch-Kincaid grade 9.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Nora received any investigational Listeria product, including QUAIL-100?",
+        "means": "The trial can't include children who have had an earlier investigational Listeria product, including one called QUAIL-100.",
+        "story": "The story doesn't mention any earlier Listeria product or investigational treatment for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any prior investigational Listeria product.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 13,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 15.5,
+      "role": "rule",
+      "shown": false,
+      "text": "Any prior investigational Listeria product including QUAIL-100",
+      "warnings": [
+        "Flesch-Kincaid grade 15.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Nora had any live vaccine in the 4 weeks before the first dose?",
+        "means": "The trial can't include children who had a live, weakened-germ vaccine (live, attenuated) within 4 weeks before the first dose of trial treatment.",
+        "story": "The story doesn't mention any vaccine Nora has had."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any vaccines.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 14,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.35,
+      "role": "rule",
+      "shown": false,
+      "text": "Live, attenuated vaccine within 4 weeks of first dose",
+      "warnings": [
+        "Flesch-Kincaid grade 8.3, above 8"
+      ]
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT07573111",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 12,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 12,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "ee61f405f497df9884cd88f0f2946aa11d9acd4a3ebd7804a8068ab4382384de",
+  "story": {
+    "id": "all",
+    "sha256": "10d50f8fc58bfc21226284541e0bc6048bb5b0df0f874fd83b7686683ee9525d",
+    "version": "v1"
+  },
+  "title": "Study of QUAIL-100 in Pediatric and Young Adult Participants With High-Risk Hematologic Malignancies Who Have Received a Hematopoietic Stem Cell Transplantation"
+}

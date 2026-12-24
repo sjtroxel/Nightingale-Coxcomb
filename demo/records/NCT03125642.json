@@ -1,0 +1,2123 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 2,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Eligible Diseases",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 3,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "1. Non-Hodgkin's Lymphoma (NHL)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial include children whose cancer is B-cell ALL, like Nora's?",
+        "means": "This rule is for children who have non-Hodgkin lymphoma that responds to chemo, confirmed by tissue tests. The exact subtype of lymphoma also matters.",
+        "story": "Nora has leukemia, the B-cell ALL kind. The story does not say she has lymphoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The line needs confirmed non-Hodgkin lymphoma. The story says Nora has B-cell ALL, a leukemia, so she does not have the lymphoma this line asks for.",
+        "sentences": [
+          0,
+          8
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.9,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients with chemo-sensitive histologically confirmed NHL will be eligible for this treatment protocol contingent on histologic sub-classification.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this rule apply to children who have not had cell therapy, like Nora?",
+        "means": "This rule is listed under non-Hodgkin's lymphoma. A child in partial or complete remission after cell therapy can also be in the trial.",
+        "story": "Nora is in induction, her first phase of treatment. The story doesn't mention cell therapy."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line asks for remission after cell therapy. The story does not mention cell therapy, and Nora is still in the first induction phase with no remission described.",
+        "sentences": [
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.85,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients in partial or complete remission following cell therapy will also be eligible.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This rule is about children with non-Hodgkin lymphoma. Those whose lymphoma showed no partial response (PR) after up to three cycles of combination chemotherapy can't have a transplant in this trial.",
+        "story": "Nora has leukemia, the ALL kind, not lymphoma. She is in the first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "The line is about NHL patients whose lymphoma is resistant or refractory. Nora has ALL and is in her first induction, so the line does not apply to her.",
+        "sentences": [
+          0,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.21,
+      "role": "rule",
+      "shown": false,
+      "text": "NHL patients with resistant or refractory lymphoma (no PR following up to three cycles of combination chemotherapy) will not be eligible for transplant in this trial.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 7,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Lymphoblastic Lymphoma:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this option only for lymphoblastic lymphoma, not ALL leukemia?",
+        "means": "This is one of several options, and only one has to fit. It is for children with lymphoblastic lymphoma in second or later complete remission, or first or later partial remission (the cancer has gone down).",
+        "story": "Nora has ALL leukemia and is in the first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This is one of the lymphoblastic lymphoma options. Nora has leukemia, not lymphoma, and she is in first induction with no remission described, so she is not in CR2 or later or in PR.",
+        "sentences": [
+          0,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3,
+        7
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.34,
+      "role": "rule",
+      "shown": false,
+      "text": "1. All patients will be eligible in second or greater complete remission (CR) or first or subsequent partial remission (PR)",
+      "warnings": [
+        "Flesch-Kincaid grade 9.3, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this option apply to children with ALL, or only to lymphoblastic lymphoma?",
+        "means": "This option is for children with lymphoblastic lymphoma who have any high-risk features and are in first complete remission. It is one of several options, and only one has to fit.",
+        "story": "Nora has B-cell ALL, a leukemia, and the team calls her standard risk. She is in induction, the first phase of treatment."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This is one of the lymphoblastic lymphoma options. Nora has leukemia, not lymphoma, and she has not reached first remission, since she is still in induction.",
+        "sentences": [
+          0,
+          8,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3,
+        7
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.62,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Patients with any high-risk features will be eligible in first complete remission",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3,
+        7
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 10,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "3. High risk features include: Stage IV, LDH >2 x upper limit of normal, ≥ 2 extranodal sites",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 11,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Mature B-cell Lymphoma",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this option apply to children with leukemia, or only to lymphoma?",
+        "means": "This is one of several options, and only one has to fit. This option is for children with follicular lymphoma or another slow-growing (indolent) lymphoma in a second or later remission (CR2/PR2).",
+        "story": "Nora has B-cell ALL, which is leukemia. She is in her first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This is one of the mature B-cell lymphoma options. Nora has B-cell ALL, not follicular or indolent lymphoma, and she is in first treatment.",
+        "sentences": [
+          0,
+          8,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3,
+        11
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 12,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.66,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Follicular Lymphoma and other indolent lymphoma in ≥ second CR2/PR2",
+      "warnings": [
+        "Flesch-Kincaid grade 8.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this option for diffuse large B-cell lymphoma apply to Nora's B-cell ALL?",
+        "means": "This is one of several options, and only one has to fit. This option is for diffuse large B-cell lymphoma at set points in treatment. The full rule lists more.",
+        "story": "Nora has B-cell ALL, a leukemia, found three weeks ago. The story names leukemia, not diffuse large B-cell lymphoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This is one of the mature B-cell lymphoma options. Nora has B-cell ALL, not diffuse large B-cell lymphoma or a transformed lymphoma.",
+        "sentences": [
+          0,
+          8
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3,
+        11
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 13,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.33,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Diffuse Large B-Cell Lymphoma: in ≥ CR2 or ≥ PR1; a high intermediate or high IPI (≥ 2 for age-adjusted IPI or ≥3 for IPI) at diagnosis and double-hit or triple-hit lymphoma will be eligible in first CR; transformed lymphoma from FL (or other indolent lymphoma) or chronic lymphocytic leukemia will be eligible if chemosensitive and bone marrow is negative",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial have another option for children with B-cell ALL like Nora?",
+        "means": "This is one of several options, and only one has to fit. It is for children with mantle cell lymphoma who are in a first or later complete or partial response.",
+        "story": "Nora has B-cell ALL, a leukemia. She is in induction, the first phase of treatment."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This is one of the mature B-cell lymphoma options. Nora has ALL, not mantle cell lymphoma, and she has no remission yet.",
+        "sentences": [
+          0,
+          8,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3,
+        11
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 14,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.21,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Mantle Cell Lymphoma: in first or greater CR or PR",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this option only for Burkitt's lymphoma, or can it include Nora's B-cell ALL?",
+        "means": "This is one of several options, and only one has to fit. It is for children with Burkitt's or Burkitt's-like lymphoma, at set points after first treatment.",
+        "story": "Nora has leukemia, B-cell ALL. She is in induction, the first phase of treatment."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This is one of the mature B-cell lymphoma options. The story gives a diagnosis of B-cell ALL, not Burkitt's lymphoma, and she is still in initial therapy.",
+        "sentences": [
+          0,
+          8,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3,
+        11
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 15,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.51,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Burkitt's/Burkitt's like: all patients except localized lymphoma will be eligible any time after initial therapy (after achievement of first complete remission), or in partial remission if they fail to achieve CR; patients with localized (stage I or Ziegler stage A) will be eligible only if they fail to achieve CR1 or after relapse",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 16,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Mature T-Cell Lymphoma",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this option apply to children with B-cell ALL like Nora?",
+        "means": "This is one of several options, and only one has to fit. It is for children with a T-cell lymphoma that responds to chemo, after first treatment, whether or not \"CR\" (a term the trial uses) is reached.",
+        "story": "Nora has B-cell ALL, a leukemia. The story does not describe a T-cell lymphoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This is one of the mature T-cell lymphoma options. Nora has B-cell ALL, not a T-cell lymphoma.",
+        "sentences": [
+          0,
+          8
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3,
+        16
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 17,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.74,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Chemosensitive T-cell lymphomas including Primary T-cell not otherwise specified angioimmunoblastic, and ALK-positive anaplastic large cell, will be eligible after initial therapy, whether or not CR is achieved.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Which of the trial's options could fit Nora's B-cell ALL?",
+        "means": "This option is for children with mycosis fungoides or Sezary syndrome, at a stage the trial calls ≥CR2/PR2. It is one of several options; only one has to fit.",
+        "story": "Nora has B-cell ALL, a leukemia. The story doesn't mention mycosis fungoides or Sezary syndrome."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This is one of the mature T-cell lymphoma options. Nora has B-cell ALL, not mycosis fungoides or Sezary syndrome.",
+        "sentences": [
+          0,
+          8
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3,
+        16
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 18,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.15,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Mycosis fungoides/Sezary syndrome will be eligible in ≥CR2/PR2",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 19,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "2. Hodgkin Lymphoma (HL)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this trial's Hodgkin lymphoma rule only for those children, or can Nora's leukemia be considered?",
+        "means": "This rule is for children whose Hodgkin lymphoma was proven by looking at tissue under a microscope. It also asks that earlier treatment did not work.",
+        "story": "Nora has B-cell ALL, a leukemia, not Hodgkin lymphoma. She is in her first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The line needs Hodgkin lymphoma that failed prior therapy. Nora has B-cell ALL and is in her first induction.",
+        "sentences": [
+          0,
+          8,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        19
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 20,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.93,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients with histologically proven HL will be eligible for transplantation after failing prior therapy.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This rule is for children with Hodgkin lymphoma whose disease did not respond enough to three rounds of combined chemotherapy. Those children are not in the transplant part of this trial.",
+        "story": "Nora has leukemia, the ALL kind, not Hodgkin lymphoma. She is in the first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "The line is about Hodgkin patients with resistant disease. Nora has ALL and is in first-course treatment, so it does not apply to her.",
+        "sentences": [
+          0,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        19
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 21,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.98,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients with resistant disease (initial or at relapse): those who fail to achieve an objective partial response to three cycles of combination non-cross resistant chemotherapy will not be eligible for transplant in this trial.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Nora had any other cancer besides leukemia?",
+        "means": "This is one of several options; only one has to fit. This option is for children with stage I or II Hodgkin lymphoma, treated first with chemo and radiation, who then had at least one salvage chemotherapy that did not work.",
+        "story": "Nora has leukemia, the ALL kind, not Hodgkin lymphoma. She is in her first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This is a Hodgkin option for stage I/II disease. Nora has ALL, not Hodgkin lymphoma, and has had no salvage chemotherapy.",
+        "sentences": [
+          0,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        19
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 22,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.93,
+      "role": "rule",
+      "shown": false,
+      "text": "For stage I/II patients treated with primary chemotherapy-radiation, they must have failed (no CR or progression after CR) at least one salvage combination chemotherapy treatment regimen",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this trial's Hodgkin option the only way a child with a different cancer than Hodgkin disease could be in it?",
+        "means": "This option is for children with advanced (stage III/IV) Hodgkin disease whose earlier treatment with Adriamycin (ABVD) or a different kind of chemo (e.g. MOPP) did not work. It is one of several options; only one has to fit.",
+        "story": "Nora has leukemia, the ALL kind, not Hodgkin disease. She is in the first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This is a Hodgkin option for advanced disease. Nora has ALL, not Hodgkin disease, and she is in her first treatment.",
+        "sentences": [
+          0,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        19
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 23,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.76,
+      "role": "rule",
+      "shown": false,
+      "text": "For advanced (stage III/IV) Hodgkin disease, patients must have failed an Adriamycin containing regimen (ABVD) or an alternative non-cross resistant regimen (e.g. MOPP)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        19
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 24,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Patients with any high-risk features will also be eligible, including those who:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this option only for children who have Hodgkin lymphoma?",
+        "means": "This is one of several options, and only one has to fit. It is for children with Hodgkin lymphoma whose cancer did not reach complete remission after first combination chemotherapy.",
+        "story": "Nora has ALL, a leukemia. The story doesn't mention Hodgkin lymphoma. She is in the first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This is a high-risk Hodgkin option. Nora does not have Hodgkin lymphoma, and her response to induction is not yet known.",
+        "sentences": [
+          0,
+          9,
+          11
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        19,
+        24
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 25,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.72,
+      "role": "rule",
+      "shown": false,
+      "text": "1. fail to achieve complete remission with initial combination chemotherapy",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this option only for children whose cancer is Hodgkin lymphoma?",
+        "means": "This is one of several options; only one has to fit. It is for children with Hodgkin lymphoma who still have a large leftover mass after first treatment, plus other signs the disease persists.",
+        "story": "Nora has ALL, a type of leukemia, not Hodgkin lymphoma. She is in her first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This is a high-risk Hodgkin option about bulky residual disease after initial therapy. Nora has ALL, not Hodgkin lymphoma, and her initial therapy is still under way.",
+        "sentences": [
+          0,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        19,
+        24
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 26,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.09,
+      "role": "rule",
+      "shown": false,
+      "text": "2. have bulky disease after initial therapy (chemotherapy or radiation) defined as residual mediastinal mass ≥ 5 cm or other residual mass ≥ 10 cm accompanied by other features of persisting disease (e.g., PET scan positive; high LDH; enlarging on serial x-rays or biopsy positive) will be eligible - if feasible, persistent disease should be proven by biopsy",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This rule sits under Hodgkin lymphoma. It says children with that illness should get chemotherapy before a transplant. Up to three cycles of combination chemotherapy is advised.",
+        "story": "Nora has leukemia, the ALL kind, not Hodgkin lymphoma. She is in the first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This line gives pre-transplant chemotherapy advice for Hodgkin patients. Nora has ALL and is in induction, so the advice does not apply to her.",
+        "sentences": [
+          0,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        19
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 27,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.75,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients should receive chemotherapy to attempt to achieve CR or minimal disease state for all patients pre-transplantation. The use of up to three cycles of non-cross resistant combination chemotherapy is advised.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        19
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 28,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Residual areas of limited disease should be considered for radiotherapy after and not prior to transplantation.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 29,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "3. HIV positive patients who are otherwise eligible for this study may be enrolled if they meet the following requirements:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Would Nora need to be seen in the ID/HIV clinic for this trial?",
+        "means": "The trial asks that children who are HIV positive be seen in the infectious disease (ID)/HIV clinic before starting. The visit decides if they can be in the trial and helps coordinate HIV care around the transplant.",
+        "story": "The story doesn't mention HIV or a visit to that clinic for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This applies only to HIV-positive patients. The story says nothing about HIV status or any HIV clinic visit.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        29
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 30,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.27,
+      "role": "rule",
+      "shown": false,
+      "text": "Are seen in the infectious disease (ID)/HIV clinic prior to enrollment on study for the purpose of determining eligibility and for local coordination of HIV care during the peri-transplant period.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this HIV rule apply to Nora, and what would the team need to know?",
+        "means": "A child who is HIV positive can be in the trial if she takes the strongest anti-HIV treatment that the infection doctors say is right. The full rule lists more.",
+        "story": "The story doesn't mention HIV or any anti-HIV medicine for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This applies only to HIV-positive patients. The story does not mention HIV or anti-HIV treatment.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        29
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 31,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.1,
+      "role": "rule",
+      "shown": false,
+      "text": "Are on maximally active anti-HIV regimen to control disease as determined appropriate by the ID/HIV physicians. For the majority of patients, this will be a highly active anti-retroviral therapy (HAART)-type therapy including a protease inhibitor.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask for an HIV test or a CD4+ count for Nora?",
+        "means": "A child who is HIV positive can be in the trial if their CD4+ count (a white blood cell count) is at least 50 per µL.",
+        "story": "The story doesn't mention HIV or a CD4+ count for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This asks for a CD4 count, which the story does not give. The story also does not say whether she has HIV.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        29
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 32,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.92,
+      "role": "rule",
+      "shown": false,
+      "text": "CD4+ ≥ 50/µL",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this HIV viral load rule apply to Nora?",
+        "means": "A child who has HIV can still be in the trial with a viral load (amount of virus in the blood) of 100,000 copies per mL or less. This is needed on samples 4 weeks apart. The latest must be within 30 days of being signed up.",
+        "story": "The story doesn't mention HIV or a viral load test for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This asks for HIV viral load results. The story gives no HIV status or viral load.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        29
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 33,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.81,
+      "role": "rule",
+      "shown": false,
+      "text": "HIV RNA viral load ≤ 100,000 copies per mL on each of samples 4 weeks apart. The most recent level must be within 30 days of enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Nora's Lansky Play Score right now?",
+        "means": "The trial uses a score of daily activity and play. For children under 16, the Lansky Play Score must be 80 or higher. The full rule lists more.",
+        "story": "Nora is tired, isn't eating much, and is home from preschool. She spends a lot of time drawing horses. The story doesn't say what her score is."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Nora is four, so the Lansky score applies. The story gives no score; it says she is tired, eating little and home from preschool, but also that she draws horses a lot, so the score cannot be inferred.",
+        "sentences": [
+          12,
+          13
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 34,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.47,
+      "role": "rule",
+      "shown": false,
+      "text": "Performance Status: Karnofsky Performance Status ≥ 80% for patients ≥ 16 years of age or Lansky Play Score ≥ 80 for patients < 16 years of age. Note: if poor performance status is due to lymphoma - KPS ≥ 60% or LPS ≥ 60 is acceptable",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 35,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Organ Function",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Which organ checks does this rule use for Nora?",
+        "means": "The trial asks that children show no sign of serious organ problems, unless the cancer causes them. The full rule lists more.",
+        "story": "Nora is tired, isn't eating much, and is home from preschool. The story doesn't mention how her organs are working."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line asks for no serious organ dysfunction. The story gives no organ function results; it mentions only symptoms such as tiredness and a poor appetite, which do not settle this.",
+        "sentences": [
+          12
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 36,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.82,
+      "role": "rule",
+      "shown": false,
+      "text": "1. No evidence of serious organ dysfunction that is not attributable to tumor including:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 37,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "1. Hematologic:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Nora's most recent hemoglobin level?",
+        "means": "This trial is for children whose hemoglobin, a blood count measure of the red cells that carry oxygen, is above 8 gm/dL.",
+        "story": "Nora was pale and tired, and the pediatrician ordered a blood count. The story doesn't say what her hemoglobin was."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line needs a hemoglobin value. The story says she is pale and had a blood count, but gives no values.",
+        "sentences": [
+          3,
+          6
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35,
+        37
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 38,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.46,
+      "role": "rule",
+      "shown": false,
+      "text": "hemoglobin > 8 gm/dL",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Do Nora's WBC and ANC meet this rule, counting the 10-day and 21-day waits?",
+        "means": "The trial asks for a white blood cell count (WBC) above 2.5 x 109/L and a germ-protecting cell count (ANC) above 1.5 x 109/L. Children must be off G-CSF or GM-CSF for 10 days, or Neulasta for 21 days.",
+        "story": "Nora had a blood count done. The story doesn't say the results, or whether she has had those medicines."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line needs WBC and ANC values and growth factor history. The story gives none of these.",
+        "sentences": [
+          6,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35,
+        37
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 39,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.49,
+      "role": "rule",
+      "shown": false,
+      "text": "WBC > 2.5 x 109/L with an ANC > 1.5 x 109/L off G-CSF or GM-CSF for 10 days or Neulasta for 21 days",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Nora's latest platelet count without a transfusion?",
+        "means": "This trial asks for a platelet count (blood cells that help blood clot) of more than 100 x 109/L, without a transfusion.",
+        "story": "The story mentions bruises and tiny red spots on Nora's legs. It doesn't give her platelet count, and it doesn't mention a transfusion."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line needs a platelet count. The story mentions bruises and red spots but gives no count.",
+        "sentences": [
+          3,
+          4
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35,
+        37
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 40,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.29,
+      "role": "rule",
+      "shown": false,
+      "text": "platelets > 100 x 109/L without transfusion",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Nora's bone marrow test show about cellularity and tumor involvement?",
+        "means": "The trial asks for bone marrow that is more than 20% cellularity (how full of cells it is), with less than 5% involvement with tumor.",
+        "story": "Nora had a bone marrow sample taken from her hip. The story doesn't say what it showed about cellularity or tumor involvement."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line needs marrow cellularity and tumor involvement. The story says a marrow sample was taken but gives no results.",
+        "sentences": [
+          7
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35,
+        37
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 41,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.16,
+      "role": "rule",
+      "shown": false,
+      "text": "bone marrow cellularity of > 20% with <5% involvement with tumor",
+      "warnings": [
+        "Flesch-Kincaid grade 9.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Nora's kidney tests, such as GFR or creatinine, show?",
+        "means": "The trial asks for kidney tests in a set range: GFR (how well the kidneys filter blood) above 50 ml/min/1.73m2, or creatinine at most 2.5 times the upper limit for age.",
+        "story": "The story doesn't mention a kidney test for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line needs kidney function results, which the story does not mention.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 42,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.55,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Renal: GFR > 50 ml/min/1.73m2 or serum creatinine ≤ 2.5 x ULN for age",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Will Nora's liver blood tests be checked against this rule?",
+        "means": "The trial asks for no history of severe long-lasting liver disease. It also sets limits on liver blood tests: total bilirubin ≤ 2.0 mg/dl, AST and alkaline phosphatase <5x upper limit of normal.",
+        "story": "The story doesn't mention Nora's liver or any liver blood tests."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line needs liver history and lab values, which the story does not mention.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 43,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.47,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Hepatic: no history of severe prior or ongoing chronic liver disease. Total bilirubin ≤ 2.0 mg/dl, AST and alkaline phosphatase <5x upper limit of normal",
+      "warnings": [
+        "Flesch-Kincaid grade 8.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Nora had a heart test, and what did it show for ejection fraction?",
+        "means": "Children in this trial must have no signs of uncontrolled heart disease. A heart scan (MUGA or echocardiogram) must show an ejection fraction above 40%.",
+        "story": "The story doesn't mention any heart symptoms or a heart test for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line needs heart symptoms and an ejection fraction. The story says nothing about the heart.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 44,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.95,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Cardiac: free of symptoms of uncontrolled cardiac disease including unstable angina, decompensated congestive heart failure, or arrhythmia. The ejection fraction by gated cardiac blood flow scan (MUGA) or Echocardiogram must be >40%",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask for a lung function test for Nora?",
+        "means": "The trial asks for breathing tests (FEV1 and DLCO) showing no significant airway blockage. FEV1 must be at least 50%. Corrected DLCO must be above 50% of predicted.",
+        "story": "The story doesn't mention a lung or breathing test for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line needs lung function results, which the story does not give.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 45,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.07,
+      "role": "rule",
+      "shown": false,
+      "text": "5. Pulmonary: no significant obstructive airways disease (FEV1 must be ≥ 50%) and must have acceptable diffusion capacity (corrected DLCO > 50% of predicted)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Nora's spinal fluid test show?",
+        "means": "Children with past or current lymphoma in the brain or spinal cord can be in the Cy/TBI group. Current disease needs finished standard treatment and no sign of growth at sign-up.",
+        "story": "Nora had a spinal tap to check her spinal fluid. The story doesn't say what it showed."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This line only applies to children with CNS lymphoma involvement. The story says a spinal tap was done to check the fluid but gives no result, and her cancer is ALL, not lymphoma, so it does not settle whether this applies.",
+        "sentences": [
+          0,
+          7
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        35
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 46,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.79,
+      "role": "rule",
+      "shown": false,
+      "text": "6. Central Nervous System: Patients with a history of CNS involvement by lymphoma or with relapsed primary CNS lymphoma will be eligible for Cy/TBI arm. Patients with active CNS disease are eligible if they have completed a standard treatment for CNS lymphoma and have no evidence of progressive CNS disease at the time of enrollment",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How long has Nora been off chemo, counted from her last dose, for this 4-week rule?",
+        "means": "The trial asks for at least 4 weeks since the child's last chemotherapy. For nitrosoureas, a kind of chemo drug, it asks for 6 weeks.",
+        "story": "Nora is in induction, her first phase of treatment. Part of it is chemo put into her spinal fluid during spinal taps."
+      },
+      "headings": [
+        47
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "She is on induction chemotherapy now, including chemo into the spinal fluid, so she is not 4 weeks past chemotherapy.",
+        "sentences": [
+          9,
+          10
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 48,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.43,
+      "role": "rule",
+      "shown": false,
+      "text": "1. At least 4 weeks from previous chemotherapy; 6 weeks from nitrosoureas",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This rule is for people who are old enough to become pregnant or father a child. They must agree to use birth control during treatment.",
+        "story": "Nora is four years old, so the rule is not about her."
+      },
+      "headings": [
+        47
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Nora is four, so she cannot be of child-bearing potential and this line does not apply to her.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 49,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.53,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Women of child bearing potential and sexually active males with partners of child bearing potential must agree to use adequate birth control for the duration of treatment",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Nora had a hepatitis B test, and what did it show?",
+        "means": "A child who carries the hepatitis B virus can still be in the trial. The rule only allows this. It does not ask for it.",
+        "story": "The story doesn't mention a hepatitis B test for Nora, or what one showed."
+      },
+      "headings": [
+        47
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This line only allows hepatitis B carriers. The story does not mention hepatitis B, and the line does not require anything of the child.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 50,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.58,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Patients who are carriers of Hepatitis B will be included in this study",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Who would sign the consent form for Nora, and when would that happen?",
+        "means": "The trial asks for written consent that is given voluntarily. The full rule lists more.",
+        "story": "The story doesn't mention consent forms or who would sign for Nora."
+      },
+      "headings": [
+        47
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether anyone has signed a consent form.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 51,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.83,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Voluntary written consent",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include children who are pregnant or breastfeeding. Females old enough to become pregnant must have a blood or urine pregnancy test within 14 days before registration.",
+        "story": "Nora is four. The rule is for people old enough to become pregnant, so it does not seem to fit her."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "The line applies to pregnancy or breastfeeding in females of childbearing potential. Nora is four, so it does not apply to her.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 53,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.51,
+      "role": "rule",
+      "shown": false,
+      "text": "Pregnant or breastfeeding: Females of childbearing potential must have a blood test or urine study within 14 days prior to registration to rule out pregnancy",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Would any transplant protocol rank higher than this trial for Nora?",
+        "means": "The trial can't include children who could be in a transplant protocol that the trial ranks as higher priority.",
+        "story": "Nora is in the first phase of treatment, called induction. The story doesn't mention any transplant protocol for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says nothing about transplant protocols or whether she would be eligible for any. She is in induction for ALL, and eligibility for other protocols is not stated.",
+        "sentences": [
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 54,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.21,
+      "role": "rule",
+      "shown": false,
+      "text": "Eligible for any higher priority transplant protocols",
+      "warnings": [
+        "Flesch-Kincaid grade 8.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include children whose cancer is resistant to chemotherapy.",
+        "story": "Nora is in the first phase of treatment, called induction. The team will watch how quickly her counts come down after this first month."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "not excluded",
+        "reason": "She is in the first phase of treatment, and the team is still watching how her counts respond. So she is not known to have resisted chemotherapy, which conflicts with this line.",
+        "sentences": [
+          9,
+          11
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 55,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.15,
+      "role": "rule",
+      "shown": false,
+      "text": "Chemotherapy resistant disease",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Nora have an infection now that the trial would count as unrelated?",
+        "means": "The trial can't include children who have an active infection that is unrelated to their cancer.",
+        "story": "Nora kept running fevers. The story doesn't say whether she has an infection now, or what caused the fevers."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She has had fevers, but the story does not say whether there is an infection or what caused the fevers. Nothing mentions an unrelated infection.",
+        "sentences": [
+          5
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 56,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.28,
+      "role": "rule",
+      "shown": false,
+      "text": "Unrelated active infection",
+      "warnings": []
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT03125642",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 41,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 41,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "9130dbbbab763c9e6abaad4560dae0c9b7013a3103c3837b68b9c8bfba77544d",
+  "story": {
+    "id": "all",
+    "sha256": "10d50f8fc58bfc21226284541e0bc6048bb5b0df0f874fd83b7686683ee9525d",
+    "version": "v1"
+  },
+  "title": "Auto Stem Cell Transplant for Lymphoma Patients"
+}

@@ -310,6 +310,9 @@ prove it has none in 879: **the Opus read (§11) looks for reversed rules on pur
    planted in what it is sent, and how many it catches is published.
 2. **Every finding is checked against the rule and the story** by Claude. **A serious one that holds means the explanation is not
    shown:** the card has the rule and "no explanation is available for this rule". Nothing is rewritten or asked again (D8).
+   **A wrong label is handled the same way** (*added 2026-12-23, his decision after the build*): the card has the trial's rule, with no
+   label and no explanation. The label is not corrected by hand, and the records say why it is missing. Seven are listed in §18c;
+   each is settled after the outside read, like the explanations.
 3. **He reads** the ones where the two models disagree on something serious or Claude is unsure, **and 20 drawn at random, five a
    story**, by the seed 20261223, fixed here before the build. He answers fine or not fine. "Not sure" counts as no.
 4. **If more than one of his 20 is not fine**, the read has missed too much: nothing is published until he and Claude decide what
@@ -323,6 +326,8 @@ stands: the stories are made up, the trial's own rule is always beside its expla
 Opus and Sonnet come from the same company, so only the outside read is independent of the writer.
 
 ### 11.2 As approved with the doc
+
+*The signed sheet a trial below was replaced by §11.1 and was never used; §18d says what was built instead.*
 
 - **First, Opus reads every record** in fresh sessions, looking for three things: an explanation that says something the
   rule doesn't, a cited sentence that doesn't support its label, and wording a parent could take as a verdict. It writes
@@ -354,9 +359,11 @@ and lead-in, in the trial's order:**
   evidence rule changed it;
 - the explanation's three parts;
 - each check's result and each warning; the reading level;
-- `read_by_person`, `shown`, and, when not shown, why.
+- who read it, the models by name and a person apart from them; `shown` for the explanation, `label_shown` for the label;
+  and, when not shown, why (*changed 2026-12-23 with §11.1*).
 
-`shown` is true only if every check passed, the trial is signed, and he left no `x`. A test proves that every rule and
+`shown` is true only if every check passed, both models read the card, no finding stands against it, and every read of §11.1
+is finished, his included. **The model's `option` flag is left out** (§18c: it is wrong on some rules). A test proves that every rule and
 lead-in in a split file is in its record exactly once.
 
 ## 13. What this part publishes
@@ -448,7 +455,7 @@ Each has my recommendation first, and why.
 | 3 `[done 12/23: judgment-v5]` | The judgment prompt, developed on Haiku | Opus; his yes per Batch | with step 4 |
 | 4 `[done 12/23: explanation-v4]` | The explanation prompt, developed on Haiku; the reading-level comparison | Opus; his yes per Batch | yes |
 | 5 `[done 12/23]` | The Sonnet rehearsals; an outside model read the explanations in his place; `build.toml` | Opus; GPT-6.2 Sol; him | yes, before the build |
-| 6 | **The build**: two Batches, the checks, the records | his yes, twice | yes |
+| 6 `[done 12/23]` | **The build**: two Batches, the checks, the records | his yes, twice | yes |
 | 7 | Opus's read and the outside model's; **then his, of §11.1's part** (*changed 12/23*) | fresh Opus; GPT-6.2 Sol, his yes; him | as he goes |
 | 8 | The figures, the explanation's second half, the audit, Phase 5's close | Opus; him | the close |
 
@@ -586,6 +593,41 @@ trials:
   other rules are about the parent. NCT07188532 position 16 and NCT07390539 positions 70 and 71 say "only one has to fit" of an
   exclusion, which reads as comfort. NCT06528496 position 6 adds "not yet standard". NCT07573111 position 9 asks about either of two
   medicines where the rule says both.
+
+### 18d. Who read what, as built, 2026-12-23
+
+Built by Opus, $0. `demo/reads.py` is new; `review.py` and the read half of `records.py` are rewritten.
+
+- **`demo/review/<run>/reads.toml`** holds each model's read, under a name from a fixed list, and each finding that holds. A finding
+  either withholds the card (a wrong label takes the explanation with it; a wrong explanation leaves its label) or sends it
+  to him.
+- **A person's read is only ever a filled-in sheet:** `person-20.md`, and `person-disputed.md` if any card is sent to him. One answer
+  a card, yes or no, and no notes. A sheet counts only when every card is answered and it is signed and dated. A model's name on
+  `Read by:` is refused.
+- **The 20 are drawn from the cards both model reads left standing**, since they ask what those reads missed. The seed was fixed
+  before the build; this way of drawing with it was written after, and it is the repo's usual one (a hash of the seed, the trial and
+  the position). No sheet can be made until both model reads are in, and a finding added after he has answered is refused if it
+  would change his cards.
+- **More than one "no" among the 20 hides everything**, as §11.1 item 4 says.
+- **The 32 records are written and nothing in them is shown yet.** Of 1,001 rules and lead-ins: 122 need no explanation, 16 failed the
+  judgment's checks, 1 the explanation's, 14 are withheld on Opus's findings (7 labels, 7 explanations), and 848 wait for the reads.
+- **Tested by breaking it:** 15 deliberate faults, one at a time. The tests caught 14; the fifteenth (a label shown before the reads
+  were finished) has a test now.
+
+### 18e. The outside read, set up 2026-12-23 (written before it was sent)
+
+- **What is sent:** all 862 explanations, in 16 chunks of 46 to 59, one story each, with the rule, what stands above it, the label
+  and the whole story. The files are in `evidence/phase-5/build-review/`: `brief.md`, `inputs/`, and `key.tsv` (not sent), which
+  says what each item is.
+- **Eight mistakes are planted,** two a story, each a real explanation of `build-1` with one thing changed: a limit turned round, an
+  exclusion told as a requirement, silence told as fact, silence labeled as good news, comfort with nothing behind it, a rule's
+  reach widened, and two allowances reversed. Each sits in another chunk than its original, which is read too.
+- **Opus's 14 findings go in unmarked,** so there are two measures: how many of the eight it catches, and how many of the 14. The
+  brief does not name the "only one has to fit" fault, so it is not a fair test of a reader who was told.
+- **The brief differs from the rehearsal's in three ways:** it asks for no rewrites (none were used), it says what is already settled
+  (the rehearsal's "not taken" rows), and it defines *serious* as believing something false about the trial or the child.
+- **`review.py` has a new command, `chunks`:** one yes, one typed key and one test call for all 16, under a cap no yes can raise.
+  Cap $1.60; *estimated* $1.10 to $1.35, line 6.
 
 ## 19. Definition of done (this part's share of the scope doc's)
 

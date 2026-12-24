@@ -1,0 +1,278 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children between 1 month and 18 years old.",
+        "story": "Nora is four years old, which falls inside that range."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The story says Nora is four, which is within 1 month to 18 years.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.18,
+      "role": "rule",
+      "shown": false,
+      "text": "Child is between 1 month and 18 years old",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial need Nora to have a cardiac catheterization?",
+        "means": "This trial is for children who are having a cardiac catheterization, a heart procedure using a thin tube. It usually includes measuring oxygen in arterial blood with a co-oximeter.",
+        "story": "The story doesn't mention a heart procedure for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story describes leukemia treatment with bone marrow sampling and spinal taps, but says nothing about a cardiac catheterization or a heart condition, so it is unknown.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 11.46,
+      "role": "rule",
+      "shown": false,
+      "text": "Child is undergoing a cardiac catheterization procedure that typically involves direct arterial oxygen saturation measurement by co-oximeter from a location reflective of systemic saturation.",
+      "warnings": [
+        "Flesch-Kincaid grade 11.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Nora taken part in this study before?",
+        "means": "The trial can't include children who have already been part of this same study before.",
+        "story": "The story doesn't say whether Nora has been in this study before. It says she is in her first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether Nora took part in this pulse oximeter study before; it is silent on it.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.81,
+      "role": "rule",
+      "shown": false,
+      "text": "Child previously participated in the study",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Nora have differential cyanosis, and has the care team checked her hands and feet for it?",
+        "means": "The trial can't include children who have differential cyanosis across extremities: a bluish color in some limbs but not others. The trial uses this term.",
+        "story": "The story says Nora was pale and tired. It doesn't say whether any of her limbs looked blue."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story describes pallor, bruising and fatigue but says nothing about bluish color differing between her arms and legs.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.2,
+      "role": "rule",
+      "shown": false,
+      "text": "Child has differential cyanosis across extremities",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Nora get an IV vasoconstrictor before any of her procedures?",
+        "means": "The trial can't include children who get a vasoconstrictor through a vein (IV) before a procedure. A vasoconstrictor is a medicine that narrows blood vessels.",
+        "story": "Nora has spinal taps, with chemo put into her spinal fluid. The story doesn't mention any medicine given before a procedure."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story names chemo in the spinal fluid but gives no information about intravenous vasoconstrictor medicines or an upcoming procedure.",
+        "sentences": [
+          10
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 7,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.56,
+      "role": "rule",
+      "shown": false,
+      "text": "Child is receiving an intravenous vasoconstrictor prior to procedure",
+      "warnings": [
+        "Flesch-Kincaid grade 9.6, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask whether Nora has a ventricular assist device (VAD)?",
+        "means": "The trial can't include children who have a ventricular assist device (VAD), a pump that helps the heart push blood around the body.",
+        "story": "The story doesn't mention a VAD or any heart problem for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention a heart device. Nothing says whether she has a VAD.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.35,
+      "role": "rule",
+      "shown": false,
+      "text": "Child has a ventricular assist device (VAD)",
+      "warnings": [
+        "Flesch-Kincaid grade 8.3, above 8"
+      ]
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT06529575",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 6,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 6,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "0dd7ef5e72fbedb70cc00933683d88d4452f3442a1f0d2d4920be93b9f26eca8",
+  "story": {
+    "id": "all",
+    "sha256": "10d50f8fc58bfc21226284541e0bc6048bb5b0df0f874fd83b7686683ee9525d",
+    "version": "v1"
+  },
+  "title": "Evaluating the Relationship Between Skin Color and Pulse Oximeter Accuracy in Children"
+}

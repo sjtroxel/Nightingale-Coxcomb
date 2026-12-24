@@ -1,0 +1,1303 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this part of the trial only for medulloblastoma that may have come back after radiation?",
+        "means": "This part is for children and young adults ages 4-30 whose Group 3 or 4 medulloblastoma may have come back or grown after radiation was finished, and who could have surgery or a biopsy.",
+        "story": "Sam is nine and has medulloblastoma. His surgery was about four weeks ago, and radiation has not started yet. The story gives no sign of return or growth."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The line asks for age 4-30 (Sam is nine, met) with suspected recurrence/progression of Group 3 or 4 medulloblastoma after radiation. Sam was just diagnosed, had surgery four weeks ago, and radiation has not started, so there is no recurrence or progression after radiation.",
+        "sentences": [
+          0,
+          3,
+          4,
+          5,
+          11
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.95,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Children and young adults ages 4-30 years with suspected recurrence/progression of Group 3 or 4 (non-SHH/non-WNT) MB since completion of definitive focal +/- craniospinal irradiation who are a candidate for surgical resection or biopsy. Of the 6 evaluable subjects, a minimum of 3 slots must be reserved for patients with confirmed Group 4 MB. Patients who are unable to receive radiation therapy due to genetic disorders that put them at significant risk for radiation-induced secondary malignancies (i.e. Gorlin's syndrome or NF1 mutation) are eligible for enrollment at first disease recurrence/progression.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.0, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is pembrolizumab prescribed for Sam, or would it be needed for this trial?",
+        "means": "Children must currently be prescribed and approved to get pembrolizumab, an immunotherapy medicine. The full rule lists more.",
+        "story": "Sam's plan is radiation to his brain and spine, with chemo during and after. The story doesn't mention pembrolizumab."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story names planned radiation and chemo but says nothing about pembrolizumab or anti-PD-1 therapy being prescribed or approved.",
+        "sentences": [
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.61,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Patients must currently be prescribed and approved to receive pembrolizumab therapy (patients who have progressed on anti-PD-1 targeting therapy but are otherwise eligible may be enrolled to receive combination with immunotherapy. Patients who have been previously treated with anti-PD-1 targeting therapy alone or in combination with other agents and discontinued for reasons other than toxicity may be enrolled).",
+      "warnings": [
+        "Flesch-Kincaid grade 8.6, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Was Sam's tumor tissue from surgery stored in a way the trial can use?",
+        "means": "Children in this trial need to be able to have surgery or a biopsy. Or tumor tissue already taken must be stored the right way for RNA tests and shared with the trial's lead doctor.",
+        "story": "Sam had surgery about four weeks ago, and the surgeon removed all of the tumor that could be seen. The story doesn't say if any tumor tissue was stored."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Sam had surgery, but the story does not say whether tissue was stored suitably for RNA extraction or whether he is a candidate for further surgery or biopsy.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.14,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Must be a candidate for surgery/biopsy Or tumor tissue obtained clinically, has been previously stored in a qualified site in a manner suitable for tumor RNA extraction and amplification and sample is made available to the PI.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Sam's Lansky performance score right now?",
+        "means": "The trial asks for a score of 60 or more on a scale (Lansky for children under 16) that rates how well a child can play and do daily activities.",
+        "story": "Sam has trouble with words and balance, both a little better. He is home, tired, and not back at school. The story doesn't give his score."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story describes tiredness, trouble with speech and balance, and being home from school, but gives no performance score and a score cannot be assumed.",
+        "sentences": [
+          8,
+          9,
+          10
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.34,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Karnofsky or Lansky Performance Status (KPS) ≥ 60% (KPS for > 16 years of age) or Lansky performance Score (LPS) of ≥ 60 (LPS for < 16 years of age)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 6,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "5. Adequate bone marrow and organ function as defined below:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Sam's most recent ANC blood test result, and when will it be checked again?",
+        "means": "This trial asks for enough of a type of white blood cell (ANC) that protects against germs: at least 1,000/mcL, without medicine to raise it.",
+        "story": "The story doesn't mention any blood counts for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No blood counts are given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 7,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.08,
+      "role": "rule",
+      "shown": false,
+      "text": "ANC ≥ 1,000/mcL (unsupported)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Sam's latest platelet count, and has he had a platelet transfusion in the last 3 days?",
+        "means": "Platelets help blood clot. The trial asks for a count of at least 100,000/mcL, without a platelet transfusion in the last 3 days.",
+        "story": "The story doesn't mention a blood count or what Sam's platelets were."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No platelet count is given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.75,
+      "role": "rule",
+      "shown": false,
+      "text": "Platelets ≥ 100,000/mcL (unsupported for at least 3 days)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Sam's most recent hemoglobin result?",
+        "means": "Hemoglobin is a blood test for the part of the blood that carries oxygen. The trial asks for 9 g/dL or more. Treatment given to raise it may count.",
+        "story": "The story doesn't mention a hemoglobin result or any blood tests for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No hemoglobin value is given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.3,
+      "role": "rule",
+      "shown": false,
+      "text": "Hemoglobin ≥ 9 g/dL (may be supported)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Sam's latest kidney blood test (creatinine) show?",
+        "means": "This rule asks for a kidney blood test (creatinine) at or below 1.5 times a limit the trial calls IULN. If it is higher, a kidney measure called creatinine clearance must be 60 mL/min or more.",
+        "story": "The story doesn't mention a kidney blood test for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No kidney function results are given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 10,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.52,
+      "role": "rule",
+      "shown": false,
+      "text": "Serum creatinine ≤ 1.5 x IULN OR Creatinine clearance by Cockcroft-Gault ≥ 60 mL/min for patients with serum creatinine > 1.5 x IULN",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Sam's most recent bilirubin blood test show?",
+        "means": "The trial asks for a liver blood test (bilirubin) within a set limit for age. IULN is a term the trial uses. The full rule lists more.",
+        "story": "The story doesn't mention a bilirubin test for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No bilirubin results are given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 11,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.7,
+      "role": "rule",
+      "shown": false,
+      "text": "Serum total bilirubin ≤ 1.5 x IULN for age OR Direct bilirubin ≤ IULN for patients with total bilirubin > 1.5 x IULN for age",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What were Sam's most recent AST and ALT results?",
+        "means": "Two liver blood tests, AST (SGOT) and ALT (SGPT), must each be no more than 3 times the upper limit of normal for the child's age.",
+        "story": "The story doesn't mention any liver blood tests for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No liver enzyme results are given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 12,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.94,
+      "role": "rule",
+      "shown": false,
+      "text": "AST (SGOT) and ALT (SGPT) ≤ 3 x IULN for age",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Sam had an echocardiogram, and what did it show?",
+        "means": "The trial asks for a heart ultrasound (echocardiogram) showing the heart pumps well enough: shortening fraction of 27% or more, or LVEF of 50% or more.",
+        "story": "The story doesn't mention a heart test for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No heart function results are given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 13,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.57,
+      "role": "rule",
+      "shown": false,
+      "text": "Cardiac shortening fraction ≥27% or LVEF ≥50% by echocardiogram",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Sam's pulse oximetry reading on room air?",
+        "means": "The trial asks for lung function that is adequate. This is measured by pulse oximetry (a small light on the finger that reads oxygen in the blood) of 92% or higher on room air.",
+        "story": "The story doesn't mention a pulse oximetry reading for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No oxygen saturation is given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        6
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 14,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.5,
+      "role": "rule",
+      "shown": false,
+      "text": "Adequate pulmonary function defined as baseline pulse oximetry of ≥92% on room air",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This rule is for girls and women who are old enough now to become pregnant. The trial asks them for a blood test showing no pregnancy when they start.",
+        "story": "Sam is nine, and the story calls him \"he.\" This rule doesn't seem to apply to Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Sam is a nine-year-old boy, so a pregnancy test for females of childbearing potential does not apply.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 15,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.52,
+      "role": "rule",
+      "shown": false,
+      "text": "6. For females of childbearing potential, negative serum pregnancy test at enrollment",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This rule is for people old enough to become pregnant or father a child. They must agree to use birth control during the trial and for 24 weeks after the last dose of study drug.",
+        "story": "Sam is nine. The story gives nothing to show that this rule is about him."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Sam is nine years old, so this contraception line for women of childbearing potential or males with partners does not apply to him.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 16,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.39,
+      "role": "rule",
+      "shown": false,
+      "text": "7. For women of childbearing potential (WOCBP) must be willing to use acceptable contraceptive methods to avoid pregnancy throughout the study and for at least 24 weeks after the last dose of study drug.\n\n   or For males with female partners of childbearing potential must agree to use physician-approved contraceptive methods (e.g., abstinence, condoms, vasectomy) throughout the study and should avoid conceiving children for 24 weeks following the last dose of study drug.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Who would sign the consent form for Sam, and when would it be signed?",
+        "means": "The trial asks for written permission to take part. It can come from the patient, from a legally authorized representative, or from both.",
+        "story": "The story doesn't say whether anyone has signed consent for Sam to be in the trial."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether anyone has signed a consent form.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 17,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.05,
+      "role": "rule",
+      "shown": false,
+      "text": "8. Signed informed consent by patient and/or legally authorized representative",
+      "warnings": [
+        "says \"the patient\""
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Sam ever been given a PD-1 inhibitor medicine?",
+        "means": "The trial can't include children who stopped a PD-1 inhibitor in the past because of harmful side effects. A PD-1 inhibitor is a kind of cancer medicine.",
+        "story": "The story describes Sam's surgery and the radiation and chemo planned next. It doesn't mention a PD-1 inhibitor."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about stopping a PD-1 inhibitor because of toxicity. The story describes only surgery and planned radiation and chemo, and does not mention any PD-1 inhibitor, so it does not settle this.",
+        "sentences": [
+          4,
+          11
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 20,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.94,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Prior discontinuation of PD-1 inhibitor treatment due to toxicity.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.9, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What steroid medicine, if any, is Sam taking each day now?",
+        "means": "The trial can't include children who take a steroid medicine (corticosteroid) each day at a dose equal to 4mg or more of dexamethasone.",
+        "story": "The story doesn't mention any steroid medicine for Sam."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about current high-dose corticosteroid use. The story does not mention steroids or any medicines he takes now.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 21,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.21,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Corticosteroids equivalent to ≥ 4mg dexamethasone daily.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask for HIV and hepatitis blood tests for Sam?",
+        "means": "The trial can't include children who are known to have HIV, Hepatitis B, or Hepatitis C show up on a blood test (seropositive).",
+        "story": "The story doesn't mention any blood tests for HIV or hepatitis for Sam."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about known HIV or hepatitis infection. The story says nothing about these.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 22,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.35,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Known HIV, Hepatitis B, or Hepatitis C seropositive.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.3, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam have any infection or immunosuppressive disease that this trial rule would count?",
+        "means": "The trial can't include children who have a known active infection or an immunosuppressive disease. That is an illness that weakens the body's defenses against germs.",
+        "story": "The story doesn't say whether Sam has an infection now, or any disease that weakens his defenses against germs."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about a known active infection or an immunosuppressive disease. The story does not mention either.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 23,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.76,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Known active infection or immunosuppressive disease.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.8, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam have any autoimmune disease or take any immunosuppressant medicine that this rule would count?",
+        "means": "The trial can't include children who have a known autoimmune disease that is treated with medicine that lowers the immune system (an immunosuppressant).",
+        "story": "The story doesn't mention an autoimmune disease or any medicine for one in Sam's care."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about an autoimmune disease treated with immunosuppressants. The story does not mention any.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 24,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 11.53,
+      "role": "rule",
+      "shown": false,
+      "text": "5. Known autoimmune disease requiring medical management with immunosuppressant.",
+      "warnings": [
+        "Flesch-Kincaid grade 11.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include anyone who is pregnant or breast-feeding. This is for people old enough to become pregnant now.",
+        "story": "Sam is nine. The rule is for people who are old enough to be pregnant or breast-feed, and the story gives nothing that fits that."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "The child is nine, so he is a boy too young for pregnancy or lactation, and this line does not apply.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 25,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.06,
+      "role": "rule",
+      "shown": false,
+      "text": "6. Pregnancy or lactation, due to possible adverse effects on the developing fetus or infant.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Do surgery, radiation or chemo count as \"other intervention\" in this 30-day rule for Sam?",
+        "means": "The trial can't include children who had another investigational drug or other intervention within 30 days before the first dose (priming phase with TTRNA-DC).",
+        "story": "Sam had surgery about four weeks ago. Radiation and chemo are to start in a few days. The story doesn't say if these count."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about another investigational treatment in the last 30 days. The story describes surgery four weeks ago and planned radiation and chemo, but does not say whether any of this is investigational, and the timing of the first study dose is unknown.",
+        "sentences": [
+          4,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 26,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.43,
+      "role": "rule",
+      "shown": false,
+      "text": "7. Treatment with another investigational drug or other intervention within 30 days prior to projected first dose of study treatment (Priming phase with TTRNA-DC).",
+      "warnings": [
+        "Flesch-Kincaid grade 8.4, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [
+        19
+      ],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 27,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "8. Known severe, active co-morbidity, defined as follows:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam's care team need to check for heart problems before he starts this trial?",
+        "means": "The trial can't include children who have unstable angina (chest pain from the heart) or congestive heart failure that needs a hospital stay.",
+        "story": "The story doesn't mention any heart problem for Sam."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about serious heart disease. The story does not mention any heart problems.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        27
+      ],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 28,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.34,
+      "role": "rule",
+      "shown": false,
+      "text": "Unstable angina and/or congestive heart failure requiring hospitalization.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask for any heart tests for Sam before he starts?",
+        "means": "The trial can't include children who had a transmural myocardial infarction (a heart attack through the full thickness of the heart wall) within the last 6 months.",
+        "story": "The story doesn't mention Sam's heart or any heart problem."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about a recent heart attack. The story does not mention one.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        27
+      ],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 29,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.67,
+      "role": "rule",
+      "shown": false,
+      "text": "Transmural myocardial infarction within the last 6 months.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam have any infection now that needs antibiotics through a vein?",
+        "means": "The trial can't include children who have a sudden bacterial or fungal infection that needs antibiotics through a vein (intravenous) when they sign up.",
+        "story": "The story doesn't say whether Sam has an infection now or needs antibiotics."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about a current infection treated with IV antibiotics. The story does not mention any infection.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        27
+      ],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 30,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 10.53,
+      "role": "rule",
+      "shown": false,
+      "text": "Acute bacterial or fungal infection requiring intravenous antibiotics at time of enrollment.",
+      "warnings": [
+        "Flesch-Kincaid grade 10.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam have any current breathing illness that would affect this rule?",
+        "means": "The trial can't include children who have a flare-up of lung disease (COPD) or another breathing illness that needs a hospital stay or keeps them from the study treatment.",
+        "story": "The story doesn't mention any lung or breathing illness for Sam."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about a serious respiratory illness. The story does not mention any breathing problems.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        27
+      ],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 31,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.42,
+      "role": "rule",
+      "shown": false,
+      "text": "Chronic Obstructive Pulmonary Disease exacerbation or other respiratory illness requiring hospitalization or precluding study therapy.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.4, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What do Sam's liver tests and blood clotting tests show?",
+        "means": "The trial can't include children whose liver isn't working well enough to cause jaundice (yellow skin or eyes) or problems with blood clotting.",
+        "story": "The story doesn't mention Sam's liver, jaundice, or blood clotting."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about liver failure with jaundice or clotting problems. The story does not mention liver function.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        27
+      ],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 32,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.01,
+      "role": "rule",
+      "shown": false,
+      "text": "Hepatic insufficiency resulting in clinical jaundice and/or coagulation defects.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does the trial team check this rule for Sam?",
+        "means": "The trial can't include children who have AIDS, as the CDC (a U.S. health agency) currently defines it. The rule says the treatments may weaken the body's defense against germs.",
+        "story": "The story doesn't mention AIDS for Sam."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about AIDS. The story does not mention HIV or AIDS.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        27
+      ],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 33,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.06,
+      "role": "rule",
+      "shown": false,
+      "text": "Acquired Immune Deficiency Syndrome (AIDS) based upon current CDC definition. The need to exclude patients with AIDS from this protocol is necessary because the treatments involved in this protocol may be significantly immunosuppressive.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Would Sam's trouble with speech and balance count as a major illness or impairment under this rule?",
+        "means": "The trial can't include children who have a major medical illness or psychiatric impairment that, in the investigator's opinion, will prevent giving or finishing the trial's treatment.",
+        "story": "Sam had trouble with words and balance after surgery. Both have improved a little, and he is working with a therapist. The story doesn't say what the team thinks about this rule."
+      },
+      "headings": [
+        19
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Depends on the investigator's judgment about major illness or impairment. The story describes recovery from surgery with speech and walking problems that are improving, but does not show another major illness or a psychiatric condition.",
+        "sentences": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        27
+      ],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 34,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.12,
+      "role": "rule",
+      "shown": false,
+      "text": "Major medical illnesses or psychiatric impairments that, in the investigator's opinion, will prevent administration or completion of protocol therapy.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.1, above 8"
+      ]
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT06514898",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 29,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 29,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "a9476236af38e9e8d85586d7aae84926e6c127a2dc425e26857e43406fd1aac2",
+  "story": {
+    "id": "medullo",
+    "sha256": "a722fb48e1faf66542feeb1659387fd3dc52aee9d6e9ff8a079c1897deddfa7f",
+    "version": "v1"
+  },
+  "title": "Adoptive T Cell Therapy, DC Vaccines, and Hematopoietic Stem Cells Combined With Immune checkPOINT Blockade in Patients With Medulloblastoma"
+}

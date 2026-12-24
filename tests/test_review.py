@@ -771,3 +771,103 @@ def test_the_next_steps_input_counts_the_last_steps_output_again() -> None:
     price = review.Price(Decimal(1), Decimal(10), Decimal(0))
     following = review._next_step(body, [stopped], price, 100, 1)
     assert following is not None and following.worst == Decimal(1100 + 100 * 10)
+
+
+# --- chunks: several reviews for one yes (Phase 5 Part B, step 7) -----------------------------------
+
+
+def chunk_rig(tmp_path: Path, *replies: Any, **changes: Any) -> Rig:
+    return make_rig(tmp_path, Fake(replies=[reply(cost=0.0012), *replies]), **changes)
+
+
+def test_chunks_sends_each_input_alone_for_one_yes_one_key_and_one_test_call(
+    tmp_path: Path,
+) -> None:
+    rig = chunk_rig(tmp_path, reply("First."), reply("Second."), cap=Decimal("0.50"))
+    assert review.chunks(rig.tools, rig.request) == review.EXIT_OK
+    assert rig.events == ["ask", "getpass"] and len(rig.fake.posts) == 3
+    first, second = (body["messages"][1]["content"] for _, _, body in rig.fake.posts[1:])
+    assert "the spec text" in first and "effort" not in first
+    assert "effort" in second and "the spec text" not in second
+    assert (rig.out / "spec" / "review.md").read_text() == "First.\n"
+    assert (rig.out / "settings" / "review.md").read_text() == "Second.\n"
+    assert [str(r.amount) for r in rig.charges()] == ["0.01", "0.09", "0.09"]
+
+
+def test_chunks_never_passes_its_cap_and_goes_on_from_where_it_stopped(tmp_path: Path) -> None:
+    # A chunk's worst case is about $0.13, and the first costs $0.09 and the test call $0.01.
+    rig = chunk_rig(tmp_path, reply("First."), cap=Decimal("0.20"))
+    with pytest.raises(review.ReviewFailed, match="stopped before chunk 2 of 2"):
+        review.chunks(rig.tools, rig.request)
+    assert rig.events == ["ask", "getpass"] and len(rig.fake.posts) == 2
+    assert not (rig.out / "settings").exists()
+    rig.fake.replies = [reply(cost=0.0012), reply("Second.")]
+    assert review.chunks(rig.tools, rig.request) == review.EXIT_OK
+    assert (rig.out / "settings" / "review.md").read_text() == "Second.\n"
+    with pytest.raises(review.ReviewRefused, match="every chunk is finished"):
+        review.chunks(rig.tools, rig.request)
+
+
+@pytest.mark.parametrize(
+    "bad", [reply("Half", finish="length"), reply(""), reply(status=502, usage=False)]
+)
+def test_a_failed_chunk_stops_the_rest_and_is_tried_again_in_a_new_folder(
+    tmp_path: Path, bad: review.Response
+) -> None:
+    rig = chunk_rig(tmp_path, bad, cap=Decimal("0.50"))
+    with pytest.raises(review.ReviewFailed):
+        review.chunks(rig.tools, rig.request)
+    assert len(rig.fake.posts) == 2 and not (rig.out / "spec" / "review.md").exists()
+    kept = (rig.out / "spec" / "review.raw.json").read_bytes()
+    rig.fake.replies = [reply(cost=0.0012), reply("First."), reply("Second.")]
+    assert review.chunks(rig.tools, rig.request) == review.EXIT_OK
+    assert (rig.out / "spec-try2" / "review.md").read_text() == "First.\n"
+    assert (rig.out / "spec" / "review.raw.json").read_bytes() == kept == bad.body
+
+
+def test_no_chunk_is_sent_after_a_bad_test_call(tmp_path: Path) -> None:
+    rig = make_rig(tmp_path, Fake(replies=[reply("")]), cap=Decimal("0.50"))
+    with pytest.raises(review.ReviewFailed, match="test call"):
+        review.chunks(rig.tools, rig.request)
+    assert len(rig.fake.posts) == 1
+
+
+@pytest.mark.parametrize(
+    ("changes", "words"),
+    [
+        ({"typed": "y"}, "not exactly"),
+        ({"cap": Decimal("0.10")}, "over --cap"),  # under one chunk's worst case
+        ({"cap": Decimal("1.50")}, "over line 7's room"),  # the whole cap must fit the line
+        ({"environ": {"OPENROUTER_API_KEY": "x"}}, "is set in the environment"),
+    ],
+)
+def test_chunks_refuses_before_anything_is_sent(
+    tmp_path: Path, changes: dict[str, Any], words: str
+) -> None:
+    rig = make_rig(tmp_path, **changes)
+    with pytest.raises(review.ReviewRefused, match=words):
+        review.chunks(rig.tools, rig.request)
+    nothing_sent(rig)
+
+
+def test_two_chunks_with_one_file_name_are_refused(tmp_path: Path) -> None:
+    rig = make_rig(tmp_path)
+    twice = replace(rig.request, inputs=(rig.request.inputs[0],) * 2)
+    with pytest.raises(review.ReviewRefused, match="same file name"):
+        review.chunks(rig.tools, twice)
+    nothing_sent(rig)
+
+
+def test_the_chunks_command_is_wired_to_the_command_line(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    rig = make_rig(tmp_path, typed="no")
+    r = rig.request
+    argv = ["chunks", "--brief", str(r.brief), "--input", str(r.inputs[0]), "--model", MODEL]
+    argv += ["--reasoning-tokens", "3000", "--answer-tokens", "3500", "--cap", "0.25"]
+    assert (
+        review.main([*argv, "--line", "7", "--out-dir", str(r.out_dir)], rig.tools)
+        == review.EXIT_FAILED
+    )
+    assert "REFUSED: not exactly 'yes'" in capsys.readouterr().err
+    assert any("1 chunk(s) to send" in line for line in rig.said)

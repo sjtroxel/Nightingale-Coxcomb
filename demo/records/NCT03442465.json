@@ -1,0 +1,321 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Was Jess's surgery done on the orthopaedic surgery service at MSK?",
+        "means": "This trial is for children having reconstructive surgery for a tumor in the bone, on the orthopaedic surgery service at MSK (a cancer center).",
+        "story": "Jess has osteosarcoma in her thighbone and had limb-sparing surgery about six weeks ago. The story doesn't say if it was at MSK."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The child had limb-sparing surgery for osteosarcoma, a bone neoplasm, which is reconstructive surgery. The story does not say whether it was on the orthopaedic service at MSK, or whether the line is meant to cover surgery already done.",
+        "sentences": [
+          3,
+          6
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.8,
+      "role": "rule",
+      "shown": false,
+      "text": "All patients undergoing reconstructive surgery for neoplasms involving bone on the orthopaedic surgery service at MSK",
+      "warnings": [
+        "Flesch-Kincaid grade 9.8, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children who have a current or past primary tumor in the bones, of any subtype. \"Primary\" means it started in the bone.",
+        "story": "Jess has osteosarcoma, a bone cancer in her thighbone. That fits this rule."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "She has osteosarcoma in her thighbone, a primary bone cancer, as the team told the family.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.46,
+      "role": "rule",
+      "shown": false,
+      "text": "Current or prior history of primary neoplasms involving osseous structures, including all subtypes",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has MSK's pathology department reviewed Jess's biopsy tissue or slides to confirm her diagnosis?",
+        "means": "The trial asks that the diagnosis be confirmed by the pathology department at MSK, who look directly at the tissue or slides.",
+        "story": "Jess had a biopsy, and it showed osteosarcoma. The story doesn't say whether MSK's pathology department reviewed her tissue or slides."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says a biopsy confirmed osteosarcoma but does not say who reviewed the slides or whether it was MSK pathology.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 10.67,
+      "role": "rule",
+      "shown": false,
+      "text": "Confirmation of diagnosis that has been performed by the MSK's Department of Pathology via direct review of tissue/slides",
+      "warnings": [
+        "Flesch-Kincaid grade 10.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial offer help or translated forms for children who read another language?",
+        "means": "This trial asks that children be able to read and understand English.",
+        "story": "The story doesn't say what language Jess reads or understands."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story is told in English by the parent, but it does not say whether Jess reads and understands English.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.12,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients must read and understand English",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial asks that children be at least 4 years old.",
+        "story": "Jess is 15, which is older than 4."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "Jess is fifteen, so she is at least 4.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 1.78,
+      "role": "rule",
+      "shown": false,
+      "text": "Age >/=4",
+      "warnings": [
+        "a number that is in none of its sources: 15"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial need Jess to read English herself, or can help with language be given?",
+        "means": "This trial asks that children be able to read and understand English.",
+        "story": "The story doesn't say what language Jess reads, or how well she reads English."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story is told in English by the parent, but it does not say whether Jess reads and understands English.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 7,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.88,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients must read and understand English",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Jess's current weight in kilograms?",
+        "means": "The trial can't include children who weigh less than 17 kilograms.",
+        "story": "Jess is fifteen. The story doesn't say how much Jess weighs."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line excludes children weighing under 17 kg. The story says Jess is fifteen but gives no weight, so her weight is not known.",
+        "sentences": [
+          0
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.51,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients that weight <17 kilograms",
+      "warnings": []
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT03442465",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 7,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 7,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "88fa80f198bbd60e5fc9dd03001ebf9a14da1468794d779e95f29672f08e957a",
+  "story": {
+    "id": "osteo",
+    "sha256": "84d558bf2cde5f73d1185fc3138a436d3264077e2c323e323d50497f9e73cfd7",
+    "version": "v1"
+  },
+  "title": "Assessment of Healing and Function After Reconstruction Surgery for Bone Sarcomas"
+}

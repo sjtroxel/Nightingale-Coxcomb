@@ -16,6 +16,12 @@ answer the review is not sent; the review.
 charged to the ledger from the cost OpenRouter reports, rounded up to the cent. **An empty or cut-off
 answer is a failure** (non-zero exit), charged, and never written out as ``review.md``.
 
+*Added 2026-12-23 (Phase 5 Part B, step 7):* ``python -m nightingale_coxcomb.review chunks``, with the same
+arguments, sends **each input as a review of its own**, one after another, for one ``yes``, one typed key and
+one test call. ``--cap`` is a wall for the whole command: a chunk is sent only if its worst case fits what the
+cap has left, and no ``yes`` raises it. Each chunk has its own folder under ``--out-dir``. The first failure
+stops the command; run again, it skips the chunks that finished and tries a failed one in a new folder.
+
 ``python -m nightingale_coxcomb.review outline`` prints each ``instrument/`` module's first docstring
 paragraph, for the review's inputs (§8.3). It reads no data file and sends nothing.
 
@@ -75,6 +81,7 @@ TEST_QUESTION = (
     "This is a test of the request settings before a longer request. "
     "Reply with one short sentence giving the sum of 17 and 25."
 )
+TEST_MESSAGES: list[dict[str, Any]] = [{"role": "user", "content": TEST_QUESTION}]
 TEST_REASONING_TOKENS = 1024
 TEST_ANSWER_TOKENS = 256
 TIMEOUT_SECONDS = 900.0
@@ -708,33 +715,21 @@ def _finish(tools: Tools, request: Request, done: list[Answer]) -> int:
     return EXIT_OK
 
 
-def review(tools: Tools, request: Request) -> int:
-    _refuse_key_in_environment(tools)
-    taken = _outputs(request.out_dir)
-    if taken:
-        raise ReviewRefused(
-            f"{taken[0]} already exists: a review is never re-run into the same folder "
-            "(a stopped one is continued with `resume`)"
-        )
-
-    price = read_price(tools, request.model)
-    check_reasoning_mode(request, price)
-
+def _read_request(request: Request) -> tuple[list[dict[str, Any]], list[tuple[str, str]]]:
+    """The review's messages, and each file's (SHA-256, path) as printed."""
     brief, brief_sha = _read_text(request.brief)
     read = [(path, *_read_text(path)) for path in request.inputs]
     material = "\n".join(f"===== FILE: {path.as_posix()} =====\n{text}" for path, text, _ in read)
-    test_messages = [{"role": "user", "content": TEST_QUESTION}]
     # The brief is the system message; the inputs, each under its path, are the user message.
-    review_messages = [{"role": "system", "content": brief}, {"role": "user", "content": material}]
+    messages: list[dict[str, Any]] = [
+        {"role": "system", "content": brief},
+        {"role": "user", "content": material},
+    ]
+    files = [(brief_sha, f"{request.brief.as_posix()} (brief)")]
+    return messages, files + [(sha, path.as_posix()) for path, _, sha in read]
 
-    test_worst = worst_case(
-        price, test_messages, request.test_reasoning_tokens + request.test_answer_tokens
-    )
-    review_worst = worst_case(
-        price, review_messages, request.reasoning_tokens + request.answer_tokens
-    )
-    total = test_worst + review_worst
-    input_tokens = sum(estimate_tokens(m["content"]) for m in review_messages)
+
+def _say_price(tools: Tools, request: Request, price: Price) -> None:
     tools.say(
         f"{request.model}: ${price.prompt * 1_000_000} in and ${price.completion * 1_000_000} out, "
         "per million tokens (read now)"
@@ -748,23 +743,10 @@ def review(tools: Tools, request: Request) -> int:
             else f"capped at {request.reasoning_tokens:,} tokens"
         )
     )
-    tools.say(f"  estimated input: {input_tokens:,} tokens")
-    tools.say(f"  worst case: test call {_dollars(test_worst)}, review {_dollars(review_worst)}")
-    room = _check_limits(tools, request, total)
-    tools.say(
-        f"  together {_dollars(total)}; cap ${request.cap}; line {request.line} has ${room} left"
-    )
-    tools.say(
-        f"  a length stop is continued (at most {request.max_steps} steps), each step only if its worst "
-        "case fits what the cap has left"
-    )
 
-    tools.say(f"  {brief_sha}  {request.brief.as_posix()} (brief)")
-    for path, _, sha in read:
-        tools.say(f"  {sha}  {path.as_posix()}")
-    key = _ask_to_spend(tools)
 
-    request.out_dir.mkdir(parents=True, exist_ok=True)
+def _test_call(tools: Tools, request: Request, key: str, price: Price) -> Answer:
+    """The small call with the same settings. ``ReviewFailed`` unless its answer is good."""
     test = _call(
         tools,
         request,
@@ -773,7 +755,7 @@ def review(tools: Tools, request: Request) -> int:
         label="test",
         stem="test-call",
         body=_body(
-            request, test_messages, request.test_reasoning_tokens, request.test_answer_tokens
+            request, TEST_MESSAGES, request.test_reasoning_tokens, request.test_answer_tokens
         ),
     )
     _require_complete(test, "test")
@@ -787,7 +769,48 @@ def review(tools: Tools, request: Request) -> int:
             f"{request.test_reasoning_tokens}: the model does not honor the cap. The review was NOT sent"
         )
     tools.say(f"test call: answered, {test.reasoning_tokens} reasoning tokens. Sending the review")
+    return test
 
+
+def review(tools: Tools, request: Request) -> int:
+    _refuse_key_in_environment(tools)
+    taken = _outputs(request.out_dir)
+    if taken:
+        raise ReviewRefused(
+            f"{taken[0]} already exists: a review is never re-run into the same folder "
+            "(a stopped one is continued with `resume`)"
+        )
+
+    price = read_price(tools, request.model)
+    check_reasoning_mode(request, price)
+
+    review_messages, files = _read_request(request)
+    test_worst = worst_case(
+        price, TEST_MESSAGES, request.test_reasoning_tokens + request.test_answer_tokens
+    )
+    review_worst = worst_case(
+        price, review_messages, request.reasoning_tokens + request.answer_tokens
+    )
+    total = test_worst + review_worst
+    input_tokens = sum(estimate_tokens(m["content"]) for m in review_messages)
+    _say_price(tools, request, price)
+    tools.say(f"  estimated input: {input_tokens:,} tokens")
+    tools.say(f"  worst case: test call {_dollars(test_worst)}, review {_dollars(review_worst)}")
+    room = _check_limits(tools, request, total)
+    tools.say(
+        f"  together {_dollars(total)}; cap ${request.cap}; line {request.line} has ${room} left"
+    )
+    tools.say(
+        f"  a length stop is continued (at most {request.max_steps} steps), each step only if its worst "
+        "case fits what the cap has left"
+    )
+
+    for sha, name in files:
+        tools.say(f"  {sha}  {name}")
+    key = _ask_to_spend(tools)
+
+    request.out_dir.mkdir(parents=True, exist_ok=True)
+    test = _test_call(tools, request, key, price)
     done = _steps(
         tools,
         request,
@@ -800,6 +823,107 @@ def review(tools: Tools, request: Request) -> int:
         input_tokens=input_tokens,
     )
     return _finish(tools, request, done)
+
+
+@dataclass(frozen=True)
+class _Chunk:
+    """One input still to be sent: its request, its messages, and what it could cost at worst."""
+
+    request: Request
+    messages: list[dict[str, Any]]
+    worst: Decimal
+
+
+def _chunk_folder(out_dir: Path, source: Path) -> Path | None:
+    """The folder the chunk's next attempt is saved in, or None if an attempt has finished."""
+    number = 1
+    while True:
+        folder = out_dir / (source.stem if number == 1 else f"{source.stem}-try{number}")
+        if (folder / "review.md").exists():
+            return None
+        if not _outputs(folder):
+            return folder
+        number += 1
+
+
+def chunks(tools: Tools, request: Request) -> int:
+    """Each of ``request.inputs`` as a review of its own, in order, never past ``request.cap`` in all."""
+    _refuse_key_in_environment(tools)
+    stems = [path.stem for path in request.inputs]
+    if len(set(stems)) != len(stems):
+        raise ReviewRefused(
+            "two inputs have the same file name: each chunk's folder is named by it"
+        )
+    price = read_price(tools, request.model)
+    check_reasoning_mode(request, price)
+
+    output = request.reasoning_tokens + request.answer_tokens
+    waiting: list[_Chunk] = []
+    printed: list[tuple[str, str]] = []
+    for source in request.inputs:
+        folder = _chunk_folder(request.out_dir, source)
+        if folder is None:
+            continue
+        one = replace(request, inputs=(source,), out_dir=folder)
+        messages, files = _read_request(one)
+        waiting.append(_Chunk(one, messages, worst_case(price, messages, output)))
+        printed += files if not printed else files[1:]
+    if not waiting:
+        raise ReviewRefused(f"every chunk is finished in {request.out_dir}")
+
+    test_worst = worst_case(
+        price, TEST_MESSAGES, request.test_reasoning_tokens + request.test_answer_tokens
+    )
+    dearest = max(chunk.worst for chunk in waiting)
+    _say_price(tools, request, price)
+    tools.say(
+        f"  {len(waiting)} chunk(s) to send, {len(request.inputs) - len(waiting)} already finished"
+    )
+    tools.say(
+        f"  worst case: test call {_dollars(test_worst)}, the dearest chunk {_dollars(dearest)}, "
+        f"every chunk at its worst {_dollars(sum((c.worst for c in waiting), test_worst))}"
+    )
+    _check_limits(tools, request, test_worst + dearest)
+    room = _check_limits(tools, request, request.cap)  # the whole cap must fit the line and the $30
+    tools.say(
+        f"  this command cannot spend more than ${request.cap}: a chunk is sent only if its worst case fits "
+        f"what is left of it; line {request.line} has ${room} left"
+    )
+    for sha, name in printed:
+        tools.say(f"  {sha}  {name}")
+    key = _ask_to_spend(tools)
+
+    again = (
+        "Every reply is kept. The same command again sends only the chunks that have not finished"
+    )
+    spent = Decimal(0)
+    for number, chunk in enumerate(waiting, 1):
+        left = request.cap - spent
+        if chunk.worst > left:
+            raise ReviewFailed(
+                f"stopped before chunk {number} of {len(waiting)}: its worst case {_dollars(chunk.worst)} is "
+                f"over the {_dollars(left)} left of --cap. {again}"
+            )
+        chunk.request.out_dir.mkdir(parents=True, exist_ok=True)
+        if number == 1:
+            spent += _test_call(tools, chunk.request, key, price).charged
+        tools.say(f"chunk {number} of {len(waiting)}: {chunk.request.inputs[0].name}")
+        answer = _call(
+            tools,
+            chunk.request,
+            key,
+            price,
+            label="review",
+            stem=_step_stem(1),
+            body=_body(request, chunk.messages, request.reasoning_tokens, request.answer_tokens),
+        )
+        spent += answer.charged
+        try:
+            _finish(tools, chunk.request, [answer])
+        except ReviewFailed as error:
+            raise ReviewFailed(f"{error}. {again}") from error
+    tools.say(f"all {len(waiting)} chunk(s) finished; ${spent} charged by this command")
+    return EXIT_OK
 
 
 def _load_steps(out_dir: Path) -> tuple[dict[str, Any], list[Answer]]:
@@ -992,6 +1116,8 @@ def main(argv: Sequence[str] | None = None, tools: Tools | None = None) -> int:
     try:
         if arguments[:1] == ["resume"]:
             return _resume(tools, arguments[1:])
+        if arguments[:1] == ["chunks"]:
+            return chunks(tools, _parse(arguments[1:]))
         return review(tools, _parse(arguments))
     except ReviewRefused as error:
         print(f"REFUSED: {error}\nNothing was sent.", file=sys.stderr)

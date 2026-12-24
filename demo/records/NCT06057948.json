@@ -1,0 +1,605 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial is for children with neuroblastoma (NB) confirmed by international criteria, such as a tumor biopsy or bone marrow disease plus urine or MIBG scan findings. The full rule lists more.",
+        "story": "Lily had a tumor biopsy, a bone marrow biopsy, urine tests and an MIBG scan. Her diagnosis was neuroblastoma that had spread to her bones."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The story says she had a tumor biopsy, bone marrow biopsy, MIBG scan and urine tests, and the team told them it was neuroblastoma that had spread to bone. Neuroblastoma is her confirmed diagnosis; confirmation by the MSK pathology department is not stated but the diagnosis itself is shown.",
+        "sentences": [
+          3,
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.22,
+      "role": "rule",
+      "shown": false,
+      "text": "Diagnosis of NB as defined by international criteria,102 i.e., histopathology (confirmed by the MSK Department of Pathology) or BM metastases plus high urine catecholamine levels, or positivity in MIBG scan.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children with high-risk neuroblastoma (HR-NB), as the trial defines it. One example is cancer that has spread and is in a child older than 18 months. The full rule lists more.",
+        "story": "Lily was four when her neuroblastoma was found. It had already spread to her bones, and the team called it high-risk."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "She has metastatic neuroblastoma to bone, diagnosed at age four (over 18 months), and the team called it high-risk, which fits the metastatic >18 months option.",
+        "sentences": [
+          1,
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.21,
+      "role": "rule",
+      "shown": false,
+      "text": "HR-NB as defined by risk-related treatment guidelines and international criteria,102 i.e., metastatic/non-localized disease with MYCN amplification (any age), metastatic disease >18 months old, MYCN-amplified localized disease (any age), or disease resistant to standard chemotherapy. For those patients with a positive site of disease that is poorly visualized on a scan, it can be per PI discretion to repeat the scan or proceed with enrollment without a recent scan.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial require complete response before starting, for a child whose cancer came back?",
+        "means": "The trial is for children with high-risk neuroblastoma who are in complete response (CR), as the trial defines it. The full rule lists more.",
+        "story": "About two months ago, an MIBG scan and urine test showed Lily's cancer had come back in her bones."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The cancer came back in her bones two months ago and she has bone pain again; no treatment for the relapse or remission is mentioned. This conflicts with being in complete remission now.",
+        "sentences": [
+          9,
+          12
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.54,
+      "role": "rule",
+      "shown": false,
+      "text": "HR-NB (as defined above) and in 1) first CR at ≥ 6 months from initiation of immunotherapy using anti-GD2 antibody, or 2) second or subsequent CR (achieved after treatment for PD). CR is defined according to the International Neuroblastoma Response Criteria. Patients with positive MIBG scan but negative FDG-PET scan, and CR in BM, are eligible. For those patients with a positive MIBG scan, the negative FDG-PET scan can be per PI discretion to repeat within the 45 day window period prior to enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What grades do Lily's blood tests and exam show for these body systems?",
+        "means": "Children can have side effects up to grade 3 on a standard scale (CTCAE v5.0). These cover blood, heart, nerves, lungs, kidneys, liver or gut. Blood tests or an exam decide this.",
+        "story": "Lily has some bone pain again and gets tired, but still goes to first grade most days. The story doesn't mention test results for those body systems."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no information on toxicity grades or organ function; she attends school most days but that does not settle it.",
+        "sentences": [
+          12
+        ],
+        "timing": true
+      },
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.17,
+      "role": "requirement",
+      "shown": false,
+      "text": "Patients with grade 3 toxicities or less using the Common Toxicity Criteria (Version 5.0) developed by the National Cancer Institute of the USA (CTCAE v5.0) related to hematologic, cardiac, neurological, pulmonary, renal, hepatic or gastrointestinal function as determined by blood tests or physical exam. Plus:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Lily's most recent absolute neutrophil count (ANC)?",
+        "means": "This trial asks for a blood count of at least 500/mcl for neutrophils (ANC), the white blood cells that protect against germs.",
+        "story": "The story doesn't mention a blood count for Lily, so it doesn't say what her neutrophil count is."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No blood counts are given.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        5
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.96,
+      "role": "rule",
+      "shown": false,
+      "text": "Absolute neutrophil count (ANC) ≥ 500/mcl",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Lily's current absolute lymphocyte count, and when does the trial need it measured?",
+        "means": "This trial asks for an absolute lymphocyte count of at least 500/mcl. That is a blood test counting lymphocytes, a kind of white blood cell.",
+        "story": "The story doesn't mention a lymphocyte count or a blood count test for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No blood counts are given.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        5
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 7,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.29,
+      "role": "rule",
+      "shown": false,
+      "text": "Absolute lymphocyte count ≥ 500/mcl",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What date counts as the end of Lily's systemic therapy for this rule?",
+        "means": "This trial is for children with more than 21 and fewer than 180 days between the end of systemic therapy (treatment through the whole body) and the first vaccination.",
+        "story": "Lily's first treatment took about a year and a half, then came dinutuximab, isotretinoin and eflornithine. The story doesn't say when her last treatment ended."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Her last therapy was eflornithine after the first treatment, but when it ended is not stated, and whether she has had therapy for the relapse is unknown. The interval cannot be determined.",
+        "sentences": [
+          5,
+          8,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.08,
+      "role": "rule",
+      "shown": false,
+      "text": ">21 and <180 days between completion of systemic therapy and 1st vaccination.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial asks for a negative pregnancy test from children who are old enough now to become pregnant.",
+        "story": "Lily is six, almost seven. The story gives no sign that this rule is for a child her age."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Lily is six, too young for child-bearing capability, so this line does not apply.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.17,
+      "role": "rule",
+      "shown": false,
+      "text": "A negative pregnancy test is required for patients with child-bearing capability",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Who would sign the consent form for Lily, and when would that happen?",
+        "means": "The trial asks for a signed consent form. It shows the family knows the program is investigational, meaning still being studied.",
+        "story": "The story doesn't mention a consent form for this trial, or who would sign it for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether any consent form has been signed.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 10,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.27,
+      "role": "rule",
+      "shown": false,
+      "text": "Signed informed consent indicating awareness of the investigational nature of this program.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Lily's latest blood tests and exam show for these body systems?",
+        "means": "The trial can't include children with grade 4 function in the blood, heart, brain and nerves, lungs, kidneys, liver or stomach and gut. Blood tests or a physical exam decide this, using a National Cancer Institute scale.",
+        "story": "Lily has some bone pain and gets tired, but still goes to first grade most days. The story doesn't say what her blood tests or exam showed."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line asks about grade 4 organ dysfunction on blood tests or exam. The story gives no lab values or organ function results; she attends school most days but that does not settle this.",
+        "sentences": [
+          12
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 12,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.2,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients with grade 4 hematologic, cardiac, neurological, pulmonary, renal, hepatic or gastrointestinal function as determined by blood tests or physical exam, using the Common Toxicity Criteria (Version 5.0) developed by the National Cancer Institute of the USA.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Lily's record show any past allergy to KLH, QS-21, OPT-821, or glucan?",
+        "means": "The trial can't include children who have a history of allergy to KLH, QS-21, OPT-821, or glucan. These are terms the trial uses.",
+        "story": "The story doesn't mention any allergy to these. It doesn't say whether Lily has had one."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any allergies to these substances.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 13,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.85,
+      "role": "rule",
+      "shown": false,
+      "text": "History of allergy to KLH, QS-21, OPT-821, or glucan",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Lily ever had the vaccine this rule names?",
+        "means": "The trial can't include children who have already been treated with this vaccine.",
+        "story": "The story lists chemo, surgery, a stem cell transplant, radiation, dinutuximab, isotretinoin and eflornithine. It doesn't name a vaccine."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story lists her prior treatments (chemo, surgery, transplant, radiation, dinutuximab, isotretinoin, eflornithine) and none is this vaccine, but it does not say she never had it. The story is silent on this.",
+        "sentences": [
+          6,
+          7,
+          8
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 14,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.13,
+      "role": "rule",
+      "shown": false,
+      "text": "Prior treatment with this vaccine.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Lily currently have any infection that needs systemic treatment?",
+        "means": "The trial can't include children who have an active life-threatening infection that needs medicine given through the whole body (systemic therapy).",
+        "story": "The story doesn't mention any infection for Lily right now."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any infection.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 15,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 11.04,
+      "role": "rule",
+      "shown": false,
+      "text": "Active life-threatening infection requiring systemic therapy.",
+      "warnings": [
+        "Flesch-Kincaid grade 11.0, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What would following this trial's requirements involve for Lily?",
+        "means": "The trial can't include children who are unable to follow the requirements of the trial's plan. The trial asks this of everyone in it.",
+        "story": "The story doesn't say what the trial's requirements would be for Lily."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether she or the family can comply with the protocol requirements.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 16,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.94,
+      "role": "rule",
+      "shown": false,
+      "text": "Inability to comply with protocol requirements.",
+      "warnings": []
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT06057948",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 14,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 14,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "4f89335f2897e9b36fbf59920b5ca71470a7f61d35de2d03ef19c4a8a2a7ea9b",
+  "story": {
+    "id": "nb",
+    "sha256": "a7c524ed39523be5d3a47c09acb5f656542bb8a966f02894afe0e9e7fa414387",
+    "version": "v1"
+  },
+  "title": "A Study of a Vaccine in Combination With Beta-glucan in People With Neuroblastoma"
+}

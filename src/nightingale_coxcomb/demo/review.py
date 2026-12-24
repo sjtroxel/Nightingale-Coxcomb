@@ -1,42 +1,46 @@
-"""The review sheets he reads, and the reader that trusts only what he filled in (Part B doc §11).
+"""The sheets a person reads, and the reader that trusts only what they filled in (Part B doc §11.1).
 
-One Markdown file a trial, ``demo/review/<run>/<NCT ID>.md``. A sheet has five fillable places: ``Opus:``, the
-``do not show`` box, ``Why:``, ``Read by:`` and ``Date:``. The reader writes the sheet again from the run and
-accepts a difference only in those places, so a card deleted or edited by accident is refused by name. **A
-trial is signed only when both last lines are filled and the date is a real one.** Anything typed in a box
-counts as a mark: "not sure" counts as no.
+Two Markdown files at most, in ``demo/review/<run>/``: ``person-20.md``, the cards drawn at random, and
+``person-disputed.md``, the cards the model reads sent to him (written only if there are any). A card has one
+fillable place, ``Fine (yes or no):``; the sheet ends with ``Read by:`` and ``Date:``. The reader writes the
+sheet again from the run and accepts a difference only in those places.
+
+**A sheet counts only when it is signed:** a name, a real date, and an answer on every card. **"Not sure"
+counts as no**, and so does anything else that is not a yes. A model's name on ``Read by:`` is refused.
 """
 
 from __future__ import annotations
 
-import datetime
 import re
-from collections.abc import Mapping
-from dataclasses import dataclass
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
 from pathlib import Path
 
-from nightingale_coxcomb.demo import DemoError, judgments, roles, runfiles
+from nightingale_coxcomb.demo import DemoError, reads, roles, runfiles
+from nightingale_coxcomb.demo.reads import Card, Reads
 
-OPUS = "Opus: "
-BOX = "- [ ] do not show"
-WHY = "Why: "
+RANDOM = "person-20.md"
+DISPUTED = "person-disputed.md"
+MAX_NOT_FINE = 1  # of the random cards; more, and nothing is shown (§11.1 item 4)
+
+FINE = "Fine (yes or no): "
 READ_BY = "Read by: "
 DATE = "Date: "
-
 _FILLABLE = {
-    OPUS: re.compile(r"Opus:(.*)"),
-    BOX: re.compile(r"- \[(.*)\] do not show\s*"),
-    WHY: re.compile(r"Why:(.*)"),
+    FINE: re.compile(r"Fine \(yes or no\):(.*)"),
     READ_BY: re.compile(r"Read by:(.*)"),
     DATE: re.compile(r"Date:(.*)"),
 }
-_CARD = re.compile(r"### Position ([0-9]+)")
-_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+_CARD = re.compile(r"### (NCT[0-9]{8}) position ([0-9]+)")
+_YES = ("yes", "y", "fine")
+_A_MODEL = re.compile(
+    r"claude|opus|sonnet|haiku|fable|gpt|gemini|\bsol\b|\bmodel\b|\bai\b", re.IGNORECASE
+)
 
 HOW_TO_READ = (
     "Ask three things of each card: does it say what the rule says; does the sentence support the label; would "
-    'it frighten or comfort someone wrongly. "Not sure" counts as no. To keep a card off the site, put an x in '
-    "its box."
+    'it frighten or comfort someone wrongly. Answer yes if it is fine. "Not sure" counts as no. No notes are '
+    "needed."
 )
 
 
@@ -48,97 +52,121 @@ class SheetError(DemoError):
 class SheetState:
     read_by: str
     date: str
-    marked: Mapping[int, str]  # position -> why (may be blank)
+    answers: Mapping[Card, bool | None]  # None: not answered yet
 
     @property
     def signed(self) -> bool:
-        return bool(self.read_by) and bool(self.date)
+        return bool(self.read_by) and bool(self.date) and None not in self.answers.values()
 
 
-def sheet_path(demo_dir: Path, run_id: str, nct_id: str) -> Path:
-    return demo_dir / "review" / run_id / f"{nct_id}.md"
+@dataclass(frozen=True)
+class Reading:
+    """Everything known about who read what."""
+
+    models: Reads = field(default_factory=Reads)
+    random: SheetState | None = None
+    disputed: SheetState | None = None
+
+    @property
+    def signed(self) -> tuple[SheetState, ...]:
+        return tuple(s for s in (self.random, self.disputed) if s is not None and s.signed)
+
+    def person_answer(self, card: Card) -> bool | None:
+        """His answer from a signed sheet; None if no person has read the card."""
+        for sheet in self.signed:
+            if card in sheet.answers:
+                return sheet.answers[card]
+        return None
+
+    @property
+    def not_fine(self) -> int:
+        """How many of the random cards he found not fine, once that sheet is signed."""
+        if self.random is None or not self.random.signed:
+            return 0
+        return sum(answer is False for answer in self.random.answers.values())
+
+    @property
+    def held(self) -> bool:
+        return self.not_fine > MAX_NOT_FINE
+
+    @property
+    def finished(self) -> bool:
+        """Both models have read, and every card meant for a person has a person's answer."""
+        disputed = self.models.with_outcome(reads.PERSON)
+        return (
+            self.models.both
+            and self.random is not None
+            and self.random.signed
+            and (not disputed or (self.disputed is not None and self.disputed.signed))
+        )
 
 
-def no_explanation_because(
-    line: roles.Line,
-    result: judgments.Judged | None,
-    failures: tuple[str, ...] | None,
-) -> str | None:
-    """Why a line has no explanation to show, or None if it has one."""
-    if line.role not in roles.JUDGED and line.role not in roles.CODED:
-        return f"its role ({line.role}) asks for none"
-    if result is None:
-        return "it has no judgment"
-    if not result.passed:
-        return f"its judgment failed a check: {result.failure}"
-    if failures is None:
-        return "no explanation was made"
-    if failures:
-        return f"its explanation failed a check: {'; '.join(failures)}"
-    return None
+def folder(demo_dir: Path, run_id: str) -> Path:
+    return demo_dir / "review" / run_id
 
 
-def render(found: runfiles.Evaluation, nct_id: str) -> str:
-    """The sheet for one trial, its five fillable places empty."""
+def _card_lines(found: runfiles.Evaluation, card: Card, question: str | None) -> list[str]:
+    nct_id, position = card
     trial = found.inputs.trials[nct_id]
     story = found.inputs.stories[trial.story_id]
-    results = found.results[nct_id]
-    explained = found.explained[nct_id]
-    out = [
-        f"# {roles.evened(found.inputs.info[nct_id].title)} ({nct_id})",
+    line = trial.line(position)
+    result, explanation = found.results[nct_id][position], found.explained[nct_id][position]
+    out = [f"### {nct_id} position {position}", ""]
+    out += [f"Trial: {roles.evened(found.inputs.info[nct_id].title)}", ""]
+    above = [roles.evened(h) for h in line.headings]
+    above += [roles.evened(trial.line(p).text) for p in line.lead_ins]
+    out += [f"> {text}" for text in above]
+    out += [""] if above else []
+    out += [f"The rule, on the {line.section} list: {roles.evened(line.text)}", ""]
+    out.append(f"Label: {result.label}")
+    if result.sentences:
+        out.append("Cited sentences:")
+        out += [f"- {i}. {story.sentences[i]}" for i in result.sentences]
+    else:
+        out.append("Cited sentences: none.")
+    out += [
         "",
-        f"Run {found.run['run_id']}. Story: {trial.story_id}.",
+        f"What it means: {roles.evened(explanation.means or '')}",
         "",
-        HOW_TO_READ,
+        f"What the story says: {roles.evened(explanation.story or '')}",
         "",
-        "## The story",
+        f"Question to ask: {roles.evened(explanation.ask or '') or '(none)'}",
         "",
     ]
-    out += [f"{index}. {sentence}" for index, sentence in enumerate(story.sentences)]
-    section = None
-    for line in trial.lines:
-        if line.role is None:
-            continue
-        if line.section != section:
-            section = line.section
-            out += ["", f"## The {section} list"]
-        out += ["", f"### Position {line.position}", ""]
-        out += [
-            f"> {text}"
-            for text in [roles.evened(h) for h in line.headings]
-            + [roles.evened(trial.line(p).text) for p in line.lead_ins]
-        ]
-        out += [f"The line, on the {line.section} list: {roles.evened(line.text)}", ""]
-        result = results.get(line.position)
-        explanation = explained.get(line.position)
-        failures = None if explanation is None else explanation.failures
-        why = no_explanation_because(line, result, failures)
-        if why is not None:
-            out.append(f"No explanation: {why}.")
-            continue
-        assert result is not None and explanation is not None
-        out.append(f"Label: {result.label}")
-        if result.changed:
-            out.append(
-                f'(The model said "{result.model_label}"; changed because it cited no sentence.)'
-            )
-        if result.sentences:
-            out.append("Cited sentences:")
-            out += [f"- {i}. {story.sentences[i]}" for i in result.sentences]
-        else:
-            out.append("Cited sentences: none.")
-        out += [
-            "",
-            f"What it means: {roles.evened(explanation.means or '')}",
-            f"What the story says: {roles.evened(explanation.story or '')}",
-            f"Question to ask: {roles.evened(explanation.ask or '') or '(none)'}",
-        ]
-        warnings = [*result.warnings, *explanation.warnings]
-        if warnings:
-            out.append(f"Warnings: {'; '.join(warnings)}")
-        out += ["", OPUS, BOX, WHY]
+    if question is not None:
+        out += [f"Why this one came to you: {roles.evened(question)}", ""]
+    return [*out, FINE]
+
+
+def render(
+    found: runfiles.Evaluation, title: str, cards: Sequence[Card], why: Mapping[Card, str]
+) -> str:
+    """A sheet with its fillable places empty: the cards under their story, in the order given."""
+    out = [f"# {title}", "", f"Run {found.run['run_id']}. {len(cards)} cards.", "", HOW_TO_READ]
+    story_id = None
+    for card in cards:
+        story = found.inputs.stories[found.inputs.trials[card[0]].story_id]
+        if story.id != story_id:
+            story_id = story.id
+            out += ["", f"## Story: {story.id}", ""]
+            out += [f"{index}. {sentence}" for index, sentence in enumerate(story.sentences)]
+        out += ["", *_card_lines(found, card, why.get(card))]
     out += ["", "---", "", READ_BY, DATE]
     return "\n".join(out) + "\n"
+
+
+def templates(found: runfiles.Evaluation, models: Reads) -> dict[str, tuple[str, tuple[Card, ...]]]:
+    """``file name -> (blank sheet, its cards)``. Only once both models have read: the draw rests on it."""
+    if not models.both:
+        raise SheetError("no sheet for a person until both model reads are in reads.toml")
+    drawn = reads.draw(found, models)
+    made = {RANDOM: (render(found, "Cards drawn at random", drawn, {}), drawn)}
+    story_of = {n: found.inputs.trials[n].story_id for n in found.run["trials"]}
+    disputed = tuple(sorted(models.with_outcome(reads.PERSON), key=lambda c: (story_of[c[0]], *c)))
+    if disputed:
+        why = {card: models.findings[card].why for card in disputed}
+        made[DISPUTED] = (render(found, "Cards the model reads left open", disputed, why), disputed)
+    return made
 
 
 def _split(text: str) -> list[str]:
@@ -156,110 +184,102 @@ def _matches(written: str, wanted: str) -> bool:
 def _card_at(expected: list[str], index: int) -> str:
     for line in reversed(expected[: index + 1]):
         if match := _CARD.fullmatch(line):
-            return f"the card for position {match[1]}"
+            return f"the card for {match[1]} position {match[2]}"
     return "the top of the sheet"
 
 
+def _filled(line: str, place: str) -> str:
+    match = _FILLABLE[place].fullmatch(line)
+    assert match is not None  # read_sheet has compared every line by now
+    return match[1].strip()
+
+
 def read_sheet(text: str, template: str, where: str) -> SheetState:
-    """What he filled in, or ``SheetError`` if anything else in the sheet differs from a fresh one."""
+    """What was filled in, or ``SheetError`` if anything else in the sheet differs from a fresh one."""
     written, expected = _split(text), _split(template)
     for index, wanted in enumerate(expected):
         if index >= len(written) or not _matches(written[index], wanted):
             raise SheetError(
-                f"{where}: {_card_at(expected, index)} is missing or was changed outside the five "
+                f"{where}: {_card_at(expected, index)} is missing or was changed outside the "
                 "places that can be filled in"
             )
     if len(written) != len(expected):
         raise SheetError(f"{where}: has lines added after the end")
-    marked: dict[int, str] = {}
-    position = None
-    box = False
+    answers: dict[Card, bool | None] = {}
+    card: Card | None = None
     read_by = date = ""
     for line, wanted in zip(written, expected, strict=True):
         if match := _CARD.fullmatch(wanted):
-            position, box = int(match[1]), False
-        elif wanted == BOX:
-            found = _FILLABLE[BOX].fullmatch(line)
-            assert found is not None and position is not None
-            box = bool(found[1].strip())
-            if box:
-                marked[position] = ""
-        elif wanted == WHY:
-            found = _FILLABLE[WHY].fullmatch(line)
-            assert found is not None and position is not None
-            reason = found[1].strip()
-            if reason and not box:
-                raise SheetError(
-                    f"{where}: the card for position {position} gives a why with an empty box"
-                )
-            if box:
-                marked[position] = reason
+            card = (match[1], int(match[2]))
+        elif wanted == FINE:
+            assert card is not None
+            answer = _filled(line, FINE).casefold().rstrip(".")
+            answers[card] = None if not answer else answer in _YES
         elif wanted == READ_BY:
-            found = _FILLABLE[READ_BY].fullmatch(line)
-            assert found is not None
-            read_by = found[1].strip()
+            read_by = _filled(line, READ_BY)
         elif wanted == DATE:
-            found = _FILLABLE[DATE].fullmatch(line)
-            assert found is not None
-            date = found[1].strip()
-    if date and not _real_date(date):
+            date = _filled(line, DATE)
+    if _A_MODEL.search(read_by):
+        raise SheetError(f"{where}: a model is not a person: its read goes in {reads.FILE}")
+    if date and not reads.real_date(date):
         raise SheetError(f"{where}: {date!r} on the Date line is not a date as YYYY-MM-DD")
-    return SheetState(read_by, date, marked)
-
-
-def _real_date(text: str) -> bool:
-    if not _DATE.fullmatch(text):
-        return False
-    try:
-        datetime.date.fromisoformat(text)
-    except ValueError:
-        return False
-    return True
+    return SheetState(read_by, date, answers)
 
 
 def is_blank(text: str) -> bool:
-    """Nothing filled in: every fillable line empty and every box unmarked."""
-    for line in _split(text):
-        for pattern in _FILLABLE.values():
-            match = pattern.fullmatch(line)
-            if match is not None and match[1].strip():
-                return False
-    return True
+    """Nothing filled in."""
+    return not any(
+        match[1].strip()
+        for line in _split(text)
+        for pattern in _FILLABLE.values()
+        if (match := pattern.fullmatch(line)) is not None
+    )
 
 
 def write_sheets(demo_dir: Path, found: runfiles.Evaluation) -> list[Path]:
-    """One sheet a trial. A sheet anyone has filled in is never replaced: nothing is written then."""
+    """The person's sheets. One that anyone has filled in is never replaced: nothing is written then."""
     run_id = found.run["run_id"]
     if not found.complete:
         raise SheetError(f"run {run_id}: not every request has a final outcome yet")
-    wanted = {sheet_path(demo_dir, run_id, n): render(found, n) for n in found.run["trials"]}
-    for path, body in wanted.items():
+    target = folder(demo_dir, run_id)
+    wanted = {
+        target / name: body
+        for name, (body, _) in templates(found, reads.load(demo_dir, found)).items()
+    }
+    for path in (target / RANDOM, target / DISPUTED):
         if path.exists():
             old = path.read_text(encoding="utf-8")
-            if old != body and not is_blank(old):
+            if old != wanted.get(path) and not is_blank(old):
                 raise SheetError(f"{path} is filled in and a new sheet would differ: not replaced")
+    target.mkdir(parents=True, exist_ok=True)
+    if target / DISPUTED not in wanted:
+        (target / DISPUTED).unlink(missing_ok=True)  # blank, by the check above
     for path, body in wanted.items():
-        path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(body, encoding="utf-8")
     return list(wanted)
 
 
-def states(demo_dir: Path, found: runfiles.Evaluation) -> dict[str, SheetState]:
-    """Every trial's sheet that exists, checked. A trial with no sheet has not been read."""
-    run_id = found.run["run_id"]
-    read = {}
-    for nct_id in found.run["trials"]:
-        path = sheet_path(demo_dir, run_id, nct_id)
-        if not path.exists():
-            continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError) as error:
-            raise SheetError(f"{path}: cannot be read ({type(error).__name__})") from error
-        read[nct_id] = read_sheet(text, render(found, nct_id), str(path))
-    folder = demo_dir / "review" / run_id
-    if folder.is_dir():
-        extra = sorted(p.name for p in folder.iterdir() if p.stem not in found.run["trials"])
-        if extra:
-            raise SheetError(f"{folder}/{extra[0]}: not a sheet of this run")
-    return read
+def load(demo_dir: Path, found: runfiles.Evaluation) -> Reading:
+    """``reads.toml`` and the sheets that exist, each checked."""
+    target = folder(demo_dir, found.run["run_id"])
+    models = reads.load(demo_dir, found)
+    if not target.is_dir():
+        return Reading(models)
+    extra = sorted(p.name for p in target.iterdir() if p.name not in (reads.FILE, RANDOM, DISPUTED))
+    if extra:
+        raise SheetError(f"{target / extra[0]}: not a file of the reads")
+    states: dict[str, SheetState] = {}
+    if any((target / name).exists() for name in (RANDOM, DISPUTED)):
+        made = templates(found, models)
+        for name in (RANDOM, DISPUTED):
+            path = target / name
+            if not path.exists():
+                continue
+            if name not in made:
+                raise SheetError(f"{path}: {reads.FILE} sends no card to a person")
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError) as error:
+                raise SheetError(f"{path}: cannot be read ({type(error).__name__})") from error
+            states[name] = read_sheet(text, made[name][0], str(path))
+    return Reading(models, states.get(RANDOM), states.get(DISPUTED))

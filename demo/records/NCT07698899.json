@@ -1,0 +1,1645 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 2,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Disease type:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children whose tumor was confirmed under a microscope and is known to carry a marker called B7-H3. Medulloblastoma is on the list of examples.",
+        "story": "Sam's tumor is called medulloblastoma. Surgery removed all of the tumor that could be seen."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The team told the family Sam has medulloblastoma, which is a listed tumor type and counts as his confirmed diagnosis; surgery also removed tumor.",
+        "sentences": [
+          3,
+          4
+        ],
+        "timing": false
+      },
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.81,
+      "role": "requirement",
+      "shown": false,
+      "text": "Histologically confirmed diagnosis of a tumor that is known to express B7-H3 including but not limited to neuroblastoma, medulloblastoma, rhabdoid tumors, pineoblastoma, retinoblastoma, CNS embryonal tumor, rhabdomyosarcoma, Ewing's sarcoma and ependymoma.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2,
+        3
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 4,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Disease status:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this trial only for cancer that has come back or not responded?",
+        "means": "This trial is for children whose cancer has come back or has not responded. It must be in the brain or spinal cord area, or in the membranes around them.",
+        "story": "Sam's tumor was just found and removed by surgery. Radiation and chemo are about to start, and the story mentions no return or lack of response."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "Sam was newly diagnosed, with treatment just starting and no spread found, so he does not have recurrent or refractory disease.",
+        "sentences": [
+          3,
+          4,
+          5,
+          11
+        ],
+        "timing": false
+      },
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.38,
+      "role": "requirement",
+      "shown": false,
+      "text": "Patients must have recurrent or refractory disease with CNS parenchymal and/or leptomeningeal disease which has been treated with conventional therapies or for which no conventional therapy exists. Measurable or evaluable disease is not required at time of enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children who are at least 3 years old and younger than 22 when they start.",
+        "story": "Sam is nine, which falls within that age range."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "Sam is nine, within 3 to under 22.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        5
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.36,
+      "role": "rule",
+      "shown": false,
+      "text": "Age: Patients must be ≥ 3 and < 22 years of age at the time of enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does the trial count Sam's speech and balance trouble after surgery as effects he must recover from?",
+        "means": "The child must have recovered from the acute harmful effects of earlier cancer treatment. The trial sets a minimum wait after each treatment. The full rule lists more.",
+        "story": "Sam had surgery about four weeks ago. Trouble with words and balance has improved a little. The story doesn't say whether the trial counts these as acute effects."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Sam had surgery and is recovering with deficits improving, but recovery from acute toxicity is not clearly stated; no other therapy yet.",
+        "sentences": [
+          4,
+          8,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        5
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 7,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.1,
+      "role": "rule",
+      "shown": false,
+      "text": "Prior Therapy: The participant must have recovered from acute toxic effects of prior anti-cancer therapies with the following minimum duration from prior therapy:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Sam had any chemo before now that this 21-day or 42-day wait would count?",
+        "means": "The last dose of chemo that lowers blood counts (myelosuppressive) must be at least 21 days before signing up. If the child had a nitrosourea medicine, it must be at least 42 days.",
+        "story": "Sam's chemo is set to start with radiation in the next few days. The story doesn't mention any chemo he has had before."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Chemo is planned to start with radiation; the story does not say whether he has had prior chemotherapy, though it seems not yet. Timing relative to enrollment is unknown.",
+        "sentences": [
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.4,
+      "role": "rule",
+      "shown": false,
+      "text": "Chemotherapy: Patients must have received their last dose of known myelosuppressive anticancertherapy at least 21 days (3 weeks) prior to enrollment or at least 42 days (6 weeks) if prior nitrosourea.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "For children with neuroblastoma who got an anti-GD2 antibody (a medicine that targets GD2 on cancer cells), the last dose must be at least 14 days before being signed up.",
+        "story": "This rule is for children with neuroblastoma. Sam's tumor is a medulloblastoma, and the story doesn't mention an anti-GD2 antibody."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is for neuroblastoma patients; Sam has medulloblastoma.",
+        "sentences": [
+          3
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 10.97,
+      "role": "rule",
+      "shown": false,
+      "text": "Anti-GD2 monoclonal antibody (neuroblastoma patients): Patients must have received their last dose of anti-GD2 mAb at least 14 days (2 weeks) before enrollment.",
+      "warnings": [
+        "Flesch-Kincaid grade 11.0, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 10,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Radiation: Patients must have had their last fraction of:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does the trial count the 21 days after radiation ends?",
+        "means": "The last dose of whole brain, brain-and-spine, or whole body radiation must be at least 21 days (3 weeks) before the child is signed up for the trial.",
+        "story": "Sam's radiation to his brain and spine is supposed to start in the next few days. The story doesn't say when he would be signed up."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Craniospinal radiation is about to start, but the story does not say whether he had prior radiation, or when enrollment would occur relative to it.",
+        "sentences": [
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        10
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 11,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.0,
+      "role": "rule",
+      "shown": false,
+      "text": "Craniospinal irradiation, whole brain radiation, or total body irradiation at least 21 days (3 weeks) prior to study enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this 14-day wait after radiation apply to Sam?",
+        "means": "If a child had radiation aimed at spots of spread causing symptoms, the last dose must be at least 14 days (2 weeks) before the child is signed up.",
+        "story": "Sam's spine MRI and spinal tap showed no sign of spread. The story doesn't say whether he has had radiation to any spot of spread."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No metastatic disease was found and no focal radiation is described; the story does not settle prior focal radiation.",
+        "sentences": [
+          5
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        10
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 12,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.1,
+      "role": "rule",
+      "shown": false,
+      "text": "Focal radiation to areas of symptomatic metastatic disease at least 14 days (2 weeks) prior to study enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Sam had a stem cell transplant using his own cells?",
+        "means": "After a transplant of a child's own stem cells (autologous), 60 days (2 months) must pass before sign-up. No wait applies when stem cells support non-myeloablative therapy, a term the trial uses, such as 131 I-MIBG.",
+        "story": "The story doesn't mention a stem cell transplant for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any stem cell transplant.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 13,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.74,
+      "role": "rule",
+      "shown": false,
+      "text": "Stem Cell Transplant (SCT): For autologous SCT, 60 days (≥ 2 months) must have elapsed before study enrollment. Patients who have received an autologous hematopoietic stem cell injection to support non- myeloablative therapy (such as 131 I-MIBG) are eligible at any time as long as they meet the other criteria for eligibility. 131",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "Children who had I-MIBG therapy (a radioactive medicine) for neuroblastoma must wait at least 42 days (6 weeks) after it before starting the trial's treatment.",
+        "story": "This rule is for children with neuroblastoma. Sam's tumor is a medulloblastoma, and the story doesn't mention I-MIBG therapy."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is for neuroblastoma patients; Sam has medulloblastoma.",
+        "sentences": [
+          3
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 14,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 11.32,
+      "role": "rule",
+      "shown": false,
+      "text": "I-MIBG therapy or treatment with other radiopharmaceuticals (neuroblastoma 131 patients): A minimum of 42 days (6 weeks) must have elapsed after I-MIBG therapy before start of protocol therapy.",
+      "warnings": [
+        "Flesch-Kincaid grade 11.3, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "quote: not this line's own text"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": null,
+        "model_label": null,
+        "reason": "The story does not mention any investigational or biologic agent.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the judgment failed a check",
+      "position": 15,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "rule",
+      "shown": false,
+      "text": "Investigational/Biologic Agent (anti-neoplastic): Patient must have recovered from any acute toxicity potentially related to the agent and received their last dose of the investigational or biologic agent ≥ 7 days (1 week) prior to study enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Sam had any molecular targeted therapy that would need this wait before the trial?",
+        "means": "After a molecular targeted therapy (a medicine aimed at specific features of cancer cells), children must wait 7 days or 3 half-lives, whichever is longer.",
+        "story": "The story doesn't mention any targeted therapy for Sam. It tells of surgery, and says radiation and chemo are planned."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention targeted therapies.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 16,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 10.52,
+      "role": "requirement",
+      "shown": false,
+      "text": "Molecular targeted therapies: Patients must complete a washout period from last therapy that is either 7 days (1 week) or 3 half-lives, whichever is longer.",
+      "warnings": [
+        "Flesch-Kincaid grade 10.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Have Sam's speech and balance been steady for the 7 days this rule asks for?",
+        "means": "Children who have problems with nerves or movement need those problems to be steady for at least 7 days before signing up for the trial.",
+        "story": "Sam has trouble getting his words out and is wobbly on his feet. Both have improved a little so far. The story doesn't say if they have been steady for 7 days."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Sam has speech and balance deficits that are improving a little; whether stable for 7 days is not stated.",
+        "sentences": [
+          8,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        16
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 17,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.94,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients with neurological deficits should have deficits that are stable for a minimum of 7 days (1 week) prior to enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam have a seizure disorder?",
+        "means": "A child who has a seizure disorder can still be in the trial if the seizures are controlled.",
+        "story": "The story doesn't mention seizures for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No seizures are mentioned.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        16
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 18,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.19,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients with seizure disorders may be enrolled if seizures are controlled.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Sam had a Lansky score done, and what did it show?",
+        "means": "The trial asks for a score of at least 50% on the Lansky scale, which rates how active a child is. It must be done within 14 days before being signed up.",
+        "story": "Sam is 9, so the Lansky score applies. He is home and tired, and works with a therapist on walking and talking. The story doesn't say what his score is."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No performance score is given; he is home, tired, not at school, and in therapy, but this does not give a score.",
+        "sentences": [
+          10,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        16
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 19,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.41,
+      "role": "rule",
+      "shown": false,
+      "text": "Karnofsky Performance Scale (KPS for > 16 years of age) or Lansky Performance Score (LPS for ≤ 16 years of age) assessed within 14 days (2 weeks) prior to study enrollment must be ≥ 50%.",
+      "warnings": [
+        "a number that is in none of its sources: 9"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 20,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Patients who are unable to walk because of neurologic deficits, but who are up in a wheelchair, will be considered ambulatory for the purpose of assessing the performance score.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Sam's most recent neutrophil count (ANC)?",
+        "means": "The trial asks for a neutrophil count (ANC) of at least 0.5x 109/ L. Neutrophils are white blood cells that protect against germs. No G-CSF in the 7 days, or pegfilgrastim in the 14 days, before the child is signed up.",
+        "story": "The story doesn't say what Sam's blood counts are. It doesn't mention G-CSF or pegfilgrastim."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No blood counts are given.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        20
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 21,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.61,
+      "role": "rule",
+      "shown": false,
+      "text": "Peripheral absolute neutrophil count (ANC) ≥ 0.5x 109/ L (must not have received G-CSF within 7 days (1 week) prior to enrollment or pegfilgrastim within 14 days (2 weeks) prior to enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Sam's most recent platelet count?",
+        "means": "Platelets are blood cells that help blood clot. The trial asks for a count of at least 75 x 109/ L. Romiplostim or a biosimilar, medicines that help raise platelets, is allowed before and during treatment.",
+        "story": "The story doesn't mention a platelet count or any blood test for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No platelet count is given.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        20
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 22,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.42,
+      "role": "rule",
+      "shown": false,
+      "text": "Platelet count ≥ 75 x 109/ L. Growth factor support (romiplostim or biosimilar) is permitted both prior to and during therapy.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Sam's latest platelet count?",
+        "means": "Platelets help blood clot. For neuroblastoma, or another solid tumor known to be in the bone marrow, the trial asks for at least 50 x 10^9/L. It also asks for no platelet transfusion in the 7 days before sign-up.",
+        "story": "Sam has medulloblastoma. His spine MRI and spinal tap showed no sign of spread. The story doesn't mention a platelet count."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This applies to neuroblastoma or tumors with known marrow infiltration; the story does not say Sam has marrow infiltration, and gives no platelet count.",
+        "sentences": [
+          3,
+          5
+        ],
+        "timing": true
+      },
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 23,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.03,
+      "role": "requirement",
+      "shown": false,
+      "text": "For patients with neuroblastoma (regardless of marrow disease status) and other solid tumors known bone marrow infiltration from disease: platelet count ≥ 50 x 109/ L (with no platelet transfusion within 7 days prior to study enrollment).",
+      "warnings": [
+        "a number that is in none of its sources: 10, 9"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [
+        23
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 24,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Adequate Renal Function Defined as:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        23,
+        24
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 25,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "A creatinine based on age/gender as follows: Age; Maximum Serum Creatinine (mg/dL) Male and Female",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. It lists 0.4, 0.4 for ages 1 month to under 6 months, and 0.5, 0.5 for 6 months to under 1 year. The text here doesn't say what the numbers measure.",
+        "story": "Sam is nine. These age groups are for babies under 1 year old."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This creatinine band is for infants; Sam is nine.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        23
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 26,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.11,
+      "role": "rule",
+      "shown": false,
+      "text": "1 month to < 6 months; 0.4, 0.4 6 months to < 1 year; 0.5, 0.5",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children aged 1 to under 2 years. It lists the numbers 0.6 and 0.6, which the trial doesn't explain here.",
+        "story": "Sam is nine, so this age group is not his."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This creatinine band is for ages 1 to under 2; Sam is nine.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        23
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 27,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.52,
+      "role": "rule",
+      "shown": false,
+      "text": "1. to < 2 years; 0.6, 0.6",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This option is for children aged 2 to under 6 years. It also lists two numbers, 0.8 and 0.8. It is one of several options, and only one has to fit.",
+        "story": "Sam is nine, so this option is for younger children."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This creatinine band is for ages 2 to under 6; Sam is nine.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        23
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 28,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.66,
+      "role": "rule",
+      "shown": false,
+      "text": "2. to < 6 years; 0.8, 0.8",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What does the number in this age table measure, and does Sam need that test?",
+        "means": "This is a table the trial uses, with numbers for each age group. For ages 6 to < 10 years, it gives 1. This is one of several options, and only one has to fit.",
+        "story": "Sam is nine, so he falls in the 6 to < 10 years group. The story doesn't mention any test or result that fits this rule."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Sam is nine, fitting the 6 to <10 band, but no creatinine value is given.",
+        "sentences": [
+          0
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        23
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 29,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.73,
+      "role": "rule",
+      "shown": false,
+      "text": "6 to < 10 years; 1, 1 10 to < 13 years; 1.2. 1.2 13 to < 16 years; 1.5, 1.4",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This option is for children 16 years or older. It lists two numbers, 1.7 and 1.4, which are terms the trial uses. It is one of several options, and only one has to fit.",
+        "story": "Sam is nine, so this option is for an older age group than his."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This creatinine band is for age 16 and older; Sam is nine.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        23
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 30,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 3.84,
+      "role": "rule",
+      "shown": false,
+      "text": "≥ 16 years; 1.7, 1.4",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        23
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 31,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "The threshold creatinine values in this Table were derived from the Schwartz formula for estimating GFR utilizing child length and stature data published by the CDC.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What were Sam's latest bilirubin and ALT liver test results?",
+        "means": "The trial asks for liver blood tests in a set range. Bilirubin can be up to 1.5 times the upper limit of normal for age, and ALT (SGPT) must be under 135 U/L. The full rule lists more.",
+        "story": "The story doesn't mention any liver blood tests for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No liver tests are given.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        23
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 32,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.81,
+      "role": "rule",
+      "shown": false,
+      "text": "Adequate Liver Function Defined as: - Bilirubin ≤ 1.5 x upper limit of normal (ULN) for age (or ≤ 3 x ULN if Gilbert's syndrome) - SGPT (ALT) < 135 U/L. For the purpose of this study, the ULN for SGPT is 45 U/L.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Would Sam need surgery to have an access device placed for this trial?",
+        "means": "The trial asks for a device that gives access to the fluid spaces in the brain, such as a shunt or Ommaya reservoir. A child without one must be willing and able to have surgery to place it before cRIT, a term the trial uses.",
+        "story": "The story doesn't mention a shunt or an Ommaya reservoir for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention a shunt or reservoir or willingness to have one placed.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        23
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 33,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.59,
+      "role": "rule",
+      "shown": false,
+      "text": "Presence of an appropriate intraventricular access device (e.g., programmable ventriculoperitoneal [VP] shunt or Ommaya reservoir). Patients are not required to have an existing programmable VP shunt or Ommaya at the time of study enrollment but must be willing and able to undergo a surgical procedure to have one placed prior to cRIT.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam have a VP shunt, and would this trial need it changed?",
+        "means": "A child who has a VP shunt (a tube that drains fluid from the brain) without a programmable part must be willing and able to have it changed.",
+        "story": "The story doesn't mention a shunt for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This applies only to patients who already have a non-programmable VP shunt. The story does not mention any shunt or the family's willingness for a procedure, so it is not settled.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 34,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.23,
+      "role": "requirement",
+      "shown": false,
+      "text": "Note: Patients with an existing intraventricular VP shunt without a programmable component must be willing and able to undergo modification of the shunt.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Sam had any other cancer outside his brain and spine?",
+        "means": "A child with active cancer outside the brain and spine can still be in the trial, if that cancer doesn't need treatment right away. The full rule lists more.",
+        "story": "Sam's spine MRI and spinal tap showed no sign that the tumor had spread. The story doesn't say whether he has cancer elsewhere in the body."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This line allows non-CNS malignancy and describes dosing for neuroblastoma versus CNS metastases. It is not a requirement the child must meet. The story shows medulloblastoma and no spread, with no neuroblastoma, so the neuroblastoma dosing part does not apply, but the story does not speak to any malignancy outside the CNS.",
+        "sentences": [
+          3,
+          5
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        34
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 35,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.11,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients may have active malignancy outside the central nervous system but do not immediately require treatment for systemic disease. Neuroblastoma patients with CNS and systemic disease will only receive 1 dose of cRIT 177Lu- omburtamab while patients with CNS metastases in the absence of systemic disease can receive 2 doses of cRIT 177Lu-omburtamab.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is Sam on steroids now, and has his dose been stable or lower for 7 days?",
+        "means": "A child who takes steroids on a standing basis can still be in the trial. The dose must have been stable or going down for at least 7 days before signing up.",
+        "story": "The story doesn't mention whether Sam takes steroids."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This allows steroids if the dose is stable or decreasing. The story does not say whether Sam takes steroids, so it is unknown.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        34
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 36,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.04,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients may be on standing steroids, as long as the dosage is either stable or decreasing for at least 7 days (1 week) prior to enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        34
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 37,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Human Anti-Mouse Antibody (HAMA) testing will be performed prior to 177Lu-DTPAomburtamab.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam have hydrocephalus of the kind this rule names?",
+        "means": "The trial can't include children with obstructive hydrocephalus, or communicating hydrocephalus that causes symptoms. Hydrocephalus is extra fluid in the brain.",
+        "story": "The story doesn't mention hydrocephalus. It describes headaches, vomiting, balance trouble and double vision for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line excludes obstructive or symptomatic communicating hydrocephalus. The story describes earlier headaches, vomiting and balance trouble before surgery, but never mentions hydrocephalus or a current status of it, so it is not settled.",
+        "sentences": [
+          1,
+          2
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 39,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 11.17,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients with obstructive or symptomatic communicating hydrocephalus.",
+      "warnings": [
+        "Flesch-Kincaid grade 11.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Sam currently have any infection that the trial would count under this rule?",
+        "means": "The trial can't include children who have an uncontrolled infection that is life-threatening.",
+        "story": "The story doesn't mention any infection for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any infection, so it does not show whether he has one.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 40,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.51,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients with an uncontrolled life-threatening infection.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 41,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Patients who are pregnant:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What does this rule mean for Sam?",
+        "means": "The trial asks for a negative pregnancy test and birth control for 3 months after the last dose of 177Lu-DTPAomburtamab. This is for people old enough now to become pregnant. The rule's wording and its list do not seem to agree.",
+        "story": "The story doesn't mention a pregnancy test or birth control for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "roles",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": null,
+        "reason": null,
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        41
+      ],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 42,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.41,
+      "role": "against_list",
+      "shown": false,
+      "text": "A negative pregnancy test is required for all women of childbearing age, and appropriate contraception for 3 months after the last dose of 177Lu-DTPAomburtamab is required during the study period.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 43,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Severe major organ toxicity:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does the trial read this rule, since its wording and list seem to disagree?",
+        "means": "This rule says heart, lung and gut side effects should all be below grade 2, a scale for how bad they are. Its wording and its list do not seem to agree.",
+        "story": "The story doesn't mention any heart, lung or gut problems for Sam."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "roles",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": null,
+        "reason": null,
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        43
+      ],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 44,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.56,
+      "role": "against_list",
+      "shown": false,
+      "text": "Cardiac, pulmonary, and gastrointestinal system toxicity should all be < grade 2",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Sam had a hearing test, and what grade of hearing loss would it show?",
+        "means": "The trial can't include children who have grade 4 hearing loss. Grade 4 is a level the trial uses to describe hearing loss.",
+        "story": "The story doesn't mention Sam's hearing or a hearing test."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says nothing about his hearing, so grade 4 hearing loss is neither shown nor ruled out.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        43
+      ],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 45,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.82,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients with grade 4 hearing loss are excluded",
+      "warnings": []
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT07698899",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 32,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 32,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "6c6154cfdc0f494ad20647e442b857e0ad013198ef93d88fbb852e4a4da0698e",
+  "story": {
+    "id": "medullo",
+    "sha256": "a722fb48e1faf66542feeb1659387fd3dc52aee9d6e9ff8a079c1897deddfa7f",
+    "version": "v1"
+  },
+  "title": "A Study of 177Lu-DTPA-Omburtamab in Children and Adolescents With Brain Cancer or Cancer That Has Spread to the Central Nervous System (CNS)"
+}

@@ -1,0 +1,793 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children who are 6 to 17 years old at the time they are signed up for the study.",
+        "story": "Jess is fifteen, which is within that age range."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The line asks for age 6-17. The story says Jess is fifteen.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.16,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Patients 6-17 years of age at the time of study enrollment",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Would Jess or her parents be asked to sign a written consent form for this trial?",
+        "means": "The child, or a legal guardian or representative, must be willing to give written consent to be in the trial.",
+        "story": "The story doesn't say whether Jess or her parents have been asked for written consent."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say anything about consent or the family's willingness.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.7,
+      "role": "rule",
+      "shown": false,
+      "text": "2. Willingness of research participant or legal guardian/representative to give written informed consent",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Will Jess be asked to give her own written assent for this trial?",
+        "means": "Children age 12-17 must be willing to give written assent. Assent is the child's own written yes to being in the trial.",
+        "story": "Jess is fifteen, so she is in the 12-17 age range. The story doesn't say whether Jess is willing to give written assent."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Jess is 15, so the line applies, but the story does not say whether she is willing to give assent.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.8,
+      "role": "rule",
+      "shown": false,
+      "text": "3. Willingness of patients (subjects) age 12-17 to provide written adolescent assent",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Jess's current weight in kilograms, and does it meet the trial's 20 kg minimum?",
+        "means": "This trial is for children who weigh 20 kg or more.",
+        "story": "The story doesn't say how much Jess weighs."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no weight. A 15-year-old's weight cannot be assumed from age.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.13,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Patient weight greater than or equal to 20 kg",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial is for children whose cancer was confirmed by looking at tissue under a microscope. The cancer must be one on its list, which includes osteosarcoma.",
+        "story": "Jess had a biopsy, and it showed osteosarcoma, a bone cancer in her thighbone."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The story says a biopsy showed osteosarcoma, one of the listed diagnoses.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.74,
+      "role": "rule",
+      "shown": false,
+      "text": "5. Histologically confirmed diagnosis of osteosarcoma, synovial sarcoma, hepatoblastoma, rhabdomyosarcoma, Ewing sarcoma, Wilms tumor or other non-rhabdomyosarcoma soft tissue sarcoma",
+      "warnings": [
+        "Flesch-Kincaid grade 8.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this trial only for children whose scans show a suspicious lung nodule?",
+        "means": "This trial is for children whose scans look highly suspicious for cancer that has spread to the lungs. The treating team must also think lung surgery is needed, and at least one nodule must be 4mm or larger.",
+        "story": "Jess's CT scan and bone scan showed no sign that her cancer had spread."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The story says CT and bone scans showed no sign of spread, which conflicts with imaging suspicious for lung metastases. The line requires that finding.",
+        "sentences": [
+          4
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 7,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.18,
+      "role": "rule",
+      "shown": false,
+      "text": "6. Imaging findings highly suspicious for pulmonary metastatic disease based on CT, PET-CT or other imaging and warranting pulmonary surgery based on the judgment of the treating team. At least one nodule ≥4mm measured by preoperative imaging.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What does this trial ask of Jess about pregnancy testing and birth control?",
+        "means": "The trial asks everyone assigned female at birth to not be pregnant. They must agree to birth control from consent until 30 days after study treatment. Confirmed abstinence counts.",
+        "story": "Jess is fifteen. The story doesn't mention pregnancy tests or birth control."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Jess is 15, so pregnancy status and contraception are not addressed. The story does not speak to either.",
+        "sentences": [
+          0
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.06,
+      "role": "rule",
+      "shown": false,
+      "text": "7. Female (assigned female at birth) participant is not pregnant and agrees to an acceptable form of contraception from the time of consent through 30 days after study intervention. Confirmed abstinence is an acceptable form of contraception.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask Jess to make this agreement about egg donation?",
+        "means": "Children assigned female at birth must agree not to donate eggs (ova). This lasts from signing consent until 30 days after the study treatment.",
+        "story": "Jess is fifteen. The story doesn't mention egg donation or this agreement."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Jess is a girl, so the line applies. The story does not say whether she would agree not to donate ova.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.35,
+      "role": "rule",
+      "shown": false,
+      "text": "8. Female (assigned female at birth) participant must agree to not donate ova from time of consent until 30 days after study intervention",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This rule is for male participants, meaning assigned male at birth. They must agree not to donate sperm from consent until 30 days after study treatment.",
+        "story": "The story calls Jess a daughter, so this rule is for someone else."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This line is for male participants. Jess is a daughter, so it does not apply to her.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 10,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.12,
+      "role": "rule",
+      "shown": false,
+      "text": "9. Male (assigned male at birth) participant must agree to not donate sperm from time of consent until 30 days after study intervention.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Which medical conditions would the investigators count as a safety risk for Jess in this trial?",
+        "means": "The trial can't include children who have a medical condition that the investigators think could put the child's safety at risk.",
+        "story": "The story doesn't say whether Jess has any other medical condition the investigators would count under this rule."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line depends on investigator judgment about any condition that could jeopardize safety. The story describes osteosarcoma and chemo fatigue but gives no basis to settle this.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 12,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 11.51,
+      "role": "rule",
+      "shown": false,
+      "text": "1. Any medical condition that in the opinion of the investigators could potentially jeopardize the safety of the subject",
+      "warnings": [
+        "Flesch-Kincaid grade 11.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Jess ever had a severe allergic reaction, including to indocyanine green?",
+        "means": "The trial can't include children who have had a severe allergic reaction (anaphylaxis) to products with indocyanine green, a dye used for near infrared imaging. It also can't include children with a history of 'idiopathic anaphylaxis'.",
+        "story": "The story doesn't mention any allergic reactions for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any allergic reactions, anaphylaxis, or indocyanine green exposure.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 13,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 11.7,
+      "role": "rule",
+      "shown": false,
+      "text": "2. History of anaphylactic reactions to products containing indocyanine green for near infrared imaging. Subjects with a medical history of 'idiopathic anaphylaxis' will also be excluded.",
+      "warnings": [
+        "Flesch-Kincaid grade 11.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess have any allergy to the parts of Cytalux that would keep her out of this trial?",
+        "means": "The trial can't include children who have ever had an allergy to any part of Cytalux (pafolacianine) injection.",
+        "story": "The story doesn't mention any allergies for Jess, and it doesn't mention Cytalux."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says nothing about allergies or exposure to Cytalux components.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 14,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 10.05,
+      "role": "rule",
+      "shown": false,
+      "text": "3. History of allergy to any of the components of CYTALUX™ (PAFOLACIANINE) INJECTION",
+      "warnings": [
+        "Flesch-Kincaid grade 10.0, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What does the trial team look at when deciding this rule for Jess?",
+        "means": "The trial can't include children whose mental, family, social or travel situation could make the plan or visit schedule hard to follow.",
+        "story": "Jess lives in the Northeast. The story doesn't say how far the trial visits would be, or whether they would be hard to keep."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story mentions living in the Northeast and being back at school, but nothing that shows a compliance barrier or its absence.",
+        "sentences": [
+          0,
+          10
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 15,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.56,
+      "role": "rule",
+      "shown": false,
+      "text": "4. Presence of any psychological, familial, sociological condition or geographical challenges potentially hampering compliance with the study protocol or follow-up schedule",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Jess's most recent eGFR kidney test show?",
+        "means": "The trial can't include children whose kidneys are not working well, defined as an eGFR (a kidney blood test result) below 50 mL/min/1.73m2.",
+        "story": "The story names methotrexate, doxorubicin and cisplatin for Jess. It doesn't say what her kidney tests showed."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No kidney function values are given; cisplatin use does not tell us the eGFR.",
+        "sentences": [
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 16,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.5,
+      "role": "rule",
+      "shown": false,
+      "text": "5. Impaired renal function defined as eGFR< 50 mL/min/1.73m2",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Jess's most recent liver blood tests show?",
+        "means": "The trial can't include children whose liver blood tests are too high: ALT, AST or ALP above 3x the upper limit of normal, or total bilirubin above 2x. Children with Gilbert's syndrome are an exception.",
+        "story": "The story doesn't mention any liver tests for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No liver lab values are given in the story.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 17,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.94,
+      "role": "rule",
+      "shown": false,
+      "text": "6. Impaired liver function defined as values > 3x the upper limit of normal (ULN) for alanine aminotransferase (ALT) or aspartate aminotransferase (AST), alkaline phosphatase (ALP), or >2x ULN for total bilirubin except in subjects with Gilbert's syndrome.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess take any folate, folic acid, or supplements that contain folate, and could she stop them 48 hours before study drug?",
+        "means": "The trial can't include children who are unable or unwilling to stop folate, folic acid, or supplements containing folate 48 hours before a study drug is given.",
+        "story": "The story doesn't mention whether Jess takes folate, folic acid, or any supplements."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether she takes folate supplements or would be willing to stop them.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 18,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 11.5,
+      "role": "rule",
+      "shown": false,
+      "text": "7. Patient unable or unwilling to discontinue folate, folic acid, or folate-containing supplements 48 hours before study drug administration",
+      "warnings": [
+        "Flesch-Kincaid grade 11.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Jess ever been given Cytalux?",
+        "means": "The trial can't include children for a second surgery on the opposite side if Cytalux, a medicine the trial uses, earlier caused a serious drug-related problem.",
+        "story": "The story doesn't mention Cytalux. It also doesn't mention a second surgery on the other side."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This applies to re-enrollment after prior Cytalux. The story does not say she ever received Cytalux.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 19,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.99,
+      "role": "rule",
+      "shown": false,
+      "text": "8. History of drug-related serious adverse event with prior Cytalux administration will be an exclusion for re-enrollment for contralateral surgery (see section 5.7).",
+      "warnings": [
+        "Flesch-Kincaid grade 10.0, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "When would Jess's 18th birthday fall, compared with how long the trial lasts?",
+        "means": "The trial can't include children whose 12th or 18th birthday would fall while they are taking part in the trial.",
+        "story": "Jess is fifteen. The story doesn't say when her birthday is, or how long she would be in the trial."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She is fifteen, so her 12th birthday has passed. Her 18th birthday is about three years away, but the study length is unknown, so it is unclear whether it would fall within participation.",
+        "sentences": [
+          0
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 20,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.49,
+      "role": "rule",
+      "shown": false,
+      "text": "9. Participants will be excluded if their 12th or 18th birthday would occur during study participation",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this rule list whom the trial can't include, or what it asks for?",
+        "means": "The rule names being male at birth and agreeing to birth control or abstinence, from consent to 30 days after treatment. It is on the can't-include list, but calls itself an inclusion rule.",
+        "story": "The story calls Jess a daughter. It doesn't say how the trial reads this rule for her."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "roles",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": null,
+        "reason": null,
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 21,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.89,
+      "role": "against_list",
+      "shown": false,
+      "text": "10. Male sex at birth and commitment to acceptable form of contraception from time of consent through 30 days after study intervention with confirmed abstinence as an acceptable form of contraception as an inclusion criterion.",
+      "warnings": []
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT06235125",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 19,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 19,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "635d8f5e0469c7356601606f51b7f77f73ac3919c6992257cce689e35889f0df",
+  "story": {
+    "id": "osteo",
+    "sha256": "84d558bf2cde5f73d1185fc3138a436d3264077e2c323e323d50497f9e73cfd7",
+    "version": "v1"
+  },
+  "title": "Safety and Feasibility of Intraoperative Visualization With Cytalux in Children"
+}

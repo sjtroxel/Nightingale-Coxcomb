@@ -1,0 +1,884 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This option is for children with blood cancers: B-precursor ALL, or DLBCL/Burkitt lymphoma, as the World Health Organization (WHO) names them. It is one of several options, and only one has to fit.",
+        "story": "Jess has osteosarcoma, a bone cancer in her thighbone. It is not a blood cancer."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This line is one of two options (hematologic vs solid tumor groups). The story says her cancer is osteosarcoma, a bone cancer, not a B-cell leukemia or lymphoma, so this option does not apply.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.01,
+      "role": "rule",
+      "shown": false,
+      "text": "For hematological malignancies: Confirmed diagnosis of B-precursor ALL or DLBCL/Burkitt lymphoma according to World Health Organization (WHO) classification of neoplasms of the lymphoid tissues.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial have an option that fits a child whose biopsy showed osteosarcoma?",
+        "means": "This option is for children whose tumor, confirmed under the microscope, is a neuroblastoma or Ewing sarcoma. It is one of several options, and only one has to fit.",
+        "story": "Jess's biopsy showed osteosarcoma, a bone cancer in her thighbone. That is not neuroblastoma or Ewing sarcoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This line is one of two options. The story says the biopsy showed osteosarcoma, which is neither neuroblastoma nor Ewing sarcoma, so the child does not meet it.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.35,
+      "role": "rule",
+      "shown": false,
+      "text": "For solid tumor malignancies: Histologically confirmed diagnosis of neuroblastoma or Ewing sarcoma.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.3, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Jess ever had a solid organ transplant, according to her medical record?",
+        "means": "The trial can't include children who have had a solid organ transplant, such as a kidney, liver or heart transplant.",
+        "story": "The story doesn't mention whether Jess has ever had an organ transplant."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any transplant, so this is unknown.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.62,
+      "role": "rule",
+      "shown": false,
+      "text": "Has history of solid organ transplant.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.6, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess have any active heart or blood vessel disease now?",
+        "means": "The trial can't include children who have clinically significant (active) heart or blood vessel disease, called cardiovascular disease.",
+        "story": "The story names Jess's chemo drugs. It doesn't mention any heart or blood vessel problem for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no information about her heart health. Doxorubicin is named but that does not show heart disease.",
+        "sentences": [
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 7,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.13,
+      "role": "rule",
+      "shown": false,
+      "text": "Has clinically significant (ie, active) cardiovascular disease.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess's medical history include anything about liver cirrhosis?",
+        "means": "The trial can't include children who have a known history of liver cirrhosis, which is scarring of the liver.",
+        "story": "The story doesn't mention Jess's liver or any history of liver cirrhosis."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Liver disease is not mentioned.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 8,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 10.55,
+      "role": "rule",
+      "shown": false,
+      "text": "Has known history of liver cirrhosis.",
+      "warnings": [
+        "Flesch-Kincaid grade 10.6, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Jess been checked for nerve problems, and what grade would they be?",
+        "means": "The trial can't include children who now have ongoing nerve trouble outside the brain and spinal cord (peripheral neuropathy) above Grade 1 on the trial's scale.",
+        "story": "The story doesn't mention nerve problems. It says Jess is working with a rehabilitation specialist on walking with that leg again."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She is on cisplatin and has trouble walking, but the story does not describe neuropathy, so it is unknown.",
+        "sentences": [
+          8,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.16,
+      "role": "rule",
+      "shown": false,
+      "text": "Has ongoing Grade >1 peripheral neuropathy.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess have Charcot-Marie-Tooth disease, or any nerve condition like it?",
+        "means": "The trial can't include children who have the demyelinating form of Charcot-Marie-Tooth disease, a nerve condition.",
+        "story": "The story doesn't mention Charcot-Marie-Tooth disease or any nerve condition for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No mention of this condition.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 10,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 11.26,
+      "role": "rule",
+      "shown": false,
+      "text": "Has demyelinating form of Charcot-Marie-Tooth disease.",
+      "warnings": [
+        "Flesch-Kincaid grade 11.3, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask whether Jess has been diagnosed with Down syndrome?",
+        "means": "The trial can't include children who have been diagnosed with Down syndrome.",
+        "story": "The story doesn't mention Down syndrome for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention Down syndrome.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 11,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.9,
+      "role": "rule",
+      "shown": false,
+      "text": "Has been diagnosed with Down syndrome.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this GVHD rule apply to Jess?",
+        "means": "The trial can't include children who have graft-versus-host disease (GVHD), a problem that can follow a donor cell transplant, at any grade. It also can't include children getting whole-body treatment for it, or to prevent it.",
+        "story": "The story doesn't mention GVHD or a donor cell transplant for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No transplant or GVHD is mentioned, so it is unknown.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 12,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.15,
+      "role": "rule",
+      "shown": false,
+      "text": "Has ongoing graft-versus-host disease (GVHD) of any grade or receiving systemic GVHD treatment or prophylaxis.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask for an HIV test or a review of Jess's health history?",
+        "means": "The trial can't include children who have a history of HIV (human immunodeficiency virus), a virus that weakens the body's defense against germs.",
+        "story": "The story doesn't say whether Jess has a history of HIV."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "HIV status is not mentioned.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 13,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.08,
+      "role": "rule",
+      "shown": false,
+      "text": "Has history of human immunodeficiency virus (HIV) infection.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Which medicines are the study treatment, and has Jess had any reaction to them?",
+        "means": "The trial can't include children who have a reason not to take, or a bad reaction to, any part of the study treatment.",
+        "story": "The story names methotrexate, doxorubicin and cisplatin for Jess. It doesn't say whether she has had a bad reaction to any treatment."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Allergies or hypersensitivity are not mentioned.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 14,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.76,
+      "role": "rule",
+      "shown": false,
+      "text": "Has contraindication or hypersensitivity to any of the study intervention components.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Jess had any radiation or radioactive medicine treatment?",
+        "means": "The trial can't include children who had radiation within 4 weeks of starting the trial. Children must have recovered from radiation side effects. Some radioactive medicines need a wait of at least 42 days. The full rule lists more.",
+        "story": "Jess had chemo and limb-sparing surgery about six weeks ago. The story doesn't mention radiation or radioactive medicine."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention radiation or radiopharmaceutical therapy; treatments described are chemo and surgery. Unknown.",
+        "sentences": [
+          5,
+          6,
+          7
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 15,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.65,
+      "role": "rule",
+      "shown": false,
+      "text": "Has received prior radiotherapy within 4 weeks of start of study intervention. Participants must have recovered from all radiation-related toxicities. Prior meta-iodo-benzyl-guanidine (MIBG) therapy and other systemic radiopharmaceutical therapy require washout(s) of at least 42 days.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.6, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is Jess taking any steroid medicine, and at what daily dose?",
+        "means": "The trial can't include children on long-term steroid medicine above 10 mg a day of prednisone (or >0.25 mg/kg a day if under 40 kg). The full rule lists more.",
+        "story": "The story doesn't mention steroid medicine for Jess. It names her chemo drugs, but no steroids."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Corticosteroid use is not mentioned.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 16,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.82,
+      "role": "rule",
+      "shown": false,
+      "text": "Has ongoing, chronic corticosteroid therapy (exceeding 10 mg daily of prednisone equivalent or >0.25 mg/kg daily for participants weighing <40 kg). Prednisone equivalent dosing must have been stable for at least 4 weeks before Cycle 1 Day 1 (C1D1).",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess take any medicine that counts as a strong CYP3A4 inhibitor or inducer?",
+        "means": "The trial can't include children who recently took certain medicines that change how the body breaks down other drugs (strong CYP3A4 inhibitors or inducers), or who will need them for a long time. The full rule lists more.",
+        "story": "The story names Jess's chemo drugs: methotrexate, doxorubicin and cisplatin. It doesn't say what other medicines she takes."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Only the chemo drugs are named; other medicines are not described, so CYP3A4 drug use is unknown.",
+        "sentences": [
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 17,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.41,
+      "role": "rule",
+      "shown": false,
+      "text": "Has received a strong cytochrome P450 3A4 (CYP3A4) inhibitor within 7 days or a strong CYP3A4 inducer within 14 days before the start of study intervention or expected requirement for chronic use of a strong CYP3A4 inhibitor or inducer during the study intervention period and for 30 days after the last dose of study intervention",
+      "warnings": [
+        "Flesch-Kincaid grade 8.4, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess's current chemo fall within this trial's wait before the first dose?",
+        "means": "The trial can't include children who had body-wide cancer drugs within 4 weeks or 5 half-lives, whichever is shorter, before the first dose, and have not recovered from side effects. The full rule lists more.",
+        "story": "Jess is on chemo now: methotrexate, doxorubicin and cisplatin."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "excluded",
+        "reason": "She is currently on chemo (methotrexate, doxorubicin, cisplatin), so she has recent systemic anticancer therapy. Whether she has not recovered from adverse events is not stated, but she is currently in treatment, which fits the line.",
+        "sentences": [
+          7,
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 18,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.98,
+      "role": "rule",
+      "shown": false,
+      "text": "Has received prior systemic anticancer therapy including investigational agents within 4 weeks or 5 half-lives (whichever is shorter) before the first dose of study intervention (except for prophylactic intrathecal chemotherapy and/or cytoreductive therapy with steroids/hydroxyurea) and has not recovered from AE associated with anticancer therapy before allocation.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Jess had any live or live-attenuated vaccine in the 30 days before the first dose?",
+        "means": "The trial can't include children who had a live or live-attenuated vaccine within 30 days before the first dose of study treatment. Killed vaccines are allowed.",
+        "story": "The story doesn't mention any vaccines for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Vaccines are not mentioned.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 19,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.69,
+      "role": "rule",
+      "shown": false,
+      "text": "Has received a live or live-attenuated vaccine within 30 days before the first dose of study intervention. Administration of killed vaccines is allowed.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Did Jess receive any investigational medicine or device in the 4 weeks before trial treatment would start?",
+        "means": "The trial can't include children who had a medicine or device still being tested (investigational) within 4 weeks before trial treatment.",
+        "story": "The story names Jess's drugs: methotrexate, doxorubicin and cisplatin. It doesn't say if any were still being tested, or if she used a tested device."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The named drugs are standard chemo; no investigational agent or device is mentioned, so unknown.",
+        "sentences": [
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 20,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 10.97,
+      "role": "rule",
+      "shown": false,
+      "text": "Has received an investigational agent or has used an investigational device within 4 weeks prior to study intervention administration.",
+      "warnings": [
+        "Flesch-Kincaid grade 11.0, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Jess ever had any other cancer?",
+        "means": "The trial can't include children who have another known cancer that is growing, or that needed active treatment in the past 1 year.",
+        "story": "The story names Jess's osteosarcoma, a bone cancer in her thighbone. It doesn't mention any other cancer."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Only the osteosarcoma is described; no other cancer is mentioned and none is ruled out.",
+        "sentences": [
+          3
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 21,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.57,
+      "role": "rule",
+      "shown": false,
+      "text": "Has known additional malignancy that is progressing or has required active treatment within the past 1 year.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess have any infection now that needs treatment through the whole body?",
+        "means": "The trial can't include children who have an active infection that needs treatment that works through the whole body (systemic therapy).",
+        "story": "The story doesn't say whether Jess has an infection now. It says she is back on chemo and is worn out after each round."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "No infection is mentioned.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 22,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.75,
+      "role": "rule",
+      "shown": false,
+      "text": "Has active infection requiring systemic therapy.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask for hepatitis B or C test results for Jess?",
+        "means": "The trial can't include children who have a known history of hepatitis B, or a known active hepatitis C virus infection.",
+        "story": "The story doesn't mention hepatitis B or hepatitis C for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Hepatitis status is not mentioned.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 23,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.66,
+      "role": "rule",
+      "shown": false,
+      "text": "Has known history of Hepatitis B or known active Hepatitis C virus infection.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does the trial decide whether Jess has recovered enough from her surgery?",
+        "means": "The trial can't include children who have not recovered enough from major surgery, or who have ongoing problems from surgery.",
+        "story": "Jess had limb-sparing surgery about six weeks ago. She is back at school part time and uses her crutches a little less each week. The story doesn't say if she has fully recovered."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She had limb-sparing surgery about six weeks ago and is recovering with rehab and school part time, but the story does not say whether she has adequately recovered or has complications.",
+        "sentences": [
+          6,
+          9,
+          10
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 24,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.79,
+      "role": "rule",
+      "shown": false,
+      "text": "Participants who have not adequately recovered from major surgery or have ongoing surgical complications.",
+      "warnings": []
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT06395103",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 21,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 21,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "0e6e45fa055181df39b22d61423eac8d46ebaac240e26cd1e5739f5a1e34ca40",
+  "story": {
+    "id": "osteo",
+    "sha256": "84d558bf2cde5f73d1185fc3138a436d3264077e2c323e323d50497f9e73cfd7",
+    "version": "v1"
+  },
+  "title": "Substudy 01A: Zilovertamab Vedotin in Pediatric and Young Adult Participants With Hematologic Malignancies or Solid Tumors (MK-9999-01A/LIGHTBEAM-U01)"
+}

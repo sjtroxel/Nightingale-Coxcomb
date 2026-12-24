@@ -1,0 +1,190 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children with a neuroblastic tumor diagnosed by the International Neuroblastoma Staging System.",
+        "story": "Lily had urine tests, scans, a biopsy of the tumor and a bone marrow biopsy. The tumor was neuroblastoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The line asks for a neuroblastic tumor diagnosed by INSS criteria. The story says Lily has neuroblastoma confirmed by biopsy, with bone spread and high-risk status, so her diagnosis fits. It does not name the staging system used, but the diagnosis itself is shown. This is one of two alternative options.",
+        "sentences": [
+          3,
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 2,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.58,
+      "role": "rule",
+      "shown": false,
+      "text": "Neuroblastic tumors diagnosed in accordance with the International Neuroblastoma Staging System\n\nOR",
+      "warnings": [
+        "Flesch-Kincaid grade 9.6, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children whose tumor is clinically suspected to be a neuroblastic tumor.",
+        "story": "Lily's doctors found it was neuroblastoma when she was four. The story does not describe it as only suspected."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is an alternative option. The story shows a confirmed neuroblastoma, so it fits the first option and this one is not needed.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.62,
+      "role": "rule",
+      "shown": false,
+      "text": "Clinically suspected neuroblastic tumors.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Will Lily get naxitamab as part of her usual care?",
+        "means": "This part of the trial is for children who get a medicine called naxitamab as part of their usual care.",
+        "story": "The story doesn't mention naxitamab. Lily had dinutuximab before, and her team talked about chemo with dinutuximab as one option."
+      },
+      "headings": [
+        5
+      ],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line asks for receiving naxitamab as standard care. The story mentions dinutuximab and other options for relapse, but not naxitamab, so it is not known whether she will receive it.",
+        "sentences": [
+          8,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 9.11,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients who receive naxitamab as part of their standard of care",
+      "warnings": [
+        "Flesch-Kincaid grade 9.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 8,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "none",
+      "shown": false,
+      "text": "None",
+      "warnings": []
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT00588068",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 3,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 3,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "9206a263043730c4ced5babb9f7933efe6b86656e5891ee8aece6f8bcfdb63ec",
+  "story": {
+    "id": "nb",
+    "sha256": "a7c524ed39523be5d3a47c09acb5f656542bb8a966f02894afe0e9e7fa414387",
+    "version": "v1"
+  },
+  "title": "Molecular Characterization of Neuroblastic Tumor: Correlation With Clinical Outcome"
+}

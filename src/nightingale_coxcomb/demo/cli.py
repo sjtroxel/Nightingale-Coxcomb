@@ -17,7 +17,7 @@
 | ``run-submit --run <id> --stage <stage>`` | Send one Batch (**paid**; his key and yes) |
 | ``run-collect --run <id>`` | Save an ended Batch's replies, charge the ledger (his key) |
 | ``run-report --run <id>`` | The development report of a development or rehearsal run |
-| ``review-sheets --run <id>`` | One review sheet a trial: ``demo/review/<run>/`` |
+| ``review-sheets --run <id>`` | The sheets a person reads: ``demo/review/<run>/`` |
 | ``records`` | The site's records from build.toml's run: ``demo/records/`` |
 | ``story-check`` | Re-number each frozen story with Punkt (``make story-check``, local only) |
 
@@ -113,7 +113,7 @@ def _parser() -> argparse.ArgumentParser:
     for name, text in (
         ("run-collect", "collect an ended Batch and charge the ledger"),
         ("run-report", "write the development report"),
-        ("review-sheets", "write the review sheets"),
+        ("review-sheets", "write the sheets a person reads"),
     ):
         commands.add_parser(name, help=text).add_argument("--run", required=True)
     commands.add_parser("records", help="write demo/records/ from build.toml's run")
@@ -196,16 +196,18 @@ def _runs(args: argparse.Namespace, runner: run.Runner) -> int:
         pinned = build.load(demo_dir)
         found = runfiles.evaluate(demo_dir, pinned.run_id, runner.inputs(demo_dir, splitter_file))
         build.check_run(pinned, found.run, found.explanation_pin)
-        built = records.build_records(found, review.states(demo_dir, found))
+        built = records.build_records(found, review.load(demo_dir, found))
         count = records.write_records(demo_dir, built)
         print(f"demo records: wrote {count} trials under {records.folder(demo_dir)}")
+        for name, lines in records.tally(built).items():
+            print(f"  {lines:>4}  {name}")
     else:
         found = runfiles.evaluate(demo_dir, args.run, runner.inputs(demo_dir, splitter_file))
         if args.command == "run-report":
             print(f"demo run-report: wrote {report.write_report(demo_dir, found)}")
         else:
             written = review.write_sheets(demo_dir, found)
-            folder = review.sheet_path(demo_dir, args.run, "x").parent
+            folder = review.folder(demo_dir, args.run)
             print(f"demo review-sheets: wrote {len(written)} sheets under {folder}")
     return EXIT_OK
 

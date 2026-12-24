@@ -1,0 +1,353 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 2,
+      "read_by": {
+        "models": [],
+        "person": false
+      },
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Enrollment on one of the following clinical trials:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children with newly diagnosed diffuse midline glioma (DMG), a brain tumor, in a trial of the medicine ONC206.",
+        "story": "Lily's cancer is neuroblastoma, which was found in her belly and spread to her bones. It is not a brain tumor."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is one of two trial options. Option for newly diagnosed diffuse midline glioma; the child has relapsed neuroblastoma, not a brain tumor, so this option does not apply.",
+        "sentences": [
+          4,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 3,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.94,
+      "role": "rule",
+      "shown": false,
+      "text": "Pacific Pediatric Neuro-Oncology Consortium PNOC023: Open label Phase 1 and Target Validation study of ONC206 in Children and Young Adults with Newly Diagnosed or Recurrent Diffuse Midline Glioma (DMG), and Other Recurrent Primary Malignant Brain Tumors (NCT04732065) - Arm A or B (Key Eligibility Criteria: Newly diagnosed DMG, Age ≥ 2 years, If on corticosteroids, on a stable or decreasing dose for ≥ 3 days prior to baseline MRI scan, Karnofsky ≥ 50 for age >16 or Lansky ≥ 50 for age ≤ 16, No known disorder that affects the immune system or uncontrolled infection)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this option only for children newly diagnosed, with no earlier treatment?",
+        "means": "This is one of several options, and only one has to fit. This one is for newly diagnosed high-risk neuroblastoma, with no earlier medicine treatment or radiation, with some exceptions.",
+        "story": "Lily's neuroblastoma was found when she was four. She has had chemo, a stem cell transplant and radiation. The cancer came back about two months ago."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This option is for newly diagnosed high-risk neuroblastoma with no prior systemic or radiation therapy. The child has high-risk neuroblastoma but already had chemo, transplant and radiation and has relapsed, which conflicts with the requirement.",
+        "sentences": [
+          4,
+          6,
+          7,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 4,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.92,
+      "role": "rule",
+      "shown": false,
+      "text": "Children's Oncology Group ANBL1531: A Phase 3 Study of 131I-Metaiodobenzylguanidine (131I-MIBG) or Crizotinib Added to Intensive Therapy for Children with Newly Diagnosed High-Risk Neuroblastoma (NCT03126916) - Arm B (Key Eligibility Criteria: Diagnosis of high-risk neuroblastoma (INRG Stage M with MYCN amplification or age > 547 days, INRG Stage MS with MYCN amplification, INRG Stage L2 with MYCN amplification, or progression to Stage M in certain groups), Age ≥ 1 and ≤ 30 years at diagnosis, No prior systemic or radiation therapy, with certain exceptions, No contraindication to targeted radiopharmaceutical therapy)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial asks for proof from tumor tissue that the cancer is real (malignant).",
+        "story": "Lily had a biopsy of the tumor, and it showed neuroblastoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The story says she had a biopsy of the tumor and the diagnosis was neuroblastoma, so the malignancy was confirmed by tumor tissue.",
+        "sentences": [
+          3,
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 5,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 7.69,
+      "role": "rule",
+      "shown": false,
+      "text": "Tumor tissue confirmation of malignancy",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Which tests does the trial use to check bone marrow, kidney, liver and nerve function?",
+        "means": "The trial asks that a child's bone marrow, kidneys, liver and nerves work well enough. \"Adequate\" is the trial's word.",
+        "story": "Lily has some bone pain and gets tired, but still goes to first grade most days. The story doesn't mention tests of her bone marrow, kidneys, liver or nerves."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no lab results or organ function information; she goes to school but that does not show adequate organ function.",
+        "sentences": [
+          12
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 6,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 4.89,
+      "role": "rule",
+      "shown": false,
+      "text": "Adequate bone marrow, renal, liver and neurologic function",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Are samples from Lily's earlier biopsies available for this trial, or would new ones be needed?",
+        "means": "This trial asks that samples of tumor tissue, blood and/or spinal fluid (CSF) be available.",
+        "story": "Lily had a tumor biopsy and a bone marrow biopsy. The story doesn't say whether any samples were kept or are available now."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "A tumor biopsy was done at diagnosis, but the story does not say whether tissue or other biospecimens are available now.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 7,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 8.87,
+      "role": "rule",
+      "shown": false,
+      "text": "Availability of tumor tissue, blood and/or CSF biospecimens",
+      "warnings": [
+        "Flesch-Kincaid grade 8.9, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include anyone who is pregnant or breastfeeding. This rule is for people who are old enough now to become pregnant.",
+        "story": "Lily is six, almost seven. The rule is for older people, so it doesn't seem to apply to her."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "The line concerns pregnancy or breastfeeding. Lily is six, which is plainly too young for either, so the line does not apply to her.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 9,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 5.36,
+      "role": "rule",
+      "shown": false,
+      "text": "Pregnancy or breastfeeding",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What procedures does the study ask children to follow, and how does the team decide on this rule?",
+        "means": "The trial can't include children who are unable to follow the procedures of the study.",
+        "story": "Lily has some bone pain and tiredness, but she still goes to first grade most days. The story doesn't say what the study's procedures are."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says nothing about whether Lily or her family could follow the study procedures. She attends first grade most days, but that does not settle this.",
+        "sentences": [
+          12
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "the reads are not finished",
+      "position": 10,
+      "read_by": {
+        "models": [
+          "Claude Opus 5.6"
+        ],
+        "person": false
+      },
+      "reading_grade": 6.54,
+      "role": "rule",
+      "shown": false,
+      "text": "Inability to follow the procedures of the study",
+      "warnings": []
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT06000787",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 7,
+    "models": [
+      {
+        "date": "2026-12-23",
+        "explanations": 7,
+        "name": "Claude Opus 5.6"
+      }
+    ],
+    "person": []
+  },
+  "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
+  "run_id": "build-1",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "1347bc42097616625c0b78eb04f6588411c6c5ad376f162b12fd5f94b56d3ef1",
+  "story": {
+    "id": "nb",
+    "sha256": "a7c524ed39523be5d3a47c09acb5f656542bb8a966f02894afe0e9e7fa414387",
+    "version": "v1"
+  },
+  "title": "MCT for the Harvard/UCSF ROBIN Center"
+}
