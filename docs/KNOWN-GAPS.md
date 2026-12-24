@@ -2,7 +2,39 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-23, ~7:30 PM (PHASE 5 CLOSED; PHASE 6, THE SITE, IS NEXT)
+## START HERE — where things stand, 2026-12-24, ~3 AM (PHASE 6: PART A APPROVED; THE SHOWCASE'S FIRST CONCEPT TURNED DOWN)
+
+> **No site code yet.** This block rides in the commit that adds the Phase 6 docs ("phase 6: ..."); read its CI first. Phase 5's close (`e588a03`) is pushed, CI green. Spend is
+> still **$14.83 of $30**; Phase 6 is $0.
+>
+> **Stands, his:** a **dual-purpose site**: calm, **minimalist and elegant** family pages (`phase-6-site-part-a-IMPLEMENTATION.md`, approved ~2:42 AM, its look open), and a cinematic showcase for
+> engineers and hiring managers at its own address, which posts link to directly. The family home opens at `/`. Every screen size from the start.
+>
+> **TURNED DOWN, his, ~2:55 AM: the showcase's story of Nightingale's chart, and all three sketches of it.** This site is about childhood cancer trials: **no war, deaths, disease counts or
+> wounds on any page.** A table of numbers means nothing to a parent and bores a recruiter. **Do not bring any version of it back.** Part C doc §1 has it in full; the sketch is in
+> `scratch/previews/REJECTED-scene2-2026-12-24/`, for the drawing code only.
+>
+> **Next, first thing: talk through a new showcase concept with him, before drawing anything** (Part C doc §1 and §13). **The direction has his yes (~2:58 AM): more color, and a magic
+> moment,** a wall of real trial rules that breaks apart into clear cards, then the 959 judgments sorting themselves for five setups. The detail does not yet. Done when he says yes to a new §1 and §4.
+> The trial card's previews (Part A step 1) do not depend on it and can go first.
+>
+> **Open, his:** the concept's detail; the look of both sides; the address (`/lamp/` is a disliked placeholder); and **whether the name "Nightingale Coxcomb" is flawed**, which he raised at 2:54 AM. Claude's
+> view is that it is not. Cost of changing it: the repo, the address, the package and most docs. Raise it once, by day, and leave it with him.
+> Also his: `planning/00` §2 has the README tell the name's story through the war's deaths. He wants that off the *site*; the README is his to settle in Phase 7.
+>
+> **His browser, about 5 minutes, any day:** Alex's Lemonade Stand Foundation's page (it refuses automated readers) and Vercel's free-tier terms (Part A step 0).
+>
+> **Part B has no IMPLEMENTATION doc yet, on purpose:** written just before Part B is built, about 1/04.
+>
+> **Dates:** previews 12/26-12/27, Part A to about 1/01, showcase layer 1 by about 1/05 (*tighter now that the concept restarts*), Part B by 1/07 (checkpoint), layer 2 and the film by 1/11, one
+> deploy by 1/13, v1.0 on **1/17**.
+>
+> **Corrected:** the note below that a trial asks one donor question "on some 17 rules in a row" is not true of the final build: no question appears
+> more than twice in a trial. The real problem is 57 different questions on one page (Part A doc §8). The `timing` flag is unreliable (its §3 item 7).
+>
+> **Still true from the block below:** who read the explanations, the money, and what is open for him.
+
+## 2026-12-23, ~7:30 PM — Phase 5 closed (the START HERE block as it stood)
 
 > **Phase 5 is closed** (version `0.5.0`; the audit is Part B doc §18h). **This block rides in the close commit; read its CI first.**
 > Spend **$14.83 of $30**; he agreed on 12/23 to go past $15, to about $17.20 (`planning/03` §4).

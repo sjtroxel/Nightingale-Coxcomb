@@ -1,5 +1,21 @@
 # Phase 6 — The Site (v0.6)
 
+> **AMENDED 2026-12-24, approved by him ~2:42 AM: a third part, the showcase.** (*Its concept is open again since ~2:55 AM: Part C doc §1. The part itself stands.*) On 2026-12-23, ~7:25 PM, he asked for a
+> **dual-purpose site**: one side simple and businesslike, one side with motion graphics, animation and video, and all of
+> it right on every screen size. That changes this doc, so it is written here before any code:
+> 1. **Phase 6 has three parts.** A: the shell and the family pages. B: results, methods and the re-run checks. **C: the
+>    showcase**, one cinematic page for engineers, hiring managers and anyone who arrives from a post. Its plan is
+>    `phase-6-site-part-c-IMPLEMENTATION.md`.
+> 2. **Decision 6's "no guided story, video or narration" is reversed for the showcase only.** It still holds on every
+>    family page. Narration stays out everywhere.
+> 3. **"No numbers on the home page" and "the stories lead" stay as they are** (`planning/06` §7). The family home stays
+>    at `/`; the showcase has an address of its own (Part C doc, D1 and D2).
+> 4. **The order is A, then C's first layer, then B, then C's second layer and the film,** so a finished site exists from
+>    the end of B onward (Part C doc §11).
+> 5. **Patched the same day:** `planning/06` §7 (a showcase row; a door to it on the home page),
+>    §8.1 and §8.3 (motion and its limits, the previews' order) and §10 (who writes the showcase's words);
+>    `planning/05` §5's Phase 6 row and §5.1's weeks 4-6; and decision 6 below, marked with this date.
+>
 > **From Phase 5, 2026-12-23 (his):** the rules labeled "Doesn't seem to apply to this story" sit in a **closed section** on the trial page,
 > each still there in the trial's own words for a reader who opens it; and the page says that **no person and no doctor checked the
 > explanations**, three AI models did. The rest of a trial's cards stay in the trial's own order (decision 2).
@@ -286,7 +302,7 @@ its cut)
 - **Phase 7's work:** removing `noindex`; the pre-launch outside review; README, launch post and repo card; the
   project's plain-English write-up; the standing reply for families; the help services re-checked within a week of
   launch; Vercel's free-tier terms; the definition-of-done audit.
-- **A guided scroll story, a narrated video, narration of any kind.** Horizon Compact had them; this site's reader is
+- **A guided scroll story, a narrated video, narration of any kind** (*2026-12-24, his: on the family pages; the showcase has the first and a silent film*). Horizon Compact had them; this site's reader is
   not served by motion or sound, and the calendar has no room (decision 6).
 - **A Spanish version, a "type your own story" mode, a trial watch.** After v1.0 (`planning/05` §6, `planning/06`
   §12).
@@ -374,7 +390,8 @@ original framing under *Was:* as the record.
      methods page's technical descriptions stay Claude-drafted and approved by him (`planning/06` §10). A dated patch
      to `planning/06` §10. Horizon Compact's Phase 6 decision 3.
    - (b) He writes the results sentences too.
-6. **DECIDED 2026-12-06 (his): (a), the link preview, the cold read, and illustration previews first to cut.**
+6. *Reversed in part 2026-12-24 (his; the amendment at the top): the showcase has a scroll story and a silent film, and the drawings are part of the design.*
+   **DECIDED 2026-12-06 (his): (a), the link preview, the cold read, and illustration previews first to cut.**
    `planning/06` §7 patched. *Was:* **The extras** (finding 8).
    - (a) **Recommended: the link-preview image with the notice inside it, and the cold read,** both free and both
      guarding against misreading. **His illustration idea offered in the home page's previews, and first to cut.** No

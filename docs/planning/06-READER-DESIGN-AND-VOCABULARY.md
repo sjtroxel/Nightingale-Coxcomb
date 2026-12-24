@@ -25,6 +25,8 @@
   label, alternatives, and lines shown without a label; §9, the reading-level code is this repo's own.
 - **Patched 2026-12-23 (his, Phase 5 Part B doc §18g):** §7, explanations are shown that no person has read, and the page says so;
   the rules labeled "Doesn't seem to apply to this story" sit in a closed section the reader can open.
+- **Patched 2026-12-24 (his, Phase 6 scope doc's amendment; Parts A and C IMPLEMENTATION docs):** §7, a showcase page, and the home page's drawings and its door;
+  §8.1, minimalist and elegant, and where motion is allowed; §8.3, the previews' order and that they use real records; §10, who writes the showcase's words.
 - **Read after:** `05-EVOLUTION-PLAN`. **Read before:** `07-EVAL-SPEC`.
 - **What it settles:** who reads the site and what each needs first; the tone; the words used and the words never
   used; how the patient stories are made; what every surface may claim; the visual direction; the reading-level
@@ -215,7 +217,7 @@ a limit of the demo.
 
 | Surface | Rules |
 |---|---|
-| **Home page** | What this is (§2), in two or three sentences of his; the stories as the way in; the notice (below); a quiet link to "how this was measured". No numbers on the home page. *Patched 2026-12-06 (his, Phase 6 decision 6):* his illustration idea (§6.2) is offered in the home page's previews, and is the first thing cut if time runs short. |
+| **Home page** | What this is (§2), in two or three sentences of his; the stories as the way in; the notice (below); a quiet link to "how this was measured". No numbers on the home page. *Patched 2026-12-06 (his, Phase 6 decision 6):* his illustration idea (§6.2) is offered in the home page's previews, and is the first thing cut if time runs short. *Patched 2026-12-24 (his, Phase 6 amendment):* the drawings, of things each story's child loves and never of a child, are part of the design, not the first cut; one panel near the bottom is the door to the showcase. |
 | **Story page** | The story, labeled made-up; the trials that were considered, with the ones set aside by the hard rules shown with their reason (`02` §2.6), never silently dropped. **Which trials it shows, and how many there were** (*added 2026-12-03, `08` H3*): a seeded random sample of up to 8 of the trials that passed the hard rules, with a line in substance like "8 of the 212 recruiting trials that passed these checks" and a link to the full search on ClinicalTrials.gov. Each trial's US sites are listed; location never sets a trial aside (`08` M9). *Patched 2026-12-06 (his, Phase 6 decision 2):* the sampled trials are listed in a fixed, stated order (by NCT ID), **never ranked, and with no count of labels beside any trial**: a tally would rank the trials for the child, and one rule can stand in the way whatever the others say. *Patched 2026-12-21 (his, Phase 5 Part A D9 (a)):* **the live full search comes first on the page, before the sample**, because ClinicalTrials.gov asks sites to send readers to its live search rather than show copies. |
 | **Trial page** | The trial's title and NCT ID, linked to its live record; the snapshot date and the line that the live record governs (`04` §3.4) (*patched 2026-12-21, D9 (a):* and the date ClinicalTrials.gov processed the data, its `dataTimestamp`, which its Terms ask to be shown); then one card per rule, **for every rule the trial has, always** (`08` H1), **in the trial's own order as the splitter cut it, with no tally of labels and no sorting or filtering by label** (*patched 2026-12-06, his, Phase 6 decision 2*; navigation within the page may jump by group heading, never by label): the trial's exact words as cut from its record (visually a quotation), whether it is an inclusion or exclusion rule in plain words, **the group it applies to if the trial lists rules by group** (~~"This rule is for the trial's relapsed-disease group"~~; *patched 2026-12-21, his, Phase 5 Part A IMPLEMENTATION doc D4:* **the heading the rule sits under, quoted as the trial wrote it**, "Listed under: Stratum 2 (Children and Adolescents)", never a sentence saying which group it is, because code cannot tell a cohort heading from a topic heading reliably; `08` M7), the label (§4.2), the explanation, and for "the story doesn't say" a suggested question for the care team. **A timing rule** ("at least 7 days since the last chemotherapy") gets the question "when would this rule be met?" rather than "may stand in the way" alone (`08` M8). **If an explanation failed a check,** the card still shows the rule, says "no explanation is available for this rule", and gives the standing question for the care team. At the bottom, the questions gathered in one list a family could print. |
 | **The notice** | On every page, and inside every trial card so a single cropped card still carries it (*patched 2026-12-06, his, Phase 6 decision 6:* and inside each page's link-preview image and description, generated at build time, so a shared link carries it too): this is information to discuss with the care team, not advice or a decision; the stories are made up; the explanations were written by an AI model and have not been checked by a doctor; it has not been tested on children's medical records. Content fixed here; wording his. |
@@ -223,6 +225,7 @@ a limit of the demo.
 | **Results page** | One click from home. The five setups side by side (§5), with intervals, cost and time per judgment, parse failures. Written for the technical reader, but still in plain sentences. |
 | **Methods page** | Everything needed to re-run each setup; every limit (§5); NIH, the SIGIR and TREC cohorts and ClinicalTrials.gov cited; "arm" defined (§4.1). *Patched 2026-12-21 (his, Phase 5 Part A D9 (a)):* ClinicalTrials.gov's request not to make static copies, quoted, and why the demo still keeps a dated one; and how the trial text was modified (split into rules, headings and lead-ins kept), as its Terms ask. |
 | **About** | Who built it and why, in his words; independence: not affiliated with or endorsed by NIH, NCI or ClinicalTrials.gov, and no logos of any of them (`04` §5.3). |
+| **The showcase** (*added 2026-12-24, his, Phase 6 amendment and Part C doc*) | One cinematic page for engineers and hiring managers, at its own address, which posts link to directly. Scroll-driven motion and a silent film are allowed here and nowhere else; no narration or sound. The notice and a way back to the family pages are always present. None of the four children appears. Every number has its count and interval (§5). Everything the motion says is also in the page's text, and works with motion off. |
 | **README, launch post, repo card** | His words (§10). The Salk field trial is a candidate opening (`00` §2). The repo card leads with what it measures; the README leads with what it is for (§2) and gets to the measurement in its second paragraph. |
 
 ## 8. Visual direction
@@ -233,6 +236,11 @@ a limit of the demo.
 light, generous spacing, large readable type, clear headings, nothing that moves unless the reader asks it to.
 **Not** Horizon Compact's numbers-first research note, **not** Musical Mycelium's dark cinematic look, and **not**
 the bright, cartoonish style that children's products sometimes use: the reader is usually the parent.
+
+*Patched 2026-12-24 (his):* the family pages are **minimalist and elegant, not bare**: finished HTML with a small layer of JavaScript that helps a parent
+(Part A doc §4.1), and motion only when the reader starts it. The showcase is the exception to "nothing that moves": its scenes follow the reader's
+scroll. Both sides should feel like one project; the look is open until his previews. **No page tells what Nightingale's diagrams counted: no war, deaths or
+wounds** (his, the same night, after seeing a first sketch); the name gets a sentence or two on the about page.
 
 **Phones first** (*an assumption, not measured*): a parent is likely to open this on a phone, perhaps in a hospital
 waiting room. Every page works at phone width first and loads fast from static files (`02` §2.7).
@@ -260,6 +268,9 @@ then the results page. Nothing beyond the skeleton's single page before then.
 site is built and previewed locally, and the public URL keeps the skeleton's page until Phase 6 closes. Then the
 whole site is deployed once, complete, after the checks, a cold read and his read of every page, still `noindex`.
 Phase 7 removes `noindex`. Horizon Compact's practice (its Phase 6 decision 2).
+
+*Patched 2026-12-24 (his):* the previews use the real records, which exist now, and are still never deployed. Order: the trial card and the showcase's
+opening scene, then the home page, then the story page.
 
 ## 9. Reading level
 
@@ -305,6 +316,7 @@ poorly. So a formula is a guardrail, not proof that a page is clear.
   release notes** are drafted by Claude and reviewed by him, like the phase docs; the write-up says at its top, in his
   words, that it was drafted with Claude. **The definition-of-done audit** is Claude-drafted and reviewed by him: a
   record, not prose a reader takes as his. The README, launch post, repo card and standing reply stay his.
+- *Patched 2026-12-24 (his):* **the showcase's words are his**, under 250 in all; its sentences that state results follow the results page's rule above.
 - **Quoted, not written:** term definitions from NCI's dictionary (§4.3), and every trial rule, from ClinicalTrials.gov.
 - **Written by the model, and labeled as such:** the per-rule explanations. They are the product's output, shown with
   the label in §5 and checked as `04` §3.2 says.

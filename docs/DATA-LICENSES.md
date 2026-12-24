@@ -112,6 +112,16 @@ from the trial pages:
 > Choosing to join a study is an important personal decision. Before you join a study, learn about the possible risks
 > and benefits and discuss all options with your health care professional.
 
+## NCI's reuse policy, read 2026-12-24
+
+`cancer.gov/policies/copyright-reuse`, marked "Reviewed: March 12, 2025", read before any definition is committed (Phase 6 decision 7):
+
+> Unless otherwise indicated, all text within National Cancer Institute (NCI) products is free of copyright and may be reused without our permission.
+> Credit the National Cancer Institute as the source.
+
+It asks that a digital copy link to the original by its title. "The NCI logo and the PDQ trademark may only be used in reproductions of original, wholly
+unchanged NCI products", so the site uses neither. **Here:** each quoted definition names NCI and links to its page in the Dictionary of Cancer Terms.
+
 ## Citations
 
 **TrialGPT**, asked by both `LICENSE` files and by NCBI's README:

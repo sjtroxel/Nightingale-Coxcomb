@@ -42,7 +42,8 @@ the history right in public:** per Hugh Small's research (University of York, *F
 Diagrams*), she used "coxcomb" for the booklet, never for a diagram; calling her wedge chart "the coxcomb" traces to
 a 1914 biography. So no public text calls the chart "her coxcomb" as fact. Known costs, accepted: hearers may spell
 it "cockscomb"; the word's archaic senses (a vain fool, a jester's cap); the booklet is about soldiers' deaths, so
-the README tells it as evidence that those deaths were preventable. The naming constraints it was chosen against are
+the README tells it as evidence that those deaths were preventable (*2026-12-24, his: the site says nothing about the war or its deaths; whether the README does
+is his to settle in Phase 7*). The naming constraints it was chosen against are
 in `09` §8.
 
 *Before 2026-12-03:* deferred. What he has said he wants, 2026-11-29: light imagery; the spirit of the 1954 Salk

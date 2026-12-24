@@ -82,9 +82,9 @@ use live sources only (`00` §10), except where his account or his browser is ne
 | `textstat` on short text | `06` §9 | Phase 5 |
 | ClinicalTrials.gov's rate limit in practice (one request a second, back off on 429) | `01` §3 | Phase 5 |
 | ClinicalTrials.gov's current terms of use (needs a browser) | `01` §3, §7 | **Phase 5, before any trial text is committed** (*patched 2026-12-06*; was Phase 7, before launch) |
-| NCI's reuse policy re-read | `06` §4.3 | **Phase 6, before the first quoted definition is committed** (*patched 2026-12-06*; was Phase 7, before launch) |
+| NCI's reuse policy re-read | `06` §4.3 | **Phase 6, before the first quoted definition is committed** (*patched 2026-12-06*; was Phase 7, before launch). **Read 2026-12-24**, `docs/DATA-LICENSES.md` |
 | The two help services' numbers, hours and links on their own sites, within a week of launch | `06` §7, §11 | Phase 7 |
-| Vercel's free-tier terms | `03` §3.4, `04` §4.4 | Phase 7 |
+| Vercel's free-tier terms | `03` §3.4, `04` §4.4 | Phase 6 step 0, his browser (*patched 2026-12-24*: the film's size makes it matter sooner); again in Phase 7 |
 
 **Closed, recorded so they are not re-opened:** `00` §9 check 2 (the label file's license, public domain, `01` §1);
 check 6 (the adapter path, `05` §4.5); check 7 (the reading-level measure and target, `06` §9; only the library is
