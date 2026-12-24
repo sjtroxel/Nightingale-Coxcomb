@@ -23,20 +23,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 2,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 2.9,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patients aged 6 months to =< 65 years at time of consent.",
       "warnings": []
     },
@@ -54,10 +52,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 3,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -88,22 +83,21 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         3
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 4,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 5.91,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Complete first remission (CR1), complete second remission (CR2) or greater (CR2+), must have < 5% marrow blasts at the time of transplant.",
       "warnings": [
         "every judged line under position 3 is 'not applicable'"
@@ -133,22 +127,20 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         3
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 5,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 9.08,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patients in morphologic remission with persistent cytogenetic, flow cytometric, or molecular aberrations are eligible.",
       "warnings": [
         "every judged line under position 3 is 'not applicable'",
@@ -169,10 +161,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 6,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -209,14 +198,13 @@
         6
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the label wrong",
       "position": 7,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 5.8,
       "role": "requirement",
       "shown": false,
@@ -246,20 +234,19 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         6,
         7
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the explanation wrong",
       "position": 8,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 7.14,
       "role": "rule",
       "shown": false,
@@ -290,23 +277,22 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         6,
         7
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 9,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 6.11,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Failure to achieve MRD- complete remission after induction therapy.",
       "warnings": []
     },
@@ -333,20 +319,19 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         6,
         7
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the explanation wrong",
       "position": 10,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 7.81,
       "role": "rule",
       "shown": false,
@@ -377,20 +362,19 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         6,
         7
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the explanation wrong",
       "position": 11,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 8.72,
       "role": "rule",
       "shown": false,
@@ -422,23 +406,21 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         6,
         7
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 12,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.37,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Other high-risk features not defined above.",
       "warnings": []
     },
@@ -466,22 +448,20 @@
         "timing": false
       },
       "kind": "lead_in",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         6
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 13,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.62,
       "role": "requirement",
-      "shown": false,
+      "shown": true,
       "text": "Complete second remission (CR2) or greater (CR2+).",
       "warnings": []
     },
@@ -502,10 +482,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 14,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "note",
       "shown": false,
@@ -535,20 +512,19 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 15,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 6.95,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Other acute leukemias: Acute leukemias of ambiguous lineage or mixed phenotype with less than 5% blasts. Leukemias in morphologic remission with persistent cytogenetic, flow cytometric or molecular aberrations are eligible.",
       "warnings": []
     },
@@ -576,20 +552,19 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 16,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 7.52,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Chronic Myeloid Leukemia (CML): Excluding refractory blast crisis. To be eligible in first chronic phase (CP1) patient must have failed or be intolerant to tyrosine kinase inhibitor therapy.",
       "warnings": []
     },
@@ -607,10 +582,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 17,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -641,22 +613,20 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         17
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 18,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.73,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "MDS/MPD overlap syndromes without myelofibrosis.",
       "warnings": [
         "every judged line under position 17 is 'not applicable'"
@@ -686,22 +656,21 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         17
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 19,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 5.57,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "MDS/ MPD patients must have less than 10% bone marrow myeloblasts and absolute neutrophil count (ANC) > 0.2 (growth factor supported if necessary) at transplant work-up.",
       "warnings": [
         "every judged line under position 17 is 'not applicable'"
@@ -731,20 +700,18 @@
         "timing": false
       },
       "kind": "lead_in",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 20,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.28,
       "role": "requirement",
-      "shown": false,
+      "shown": true,
       "text": "Non-Hodgkin lymphoma (NHL) at high-risk of relapse or progression if not in remission:",
       "warnings": []
     },
@@ -772,22 +739,20 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         20
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 21,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.49,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Eligible patients with aggressive histology (such as, but not limited to, diffuse large B-cell NHL, mantle cell NHL, and T-cell histology) in CR by PET/CT imaging.",
       "warnings": [
         "every judged line under position 20 is 'not applicable'"
@@ -817,22 +782,20 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         20
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 22,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 8.31,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Eligible patients with indolent B-cell NHL (such as, but not limited to, follicular, small cell or marginal zone NHL) will have 2nd or subsequent progression with PR or CR by PET/CT imaging.",
       "warnings": [
         "every judged line under position 20 is 'not applicable'",
@@ -863,20 +826,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 23,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.57,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Blastic plasmacytoid dendritic cell neoplasm (BPDCN) in morphologic remission.",
       "warnings": []
     },
@@ -903,20 +864,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 24,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 8.16,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Only for adult patients, to prevent graft rejection, patients who received only non-lymphodepleting agents for their malignancy (hypomethylating agents, venetoclax, hydroxyurea, TKIs etc.), or patients who received lymphodepleting chemotherapy > 3 months prior to scheduled admission, may receive fludarabine 25 mg/m^2 daily x 3 days for lymphodepletion 14-42 days (aiming for 2-4 weeks) at the discretion of the principal investigator (PI).",
       "warnings": [
         "Flesch-Kincaid grade 8.2, above 8"
@@ -946,20 +905,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 25,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 2.81,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "For patients > 16 years old, Karnofsky score ≥ 70%. For patients =< 16 years old, Lansky score ≥ 50%.",
       "warnings": []
     },
@@ -984,20 +941,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 26,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 8.21,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Calculated creatinine clearance > 70 ml/min.",
       "warnings": [
         "Flesch-Kincaid grade 8.2, above 8"
@@ -1024,20 +979,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 27,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 10.84,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Bilirubin < 1.5 mg/dL (unless benign congenital hyperbilirubinemia or hemolysis).",
       "warnings": [
         "Flesch-Kincaid grade 10.8, above 8"
@@ -1064,20 +1017,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 28,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.29,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Alanine transaminase (ALT) < 3 x upper limit of normal (ULN).",
       "warnings": []
     },
@@ -1104,20 +1055,19 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 29,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 7.16,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "For patients > 18 years old, pulmonary function (spirometry and corrected diffusing capacity for carbon monoxide [DLCO]) > 60% predicted. For patients =< 18 years old, or any patient unable to perform pulmonary function tests, O2 saturation > 92% on room air.",
       "warnings": []
     },
@@ -1142,20 +1092,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 30,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.06,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Left ventricular ejection fraction > 50%.",
       "warnings": []
     },
@@ -1180,20 +1128,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 31,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.86,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Albumin > 3.0 g/dL.",
       "warnings": []
     },
@@ -1220,20 +1166,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 32,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.49,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "For patients > 18 years old, Hematopoietic Cell Transplantation Comorbidity index (HCT-CI) =< 5.",
       "warnings": []
     },
@@ -1251,10 +1195,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 33,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "note",
       "shown": false,
@@ -1282,20 +1223,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 34,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.1,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "The UCB graft is matched at 4-6 HLA-A, B, DRB1 antigens with the recipient. This may include 0-2 antigen mismatches at the A or B or DRB1 loci. Unit selection based on cryopreserved nucleated cell dose and HLA-A, B, DRB1 using intermediate resolution A, B antigen and DRB1 allele typing.",
       "warnings": []
     },
@@ -1322,20 +1261,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 36,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 8.9,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Diagnosis of myelofibrosis or other malignancy with moderate-severe bone marrow fibrosis.",
       "warnings": [
         "Flesch-Kincaid grade 8.9, above 8"
@@ -1364,20 +1301,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 37,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.58,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patients persistent with central nervous system (CNS) involvement in cerebrospinal fluid (CSF) or CNS imaging at time of screening0",
       "warnings": []
     },
@@ -1405,20 +1340,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 38,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 8.09,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Prior checkpoint inhibitors/ blockade in the last 12 months.",
       "warnings": [
         "Flesch-Kincaid grade 8.1, above 8"
@@ -1445,20 +1378,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 39,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.6,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Two prior stem cell transplants of any kind.",
       "warnings": []
     },
@@ -1483,20 +1414,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 40,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.12,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "One prior autologous stem cell transplant within the preceding 12 months.",
       "warnings": []
     },
@@ -1521,20 +1450,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 41,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.54,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Prior allogeneic transplantation.",
       "warnings": []
     },
@@ -1559,20 +1486,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 42,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 14.37,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Prior involved field radiation therapy that would preclude safe delivery of 400cGy total body irradiation (TBI) in the opinion of radiation oncology.",
       "warnings": [
         "Flesch-Kincaid grade 14.4, above 8"
@@ -1601,20 +1526,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 43,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.83,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Active and uncontrolled infection at time of transplantation.",
       "warnings": []
     },
@@ -1639,20 +1562,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 44,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.33,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "HIV infection.",
       "warnings": []
     },
@@ -1679,20 +1600,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 45,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.28,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Inadequate performance status/ organ function.",
       "warnings": []
     },
@@ -1719,20 +1638,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 46,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.45,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Pregnancy or breast feeding.",
       "warnings": []
     },
@@ -1757,20 +1674,19 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 47,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 11.5,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patient or guardian unable to give informed consent or unable to comply with the treatment protocol including appropriate supportive care, long-term follow-up, and research tests.",
       "warnings": [
         "Flesch-Kincaid grade 11.5, above 8"
@@ -1796,9 +1712,19 @@
         "date": "2026-12-23",
         "explanations": 40,
         "name": "Claude Opus 5.6"
+      },
+      {
+        "date": "2026-12-23",
+        "explanations": 40,
+        "name": "GPT-6.2 Sol"
+      },
+      {
+        "date": "2026-12-23",
+        "explanations": 11,
+        "name": "Gemini 4 Hydrogen"
       }
     ],
-    "person": []
+    "person_read": 0
   },
   "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
   "run_id": "build-1",

@@ -25,20 +25,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 2,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.1,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "1. Age: Patients must be ≥3 and ≤39 years of age at the time of study enrollment",
       "warnings": []
     },
@@ -69,20 +67,18 @@
         "timing": false
       },
       "kind": "lead_in",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 3,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 8.28,
       "role": "requirement",
-      "shown": false,
+      "shown": true,
       "text": "2. Diagnosis: Patients must have a diagnosis of medulloblastoma that is recurrent, progressive or refractory. All patients must have histological verification of a medulloblastoma, at original diagnosis or relapse.",
       "warnings": [
         "Flesch-Kincaid grade 8.3, above 8"
@@ -113,22 +109,20 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         3
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 4,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.04,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patients must have measurable disease defined as a lesion that can be measured in two perpendicular diameters on MRI.",
       "warnings": []
     },
@@ -160,14 +154,13 @@
       "label_shown": false,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the label wrong",
       "position": 5,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 4.38,
       "role": "rule",
       "shown": false,
@@ -201,20 +194,19 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 6,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 3.09,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "4. Performance Status:\n\n   Karnofsky ≥ 50% for patients >16 years of age or Lansky ≥ 50 for patients ≤ 16 years of age. Patients who are unable to walk because of paralysis, but who are up in a wheelchair, will be considered ambulatory for the purpose of assessing the performance score.",
       "warnings": []
     },
@@ -234,10 +226,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 7,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -270,22 +259,20 @@
         "timing": true
       },
       "kind": "lead_in",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         7
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 8,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.55,
       "role": "requirement",
-      "shown": false,
+      "shown": true,
       "text": "1. Radiotherapy: prior radiotherapy requirements Patients must have received prior disease-directed therapy including radiotherapy for their diagnosis of medulloblastoma unless patients are less than 4 years of age at the time of enrollment.\n\n      For those less than 4 years of age at the time of enrollment, prior disease directed therapy does not have to include prior radiotherapy.",
       "warnings": []
     },
@@ -308,10 +295,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 9,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -352,12 +336,10 @@
       "list": "inclusion",
       "not_shown_because": "a read found the label wrong",
       "position": 10,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.65,
       "role": "rule",
       "shown": false,
@@ -401,12 +383,10 @@
       "list": "inclusion",
       "not_shown_because": "a read found the label wrong",
       "position": 11,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.31,
       "role": "rule",
       "shown": false,
@@ -441,22 +421,20 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         7
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 12,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 8.4,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "2. Myelosuppressive anticancer therapy: Patients must have received their last dose of myelosuppressive anticancer therapy at least 21 days prior to enrollment",
       "warnings": [
         "Flesch-Kincaid grade 8.4, above 8"
@@ -485,22 +463,20 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         7
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 13,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 9.99,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "3. Immunotherapy: Patients must have received their last dose of any immunotherapy agents at least 30 days prior to enrollment",
       "warnings": [
         "Flesch-Kincaid grade 10.0, above 8"
@@ -529,22 +505,20 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         7
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 14,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 10.01,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "4. Non-myelosuppressive anticancer agents: Patients must have received their last dose of non-myelosuppressive anticancer agents at least 7 days prior to study enrollment.",
       "warnings": [
         "Flesch-Kincaid grade 10.0, above 8"
@@ -573,22 +547,20 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         7
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 15,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.81,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "5. Antibodies: Patients must have received their last dose of any antibodies at least 21 days prior to enrollment.",
       "warnings": []
     },
@@ -615,22 +587,20 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         7
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 16,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.58,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "6. Hematopoietic growth factors: Patients must have received their last dose of hematopoietic growth factors at least 14 days prior to enrollment for a long-acting growth factor (e.g. pegfilgrastim) or 7 days prior to enrollment for short-acting growth factor.",
       "warnings": []
     },
@@ -657,22 +627,20 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         7
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 17,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.88,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "7. Autologous stem cell infusion: At least 90 days must have elapsed after an autologous stem cell infusion",
       "warnings": []
     },
@@ -692,10 +660,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 18,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -720,10 +685,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 19,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -753,23 +715,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         19
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 20,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 3.64,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "ANC (Absolute neutrophil count) ≥ 1000/µl.",
       "warnings": []
     },
@@ -796,23 +756,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         19
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 21,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 3.15,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Platelets ≥ 100,000/µl. (may be supported)",
       "warnings": []
     },
@@ -839,23 +797,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         19
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 22,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.54,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Hemoglobin > 8 g/dL. (may be supported)",
       "warnings": []
     },
@@ -882,22 +838,20 @@
         "timing": true
       },
       "kind": "lead_in",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 23,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.42,
       "role": "requirement",
-      "shown": false,
+      "shown": true,
       "text": "2. Adequate Renal Function defined as: Creatinine clearance or radioisotope GFR ≥ 70ml/min/1.73 m2 or A serum creatinine based on age/gender as follows:\n\n      Age: Maximum Serum Creatinine (mg/dL)",
       "warnings": []
     },
@@ -926,23 +880,22 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         23
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 24,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 5.65,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "2 to < 6 years: 0.8 (Male) 0.8 (Female)",
       "warnings": []
     },
@@ -971,23 +924,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         23
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 25,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.84,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "6 to < 10 years: 1 (Male) 1 (Female)",
       "warnings": []
     },
@@ -1016,23 +967,22 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         23
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 26,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 3.95,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "10 to < 13 years: 1.2 (Male) 1.2 (Female)",
       "warnings": []
     },
@@ -1061,23 +1011,22 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         23
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 27,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 4.48,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "13 to < 16 years: 1.5 (Male) 1.4 (Female)",
       "warnings": []
     },
@@ -1106,23 +1055,22 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         23
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 28,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 6.19,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "≥ 16 years: 1.7 (Male) 1.4 (Female)",
       "warnings": []
     },
@@ -1144,10 +1092,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 29,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -1177,23 +1122,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         29
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 30,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.81,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Total bilirubin ≤1.5 times institutional ULN",
       "warnings": []
     },
@@ -1220,23 +1163,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         29
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 31,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.68,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "AST(SGOT) ≤3 × institutional upper limit of normal",
       "warnings": []
     },
@@ -1263,23 +1204,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         29
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 32,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.62,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "ALT(SGPT) ≤3 × institutional upper limit of normal",
       "warnings": []
     },
@@ -1301,10 +1240,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 33,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -1337,23 +1273,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         33
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 34,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.72,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patients with neurological deficits should have deficits that are stable for a minimum of 2 weeks prior to enrollment.",
       "warnings": []
     },
@@ -1380,23 +1314,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18,
         33
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 35,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.82,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patients with current seizure disorders may be enrolled if seizures are well- controlled on antiepileptic therapies.",
       "warnings": []
     },
@@ -1425,22 +1357,20 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 36,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.6,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "5. Patients of childbearing or child-fathering potential must be willing to use a medically acceptable form of birth control, which includes abstinence, while being treated on this study and for three months after drug cessation.",
       "warnings": []
     },
@@ -1467,22 +1397,20 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         18
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 37,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.86,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "6. Signed informed consent according to institutional guidelines must be obtained prior to enrollment.",
       "warnings": []
     },
@@ -1514,14 +1442,13 @@
       "label_shown": false,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the label wrong",
       "position": 39,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 4.08,
       "role": "rule",
       "shown": false,
@@ -1544,10 +1471,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 40,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -1579,19 +1503,17 @@
         "timing": false
       },
       "kind": "lead_in",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         40
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the explanation wrong",
       "position": 41,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.67,
       "role": "requirement",
       "shown": false,
@@ -1625,20 +1547,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         40,
         41
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the explanation wrong",
       "position": 42,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.43,
       "role": "rule",
       "shown": false,
@@ -1673,23 +1593,22 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         40,
         41
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 43,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 4.81,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patients with primary spinal cord tumors are eligible",
       "warnings": [
         "every judged line under position 40 is 'not applicable'",
@@ -1721,22 +1640,20 @@
         "timing": false
       },
       "kind": "lead_in",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         40
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 44,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.06,
       "role": "requirement",
-      "shown": false,
+      "shown": true,
       "text": "2. Stratum III: Patients with a newly-diagnosed DIPG:",
       "warnings": [
         "every judged line under position 40 is 'not applicable'"
@@ -1767,23 +1684,21 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         40,
         44
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 45,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.86,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patients with a radiographically typical DIPG, defined as a tumor with a pontine epicenter and diffuse involvement of more than 2/3 of the pons, are eligible without histologic confirmation.",
       "warnings": [
         "every judged line under position 40 is 'not applicable'",
@@ -1815,23 +1730,21 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         40,
         44
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 46,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 9.33,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patients with brainstem lesions that do not meet these radiographic criteria will be eligible if there is histologic confirmation of an infiltrating astrocytoma WHO grades II-IV.",
       "warnings": [
         "every judged line under position 40 is 'not applicable'",
@@ -1864,20 +1777,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 47,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 3.23,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "3. Metastatic Disease: Patients with M+ disease are eligible.",
       "warnings": []
     },
@@ -1909,20 +1820,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 48,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 2.25,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "4. Performance Status:\n\n   Karnofsky ≥ 50 for patients > 16 years of age and Lansky ≥ 50 for patients ≤ 16 years of age (See Appendix I). Patients who are unable to walk because of paralysis, but who are up in a wheelchair, will be considered ambulatory for the purpose of assessing the performance score.",
       "warnings": []
     },
@@ -1953,17 +1862,15 @@
         "timing": true
       },
       "kind": "lead_in",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the explanation wrong",
       "position": 49,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.83,
       "role": "requirement",
       "shown": false,
@@ -1995,19 +1902,17 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         49
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the explanation wrong",
       "position": 50,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.28,
       "role": "rule",
       "shown": false,
@@ -2041,22 +1946,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         49
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 51,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 8.28,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "2. For HGG patients, Patients must have received radiotherapy at a standard dose of 54-59.4 Gy in 1.8 Gy fractions for approximately 6 weeks with an acceptable variance of 10%. Radiation therapy must have begun no later than 42 days after the date definitive surgery.",
       "warnings": [
         "every judged line under position 49 is 'not applicable'",
@@ -2088,22 +1992,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         49
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 52,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 6.97,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "3. For patients with DIPG, Patients must have received radiotherapy at a standard dose of radiotherapy of 54 Gy in 1.8 Gy daily fractions for approximately 6 weeks with an acceptable variance rate of 10%. Radiation therapy must have begun no later than 42 days after the date of radiographic diagnosis or biopsy",
       "warnings": [
         "every judged line under position 49 is 'not applicable'"
@@ -2134,22 +2037,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         49
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 53,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 5.33,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "4. For patients with spinal cord HGG: Patients must have received radiotherapy at a standard dose of 45-54 Gy in 1.8 Gy fractions for approximately 6-7 weeks with an acceptable variance of 10%",
       "warnings": [
         "every judged line under position 49 is 'not applicable'"
@@ -2181,19 +2083,17 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         49
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the explanation wrong",
       "position": 54,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 3.89,
       "role": "rule",
       "shown": false,
@@ -2218,10 +2118,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 55,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -2246,10 +2143,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 56,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -2279,23 +2173,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55,
         56
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 57,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 2.97,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "ANC (Absolute neutrophil count) ≥ 1000/µl.",
       "warnings": []
     },
@@ -2322,23 +2214,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55,
         56
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 58,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 2.58,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Platelets ≥ 100,000/µl. (may be supported)",
       "warnings": []
     },
@@ -2365,23 +2255,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55,
         56
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 59,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.72,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Hemoglobin > 8 g/dL. (may be supported)",
       "warnings": []
     },
@@ -2408,22 +2296,21 @@
         "timing": true
       },
       "kind": "lead_in",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 60,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 4.59,
       "role": "requirement",
-      "shown": false,
+      "shown": true,
       "text": "2. Adequate Renal Function defined as: Creatinine clearance or radioisotope GFR ≥ 70ml/min/1.73 m2 or A serum creatinine based on age/gender as follows:\n\n      Age: Maximum Serum Creatinine (mg/dL)",
       "warnings": []
     },
@@ -2452,23 +2339,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55,
         60
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 61,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.58,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "2 to < 6 years: 0.8 (Male) 0.8 (Female)",
       "warnings": []
     },
@@ -2497,23 +2382,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55,
         60
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 62,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.04,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "6 to < 10 years: 1 (Male) 1 (Female)",
       "warnings": []
     },
@@ -2542,23 +2425,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55,
         60
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 63,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 3.81,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "10 to < 13 years: 1.2 (Male) 1.2 (Female)",
       "warnings": []
     },
@@ -2587,23 +2468,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55,
         60
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 64,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.09,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "13 to < 16 years: 1.5 (Male) 1.4 (Female)",
       "warnings": []
     },
@@ -2632,23 +2511,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55,
         60
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 65,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.65,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "≥ 16 years: 1.7 (Male) 1.4 (Female)",
       "warnings": []
     },
@@ -2670,10 +2547,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 66,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -2703,23 +2577,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55,
         66
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 67,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.28,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Total bilirubin ≤1.5 times institutional ULN",
       "warnings": []
     },
@@ -2746,23 +2618,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55,
         66
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 68,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.65,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "AST(SGOT) ≤3 × institutional upper limit of normal",
       "warnings": []
     },
@@ -2789,23 +2659,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55,
         66
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 69,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.58,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "ALT(SGPT) ≤3 × institutional upper limit of normal",
       "warnings": []
     },
@@ -2827,10 +2695,7 @@
       "list": "inclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 70,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -2863,23 +2728,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         55,
         70
       ],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 71,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.09,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patients with neurological deficits should have deficits that are stable for a minimum of 1 week prior to enrollment.",
       "warnings": []
     },
@@ -2908,20 +2771,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 72,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.64,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "d. Patients of childbearing or child-fathering potential must be willing to use a medically acceptable form of birth control, which includes abstinence, while being treated on this study.",
       "warnings": []
     },
@@ -2948,20 +2809,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 73,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.04,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "e. Signed informed consent according to institutional guidelines must be obtained prior to registration and for 3 months after drug cessation.",
       "warnings": []
     },
@@ -2981,10 +2840,7 @@
       "list": "exclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 75,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -3016,22 +2872,20 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         75
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 76,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.94,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "1. Pregnant or breast-feeding women will not be entered on this study due to known or unknown risks of fetal and teratogenic adverse events as seen in animal/human studies. Pregnancy tests must be obtained in girls who are post-monarchal. Males or females of reproductive potential may not participate unless they have agreed to use an effective contraceptive method.",
       "warnings": []
     },
@@ -3063,14 +2917,12 @@
         75
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the label wrong",
       "position": 77,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.84,
       "role": "against_list",
       "shown": false,
@@ -3093,10 +2945,7 @@
       "list": "exclusion",
       "not_shown_because": "its role asks for no explanation",
       "position": 78,
-      "read_by": {
-        "models": [],
-        "person": false
-      },
+      "read_by": [],
       "reading_grade": null,
       "role": "introduction",
       "shown": false,
@@ -3126,22 +2975,20 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         78
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 79,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.22,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "1. Active infection requiring treatment",
       "warnings": []
     },
@@ -3170,22 +3017,21 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         78
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 80,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 9.68,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "2. Patients with malignancy related to HIV or solid organ transplant: known history of HIV, HBV surface antigen positivity or positive HCV antibody are not eligible. Viral testing is not required unless clinically indicated in patients without a known history",
       "warnings": [
         "Flesch-Kincaid grade 9.7, above 8"
@@ -3214,22 +3060,20 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         78
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 81,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.74,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "3. Known immunosuppressive disease",
       "warnings": []
     },
@@ -3256,22 +3100,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         78
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 82,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 7.07,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "4. Patients with active renal, cardiac (congestive cardiac failure, myocardial infarction, myocarditis), or moderate to severe pulmonary problems generally defined by need for medical intervention (e.g., oxygen, medications) and/or limiting activities of daily living (generally CTCAE Grade 2 or higher) or shortness of breath with limited exertion are not eligible. Pulmonary conditions include (but are not limited to) COPD, asthma, and hemi-pneumectomy",
       "warnings": []
     },
@@ -3298,22 +3141,20 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         78
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 83,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 8.93,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "5. Patients receiving concomitant immunosuppressive agents for medical conditions; inhaled corticosteroids for asthma are allowed.",
       "warnings": [
         "Flesch-Kincaid grade 8.9, above 8"
@@ -3345,22 +3186,20 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         78
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 84,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.61,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "6. Patients receiving concomitant tumor-directed therapy",
       "warnings": []
     },
@@ -3387,22 +3226,20 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         78
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 85,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 9.43,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "7. Patients receiving any other investigational drug therapy.",
       "warnings": [
         "Flesch-Kincaid grade 9.4, above 8"
@@ -3431,22 +3268,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         78
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 86,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 10.46,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "8. Patients on dexamethasone > 0.1 mg/Kg/day up to maximum dose of 4 mg/day or equivalent.",
       "warnings": [
         "Flesch-Kincaid grade 10.5, above 8"
@@ -3475,22 +3311,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         78
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 87,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 10.51,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "9. Patients with any clinically significant unrelated systemic illness (serious infections or significant cardiac, pulmonary, hepatic or other organ dysfunction).",
       "warnings": [
         "Flesch-Kincaid grade 10.5, above 8"
@@ -3521,22 +3356,20 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         78
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 88,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.01,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "10. Patients with inability to return for follow-up visits or obtain follow-up studies required to assess toxicity to therapy",
       "warnings": []
     },
@@ -3566,22 +3399,21 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [
         78
       ],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 89,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 8.53,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "11. Patients at high risk for imminent neurologic decline due to extensive bulk disease, midline shift, or herniation on MRI. These patients should be discussed with the study chairs.",
       "warnings": [
         "Flesch-Kincaid grade 8.5, above 8"
@@ -3607,9 +3439,19 @@
         "date": "2026-12-23",
         "explanations": 73,
         "name": "Claude Opus 5.6"
+      },
+      {
+        "date": "2026-12-23",
+        "explanations": 73,
+        "name": "GPT-6.2 Sol"
+      },
+      {
+        "date": "2026-12-23",
+        "explanations": 17,
+        "name": "Gemini 4 Hydrogen"
       }
     ],
-    "person": []
+    "person_read": 0
   },
   "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
   "run_id": "build-1",

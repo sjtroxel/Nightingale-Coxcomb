@@ -1,13 +1,14 @@
-"""``demo/review/<run>/reads.toml``: which model read which explanations, and what its read took off the site
-(Part B doc §11.1).
+"""``demo/review/<run>/reads.toml``: which models read which explanations, and what their reads took off the
+site (Part B doc §11.1, as changed 2026-12-23).
 
-Written by hand as each read ends. **A model's read is recorded here and nowhere else**, under a name from the
-fixed list below; a person's read is only ever a filled-in sheet (``review.py``). So neither can be taken for
-the other.
+Two models read every explanation. Where the second called something serious and the first did not, **a third,
+from another company, settled it**: a card is withheld when two of the three say so, or when the first two
+agreed, or when Claude withheld it on checking. **No person reads the explanations** (his decision,
+2026-12-23), and the records say so.
 
-A finding is an entry only when it holds. ``withhold`` takes the card off the site: with ``fault = "label"``
-the label and the explanation both go, with ``fault = "explanation"`` the explanation alone. ``person`` sends
-the card to him: the two models disagree on something serious, or Claude is unsure.
+A finding is an entry only when it takes the card off the site: with ``fault = "label"`` the label and the
+explanation both go, with ``fault = "explanation"`` the explanation alone. ``[tie_break]`` is the third read;
+it names the cards it was asked about.
 """
 
 from __future__ import annotations
@@ -18,31 +19,28 @@ import tomllib
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
 
-from nightingale_coxcomb.demo import DemoError, draw_value, runfiles
+from nightingale_coxcomb.demo import DemoError, runfiles
 
 SCHEMA_VERSION = 1
 FILE = "reads.toml"
 
 # Every explanation shown was read by both (§11.1 item 1).
 MODELS: Mapping[str, str] = {"opus": "Claude Opus 5.6", "sol": "GPT-6.2 Sol"}
+# Read only the cards the first two disagreed on.
+THIRD: Mapping[str, str] = {"gemini": "Gemini 4 Hydrogen"}
+NAMES: Mapping[str, str] = {**MODELS, **THIRD}
 
 LABEL = "label"
 EXPLANATION = "explanation"
 FAULTS = (LABEL, EXPLANATION)
-WITHHOLD = "withhold"
-PERSON = "person"
-OUTCOMES = (WITHHOLD, PERSON)
-
-# His random cards: the seed was fixed in the doc before the build (§11.1 item 3).
-SEED = 20261223
-PER_STORY = 5
 
 _DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
-_TOP = ("schema_version", "model_read", "finding")
+_TOP = ("schema_version", "model_read", "tie_break", "finding")
 _READ = ("reader", "date", "evidence", "not_read")
-_FINDING = ("nct_id", "position", "fault", "found_by", "outcome", "why")
+_TIE_BREAK = ("reader", "date", "evidence", "read")
+_FINDING = ("nct_id", "position", "fault", "found_by", "why")
 
 Card = tuple[str, int]  # NCT ID, position
 
@@ -60,11 +58,18 @@ class ModelRead:
 
 
 @dataclass(frozen=True)
+class TieBreak:
+    reader: str
+    date: str
+    evidence: str
+    read: frozenset[Card]
+
+
+@dataclass(frozen=True)
 class Finding:
     card: Card
     fault: str
     found_by: tuple[str, ...]
-    outcome: str
     why: str
 
 
@@ -72,21 +77,27 @@ class Finding:
 class Reads:
     models: Mapping[str, ModelRead] = field(default_factory=dict)
     findings: Mapping[Card, Finding] = field(default_factory=dict)
+    tie_break: TieBreak | None = None
 
     @property
-    def both(self) -> bool:
-        return set(self.models) == set(MODELS)
+    def finished(self) -> bool:
+        """Both models that read everything have read, and the third has settled what they left open."""
+        return self.tie_break is not None and set(self.models) == set(MODELS)
 
     def read_by(self, card: Card) -> tuple[str, ...]:
         """The names of the models that read this card, in the fixed list's order."""
-        return tuple(
+        names = [
             name
             for key, name in MODELS.items()
             if key in self.models and card not in self.models[key].not_read
-        )
+        ]
+        if self.tie_break is not None and card in self.tie_break.read:
+            names.append(THIRD[self.tie_break.reader])
+        return tuple(names)
 
-    def with_outcome(self, outcome: str) -> tuple[Card, ...]:
-        return tuple(sorted(c for c, f in self.findings.items() if f.outcome == outcome))
+    def read_by_all(self, card: Card) -> bool:
+        """Read by every model that has to read every card."""
+        return set(MODELS.values()) <= set(self.read_by(card))
 
 
 def real_date(text: str) -> bool:
@@ -143,6 +154,29 @@ def _card(nct_id: Any, position: Any, known: frozenset[Card], where: str) -> Car
     return (nct_id, position)
 
 
+def _pairs(value: Any, known: frozenset[Card], where: str) -> frozenset[Card]:
+    named = [
+        _card(item[0], item[1], known, where)
+        if isinstance(item, list) and len(item) == 2
+        else _refuse(f"{where} holds [NCT ID, position] pairs")
+        for item in _list(value, where)
+    ]
+    if len(set(named)) != len(named):
+        _refuse(f"{where} names a card twice")
+    return frozenset(named)
+
+
+def _refuse(message: str) -> NoReturn:
+    raise ReadsError(f"{FILE}: {message}")
+
+
+def _dated(table: Mapping[str, Any], where: str) -> str:
+    date = _text(table, "date", where)
+    if not real_date(date):
+        _refuse(f"{where}: {date!r} is not a date as YYYY-MM-DD")
+    return date
+
+
 def parse(text: str, found: runfiles.Evaluation) -> Reads:
     try:
         data = tomllib.loads(text)
@@ -159,17 +193,23 @@ def parse(text: str, found: runfiles.Evaluation) -> Reads:
         reader = _one_of(table["reader"], tuple(MODELS), f"{where}: `reader`")
         if reader in models:
             raise ReadsError(f"{FILE}: {where}: {reader} is listed twice")
-        date = _text(table, "date", where)
-        if not real_date(date):
-            raise ReadsError(f"{FILE}: {where}: {date!r} is not a date as YYYY-MM-DD")
-        skipped = set()
-        for item in _list(table["not_read"], f"{where}: `not_read`"):
-            if not isinstance(item, list) or len(item) != 2:
-                raise ReadsError(f"{FILE}: {where}: `not_read` holds [NCT ID, position] pairs")
-            skipped.add(_card(item[0], item[1], known, where))
         models[reader] = ModelRead(
-            reader, date, _text(table, "evidence", where), frozenset(skipped)
+            reader,
+            _dated(table, where),
+            _text(table, "evidence", where),
+            _pairs(table["not_read"], known, f"{where}: `not_read`"),
         )
+    tie_break = None
+    readers = set(models)
+    if top["tie_break"] != {}:  # an empty table: not made yet
+        table = _keys(top["tie_break"], _TIE_BREAK, "tie_break")
+        tie_break = TieBreak(
+            _one_of(table["reader"], tuple(THIRD), "tie_break: `reader`"),
+            _dated(table, "tie_break"),
+            _text(table, "evidence", "tie_break"),
+            _pairs(table["read"], known, "tie_break: `read`"),
+        )
+        readers.add(tie_break.reader)
     findings: dict[Card, Finding] = {}
     for number, table in enumerate(_list(top["finding"], "finding"), 1):
         where = f"finding {number}"
@@ -178,25 +218,34 @@ def parse(text: str, found: runfiles.Evaluation) -> Reads:
         if card in findings:
             raise ReadsError(f"{FILE}: {where}: {card[0]} position {card[1]} is listed twice")
         by = tuple(_list(table["found_by"], f"{where}: `found_by`"))
-        if not by or len(set(by)) != len(by) or not set(by) <= set(models):
+        if not by or len(set(by)) != len(by) or not set(by) <= readers:
             raise ReadsError(f"{FILE}: {where}: `found_by` must name models with a read above")
+        if tie_break and tie_break.reader in by and card not in tie_break.read:
+            raise ReadsError(f"{FILE}: {where}: the tie-break was not asked about this card")
         findings[card] = Finding(
             card,
             _one_of(table["fault"], FAULTS, f"{where}: `fault`"),
             by,
-            _one_of(table["outcome"], OUTCOMES, f"{where}: `outcome`"),
             _text(table, "why", where),
         )
-    return Reads(models, findings)
+    return Reads(models, findings, tie_break)
+
+
+def folder(demo_dir: Path, run_id: str) -> Path:
+    return demo_dir / "review" / run_id
 
 
 def path_of(demo_dir: Path, run_id: str) -> Path:
-    return demo_dir / "review" / run_id / FILE
+    return folder(demo_dir, run_id) / FILE
 
 
 def load(demo_dir: Path, found: runfiles.Evaluation) -> Reads:
     """No file means no model has read anything yet."""
     path = path_of(demo_dir, found.run["run_id"])
+    if path.parent.is_dir():
+        extra = sorted(p.name for p in path.parent.iterdir() if p.name != FILE)
+        if extra:
+            raise ReadsError(f"{path.parent / extra[0]}: not a file of the reads")
     if not path.exists():
         return Reads()
     try:
@@ -204,19 +253,3 @@ def load(demo_dir: Path, found: runfiles.Evaluation) -> Reads:
     except (OSError, UnicodeDecodeError) as error:
         raise ReadsError(f"{path}: cannot be read ({type(error).__name__})") from error
     return parse(text, found)
-
-
-def draw(found: runfiles.Evaluation, reads: Reads) -> tuple[Card, ...]:
-    """His random cards: ``PER_STORY`` a story, from those the two model reads left standing.
-
-    A card already withheld or sent to him is not drawn: the 20 ask what the two reads missed.
-    """
-    left: dict[str, list[Card]] = {}
-    for card in cards(found):
-        if card not in reads.findings:
-            left.setdefault(found.inputs.trials[card[0]].story_id, []).append(card)
-    return tuple(
-        card
-        for story_id in sorted(left)
-        for card in sorted(sorted(left[story_id], key=lambda c: draw_value(SEED, *c))[:PER_STORY])
-    )

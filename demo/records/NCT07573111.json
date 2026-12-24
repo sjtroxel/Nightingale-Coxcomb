@@ -23,20 +23,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 2,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 2.78,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Weight >/= 10 kg",
       "warnings": []
     },
@@ -69,12 +67,10 @@
       "list": "inclusion",
       "not_shown_because": "a read found the label wrong",
       "position": 3,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.79,
       "role": "rule",
       "shown": false,
@@ -104,20 +100,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 4,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.82,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Lanksy/Karnofsky score > 60",
       "warnings": []
     },
@@ -144,20 +138,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 5,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.31,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Participants of childbearing potential must agree to use contraception to prevent pregnancy",
       "warnings": []
     },
@@ -190,12 +182,10 @@
       "list": "exclusion",
       "not_shown_because": "a read found the label wrong",
       "position": 7,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.94,
       "role": "rule",
       "shown": false,
@@ -223,20 +213,19 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 8,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 7.37,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Significant cardiac, pulmonary, renal, hepatic, GI, neurological or immunological disease that could compromise safe participation",
       "warnings": []
     },
@@ -261,20 +250,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 9,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 11.21,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Known allergies, hypersensitivity or intolerance to both amoxicillin and gentamycin",
       "warnings": [
         "Flesch-Kincaid grade 11.2, above 8"
@@ -301,20 +288,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 10,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 9.08,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Implanted medical devices with high potential for bacterial seeding, including pacemakers, artificial cardiac valves, prosthetic joints, orthopedic plates or screws, atrial appendage or inferior vena cava devices for thrombosis prevention",
       "warnings": [
         "Flesch-Kincaid grade 9.1, above 8"
@@ -345,20 +330,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 11,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 8.54,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Planned anti-leukemic therapy within 21 days of planned dosing",
       "warnings": [
         "Flesch-Kincaid grade 8.5, above 8"
@@ -387,20 +370,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 12,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 9.49,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Use of tumor necrosis factor (TNF) a or phosphatidylinositol 3-kinase (PI3K) inhibitors within 60 days of screening",
       "warnings": [
         "Flesch-Kincaid grade 9.5, above 8"
@@ -427,20 +408,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 13,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 15.5,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Any prior investigational Listeria product including QUAIL-100",
       "warnings": [
         "Flesch-Kincaid grade 15.5, above 8"
@@ -467,20 +446,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 14,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 8.35,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Live, attenuated vaccine within 4 weeks of first dose",
       "warnings": [
         "Flesch-Kincaid grade 8.3, above 8"
@@ -506,9 +483,19 @@
         "date": "2026-12-23",
         "explanations": 12,
         "name": "Claude Opus 5.6"
+      },
+      {
+        "date": "2026-12-23",
+        "explanations": 12,
+        "name": "GPT-6.2 Sol"
+      },
+      {
+        "date": "2026-12-23",
+        "explanations": 1,
+        "name": "Gemini 4 Hydrogen"
       }
     ],
-    "person": []
+    "person_read": 0
   },
   "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
   "run_id": "build-1",

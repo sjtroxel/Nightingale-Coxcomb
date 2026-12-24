@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -11,10 +12,10 @@ import pytest
 from nightingale_coxcomb.demo import (
     check,
     cli,
+    figures,
     reads,
     records,
     report,
-    review,
     runfiles,
     splitter_score,
 )
@@ -50,10 +51,6 @@ def evaluation(rig: Rig, run_id: str = "build-1") -> runfiles.Evaluation:
     return runfiles.evaluate(rig.demo_dir, run_id, rig.found)
 
 
-def folder(rig: Rig) -> Path:
-    return review.folder(rig.demo_dir, "build-1")
-
-
 def model_read(reader: str, not_read: str = "[]") -> str:
     return (
         f'[[model_read]]\nreader = "{reader}"\ndate = "2026-12-23"\n'
@@ -61,42 +58,36 @@ def model_read(reader: str, not_read: str = "[]") -> str:
     )
 
 
-def finding(
-    position: int, fault: str = "explanation", outcome: str = "withhold", **changes: Any
-) -> str:
+def tie_break(read: str = "[]", reader: str = "gemini") -> str:
+    return (
+        f'[tie_break]\nreader = "{reader}"\ndate = "2026-12-24"\n'
+        f'evidence = "made up"\nread = {read}\n'
+    )
+
+
+def finding(position: int, fault: str = "explanation", **changes: Any) -> str:
     nct, by = changes.get("nct", NCT), changes.get("by", '["opus"]')
     return (
         f'[[finding]]\nnct_id = "{nct}"\nposition = {position}\nfault = "{fault}"\n'
-        f'found_by = {by}\noutcome = "{outcome}"\nwhy = "Is this {{one}} right?"\n'
+        f'found_by = {by}\nwhy = "Made up."\n'
     )
 
 
 BOTH = model_read("opus") + model_read("sol")
+ALL_READ = BOTH + tie_break()
 
 
-def write_reads(rig: Rig, body: str = BOTH) -> None:
+def write_reads(rig: Rig, body: str = ALL_READ) -> None:
     text = "schema_version = 1\n"
     text += "" if "[[model_read]]" in body else "model_read = []\n"
+    text += "" if "[tie_break]" in body else "tie_break = {}\n"
     text += "" if "[[finding]]" in body else "finding = []\n"
-    folder(rig).mkdir(parents=True, exist_ok=True)
-    (folder(rig) / reads.FILE).write_text(text + body)
+    reads.folder(rig.demo_dir, "build-1").mkdir(parents=True, exist_ok=True)
+    reads.path_of(rig.demo_dir, "build-1").write_text(text + body)
 
 
-def reading(rig: Rig) -> review.Reading:
-    return review.load(rig.demo_dir, evaluation(rig))
-
-
-def filled(text: str, answer: str = "yes", by: str = "sjtroxel", date: str = "2026-12-28") -> str:
-    text = text.replace(review.FINE, review.FINE + answer)
-    return text.replace("Read by: \n", f"Read by: {by}\n").replace("Date: \n", f"Date: {date}\n")
-
-
-def read_all(rig: Rig, body: str = BOTH, answer: str = "yes") -> Path:
-    """Both model reads in and every sheet written and answered; the random sheet's path."""
-    write_reads(rig, body)
-    for path in review.write_sheets(rig.demo_dir, evaluation(rig)):
-        path.write_text(filled(path.read_text(), answer))
-    return folder(rig) / review.RANDOM
+def reading(rig: Rig) -> reads.Reads:
+    return reads.load(rig.demo_dir, evaluation(rig))
 
 
 def built_records(rig: Rig) -> dict[str, Any]:
@@ -112,22 +103,36 @@ def lines_of(rig: Rig, nct: str = NCT) -> dict[int, dict[str, Any]]:
 
 
 def test_no_file_means_nothing_has_been_read(built: Rig) -> None:
-    found = reading(built)
-    assert found.models == reads.Reads() and not found.finished and not found.signed
+    assert reading(built) == reads.Reads() and not reading(built).finished
 
 
 def test_a_model_read_and_its_findings_are_read_back(built: Rig) -> None:
     write_reads(built, model_read("opus", f'[["{NCT}", 4]]') + finding(3))
-    models = reading(built).models
-    assert not models.both
-    assert models.read_by((NCT, 3)) == ("Claude Opus 5.6",) and models.read_by((NCT, 4)) == ()
-    assert models.with_outcome(reads.WITHHOLD) == ((NCT, 3),)
+    found = reading(built)
+    assert found.read_by((NCT, 3)) == ("Claude Opus 5.6",) and found.read_by((NCT, 4)) == ()
+    assert set(found.findings) == {(NCT, 3)} and not found.finished
+
+
+def test_the_reads_are_finished_only_with_all_three(built: Rig) -> None:
+    write_reads(built, BOTH)
+    assert not reading(built).finished
+    write_reads(built, model_read("opus") + tie_break())
+    assert not reading(built).finished
+    write_reads(built)
+    assert reading(built).finished
+
+
+def test_the_third_model_is_named_only_on_the_cards_it_was_asked_about(built: Rig) -> None:
+    write_reads(built, BOTH + tie_break(f'[["{NCT}", 4]]') + finding(4, by='["sol", "gemini"]'))
+    assert reading(built).read_by((NCT, 4)) == tuple(reads.NAMES.values())
+    assert reading(built).read_by((NCT, 3)) == tuple(reads.MODELS.values())
 
 
 @pytest.mark.parametrize(
     ("body", "words"),
     [
-        (model_read("sjtroxel"), "must be one of"),  # a person's read has no place here
+        (model_read("sjtroxel"), "must be one of"),  # only the listed models
+        (model_read("gemini"), "must be one of"),  # it did not read every card
         (model_read("opus") * 2, "listed twice"),
         (model_read("opus").replace("12-23", "13-40"), "not a date"),
         (model_read("opus").replace('"made up"', '" "'), "must be text"),
@@ -137,9 +142,14 @@ def test_a_model_read_and_its_findings_are_read_back(built: Rig) -> None:
         (model_read("opus") + finding(3) * 2, "listed twice"),
         (model_read("opus") + finding(7), "no explanation to read"),
         (model_read("opus") + finding(3, fault="tone"), "must be one of"),
-        (model_read("opus") + finding(3, outcome="rewrite"), "must be one of"),
         (model_read("opus") + finding(3, by='["sol"]'), "found_by"),  # sol has not read
+        (model_read("opus") + finding(3, by='["gemini"]'), "found_by"),
         (model_read("opus") + finding(3, by="[]"), "found_by"),
+        (BOTH + tie_break(reader="sol"), "must be one of"),
+        (BOTH + tie_break(f'[["{NCT}", 4], ["{NCT}", 4]]'), "twice"),
+        (BOTH + tie_break(f'[["{NCT}", 7]]'), "no explanation to read"),
+        (BOTH + tie_break().replace("12-24", "12-99"), "not a date"),
+        (BOTH + tie_break() + finding(3, by='["gemini"]'), "not asked about"),
         ("]", "not valid TOML"),
     ],
 )
@@ -149,146 +159,23 @@ def test_a_wrong_reads_file_is_refused(built: Rig, body: str, words: str) -> Non
         reading(built)
 
 
-def test_the_draw_is_five_a_story_and_skips_what_the_models_took_out(built: Rig) -> None:
-    found = evaluation(built)
-    assert len(reads.cards(found)) == 12
-    first = reads.draw(found, reads.Reads())
-    assert len(first) == 5 and first == reads.draw(found, reads.Reads())
-    nct, position = first[0]
-    write_reads(built, BOTH + finding(position, nct=nct))
-    second = reads.draw(found, reading(built).models)
-    assert len(second) == 5 and first[0] not in second and set(first[1:]) < set(second)
-
-
-# --- the sheets ------------------------------------------------------------------------------
-
-
-def test_no_sheet_until_both_models_have_read(built: Rig) -> None:
-    write_reads(built, model_read("opus"))
-    with pytest.raises(review.SheetError, match="both model reads"):
-        review.write_sheets(built.demo_dir, evaluation(built))
-
-
-def test_the_random_sheet_holds_the_drawn_cards_under_one_copy_of_the_story(built: Rig) -> None:
-    write_reads(built)
-    assert review.write_sheets(built.demo_dir, evaluation(built)) == [folder(built) / review.RANDOM]
-    text = (folder(built) / review.RANDOM).read_text()
-    drawn = reads.draw(evaluation(built), reading(built).models)
-    heads = [x for x in text.splitlines() if x.startswith("### ")]
-    assert heads == [f"### {n} position {p}" for n, p in drawn]
-    assert text.count("0. Sam is nine.") == 1 and text.count(review.FINE) == 5
-    assert text.endswith("Read by: \nDate: \n") and "UNCHECKED-REASON" not in text
-
-
-def test_disputed_cards_get_their_own_sheet_and_say_why(built: Rig) -> None:
-    write_reads(built, BOTH + finding(3, outcome="person"))
-    review.write_sheets(built.demo_dir, evaluation(built))
-    disputed = folder(built) / review.DISPUTED
-    text = disputed.read_text()
-    assert f"### {NCT} position 3" in text and "Is this {one} right?" in text
-    assert f"### {NCT} position 3" not in (folder(built) / review.RANDOM).read_text()
-    write_reads(built)  # settled another way: the blank sheet goes, a filled one would not
-    review.write_sheets(built.demo_dir, evaluation(built))
-    assert not disputed.exists()
-    disputed.write_text(filled(text))
-    with pytest.raises(review.SheetError, match="sends no card"):
-        reading(built)
-    with pytest.raises(review.SheetError, match="not replaced"):
-        review.write_sheets(built.demo_dir, evaluation(built))
-
-
-def test_a_card_removed_or_edited_is_refused_by_name(built: Rig) -> None:
-    path = read_all(built)
-    original = path.read_text()
-    nct, position = reads.draw(evaluation(built), reading(built).models)[1]
-    start = original.index(f"### {nct} position {position}\n")
-    end = original.index("### NCT", start + 1)
-    for text in (
-        original[:start] + original[end:],
-        original[:start] + original[start:].replace("What it means:", "It means:", 1),
-    ):
-        path.write_text(text)
-        with pytest.raises(review.SheetError, match=f"{nct} position {position}"):
-            reading(built)
-    path.write_text(original + "extra\n")
-    with pytest.raises(review.SheetError, match="missing or was changed"):
-        reading(built)
-
-
-@pytest.mark.parametrize(
-    ("answer", "fine"),
-    [
-        ("yes", True),
-        ("Yes.", True),
-        ("fine", True),
-        ("no", False),
-        ("not sure", False),
-        ("not fine", False),
-        ("yes?", False),
-    ],
-)
-def test_only_a_yes_is_a_yes(built: Rig, answer: str, fine: bool) -> None:
-    read_all(built, answer=answer)
-    state = reading(built).random
-    assert state is not None and set(state.answers.values()) == {fine}
-
-
-def test_signed_needs_a_name_a_real_date_and_every_answer(built: Rig) -> None:
-    path = read_all(built)
-    good = path.read_text()
-    for text in (
-        good.replace("Read by: sjtroxel", "Read by: "),
-        good.replace("Date: 2026-12-28", "Date: "),
-        good.replace(review.FINE + "yes", review.FINE, 1),
-    ):
-        path.write_text(text)
-        assert not reading(built).signed and not reading(built).finished
-        assert not any(x["shown"] or x["read_by"]["person"] for x in lines_of(built).values())
-    for date in ("12/28", "2026-13-40", "today"):
-        path.write_text(good.replace("2026-12-28", date))
-        with pytest.raises(review.SheetError, match="Date"):
-            reading(built)
-
-
-@pytest.mark.parametrize("name", ["Claude Opus 5.6", "GPT-6.2 Sol", "an AI", "the model"])
-def test_a_model_cannot_sign_as_a_person(built: Rig, name: str) -> None:
-    path = read_all(built)
-    path.write_text(path.read_text().replace("Read by: sjtroxel", f"Read by: {name}"))
-    with pytest.raises(review.SheetError, match="not a person"):
-        reading(built)
-
-
-def test_what_an_editor_does_to_line_ends_is_not_an_edit(built: Rig) -> None:
-    path = read_all(built)
-    text = path.read_text()
-    trimmed = "\n".join(line.rstrip() for line in text.split("\n"))
-    for saved in (text.rstrip("\n"), text + "\n", trimmed, text.replace("\n", "\r\n")):
-        path.write_bytes(saved.encode())
-        assert reading(built).finished
-
-
-def test_a_filled_sheet_is_not_overwritten_and_a_later_finding_cannot_change_its_cards(
-    built: Rig,
-) -> None:
-    path = read_all(built)
-    before = path.read_text()
-    nct, position = reads.draw(evaluation(built), reading(built).models)[0]
-    write_reads(built, BOTH + finding(position, nct=nct))
-    with pytest.raises(review.SheetError, match="missing or was changed"):
-        reading(built)
-    with pytest.raises(review.SheetError, match="not replaced"):
-        review.write_sheets(built.demo_dir, evaluation(built))
-    assert path.read_text() == before
-
-
 def test_a_stray_file_beside_the_reads_is_refused(built: Rig) -> None:
     write_reads(built)
-    (folder(built) / "notes.md").write_text("x")
-    with pytest.raises(review.SheetError, match="not a file of the reads"):
+    (reads.folder(built.demo_dir, "build-1") / "notes.md").write_text("x")
+    with pytest.raises(reads.ReadsError, match="not a file of the reads"):
         reading(built)
 
 
 # --- the records ------------------------------------------------------------------------------
+
+
+def test_a_later_release_still_reads_a_run_and_builds_the_same_records(
+    built: Rig, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    write_reads(built)
+    before = built_records(built)
+    monkeypatch.setattr(runfiles, "PACKAGE_VERSION", "99.0.0")
+    assert built_records(built) == before
 
 
 def test_every_rule_and_lead_in_is_in_its_record_once(built: Rig) -> None:
@@ -298,35 +185,31 @@ def test_every_rule_and_lead_in_is_in_its_record_once(built: Rig) -> None:
 
 
 def test_nothing_is_shown_until_every_read_is_finished(built: Rig) -> None:
-    def reasons() -> set[str]:
+    waiting = {records.BY_UNREAD, records.BY_ROLE}
+    for body in (None, model_read("opus"), BOTH):
+        if body is not None:
+            write_reads(built, body)
         found = lines_of(built).values()
         assert not any(x["shown"] or x["label_shown"] for x in found)
-        return {x["not_shown_because"] for x in found}
-
-    waiting = {records.BY_UNREAD, records.BY_ROLE}
-    assert reasons() == waiting
-    write_reads(built, model_read("opus"))
-    assert reasons() == waiting
+        assert {x["not_shown_because"] for x in found} == waiting
+    write_reads(built, BOTH + finding(4))  # the label of a withheld explanation waits too
+    assert not lines_of(built)[4]["label_shown"]
     write_reads(built)
-    review.write_sheets(built.demo_dir, evaluation(built))
-    assert reasons() == waiting
-    read_all(built, BOTH + finding(3, outcome="person", nct=OTHER))
     after = lines_of(built)
     assert after[6]["not_shown_because"] == records.BY_ROLE
     assert all(x["shown"] and x["label_shown"] for p, x in after.items() if p != 6)
-    (folder(built) / review.DISPUTED).unlink()  # one card still waits for a person
-    assert reasons() == waiting
 
 
 def test_a_card_a_model_did_not_read_is_not_shown(built: Rig) -> None:
-    read_all(built, model_read("opus") + model_read("sol", f'[["{NCT}", 4]]'))
+    skipped = f'[["{NCT}", 4]]'
+    write_reads(built, model_read("opus") + model_read("sol", skipped) + tie_break(skipped))
     after = lines_of(built)
     assert after[4]["not_shown_because"] == records.BY_UNREAD and after[3]["shown"]
-    assert after[4]["read_by"]["models"] == ["Claude Opus 5.6"]
+    assert after[4]["read_by"] == ["Claude Opus 5.6", "Gemini 4 Hydrogen"]  # two, not the right two
 
 
 def test_a_wrong_label_takes_both_away_and_a_wrong_explanation_only_itself(built: Rig) -> None:
-    read_all(built, BOTH + finding(3, fault="label") + finding(4))
+    write_reads(built, ALL_READ + finding(3, fault="label") + finding(4))
     after = lines_of(built)
     assert after[3]["not_shown_because"] == records.BY_LABEL
     assert not after[3]["shown"] and not after[3]["label_shown"]
@@ -334,47 +217,19 @@ def test_a_wrong_label_takes_both_away_and_a_wrong_explanation_only_itself(built
     assert not after[4]["shown"] and after[4]["label_shown"]
 
 
-def test_the_label_of_a_withheld_explanation_waits_for_the_reads_too(built: Rig) -> None:
-    path = read_all(built, BOTH + finding(4))
-    good = path.read_text()
-    path.write_text(good.replace("Date: 2026-12-28", "Date: "))
-    assert not lines_of(built)[4]["label_shown"]  # not finished
-    path.write_text(good.replace(review.FINE + "yes", review.FINE + "no"))
-    assert not lines_of(built)[4]["label_shown"]  # held
-    path.write_text(good)
-    assert lines_of(built)[4]["label_shown"]
-
-
-def test_his_no_hides_the_card_and_a_second_no_hides_everything(built: Rig) -> None:
-    path = read_all(built)
-    first, second = reads.draw(evaluation(built), reading(built).models)[:2]
-    parts = path.read_text().split(review.FINE + "yes")
-    one = parts[0] + review.FINE + "no" + (review.FINE + "yes").join(parts[1:])
-    path.write_text(one)
-    card = lines_of(built, first[0])[first[1]]
-    assert card["not_shown_because"] == records.BY_PERSON and not card["label_shown"]
-    assert lines_of(built, second[0])[second[1]]["shown"] and not reading(built).held
-    path.write_text(one.replace(review.FINE + "yes", review.FINE + "not sure", 1))
-    assert reading(built).held
-    everything = [x for r in built_records(built).values() for x in r["lines"]]
-    assert not any(x["shown"] or x["label_shown"] for x in everything)
-    assert records.BY_HOLD in {x["not_shown_because"] for x in everything}
-
-
-def test_a_record_never_counts_a_models_read_as_a_persons(built: Rig) -> None:
-    read_all(built)
-    drawn = set(reads.draw(evaluation(built), reading(built).models))
-    names = list(reads.MODELS.values())
-    people = 0
-    for nct, record in built_records(built).items():
-        assert [x["name"] for x in record["reads"]["models"]] == names
-        assert all(x["explanations"] == 6 for x in record["reads"]["models"])
-        people += sum(x["explanations"] for x in record["reads"]["person"])
-        assert {x["by"] for x in record["reads"]["person"]} <= {"sjtroxel"}
-        for x in record["lines"]:
-            assert x["read_by"]["person"] == ((nct, x["position"]) in drawn)
-            assert x["read_by"]["models"] == ([] if x["position"] == 6 else names)
-    assert people == len(drawn) == 5
+def test_a_record_names_each_model_with_its_count_and_says_no_person_read(built: Rig) -> None:
+    write_reads(built, BOTH + tie_break(f'[["{NCT}", 4]]'))
+    every = built_records(built)
+    for nct, third in ((NCT, 1), (OTHER, 0)):
+        read = every[nct]["reads"]
+        assert read["person_read"] == 0 and read["explanations"] == 6
+        assert [(x["name"], x["explanations"]) for x in read["models"]] == [
+            ("Claude Opus 5.6", 6),
+            ("GPT-6.2 Sol", 6),
+            ("Gemini 4 Hydrogen", third),
+        ]
+        assert [x["date"] for x in read["models"]] == ["2026-12-23", "2026-12-23", "2026-12-24"]
+    assert lines_of(built)[6]["read_by"] == []
 
 
 def test_the_models_option_flag_is_not_in_a_record(built: Rig) -> None:
@@ -393,13 +248,64 @@ def test_no_label_but_not_said_stands_without_a_cited_sentence(built: Rig) -> No
 def test_the_records_command_writes_them_and_counts_them(
     built: Rig, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    read_all(built, BOTH + finding(3))
+    write_reads(built, ALL_READ + finding(3))
     assert cli.main(["records"], demo_dir=built.demo_dir, runner=built.runner) == 0
     assert sorted(p.name for p in records.folder(built.demo_dir).iterdir()) == [
         f"{n}.json" for n in SHOWN_TRIALS
     ]
     out = capsys.readouterr().out
     assert "    11  shown" in out and f"     1  {records.BY_READER}" in out
+
+
+# --- the published figures ---------------------------------------------------------------------
+
+
+def figures_of(rig: Rig) -> dict[str, Any]:
+    found, known = evaluation(rig), reading(rig)
+    return figures.figures(found, known, records.build_records(found, known))
+
+
+def test_the_figures_count_what_the_records_show(built: Rig) -> None:
+    write_reads(built, BOTH + tie_break(f'[["{NCT}", 4]]') + finding(3, fault="label") + finding(4))
+    data = figures_of(built)
+    lines = [x for r in built_records(built).values() for x in r["lines"]]
+    assert data["lines"]["all"] == len(lines) == 14
+    assert data["explanations"]["shown"] == {"count": 10, "of": 12, "share": 0.833333}
+    assert data["reads"] == {
+        "models": {"Claude Opus 5.6": 12, "GPT-6.2 Sol": 12, "Gemini 4 Hydrogen": 1},
+        "explanations_shown_that_a_person_read": 0,
+        "withheld": {records.BY_LABEL: 1, records.BY_READER: 1},
+    }
+    labels = Counter(x["judgment"]["label"] for x in lines if x["label_shown"])
+    counted: Counter[str] = Counter()
+    for story in data["stories"].values():
+        counted.update(story["labels_shown"])
+    assert +counted == labels and labels.total() == 11  # a wrong explanation leaves its label
+    assert data["reading_level"]["flesch_kincaid_by_explanation"]["count"] == 10
+
+
+def test_a_line_that_never_came_back_is_not_a_quote_that_failed(tmp_path: Path) -> None:
+    rig = a_rig(tmp_path)
+    first = f"j-{DEV_TRIALS[0]}-inc-1"
+    for _ in range(4):
+        rig.submit("dev-1")
+        rig.collect("dev-1", honest_answers(rig.found, {first: errored(first, "overloaded_error")}))
+    if not evaluation(rig, "dev-1").complete:
+        rig.round("dev-1", "explanation")
+    found = evaluation(rig, "dev-1")
+    data = figures.figures(found, reads.Reads(), records.build_records(found, reads.Reads()))
+    judged = data["judgments"]
+    assert judged["passed_every_check"]["count"] < judged["passed_every_check"]["of"]
+    assert judged["quote_matches"]["share"] == 1.0
+    assert judged["quote_matches"]["of"] == judged["passed_every_check"]["count"]
+    assert data["explanations"]["shown"]["count"] == 0
+
+
+def test_the_tables_say_no_person_read_and_never_call_a_figure_an_accuracy(built: Rig) -> None:
+    write_reads(built)
+    text = figures.tables(figures_of(built))
+    assert "| **Explanations shown that a person read** | **0 of 12** |" in text
+    assert "None of\nthese is an accuracy" in text and text.endswith("|\n")
 
 
 # --- failures, the report and the commands ------------------------------------------------------
@@ -424,9 +330,9 @@ def test_a_failed_line_and_a_failed_explanation_are_recorded_not_shown(tmp_path:
     assert by_position[3]["not_shown_because"] == records.BY_EXPLANATION
     cards = reads.cards(evaluation(rig))
     assert (NCT, 8) not in cards and (NCT, 3) not in cards and (NCT, 4) in cards
-    read_all(rig)
+    write_reads(rig)
     after = lines_of(rig)
-    assert after[3]["read_by"] == {"models": [], "person": False} and not after[3]["label_shown"]
+    assert after[3]["read_by"] == [] and not after[3]["label_shown"] and after[4]["shown"]
 
 
 def test_a_run_with_requests_given_up_on_is_complete_and_records_the_no_reply(
@@ -469,14 +375,12 @@ def test_the_report_lists_explanations_with_grades(tmp_path: Path) -> None:
     assert "## Explanations (prompt v1)" in text and "(grade " in text
 
 
-def test_a_build_gets_no_report_and_an_incomplete_run_no_sheets(tmp_path: Path) -> None:
+def test_a_build_gets_no_report_and_an_incomplete_run_no_records(tmp_path: Path) -> None:
     rig = a_rig(tmp_path)
     rig.submit("dev-1", limit=1)
     rig.collect("dev-1")
-    with pytest.raises(review.SheetError, match="final outcome"):
-        review.write_sheets(rig.demo_dir, evaluation(rig, "dev-1"))
     with pytest.raises(records.RecordError, match="final outcome"):
-        records.build_records(evaluation(rig, "dev-1"), review.Reading())
+        records.build_records(evaluation(rig, "dev-1"), reads.Reads())
 
 
 def test_a_refusal_is_one_line_on_stderr_and_exit_1(
@@ -504,24 +408,26 @@ def test_demo_check_rebuilds_the_records_and_fails_on_any_difference(
         return check._records(built.demo_dir, splitter_file)
 
     assert [x.text for x in records_lines()][1] == "records: not written yet"
-    path = read_all(built)
-    good = path.read_text()
-    path.write_text(good.replace("What it means:", "It means:", 1))
-    assert [x.ok for x in records_lines()] == [False]  # a sheet is checked before any record exists
-    path.write_text(good.replace(review.FINE + "yes", review.FINE, 1))
+    write_reads(built, BOTH)
     assert cli.main(["records"], demo_dir=built.demo_dir, runner=built.runner) == 0
     assert all(x.ok for x in records_lines())
-    assert (
-        "by Claude Opus 5.6, GPT-6.2 Sol; sheets signed by a person: 0" in records_lines()[0].text
+    assert records_lines()[0].text == (
+        "reads: not finished; by Claude Opus 5.6, GPT-6.2 Sol; by no person"
     )
     record = records.folder(built.demo_dir) / f"{NCT}.json"
     body = record.read_bytes()
     record.write_bytes(body.replace(b'"shown": false', b'"shown": true', 1))
     assert not all(x.ok for x in records_lines())
     record.write_bytes(body)
-    path.write_text(good)  # signed after the records were built
+    counted = built.demo_dir / figures.FILE
+    kept = counted.read_bytes()
+    counted.write_bytes(kept.replace(b'"count": 0', b'"count": 9', 1))
+    assert [x.ok for x in records_lines()].count(False) == 1
+    counted.write_bytes(kept)
+    write_reads(built)  # the third read came in after the records were built
+    assert "finished; by Claude Opus 5.6, GPT-6.2 Sol, Gemini 4 Hydrogen" in records_lines()[0].text
     assert not all(x.ok for x in records_lines())
-    path.write_text("not a sheet")
+    reads.path_of(built.demo_dir, "build-1").write_text("]")
     assert [x.ok for x in records_lines()] == [False]
 
 
@@ -563,9 +469,7 @@ def test_every_rule_and_lead_in_of_every_shown_split_file_is_in_its_record_once(
     _build_toml(rig, "build-1", "reh")
     rig.round("build-1", kind="build")
     rig.round("build-1", "explanation")
-    read_all(rig)
-    state = reading(rig).random
-    assert state is not None and len(state.answers) == 20  # five from each of the four stories
+    write_reads(rig)
     built_all = built_records(rig)
     shown = sorted(n for n, t in found.trials.items() if t.use == "shown")
     assert sorted(built_all) == shown and len(shown) == 32

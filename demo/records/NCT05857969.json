@@ -23,20 +23,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 2,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.14,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patients aged 21 years or younger at the time of enrollment on this study of any gender, race or ethnicity.",
       "warnings": []
     },
@@ -64,20 +62,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 3,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 5.21,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Subjects with suspected or confirmed diagnosis of recurrent or refractory cancer Subjects who are scheduled for or have recently had biopsy or tumor excised (solid tumors) or bone marrow aspirate (blood cancers) Subjects willing to have a blood draw or buccal swab done for the purposes of genetic testing Subjects or their parents or legal guardians willing to sign informed consent Subjects aged 7 to 17 willing to sign assent",
       "warnings": []
     },
@@ -104,20 +100,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 5,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.13,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Subjects who do not have malignant tissue available and accessible The amount of excised malignant tissue is not sufficient for the ex vivo drug testing and/or genetic profiling.",
       "warnings": []
     },
@@ -146,20 +140,19 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 6,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 6.4,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Patients with newly diagnosed tumors and tumors that have high (>90%) cure rate with safe standard therapy.",
       "warnings": []
     }
@@ -183,9 +176,19 @@
         "date": "2026-12-23",
         "explanations": 4,
         "name": "Claude Opus 5.6"
+      },
+      {
+        "date": "2026-12-23",
+        "explanations": 4,
+        "name": "GPT-6.2 Sol"
+      },
+      {
+        "date": "2026-12-23",
+        "explanations": 1,
+        "name": "Gemini 4 Hydrogen"
       }
     ],
-    "person": []
+    "person_read": 0
   },
   "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
   "run_id": "build-1",

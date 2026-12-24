@@ -1,5 +1,9 @@
 # Phase 6 — The Site (v0.6)
 
+> **From Phase 5, 2026-12-23 (his):** the rules labeled "Doesn't seem to apply to this story" sit in a **closed section** on the trial page,
+> each still there in the trial's own words for a reader who opens it; and the page says that **no person and no doctor checked the
+> explanations**, three AI models did. The rest of a trial's cards stay in the trial's own order (decision 2).
+>
 > **Scope doc.** Written 2026-12-06, before any Phase 6 code, from `planning/06` (all of it: this phase is its main
 > subject), `planning/02` §2.6, §2.7, §3 and §4, `planning/04` §3.1-§3.9, §5.1-§5.3, `planning/05` §5 (Phase 6's row)
 > and §5.1, `planning/07` §6.3, §12 and §13, `planning/00` §6-§8, `planning/09` §4, §6.3 and §10 (Phase 6's row), the

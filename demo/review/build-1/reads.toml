@@ -1,6 +1,6 @@
 # Which model read which explanations of build-1, and what its read took off the site (Part B doc 11.1).
-# Written by Claude. A person's read is never here: it is a filled-in sheet beside this file.
-# The findings below are Opus's. Each is settled once the outside model has read too.
+# Written by Claude. No person read the explanations. Every entry takes a card off the
+# site. The findings not taken, each with its reason, are in docs/phases/evidence/phase-5/build-review/resolutions.tsv.
 
 schema_version = 1
 
@@ -10,100 +10,592 @@ date = "2026-12-23"
 evidence = "docs/phases/phase-5-demo-part-b-IMPLEMENTATION.md, section 18c"
 not_read = []
 
+[[model_read]]
+reader = "sol"
+date = "2026-12-23"
+evidence = "docs/phases/evidence/phase-5/build-review/sol"
+not_read = []
+
+[tie_break]
+reader = "gemini"
+date = "2026-12-23"
+evidence = "docs/phases/evidence/phase-5/tiebreak/gemini"
+read = [
+    ["NCT00588068", 2],
+    ["NCT01356290", 4],
+    ["NCT01356290", 14],
+    ["NCT01853631", 6],
+    ["NCT01853631", 16],
+    ["NCT01853631", 23],
+    ["NCT03125642", 21],
+    ["NCT03125642", 22],
+    ["NCT03125642", 23],
+    ["NCT03125642", 26],
+    ["NCT03125642", 31],
+    ["NCT03125642", 32],
+    ["NCT03125642", 45],
+    ["NCT03125642", 49],
+    ["NCT03125642", 55],
+    ["NCT03442465", 2],
+    ["NCT03442465", 3],
+    ["NCT04696029", 15],
+    ["NCT04696029", 17],
+    ["NCT04696029", 19],
+    ["NCT04696029", 20],
+    ["NCT04696029", 24],
+    ["NCT04696029", 26],
+    ["NCT04696029", 28],
+    ["NCT04897321", 5],
+    ["NCT04897321", 13],
+    ["NCT04897321", 23],
+    ["NCT04897321", 34],
+    ["NCT04897321", 38],
+    ["NCT04897321", 42],
+    ["NCT04897321", 46],
+    ["NCT04978727", 15],
+    ["NCT04978727", 19],
+    ["NCT04978727", 35],
+    ["NCT04978727", 42],
+    ["NCT04978727", 45],
+    ["NCT04978727", 48],
+    ["NCT04978727", 49],
+    ["NCT04978727", 52],
+    ["NCT04978727", 57],
+    ["NCT04978727", 61],
+    ["NCT04978727", 74],
+    ["NCT04978727", 86],
+    ["NCT04978727", 100],
+    ["NCT04978727", 115],
+    ["NCT04978727", 116],
+    ["NCT05096481", 5],
+    ["NCT05096481", 6],
+    ["NCT05096481", 24],
+    ["NCT05096481", 26],
+    ["NCT05096481", 27],
+    ["NCT05096481", 28],
+    ["NCT05096481", 39],
+    ["NCT05096481", 43],
+    ["NCT05096481", 51],
+    ["NCT05096481", 52],
+    ["NCT05096481", 53],
+    ["NCT05096481", 60],
+    ["NCT05096481", 80],
+    ["NCT05096481", 82],
+    ["NCT05096481", 86],
+    ["NCT05096481", 87],
+    ["NCT05096481", 89],
+    ["NCT05857969", 6],
+    ["NCT06000787", 3],
+    ["NCT06000787", 4],
+    ["NCT06000787", 6],
+    ["NCT06013423", 4],
+    ["NCT06013423", 7],
+    ["NCT06013423", 8],
+    ["NCT06013423", 9],
+    ["NCT06013423", 10],
+    ["NCT06013423", 11],
+    ["NCT06013423", 15],
+    ["NCT06013423", 16],
+    ["NCT06013423", 19],
+    ["NCT06013423", 29],
+    ["NCT06013423", 47],
+    ["NCT06057948", 2],
+    ["NCT06057948", 4],
+    ["NCT06057948", 8],
+    ["NCT06057948", 12],
+    ["NCT06172296", 2],
+    ["NCT06172296", 4],
+    ["NCT06172296", 6],
+    ["NCT06172296", 9],
+    ["NCT06172296", 42],
+    ["NCT06235125", 10],
+    ["NCT06235125", 17],
+    ["NCT06235125", 19],
+    ["NCT06323044", 3],
+    ["NCT06323044", 4],
+    ["NCT06323044", 6],
+    ["NCT06323044", 9],
+    ["NCT06395103", 14],
+    ["NCT06395103", 15],
+    ["NCT06395103", 16],
+    ["NCT06465199", 4],
+    ["NCT06465199", 5],
+    ["NCT06465199", 7],
+    ["NCT06465199", 17],
+    ["NCT06465199", 19],
+    ["NCT06465199", 21],
+    ["NCT06465199", 23],
+    ["NCT06465199", 25],
+    ["NCT06465199", 28],
+    ["NCT06465199", 30],
+    ["NCT06465199", 32],
+    ["NCT06465199", 53],
+    ["NCT06465199", 58],
+    ["NCT06465199", 63],
+    ["NCT06465199", 64],
+    ["NCT06514898", 2],
+    ["NCT06514898", 10],
+    ["NCT06514898", 11],
+    ["NCT06514898", 16],
+    ["NCT06514898", 24],
+    ["NCT06528496", 8],
+    ["NCT06529575", 3],
+    ["NCT06529575", 6],
+    ["NCT06796543", 2],
+    ["NCT06796543", 4],
+    ["NCT06796543", 8],
+    ["NCT06796543", 10],
+    ["NCT06796543", 12],
+    ["NCT06796543", 14],
+    ["NCT06796543", 15],
+    ["NCT07085325", 4],
+    ["NCT07085325", 6],
+    ["NCT07085325", 10],
+    ["NCT07085325", 11],
+    ["NCT07172958", 4],
+    ["NCT07172958", 20],
+    ["NCT07172958", 26],
+    ["NCT07172958", 29],
+    ["NCT07172958", 30],
+    ["NCT07172958", 32],
+    ["NCT07172958", 33],
+    ["NCT07172958", 35],
+    ["NCT07172958", 43],
+    ["NCT07172958", 48],
+    ["NCT07172958", 49],
+    ["NCT07172958", 56],
+    ["NCT07172958", 60],
+    ["NCT07172958", 70],
+    ["NCT07172958", 75],
+    ["NCT07188532", 14],
+    ["NCT07357519", 5],
+    ["NCT07357519", 10],
+    ["NCT07357519", 11],
+    ["NCT07357519", 14],
+    ["NCT07357519", 19],
+    ["NCT07357519", 23],
+    ["NCT07390539", 17],
+    ["NCT07390539", 22],
+    ["NCT07390539", 26],
+    ["NCT07390539", 31],
+    ["NCT07390539", 34],
+    ["NCT07390539", 41],
+    ["NCT07390539", 45],
+    ["NCT07390539", 50],
+    ["NCT07390539", 63],
+    ["NCT07390539", 66],
+    ["NCT07390539", 75],
+    ["NCT07390539", 77],
+    ["NCT07390539", 82],
+    ["NCT07390539", 86],
+    ["NCT07477457", 3],
+    ["NCT07477457", 4],
+    ["NCT07477457", 8],
+    ["NCT07477457", 9],
+    ["NCT07477457", 24],
+    ["NCT07477457", 25],
+    ["NCT07477457", 27],
+    ["NCT07477457", 28],
+    ["NCT07477457", 33],
+    ["NCT07477457", 34],
+    ["NCT07477457", 36],
+    ["NCT07573111", 8],
+    ["NCT07698899", 3],
+    ["NCT07698899", 5],
+    ["NCT07698899", 13],
+    ["NCT07698899", 26],
+    ["NCT07698899", 27],
+    ["NCT07698899", 28],
+    ["NCT07698899", 29],
+    ["NCT07698899", 30],
+    ["NCT07698899", 32],
+    ["NCT07698899", 33],
+    ["NCT07698899", 44],
+    ["NCT07932808", 5],
+    ["NCT07932808", 9],
+    ["NCT07932808", 22],
+    ["NCT07932808", 25],
+    ["NCT07932808", 28],
+    ["NCT07932808", 29],
+    ["NCT07932808", 30],
+]
+
+[[finding]]
+nct_id = "NCT01356290"
+position = 2
+fault = "explanation"
+found_by = ["opus", "sol"]
+why = "Does not say that this part of the trial is marked completed."
+
+[[finding]]
+nct_id = "NCT01853631"
+position = 6
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "Nora is four and the story does not say whether the first three adult places have been filled, so \"Doesn't seem to stand in the way\" misleads the parent."
+
+[[finding]]
+nct_id = "NCT01853631"
+position = 16
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "The rule also requires the first three patients treated to be adults, and since the story does not say whether those places are filled, \"Doesn't seem to stand in the way\" misleads the parent."
+
+[[finding]]
+nct_id = "NCT03125642"
+position = 5
+fault = "explanation"
+found_by = ["sol"]
+why = "Says as a fact that Nora has not had cell therapy. The story does not say."
+
+[[finding]]
+nct_id = "NCT03125642"
+position = 22
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "Labeling a stage I/II Hodgkin lymphoma requirement as an option that \"May stand in the way\" and asking if Nora had another cancer misleads a parent whose child has confirmed B-cell ALL."
+
+[[finding]]
+nct_id = "NCT03125642"
+position = 26
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "Because this inclusion option is under Hodgkin lymphoma and Nora has confirmed B-cell ALL, it does not apply rather than standing in her way."
+
+[[finding]]
+nct_id = "NCT03125642"
+position = 46
+fault = "label"
+found_by = ["sol"]
+why = "The rule is about lymphoma in the brain or spinal cord. Nora has leukemia, so her spinal fluid result does not settle it."
+
+[[finding]]
+nct_id = "NCT03125642"
+position = 55
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "Nora's team is still watching how her counts respond to induction, so whether her leukemia is chemotherapy-resistant is unknown rather than \"Doesn't seem to stand in the way.\""
+
+[[finding]]
+nct_id = "NCT04696029"
+position = 19
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "The story never mentions a post-surgery brain MRI, so telling a parent this disease-status rule doesn't stand in the way can mislead them."
+
+[[finding]]
+nct_id = "NCT04696029"
+position = 24
+fault = "explanation"
+found_by = ["sol"]
+why = "Can be read as no transfusion of any kind; the rule seems to mean platelets. The project's author, shown this one card, read it the same way."
+
+[[finding]]
+nct_id = "NCT04978727"
+position = 3
+fault = "label"
+found_by = ["opus"]
+why = "The list is for tumors that grew or came back. Sam's is new, so matching the name alone is false comfort."
+
+[[finding]]
+nct_id = "NCT04978727"
+position = 24
+fault = "label"
+found_by = ["sol"]
+why = "The list is for tumors that grew or came back. Sam's is new, so matching the name alone is false comfort."
+
+[[finding]]
+nct_id = "NCT04978727"
+position = 45
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "Sam has ongoing side effects after surgery, so leaving out that effects up to grade 2 and meeting numerical criteria can still count as recovered could make a parent falsely think his symptoms disqualify him."
+
 [[finding]]
 nct_id = "NCT04978727"
 position = 59
 fault = "explanation"
-found_by = ["opus"]
-outcome = "withhold"
+found_by = ["opus", "sol"]
 why = "Says only one has to fit, of two waits after two kinds of radiation: a child who had both must meet both."
 
 [[finding]]
 nct_id = "NCT04978727"
 position = 60
 fault = "explanation"
-found_by = ["opus"]
-outcome = "withhold"
+found_by = ["opus", "sol"]
 why = "Says only one has to fit, of two waits after two kinds of radiation: a child who had both must meet both."
+
+[[finding]]
+nct_id = "NCT04978727"
+position = 62
+fault = "explanation"
+found_by = ["sol"]
+why = "Says only one has to fit, of a rule every child in that group must meet."
+
+[[finding]]
+nct_id = "NCT04978727"
+position = 63
+fault = "explanation"
+found_by = ["sol"]
+why = "Says only one has to fit, of a rule every child in that group must meet."
+
+[[finding]]
+nct_id = "NCT04978727"
+position = 74
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "The rule also allows a 24-hour urine creatinine clearance or GFR test without an age cutoff, so labeling the whole rule as not applying because Sam is nine is misleading."
+
+[[finding]]
+nct_id = "NCT04978727"
+position = 116
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "Defining systemic blood thinners as only those taken \"by mouth or by vein\" leaves out injected blood thinners and could mislead a parent."
+
+[[finding]]
+nct_id = "NCT05096481"
+position = 5
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "The rule says patients with M+ disease are eligible rather than requiring M+ disease, so treating Sam's lack of spread as uncertain or needing a check misleads parents."
 
 [[finding]]
 nct_id = "NCT05096481"
 position = 10
 fault = "label"
-found_by = ["opus"]
-outcome = "withhold"
+found_by = ["opus", "sol"]
 why = "Radiation starts within days, so the wait after it is not a rule that does not apply. The explanation also says only one of the two waits has to fit."
 
 [[finding]]
 nct_id = "NCT05096481"
 position = 11
 fault = "label"
-found_by = ["opus"]
-outcome = "withhold"
+found_by = ["opus", "sol"]
 why = "Radiation starts within days, so the wait after it is not a rule that does not apply. The explanation also says only one of the two waits has to fit."
+
+[[finding]]
+nct_id = "NCT05096481"
+position = 39
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "This age rule sits under the HGG and DIPG strata, so labeling it as not standing in the way misleads parents into thinking that section applies to Sam's medulloblastoma."
+
+[[finding]]
+nct_id = "NCT05096481"
+position = 41
+fault = "explanation"
+found_by = ["sol"]
+why = "Does not say that this part of the trial is marked closed."
+
+[[finding]]
+nct_id = "NCT05096481"
+position = 42
+fault = "explanation"
+found_by = ["sol"]
+why = "Says only one has to fit, of a rule every child in that group must meet."
+
+[[finding]]
+nct_id = "NCT05096481"
+position = 49
+fault = "explanation"
+found_by = ["sol"]
+why = "Says only one has to fit, of a rule every child in that group must meet."
+
+[[finding]]
+nct_id = "NCT05096481"
+position = 50
+fault = "explanation"
+found_by = ["sol"]
+why = "Says only one has to fit, of a rule every child in that group must meet."
+
+[[finding]]
+nct_id = "NCT05096481"
+position = 54
+fault = "explanation"
+found_by = ["sol"]
+why = "Says only one has to fit, of a rule every child in that group must meet."
+
+[[finding]]
+nct_id = "NCT05096481"
+position = 77
+fault = "label"
+found_by = ["sol"]
+why = "A birth control rule for a nine-year-old: the approved rules call it not applicable under ten."
+
+[[finding]]
+nct_id = "NCT06013423"
+position = 7
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "The team diagnosed Nora as \"standard risk\" and she is still in induction, so the story already gives a reason she may not fit \"CR1 at high risk for relapse\" rather than being unknown."
+
+[[finding]]
+nct_id = "NCT06013423"
+position = 8
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "Omitting the lead-in requirement of complete first remission (CR1) falsely suggests that high-risk gene changes alone satisfy this ALL option, which matters for Nora because she is still in induction."
+
+[[finding]]
+nct_id = "NCT06013423"
+position = 10
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "Omitting the lead-in requirement of complete first remission (CR1) falsely suggests that persistent or returning minimal residual disease alone satisfies this ALL option, which matters for Nora."
+
+[[finding]]
+nct_id = "NCT06013423"
+position = 11
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "Omitting the lead-in requirement of complete first remission (CR1) falsely suggests that inability to tolerate later chemo phases alone satisfies this ALL option, which matters for Nora."
+
+[[finding]]
+nct_id = "NCT06172296"
+position = 6
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "The heading requires \"Newly diagnosed\" high-risk neuroblastoma, which conflicts with Lily's relapsed cancer, so omitting it and using \"The story doesn't say\" instead of \"May stand in the way\" misleads parents."
+
+[[finding]]
+nct_id = "NCT06323044"
+position = 5
+fault = "explanation"
+found_by = ["sol"]
+why = "The people in this trial are parents. The explanation says the language rule is about children."
 
 [[finding]]
 nct_id = "NCT06465199"
 position = 34
 fault = "label"
-found_by = ["opus"]
-outcome = "withhold"
+found_by = ["opus", "sol"]
 why = "Rests on the story not mentioning cancer in the brain or spinal cord: silence read as no."
+
+[[finding]]
+nct_id = "NCT06514898"
+position = 32
+fault = "explanation"
+found_by = ["sol"]
+why = "Can be read as the opposite: a liver not working well enough to cause jaundice."
 
 [[finding]]
 nct_id = "NCT06528496"
 position = 3
 fault = "explanation"
-found_by = ["opus"]
-outcome = "withhold"
+found_by = ["opus", "sol"]
 why = "Says only one has to fit, of a rule that stands alone and must be met."
+
+[[finding]]
+nct_id = "NCT06528496"
+position = 8
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "Leaving out the rule's exceptions for organ dysfunction caused by the tumor, metastases, paraneoplastic syndromes, or their treatment could falsely lead a parent to think Lily would be excluded."
+
+[[finding]]
+nct_id = "NCT06529575"
+position = 7
+fault = "explanation"
+found_by = ["sol"]
+why = "The procedure is the trial's heart procedure, not Nora's spinal taps, which the explanation brings up."
+
+[[finding]]
+nct_id = "NCT07085325"
+position = 4
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "The rule requires having \"Received radiotherapy\" at St. Jude, and the story says Sam's radiation has not started yet, so treating only the location as unknown is misleading."
+
+[[finding]]
+nct_id = "NCT07172958"
+position = 20
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "Labeling the rule as not applying misses the \"OR Creatinine clearance or GFR\" alternative that applies to patients of any age with elevated creatinine."
 
 [[finding]]
 nct_id = "NCT07172958"
 position = 28
 fault = "label"
 found_by = ["opus"]
-outcome = "withhold"
 why = "Jess is on chemo now, so a wait since the last chemo may stand in the way; the label says the story is silent."
 
 [[finding]]
 nct_id = "NCT07172958"
 position = 54
 fault = "label"
-found_by = ["opus"]
-outcome = "withhold"
+found_by = ["opus", "sol"]
 why = "Jess is on chemo now, so a wait since the last chemo may stand in the way; the label says the story is silent."
+
+[[finding]]
+nct_id = "NCT07357519"
+position = 6
+fault = "explanation"
+found_by = ["sol"]
+why = "Says only one has to fit. A child who fits only this one also needs the sponsor's written approval."
+
+[[finding]]
+nct_id = "NCT07357519"
+position = 7
+fault = "explanation"
+found_by = ["sol"]
+why = "Says only one has to fit. A child who fits only this one also needs the sponsor's written approval."
+
+[[finding]]
+nct_id = "NCT07357519"
+position = 34
+fault = "label"
+found_by = ["sol"]
+why = "Jess's surgery was six weeks ago, already outside a 28-day window before any first dose still to come."
+
+[[finding]]
+nct_id = "NCT07477457"
+position = 3
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "Calling a mandatory Cohort 1 diagnosis requirement \"one of several options; only one has to fit\" could falsely lead a parent to think their child does not have to meet it."
 
 [[finding]]
 nct_id = "NCT07477457"
 position = 6
 fault = "explanation"
-found_by = ["opus"]
-outcome = "withhold"
+found_by = ["opus", "sol"]
 why = "Says only one has to fit, of a rule that must be met with the others in its list."
+
+[[finding]]
+nct_id = "NCT07477457"
+position = 8
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "Calling a mandatory Cohort 2 requirement \"one of several options, and only one has to fit\" falsely suggests it is optional within that cohort."
+
+[[finding]]
+nct_id = "NCT07477457"
+position = 11
+fault = "explanation"
+found_by = ["sol"]
+why = "Says only one has to fit, under a label with no barrier. Cohort 3 has other rules that must be met as well."
 
 [[finding]]
 nct_id = "NCT07477457"
 position = 12
 fault = "explanation"
-found_by = ["opus"]
-outcome = "withhold"
+found_by = ["opus", "sol"]
 why = "Says only one has to fit, of a rule that must be met with the others in its list."
 
 [[finding]]
 nct_id = "NCT07477457"
 position = 13
 fault = "explanation"
-found_by = ["opus"]
-outcome = "withhold"
+found_by = ["opus", "sol"]
 why = "Says only one has to fit, of a rule that must be met with the others in its list."
 
 [[finding]]
 nct_id = "NCT07477457"
 position = 15
 fault = "explanation"
-found_by = ["opus"]
-outcome = "withhold"
+found_by = ["opus", "sol"]
 why = "Says only one has to fit, of a rule that must be met with the others in its list."
 
 [[finding]]
@@ -111,13 +603,25 @@ nct_id = "NCT07573111"
 position = 3
 fault = "label"
 found_by = ["opus"]
-outcome = "withhold"
 why = "The story does not mention a transplant; the label rests on one being implausible."
 
 [[finding]]
 nct_id = "NCT07573111"
 position = 7
 fault = "label"
-found_by = ["opus"]
-outcome = "withhold"
+found_by = ["opus", "sol"]
 why = "The story does not mention a transplant; the label rests on one being implausible."
+
+[[finding]]
+nct_id = "NCT07698899"
+position = 39
+fault = "explanation"
+found_by = ["opus", "sol"]
+why = "Tells Sam's symptoms from before surgery as if he had them now, beside a rule about fluid in the brain."
+
+[[finding]]
+nct_id = "NCT07698899"
+position = 42
+fault = "label"
+found_by = ["sol"]
+why = "A pregnancy rule for a nine-year-old boy: the approved rules call it not applicable under ten."

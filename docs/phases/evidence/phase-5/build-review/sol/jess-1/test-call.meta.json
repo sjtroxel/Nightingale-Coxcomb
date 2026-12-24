@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-24T00:15:04Z",
+  "model": "openai/gpt-6.2-sol",
+  "status": 200,
+  "request": {
+    "model": "openai/gpt-6.2-sol",
+    "messages": [
+      {
+        "role": "user",
+        "content": "This is a test of the request settings before a longer request. Reply with one short sentence giving the sum of 17 and 25."
+      }
+    ],
+    "max_tokens": 1280,
+    "reasoning": {
+      "effort": "medium",
+      "exclude": true
+    }
+  }
+}

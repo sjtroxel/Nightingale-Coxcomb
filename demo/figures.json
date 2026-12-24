@@ -1,0 +1,170 @@
+{
+  "explanations": {
+    "failed_by_check": {
+      "never word": 1
+    },
+    "label_matches": {
+      "count": 863,
+      "of": 863,
+      "share": 1.0
+    },
+    "made": 863,
+    "passed_every_check": {
+      "count": 862,
+      "of": 863,
+      "share": 0.998841
+    },
+    "shown": {
+      "count": 804,
+      "of": 863,
+      "share": 0.931634
+    }
+  },
+  "judgments": {
+    "changed_by_the_evidence_rule": {},
+    "failed_by_check": {
+      "position": 9,
+      "quote": 7
+    },
+    "nothing_in_the_way_with_a_cited_sentence": {
+      "count": 63,
+      "of": 63,
+      "share": 1.0
+    },
+    "passed_every_check": {
+      "count": 853,
+      "of": 869,
+      "share": 0.981588
+    },
+    "quote_matches": {
+      "count": 853,
+      "of": 860,
+      "share": 0.99186
+    }
+  },
+  "lines": {
+    "all": 1001,
+    "by_role": {
+      "against_list": 7,
+      "introduction": 92,
+      "none": 1,
+      "note": 29,
+      "requirement": 48,
+      "rule": 821,
+      "unclear": 3
+    },
+    "judged_by_the_model": 869,
+    "settled_in_code": 10
+  },
+  "model": "claude-sonnet-5-5",
+  "reading_level": {
+    "flesch_kincaid_by_explanation": {
+      "at_or_below_8": 582,
+      "count": 804,
+      "highest": 15.5,
+      "lowest": 1.78,
+      "median": 6.52
+    },
+    "smog_by_trial": {
+      "at_or_below_8": 4,
+      "count": 32,
+      "highest": 10.86,
+      "lowest": 7.67,
+      "median": 9.04,
+      "trials": {
+        "NCT00588068": 10.86,
+        "NCT01356290": 8.63,
+        "NCT01853631": 7.91,
+        "NCT02990572": 8.84,
+        "NCT03125642": 8.89,
+        "NCT03442465": 9.73,
+        "NCT04696029": 8.67,
+        "NCT04897321": 8.82,
+        "NCT04978727": 9.08,
+        "NCT05096481": 8.49,
+        "NCT05857969": 7.67,
+        "NCT06000787": 9.04,
+        "NCT06013423": 9.05,
+        "NCT06057948": 9.08,
+        "NCT06172296": 9.03,
+        "NCT06235125": 9.08,
+        "NCT06323044": 9.36,
+        "NCT06395103": 9.86,
+        "NCT06465199": 8.63,
+        "NCT06514898": 9.14,
+        "NCT06528496": 8.55,
+        "NCT06529575": 9.15,
+        "NCT06796543": 7.9,
+        "NCT07085325": 8.94,
+        "NCT07172958": 9.25,
+        "NCT07188532": 9.73,
+        "NCT07357519": 8.67,
+        "NCT07390539": 9.18,
+        "NCT07477457": 9.18,
+        "NCT07573111": 9.52,
+        "NCT07698899": 7.92,
+        "NCT07932808": 8.75
+      }
+    }
+  },
+  "reads": {
+    "explanations_shown_that_a_person_read": 0,
+    "models": {
+      "Claude Opus 5.6": 862,
+      "GPT-6.2 Sol": 862,
+      "Gemini 4 Hydrogen": 197
+    },
+    "withheld": {
+      "a read found the explanation wrong": 32,
+      "a read found the label wrong": 26
+    }
+  },
+  "run_id": "build-1",
+  "schema_version": 1,
+  "stories": {
+    "all": {
+      "explanations_shown": 127,
+      "labels_shown": {
+        "Doesn't seem to apply to this story": 23,
+        "Doesn't seem to stand in the way": 5,
+        "May stand in the way": 16,
+        "The story doesn't say. Ask the care team.": 89
+      },
+      "lines": 160,
+      "trials": 8
+    },
+    "medullo": {
+      "explanations_shown": 322,
+      "labels_shown": {
+        "Doesn't seem to apply to this story": 93,
+        "Doesn't seem to stand in the way": 15,
+        "May stand in the way": 25,
+        "The story doesn't say. Ask the care team.": 204
+      },
+      "lines": 422,
+      "trials": 8
+    },
+    "nb": {
+      "explanations_shown": 170,
+      "labels_shown": {
+        "Doesn't seem to apply to this story": 40,
+        "Doesn't seem to stand in the way": 22,
+        "May stand in the way": 7,
+        "The story doesn't say. Ask the care team.": 103
+      },
+      "lines": 210,
+      "trials": 8
+    },
+    "osteo": {
+      "explanations_shown": 185,
+      "labels_shown": {
+        "Doesn't seem to apply to this story": 5,
+        "Doesn't seem to stand in the way": 14,
+        "May stand in the way": 20,
+        "The story doesn't say. Ask the care team.": 155
+      },
+      "lines": 209,
+      "trials": 8
+    }
+  }
+}

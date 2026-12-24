@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-24T00:51:29Z",
+  "model": "google/gemini-4-hydrogen",
+  "status": 200,
+  "request": {
+    "model": "google/gemini-4-hydrogen",
+    "messages": [
+      {
+        "role": "user",
+        "content": "This is a test of the request settings before a longer request. Reply with one short sentence giving the sum of 17 and 25."
+      }
+    ],
+    "max_tokens": 4256,
+    "reasoning": {
+      "effort": "medium",
+      "exclude": true
+    }
+  }
+}

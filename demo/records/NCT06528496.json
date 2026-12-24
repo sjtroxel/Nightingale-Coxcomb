@@ -24,20 +24,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 2,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 10.19,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Diagnosis of NB as defined by histopathology, BM metastases plus high urine catecholamine levels, or positivity in MIBG scan.",
       "warnings": [
         "Flesch-Kincaid grade 10.2, above 8"
@@ -67,17 +65,15 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
       "not_shown_because": "a read found the explanation wrong",
       "position": 3,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.15,
       "role": "rule",
       "shown": false,
@@ -109,20 +105,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 4,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.25,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "No more than one prior cycle of HR-NB chemotherapy",
       "warnings": []
     },
@@ -149,20 +143,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 5,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 3.77,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Age <19 years.",
       "warnings": []
     },
@@ -187,20 +179,18 @@
         "timing": false
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "inclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 6,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 7.6,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Signed informed consent indicating awareness of the investigational nature of this treatment.",
       "warnings": []
     },
@@ -227,17 +217,16 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": "a read found the explanation wrong",
       "position": 8,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
       "reading_grade": 4.47,
       "role": "rule",
       "shown": false,
@@ -267,20 +256,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 9,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 6.52,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Inability to comply with protocol requirements",
       "warnings": []
     },
@@ -307,20 +294,18 @@
         "timing": true
       },
       "kind": "rule",
-      "label_shown": false,
+      "label_shown": true,
       "lead_ins": [],
       "list": "exclusion",
-      "not_shown_because": "the reads are not finished",
+      "not_shown_because": null,
       "position": 10,
-      "read_by": {
-        "models": [
-          "Claude Opus 5.6"
-        ],
-        "person": false
-      },
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
       "reading_grade": 4.57,
       "role": "rule",
-      "shown": false,
+      "shown": true,
       "text": "Pregnancy",
       "warnings": []
     }
@@ -344,9 +329,19 @@
         "date": "2026-12-23",
         "explanations": 8,
         "name": "Claude Opus 5.6"
+      },
+      {
+        "date": "2026-12-23",
+        "explanations": 8,
+        "name": "GPT-6.2 Sol"
+      },
+      {
+        "date": "2026-12-23",
+        "explanations": 1,
+        "name": "Gemini 4 Hydrogen"
       }
     ],
-    "person": []
+    "person_read": 0
   },
   "roles_sha256": "308d87fed0d0ee55f1317cffaa09f14cc55c5b9cd8c99be36710ed9769f8be39",
   "run_id": "build-1",

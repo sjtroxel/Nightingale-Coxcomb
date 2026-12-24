@@ -871,3 +871,36 @@ def test_the_chunks_command_is_wired_to_the_command_line(
     )
     assert "REFUSED: not exactly 'yes'" in capsys.readouterr().err
     assert any("1 chunk(s) to send" in line for line in rig.said)
+
+
+def held(reason: str = "in_flight_budget_exhausted") -> review.Response:
+    error = {"message": "held", "code": 402, "metadata": {"reason": reason}}
+    return review.Response(402, json.dumps({"error": error}).encode())
+
+
+def test_openrouters_hold_is_waited_out_and_nothing_is_lost_or_charged_twice(
+    tmp_path: Path,
+) -> None:
+    rig = chunk_rig(
+        tmp_path, reply("First."), held(), held(), reply("Second."), cap=Decimal("0.50")
+    )
+    slept: list[float] = []
+    tools = replace(rig.tools, sleep=slept.append)
+    assert review.chunks(tools, rig.request) == review.EXIT_OK
+    assert slept == [review.HELD_WAIT_SECONDS] * 2 and rig.events == ["ask", "getpass"]
+    assert (rig.out / "settings-try3" / "review.md").read_text() == "Second.\n"
+    assert not (rig.out / "settings" / "review.md").exists()
+    assert [str(r.amount) for r in rig.charges()] == ["0.01", "0.09", "0.09"]
+
+
+def test_the_hold_is_not_waited_out_for_ever_and_no_other_402_is_waited_for(tmp_path: Path) -> None:
+    slept: list[float] = []
+    waits = review.MAX_HELD_WAITS
+    rig = chunk_rig(tmp_path, *[held()] * (waits + 1), cap=Decimal("0.50"))
+    with pytest.raises(review.ReviewFailed, match=f"waited for {waits} times"):
+        review.chunks(replace(rig.tools, sleep=slept.append), rig.request)
+    assert len(slept) == waits
+    other = chunk_rig(tmp_path, held("no_credits"), cap=Decimal("0.50"), out_dir=tmp_path / "b")
+    with pytest.raises(review.ReviewFailed, match="HTTP 402"):
+        review.chunks(replace(other.tools, sleep=slept.append), other.request)
+    assert len(slept) == waits

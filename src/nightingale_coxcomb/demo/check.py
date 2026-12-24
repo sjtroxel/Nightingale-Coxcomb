@@ -21,10 +21,10 @@ from nightingale_coxcomb.demo import (
     DemoError,
     build,
     ctgov,
+    figures,
     known_answer,
     reads,
     records,
-    review,
     roles,
     runfiles,
     sample,
@@ -321,16 +321,20 @@ def _records(demo_dir: Path, splitter_file: Path) -> list[Line]:
             if written or (demo_dir / "review" / pinned.run_id).exists():
                 return [Line(False, "records or reads: exist and the build run is not complete")]
             return [Line(True, "records and reads: not written yet (the build is not complete)")]
-        reading = review.load(demo_dir, found)
-        models = ", ".join(reads.MODELS[key] for key in reading.models.models) or "no model yet"
-        person = len(reading.signed)
-        read = Line(True, f"reads: by {models}; sheets signed by a person: {person}")
+        known = reads.load(demo_dir, found)
+        names = [reads.MODELS[key] for key in known.models]
+        if known.tie_break is not None:
+            names.append(reads.THIRD[known.tie_break.reader])
+        state = "finished" if known.finished else "not finished"
+        read = Line(True, f"reads: {state}; by {', '.join(names) or 'no model yet'}; by no person")
         if not written:
             return [read, Line(True, "records: not written yet")]
-        wanted = records.build_records(found, reading)
+        wanted = records.build_records(found, known)
+        counted = figures.files(demo_dir, found, known, wanted)
     except (DemoError, OSError) as error:
         return [Line(False, f"records: {error}")]
-    return [read, *_folder(demo_dir, "records", {f"{n}.json": b for n, b in wanted.items()})]
+    lines = [read, *_folder(demo_dir, "records", {f"{n}.json": b for n, b in wanted.items()})]
+    return lines + [_same(path, path.name, body) for path, body in counted.items()]
 
 
 def run(

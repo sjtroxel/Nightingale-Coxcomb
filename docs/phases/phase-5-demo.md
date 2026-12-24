@@ -1,5 +1,7 @@
 # Phase 5 — The Demo (v0.5, the second track)
 
+> **PHASE CLOSED 2026-12-23.** The audits are Part A's doc and Part B's §18h.
+>
 > **Scope doc.** Written 2026-12-06, before any Phase 5 code, from `planning/06` (all of it), `planning/02` §2.6 and §5,
 > `planning/04` §3.1-§3.9, `planning/05` §4.4, §5 (Phase 5's row) and §5.3, `planning/07` §12, `planning/03` §2.3,
 > §3.3 and §4, `planning/01` §3 and §5, `planning/09` §4, §6.3 and §10 (Phase 5's row), and the scope docs for Phases
@@ -239,7 +241,8 @@ In two parts, each with its own IMPLEMENTATION doc (decision 2).
    every record has passed its checks or is marked (`planning/08` H1).
 6. ~~Every explanation a family can see was read by a person~~ (decision 5), and the count read is recorded. ***Patched
    2026-12-23 (his):*** every explanation a family can see was read by two models, one of them from another company, and by a
-   person for a stated part; the site says so, with the counts (Part B doc §11.1).
+   person for a stated part; the site says so, with the counts (Part B doc §11.1). ***Patched again the same evening (his):*** by no
+   person. Two models read every one, a third from another company settled what they disagreed on, and the site says no person did.
 7. **The spend stayed inside lines 5 and 6,** by the ledger, and `planning/07` §12's figures are computed.
 8. **`make check` and CI are green,** the word check runs over every story and explanation, and the plain-English
    explanation exists.

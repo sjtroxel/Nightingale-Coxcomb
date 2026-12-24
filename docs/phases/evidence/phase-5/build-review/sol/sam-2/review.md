@@ -1,0 +1,27 @@
+## Findings
+
+13 | LABEL | serious | Doesn't seem to stand in the way | Sam's diagnosis matches the listed tumor type, but the lead-in limits this list to “Stratum 1 and 2: Progressive or recurrent disease,” and Sam's first course of radiation is “supposed to start in the next few days.”
+13 | RULE | serious | This option is for children whose tumor is a medulloblastoma. | Medulloblastoma is one of the listed diagnoses, not a stand-alone route for children outside “Stratum 1 and 2: Progressive or recurrent disease (non-DIPG).”
+54 | RULE | serious | This option is for children age 16 or older, using a blood test for the kidneys (creatinine). | The age cutoff belongs to the blood creatinine row, but the rule also allows “a 24 hour urine creatinine clearance” or “a glomerular filtration rate (GFR)” without stating that age cutoff for either alternative.
+54 | LABEL | serious | Doesn't seem to apply to this story | Sam's age rules out the “Age >= 16 years” blood creatinine row, but the story gives no result for either “a 24 hour urine creatinine clearance” or “a glomerular filtration rate (GFR).”
+44 | RULE | serious | This is one of several options, and only one has to fit. | “Patients with DIPG may not have received an investigational agent with radiation” is a restriction that applies to that group, not an option they can skip by meeting another rule.
+43 | RULE | serious | This is one of several options, and only one has to fit. | The rule permits some medicines during radiation but still says patients who received them “must have recovered from the acute treatment related toxicities (defined as < grade 2) prior to enrollment.”
+43 | RULE | serious | temozolomide or similar medicines | The rule permits “temozolomide or other non-investigational agents” at the treating doctor's discretion, not medicines based on whether they are similar to temozolomide.
+40 | RULE | serious | This is one of several options, and only one has to fit. | The lead-in says patients “must have had their last fraction of” the listed radiation types before the applicable cutoff, so meeting another radiation cutoff does not waive this one.
+41 | RULE | serious | This is one of several options, and only one has to fit. | “Local (focal) irradiation >= 14 days prior to enrollment” is the required wait if a patient had local radiation, not an alternative to another wait that also applies.
+40 | RULE | serious | whose last radiation was at least 6 weeks (42 days) before starting | The six-week wait is measured to “enrollment” and applies to “Craniospinal irradiation, whole brain radiation, total body irradiation (TBI) or radiation to spine,” not to every type of radiation.
+39 | RULE | serious | 42 days between the end of any other adoptive cellular therapy (treatment that gives immune cells) and being signed up | “> 42 days” means exactly 42 days is not enough.
+31 | RULE | serious | children must wait at least 7 days before starting the trial | The lead-in measures the wait “prior to enrollment,” and the rule says that for unlisted agents “the duration of this interval must be discussed” before enrollment rather than presenting seven days as a sufficient answer.
+35 | RULE | serious | Before a child starts the trial | The rule measures the seven days “prior to study enrollment,” not to when the child starts trial treatment.
+42 | RULE | serious | who finished first radiation 14 to 56 days before starting the trial | The rule measures the window “prior to enrollment” and also requires “the absence of progressive disease on post-radiation imaging” and limits other tumor-directed treatment.
+32 | RULE | serious | Side effects must be grade 1 or less. | The rule applies this stricter limit to “toxicity related to prior antibody therapy,” not to every side effect from other long-lasting medicines.
+30 | RULE | serious | Children must have recovered from the short-term harm of earlier cancer treatment, hair loss aside. | This can make ongoing side effects sound disqualifying even though the rule allows effects “=< grade 2 if not defined in eligibility criteria” and says that meeting numerical criteria after the wait can count as adequate recovery.
+27 | RULE | serious | A child up in a wheelchair counts as walking. | The rule makes this scoring allowance for patients “unable to walk because of neurologic deficits,” not for every child who uses a wheelchair.
+22 | RULE | serious | whose tissue shows diffuse glioma with the H3 K27M mutation | The rule requires “diffuse glioma WHO grade II-IV with H3 K27M mutation,” so the mutation and tumor type alone do not meet this option.
+5 | LABEL | serious | May stand in the way | This is an age rule for “Stratum 2 (progressive or recurrent) patients,” and Sam is nine and about to start his first course of radiation, so this stratum-specific age rule does not appear to apply.
+9 | LABEL | serious | May stand in the way | This is an age rule for “Stratum 2 (progressive or recurrent non-DIPG) patients,” and Sam is nine and about to start his first course of radiation, so this stratum-specific age rule does not appear to apply.
+28 | STORY | minor | Sam's tumor was found a month ago | The story dates his “surgery about four weeks ago” but does not say how long before surgery the MRI found the tumor.
+
+## No problem
+
+1, 2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 26, 29, 33, 34, 36, 37, 38, 45, 46, 47, 48, 49, 50, 51, 52, 53, 55, 56, 57, 58

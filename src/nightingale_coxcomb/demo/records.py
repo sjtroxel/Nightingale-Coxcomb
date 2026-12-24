@@ -2,8 +2,8 @@
 
 One entry for **every rule and lead-in** of the trial, whatever its role or outcome. ``shown`` is about the
 explanation, ``label_shown`` about the label, and ``not_shown_because`` is one of a fixed list. Nothing is
-shown until every read of §11.1 is finished. ``read_by`` keeps the models that read a card apart from whether
-a person did.
+shown until every read of §11.1 is finished. ``read_by`` names the models that read a card. **No person reads
+the explanations**, and each record says so (``person_read`` is 0).
 
 **The model's ``option`` flag is left out on purpose:** the build's read found it wrong on rules that must all
 be met (§18c), so no page may be built on it. It stays in the raw replies.
@@ -21,7 +21,6 @@ from nightingale_coxcomb.demo import (
     DemoError,
     reads,
     requests,
-    review,
     roles,
     runfiles,
     to_json_bytes,
@@ -34,8 +33,6 @@ BY_JUDGMENT = "the judgment failed a check"
 BY_EXPLANATION = "the explanation failed a check"
 BY_LABEL = "a read found the label wrong"
 BY_READER = "a read found the explanation wrong"
-BY_PERSON = "a person found the card not fine"
-BY_HOLD = "too many of the random cards were not fine"
 BY_UNREAD = "the reads are not finished"
 NOT_SHOWN = (
     BY_ROLE,
@@ -43,8 +40,6 @@ NOT_SHOWN = (
     BY_LABEL,
     BY_EXPLANATION,
     BY_READER,
-    BY_PERSON,
-    BY_HOLD,
     BY_UNREAD,
 )
 
@@ -57,7 +52,7 @@ def _line(
     found: runfiles.Evaluation,
     nct_id: str,
     line: roles.Line,
-    reading: review.Reading,
+    read: reads.Reads,
 ) -> dict[str, Any]:
     result = found.results[nct_id].get(line.position)
     explanation = found.explained[nct_id].get(line.position)
@@ -78,25 +73,18 @@ def _line(
         parts = {"means": explanation.means, "story": explanation.story, "ask": explanation.ask}
     card = (nct_id, line.position)
     readable = explanation is not None and explanation.passed
-    models = reading.models.read_by(card) if readable else ()
-    finding = reading.models.findings.get(card)
-    withheld = finding is not None and finding.outcome == reads.WITHHOLD
-    answer = reading.person_answer(card)
-    ready = reading.finished and len(models) == len(reads.MODELS)
+    finding = read.findings.get(card)
+    ready = readable and read.finished and read.read_by_all(card)
     if not (line.judged or line.coded):
         why = BY_ROLE
     elif result is None or not result.passed:
         why = BY_JUDGMENT
-    elif withheld and finding is not None and finding.fault == reads.LABEL:
+    elif finding is not None and finding.fault == reads.LABEL:
         why = BY_LABEL
     elif not readable:
         why = BY_EXPLANATION
-    elif withheld:
+    elif finding is not None:
         why = BY_READER
-    elif answer is False:
-        why = BY_PERSON
-    elif reading.held:
-        why = BY_HOLD
     elif not ready:
         why = BY_UNREAD
     else:
@@ -127,36 +115,36 @@ def _line(
             if explanation is None or explanation.grade is None
             else round(explanation.grade, 2)
         ),
-        "read_by": {"models": list(models), "person": answer is not None},
+        "read_by": list(read.read_by(card)) if readable else [],
         "shown": why is None,
         # A wrong explanation leaves its label standing, once the reads that checked the label are finished.
-        "label_shown": why is None or (why == BY_READER and ready and not reading.held),
+        "label_shown": why is None or (why == BY_READER and ready),
         "not_shown_because": why,
     }
 
 
-def _reads(reading: review.Reading, nct_id: str, readable: list[reads.Card]) -> dict[str, Any]:
-    """Who read this trial's explanations: the models by name and count, and a person apart from them."""
+def _reads(read: reads.Reads, nct_id: str, readable: list[reads.Card]) -> dict[str, Any]:
+    """Who read this trial's explanations: each model by name and count. No person has."""
     mine = [card for card in readable if card[0] == nct_id]
+    dates = {reads.MODELS[key]: model.date for key, model in read.models.items()}
+    if read.tie_break is not None:
+        dates[reads.THIRD[read.tie_break.reader]] = read.tie_break.date
     return {
         "explanations": len(mine),
         "models": [
             {
-                "name": reads.MODELS[key],
-                "date": read.date,
-                "explanations": sum(card not in read.not_read for card in mine),
+                "name": name,
+                "date": dates[name],
+                "explanations": sum(name in read.read_by(card) for card in mine),
             }
-            for key, read in sorted(reading.models.models.items())
+            for name in reads.NAMES.values()
+            if name in dates
         ],
-        "person": [
-            {"by": sheet.read_by, "date": sheet.date, "explanations": count}
-            for sheet in reading.signed
-            if (count := sum(card in sheet.answers for card in mine))
-        ],
+        "person_read": 0,
     }
 
 
-def build_records(found: runfiles.Evaluation, reading: review.Reading) -> dict[str, bytes]:
+def build_records(found: runfiles.Evaluation, read: reads.Reads) -> dict[str, bytes]:
     """``NCT ID -> bytes`` for every trial of a complete run."""
     run = found.run
     if not found.complete:
@@ -167,7 +155,7 @@ def build_records(found: runfiles.Evaluation, reading: review.Reading) -> dict[s
         trial = found.inputs.trials[nct_id]
         story = found.inputs.stories[trial.story_id]
         lines = [
-            _line(found, nct_id, line, reading)
+            _line(found, nct_id, line, read)
             for line in trial.lines
             if line.role is not None  # every rule and lead-in; headings are not lines of their own
         ]
@@ -186,7 +174,7 @@ def build_records(found: runfiles.Evaluation, reading: review.Reading) -> dict[s
                 },
                 "roles_sha256": run["roles_sha256"],
                 "split_sha256": run["splits"][nct_id],
-                "reads": _reads(reading, nct_id, readable),
+                "reads": _reads(read, nct_id, readable),
                 "lines": lines,
             }
         )

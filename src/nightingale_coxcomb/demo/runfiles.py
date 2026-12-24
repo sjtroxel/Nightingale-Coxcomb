@@ -55,7 +55,9 @@ RUN_KEYS = (
     "date",
 )
 # A later command rebuilds run.json and refuses any difference but these.
-MAY_DIFFER = ("git_commit", "git_clean", "date")
+# The version is history, like the commit: what was sent is compared byte for byte (``verify_sent``), so a run
+# made by an earlier release still reads (found 2026-12-23, when 0.5.0 could not read ``build-1``).
+MAY_DIFFER = ("git_commit", "git_clean", "date", "package_version")
 
 _STAGE_FILE = re.compile(
     r"(judgment|explanation)-([1-9][0-9]*)\.(requests\.json|batch\.json|replies\.jsonl|collected\.json)"

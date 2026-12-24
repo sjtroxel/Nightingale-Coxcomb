@@ -1,0 +1,33 @@
+## Findings
+
+22 | RULE | serious | This is one of several options; only one has to fit. | The heading says “Cohort 1 only,” and the rule says patients “must have a histologic new diagnosis of metastatic high-risk osteosarcoma to start OstEvo systemic therapy,” so this is not an optional criterion within Cohort 1.
+22 | RULE | serious | It is for children newly diagnosed with high-risk osteosarcoma that has spread. | This blurs study entry and treatment: “the suspected diagnosis of osteosarcoma may be based on clinical judgement” for entry, while “Biopsy confirmation is required for treatment.”
+25 | RULE | serious | This is one of several options, and only one has to fit. | For Cohort 1, the rule says patients who have started chemotherapy “must enroll on this study prior to day 29,” so this deadline is not an alternative to another criterion.
+25 | RULE | serious | A child must start the trial before day 29 after chemo began. | The rule says “must enroll on this study prior to day 29,” which sets a deadline for enrollment, not for starting study treatment.
+26 | RULE | serious | This is one of several options, and only one has to fit. | For Cohort 2, “Patients must have achieved a radiographically confirmed complete response” and “then relapsed with metastatic high-risk osteosarcoma,” so this requirement is not optional within that cohort.
+27 | RULE | serious | This is one of several options, and only one has to fit. It is for children whose osteosarcoma has come back and spread, after a complete response to first treatment. | The alternatives are the specific relapse circumstances listed as “a.” through “d.,” not relapse in general, and the rule also limits prior ifosfamide-containing chemotherapy to “only a single cycle” and requires enrollment “prior to day 22 of the first cycle post-relapse.”
+28 | RULE | serious | This is one of several options, and only one has to fit. | The heading says “Cohort 3 only,” and “newly diagnosed osteosarcoma” with ineligibility for “Cohorts 1 or 2” is a Cohort 3 criterion, not a substitute for meeting its other criteria.
+29 | RULE | serious | It is one of several options, and only one has to fit. | Under “Cohort 3 only,” the rule specifies “Diagnostic biopsy has insufficient material for research” as a criterion, not as an alternative to the other Cohort 3 criteria.
+30 | RULE | serious | It is one of several options, and only one has to fit. | “Must be enrolled on MSK IRB 12-245” makes enrollment in that protocol a requirement for Cohort 3, not an optional path into it.
+32 | RULE | serious | This is one of several options; only one has to fit. | The rule says “Patients must be willing to assent, and consenting party must consent,” making this a requirement for Cohort 3 rather than an alternative to its other criteria.
+7 | RULE | serious | A parent or legal guardian, and Jess if local guidelines ask, must sign and date a consent or assent form | The rule leaves the required documents and signers to local guidelines, using “consent and/or assent” and “participant, parent, and/or legal guardian,” rather than always requiring an adult’s signature.
+42 | RULE | serious | anyone old enough now to become pregnant or father a child | For men, the rule specifies “Men who are sexually active with women of childbearing potential,” not everyone old enough to father a child.
+44 | RULE | serious | ongoing heart rhythm problems | The rule specifies “ongoing cardiac dysrhythmias ≥ grade 2 or atrial fibrillation of any grade,” so not every ongoing heart rhythm problem meets the stated threshold.
+47 | RULE | serious | radiation treatment aimed at the heart | “Prior cardiac irradiation” concerns whether the heart received radiation, not just whether it was the intended target.
+20 | LABEL | serious | The story doesn't say. Ask the care team. | The story puts Jess’s surgery “About six weeks ago,” already outside the rule’s “within 28 days of the first dose” window for a future first dose.
+2 | LABEL | serious | May stand in the way | The rule requires “Progression following at least one course of chemotherapy,” and “no sign that it had spread” does not say whether the tumor grew after chemotherapy.
+2 | RULE | serious | after at least one round of chemo | The rule says “at least one course of chemotherapy,” which can include more than a single round.
+9 | RULE | serious | may affect safety or the study's results | The rule also covers conditions the investigator thinks may affect “compliance with the study,” even if there is no separate concern about safety or the assessment of results.
+23 | RULE | serious | shown on a scan | The rule says “radiographic confirmation of metastasis is adequate,” making a scan sufficient evidence rather than the only acceptable way to confirm spread.
+29 | RULE | serious | first biopsy | The rule specifies the “Diagnostic biopsy,” which need not be the first biopsy if an earlier one did not establish the diagnosis.
+38 | RULE | serious | showing the heart pumps at more than 55 % | “Left ventricular ejection fraction (LVEF) > 55 %” measures the share of blood pumped out of the heart’s left ventricle with each beat, not how well the whole heart pumps as a percentage of normal.
+38 | RULE | serious | It also asks for written consent and assent. | The rule gives age-specific conditions and says “a written informed consent or assent document,” rather than requiring both documents from everyone in Cohorts 1 and 2.
+39 | RULE | serious | or a research biopsy before treatment | The alternative to already having enough tissue is that “the patient is willing to undergo a pretreatment research biopsy,” not that the biopsy must already have been done to meet this criterion.
+39 | RULE | serious | requires research biopsies after cycles 1 and 2 | Not sure: The rule uses the singular “A research biopsy following cycles 1 and 2,” so the explanation may wrongly suggest that two follow-up biopsies are required.
+45 | LABEL | serious | The story doesn't say. Ask the care team. | Not sure: “Now she's back on chemo” identifies current cancer treatment that may stand in the way under the rule against “receiving any additional medicines” specifically to treat cancer, even though the story does not say whether it would overlap with study treatment.
+41 | RULE | serious | They must tell their doctor right away | The rule says participants “should inform their treating physician immediately,” not that reporting is a mandatory eligibility condition.
+1 | RULE | minor | The full rule lists more. | The supplied rule reads only “Tumor biopsies; Fresh or Archival” and does not show any further details.
+
+## No problem
+
+3, 4, 5, 6, 8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21, 24, 31, 33, 34, 35, 36, 37, 40, 43, 46, 48

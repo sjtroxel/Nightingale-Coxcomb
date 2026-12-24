@@ -1,11 +1,10 @@
 # The demo, explained
 
 **First half: how the demo chooses a trial and reads its rules.** Written 2026-12-22 at the close of Phase 5 Part A, from
-the code (`src/nightingale_coxcomb/demo/`) and the committed data (`demo/`). Part B adds the second half: why a story's
-silence is not reassurance, and what a reading-level formula can and cannot tell. The as-built record is
-`docs/phases/phase-5-demo-part-a-IMPLEMENTATION.md`.
+the code (`src/nightingale_coxcomb/demo/`) and the committed data (`demo/`). The as-built record is
+`docs/phases/phase-5-demo-part-a-IMPLEMENTATION.md`. The second half, below, is about the AI model's part.
 
-No AI model has touched anything described here. It is all ordinary code, so anyone can run it again and get the same
+No AI model has touched anything described in this half. It is all ordinary code, so anyone can run it again and get the same
 files, byte for byte.
 
 ## Why a search is not enough
@@ -93,3 +92,83 @@ is a true first look. All three are published.
 3. The splitter meets a rule with no heading above it. What are the two things it could do, and why does it do the one
    it does?
 4. The score was 97.2% for all three versions. Why was version 3 still worth making?
+
+---
+
+**Second half: how the demo explains a rule.** Written 2026-12-23 at the close of Phase 5. The as-built record is
+`docs/phases/phase-5-demo-part-b-IMPLEMENTATION.md`; the figures are in `docs/phases/evidence/phase-5/part-b-figures.md`.
+
+From here on an AI model, Claude Sonnet 5.5, does the reading and the writing. Code and other models check it.
+
+## Two steps, not one
+
+For each rule the model is asked two separate questions, in two separate requests.
+
+1. **What does this story say about this rule?** The answer is one of four labels, with the numbers of the sentences it
+   rests on.
+2. **Now explain that to a parent.** The second request is given the settled label. It cannot change it.
+
+Asked for both at once, a model can write a smooth paragraph and then pick the label that suits the paragraph. Split in
+two, the label is checked before a word of explanation exists.
+
+## Why a story's silence is not good news
+
+A trial says: no one with a serious infection. Lily's story does not mention an infection. It is tempting to say she is
+clear of that rule. But her parent wrote a short story, not a medical record, and most of what a trial asks about was
+never going to be in it.
+
+So silence has its own label: **"The story doesn't say. Ask the care team."** The code enforces it. A label that says
+anything else must name a sentence in the story, or the code changes it to that one. In this build it never had to: all
+63 labels that said nothing seemed to be in the way named a sentence.
+
+It is the most common label by far. That can look unhelpful. It is the honest answer, and it turns into a question a
+family can ask.
+
+## What the code can check, and what it can't
+
+Code checked that the model quoted the rule it was given, word for word; that every sentence it named exists; that the
+explanation kept the label; and that no word on the site's never-use list appeared. Of 869 rules the model judged, 853
+passed. Of the 863 explanations written, 862 did. A failed one is not fixed or asked again. The page shows the trial's own
+rule and says that no explanation is available.
+
+**Code cannot tell whether an explanation is right.** "Transfusions are allowed" and "transfusions are not allowed" both
+pass every check above.
+
+## Who read them
+
+So three other AI models read them.
+
+- **Claude Opus 5.6** and **GPT-6.2 Sol**, from two different companies, each read all 862.
+- They disagreed about how strict to be. Sol called 191 more cards seriously wrong than Opus would. A third model, **Gemini 4
+  Hydrogen**, from a third company, settled those and six that Opus was unsure of. It sided with Sol on 21 of the 197.
+
+To see whether the outside models were really reading, eight explanations were spoiled on purpose and mixed in: a limit
+turned round, an allowance reversed. Each caught all eight. Gemini was also handed five false complaints about good
+explanations, and rejected all five.
+
+In the end 58 explanations were taken off, and **804 are shown**. The most common fault was small and easy to miss: "only one
+of these has to fit", said of rules that must all be met.
+
+**No person read them, and no doctor.** The plan was for a person to read a share. It turned out that what the models
+disagreed on was medical fine print, and nobody on this project is trained to settle that. The site says so. Three models
+agreeing is some evidence. It is not proof, because they can all miss the same thing.
+
+What protects a reader most is simpler: the trial's own words are always right beside the explanation.
+
+## What a reading-level formula can tell
+
+The formulas count two things: how long the sentences are, and how many syllables the words have. Out comes a school
+grade. The target was grade 8. The middle trial came out at 9.0, and only 4 of the 32 met the target.
+
+Part of that is names. "Methotrexate" and "neuroblastoma" are long words that a parent in this position may know better than
+anyone. The formula can't tell a hard word from a familiar one. It also can't tell whether a sentence is true, or kind.
+**A low grade means short words and short sentences, and nothing more.** The numbers are published as they came out.
+
+## A short check, second half
+
+1. A story never mentions the child's kidneys. A trial needs healthy kidneys. Which label, and why not "Doesn't seem to
+   stand in the way"?
+2. Why is the label settled before the explanation is written?
+3. Give one mistake the code would catch, and one it would let through.
+4. Two models from the same company agree that an explanation is fine. Why does the project want a third from somewhere
+   else?

@@ -7,6 +7,7 @@
 > `planning/06`; `planning/07` §12; the Phase 6 scope doc; the 32 split files and the four stories; and the code this
 > part builds on (`run/spend.py`, `run/backends.py`, `run/store.py`, `wording.py`). Facts marked live were checked this
 > morning (§2).
+> **CLOSED 2026-12-23: every step done; the audit is §18h.**
 > Each step is marked `[done]` with its date when it lands. It may turn out wrong; it may not be silently wrong.
 
 **The point of this part, in one line:** judge every rule of the 32 sampled trials against its made-up story, throw out
@@ -303,27 +304,25 @@ prove it has none in 879: **the Opus read (§11) looks for reversed rules on pur
 > **CHANGED 2026-12-23 ~4:15 PM (his, before the build): §11.1 replaces "he reads every explanation".** He judged 879 too many to
 > read, and asked for an outside model in that role. The rest of this section stands where §11.1 does not change it.
 
-### 11.1 Two models read every explanation; he reads some
+### 11.1 Two models read every explanation; a third settles what they disagree on
 
-1. **Opus reads every one**, as below, and **GPT-6.2 Sol reads every one**, through `review.py`, with the rehearsal's brief: beside
-   the rule, its headings, the label and the whole story. About $1.20 (*estimated*), line 6. A few known mistakes are
-   planted in what it is sent, and how many it catches is published.
+***As it stands since 2026-12-23 ~6:50 PM (his decision).*** *Until then it had him read 20 cards at random and the disputed ones.
+Three disputed cards were put to him. They turned on medical fine print, which he is not trained to referee, and there is no clinician on
+this project. What changed and why is in §18g.*
+
+1. **Opus reads every one, and GPT-6.2 Sol reads every one**, through `review.py`: beside the rule, its headings, the label and the
+   whole story. Known mistakes are planted in what the outside models are sent, and how many each catches is published.
 2. **Every finding is checked against the rule and the story** by Claude. **A serious one that holds means the explanation is not
    shown:** the card has the rule and "no explanation is available for this rule". Nothing is rewritten or asked again (D8).
-   **A wrong label is handled the same way** (*added 2026-12-23, his decision after the build*): the card has the trial's rule, with no
-   label and no explanation. The label is not corrected by hand, and the records say why it is missing. Seven are listed in §18c;
-   each is settled after the outside read, like the explanations.
-3. **He reads** the ones where the two models disagree on something serious or Claude is unsure, **and 20 drawn at random, five a
-   story**, by the seed 20261223, fixed here before the build. He answers fine or not fine. "Not sure" counts as no.
-4. **If more than one of his 20 is not fine**, the read has missed too much: nothing is published until he and Claude decide what
-   to do.
-5. **The site says exactly this:** a model wrote the explanations, code and two other models checked them, and a person read only
-   so many of so many. **A model's read is never recorded or described as a person's**; the records say which kind each card
-   had. `records.py` and the sheets change to match, before any record is written. The wording on the page is his.
+   **A wrong label is handled the same way** (his decision, after the build): the trial's rule, with no label and no explanation.
+3. **Where Sol called something serious and Claude did not, or was unsure, a third company's model decides**: Gemini 4 Hydrogen. If it
+   says the objection holds, the card is withheld.
+4. **No person reads the explanations.** The site says exactly this: a model wrote them, code and three other models checked them, and no
+   person and no doctor did. **A model's read is never recorded or described as a person's.** The wording on the page is his.
 
-**What is given up:** a person reading every word a family may see, the check `planning/04` §3.1 says none replaces. What still
-stands: the stories are made up, the trial's own rule is always beside its explanation, and the page says who read what.
-Opus and Sonnet come from the same company, so only the outside read is independent of the writer.
+**What is given up:** a person reading the words a family may see. What still stands: the stories are made up, the trial's own rule
+is always beside its explanation, and the page says who read what. Sonnet and Opus come from one company; the other two readers do not.
+`planning/04` §3.1's look at every page before launch is a separate check, and is Phase 7's.
 
 ### 11.2 As approved with the doc
 
@@ -359,11 +358,11 @@ and lead-in, in the trial's order:**
   evidence rule changed it;
 - the explanation's three parts;
 - each check's result and each warning; the reading level;
-- who read it, the models by name and a person apart from them; `shown` for the explanation, `label_shown` for the label;
+- the models that read it, by name, and in each record's header that no person did; `shown` for the explanation, `label_shown` for the label;
   and, when not shown, why (*changed 2026-12-23 with §11.1*).
 
-`shown` is true only if every check passed, both models read the card, no finding stands against it, and every read of §11.1
-is finished, his included. **The model's `option` flag is left out** (§18c: it is wrong on some rules). A test proves that every rule and
+`shown` is true only if every check passed, both models read the card, no finding stands against it, and all three reads of §11.1
+are finished. **The model's `option` flag is left out** (§18c: it is wrong on some rules). A test proves that every rule and
 lead-in in a split file is in its record exactly once.
 
 ## 13. What this part publishes
@@ -456,8 +455,8 @@ Each has my recommendation first, and why.
 | 4 `[done 12/23: explanation-v4]` | The explanation prompt, developed on Haiku; the reading-level comparison | Opus; his yes per Batch | yes |
 | 5 `[done 12/23]` | The Sonnet rehearsals; an outside model read the explanations in his place; `build.toml` | Opus; GPT-6.2 Sol; him | yes, before the build |
 | 6 `[done 12/23]` | **The build**: two Batches, the checks, the records | his yes, twice | yes |
-| 7 | Opus's read and the outside model's; **then his, of §11.1's part** (*changed 12/23*) | fresh Opus; GPT-6.2 Sol, his yes; him | as he goes |
-| 8 | The figures, the explanation's second half, the audit, Phase 5's close | Opus; him | the close |
+| 7 `[done 12/23]` | Opus's read and GPT-6.2 Sol's; Gemini's of what they disputed (*changed 12/23, §18g*) | Opus; GPT-6.2 Sol and Gemini, his yes | yes |
+| 8 `[done 12/23]` | The figures, the explanation's second half, the audit, Phase 5's close | Opus; him | the close |
 
 **While he reads**, Phase 6 can start: the previews use made-up records, and its results and methods pages need nothing
 from here (Part A's D8).
@@ -596,7 +595,8 @@ trials:
 
 ### 18d. Who read what, as built, 2026-12-23
 
-Built by Opus, $0. `demo/reads.py` is new; `review.py` and the read half of `records.py` are rewritten.
+*As first built; the sheets were taken out the same evening (§18g).* Built by Opus, $0. `demo/reads.py` is new; `review.py` and the
+read half of `records.py` are rewritten.
 
 - **`demo/review/<run>/reads.toml`** holds each model's read, under a name from a fixed list, and each finding that holds. A finding
   either withholds the card (a wrong label takes the explanation with it; a wrong explanation leaves its label) or sends it
@@ -629,13 +629,76 @@ Built by Opus, $0. `demo/reads.py` is new; `review.py` and the read half of `rec
 - **`review.py` has a new command, `chunks`:** one yes, one typed key and one test call for all 16, under a cap no yes can raise.
   Cap $1.60; *estimated* $1.10 to $1.35, line 6.
 
+### 18f. What the outside read found, 2026-12-23
+
+GPT-6.2 Sol, effort `medium`, 16 chunks, **$0.94** (line 6). Replies: `evidence/phase-5/build-review/sol/`. It accounted for all 870
+items, and every finding was checked by Claude against the rule and the story: `resolutions.tsv` there has each one's outcome.
+
+- **The measures.** It caught **8 of the 8** planted mistakes. Of Opus's 14 findings it raised the same fault in **12**. It flagged
+  one more for another reason (NCT07573111 position 3) and passed one (NCT07172958 position 28). The planted ones were made to be
+  clearly wrong, so 8 of 8 says little about subtle ones.
+- **It is much stricter than Claude.** It flagged 288 real cards, 230 of them *serious*. Most are a detail left out or a plainer word
+  (`allergy` for `allergy or hypersensitivity`), beside the trial's own rule.
+- **It found real faults Opus had missed.** 22 more cards are withheld: 6 labels and 16 explanations. Among them: a trial whose
+  people are parents, explained as if they were children (NCT06323044 position 5); a birth control and a pregnancy rule left open
+  for a nine-year-old; two parts of trials that are closed or completed, not said to be; and nine more of the "only one has to fit" or
+  approval kind. One of the 22 (NCT04978727 position 3) neither had flagged: it has the same fault as position 24, which Sol did.
+- **Withheld in all: 36 cards,** 13 labels and 23 explanations. **Six more** Claude was unsure of.
+- **Not taken as serious: 191 cards** that Sol called serious. 21 of its label findings go against the approved judgment prompt; 34
+  findings are about options between groups or age bands, where a child is in only one; the rest are wording, detail or a loose telling.
+  **Claude alone made that call, and both the text and the call come from the same company.** §18g is how it was settled.
+
+### 18g. The third read, and no person's, 2026-12-23
+
+**Why.** §11.1 sent him every serious disagreement, expecting a few; there were 191, and six more Claude was unsure of. He agreed to
+read ten of the 191. After three he stopped, rightly: the questions were about transfusion wording and steroid exceptions. *His
+answers:* one card he read as Sol did (NCT04696029 position 24), and it is withheld. One he would not put before Sam's parents, being about
+another cancer, which became a decision for Phase 6: **rules that don't seem to apply sit in a closed section.** The third he let stand.
+
+**What was sent.** Gemini 4 Hydrogen, effort `medium`, 9 chunks: the 197 cards, each with Sol's objection, to be called *holds*, *minor* or
+*wrong*. Mixed in, unmarked: the 8 planted mistakes with Sol's true objections, 5 good cards with false objections, and 13 cards that Opus and
+Sol had both faulted. `evidence/phase-5/tiebreak/` has the brief, the inputs, the key and the replies. **$0.82 by the ledger**, line 6.
+
+- **On the known answers:** all 8 planted mistakes upheld, all 5 false objections rejected. Of the 13 both models had faulted it upheld 9; those
+  13 are withheld all the same.
+- **On the 197:** it upheld **21**. The other 176 it called minor (154) or wrong (22), as Claude had. So Sol's *serious* was mostly strictness,
+  and Claude had been too lenient on about one in ten.
+- **It is not proof.** The planted mistakes are plain ones, and three models can share a blind spot.
+
+**`planning/07` §12 asks how many explanations a person read.** The answer published is none of 804. That doc is frozen by the
+`eval-v1` lock, so it is not patched; this section is the record.
+
+**In all, 58 cards are withheld:** 26 labels and 32 explanations. **804 of the 863 explanations are shown.**
+
+**The code:** the sheets and `demo/review.py` are gone (§18d describes them as first built). `reads.toml` has a `[tie_break]` table naming the
+cards the third model read; nothing is shown until all three reads are in; each record names the models that read a card and says
+`person_read: 0`. `demo/figures.py` counts §13's figures from the saved replies, writes `demo/figures.json` (its own file, since
+`summary.json` is rebuilt from Part A's inputs) and the tables, and `demo-check` counts them again. `review.py chunks` waits out a
+hold OpenRouter puts on credit, which stopped this run twice.
+
+### 18h. The audit at the close, 2026-12-23
+
+| §19 | Found |
+|---|---|
+| 1. Every rule and lead-in in a record | **Yes:** 1,001 lines in 32 records, each with an explanation or a reason; a test compares them with the split files |
+| 2. Checked or marked, and rebuilt | **Yes:** `demo-check` rebuilds all 32 and the figures |
+| 3. Who read what | **Yes, as patched:** Opus and Sol 862 each, Gemini 197, a person none |
+| 4. No label without a cited sentence | **Yes:** none of the 1,001 |
+| 5. Spend and figures | **Yes:** line 5 $0.42 of $0.50, line 6 $6.01 of $8.50; `evidence/phase-5/part-b-figures.md` |
+| *Found at the close* | Version `0.5.0` could not read `build-1`: a run's recorded package version had to equal today's. Fixed, with a test; what was sent is still compared byte for byte |
+| 6. Checks, the word check, the explanation | **Yes:** the word check is part of every explanation's checks; `docs/demo-explained.md` is whole. CI is read after the push |
+
+**Below target, and published:** the median trial's explanations read at SMOG grade 9.0 against a target of 8 (4 of 32 trials meet it).
+**Not checked by anyone with medical training:** all of it.
+
 ## 19. Definition of done (this part's share of the scope doc's)
 
 1. **Every rule and lead-in of the 32 trials is in a record**, with an explanation, a role that explains why it has none,
    or "no explanation is available" (scope DoD 5).
 2. **Every record passed its checks or is marked**, and `demo-check` rebuilds all of them from the saved replies.
 3. ~~Every explanation that will be shown was read by him~~ **Every explanation that will be shown was read by Opus and by the
-   outside model, and by him where §11.1 says**, and both counts are recorded (scope DoD 6, *as patched 2026-12-23*).
+   outside model, and by a third where they disagreed; by no person** (§11.1), and the counts are recorded (scope DoD 6, *as patched
+   2026-12-23*).
 4. **No label but "the story doesn't say" stands without a cited sentence**, proved by a test over the records.
 5. **Spend is inside lines 5 and 6** by the ledger, and §13's figures are published (scope DoD 7).
 6. **`make check` and CI are green**, the word check runs over every explanation, and the explanation's second half exists

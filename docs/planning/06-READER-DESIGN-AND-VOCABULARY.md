@@ -23,6 +23,8 @@
   search, the trial page shows the data's processing date, and the methods page states the request and why.
 - **Patched 2026-12-23 (his, Phase 5 Part B IMPLEMENTATION doc D1, D2 and D4):** §4.2, the evidence rule covers every
   label, alternatives, and lines shown without a label; §9, the reading-level code is this repo's own.
+- **Patched 2026-12-23 (his, Phase 5 Part B doc §18g):** §7, explanations are shown that no person has read, and the page says so;
+  the rules labeled "Doesn't seem to apply to this story" sit in a closed section the reader can open.
 - **Read after:** `05-EVOLUTION-PLAN`. **Read before:** `07-EVAL-SPEC`.
 - **What it settles:** who reads the site and what each needs first; the tone; the words used and the words never
   used; how the patient stories are made; what every surface may claim; the visual direction; the reading-level

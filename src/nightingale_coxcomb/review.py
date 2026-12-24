@@ -20,7 +20,9 @@ answer is a failure** (non-zero exit), charged, and never written out as ``revie
 arguments, sends **each input as a review of its own**, one after another, for one ``yes``, one typed key and
 one test call. ``--cap`` is a wall for the whole command: a chunk is sent only if its worst case fits what the
 cap has left, and no ``yes`` raises it. Each chunk has its own folder under ``--out-dir``. The first failure
-stops the command; run again, it skips the chunks that finished and tries a failed one in a new folder.
+stops the command; run again, it skips the chunks that finished and tries a failed one in a new folder. **One
+refusal is waited out instead:** HTTP 402 with no usage and the reason ``in_flight_budget_exhausted``, which
+is OpenRouter holding credit for calls just made (it stopped the 2026-12-23 tie-break twice).
 
 ``python -m nightingale_coxcomb.review outline`` prints each ``instrument/`` module's first docstring
 paragraph, for the review's inputs (§8.3). It reads no data file and sends nothing.
@@ -60,6 +62,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Mapping, Sequence
@@ -87,6 +90,9 @@ TEST_ANSWER_TOKENS = 256
 TIMEOUT_SECONDS = 900.0
 CONTINUATION_ID = "gemini-continuation"
 MAX_STEPS = 4  # the review call and at most three continuations, each still under --cap
+HELD_REASON = "in_flight_budget_exhausted"
+HELD_WAIT_SECONDS = 150.0  # its Retry-After said 120 on 2026-12-23
+MAX_HELD_WAITS = 4  # for one chunk
 CENT = Decimal("0.01")
 # The ledger lines a charge can name: CAPS' keys, with the pooled "3+4" named by its two lines.
 LINES = tuple(sorted({key for key in ledger.CAPS if "+" not in key} | set(ledger.POOLS)))
@@ -103,6 +109,10 @@ class ReviewRefused(Exception):
 
 class ReviewFailed(Exception):
     """Something was sent and the result cannot be used. A person reads the message."""
+
+
+class HeldBack(ReviewFailed):
+    """OpenRouter refused before the model saw anything, for credit still held by calls just made. Free."""
 
 
 class TransportError(Exception):
@@ -148,6 +158,7 @@ class Tools:
     environ: Mapping[str, str] = field(default_factory=lambda: os.environ)
     today: Callable[[], date] = date.today
     utc: Callable[[], str] = _utc_now
+    sleep: Callable[[float], None] = time.sleep
     ledger_path: Path = ledger.LEDGER
 
 
@@ -457,6 +468,13 @@ def _require_complete(answer: Answer, label: str, text: str | None = None) -> No
         )
 
 
+def _held_reason(parsed: Any) -> Any:
+    try:
+        return parsed["error"]["metadata"]["reason"]
+    except (KeyError, TypeError):
+        return None
+
+
 def _call(
     tools: Tools,
     request: Request,
@@ -506,6 +524,11 @@ def _call(
         raise ReviewFailed(
             f"A PERSON MUST LOOK: the {label} call answered HTTP {response.status} with no usage, so nothing "
             f"was charged. Check OpenRouter's activity page. The reply is in {raw}"
+        )
+    if response.status == 402 and usage is None and _held_reason(parsed) == HELD_REASON:
+        raise HeldBack(
+            f"the {label} call was refused: OpenRouter is holding credit for calls just made (nothing was "
+            f"charged). The reply is in {raw}"
         )
     if not ok:
         charged_text = (
@@ -846,6 +869,31 @@ def _chunk_folder(out_dir: Path, source: Path) -> Path | None:
         number += 1
 
 
+def _call_waiting(
+    tools: Tools, request: Request, chunk: _Chunk, key: str, price: Price, again: str
+) -> tuple[Request, Answer]:
+    """One chunk's call, waiting out OpenRouter's hold; each attempt is saved in a folder of its own."""
+    body = _body(request, chunk.messages, request.reasoning_tokens, request.answer_tokens)
+    one, waits = chunk.request, 0
+    while True:
+        try:
+            return one, _call(tools, one, key, price, label="review", stem=_step_stem(1), body=body)
+        except HeldBack as error:
+            if waits == MAX_HELD_WAITS:
+                raise ReviewFailed(f"{error}. It was waited for {waits} times. {again}") from error
+        waits += 1
+        tools.say(
+            f"OpenRouter is holding credit for the calls just made. Nothing was charged. Waiting "
+            f"{HELD_WAIT_SECONDS:.0f} seconds, then trying again ({waits} of {MAX_HELD_WAITS})"
+        )
+        tools.sleep(HELD_WAIT_SECONDS)
+        folder = _chunk_folder(request.out_dir, one.inputs[0])
+        if folder is None:
+            raise ReviewFailed(f"{one.inputs[0]} finished while it was being waited for. {again}")
+        folder.mkdir(parents=True, exist_ok=True)
+        one = replace(one, out_dir=folder)
+
+
 def chunks(tools: Tools, request: Request) -> int:
     """Each of ``request.inputs`` as a review of its own, in order, never past ``request.cap`` in all."""
     _refuse_key_in_environment(tools)
@@ -908,18 +956,10 @@ def chunks(tools: Tools, request: Request) -> int:
         if number == 1:
             spent += _test_call(tools, chunk.request, key, price).charged
         tools.say(f"chunk {number} of {len(waiting)}: {chunk.request.inputs[0].name}")
-        answer = _call(
-            tools,
-            chunk.request,
-            key,
-            price,
-            label="review",
-            stem=_step_stem(1),
-            body=_body(request, chunk.messages, request.reasoning_tokens, request.answer_tokens),
-        )
+        one, answer = _call_waiting(tools, request, chunk, key, price, again)
         spent += answer.charged
         try:
-            _finish(tools, chunk.request, [answer])
+            _finish(tools, one, [answer])
         except ReviewFailed as error:
             raise ReviewFailed(f"{error}. {again}") from error
     tools.say(f"all {len(waiting)} chunk(s) finished; ${spent} charged by this command")

@@ -141,7 +141,7 @@ STDLIB_ONLY = (
     "demo/splitter.py",
     "demo/splitter_score.py",
     # Added 2026-12-23 (Phase 5 Part B step 2). Not listed: ``inputs.py``, which reads stories.py, and the
-    # modules that import it (``runfiles.py``, ``run.py``, ``reads.py``, ``review.py``, ``records.py``,
+    # modules that import it (``runfiles.py``, ``run.py``, ``reads.py``, ``records.py``, ``figures.py``,
     # ``report.py``).
     "demo/roles.py",
     "demo/requests.py",

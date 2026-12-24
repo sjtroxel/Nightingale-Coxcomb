@@ -2,8 +2,50 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-23, ~6:00 PM (PHASE 5 PART B, STEP 6 DONE; THE OUTSIDE READ NEXT)
+## START HERE — where things stand, 2026-12-23, ~7:30 PM (PHASE 5 CLOSED; PHASE 6, THE SITE, IS NEXT)
 
+> **Phase 5 is closed** (version `0.5.0`; the audit is Part B doc §18h). **This block rides in the close commit; read its CI first.**
+> Spend **$14.83 of $30**; he agreed on 12/23 to go past $15, to about $17.20 (`planning/03` §4).
+>
+> **What exists:** four made-up stories, 32 real trials, 1,001 rules and lead-ins, each in a record under `demo/records/`. **804 of 863
+> explanations can be shown.** Every other line has its reason in the record. Phase 6 reads `demo/records/`, `demo/summary.json` and
+> `demo/figures.json`, and nothing under `demo/runs/`.
+>
+> **Who read the explanations:** Opus and GPT-6.2 Sol read all 862 that passed; Gemini 4 Hydrogen settled the 197 they disagreed on; **no
+> person did, his decision** (§11.1, §18g). The site must say so. He is not to be asked to referee medical wording again.
+>
+> **Next: Phase 6's IMPLEMENTATION doc, Part A** (`docs/phases/phase-6-site.md`), approved by him just before it is built.
+>
+> **For Phase 6:**
+> - **Decided, his:** rules labeled "Doesn't seem to apply to this story" sit in a closed section the reader can open.
+> - A card can have its label and no explanation (`label_shown` true, `shown` false), or neither.
+> - A trial with a donor list asks "Would Jess need a donor for this trial?" on some 17 rules in a row.
+> - No page may say "only one has to fit" from the model's `option` flag: it was wrong on rules that must all be met, so the records
+>   leave it out.
+> - `planning/04` §3.1 has a person look at every page before launch. That is Phase 7's, and is his to settle then.
+>
+> **Known and published:** the median trial reads at SMOG grade 9.0 against a target of 8. `planning/07` is frozen by the `eval-v1`
+> lock and cannot be patched, so the answer to its "how many did a person read" is in Part B doc §18g and `demo/figures.json`.
+>
+> **Money:** the Anthropic balance is about $8.08. **OpenRouter has about $0.25**, and the pre-launch review (about $0.43, line 7) needs a
+> top-up first. From 12/24 the runner asks for the Console's balance and month's spend. The price file is refused after **2027-01-09**.
+>
+> **The 1/17 target is kept.**
+>
+> **Open, his:** the README's status line and `SELECTION_WORDS`, to re-read in his own words by Phase 6-7; the questions at the end of each
+> half of `docs/demo-explained.md`.
+
+## 2026-12-23, ~7:15 PM — Phase 5 Part B, step 7 under way (the START HERE block as it stood)
+
+> **DECIDED, his, 12/23 ~6:47 PM, and it replaces the two decisions on reading below: he reads no explanations.** The ten disputed
+> cards turned out to be medical fine print, not a fair question for him. A model from a third company reads the disputed cards instead.
+> **Next:** (1) Claude goes back through the 191 with a stricter bar (anything the trial's own words do not support is withheld) and
+> withholds the 6 it was unsure of; (2) a Gemini model reads what is still disputed, his typed yes first (prices read live 12/23:
+> Gemini 4 Hydrogen $1.50/$7.50, Carbon $4/$20 a million; about 36,000 tokens of cards; OpenRouter has about $0.92 left); (3) `reads.py`,
+> `review.py` and `records.py` change so that no person's sheet is needed; (4) §11.1, `planning/04` §3.1-§3.2, `06` and `07`'s human
+> review line are patched: **the site says plainly that no person read the explanations.** `04` §3.1 also has a person look at every page
+> before launch: raise that in Phase 6, not before.
+>
 > **`build-1` is in:** 879 rules judged, 863 explained, **$3.44** against $5.90 planned (`39ca36a`, CI green). Spend **$13.07 of $30**.
 > Findings: Part B doc §18c.
 >
@@ -19,14 +61,23 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > **Decided, his, 12/23:** a wrong **label** is handled like a wrong explanation: the card shows the trial's rule, with no label and no
 > explanation (§11.1 item 2). Seven look wrong so far (§18c).
 >
-> **Next, in order:** (1) GPT-6.2 Sol's read of every explanation, **set up and not sent** (doc §18e): he runs
-> `bash scratch/build_review.sh`, cap $1.60 of line 6; (2) its findings
-> checked and settled in `demo/review/build-1/reads.toml`, with Opus's 14; (3) `review-sheets` makes his 20 (yes or no, no notes), and a
-> second sheet if any card is disputed; (4) `records` again, then step 8.
+> **The outside read is in and settled** (doc §18f, $0.94; spend **$14.01 of $30**, and the plan is looked at again at $15). It caught 8
+> of 8 planted mistakes and 12 of Opus's 14. **36 cards are withheld, 6 go to him.** **This block rides
+> in that commit; read its CI first.**
+>
+> **Decided, his, 12/23:** of the 191 more cards Sol called serious and Claude did not, he reads **ten drawn at random**. If more than
+> one is not fine, the other 181 are gone through again first.
+>
+> **Next, in order:** (1) **he reads two sheets**, 36 cards, yes or no, no notes: `demo/review/build-1/person-20.md` and
+> `person-disputed.md`; (2) check the ten and the 20 against their limits (one "no" each); (3) `records` again, then step 8.
 >
 > **From 12/24 the runner asks for the Console's balance and month's spend.** The price file is refused after **2027-01-09**.
 >
 > **Reading level is above target:** SMOG 7.7 to 10.9 by trial, target 8 (`planning/06` §9). Published either way.
+>
+> **For Phase 6, his reaction while reading, 12/23:** he would not put a rule for a different cancer in front of Sam's parents, since it
+> has nothing to do with him. Every rule must still be shown (`08` H1), so **decided, his:** the "Doesn't seem to apply to this
+> story" rules sit in a closed section, seen only if the reader opens it. The Phase 6 doc carries this.
 >
 > **For Phase 6:** a trial with a donor list asks "Would Jess need a donor for this trial?" on some 17 rules in a row.
 >
