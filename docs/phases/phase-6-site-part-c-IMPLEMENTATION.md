@@ -1,9 +1,9 @@
 # Phase 6 — The Site, Part C (the showcase and its film): IMPLEMENTATION
 
-> **NOT APPROVED AS IT STANDS. The concept is open (2026-12-24, ~2:55 AM).** He approved a first version at ~2:42 AM, saw its opening scene as a
-> working sketch, and turned the concept down (§1). **What still stands, his:** there is a showcase, at its own address, which posts link to
-> directly; the family home opens at `/`; motion and a silent film are allowed here only; every screen size is designed for from the start. **What is open:** the new concept's detail, the
-> scenes, the look and the address. **Nothing is built until he approves a new §1 and §4.**
+> **APPROVED, TENTATIVELY, 2026-12-24 ~9:06 AM (his): "i tentatively approve everything as recommended", and `/window/` as the address (§13). Step 1 is done (§11).** Rewritten the same morning around the lit
+> window, after he watched a 30-second test film (~8:58 AM: "yes, it does. nice works"). *Tentatively* means he may still change a scene when he sees the page.
+> **Stands from before, his:** a showcase at its own address, which posts link to directly; the family home opens at `/`; motion and a silent film are allowed here only; every screen size is designed
+> for from the start. **Open:** §13. Two earlier concepts were turned down (§1); neither comes back.
 > It carries out what he asked for on 2026-12-23, ~7:25 PM: a dual-purpose site, one side plain and businesslike and one side cinematic. Written from the
 > scope doc's amendment; `planning/00` §2 and §4; `planning/04` §3.1 and §5; `planning/06` §4-§8; `planning/07` §1, §7 and §13; the committed results in
 > `benchmark/results/`; and the live research in §2. Part A's doc (`phase-6-site-part-a-IMPLEMENTATION.md`) sets the shell this part stands on.
@@ -29,11 +29,23 @@ official document readable, and nothing about the war (`planning/00` §2 has the
 **He also asked whether the name itself is flawed.** Claude's view: no. "Nightingale" says nursing and care, and the trouble came from the scene, not the name;
 changing it would touch the repo, the address and most of the docs. **His to settle, by day, if it still bothers him.**
 
-### The direction in its place (his yes to it, ~2:58 AM: more color, and the magic moment, are necessary; the detail still needs his approval)
+### Also turned down, 2026-12-24, ~8:23 AM (his): the "magic moment"
 
-**Open with the project itself.** A wall of real trial rules that nobody could read; it breaks apart and the pieces become clear cards; then the 959 judgments sort themselves as
-five AI setups take the same test. Nothing needs explaining, for either kind of reader. **It should be bolder than the sketch was:** more color, more depth, more movement. The results
-may still form petals, as a quiet nod to the name and no more.
+The wall of trial rules that breaks apart into cards, and the 959 judgments that sort themselves. His word was "ridiculous": this is not a game show. Claude had read "magic moment" as a
+visual trick; he meant a feeling, "more cinematic/emotion stirring on the fancy side". **Do not bring back exploding text, swarming dots or any other effect for its own sake.**
+
+### The lit window (his: the direction ~8:28 AM, the look ~8:58 AM, 2026-12-24)
+
+**What you see:** a dark house late at night, one warm window. Inside, a kitchen table: a lamp, a cup of tea, reading glasses, a printed trial with a pencil question mark beside one line. Nobody is
+shown, only signs that someone has been sitting there reading. Night slowly turns to morning, the lamp goes off, sunlight reaches the page, and **that same line is given in plain words.** Then, in
+daylight, the page says what the project is, what it measured and what it found.
+
+- **Color:** midnight blue, amber lamplight, dark red wood, soft dawn.
+- **The line to hold:** morning means "now I can read this", never "everything will be fine". Nothing suggests a child in the house, or how anything turns out.
+- **How the pictures are made:** he has no lamp or camera for a shoot, and free stock footage had nothing that fits. So the room is a **3D scene, lit by simulated light and rendered on his laptop** with
+  Blender (free) and objects from Poly Haven (public domain). The same room, camera and table from midnight to morning. **No image or video model is used.**
+- **Where it lives:** `web/scene/` (the scripts, and `assets.toml` with every borrowed file's size and hash); the pictures are in `web/src/window/`. The first test film is in
+  `scratch/previews/lit-window-2026-12-24/`, not in git.
 
 ## 2. Facts checked 2026-12-24
 
@@ -46,6 +58,9 @@ may still form petals, as a quiet nod to the name and no more.
 | Scroll-driven animation in CSS alone | Now in every major browser: Chrome 115, Safari 26, Firefox 159 (2026-10-27) | Mozilla's compatibility data; InfoQ |
 | Animation library | GSAP 3.15.1 with ScrollTrigger: **46 KB** compressed, free for any website including commercial. It is not open source, so it is installed and never copied into the repo. Motion 15.0.3: 36 KB, MIT. three.js 0.188.0: **136 KB** for the few pieces needed | sizes measured this morning in a scratch folder; GSAP's license page |
 | Making the film | ffmpeg with H.264 and AV1 is installed; so are Playwright's browsers. Remotion is free for one person, and not needed | his laptop; Remotion's license page |
+| Rendering the scene *(added ~9 AM)* | Blender 5.3.1 as a Python package runs on his RTX 4050: about 7 seconds for a 960-wide test frame | measured |
+| Weight of the pictures *(the final set)* | All thirteen for one screen, as AVIF: **770 KB for a large wide screen, 437 KB for a small one, 628 KB for a sharp phone, 381 KB for a lighter one** | measured |
+| Poly Haven's license *(added ~9 AM)* | CC0: any use, commercial included, no credit required. It asks for a mention, and gets one | its license page and FAQ |
 
 ## 3. What the page may never do
 
@@ -60,33 +75,37 @@ The showcase is on the same site a parent may be reading, so rule zero holds her
    JavaScript turned off or a screen reader gets the whole story.
 6. **The scroll is never taken over.** The reader's own scrolling moves the scenes, forward and back, at their speed. No
    forced smooth-scrolling, no sound, no loading screen, no custom cursor.
+7. **It says what the pictures are:** made on a computer, with real words on the page on the table. Nobody is led to think it is a photograph of a real family's kitchen.
+8. **The trial on the table is not a suggestion.** The page says why it was picked (§4, scene 2) and links to all of its rules.
 
-## 4. The scenes (a proposal, for his approval)
+## 4. The scenes (approved, tentatively, 2026-12-24)
 
-Four, in two layers (§11). Scenes 1, 2 and 4 are what remained of the first version once the history came out; scene 3 is an open question. Each is written as **what you see**, **what is
-true about it**, and **what a still looks like**.
+Five, in two layers (§11). The first three are the film he saw. **Every word below that is not a quotation is a placeholder; his replace them (§8).**
 
-### Scene 1. The page nobody can read *(layer 1; the signature)*
+### Scene 1. The house *(layer 1)*
 
-- **You see** a wall of text fill the screen edge to edge: one real trial's rules, exactly as published. It holds, a
-  beat too long. Then it comes apart along its real seams. Every rule lifts out and settles into order, and one comes
-  forward and becomes **the actual card from the family pages,** the trial's words in one voice and the plain words in another.
-- **True:** the text is the real record, cut by the project's real splitter, with its date and NCT number. The trial is chosen
-  by a stated rule, the longest in the sample (NCT04978727, 114 lines), not for its looks. No story is attached and no label is shown.
-- **Then** the first door: "This is what a family sees," to the family home.
-- **Still:** the wall beside the card.
+- **You see** a dark house, a tree against a deep blue sky, one lit window with an orange lamp just visible inside. As you scroll, you drift slowly toward it.
+- **Words:** one short line. *Placeholder: "It's late."*
 
-### Scene 2. 959 judgments, five setups *(layer 1; the result)*
+### Scene 2. The page on the table *(layer 1)*
 
-- **You see 959 dots, and each one is a real judgment** that physicians labeled. For each setup the dots sort themselves:
-  agreed with the physicians, or didn't. The agreed ones gather into a petal. **Every dot takes the same
-  room, so the petal's area is the count,** with no way to exaggerate. A thin arc marks what a script
-  scores by always giving the most common answer: 65.1%.
-- **The turn:** the free model on a laptop lands at 58.7%, **under that line, though its interval reaches 65.1%, so the page says it did no
-  better than the line, never that it did worse.** Then it is trained on a larger open model's answers,
-  the dots that changed move, and it rises to 70.7%.
-- **Then the petals flatten into the plain chart,** because petals are beautiful and hard to compare. Five points, five
-  intervals, the floor, and the physicians' own range:
+- **You see** the kitchen table by lamplight, then the page up close: the small print, the pencil lying across it, the question mark. *Placeholder: "Someone is still up, reading."*
+- **Then the line itself,** under the label "The trial's words": "Total bilirubin ≤ 1.5 x upper limit of normal (ULN) for age".
+- **True:** the page is the real text of NCT06172296, lines 15 to 34 of its 44, as saved on 2026-12-21. It was picked because those lines are dense lab limits with nothing frightening in them, and
+  because this one has a clear explanation in the project's record. The page says so in a sentence. The pencil marks are ours.
+  ClinicalTrials.gov's terms ask that changes be stated (`DATA-LICENSES.md`), so the page also says: an excerpt, laid out again, with pencil marks added.
+
+### Scene 3. Morning *(layer 1; the signature)*
+
+- **You see** the night turn to morning at the speed you scroll: blue, then a pink and gold dawn, then daylight. The lamp goes off. Sun reaches the page.
+- **Then the same line,** under the label "In plain words": "Bilirubin, a liver blood test, must be no more than 1.5 times the upper limit of normal for the child's age."
+- **True:** that is the record's own explanation, word for word. Beside it: an AI model wrote it, other AI models read it, and no doctor or other person checked it.
+- **The first door:** this trial's page on the family side, with every one of its rules.
+
+### Scene 4. What was measured *(layer 1; the result)*
+
+- **You see** the picture give way to a calm page in the morning's colors. No effect: a few sentences and **one clean chart.** Five points, five intervals, the most-common-answer line and the physicians'
+  own range:
 
 | Setup | Agreed, of 959 | Share | 95% interval |
 |---|---|---|---|
@@ -97,31 +116,24 @@ true about it**, and **what a still looks like**.
 | Free model, as published | 563 | 58.7% | 52.5-65.1% |
 | *Always the most common answer* | *624* | *65.1%* | *59.9-69.6%* |
 
-- **True:** dot by dot, from the committed replies and the frozen scorer; a test holds each setup's dots equal to its published count. **Written on
-  the chart:** adults' written case descriptions, never children's; each physician's own labels scored 88.7-90.0% against the consensus, by the paper; the
-  fine-tuning gain is 12.0 points (98.3% interval 1.4 to 21.3), which the test calls distinguishable **and which could be small**.
-- **Still:** the plain chart, which is also the page's main picture for search and sharing.
+- **Written on the chart:** adults' written case descriptions, never children's; each physician's own labels scored 88.7-90.0% against the consensus, by the paper; the free model as published did no
+  better than the most-common-answer line (its interval reaches it, so never "worse"); the fine-tuning gain is 12.0 points (98.3% interval 1.4 to 21.3), distinguishable **and possibly small**.
+- **Why it follows from the kitchen:** the question scene 3 leaves open is whether a machine's reading of that page can be trusted. This is the test of it.
 
-### Scene 3. What went wrong *(layer 2; open, his)*
+### Scene 5. How it was kept honest, what went wrong, and the doors out *(layer 2)*
 
-- **You see** a short, plain list of what went wrong here or fell short: the splitter that put "Pregnant or breastfeeding" on the wrong list and was fixed; the
-  explanations that read at grade 9 against a target of 8; 59 of 863 explanations withheld; and that no person checked the rest. Each line links to its place in the repo.
-- **It came from the turned-down story,** so whether it stays is his call again. The case for it on its own: hardly any showcase admits anything, and a senior engineer would remember it.
-
-### Scene 4. How it was kept honest, and the doors out *(layer 2)*
-
-- **You see** the test sealed before any setup saw it, one reveal, the total spent against the $30 limit, and time and
-  cost per thousand judgments. Then the doors: the results, the methods, the code, and the family side.
-- **The film** (§9) is offered here, never autoplayed.
+- **You see** a few plain lines: the test was sealed before any setup saw it and scored once; what it all cost against the $30 limit; time and cost per thousand judgments.
+- **What went wrong** *(D4; recommended: keep, as three or four lines)*: the splitter that put "Pregnant or breastfeeding" on the wrong list, and was fixed; explanations that read at grade 9 against a
+  target of 8; 59 of 863 withheld; no person checked the rest. Hardly any showcase admits anything, and a senior engineer would remember it.
+- **The doors:** the results, the methods, the code, the family side, and the film (§9), never autoplayed.
 
 ## 5. Every screen, from the first sketch
 
 - **Designed for a phone held upright first, then widened.** Each scene has two compositions, tall and wide, not one
-  squeezed. On a phone the picture fills the width and the words sit below it, never on top of it.
+  squeezed. On a phone the words sit in the dark space under the table or below the picture, never over the page or the window.
 - **The same nine widths, phone-on-its-side and three browser engines as Part A §11,** with a picture of every scene at its start,
   middle and end.
-- **Slower phones get a lighter version by measurement, not by guessing the model:** if frames run slow in the first second, the effects thin out, never the
-  959 dots, since each is one judgment.
+- **The scene is rendered twice,** once wide and once tall, with the camera placed for each. The tall one leaves the dark under the table for the words. Each screen loads only its own set.
 - **Less motion** (`prefers-reduced-motion`), or a **"Show without motion" button** that anyone can press: the stills, in
   order, with all the words. Designed as a real version of the page, not a fallback.
 
@@ -129,31 +141,31 @@ true about it**, and **what a still looks like**.
 
 - **The page is finished HTML like every other** (Part A §4), with every word and every still in it. **One script then brings it to
   life.** If the script fails, the page is still complete.
-- **GSAP with ScrollTrigger** ties each scene to the reader's scroll, and its own media handling switches between tall, wide and no-motion.
-  D2 has the alternatives.
-- **The moving pieces are drawn by the graphics chip with a small hand-written WebGL program,** so there is room for depth and a great many particles. If the new concept
-  wants true 3D, three.js (136 KB) is reconsidered in D2. *Measured in the sketch: about 18,000 dots on ordinary canvas took 17 ms a frame with no graphics chip, right at the limit for smooth motion.*
-- **No React in the browser here either.** That keeps the page under the existing 100 KB budget for code: about 46 KB of GSAP plus ours.
-- **Weight: at most 1.5 MB before anyone plays the film,** close to the lightest of the winners measured in §2 (1.4 MB).
+- **The scenes are still pictures, and the scroll decides which two are blended.** About eight pictures carry the night to morning; a slow push in is a gentle enlargement. **One small script of ours, no
+  animation library and no WebGL** (D2). *The earlier plan needed 46 KB of GSAP and a custom graphics program.*
+- **The scene's scripts live in the repo** (`web/scene/`): the room, the printed page, the film, and a downloader that pins every borrowed object by checksum. Blender is a tool for making the pictures, not
+  a dependency of the project; CI never runs it. The finished pictures are committed.
+- **No React in the browser here either.** The page's own code stays far under the existing 100 KB budget.
+- **Weight: at most 1 MB before anyone plays the film,** under the lightest of the winners measured in §2 (1.4 MB).
 - **Speed, measured on a slowed-down phone profile:** the first scene readable within 2.5 seconds; no page jumping; scrolling
   that stays smooth, with no freeze over 50 ms once loaded.
-- **Security policy:** `media-src 'self'` for the film. Step 1 proves GSAP and WebGL run under the current policy, served as Vercel
-  will serve it. If GSAP needs a looser one, D2 is reopened rather than the policy loosened.
+- **Security policy:** `media-src 'self'` for the film. Nothing else about the policy changes.
 
-**New data, one file:** `web/src/data/judgments.json` (959 rows, agreed or not for each setup). It is written by a new module from the committed replies
-through the frozen scorer, checked byte for byte in `make check`. It is the published result drawn one dot at a time: no new figure and no
-new analysis. Nothing in `instrument/` changes, so the lock holds.
+**No new data.** The chart reads the committed results; the two quoted lines are read from `demo/records/NCT06172296.json` when the site is built, never typed in. Nothing in `instrument/` changes, so
+the lock holds.
 
-## 7. The look (open)
+## 7. The look
 
-- The old-paper look came from the turned-down story, so **it is open again, here and on the family side** (Part A §5, D2). The new previews offer clearly different directions, not one with variations.
-- **Bolder than the sketch:** color, depth, movement. Still not the machine-made look §2 describes, and not a black page with a glow.
+- **The showcase's look is the pictures'** (his, 12/24): night blue, lamplight, dark wood, morning. The type is a book serif, EB Garamond in the test. **Its figures must be the upright kind:** the default "1"
+  looks like a capital I, which turned "≤ 1.5" into "≤ I.5" in the first cut.
+- **Improved in step 1 `[done 2026-12-24]`:** a real winter sunrise over water, with a blue, a rose and a gold stage before daylight; bare trees; a garden table and a planter by the house; print sharp enough to
+  read in the close-up.
+- **The family side's look is still open** (Part A §5, D2). It should feel like the same house in the morning: light, wood, the same serif for the trials' words.
 - **In the results, no color ever means bad or good.**
-- The two sides should still feel like one project.
 
 ## 8. The words
 
-**Under 250 words of his on the whole page.** The pictures do the work. About 14 short pieces: a title, one or two sentences a scene, the
+**Under 250 words of his on the whole page.** The pictures do the work. About 14 short pieces: a title, a line or two a scene, the
 doors. Claude outlines each with its facts and critiques, or drafts on a pass where he asks. The sentences that state results are drafted by
 Claude from `planning/06` §5's templates and approved by him word for word (scope decision 5). The trial's words are quoted, with their source.
 
@@ -161,10 +173,11 @@ Claude from `planning/06` §5's templates and approved by him word for word (sco
 
 **For LinkedIn, the film is the showcase,** because most people there will never click. So it is planned as its own piece.
 
-- **35 to 45 seconds, silent, words on screen,** in two shapes: tall (1080 by 1350) for the feed, wide (1920 by 1080) for the
+- **About 30 to 40 seconds, silent, words on screen,** in two shapes: tall (1080 by 1350) for the feed, wide (1920 by 1080) for the
   site and the README. The first two seconds have to work as a still.
-- **Recorded from the page itself:** a script steps the real scenes one frame at a time, at 60 frames a second, and ffmpeg joins them. Nothing is redrawn
-  or generated by a video model, so **every number in it is the page's number**, and a fix to the page is a re-run.
+- **The test film is its first cut:** scenes 1 to 3, then the name. *Second cut, 2026-12-24, from the final pictures, in both shapes: tall 7.5 MB, wide 11.2 MB, so the wide one
+  must shrink a little to meet the limit below.* The finished one adds a closing card with what was found, in `planning/06` §5's words.
+- **Made by a script from the same pictures as the page,** so a fix is a re-run and the film and the page cannot disagree. The quoted lines and every number are read from the committed files.
 - **The check:** Claude reads a frame from every second against the data and `planning/06` §4 before he sees it. Horizon Compact's video took four
   attempts for wrong numbers; this method removes that kind of error.
 - **On the site:** played only when asked, at most 10 MB, with a text version beside it. It is over the repo's 1 MB file limit, so it gets a named exception.
@@ -174,12 +187,13 @@ Claude from `planning/06` §5's templates and approved by him word for word (sco
 
 Part A's checks 3, 4, 6, 7 and 9 cover this page. Added here:
 
-1. Every number on the page comes from a committed file; each setup's dots equal its published count.
+1. Every number on the page comes from a committed file, and both quoted lines match the record exactly.
 2. No word about war, deaths or wounds is in the page's own text or its data.
 3. With JavaScript off and with motion off, every sentence and every number is present and in order.
 4. None of the children's names is on the page.
 5. "Coxcomb" is never used for her diagram (`planning/00` §2).
 6. Weight and speed limits (§6).
+7. The sentence saying what the pictures are, and the one saying why this trial, are on the page (§3).
 
 **And people:** his reaction to each preview; one fresh session as a hiring manager with 30 seconds; one as a hostile
 statistician; one as a parent who clicked the wrong door.
@@ -191,25 +205,27 @@ statistician; one as a parent who clicked the wrong door.
 | When | What |
 |---|---|
 | *12/24, ~2:50 AM* | *First previews of the opening shown: all three turned down (§1)* |
-| **next session** | **The new concept, talked through and approved by him, before any more is drawn** |
-| 12/26-12/27 | **New previews, beside Part A's:** the opening first, in clearly different directions; the policy and phone tests |
+| *12/24, ~8:58 AM* | *The lit window's test film shown: his yes to the look* |
+| *12/24, ~9:06 AM* | *His tentative yes to §4 and §13* |
+| **12/24** `[done]` | **Step 1, three days early:** the scripts in the repo with every borrowed file pinned; §7's improvements; the wide and tall sets, final; `tests/test_window_scene.py` |
+| 12/26-12/27 | Part A's previews |
 | 12/27-12/31 | Part A |
-| **01/01-01/04** | **Layer 1: Scenes 1 and 2,** on every screen, stills first and motion second |
+| **01/01-01/04** | **Layer 1: Scenes 1 to 4,** on every screen, stills first and motion second |
 | 01/05-01/07 | Part B: results, methods, the re-run checks |
 | **01/07** | **Checkpoint.** If Part B is not finished, layer 2 waits until after v1.0 |
-| 01/08-01/11 | Layer 2: Scenes 3 and 4; polish; the film |
+| 01/08-01/11 | Layer 2: Scene 5; polish; the film |
 | 01/12-01/13 | The close: cold reads, his page look, one deploy, still hidden from search |
 | 01/13-01/17 | Phase 7 and v1.0 |
 
-**Cut in this order if time runs short:** Scene 4's animation; Scene 3; the wide film. **Never cut:** the plain chart, the stills, the phone version, the notice.
+**Cut in this order if time runs short:** Scene 5's "what went wrong"; the wide film. **Never cut:** the plain chart, the stills, the phone version, the notice.
 
-**Models:** Opus for the previews, Scenes 1 and 2 and the reviews; Sonnet for the stills, the data module, the film script and the remaining scenes.
+**Models:** Opus for the pictures, Scenes 1 to 3 and the reviews; Sonnet for the page around them, the chart and Scene 5.
 
 **Cost: $0.** No model call; every tool named here is free for this use.
 
 ## 12. Definition of done
 
-1. Scenes 1 and 2 work forward and back on all nine widths, in three engines and on his phone; the no-motion version is complete.
+1. Scenes 1 to 4 work forward and back on all nine widths, in three engines and on his phone; the no-motion version is complete.
 2. Every check in §10 passes in `make check` and CI.
 3. The weight and speed limits are met, with the measurements written down.
 4. Layer 2 is done, or its cut is recorded with the date.
@@ -220,30 +236,29 @@ statistician; one as a parent who clicked the wrong door.
 
 **Decided, his (2026-12-24):** the family home opens at `/`, the showcase has its own address, and LinkedIn and similar posts link straight to the showcase. The history is out (§1).
 
-**Agreed in general on the first version, to confirm with the new concept:** a panel near the bottom of the family home as the door; GSAP with a hand-written renderer; a silent film
-recorded from the page; the order and the 01/07 checkpoint in §11.
+**Decided, his (2026-12-24, ~8:58 AM):** the lit window, and its look as the test film shows it.
+
+**Decided, his, tentatively (2026-12-24, ~9:06 AM), all as recommended:** D1, the five scenes (§4); D2, no animation library; D4, "What went wrong" stays, in three or four lines; **D5, the address is `/window/`.**
+Turned down before it: `/coxcomb/`, `/1858/`, `/lamp/`; he found `/story/` a little plain.
+
+**Carried from the first version unless he says otherwise:** a panel near the bottom of the family home as the door; the order and the 01/07 checkpoint in §11.
 
 **Open, his:**
-1. **D1. The new concept in detail (§1, §4).** The direction has his yes: the trial rules breaking apart as the opening, in color.
-2. **D2. The tools,** if the concept wants true 3D: GSAP with a hand-written renderer (46 KB and ours), or three.js (136 KB more).
-3. **D3. The look,** for both sides of the site (§7).
-4. **D4. Scene 3, what went wrong:** keep or drop.
-5. **D5. The address.** `/lamp/` is a placeholder he does not like. Turned down: `/coxcomb/` (repeats the site's name), `/1858/` (reads like a serial number, and the date is no longer the
-   story). He likes `/story/` but finds it a little plain, and it sits close to the family side's `/stories/`. Not yet reacted to: `/findings/`, `/unfolded/`, `/petals/`. Settled before the close.
-6. **D6. The name of the project,** only if it still bothers him.
+1. **D3. The family side's look** (§7), with Part A's previews.
+2. **D6. The name of the project,** only if it still bothers him.
 
 ## 14. Deliberately not in this part
 
 - Sound, narration, a custom cursor, page-wide smooth scrolling, a loading screen, a game.
-- Any image or video made by a generative model. Everything shown is drawn from real data.
+- Any image or video made by a generative model. The pictures are rendered from a 3D scene; every number and every trial's words are real.
 - GPT-4's re-score, the teacher's score and the paired tests: results page (Part B).
 - The launch post, the README and removing the hide-from-search setting: Phase 7.
 
 ## 15. What is uncertain, named
 
-- **Whether it is stunning.** The first attempt was not, for him. The next concept is talked through before it is drawn.
-- **Smoothness on a cheap phone,** until measured. §5's lighter version is the answer if it is poor.
-- **Four days for layer 1** is the tightest estimate in either doc.
+- **How the scroll feels,** until it is built. The film shows the pictures at a fixed pace; a reader's thumb does not.
+- **Smoothness on a cheap phone,** until measured. Blending two pictures is light work, so this is a smaller worry than it was.
+- **Four days for layer 1** was the tightest estimate in either doc; the simpler build should ease it. The date is not moved.
 
 ## Sources checked live 2026-12-24
 

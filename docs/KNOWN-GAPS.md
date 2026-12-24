@@ -2,9 +2,9 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-24, ~3 AM (PHASE 6: PART A APPROVED; THE SHOWCASE'S FIRST CONCEPT TURNED DOWN)
+## START HERE — where things stand, 2026-12-24, ~9 AM (PHASE 6: PART A APPROVED; THE SHOWCASE IS THE LIT WINDOW)
 
-> **No site code yet.** This block rides in the commit that adds the Phase 6 docs ("phase 6: ..."); read its CI first. Phase 5's close (`e588a03`) is pushed, CI green. Spend is
+> **No site code yet,** only the showcase's pictures. This block rides in the commit that rewrites Part C ("phase 6: ..."); read its CI first. `e7dd451`, the one before it, is pushed, CI green. Spend is
 > still **$14.83 of $30**; Phase 6 is $0.
 >
 > **Stands, his:** a **dual-purpose site**: calm, **minimalist and elegant** family pages (`phase-6-site-part-a-IMPLEMENTATION.md`, approved ~2:42 AM, its look open), and a cinematic showcase for
@@ -14,19 +14,25 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > wounds on any page.** A table of numbers means nothing to a parent and bores a recruiter. **Do not bring any version of it back.** Part C doc §1 has it in full; the sketch is in
 > `scratch/previews/REJECTED-scene2-2026-12-24/`, for the drawing code only.
 >
-> **Next, first thing: talk through a new showcase concept with him, before drawing anything** (Part C doc §1 and §13). **The direction has his yes (~2:58 AM): more color, and a magic
-> moment,** a wall of real trial rules that breaks apart into clear cards, then the 959 judgments sorting themselves for five setups. The detail does not yet. Done when he says yes to a new §1 and §4.
-> The trial card's previews (Part A step 1) do not depend on it and can go first.
+> **ALSO TURNED DOWN, his, 12/24 ~8:23 AM: the "magic moment"** (a wall of rules breaking apart into cards, 959 dots sorting themselves). He meant a feeling, not a trick.
 >
-> **Open, his:** the concept's detail; the look of both sides; the address (`/lamp/` is a disliked placeholder); and **whether the name "Nightingale Coxcomb" is flawed**, which he raised at 2:54 AM. Claude's
-> view is that it is not. Cost of changing it: the repo, the address, the package and most docs. Raise it once, by day, and leave it with him.
+> **THE SHOWCASE IS THE LIT WINDOW, and its plan has his tentative yes (~9:06 AM), at `/window/`** (Part C doc §4, §13): a dark house, one lit window, a kitchen table with a lamp and a printed trial;
+> night turns to morning, and the line with the pencil question mark is given in plain words. The pictures are rendered from a 3D scene on his laptop ($0, no image model).
+>
+> **Part C step 1 is DONE, three days early:** the scene's scripts (`web/scene/`), every borrowed file pinned, 52 pictures for wide and tall screens (`web/src/window/`), and a test. To make them again:
+> `python web/scene/fetch.py`, then `uv run web/scene/render.py`, then `uv run web/scene/film.py`. Blender needs the system's `libsm6`, which is **not installed**; Claude used an unpacked copy in a temporary folder.
+>
+> **Next: Part A step 1, the trial card's previews,** in the look the pictures set (warm wood, morning light, a serif for the trials' words). The page at `/window/` itself is Part C's layer 1, after Part A.
+>
+> **Open, his:** the family side's look; and **whether the name "Nightingale Coxcomb" is flawed**, which he raised at 2:54 AM. Claude's
+> view is that it is not. Cost of changing it: the repo, the address, the package and most docs. Raised once more on 12/24 by day; it is left with him, so do not raise it again.
 > Also his: `planning/00` §2 has the README tell the name's story through the war's deaths. He wants that off the *site*; the README is his to settle in Phase 7.
 >
 > **His browser, about 5 minutes, any day:** Alex's Lemonade Stand Foundation's page (it refuses automated readers) and Vercel's free-tier terms (Part A step 0).
 >
 > **Part B has no IMPLEMENTATION doc yet, on purpose:** written just before Part B is built, about 1/04.
 >
-> **Dates:** previews 12/26-12/27, Part A to about 1/01, showcase layer 1 by about 1/05 (*tighter now that the concept restarts*), Part B by 1/07 (checkpoint), layer 2 and the film by 1/11, one
+> **Dates:** previews 12/26-12/27, Part A to about 1/01, showcase layer 1 by about 1/05 (*the lit window is simpler to build than the old plan*), Part B by 1/07 (checkpoint), layer 2 and the film by 1/11, one
 > deploy by 1/13, v1.0 on **1/17**.
 >
 > **Corrected:** the note below that a trial asks one donor question "on some 17 rules in a row" is not true of the final build: no question appears

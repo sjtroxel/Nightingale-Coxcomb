@@ -1,6 +1,6 @@
 # Phase 6 — The Site (v0.6)
 
-> **AMENDED 2026-12-24, approved by him ~2:42 AM: a third part, the showcase.** (*Its concept is open again since ~2:55 AM: Part C doc §1. The part itself stands.*) On 2026-12-23, ~7:25 PM, he asked for a
+> **AMENDED 2026-12-24, approved by him ~2:42 AM: a third part, the showcase.** (*Its concept is now the lit window, his, the same morning: Part C doc §1.*) On 2026-12-23, ~7:25 PM, he asked for a
 > **dual-purpose site**: one side simple and businesslike, one side with motion graphics, animation and video, and all of
 > it right on every screen size. That changes this doc, so it is written here before any code:
 > 1. **Phase 6 has three parts.** A: the shell and the family pages. B: results, methods and the re-run checks. **C: the

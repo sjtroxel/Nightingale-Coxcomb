@@ -16,6 +16,8 @@ kept current here. Each fetched input is pinned to one commit or revision, and i
 | **Qwen3.5-27B, the teacher** (`planning/05` §5.2) | chosen in Phase 4 | Apache-2.0 (*re-read on the model card before use*) | Keep its notice with the teacher's answers, if they are published |
 | **NCI Dictionary of Cancer Terms, PDQ summaries** (`planning/06` §4.3, §6.2) | when quoted | Free reuse with credit; no NCI logo or PDQ trademark on adapted material | Credit NCI where quoted |
 | **NCI patient pages for neuroblastoma** (not PDQ since NCI's restructuring; the `nb` fact sheet, Phase 5) | accessed 2026-12-21, pages updated October 23, 2024 | *Facts restated only, no text copied*, so no reuse question arises; NCI's reuse policy to be re-read before any is quoted | Credit NCI's patient information on the methods page |
+| **Poly Haven** (`polyhaven.com`): ten objects, two surfaces and one sky in the showcase's kitchen (Phase 6 Part C) | each file's size and SHA-256, in `web/scene/assets.toml` (2026-12-24) | **CC0**, public domain: any use, commercial included (its license page, read 2026-12-24) | Nothing required. It asks for a mention, and the site gives one. The files are downloaded, not committed |
+| **Tinos, Arimo and EB Garamond** (Google Fonts), in the showcase's pictures and film | one commit of `github.com/google/fonts`, in `web/scene/assets.toml` | SIL Open Font License 1.1 | Pictures made with a font carry no obligation. If a font file itself is ever served, its license goes with it |
 
 **Not affiliated with or endorsed by** NIH, NCBI, NLM, NCI or ClinicalTrials.gov. The public domain notices also
 disclaim every warranty of the data's accuracy; this project's own findings are its own.

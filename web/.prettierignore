@@ -7,3 +7,6 @@ dist/
 node_modules/
 # Vercel's link, pull and build write here (Phase 1.5 step 7); git ignores it too.
 .vercel/
+# The kitchen scene's downloads and renders (Phase 6 Part C); git ignores them too, and a reformat would break the
+# hashes in scene/assets.toml.
+scene/cache/
