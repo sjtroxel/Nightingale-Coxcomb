@@ -1,0 +1,75 @@
+/* The crayon drawings' colors, morning and night, from the lit window's pictures. */
+:root {
+  --crayon-paper: #fcfbfa;
+  --crayon-ink: #22283a;
+  --crayon-wood: #a5673c;
+  --crayon-gold: #d79a2b;
+  --crayon-blue: #4a7fab;
+  --crayon-sage: #7c9468;
+}
+.night {
+  --crayon-paper: #1c2436;
+  --crayon-ink: #e6dfd3;
+  --crayon-wood: #c98f63;
+  --crayon-gold: #e3b04b;
+  --crayon-blue: #7fb0d8;
+  --crayon-sage: #9db48a;
+}
+.crayon {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.crayon-line,
+.crayon-dot {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.crayon-dot {
+  fill: currentColor;
+  stroke-width: 3;
+}
+.crayon-stroke {
+  stroke: currentColor;
+  stroke-width: 4.6;
+}
+.crayon-under {
+  fill: var(--crayon-paper);
+}
+.crayon-tint {
+  fill: currentColor;
+  opacity: 0.3;
+}
+.crayon-ink,
+.crayon-edge-ink,
+.crayon-edge-paper {
+  color: var(--crayon-ink);
+}
+.crayon-wood {
+  color: var(--crayon-wood);
+}
+.crayon-gold {
+  color: var(--crayon-gold);
+}
+.crayon-blue {
+  color: var(--crayon-blue);
+}
+.crayon-sage {
+  color: var(--crayon-sage);
+}
+/* An outline is the same crayon pressed harder. */
+.crayon-edge-wood {
+  color: color-mix(in srgb, var(--crayon-wood) 72%, var(--crayon-ink));
+}
+.crayon-edge-gold {
+  color: color-mix(in srgb, var(--crayon-gold) 72%, var(--crayon-ink));
+}
+.crayon-edge-blue {
+  color: color-mix(in srgb, var(--crayon-blue) 72%, var(--crayon-ink));
+}
+.crayon-edge-sage {
+  color: color-mix(in srgb, var(--crayon-sage) 72%, var(--crayon-ink));
+}

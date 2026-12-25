@@ -269,7 +269,7 @@ estimate from Horizon Compact's pace, not a promise.
 | Step | What | Days |
 |---|---|---|
 | 0 | On approval: the dated patches; NCI's policy logged in `DATA-LICENSES.md` `[done 2026-12-24]`. **His browser, about 5 minutes:** Alex's Lemonade Stand Foundation's page (name, phone, form) and Vercel's free-tier terms (needed now, because of the film) | 12/24-12/26, around the holiday |
-| 1 | **The previews,** throwaway, on his laptop and phone: the trial card (3 to 5 versions, on the real hard cases below), then home, then the story page. He picks each before the next starts | 12/26-12/27 |
+| 1 | **The previews,** throwaway, on his laptop and phone: the trial card (3 to 5 versions, on the real hard cases below), then home, then the story page. He picks each before the next starts. *The card: version A, picked 2026-12-25 (§14.1)* | 12/26-12/27 |
 | 2 | The shell: static build, readers, fonts, notice, checks 3, 6, 8 and 9 | 12/27 |
 | 3 | The card and the trial page; checks 1, 2, 4, 5 and 7 | 12/28 |
 | 4 | Story pages | 12/29 |
@@ -286,6 +286,65 @@ neither; and NCT00588068, whose exclusion list says only "None". The scope doc p
 not exist yet. The previews are never deployed.
 
 The deploy, the cold read and the plain-English explainer belong to the phase's close, after Parts B and C.
+
+### 14.1 As built: step 1, the previews
+
+**The trial card, 2026-12-25: three versions made. HE PICKED A, notes in the margin, with both the morning and the night version** (~8:23 AM, as recommended). Throwaway pages in `scratch/previews/card-2026-12-25/` (not in the repo), built from the
+real records and the hard cases above, each with a night version. All use the lit window's pictures and colors, EB Garamond for the trial's words and
+Atkinson Hyperlegible Next for everything else. The headings and notices in them are Claude's stand-ins, not his words.
+
+| Version | What it is | What it costs |
+|---|---|---|
+| A, notes in the margin | The trial's words run down one sheet of paper; the label and the plain words sit beside each rule. On a phone they go underneath | Empty space beside a short rule on a wide screen |
+| B, the folded card | One card a rule: the trial's words on white paper above, the plain words on a tinted half below | The most boxes; the longest page on a phone |
+| C, the quiet book | No boxes, no picture. The plain words open when tapped, with a button that opens them all | A tap for every rule |
+
+Checked in Chromium at 360, 390, 820 and 1440 px: no sideways scrolling, no tap target under 44 px, and nothing from `axe-core` except the preview's own
+version bar. Not yet seen on his phone.
+
+**Why A:** it is closest to the lit window, someone's notes beside the hard words, and it stays calm over 114 lines. C hid the plain words, which are what a parent came for.
+
+**The labels' small shapes get QUIET color (his, ~8:32 AM):** brown for "May stand in the way", lamplight gold for "The story doesn't say", window blue for "Doesn't seem to stand in
+the way", gray for "Doesn't seem to apply", all from the pictures. He had floated red, yellow and green, saw all three settings side by side, and chose this. `planning/06` §8.2 allows
+quiet color beside a word and a shape and rules out red for bad and green for good, because a green mark reads as "go" on a rule only the trial team can settle.
+
+**What making them found, for step 3 to build:**
+
+1. **A note must go where its rule goes.** Three notes with no label (NCT04978727 lines 11 and 34, NCT06172296 line 25) belong to a rule that sits in the closed
+   section. Left behind, each is a note about nothing. They move with their rule, and the gap markers count them.
+2. **The AI line belongs on every card with a label,** not only on those with an explanation: the 32 label-only cards also show a model's judgment.
+3. **The link to the story needs two wordings.** "See this in Sam's story" is false on a card that says the story doesn't say; there it reads "What Sam's story does say".
+4. **Each card repeats its list's opening** ("The trial is looking for children who..."), so a cropped card still says which kind of rule it is.
+
+**The home page, 2026-12-25: three versions made. HE PICKED A, the window, with the CRAYON drawings** (~9:00 AM, as recommended). In `scratch/previews/home-2026-12-25/`, in the card's look, each with morning and night, and with the four drawings
+in two styles behind a switch (ink with a wash of color, and crayon). The stories' lines are the frozen ones; every other word is a stand-in for his.
+
+| Version | What a parent sees first | What it costs |
+|---|---|---|
+| A, the window | The kitchen table and window, morning or night, with the page as a sheet of paper on it; then the notice; then the four stories in rows | The stories start lower down |
+| B, the drawings | The title and the four children's drawings, large | The notice comes after the stories |
+| C, the first lines | The first sentence of each story, set large | The barest; the notice comes after the stories |
+
+Each ends with where to talk to someone, then the lit window at night as the door to the showcase. Checked like the card, at 360, 390, 820 and 1440 px: nothing found.
+
+- **Jess's drawing changed, his ask:** she is fifteen, and Biscuit and a soccer ball alone read young. Biscuit now wears headphones, beside a phone playing music. He suggested an iPhone or
+  the TikTok logo; the phone is a plain one, because the site carries no company's logo. The phone and headphones are the one thing in the drawings that is not in a story's own words.
+- **The big title is rejected, his:** "The rules of a clinical trial, in plain words" reads as written by an AI. Do not bring back that shape of line ("something, in plain words"). **There is no big title (his,
+  ~9:07 AM, as recommended):** the page opens on its paragraph, set larger, and the site's name in the header is the page's main heading.
+- **The opening paragraph and the full notice stay as drafted (his, ~9:07 AM).** Claude wrote both and he approved them; both go into `copy.json` at step 5.
+- **The story cards' quotes changed, his point:** the first sentence of each story ("Sam is nine, and we live in the South.") says nothing the card has not said. The cards now quote later lines, whole and
+  exact, with an ellipsis where sentences are skipped: how the child is doing, and the thing in the drawing. The line under the name says where the child is in treatment. **He kept them (~9:12 AM).**
+- **For step 4 to settle:** the crayon texture is drawn by the reader's browser as an SVG filter. If it is slow on a phone, the build makes pictures of the drawings instead, one set for morning and one for night.
+
+**The tab icon and its set, 2026-12-25 (he asked for one; approved ~9:12 AM).** The lit window: a house window with four gold panes on night blue, one pane brighter. Drawn so every edge lands on a whole pixel at
+16 px. The set is an SVG, an `.ico` for older browsers, a phone home-screen icon, two larger sizes with a small manifest, and the browser bar's color. The link-preview
+images are still step 6.
+
+**Moved from the previews into the site, 2026-12-25,** because they are final: the tab icon (`web/public/`), the four drawings (`web/src/site/drawings.ts`, `Drawing.tsx`, `drawings.css`) and the fonts
+(`web/src/site/fonts/`, made by `web/fonts/make.py` from pinned files). Each has tests. Nothing shows the drawings or fonts yet; the shell is step 2. Two things came out of it:
+
+- **No icon manifest,** so no larger icon sizes: the security policy would have to be loosened to allow one, and it buys almost nothing.
+- **Atkinson has no "µ",** which six explanations use ("50 per µL"). The reader's own sans font draws that letter, so the shell's font list must end in one. The font script stops on any other gap.
 
 ## 15. Decisions for him
 

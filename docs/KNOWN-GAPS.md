@@ -2,9 +2,9 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-24, ~9 AM (PHASE 6: PART A APPROVED; THE SHOWCASE IS THE LIT WINDOW)
+## START HERE — where things stand, 2026-12-25, morning (PHASE 6: THE TRIAL CARD AND THE HOME PAGE ARE PICKED)
 
-> **No site code yet,** only the showcase's pictures. This block rides in the commit that rewrites Part C ("phase 6: ..."); read its CI first. `e7dd451`, the one before it, is pushed, CI green. Spend is
+> **The site's first pieces are in, no page yet:** the tab icon, the four crayon drawings and the fonts, with tests (Part A doc §14.1). This block rides in the commit that adds them ("phase 6: ..."); read its CI first. `fed3797`, the one before it, is pushed, CI green. Spend is
 > still **$14.83 of $30**; Phase 6 is $0.
 >
 > **Stands, his:** a **dual-purpose site**: calm, **minimalist and elegant** family pages (`phase-6-site-part-a-IMPLEMENTATION.md`, approved ~2:42 AM, its look open), and a cinematic showcase for
@@ -22,9 +22,15 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > **Part C step 1 is DONE, three days early:** the scene's scripts (`web/scene/`), every borrowed file pinned, 52 pictures for wide and tall screens (`web/src/window/`), and a test. To make them again:
 > `python web/scene/fetch.py`, then `uv run web/scene/render.py`, then `uv run web/scene/film.py`. Blender needs the system's `libsm6`, which is **not installed**; Claude used an unpacked copy in a temporary folder.
 >
-> **Next: Part A step 1, the trial card's previews,** in the look the pictures set (warm wood, morning light, a serif for the trials' words). The page at `/window/` itself is Part C's layer 1, after Part A.
+> **Part A step 1 is under way, a day early (12/25). THE TRIAL CARD IS VERSION A, notes in the margin, with a morning and a night version (his, ~8:23 AM).** The other two, and four things step 3
+> must build, are in the Part A doc §14.1. **The labels' small shapes are in quiet colors from the pictures** (his, ~8:32 AM), not red, yellow and green. To see them:
+> `python3 -m http.server 8125 --directory scratch/previews/card-2026-12-25/site`, then `http://localhost:8125/a.html`. His phone needs one Windows firewall rule first.
 >
-> **Open, his:** the family side's look; and **whether the name "Nightingale Coxcomb" is flawed**, which he raised at 2:54 AM. Claude's
+> **THE HOME PAGE IS VERSION A, the window, with crayon drawings (his, ~9:00 AM).** It has no big title (he rejected Claude's as AI-sounding); its opening paragraph and notice stand as drafted (Part A doc §14.1). It is at `http://localhost:8125/home/a.html` on the same server.
+>
+> **Next: the story page's previews, then Part A step 2, the shell.** The home page is settled: its cards quote each story's later lines, and the tab icon is the lit window (his, ~9:12 AM). The page at `/window/` itself is Part C's layer 1, after Part A.
+>
+> **Open, his:** the rest of the family side's look (home and story pages); and **whether the name "Nightingale Coxcomb" is flawed**, which he raised at 2:54 AM. Claude's
 > view is that it is not. Cost of changing it: the repo, the address, the package and most docs. Raised once more on 12/24 by day; it is left with him, so do not raise it again.
 > Also his: `planning/00` §2 has the README tell the name's story through the war's deaths. He wants that off the *site*; the README is his to settle in Phase 7.
 >

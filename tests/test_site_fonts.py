@@ -1,0 +1,43 @@
+"""The site's own font files (Phase 6 Part A, step 1): small enough, licensed, and made from pinned sources.
+
+The files are made by `web/fonts/make.py`, by hand and never in CI. What is checked here needs no network.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FONTS = ROOT / "web" / "src" / "site" / "fonts"
+MAKER = ROOT / "web" / "fonts" / "make.py"
+BUDGET = 120 * 1024  # Part A doc §10 item 8: fonts at most 120 KB a page
+
+
+def test_every_font_is_one_the_script_makes_and_is_a_woff2() -> None:
+    made = set(re.findall(r'^    "([a-z-]+\.woff2)": \($', MAKER.read_text(), re.MULTILINE))
+    assert made == {path.name for path in FONTS.glob("*.woff2")}
+    assert len(made) == 3
+    for name in made:
+        assert (FONTS / name).read_bytes()[:4] == b"wOF2"
+
+
+def test_all_the_fonts_together_fit_the_page_budget() -> None:
+    assert sum(path.stat().st_size for path in FONTS.glob("*.woff2")) <= BUDGET
+
+
+def test_each_font_family_travels_with_its_license() -> None:
+    for family in ("eb-garamond", "atkinson-hyperlegible-next"):
+        text = (FONTS / f"{family}-OFL.txt").read_text()
+        assert text.startswith("Copyright")
+        assert "SIL Open Font License, Version 1.1" in text
+
+
+def test_the_sources_are_pinned_to_one_commit_and_a_hash_each() -> None:
+    text = MAKER.read_text()
+    addresses = re.findall(r"https?://[^\"\s]+", text)
+    assert len(addresses) == 1
+    assert re.fullmatch(
+        r"https://raw\.githubusercontent\.com/google/fonts/[0-9a-f]{40}/ofl/", addresses[0]
+    )
+    assert len(re.findall(r'"[0-9a-f]{64}"', text)) == 3
