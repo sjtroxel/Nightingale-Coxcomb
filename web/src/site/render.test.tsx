@@ -30,6 +30,10 @@ const FULL_NOTICE = `${notice.lead} ${notice.advice} ${notice.more}`;
 
 const parse = (html: string) => new DOMParser().parseFromString(html, "text/html");
 const byPath = new Map(pages.map((page) => [page.path, parse(page.html)]));
+// Built and read here, not in its test: the two together took CI past a test's five seconds (2026-12-26).
+const dirtyByPath = new Map(
+  renderSite({ root: ROOT, build: build(true), assets: ASSETS }).map((page) => [page.path, parse(page.html)]),
+);
 const squashed = (text: string | null) => (text ?? "").replace(/\s+/g, " ").trim();
 const meta = (doc: Document, name: string) =>
   doc.querySelector(`meta[name="${name}"], meta[property="${name}"]`)?.getAttribute("content") ?? null;
@@ -108,8 +112,8 @@ describe("the pages", () => {
       expect(meta(doc, "build-commit"), path).toBe(COMMIT);
       expect(meta(doc, "build-dirty"), path).toBeNull();
     }
-    for (const { path, html } of renderSite({ root: ROOT, build: build(true), assets: ASSETS }))
-      expect(meta(parse(html), "build-dirty"), path).toBe("true");
+    expect([...dirtyByPath.keys()]).toEqual([...byPath.keys()]);
+    for (const [path, doc] of dirtyByPath) expect(meta(doc, "build-dirty"), path).toBe("true");
   });
 
   it("have the titles the site gives them", () => {

@@ -4,8 +4,8 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 
 ## START HERE — where things stand, 2026-12-26, afternoon (PHASE 6: THE STORY PAGES ARE BUILT; NEXT, HOME, HELP AND ABOUT)
 
-> **Part A step 4 is DONE (12/26, three days early; Part A doc §14.5):** the four story pages, in the look of version A, each held to its files by tests. This block rides in the commit that adds them ("phase 6: the story
-> pages ..."); read its CI first. To see them: `npm --prefix web run dev`, then `http://localhost:4173/stories/nora/`. He approved their 15 new pieces of wording (~2:43 PM).
+> **Part A step 4 is DONE (12/26, three days early; Part A doc §14.5):** the four story pages, in the look of version A, each held to its files by tests. The commit is `955990d`; its CI is red
+> only because one test ran past five seconds there, and the next commit ("phase 6: a slow test ...") fixes that: read that one's CI. To see them: `npm --prefix web run dev`, then `http://localhost:4173/stories/nora/`. He approved their 15 new pieces of wording (~2:43 PM).
 >
 > **Next: Part A step 5: home, help, about, page not found.** Done means: those pages no longer say they are unfinished, `make check` and the browser scan are clean, and §14.6 is written. Home and its opening words are settled (§14.1); help and about are his words, page by page, or drafts he asks for. The phone numbers on help go on the list in
 > `web/scripts/privacy.mjs`, each checked on its own site that day. The about page must also say that the models read the stories with "she" or "he" in the three places where the pages now say
