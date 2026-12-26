@@ -41,6 +41,12 @@ export interface Explanation {
   ask: string;
 }
 
+/** A heading or a lead-in above a line: its position in the split and its words. */
+export interface Above {
+  position: number;
+  text: string;
+}
+
 export interface Line {
   /** The line's place in the split, and so in the trial's own order. */
   position: number;
@@ -49,9 +55,11 @@ export interface Line {
   role: Role;
   /** The trial's words, as cut from its record. */
   text: string;
-  /** The text of the headings and of the lead-ins above the line, outermost first. */
-  headings: string[];
-  leadIns: string[];
+  /** The headings and the lead-ins above the line, outermost first. A lead-in is a line of the trial itself. */
+  headings: Above[];
+  leadIns: Above[];
+  /** The trial's own title of the list the line is in ("Inclusion Criteria:"), if it wrote one above it. */
+  section: Above | null;
   /** Null unless the record says the label is shown. */
   label: Label | null;
   /** The story sentences the label rests on; empty when no label is shown. */
@@ -122,11 +130,18 @@ const LINE_KEYS = [
 ] as const;
 
 /** A heading or lead-in is a position in the split; its words are read from there. */
-function unitText(units: ReadonlyMap<number, Unit>, position: number, kinds: string[], at: At): string {
+function above(units: ReadonlyMap<number, Unit>, position: number, kinds: string[], at: At): Above {
   const unit = units.get(position);
   if (unit === undefined || !kinds.includes(unit.kind))
     throw new DataError(at, `position ${position} is not a ${kinds.join(" or ")} of this trial's split`);
-  return unit.text;
+  return { position, text: unit.text };
+}
+
+function sectionAbove(units: ReadonlyMap<number, Unit>, position: number): Above | null {
+  const before = [...units.values()].filter((u) => u.kind === "section_heading" && u.position < position);
+  if (before.length === 0) return null;
+  const last = before.reduce((a, b) => (b.position > a.position ? b : a));
+  return { position: last.position, text: last.text };
 }
 
 function readLine(value: unknown, at: At, units: ReadonlyMap<number, Unit>): Line {
@@ -157,11 +172,12 @@ function readLine(value: unknown, at: At, units: ReadonlyMap<number, Unit>): Lin
     role: oneOf(o.role, ROLES, field(here, "role")),
     text: str(o.text, field(here, "text")),
     headings: list(o.headings, int, field(here, "headings")).map((p) =>
-      unitText(units, p, ["heading", "section_heading"], field(here, "headings")),
+      above(units, p, ["heading", "section_heading"], field(here, "headings")),
     ),
     leadIns: list(o.lead_ins, int, field(here, "lead_ins")).map((p) =>
-      unitText(units, p, ["lead_in"], field(here, "lead_ins")),
+      above(units, p, ["lead_in"], field(here, "lead_ins")),
     ),
+    section: sectionAbove(units, position),
     label: labelShown ? judgment!.label : null,
     sentences: labelShown ? judgment!.sentences : [],
     explanation: shown ? explanation : null,

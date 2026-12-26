@@ -34,6 +34,11 @@
   --line: #cfc7c4;
   --wood: #7d3a20;
   --link: #2b4a78;
+  --mark: #dfe5ef;
+  --stand: #33638a;
+  --may: #7a4f2c;
+  --say: #8f6410;
+  --apply: #6b6f7e;
   --table: url(../window/wide-table-100-1920.avif);
   --printed: url(../window/wide-page-100-1920.avif);
   color-scheme: light;
@@ -47,6 +52,11 @@
     --line: #3b455c;
     --wood: #d9a07c;
     --link: #a9c3ea;
+    --mark: #3a4868;
+    --stand: #8fbbe0;
+    --may: #c99f7a;
+    --say: #e6bd62;
+    --apply: #9da1b0;
     --table: url(../window/wide-table-000-1920.avif);
     --printed: url(../window/wide-page-000-1920.avif);
     color-scheme: dark;
@@ -60,6 +70,11 @@
   --line: #3b455c;
   --wood: #d9a07c;
   --link: #a9c3ea;
+  --mark: #3a4868;
+  --stand: #8fbbe0;
+  --may: #c99f7a;
+  --say: #e6bd62;
+  --apply: #9da1b0;
   --table: url(../window/wide-table-000-1920.avif);
   --printed: url(../window/wide-page-000-1920.avif);
   color-scheme: dark;
@@ -73,6 +88,17 @@
 html {
   -webkit-text-size-adjust: 100%;
 }
+/* A long word of a trial's breaks rather than push the page sideways. */
+blockquote,
+h1,
+h2,
+h3,
+h4,
+li,
+p,
+summary {
+  overflow-wrap: anywhere;
+}
 body {
   margin: 0;
   background: var(--ground);
@@ -85,8 +111,21 @@ body {
   overflow-wrap: break-word;
 }
 h1,
-p {
+h2,
+h3,
+h4,
+h5,
+p,
+ul,
+blockquote {
   margin: 0;
+}
+h2 {
+  font-family: Garamond, Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(26px, 3.4vw, 34px);
+  line-height: 1.2;
+  text-wrap: balance;
 }
 h1 {
   font-family: Garamond, Georgia, serif;
@@ -234,7 +273,6 @@ h1.name {
 .trial-title {
   font-size: clamp(29px, 4.4vw, 42px);
   line-height: 1.18;
-  overflow-wrap: anywhere;
 }
 .made {
   margin-bottom: 4px;
@@ -275,4 +313,251 @@ footer p {
 footer a {
   display: inline-block;
   padding: 10px 0;
+}
+
+/* The trial page (doc sections 6.3 and 7). */
+.trial-head > * + * {
+  margin-top: 10px;
+}
+.trial-head p,
+.reminder {
+  max-width: 38rem;
+}
+.sheet > section {
+  margin-top: 64px;
+}
+.sheet > section > * + * {
+  margin-top: 12px;
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.18s;
+}
+details[open] > summary::before {
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  summary::before {
+    transition: none;
+  }
+}
+.closed {
+  border: solid var(--line);
+  border-width: 1px 0;
+}
+.closed > summary {
+  min-height: 56px;
+  font-weight: 600;
+}
+.closed h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.on-page ul,
+.states,
+.states ul {
+  padding: 0;
+  list-style: none;
+}
+.on-page a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 9px 0;
+}
+.on-page ul ul {
+  padding-left: 24px;
+}
+.on-page .own {
+  font:
+    400 20px/1.35 Garamond,
+    Georgia,
+    serif;
+}
+.on-page details > ul,
+.places .states {
+  padding-bottom: 20px;
+}
+.states > li + li {
+  margin-top: 12px;
+}
+/* The trial's own headings, in its own type. */
+.own-heading {
+  max-width: 44rem;
+  padding-top: 32px;
+  font:
+    500 25px/1.3 Garamond,
+    Georgia,
+    serif;
+}
+h4.own-heading {
+  padding-top: 8px;
+  font-size: 22px;
+}
+.gap {
+  padding: 14px 0;
+  color: var(--soft);
+  font-size: 17px;
+}
+
+/* The card: the trial's words, and the notes beside them (his choice, doc section 14.1). */
+.card {
+  padding: 30px 0;
+}
+.sheet > section > .card + .card,
+.not-applying > .card {
+  margin-top: 0;
+}
+.num {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 10px;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.num > :first-child {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+}
+.under {
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.under q {
+  font:
+    400 18px/1.3 Garamond,
+    Georgia,
+    serif;
+}
+/* Two lines are enough: a heading stands whole above its rules, and a lead-in is whole on its own card. */
+.under {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.trial {
+  margin-top: 8px;
+  font:
+    400 22px/1.45 Garamond,
+    Georgia,
+    serif;
+}
+.trial p + p {
+  margin-top: 0.6em;
+}
+.quiet .trial {
+  color: var(--soft);
+  font-size: 20px;
+}
+.aside {
+  margin-top: 10px;
+  color: var(--soft);
+  font-size: 16px;
+}
+.told {
+  margin-top: 16px;
+  padding-left: 18px;
+  border-left: 2px solid var(--line);
+  font-size: 17px;
+}
+.told > * + *,
+.plain > * + * {
+  margin-top: 10px;
+}
+.label {
+  position: relative;
+  padding-left: 27px;
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.label svg {
+  position: absolute;
+  top: 4px;
+  left: 0;
+}
+.k-stand svg {
+  color: var(--stand);
+}
+.k-may svg {
+  color: var(--may);
+}
+.k-say svg {
+  color: var(--say);
+}
+.k-apply svg {
+  color: var(--apply);
+}
+.told > .by {
+  margin-top: 4px;
+}
+.by,
+.ask-lead,
+.card-notice {
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.ask {
+  font-weight: 500;
+}
+.ask-lead {
+  font-weight: 400;
+}
+.ask p + p + p {
+  margin-top: 6px;
+}
+.where summary {
+  color: var(--link);
+}
+.story {
+  padding: 4px 0 8px;
+}
+.story mark {
+  padding: 1px 0;
+  background: var(--mark);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@media (min-width: 960px) {
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+  }
+  .told {
+    margin-top: 0;
+    padding-left: 24px;
+  }
+}
+.source {
+  color: var(--soft);
+  font-size: 16px;
+}
+.source > * {
+  max-width: 44rem;
 }

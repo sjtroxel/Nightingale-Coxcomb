@@ -5,6 +5,7 @@ The files are made by `web/fonts/make.py`, by hand and never in CI. What is chec
 
 from __future__ import annotations
 
+import hashlib
 import re
 from pathlib import Path
 
@@ -41,3 +42,11 @@ def test_the_sources_are_pinned_to_one_commit_and_a_hash_each() -> None:
         r"https://raw\.githubusercontent\.com/google/fonts/[0-9a-f]{40}/ofl/", addresses[0]
     )
     assert len(re.findall(r'"[0-9a-f]{64}"', text)) == 3
+
+
+def test_atkinson_is_the_file_whose_zero_has_no_slash() -> None:
+    """His, 2026-12-26. No font library runs here, so the file is held by its hash. Remaking the fonts changes
+    it (a font carries the time it was made); look at a zero before changing this line."""
+    found = hashlib.sha256((FONTS / "atkinson-hyperlegible-next.woff2").read_bytes()).hexdigest()
+    assert found == "894e12d338b2d2299305a55e102f5c7cf8985ed2b7cf3ee3af3b05bc932d2556"
+    assert MAKER.read_text().count("open_zero(font)") == 1

@@ -9,10 +9,48 @@ export function curly(text: string): string {
   return text.replaceAll("'", "\u2019");
 }
 
+/** The site's own words: apostrophes, quotation marks and the dots that trail off. */
+function ownWords(text: string): string {
+  return typeset(text).replaceAll("...", "\u2026");
+}
+
+/** The model's plain words and a story's, with the quotation marks and apostrophes a book would have. */
+export function typeset(text: string): string {
+  return curly(
+    text
+      .replace(/(^|[\s(\[])"/g, "$1\u201c")
+      .replaceAll('"', "\u201d")
+      .replace(/(^|[\s(\[])'/g, "$1\u2018"),
+  );
+}
+
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** `2026-12-21`, or a timestamp that starts with it, as "December 21, 2026". */
+export function longDate(date: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:T|$)/.exec(date);
+  const month = match === null ? undefined : MONTHS[Number(match[2]) - 1];
+  if (match === null || month === undefined) throw new Error("a date is not in the form 2026-12-21");
+  return `${month} ${Number(match[3])}, ${match[1]}`;
+}
+
 export type Say = (key: string, values?: Readonly<Record<string, string>>) => string;
 
 export function sayFrom(copy: Copy = fileCopy): Say {
-  return (key, values = {}) => curly(fillSlots(entryOf(copy, "site", key), values));
+  return (key, values = {}) => ownWords(fillSlots(entryOf(copy, "site", key), values));
 }
 
 /**

@@ -214,18 +214,25 @@ def _sha256(body: bytes) -> str:
 def _heading_positions(
     units: list[dict[str, Any]], index: int, headings: list[str], where: str
 ) -> tuple[int, ...]:
-    """Each heading above a unit is the latest earlier heading line that holds its words."""
+    """Each heading above a unit is the latest earlier heading line that says it: one whose words are the
+    same, else one that holds them (the splitter cuts "Stratum A Inclusion Criteria:" to "Stratum A").
+
+    *Changed 2026-12-26:* the same words come first. "PROCUREMENT" was found inside the longer heading below
+    it ("... consented for procurement of blood ..."), so nine records of NCT01853631 named that one twice."""
 
     def norm(text: str) -> str:
-        return _spaces(text.replace("*", "")).casefold()
+        return _spaces(text.replace("*", "")).casefold().rstrip(" :")
 
+    above = [
+        (unit["position"], norm(unit["text"]))
+        for unit in units[:index]
+        if unit["kind"] in (splitter.HEADING, splitter.SECTION_HEADING)
+    ]
     found = []
     for heading in headings:
-        matches = [
-            unit["position"]
-            for unit in units[:index]
-            if unit["kind"] in (splitter.HEADING, splitter.SECTION_HEADING)
-            and norm(heading) in norm(unit["text"])
+        words = norm(heading)
+        matches = [position for position, text in above if text == words] or [
+            position for position, text in above if words in text
         ]
         if not matches:
             raise RolesError(f"{where}: a heading above it is not a line of the trial")

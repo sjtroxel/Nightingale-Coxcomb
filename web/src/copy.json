@@ -218,6 +218,270 @@
           "voice": "own",
           "text": "Who made this site, and how.",
           "draft": true
+        },
+        {
+          "key": "story-line-nora",
+          "voice": "own",
+          "text": "Leukemia, found three weeks ago."
+        },
+        {
+          "key": "story-line-sam",
+          "voice": "own",
+          "text": "Medulloblastoma, a brain tumor. He had surgery four weeks ago."
+        },
+        {
+          "key": "story-line-jess",
+          "voice": "own",
+          "text": "Osteosarcoma, a bone cancer. Back on chemo after surgery."
+        },
+        {
+          "key": "story-line-lily",
+          "voice": "own",
+          "text": "Neuroblastoma that came back two months ago."
+        },
+        {
+          "key": "read-story",
+          "voice": "own",
+          "text": "Read {name}'s story",
+          "slots": ["name"],
+          "draft": true
+        },
+        {
+          "key": "trial-beside",
+          "voice": "own",
+          "text": "A clinical trial, read beside {name}'s made-up story",
+          "slots": ["name"],
+          "draft": true
+        },
+        {
+          "key": "trial-record",
+          "voice": "own",
+          "text": "{nct} on ClinicalTrials.gov",
+          "slots": ["nct"],
+          "draft": true
+        },
+        {
+          "key": "trial-dates",
+          "voice": "own",
+          "text": "Copied on {copied}, from data ClinicalTrials.gov processed on {processed}. Trials change, and the live record governs.",
+          "slots": ["copied", "processed"],
+          "draft": true
+        },
+        {
+          "key": "on-this-page",
+          "voice": "own",
+          "text": "On this page",
+          "draft": true
+        },
+        {
+          "key": "places-heading",
+          "voice": "own",
+          "text": "Where the trial is",
+          "draft": true
+        },
+        {
+          "key": "places-count",
+          "voice": "own",
+          "text": "{count} places in the United States",
+          "slots": ["count"],
+          "draft": true
+        },
+        {
+          "key": "places-other-one",
+          "voice": "own",
+          "text": "{count} more place in the United States is listed, and was not recruiting on {copied}.",
+          "slots": ["count", "copied"],
+          "draft": true
+        },
+        {
+          "key": "places-other",
+          "voice": "own",
+          "text": "{count} more places in the United States are listed, and were not recruiting on {copied}.",
+          "slots": ["count", "copied"],
+          "draft": true
+        },
+        {
+          "key": "places-more",
+          "voice": "own",
+          "text": "The live record has every place, in every country, and who to call.",
+          "draft": true
+        },
+        {
+          "key": "list-inclusion",
+          "voice": "own",
+          "text": "The trial is looking for children who...",
+          "draft": true
+        },
+        {
+          "key": "list-exclusion",
+          "voice": "own",
+          "text": "The trial can't include children who...",
+          "draft": true
+        },
+        {
+          "key": "rule-number",
+          "voice": "own",
+          "text": "Rule {number}",
+          "slots": ["number"],
+          "draft": true
+        },
+        {
+          "key": "listed-under",
+          "voice": "own",
+          "text": "Listed under",
+          "draft": true
+        },
+        {
+          "key": "listed-under-rule",
+          "voice": "own",
+          "text": "Listed under rule {number}",
+          "slots": ["number"],
+          "draft": true
+        },
+        {
+          "key": "ai-line",
+          "voice": "own",
+          "text": "Written by an AI model. Not checked by a doctor.",
+          "draft": true
+        },
+        {
+          "key": "ask-lead",
+          "voice": "own",
+          "text": "A question for the care team",
+          "draft": true
+        },
+        {
+          "key": "no-explanation",
+          "voice": "own",
+          "text": "No explanation is available for this rule.",
+          "draft": true
+        },
+        {
+          "key": "standing-question",
+          "voice": "own",
+          "text": "What does this rule mean for us?",
+          "draft": true
+        },
+        {
+          "key": "waiting-question",
+          "voice": "own",
+          "text": "When would the waiting time in this rule be over?",
+          "draft": true
+        },
+        {
+          "key": "see-story",
+          "voice": "own",
+          "text": "See this in {name}'s story",
+          "slots": ["name"],
+          "draft": true
+        },
+        {
+          "key": "see-story-silent",
+          "voice": "own",
+          "text": "What {name}'s story does say",
+          "slots": ["name"],
+          "draft": true
+        },
+        {
+          "key": "card-notice",
+          "voice": "own",
+          "text": "Something to talk over with the care team, not a decision. {name} is a made-up child.",
+          "slots": ["name"],
+          "draft": true
+        },
+        {
+          "key": "note-lead",
+          "voice": "own",
+          "text": "A note the trial adds, not a rule of its own.",
+          "draft": true
+        },
+        {
+          "key": "no-rules",
+          "voice": "own",
+          "text": "The trial lists no rules here.",
+          "draft": true
+        },
+        {
+          "key": "against-list",
+          "voice": "own",
+          "text": "This is on the trial's \"can't include\" list, but it reads like something the trial asks for.",
+          "draft": true
+        },
+        {
+          "key": "closed-title",
+          "voice": "own",
+          "text": "Rules that don't seem to apply to {name}'s story",
+          "slots": ["name"],
+          "draft": true
+        },
+        {
+          "key": "gap-one",
+          "voice": "own",
+          "text": "Rule {number} is in the closed section below.",
+          "slots": ["number"],
+          "draft": true
+        },
+        {
+          "key": "gap-two",
+          "voice": "own",
+          "text": "Rules {from} and {to} are in the closed section below.",
+          "slots": ["from", "to"],
+          "draft": true
+        },
+        {
+          "key": "gap-many",
+          "voice": "own",
+          "text": "Rules {from} to {to} are in the closed section below.",
+          "slots": ["from", "to"],
+          "draft": true
+        },
+        {
+          "key": "talk-heading",
+          "voice": "own",
+          "text": "Talk with someone",
+          "draft": true
+        },
+        {
+          "key": "talk-start",
+          "voice": "own",
+          "text": "Your child's care team knows your child, so start with them.",
+          "draft": true
+        },
+        {
+          "key": "talk-more",
+          "voice": "own",
+          "text": "More places to get help",
+          "draft": true
+        },
+        {
+          "key": "source-heading",
+          "voice": "own",
+          "text": "Where these words come from",
+          "draft": true
+        },
+        {
+          "key": "source-words",
+          "voice": "own",
+          "text": "The rules are the trial's own words, from its record on ClinicalTrials.gov, cut into one card for each line.",
+          "draft": true
+        },
+        {
+          "key": "source-disclaimer-lead",
+          "voice": "own",
+          "text": "ClinicalTrials.gov says of the studies it lists:",
+          "draft": true
+        },
+        {
+          "key": "source-disclaimer",
+          "voice": "quoted",
+          "source": "clinicaltrials.gov/about-site/disclaimer, last updated 2023-08-03, as quoted in docs/DATA-LICENSES.md",
+          "text": "The U.S. government does not review or approve the safety and science of all studies listed on this website. The study sponsor or investigator submits information about their study to ClinicalTrials.gov and is responsible for the safety, science, and accuracy of any study they list."
+        },
+        {
+          "key": "source-disclaimer-link",
+          "voice": "own",
+          "text": "Its full disclaimer",
+          "draft": true
         }
       ]
     }

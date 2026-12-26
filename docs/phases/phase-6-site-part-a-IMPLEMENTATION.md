@@ -275,7 +275,7 @@ estimate from Horizon Compact's pace, not a promise.
 | 0 | On approval: the dated patches; NCI's policy logged in `DATA-LICENSES.md` `[done 2026-12-24]`. **His browser:** Alex's Lemonade Stand Foundation's page `[done 2026-12-26]`. Vercel's free-tier terms (needed now, because of the film) `[done 2026-12-26, read by Claude]`; its largest file size is still to check before the deploy | 12/24-12/26, around the holiday |
 | 1 | **The previews,** throwaway, on his laptop and phone: the trial card (3 to 5 versions, on the real hard cases below), then home, then the story page. He picks each before the next starts. `[done 2026-12-26]`: version A of all three (§14.1) | 12/26-12/27 |
 | 2 | The shell: static build, readers, fonts, notice, checks 3, 6, 8 and 9 `[done 2026-12-26]` (§14.2) | 12/27 |
-| 3 | The card and the trial page; checks 1, 2, 4, 5 and 7 | 12/28 |
+| 3 | The card and the trial page; checks 1, 2, 4, 5 and 7. *First half `[done 2026-12-26]`: the card, the page, checks 1 and 2 (§14.3)* | 12/28 |
 | 4 | Story pages | 12/29 |
 | 5 | Home, help, about, page not found, definitions | 12/29-12/30 |
 | 6 | Questions, print, preview images | 12/30 |
@@ -382,6 +382,29 @@ still says it is not finished. `npm run build` is a Vite build, an SSR build of 
 
 **For step 3:** `check-dist.mjs` and `render.test.tsx` allow one script a page, so the card's scripts must change both on purpose. **For step 5:** `web/scripts/privacy.mjs` lists the addresses and numbers a page may show, exactly as
 written; it is empty now. **Before the deploy:** what Vercel does with an address typed without its last slash (`/help`). **Not checked yet (step 7):** Firefox, Safari's engine, his phone, keyboard, screen reader, 200% zoom.
+
+### 14.3 As built: step 3, first half (the card and the trial page)
+
+**Built and reviewed by Opus, 2026-12-26.** All 32 trial pages show every line of their trial, in the look of version A. What is **not** here yet: the word definitions, the
+page scripts (§4.1 items 2 to 5; item 1 needs none, because the browser opens the story by itself), and checks 4, 5 and 7 (the second half); the gathered questions (step 6).
+
+- **A wrong heading in nine records, found and fixed.** In NCT01853631, rules 1 to 9 of the first list named the same heading twice and lost "PROCUREMENT": `roles.py` looked for a heading's
+  words inside any earlier heading, and a longer one held them. It now takes the heading that says exactly those words first. The records were rebuilt from the saved run ($0); only that file
+  changed, by nine numbers. The model had been sent the right headings, so no label or explanation is touched.
+- **Files:** `web/src/site/trial.ts` (numbers, closed section, gaps), `parts/Card.tsx`, `Label.tsx`, `Places.tsx`, `pages/TrialPage.tsx`, `waiting.ts`.
+- **Checks 1 and 2** (`trial.test.tsx`) work out what a page should hold from the record files themselves, not from the site's own code. Five deliberate faults were each caught: a note dropped, a note
+  left behind, a withheld label shown, a withheld explanation shown, a gap counted wrong.
+- **The four findings of §14.1 are in:** notes move with their rule, the AI line is on every card with a label, the story link has two wordings, each card repeats its list's opening.
+- **Added to the preview:** the trial's own headings stand above their rules, so "on this page" can link to them, even when every rule under one is in the closed section. When a trial goes back to
+  rules under no heading (NCT07390539), the list's own title stands there, so they do not read as part of the group before.
+- **Differs from the preview:** lines that were never judged also carry the short notice, because check 3 says every card.
+- **Waiting periods (D6): three rules,** in `waiting.ts` with a reason each: NCT03125642 line 48, NCT06395103 line 18, NCT07085325 line 5. Deadlines and "after treatment" rules are not waits. The question is
+  drafted as "When would the waiting time in this rule be over?", not D6's "when would this rule be met?", because one of the three is on the "can't include" list, where "met" would mean the opposite.
+- **Checked in Chromium** on all 32 pages at 360 and 1440 px, one in each mode, with every section open: no sideways scrolling, no tap target under 44 px outside a sentence, nothing from `axe-core` with contrast
+  on. The heaviest page is 22.9 KB of 90. The budget is tightened when the second half is in.
+- **Atkinson's zero has no slash now (his, ~12:55 PM):** he likes the font and not the slash. The font has no plain zero of its own, so `web/fonts/make.py` redraws its inside as one oval, at every weight. The
+  cost is the reason for the slash: a zero and a capital O are told apart by shape alone, as in most fonts.
+- **Words:** 37 more drafts of Claude's (59 now). The four lines about the children are the home page's, which he kept on 12/25.
 
 ## 15. Decisions for him
 

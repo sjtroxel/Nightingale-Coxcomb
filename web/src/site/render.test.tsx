@@ -261,7 +261,20 @@ describe("the site's words", () => {
       entriesOf(copy, "site")
         .filter((e) => !e.draft)
         .map((e) => e.key),
-    ).toEqual(["site-name", "notice-lead", "notice-advice", "notice-more", "lead-1"]);
+    ).toEqual([
+      "site-name",
+      "notice-lead",
+      "notice-advice",
+      "notice-more",
+      "lead-1",
+      // The home page's line about each child, which he kept on 2026-12-25 (Part A doc section 14.1).
+      "story-line-nora",
+      "story-line-sam",
+      "story-line-jess",
+      "story-line-lily",
+      // Quoted, not the site's own.
+      "source-disclaimer",
+    ]);
   });
 
   it("marks a draft with true and nothing else", () => {

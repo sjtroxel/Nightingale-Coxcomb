@@ -11,8 +11,10 @@ import type { Copy } from "../copy";
 import { Frame } from "./parts/Frame";
 import type { Assets, PageHead } from "./parts/Head";
 import type { PictureKind } from "./parts/Picture";
-import { HomePage, NotFoundPage, PlainPage, StoryPageBody, TrialPage } from "./pages/pages";
+import { HomePage, NotFoundPage, PlainPage, StoryPageBody } from "./pages/pages";
+import { TrialPage } from "./pages/TrialPage";
 import { loadDemo } from "./read/demo";
+import type { Demo } from "./read/demo";
 import { STORIES, fileOf, routesFor } from "./routes";
 import type { Route } from "./routes";
 import { noticeParts, sayFrom } from "./words";
@@ -37,7 +39,7 @@ interface PageParts {
   body: ReactElement;
 }
 
-function parts(route: Route, say: Say, trialTitle: (nct: string) => string): PageParts {
+function parts(route: Route, say: Say, demo: Demo): PageParts {
   const site = say("site-name");
   const titled = (title: string) => `${title} | ${site}`;
   switch (route.kind) {
@@ -66,7 +68,17 @@ function parts(route: Route, say: Say, trialTitle: (nct: string) => string): Pag
         line: say("trial-description", values),
         picture: "trial",
         wide: true,
-        body: <TrialPage say={say} title={trialTitle(route.nct)} />,
+        // loadDemo has held every sampled trial to a record, and every story to a selection.
+        body: (
+          <TrialPage
+            say={say}
+            page={route.story}
+            story={demo.stories.get(route.story.id)!}
+            record={demo.records.get(route.nct)!}
+            sites={demo.selections.get(route.story.id)!.studies.find((s) => s.nct === route.nct)!.usSites}
+            snapshot={demo.summary.snapshot}
+          />
+        ),
       };
     }
     case "help":
@@ -112,11 +124,9 @@ export function renderSite({ root, build, assets, copy = fileCopy }: RenderOptio
   const say = sayFrom(copy);
   const short = noticeParts(say).short;
   const sampled = new Map([...demo.samples].map(([id, sample]) => [id, sample.sampled] as const));
-  // loadDemo has held every sampled trial to a record.
-  const trialTitle = (nct: string) => demo.records.get(nct)!.title;
 
   return routesFor(sampled).map((route) => {
-    const { title, line, picture, wide, body } = parts(route, say, trialTitle);
+    const { title, line, picture, wide, body } = parts(route, say, demo);
     const page: PageHead = { title, description: `${short} ${line}` };
     const markup = renderToStaticMarkup(
       <Frame

@@ -215,8 +215,9 @@ describe("the readers", () => {
   it("read a made-up demo, with headings and lead-ins as their words", () => {
     const demo = load(write());
     const only = demo.records.get(NCT)!.lines[0]!;
-    expect(only.headings).toEqual(["Inclusion Criteria:"]);
-    expect(only.leadIns).toEqual([`${SECRET} lead-in:`]);
+    expect(only.headings).toEqual([{ position: 1, text: "Inclusion Criteria:" }]);
+    expect(only.section).toEqual({ position: 1, text: "Inclusion Criteria:" });
+    expect(only.leadIns).toEqual([{ position: 2, text: `${SECRET} lead-in:` }]);
     expect(only.label).toBe("May stand in the way");
     expect(only.explanation?.means).toBe("Means.");
     expect(demo.samples.get("all")!.sampled).toEqual([NCT]);

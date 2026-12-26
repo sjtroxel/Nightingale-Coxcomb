@@ -12,7 +12,7 @@ from typing import Any
 
 import pytest
 
-from nightingale_coxcomb.demo import ctgov, known_answer, splitter
+from nightingale_coxcomb.demo import ctgov, known_answer, roles, splitter
 from tests.demo.builders import ROOT
 
 DEMO = ROOT / "demo"
@@ -119,3 +119,24 @@ def test_the_silence_key_names_judged_lines_and_real_sentences(lines: dict[str, 
         for entry in trial["speaks"]:
             assert entry["sentences"], nct
             assert all(0 <= sentence < count for sentence in entry["sentences"]), nct
+
+
+def test_the_heading_that_says_the_words_wins_over_a_longer_one_that_holds_them() -> None:
+    """Until 2026-12-26 "PROCUREMENT" was found inside the longer heading below it (NCT01853631)."""
+    units = [
+        {"position": 1, "kind": splitter.SECTION_HEADING, "text": "Group A Inclusion Criteria:"},
+        {"position": 2, "kind": splitter.HEADING, "text": "BLOOD"},
+        {"position": 3, "kind": splitter.HEADING, "text": "Consented for blood tests:"},
+    ]
+    found = roles._heading_positions(
+        units, 3, ["Group A", "BLOOD", "Consented for blood tests"], ""
+    )
+    assert found == (1, 2, 3)
+
+
+def test_no_line_stands_under_one_heading_twice() -> None:
+    _, trials = roles.load_trials(ROOT / "demo")
+    lines = [line for trial in trials.values() for line in trial.lines]
+    assert len(lines) > 1000
+    for line in lines:
+        assert len(set(line.heading_positions)) == len(line.headings)

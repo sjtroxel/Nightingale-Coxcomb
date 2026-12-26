@@ -2,7 +2,15 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-26, morning (PHASE 6: THE SHELL IS BUILT; NEXT, THE CARD AND THE TRIAL PAGE)
+## START HERE — where things stand, 2026-12-26, afternoon (PHASE 6: THE TRIAL PAGES SHOW EVERY RULE; NEXT, STEP 3's SECOND HALF)
+
+> **Part A step 3, first half, is DONE (12/26; Part A doc §14.3):** all 32 trial pages show every rule on version A's card, and checks 1 and 2 hold them to the records. This block rides in the commit that adds it
+> ("phase 6: the trial card ..."); read its CI first. To see them: `npm --prefix web run dev`, then `http://localhost:4173/stories/sam/NCT04978727/` (the longest).
+>
+> **Fixed on the way:** nine rules of NCT01853631 named the wrong heading in their record (`demo/roles.py`). No label or explanation changed.
+>
+> **Next: step 3, second half:** the word definitions (`planning/06` §4.3, quoted from NCI), the page's scripts (§4.1 items 2 to 5), checks 4, 5 and 7, and a tighter page budget. Then step 4, the story pages.
+>
 
 > **Part A step 2, the shell, is DONE (12/26, a day early; Part A doc §14.2):** all 40 pages exist at their real addresses with the header, footer, notice, pictures and a morning and night switch, and are nearly empty inside. To see them: `npm --prefix web run dev`, then
 > `http://localhost:4173/stories/nora/`. This block rides in the commit that adds it ("phase 6: the shell ..."); read its CI first. `58c6ec3`, the one before it, is pushed. Spend is
@@ -32,9 +40,9 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > **THE STORY PAGE IS VERSION A, the letter (his, 12/26 ~9:29 AM):** the window, then the drawing, the story and the trials on one sheet of paper. Four things step 4 must build are in the Part A doc §14.1. To see it:
 > `python3 -m http.server 8126 --directory scratch/previews/story-2026-12-26`, then `http://localhost:8126/a-nora.html`.
 >
-> **Next: Part A step 3, the card and the trial page** (checks 1, 2, 4, 5 and 7, and the four things in §14.1): Opus, by the doc's §14. The home page is settled: its cards quote each story's later lines, and the tab icon is the lit window (his, ~9:12 AM). The page at `/window/` itself is Part C's layer 1, after Part A.
+> The home page is settled: its cards quote each story's later lines, and the tab icon is the lit window (his, ~9:12 AM). The page at `/window/` itself is Part C's layer 1, after Part A.
 >
-> **Open, his:** the 22 pieces of wording marked `draft` in `web/src/copy.json`, which stop a deploy until he approves them, and the story page's words at step 4; and **whether the name "Nightingale Coxcomb" is flawed**, which he raised at 2:54 AM. Claude's
+> **Open, his:** the 59 pieces of wording marked `draft` in `web/src/copy.json`, which stop a deploy until he approves them, and the story page's words at step 4; and **whether the name "Nightingale Coxcomb" is flawed**, which he raised at 2:54 AM. Claude's
 > view is that it is not. Cost of changing it: the repo, the address, the package and most docs. Raised once more on 12/24 by day; it is left with him, so do not raise it again.
 > Also his: `planning/00` §2 has the README tell the name's story through the war's deaths. He wants that off the *site*; the README is his to settle in Phase 7.
 >

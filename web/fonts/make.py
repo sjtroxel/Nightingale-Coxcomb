@@ -9,17 +9,20 @@
 Downloads three font files from one commit of github.com/google/fonts, refuses any whose hash is not the
 one below, keeps the characters the site needs, and writes web/src/site/fonts/. It stops if a font lacks a
 character it is needed for: the serif sets the trials' words and the stories, the sans sets the
-explanations. Run by hand, never in CI; tests/test_site_fonts.py checks the results.
+explanations. Atkinson's zero loses its slash on the way (open_zero). Run by hand, never in CI;
+tests/test_site_fonts.py checks the results.
 """
 
 import hashlib
 import json
 import tempfile
 import urllib.request
+from array import array
 from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "web" / "src" / "site" / "fonts"
@@ -65,6 +68,60 @@ def shown_text() -> dict[str, str]:
     return {"eb": "".join(serif), "atkinson": "".join(sans)}
 
 
+def open_zero(font: TTFont) -> None:
+    """Take the slash out of Atkinson's zero (his, 2026-12-26: he likes the font and not the slash).
+
+    The slash parts the zero's inside into two halves. They are replaced by one oval that touches the same
+    four points (bottom, right, top, left) at every weight, with the curve of the zero's own outside.
+    """
+    glyph, name = font["glyf"]["zero"], "zero"
+    ends = list(glyph.endPtsOfContours)
+    if glyph.numberOfContours != 3 or ends[0] != 15:
+        raise SystemExit("Atkinson's zero is not the slashed one this script knows")
+    points = [tuple(point) for point in glyph.coordinates]
+    outside, inside = points[:16], range(16, len(points))
+    middle = (
+        outside[0][0],
+        outside[4][1],
+    )  # below its center, and left of it: both extremes sit on the axes
+    # How far along each axis the outside's points sit, as shares of its half width and half height, from the
+    # bottom around to the left (the inside runs the other way from the outside).
+    wide, tall = middle[0] - outside[4][0], middle[1] - outside[0][1]
+    shares = [
+        ((x - middle[0]) / wide, (y - middle[1]) / tall) for x, y in [outside[0], *outside[:0:-1]]
+    ]
+    bottom = min(inside, key=lambda i: (points[i][1], abs(points[i][0] - middle[0])))
+    top = max(inside, key=lambda i: (points[i][1], -abs(points[i][0] - middle[0])))
+    left = min(inside, key=lambda i: (points[i][0], abs(points[i][1] - middle[1])))
+    right = max(inside, key=lambda i: (points[i][0], -abs(points[i][1] - middle[1])))
+
+    def oval(at: list[tuple[float, float]]) -> list[tuple[int, int]]:
+        """The 16 points, from the four extremes; the same sums give a weight's deltas."""
+        x, y = at[bottom][0], at[left][1]
+        return [
+            (
+                round(x + share_x * ((at[right][0] - x) if share_x > 0 else (x - at[left][0]))),
+                round(y + share_y * ((at[top][1] - y) if share_y > 0 else (y - at[bottom][1]))),
+            )
+            for share_x, share_y in shares
+        ]
+
+    on_curve = [1 if index % 4 == 0 else 0 for index in range(16)]
+    if [flag & 1 for flag in glyph.flags[:16]] != on_curve:
+        raise SystemExit("the zero's outside is not drawn as this script expects")
+    for variation in font["gvar"].variations[name]:
+        deltas = variation.coordinates
+        if any(delta is None for delta in deltas):
+            raise SystemExit("the zero's weights leave points out; this script needs them all")
+        variation.coordinates = [*deltas[:16], *oval(deltas), *deltas[len(points) :]]
+    glyph.coordinates = GlyphCoordinates([*outside, *oval(points)])
+    glyph.flags = array("B", on_curve * 2)
+    glyph.endPtsOfContours = [15, 31]
+    glyph.numberOfContours = 2
+    glyph.removeHinting()
+    glyph.recalcBounds(font["glyf"])
+
+
 def download(path: str) -> bytes:
     with urllib.request.urlopen(SOURCE + path, timeout=60) as reply:
         data: bytes = reply.read()
@@ -87,6 +144,8 @@ def main() -> None:
             missing = {chr(c) for c in needed - has} - KNOWN_MISSING.get(name, set())
             if missing:
                 raise SystemExit(f"{name} lacks {sorted((c, f'U+{ord(c):04X}') for c in missing)}")
+            if name.startswith("atkinson"):
+                open_zero(font)
             options = subset.Options()
             options.flavor = "woff2"
             options.layout_features = [

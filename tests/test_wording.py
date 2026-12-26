@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import re
+from itertools import takewhile
 from pathlib import Path
 from typing import Any
 
@@ -580,11 +581,10 @@ def test_the_real_copy_file_has_no_never_word_in_its_placeholders_or_labels() ->
     assert [v.message() for v in report.violations] == []
 
 
-def test_the_real_copy_files_citation_is_quoted_and_skipped_and_every_other_entry_is_checked() -> (
-    None
-):
+def test_two_entries_of_the_real_copy_file_are_quoted_and_every_other_one_is_checked() -> None:
     entries = real_entries()
-    assert [e.where for e in entries if e.voice == "quoted"] == ["skeleton/citation"]
+    quoted = [e.where for e in entries if e.voice == "quoted"]
+    assert quoted == ["skeleton/citation", "site/source-disclaimer"]
     # the citation holds "Matching patients to clinical trials", which the check would catch in the own voice
     citation = next(e for e in entries if e.where == "skeleton/citation")
     assert terms_found(Entry(citation.text, "own", "x")) == ["match"]
@@ -603,6 +603,16 @@ def test_the_citation_is_the_one_in_data_licenses_word_for_word() -> None:
     assert citation.text == expected
     assert expected.startswith("Qiao Jin, ")
     assert expected.endswith("Nature Communications 15, 9074 (2024).")
+
+
+def test_the_disclaimer_is_the_one_in_data_licenses_word_for_word() -> None:
+    lines = LICENSES.read_text(encoding="utf-8").splitlines()
+    start = next(i for i, line in enumerate(lines) if line.startswith("**Disclaimer** ("))
+    first = next(i for i in range(start, len(lines)) if lines[i].startswith(">"))
+    block = [line[1:].strip() for line in takewhile(lambda x: x.startswith(">"), lines[first:])]
+    disclaimer = next(e for e in real_entries() if e.where == "site/source-disclaimer")
+    assert disclaimer.text == " ".join(block)
+    assert disclaimer.text.startswith("The U.S. government does not review")
 
 
 # --- the command ----------------------------------------------------------------------------------
