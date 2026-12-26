@@ -16,6 +16,7 @@
   what they dispute, and no person reads them; the site says so.
 - **Patched 2026-12-21 (his, Phase 5 Part A IMPLEMENTATION doc D1):** §3.3, the splitter's known answer is today's
   records that still hold NIH's split text word for word, scored once on a held-out half.
+- **Patched 2026-12-26 (Phase 6 Part A step 0):** §4.4, Vercel's free-plan terms checked.
 - **Read after:** `03-COST-MODEL`. **Read before:** `05-EVOLUTION-PLAN`.
 - `03` covered money. This covers everything else that can go wrong, mapped before any code. As with Horizon
   Compact, **the risks that matter most are about whether the measurement means anything.** This project adds a
@@ -390,6 +391,8 @@ any key-shaped string (`02` §3, already planned), and the prepaid balance limit
 ### 4.4 LOW — Vercel's free-tier terms not re-checked
 
 `03` §3.4 marks it. A static site of this size is very unlikely to hit a limit. **Owner:** checked before launch (`05`).
+*Checked 2026-12-26 (Phase 6 Part A doc §2):* non-commercial use, 100 GB a month, and a site over its limit can be paused.
+Read again in Phase 7.
 
 ## 5. How it reads (narrative and reputation)
 

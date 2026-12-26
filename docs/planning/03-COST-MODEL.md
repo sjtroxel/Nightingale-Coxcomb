@@ -35,6 +35,7 @@
   $0.02); the $15 re-plan point checked against the ledger.
 - **Patched 2026-12-23 (his, Phase 5 Part B step 5):** §4 line 6's cap $8.50 and line 2's $9.50, total unchanged; one
   Sonnet build, not two.
+- **Patched 2026-12-26 (Phase 6 Part A step 0):** §3.4, Vercel's free-plan terms checked.
 
 ---
 
@@ -213,7 +214,7 @@ fix lands.
 | The two open-model arms on the laptop (210 calls each, plus the bake-off) | $0 | time: hours per run. Measured 18 tokens/s for `qwen3:8b` split across CPU and GPU (`00` §5.5); a 4B model that fits fully should be faster, *unmeasured* |
 | The scorer's 0.873 check against GPT-4's saved answers | $0 | none |
 | ClinicalTrials.gov | $0 | rate courtesy, at most one request per second (`01` §3) |
-| The static site on Vercel's free tier | $0 | none expected at this traffic; *plan terms not re-checked* |
+| The static site on Vercel's free tier | $0 | none expected at this traffic; *plan terms checked 2026-12-26, Phase 6 Part A doc §2* |
 
 ### 3.5 The fine-tune GPU
 

@@ -1,6 +1,6 @@
 # Phase 6 — The Site, Part A (the shell and the family pages): IMPLEMENTATION
 
-> **APPROVED 2026-12-24 ~2:42 AM (his), D1 as rewritten and D3-D6 as recommended (§15). D2, the look, is OPEN again** since ~2:55 AM, when he turned down the showcase's 1858 story. Drafted the same night (Opus). Written from the
+> **APPROVED 2026-12-24 ~2:42 AM (his), D1 as rewritten and D3-D6 as recommended (§15). D2, the look, reopened** ~2:55 AM, when he turned down the showcase's 1858 story, **and was settled 2026-12-26 by the three previews (§14.1).** Drafted the same night (Opus). Written from the
 > approved scope doc `phase-6-site.md` (Delivers 1-6 and 10-16, its amendments, and the one proposed today);
 > `planning/06` (all of it); `planning/04` §3; `planning/02` §2.7; Phase 5 Part B's doc §11.1, §12, §15 and §18g;
 > `docs/DATA-LICENSES.md`; the 32 records, four stories and the selection files as committed; `web/` at `e588a03`; and
@@ -39,7 +39,8 @@ anything a children's hospital publishes.
 | Emails or phone numbers in the shown trial text | none found by a pattern search; a test holds it (§10) | measured |
 | NCI's reuse policy (scope decision 7) | "All text within National Cancer Institute (NCI) products is free of copyright and may be reused without our permission. Credit the National Cancer Institute as the source." It asks for a link to the original by title; the NCI logo and the PDQ mark may not be used on changed material. Page reviewed 2025-03-12 | live |
 | NCI's Cancer Information Service | 1-800-4-CANCER (1-800-422-6237), Monday to Friday, 9 a.m. to 9 p.m. ET; live chat, same hours; NCIinfo@nih.gov; English and Spanish; "free and confidential" | live, NCI's own page |
-| Alex's Lemonade Stand Foundation | **Its site refuses automated readers (HTTP 403).** Search results give 866-333-1213, a request form and an email, and hint that the service may now be part of a "Resource Navigator" | **unverified: his browser, step 0** |
+| Alex's Lemonade Stand Foundation | **Clinical Trials Navigation**, still its own service (the "Resource Navigator" is a separate page): a free search for trials **within the United States**, which a parent or a member of the care team asks for through the *Clinical Trials Search Request Form*; someone follows up with a short consultation. ClinicalTrials@AlexsLemonade.org. Page: `https://www.alexslemonade.org/childhood-cancer/for-families/clinical-trials`; form: `https://www.alexslemonade.org/webform/clinical-trials-search-request-form`. **866-333-1213 is the foundation's main number,** not a line for this service. The form requires the child's name, date of birth and diagnosis, and the name of someone on the care team | **his browser, 2026-12-26** (the site refuses automated readers) |
+| Vercel's free plan (added 2026-12-26) | "personal or non-commercial use"; "commercial" is not defined on the pages read, and Claude's reading is that a site with no sales and no ads fits. 100 GB of transfer a month, about 8,900 plays of the 11.2 MB film before counting the pages. Over a limit it can pause the site, which does not resume by itself; nothing read says a free account is billed. Not found: a rule on video, or a largest file size | live, 2026-12-26: its fair-use, Hobby and terms pages |
 | **How much JavaScript the leading sites send** (compressed, first page only, counted from the page's own script tags, so scripts loaded later are missed) | GOV.UK 57 KB; NCI's childhood cancer page 67; **Together by St. Jude 116**; Dana-Farber 235; Children's Oncology Group 257; NHS 276; MSK 342; Children's Hospital of Philadelphia 387; Macmillan 419; Cancer Research UK 696. **None sends zero** | measured this morning |
 | What they look like | Large headings, a lot of white space, one or two strong colors, search and menus, and **a warm photograph of a family at the top of nearly every one** | screenshots of five, one also at phone width |
 | What parents of children with cancer said | In one small study (9 parents tested an online program): fewer words on some pages; an animated hand helped them see what could be clicked; of a drawing of a child without hair, "Some people are really sensitive to that" | a peer-reviewed study, PMC10852099; too small to generalize |
@@ -107,7 +108,7 @@ Each of these is there because it helps a parent, and each is small. Together th
 
 ## 5. The look
 
-**The look is open (his, 2026-12-24, ~2:55 AM).** The first version took its paper and ink from Nightingale's 1858 booklet. He turned that story down for the whole site (Part C doc §1), so the
+**The look was reopened (his, 2026-12-24, ~2:55 AM) and settled by the previews on 2026-12-26 (§14.1), which govern where this section differs.** The first version took its paper and ink from Nightingale's 1858 booklet. He turned that story down for the whole site (Part C doc §1), so the
 previews offer clearly different directions. What holds whichever he picks: warm, calm, minimalist and elegant; and it should not survive swapping in another project's name, which is
 the test current design writing suggests for the machine-made look. **No page mentions war, deaths or wounds.**
 
@@ -161,8 +162,9 @@ questions. It never offers a jump by label. On a phone it sits at the top as a c
 
 ### 6.4 Where to get help
 
-The care team first; then NCI's service; then Alex's Lemonade Stand Foundation, once step 0 confirms it. Phone numbers are links a phone
-can dial. Both are checked again within a week of launch (Phase 7).
+The care team first; then NCI's service; then Alex's Lemonade Stand Foundation's Clinical Trials Navigation (confirmed 2026-12-26, §2): the request form first, then the
+email; its phone number is given as the foundation's main line. The page says the search covers the United States, and that the form asks for the child's name, date
+of birth and diagnosis. Phone numbers are links a phone can dial. Both are checked again within a week of launch (Phase 7).
 
 ### 6.5 About
 
@@ -268,8 +270,8 @@ estimate from Horizon Compact's pace, not a promise.
 
 | Step | What | Days |
 |---|---|---|
-| 0 | On approval: the dated patches; NCI's policy logged in `DATA-LICENSES.md` `[done 2026-12-24]`. **His browser, about 5 minutes:** Alex's Lemonade Stand Foundation's page (name, phone, form) and Vercel's free-tier terms (needed now, because of the film) | 12/24-12/26, around the holiday |
-| 1 | **The previews,** throwaway, on his laptop and phone: the trial card (3 to 5 versions, on the real hard cases below), then home, then the story page. He picks each before the next starts. *The card: version A, picked 2026-12-25 (§14.1)* | 12/26-12/27 |
+| 0 | On approval: the dated patches; NCI's policy logged in `DATA-LICENSES.md` `[done 2026-12-24]`. **His browser:** Alex's Lemonade Stand Foundation's page `[done 2026-12-26]`. Vercel's free-tier terms (needed now, because of the film) `[done 2026-12-26, read by Claude]`; its largest file size is still to check before the deploy | 12/24-12/26, around the holiday |
+| 1 | **The previews,** throwaway, on his laptop and phone: the trial card (3 to 5 versions, on the real hard cases below), then home, then the story page. He picks each before the next starts. `[done 2026-12-26]`: version A of all three (§14.1) | 12/26-12/27 |
 | 2 | The shell: static build, readers, fonts, notice, checks 3, 6, 8 and 9 | 12/27 |
 | 3 | The card and the trial page; checks 1, 2, 4, 5 and 7 | 12/28 |
 | 4 | Story pages | 12/29 |
@@ -336,6 +338,23 @@ Each ends with where to talk to someone, then the lit window at night as the doo
   exact, with an ellipsis where sentences are skipped: how the child is doing, and the thing in the drawing. The line under the name says where the child is in treatment. **He kept them (~9:12 AM).**
 - **For step 4 to settle:** the crayon texture is drawn by the reader's browser as an SVG filter. If it is slow on a phone, the build makes pictures of the drawings instead, one set for morning and one for night.
 
+**The story page, 2026-12-26: three versions made. HE PICKED A, the letter** (~9:29 AM, as recommended). In `scratch/previews/story-2026-12-26/`, in the home page's look, each with all four stories and with morning and night.
+The stories, trial titles, places and reasons are the committed ones; every other word is a stand-in for his, and he has not gone through them yet.
+
+| Version | What it is | What it costs |
+|---|---|---|
+| A, the letter | The window picture, then one sheet of paper: the child's drawing and the story, the notice, the live search, the eight trials, the trials set aside | The whole story comes before the trials |
+| B, side by side | On a wide screen the story stays in view on the left while the trials scroll | The busiest; no window picture |
+| C, the drawing | The drawing opens the page, large; the trials are separate sheets in two columns | The longest before a trial |
+
+Checked in Chromium at 360, 390, 820 and 1440 px, not every story at every width: no sideways scrolling, no tap target under 44 px, nothing from `axe-core`. Not yet seen on his phone. **What making them settled or found, for step 4:**
+
+1. **Each trial set aside is listed once, under its first reason,** with its other reasons beside it, in four groups that open. So a group's count is not the count of every trial with that reason (99 of
+   leukemia's are grouped under no US site recruiting; 272 have that reason), and the page must say how they are listed.
+2. **The eight need a sentence on chance.** Nora's include an Amish and Mennonite research registry and a study of skin color and oxygen sensors. The page says a computer picked them by chance and that some may seem far from the story.
+3. **Places:** one US site is named in full; more than one opens as a list by state (153 recruiting for NCT06172296). Sites that are listed but not recruiting are counted in a line, not named.
+4. **The stories are broken into paragraphs for reading;** no word changes.
+
 **The tab icon and its set, 2026-12-25 (he asked for one; approved ~9:12 AM).** The lit window: a house window with four gold panes on night blue, one pane brighter. Drawn so every edge lands on a whole pixel at
 16 px. The set is an SVG, an `.ico` for older browsers, a phone home-screen icon, two larger sizes with a small manifest, and the browser bar's color. The link-preview
 images are still step 6.
@@ -354,7 +373,7 @@ images are still step 6.
    (a) **My recommendation: finished HTML first, then a small, purposeful layer of JavaScript** for the five things in §4.1. It is how the UK government
    builds, it looks and feels modern, and no word depends on it. (b) The first draft's version, none at all: too bare, his view and now Claude's. (c) One
    JavaScript app, as now: slower to appear, and shared links carry no notice of their own.
-2. **D2. The look: OPEN.** The first recommendation, the 1858 booklet on both sides, is withdrawn (§5). He picks from the previews.
+2. **D2. The look: SETTLED 2026-12-26 by the three previews** (§14.1): the lit window's pictures and colors, one sheet of paper, crayon drawings, morning and night. The first recommendation, the 1858 booklet on both sides, is withdrawn (§5).
 3. **D3. The closed section sits at the end of each list, with gap markers and no count.**
    (a) **My recommendation: yes.** (b) One closed section at the bottom of the page, for both lists. (c) Closed in place, each
    where the trial has it: truest to the order, but a long page fills with closed bars.
@@ -390,4 +409,4 @@ images are still step 6.
 ## Sources checked live 2026-12-24
 
 NCI, *Copyright and Reuse* (cancer.gov/policies/copyright-reuse) and *Contact* (cancer.gov/contact); Vite's server-side
-rendering guide (vite.dev/guide/ssr); the npm registry. Alex's Lemonade Stand Foundation: search results only.
+rendering guide (vite.dev/guide/ssr); the npm registry. Alex's Lemonade Stand Foundation: search results only that day; its own pages read in his browser 2026-12-26.

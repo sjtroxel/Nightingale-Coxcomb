@@ -2,12 +2,12 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-25, morning (PHASE 6: THE TRIAL CARD AND THE HOME PAGE ARE PICKED)
+## START HERE — where things stand, 2026-12-26, morning (PHASE 6: ALL THREE PREVIEWS ARE PICKED; NEXT, THE SHELL)
 
-> **The site's first pieces are in, no page yet:** the tab icon, the four crayon drawings and the fonts, with tests (Part A doc §14.1). This block rides in the commit that adds them ("phase 6: ..."); read its CI first. `fed3797`, the one before it, is pushed, CI green. Spend is
+> **The site's first pieces are in, no page yet:** the tab icon, the four crayon drawings and the fonts, with tests (Part A doc §14.1). Pushed in `4cca432`, CI green. This block rides in the next commit ("phase 6: story page picked ..."); read its CI first. Spend is
 > still **$14.83 of $30**; Phase 6 is $0.
 >
-> **Stands, his:** a **dual-purpose site**: calm, **minimalist and elegant** family pages (`phase-6-site-part-a-IMPLEMENTATION.md`, approved ~2:42 AM, its look open), and a cinematic showcase for
+> **Stands, his:** a **dual-purpose site**: calm, **minimalist and elegant** family pages (`phase-6-site-part-a-IMPLEMENTATION.md`, approved ~2:42 AM, its look settled 12/26), and a cinematic showcase for
 > engineers and hiring managers at its own address, which posts link to directly. The family home opens at `/`. Every screen size from the start.
 >
 > **TURNED DOWN, his, ~2:55 AM: the showcase's story of Nightingale's chart, and all three sketches of it.** This site is about childhood cancer trials: **no war, deaths, disease counts or
@@ -22,23 +22,27 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > **Part C step 1 is DONE, three days early:** the scene's scripts (`web/scene/`), every borrowed file pinned, 52 pictures for wide and tall screens (`web/src/window/`), and a test. To make them again:
 > `python web/scene/fetch.py`, then `uv run web/scene/render.py`, then `uv run web/scene/film.py`. Blender needs the system's `libsm6`, which is **not installed**; Claude used an unpacked copy in a temporary folder.
 >
-> **Part A step 1 is under way, a day early (12/25). THE TRIAL CARD IS VERSION A, notes in the margin, with a morning and a night version (his, ~8:23 AM).** The other two, and four things step 3
+> **Part A step 1 is DONE (12/26), a day early. THE TRIAL CARD IS VERSION A, notes in the margin, with a morning and a night version (his, ~8:23 AM).** The other two, and four things step 3
 > must build, are in the Part A doc §14.1. **The labels' small shapes are in quiet colors from the pictures** (his, ~8:32 AM), not red, yellow and green. To see them:
 > `python3 -m http.server 8125 --directory scratch/previews/card-2026-12-25/site`, then `http://localhost:8125/a.html`. His phone needs one Windows firewall rule first.
 >
 > **THE HOME PAGE IS VERSION A, the window, with crayon drawings (his, ~9:00 AM).** It has no big title (he rejected Claude's as AI-sounding); its opening paragraph and notice stand as drafted (Part A doc §14.1). It is at `http://localhost:8125/home/a.html` on the same server.
 >
-> **Next: the story page's previews, then Part A step 2, the shell.** The home page is settled: its cards quote each story's later lines, and the tab icon is the lit window (his, ~9:12 AM). The page at `/window/` itself is Part C's layer 1, after Part A.
+> **THE STORY PAGE IS VERSION A, the letter (his, 12/26 ~9:29 AM):** the window, then the drawing, the story and the trials on one sheet of paper. Four things step 4 must build are in the Part A doc §14.1. To see it:
+> `python3 -m http.server 8126 --directory scratch/previews/story-2026-12-26`, then `http://localhost:8126/a-nora.html`.
 >
-> **Open, his:** the rest of the family side's look (home and story pages); and **whether the name "Nightingale Coxcomb" is flawed**, which he raised at 2:54 AM. Claude's
+> **Next: Part A step 2, the shell** (static build, readers, fonts, notice, checks 3, 6, 8 and 9; Sonnet can build it). The home page is settled: its cards quote each story's later lines, and the tab icon is the lit window (his, ~9:12 AM). The page at `/window/` itself is Part C's layer 1, after Part A.
+>
+> **Open, his:** the story page's words, which are Claude's stand-ins until step 4; and **whether the name "Nightingale Coxcomb" is flawed**, which he raised at 2:54 AM. Claude's
 > view is that it is not. Cost of changing it: the repo, the address, the package and most docs. Raised once more on 12/24 by day; it is left with him, so do not raise it again.
 > Also his: `planning/00` §2 has the README tell the name's story through the war's deaths. He wants that off the *site*; the README is his to settle in Phase 7.
 >
-> **His browser, about 5 minutes, any day:** Alex's Lemonade Stand Foundation's page (it refuses automated readers) and Vercel's free-tier terms (Part A step 0).
+> **Part A step 0 is done (12/26):** Alex's Lemonade Stand Foundation's page, read in his browser, and Vercel's free-plan terms (Part A doc §2). Its search covers the United States only, and its phone number is the foundation's main line.
+> **Still to check before the deploy:** Vercel's largest file size (Claude).
 >
 > **Part B has no IMPLEMENTATION doc yet, on purpose:** written just before Part B is built, about 1/04.
 >
-> **Dates:** previews 12/26-12/27, Part A to about 1/01, showcase layer 1 by about 1/05 (*the lit window is simpler to build than the old plan*), Part B by 1/07 (checkpoint), layer 2 and the film by 1/11, one
+> **Dates:** previews done 12/26, Part A to about 1/01, showcase layer 1 by about 1/05 (*the lit window is simpler to build than the old plan*), Part B by 1/07 (checkpoint), layer 2 and the film by 1/11, one
 > deploy by 1/13, v1.0 on **1/17**.
 >
 > **Corrected:** the note below that a trial asks one donor question "on some 17 rules in a row" is not true of the final build: no question appears

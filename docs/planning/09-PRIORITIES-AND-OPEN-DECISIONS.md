@@ -8,6 +8,7 @@
 - **Patched 2026-12-06 (his, Phase 6 scope doc decision 7):** §4, NCI's reuse policy is re-read in Phase 6, before
   the first quoted definition is committed; the help services' details stay in Phase 7.
 - **Patched 2026-12-06 (his, the calendar check):** §6.3, the date decision taken and arm 5's rule re-dated.
+- **Patched 2026-12-26 (Phase 6 Part A step 0):** §4, Vercel's terms read.
 - **Read after:** `08-REVIEW`. **Read before:** the repo's Phase 0 scope doc.
 - **What this doc is:** the forward-looking half of the review, and one list of everything still open across `00`-`08`:
   every decision not yet made, every check not yet run, and every piece of work a fix assigned to a phase. It is built
@@ -84,7 +85,7 @@ use live sources only (`00` §10), except where his account or his browser is ne
 | ClinicalTrials.gov's current terms of use (needs a browser) | `01` §3, §7 | **Phase 5, before any trial text is committed** (*patched 2026-12-06*; was Phase 7, before launch) |
 | NCI's reuse policy re-read | `06` §4.3 | **Phase 6, before the first quoted definition is committed** (*patched 2026-12-06*; was Phase 7, before launch). **Read 2026-12-24**, `docs/DATA-LICENSES.md` |
 | The two help services' numbers, hours and links on their own sites, within a week of launch | `06` §7, §11 | Phase 7 |
-| Vercel's free-tier terms | `03` §3.4, `04` §4.4 | Phase 6 step 0, his browser (*patched 2026-12-24*: the film's size makes it matter sooner); again in Phase 7 |
+| Vercel's free-tier terms | `03` §3.4, `04` §4.4 | Phase 6 step 0, his browser (*patched 2026-12-24*: the film's size makes it matter sooner). **Read 2026-12-26**, Phase 6 Part A doc §2; again in Phase 7 |
 
 **Closed, recorded so they are not re-opened:** `00` §9 check 2 (the label file's license, public domain, `01` §1);
 check 6 (the adapter path, `05` §4.5); check 7 (the reading-level measure and target, `06` §9; only the library is
