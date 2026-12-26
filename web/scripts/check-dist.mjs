@@ -1,21 +1,31 @@
-// Checks the built files in dist/ (Phase 1.5 IMPLEMENTATION doc section 12.5). Run after `vite build`; prints what it
-// measured and exits 1 if anything fails.
+// Checks the built files in dist/ (Phase 1.5 IMPLEMENTATION doc section 12.5; Phase 6 Part A doc section 10). Run after
+// `npm run build`; prints what it measured and exits 1 if anything fails. Every rule reads the finished HTML, so a page
+// with JavaScript off is what is checked.
 //
-//   - dist/index.html carries a robots meta tag that says noindex;
-//   - nothing the page *requests* comes from another host or from a data: URI: a script, a stylesheet, a font, an
-//     image, a frame, a media file. (A link a reader clicks, an `a href`, is allowed to go anywhere.)
-//   - no inline script, no <style> element, no style attribute;
-//   - JavaScript is at most 100 KB gzipped, all files together;
-//   - no `[his:` placeholder is left in any built file. This rule FAILS BY DESIGN until his words are written
-//     (step 6): it is the second gate, beside the Vitest test "his words are written", that keeps the page from being
-//     deployed with a placeholder in it.
+//   - every HTML file carries a robots meta tag that says noindex;
+//   - nothing a page *requests* comes from another host or from a data: URI: a script, a stylesheet, a font, an image,
+//     a frame, a media file. (A link a reader clicks, an `a href`, is allowed to go anywhere.)
+//   - no inline script, no <style> element, no style attribute; one <script> per page, the morning and night switch, a
+//     classic script whose built file holds no import or export;
+//   - weight, gzipped: a page's HTML with its stylesheet at most 90 KB, the fonts it can load at most 120 KB, all
+//     scripts at most 40 KB;
+//   - no email address or phone number in any page (scripts/privacy.mjs);
+//   - no `[his:` placeholder is left in any built file. This rule FAILS BY DESIGN until his words are written: it is
+//     the second gate, beside the Vitest test "his words are written";
+//   - the Vite manifest does not ship.
+// It also prints how many entries of copy.json are still Claude's drafts; `make deploy-check` refuses while any are.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { extname, join } from "node:path";
 import { gzipSync } from "node:zlib";
+import { findPrivate } from "./privacy.mjs";
 
 // src/copy.ts's PLACEHOLDER_MARK, repeated because this script reads no TypeScript.
 const PLACEHOLDER_MARK = "[his:";
-const JS_BUDGET = 100 * 1024; // gzipped, all JavaScript together
+const PAGE_BUDGET = 90 * 1024; // gzipped: one page's HTML and its stylesheet
+const FONT_BUDGET = 120 * 1024; // gzipped: the fonts a page can load
+const JS_BUDGET = 40 * 1024; // gzipped, all JavaScript together
+// The one script a reader is sent (src/site/mode.ts).
+const SCRIPT_SRC = /^\/assets\/mode-[\w-]+\.js$/;
 const TEXT_EXTENSIONS = new Set([
   ".html",
   ".js",
@@ -40,7 +50,7 @@ function walk(folder) {
 }
 
 if (!existsSync(DIST)) {
-  console.error("check-dist: there is no dist/ folder; run `vite build` first");
+  console.error("check-dist: there is no dist/ folder; run `npm run build` first");
   process.exit(1);
 }
 
@@ -72,19 +82,33 @@ const REQUESTING_TAGS = {
   input: ["src"],
 };
 
+/** The dist/ file an absolute address names. */
+const fileAt = (address) => join(DIST, address.slice(1));
+const gzipOf = (path) => gzipSync(readFileSync(path)).length;
+
 // HTML.
 const htmlFiles = files.filter((f) => extname(f) === ".html");
-if (!htmlFiles.some((f) => rel(f) === "index.html")) fail("dist/ has no index.html");
+for (const required of ["index.html", "404.html"]) {
+  if (!htmlFiles.some((f) => rel(f) === required)) fail(`dist/ has no ${required}`);
+}
+const weights = [];
 for (const file of htmlFiles) {
   const name = rel(file);
   const html = readFileSync(file, "utf8");
   const robots = (html.match(/<meta\b[^>]*>/gi) ?? []).filter((tag) =>
     /\bname\s*=\s*["']?robots\b/i.test(tag),
   );
-  if (name === "index.html" && !robots.some((tag) => /\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(tag)))
+  if (!robots.some((tag) => /\bcontent\s*=\s*["'][^"']*\bnoindex\b/i.test(tag)))
     fail(`${name} has no robots meta tag that says noindex`);
-  for (const tag of html.match(/<script\b[^>]*>/gi) ?? []) {
-    if (attribute(tag, "src") === undefined) fail(`inline <script> in ${name}: ${tag}`);
+
+  const scriptTags = html.match(/<script\b[^>]*>/gi) ?? [];
+  if (scriptTags.length !== 1) fail(`${name} has ${scriptTags.length} <script> tags, not the one switch`);
+  for (const tag of scriptTags) {
+    const src = attribute(tag, "src");
+    if (src === undefined) fail(`inline <script> in ${name}: ${tag}`);
+    else if (!SCRIPT_SRC.test(src)) fail(`${name}: a script other than the switch: ${tag}`);
+    if (/\s(?:type|defer|async|nomodule)\b/i.test(tag))
+      fail(`${name}: the switch must be a classic script: ${tag}`);
   }
   if (/<script\b[^>]*>\s*[^<\s][^<]*<\/script>/i.test(html)) fail(`script with a body in ${name}`);
   if (/<style\b/i.test(html)) fail(`<style> element in ${name}`);
@@ -98,7 +122,31 @@ for (const file of htmlFiles) {
       }
     }
   }
+
+  // Weight: this page with its stylesheets, and the fonts those stylesheets can load.
+  const stylesheets = (html.match(/<link\b[^>]*>/gi) ?? [])
+    .filter((tag) => attribute(tag, "rel") === "stylesheet")
+    .map((tag) => fileAt(attribute(tag, "href") ?? "/"));
+  if (stylesheets.length === 0) fail(`${name} links no stylesheet`);
+  const present = stylesheets.filter((path) => existsSync(path));
+  if (present.length < stylesheets.length) fail(`${name} links a stylesheet that dist/ does not hold`);
+  const bytes = gzipOf(file) + present.reduce((sum, path) => sum + gzipOf(path), 0);
+  const fontFiles = new Set(
+    present.flatMap((path) =>
+      [...readFileSync(path, "utf8").matchAll(/url\(\s*["']?([^"')]+\.woff2)["']?\s*\)/gi)].map((m) => m[1]),
+    ),
+  );
+  const fonts = [...fontFiles].reduce((sum, address) => sum + gzipOf(fileAt(address)), 0);
+  if (bytes > PAGE_BUDGET) fail(`${name} with its stylesheet is ${bytes} bytes gzipped, over ${PAGE_BUDGET}`);
+  if (fonts > FONT_BUDGET) fail(`${name} can load ${fonts} bytes of fonts gzipped, over ${FONT_BUDGET}`);
+  weights.push({ name, bytes, fonts });
+
+  // Privacy. The message names the page and the kind, never what was found.
+  for (const { kind } of findPrivate(html))
+    fail(`${name} holds an ${kind === "email address" ? kind : `unlisted ${kind}`}`);
 }
+if (files.some((f) => rel(f).startsWith(".vite/")))
+  fail("dist/.vite/ is the build's manifest; it must not ship");
 
 // CSS: no @import, and every url() is a file of the build.
 for (const file of files.filter((f) => extname(f) === ".css")) {
@@ -114,6 +162,10 @@ const scripts = files.filter((f) => extname(f) === ".js");
 const gzipped = scripts.map((f) => ({ name: rel(f), bytes: gzipSync(readFileSync(f)).length }));
 const jsGzip = gzipped.reduce((sum, f) => sum + f.bytes, 0);
 if (scripts.length === 0) fail("dist/ holds no JavaScript");
+for (const file of scripts) {
+  if (/\b(?:import|export)\b/.test(readFileSync(file, "utf8")))
+    fail(`${rel(file)} holds an import or an export, so it is not a classic script`);
+}
 if (jsGzip > JS_BUDGET) fail(`JavaScript is ${jsGzip} bytes gzipped, over the ${JS_BUDGET} budget`);
 
 // His words: none of the placeholder marker may reach a built file.
@@ -128,6 +180,24 @@ console.log(
 for (const f of gzipped) console.log(`check-dist: ${f.name}: ${f.bytes} bytes gzipped`);
 console.log(
   `check-dist: JavaScript ${jsGzip} bytes gzipped in all (${(jsGzip / 1024).toFixed(1)} KB), budget ${JS_BUDGET} (${JS_BUDGET / 1024} KB)`,
+);
+
+const heaviest = weights.sort((a, b) => b.bytes - a.bytes)[0];
+if (heaviest !== undefined) {
+  console.log(
+    `check-dist: heaviest page ${heaviest.name}: ${heaviest.bytes} bytes gzipped with its stylesheet (${(heaviest.bytes / 1024).toFixed(1)} KB), budget ${PAGE_BUDGET / 1024} KB`,
+  );
+  console.log(
+    `check-dist: fonts a page can load ${heaviest.fonts} bytes gzipped (${(heaviest.fonts / 1024).toFixed(1)} KB), budget ${FONT_BUDGET / 1024} KB`,
+  );
+}
+const drafts = Object.values(
+  JSON.parse(readFileSync(new URL("../src/copy.json", import.meta.url), "utf8")).pages,
+)
+  .flatMap((page) => page.entries)
+  .filter((entry) => entry.draft === true).length;
+console.log(
+  `check-dist: ${drafts} entries of copy.json are still drafts (make deploy-check refuses while any are)`,
 );
 
 if (failures.length > 0) {

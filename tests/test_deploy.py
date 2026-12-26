@@ -38,13 +38,24 @@ def fake_git(
     return git, calls
 
 
+PAGES = ("index.html", "404.html", "stories/nora/index.html")
+
+
+def page(*, noindex: bool = True, commit: str = HEAD, dirty: bool = False) -> str:
+    """A built page's head, with what the check looks for, as React writes it."""
+    robots = '<meta name="robots" content="noindex"/>' if noindex else ""
+    mark = '<meta name="build-dirty" content="true"/>' if dirty else ""
+    return f'<html><head>{robots}<meta name="build-commit" content="{commit}"/>{mark}</head></html>'
+
+
 def write_output(web: Path, *, meta: bool = True, headers: dict[str, str] | None = None) -> None:
     """A build output as `vercel build` writes it: static files and config.json's routes."""
     static = web / ".vercel" / "output" / "static"
     (static / "assets").mkdir(parents=True)
-    robots = '<meta name="robots" content="noindex" />' if meta else ""
-    (static / "index.html").write_text(f"<html><head>{robots}</head></html>", encoding="utf-8")
-    (static / "assets" / "index.js").write_text(f'const c="{HEAD}";', encoding="utf-8")
+    for name in PAGES:
+        (static / name).parent.mkdir(parents=True, exist_ok=True)
+        (static / name).write_text(page(noindex=meta), encoding="utf-8")
+    (static / "assets" / "mode.js").write_text("(()=>{})();", encoding="utf-8")
     served = (
         headers
         if headers is not None
@@ -66,7 +77,17 @@ def web(tmp_path: Path) -> Path:
     (web / ".vercel").mkdir(parents=True)
     (web / ".vercel" / "project.json").write_text("{}", encoding="utf-8")
     (web / "vercel.json").write_text(json.dumps({"headers": HEADERS}), encoding="utf-8")
+    write_copy(web)
     return web
+
+
+def write_copy(web: Path, *drafts: str) -> None:
+    entries: list[dict[str, object]] = [{"key": "approved", "voice": "own", "text": "Words."}]
+    entries += [{"key": key, "voice": "own", "text": "Words.", "draft": True} for key in drafts]
+    (web / "src").mkdir(exist_ok=True)
+    (web / "src" / "copy.json").write_text(
+        json.dumps({"pages": {"site": {"entries": entries}}}), encoding="utf-8"
+    )
 
 
 def headers_of(web: Path) -> dict[str, str]:
@@ -155,8 +176,54 @@ def test_the_output_passes_when_everything_is_there(web: Path) -> None:
 def test_the_output_fails_without_the_robots_meta(web: Path) -> None:
     write_output(web, meta=False)
     assert check_output(Paths(web), headers_of(web), HEAD) == [
-        "static/index.html has no robots meta tag that says noindex"
+        f"static/{name} has no robots meta tag that says noindex" for name in sorted(PAGES)
     ]
+
+
+@pytest.mark.parametrize(
+    ("html", "message"),
+    [
+        (page(noindex=False), "has no robots meta tag that says noindex"),
+        (page(commit="f" * 40), "does not carry HEAD's SHA (0123456) in its build-commit meta tag"),
+        (
+            page().replace('name="build-commit"', 'name="other"'),
+            "does not carry HEAD's SHA (0123456) in its build-commit meta tag",
+        ),
+        (page(dirty=True), "says it was built from a tree that was not clean"),
+    ],
+)
+def test_the_output_fails_on_any_one_page(web: Path, html: str, message: str) -> None:
+    write_output(web)
+    nested = web / ".vercel" / "output" / "static" / "stories" / "nora" / "index.html"
+    nested.write_text(html, encoding="utf-8")
+    assert check_output(Paths(web), headers_of(web), HEAD) == [
+        f"static/stories/nora/index.html {message}"
+    ]
+
+
+def test_a_draft_stops_the_deploy_before_the_build_naming_the_keys(
+    web: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    write_copy(web, "unfinished", "footer-help")
+    git, _ = fake_git()
+    assert run_check(Paths(web), git, lambda _f: pytest.fail("built")) == 1
+    err = capsys.readouterr().err
+    assert "2 draft entries" in err
+    assert "site/unfinished, site/footer-help" in err
+
+
+@pytest.mark.parametrize("content", [None, "{not json", '{"pages": {}}'])
+def test_a_copy_file_that_cannot_be_read_is_refused(
+    web: Path, capsys: pytest.CaptureFixture[str], content: str | None
+) -> None:
+    path = web / "src" / "copy.json"
+    if content is None:
+        path.unlink()
+    else:
+        path.write_text(content, encoding="utf-8")
+    git, _ = fake_git()
+    assert run_check(Paths(web), git, lambda _f: pytest.fail("built")) == 1
+    assert "cannot be read" in capsys.readouterr().err
 
 
 def test_the_output_fails_on_a_missing_header(web: Path) -> None:
@@ -185,17 +252,18 @@ def test_header_names_are_compared_without_case(web: Path) -> None:
 
 def test_the_output_fails_on_a_placeholder(web: Path) -> None:
     write_output(web)
-    js = web / ".vercel" / "output" / "static" / "assets" / "index.js"
+    js = web / ".vercel" / "output" / "static" / "assets" / "mode.js"
     js.write_text(js.read_text(encoding="utf-8") + '"[his: x]"', encoding="utf-8")
     assert check_output(Paths(web), headers_of(web), HEAD) == [
-        "static/assets/index.js still holds a placeholder"
+        "static/assets/mode.js still holds a placeholder"
     ]
 
 
-def test_the_output_fails_when_the_script_lacks_heads_sha(web: Path) -> None:
+def test_the_output_fails_when_the_pages_hold_another_sha(web: Path) -> None:
     write_output(web)
     assert check_output(Paths(web), headers_of(web), "f" * 40) == [
-        "the built JavaScript does not hold HEAD's SHA (fffffff)"
+        f"static/{name} does not carry HEAD's SHA (fffffff) in its build-commit meta tag"
+        for name in sorted(PAGES)
     ]
 
 

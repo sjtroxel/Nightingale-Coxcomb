@@ -8,7 +8,8 @@ as a verdict, a promise, a battle, or a claim the benchmark did not measure. Thi
 ``voice``, ``where``, optional ``allow``), so Phase 5 can call it on the made-up stories and the
 explanations and Phase 6 on the whole site. ``read_copy`` reads ``web/src/copy.json`` into entries,
 refusing what ``web/src/copy.ts`` refuses (an unknown key, a missing field, a duplicate key, a
-``quoted`` entry with no ``source``, a slot named in the text but not in ``slots`` or the reverse).
+``quoted`` entry with no ``source``, a slot named in the text but not in ``slots`` or the reverse, a
+``draft`` that is not ``true``).
 Text whose ``voice`` is ``quoted`` is somebody else's and is skipped; text in the site's ``own``
 voice is checked, **placeholders and labels included**.
 
@@ -289,7 +290,7 @@ def _read_entry(value: Any, page: str, index: int, seen: set[str]) -> Entry:
     if not isinstance(key, str) or key.strip() == "":
         raise CopyFileError(f'{nth}: "key" must be a non-empty string')
     where = f'page "{page}", entry "{key}"'
-    _only_keys(value, ("key", "voice", "text", "source", "slots", "allow"), where)
+    _only_keys(value, ("key", "voice", "text", "source", "slots", "allow", "draft"), where)
     if key in seen:
         raise CopyFileError(f"{where}: duplicate key")
     seen.add(key)
@@ -325,6 +326,8 @@ def _read_entry(value: Any, page: str, index: int, seen: set[str]) -> Entry:
                 f'{where}: "slots" declares {{{name}}}, which the text does not use'
             )
     allow = _read_allow(value["allow"], where) if "allow" in value else ()
+    if "draft" in value and value["draft"] is not True:
+        raise CopyFileError(f'{where}: "draft" must be true, or left out')
     return Entry(text=text, voice=voice, where=f"{page}/{key}", allow=allow)
 
 
@@ -360,6 +363,19 @@ def read_copy_pages(text: str) -> dict[str, list[Entry]]:
             _read_entry(item, name, index, seen) for index, item in enumerate(listed, start=1)
         ]
     return out
+
+
+def draft_keys(text: str) -> list[str]:
+    """The ``page/key`` of every entry of a copy file marked ``draft``: words Claude wrote that he has not
+    approved. The word check passes them; ``deploy.py`` refuses to publish while any remains."""
+    read_copy_pages(text)  # the whole file is held to the reader's rules first
+    pages = json.loads(text)["pages"]
+    return [
+        f"{page}/{e['key']}"
+        for page, body in pages.items()
+        for e in body["entries"]
+        if e.get("draft")
+    ]
 
 
 # --- the command ---------------------------------------------------------------------------

@@ -1,0 +1,70 @@
+/**
+ * Every address the site has, in one place (Phase 6 Part A IMPLEMENTATION doc section 4): the build, the tests and
+ * every link read it, and no other file writes an address by hand. The 32 trials are the sampled ones, handed in from
+ * `demo/sample/`, never typed here.
+ */
+import type { StoryId } from "./drawings";
+
+export interface StoryPage {
+  id: StoryId;
+  slug: string;
+  name: string;
+  age: string;
+}
+
+/** The four made-up stories, in the site's order. */
+export const STORIES: readonly StoryPage[] = [
+  { id: "all", slug: "nora", name: "Nora", age: "four" },
+  { id: "medullo", slug: "sam", name: "Sam", age: "nine" },
+  { id: "osteo", slug: "jess", name: "Jess", age: "fifteen" },
+  { id: "nb", slug: "lily", name: "Lily", age: "six" },
+];
+
+export const HOME = "/";
+export const HELP = "/help/";
+export const ABOUT = "/about/";
+/** Vercel serves this file itself for an address the site does not have. */
+export const NOT_FOUND = "/404.html";
+
+/** The ids in the pages that links point to. */
+export const STORIES_ID = "stories";
+export const MAIN_ID = "main";
+
+export const STORIES_LINK = `${HOME}#${STORIES_ID}`;
+
+export function storyPath(slug: string): string {
+  return `/stories/${slug}/`;
+}
+
+export function trialPath(slug: string, nct: string): string {
+  return `${storyPath(slug)}${nct}/`;
+}
+
+export type Route =
+  | { kind: "home" | "help" | "about" | "not-found"; path: string }
+  | { kind: "story"; path: string; story: StoryPage }
+  | { kind: "trial"; path: string; story: StoryPage; nct: string };
+
+/** The 40 pages: `sampled` holds each story's trials, by story id. */
+export function routesFor(sampled: ReadonlyMap<string, readonly string[]>): Route[] {
+  const stories = STORIES.flatMap((story): Route[] => {
+    const trials = sampled.get(story.id) ?? [];
+    return [
+      { kind: "story", path: storyPath(story.slug), story },
+      ...trials.map((nct): Route => ({ kind: "trial", path: trialPath(story.slug, nct), story, nct })),
+    ];
+  });
+  return [
+    { kind: "home", path: HOME },
+    ...stories,
+    { kind: "help", path: HELP },
+    { kind: "about", path: ABOUT },
+    { kind: "not-found", path: NOT_FOUND },
+  ];
+}
+
+/** The file of `dist/` that serves an address: a folder's is its `index.html`. */
+export function fileOf(path: string): string {
+  const inside = path.slice(1);
+  return path.endsWith("/") ? `${inside}index.html` : inside;
+}

@@ -1,0 +1,51 @@
+// Writes the pages (Phase 6 Part A IMPLEMENTATION doc section 4). The third step of `npm run build`, after the Vite build
+// of the stylesheet, fonts, pictures and script (into dist/) and the SSR build of src/site/render.tsx. TypeScript does
+// not check this file, so it stays thin: what the pages hold is render.tsx's, and Vitest tests it there. The build stops
+// if a page or the stylesheet names a file that dist/ does not hold.
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const WEB = fileURLToPath(new URL("../", import.meta.url));
+const ROOT = join(WEB, "..");
+const DIST = join(WEB, "dist");
+
+const { BUILD, fileOf, filesNamed, renderSite } = await import(
+  pathToFileURL(join(WEB, "node_modules/.site-build/render.js")).href
+);
+
+const manifest = JSON.parse(readFileSync(join(DIST, ".vite/manifest.json"), "utf8"));
+rmSync(join(DIST, ".vite"), { recursive: true });
+
+/** The hashed address of a source file in the manifest. */
+function address(source) {
+  const entry = manifest[source];
+  if (entry === undefined) throw new Error(`prerender: the build wrote nothing for ${source}`);
+  return `/${entry.file}`;
+}
+
+const assets = {
+  stylesheet: address("src/site/site.css"),
+  script: address("src/site/mode.ts"),
+  // The two upright fonts are fetched first.
+  fonts: [
+    address("src/site/fonts/atkinson-hyperlegible-next.woff2"),
+    address("src/site/fonts/eb-garamond.woff2"),
+  ],
+};
+
+const pages = renderSite({ root: ROOT, build: BUILD, assets });
+for (const page of pages) {
+  const file = join(DIST, fileOf(page.path));
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, page.html);
+}
+
+const named = [...pages.map((page) => page.html), readFileSync(join(DIST, assets.stylesheet), "utf8")];
+for (const text of named) {
+  for (const file of filesNamed(text)) {
+    if (!existsSync(join(DIST, file))) throw new Error(`prerender: a page names /${file}, which dist/ lacks`);
+  }
+}
+
+console.log(`prerender: ${pages.length} pages written`);

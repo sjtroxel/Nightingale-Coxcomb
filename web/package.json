@@ -7,12 +7,12 @@
     "node": ">=22.13.0 <23"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "npm run build && vite preview",
+    "build": "vite build && vite build --ssr src/site/render.tsx && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "format": "prettier --write .",
-    "check": "prettier --check . && tsc --noEmit && vitest run && vite build && node scripts/check-dist.mjs"
+    "check": "prettier --check . && tsc --noEmit && vitest run && npm run build && node scripts/check-dist.mjs"
   },
   "dependencies": {
     "react": "19.3.1",

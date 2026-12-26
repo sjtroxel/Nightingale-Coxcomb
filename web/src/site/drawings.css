@@ -1,4 +1,5 @@
-/* The crayon drawings' colors, morning and night, from the lit window's pictures. */
+/* The crayon drawings' colors, morning and night, from the lit window's pictures. Night is chosen as in site.css, and a
+   test holds its two blocks equal. */
 :root {
   --crayon-paper: #fcfbfa;
   --crayon-ink: #22283a;
@@ -7,7 +8,17 @@
   --crayon-blue: #4a7fab;
   --crayon-sage: #7c9468;
 }
-.night {
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="morning"]) {
+    --crayon-paper: #1c2436;
+    --crayon-ink: #e6dfd3;
+    --crayon-wood: #c98f63;
+    --crayon-gold: #e3b04b;
+    --crayon-blue: #7fb0d8;
+    --crayon-sage: #9db48a;
+  }
+}
+:root[data-mode="night"] {
   --crayon-paper: #1c2436;
   --crayon-ink: #e6dfd3;
   --crayon-wood: #c98f63;

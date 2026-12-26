@@ -105,6 +105,8 @@ Each of these is there because it helps a parent, and each is small. Together th
 4. **Where am I?** On a long trial page, the "on this page" list follows along and marks the current section.
 5. **Smooth openings.** Sections ease open, a story card grows into its page, a header steps out of the way while reading. All under
    a third of a second, all started by the reader, all off for anyone who has asked for less motion.
+6. **Morning or night** *(added 2026-12-26, his)*. The page follows the reader's device setting, and a button in the header switches it. The choice is kept on the reader's own device, so
+   the next page has it, and is removed when it is the same as the device's setting. Nothing is sent. Without JavaScript there is no button and the device's setting stands.
 
 ## 5. The look
 
@@ -272,7 +274,7 @@ estimate from Horizon Compact's pace, not a promise.
 |---|---|---|
 | 0 | On approval: the dated patches; NCI's policy logged in `DATA-LICENSES.md` `[done 2026-12-24]`. **His browser:** Alex's Lemonade Stand Foundation's page `[done 2026-12-26]`. Vercel's free-tier terms (needed now, because of the film) `[done 2026-12-26, read by Claude]`; its largest file size is still to check before the deploy | 12/24-12/26, around the holiday |
 | 1 | **The previews,** throwaway, on his laptop and phone: the trial card (3 to 5 versions, on the real hard cases below), then home, then the story page. He picks each before the next starts. `[done 2026-12-26]`: version A of all three (§14.1) | 12/26-12/27 |
-| 2 | The shell: static build, readers, fonts, notice, checks 3, 6, 8 and 9 | 12/27 |
+| 2 | The shell: static build, readers, fonts, notice, checks 3, 6, 8 and 9 `[done 2026-12-26]` (§14.2) | 12/27 |
 | 3 | The card and the trial page; checks 1, 2, 4, 5 and 7 | 12/28 |
 | 4 | Story pages | 12/29 |
 | 5 | Home, help, about, page not found, definitions | 12/29-12/30 |
@@ -364,6 +366,22 @@ images are still step 6.
 
 - **No icon manifest,** so no larger icon sizes: the security policy would have to be loosened to allow one, and it buys almost nothing.
 - **Atkinson has no "µ",** which six explanations use ("50 per µL"). The reader's own sans font draws that letter, so the shell's font list must end in one. The font script stops on any other gap.
+
+### 14.2 As built: step 2, the shell
+
+**Built by Sonnet and reviewed by Opus, 2026-12-26.** All 40 pages are written as finished HTML at their real addresses, with the header, footer, notice, pictures and the morning and night switch; inside, each
+still says it is not finished. `npm run build` is a Vite build, an SSR build of `web/src/site/render.tsx`, and `web/scripts/prerender.mjs`. `npm --prefix web run dev` builds and serves them.
+
+- **The words:** `copy.json` has a page `site`. An entry marked `"draft": true` is Claude's wording that he has not approved: it never fails `make check`, and `make deploy-check` refuses while any is left (22 now).
+  A half-built page carries a draft, so it cannot go public.
+- **The readers** refuse an unknown or missing key and any broken link between files, and never return the model's `reason` or its own label. A label or explanation the record does not show comes back empty, so a page cannot show it.
+- **Weights:** the heaviest page is 3.0 KB, the switch 0.5 KB, the fonts 104.8 of 120 KB. Step 3 tightens the page budget from the longest real page.
+- **The old one-page site** is no longer built (`index.html` and `main.tsx` are gone); its code and data wait for Part B. The public address still shows it, because nothing deploys before the close.
+- **Differs from the previews:** the picture is inside the page's header, so a screen reader finds it in a landmark; the trial page's picture is a little taller on a phone, so the links do not run onto the sheet.
+- **The review changed three things:** the notice is about 68 characters a line, as §5 says (the preview's width gave about 85); the footer lines up with the sheet above it; a record that cites a sentence its story does not have is refused.
+
+**For step 3:** `check-dist.mjs` and `render.test.tsx` allow one script a page, so the card's scripts must change both on purpose. **For step 5:** `web/scripts/privacy.mjs` lists the addresses and numbers a page may show, exactly as
+written; it is empty now. **Before the deploy:** what Vercel does with an address typed without its last slash (`/help`). **Not checked yet (step 7):** Firefox, Safari's engine, his phone, keyboard, screen reader, 200% zoom.
 
 ## 15. Decisions for him
 

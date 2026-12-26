@@ -8,6 +8,9 @@ import raw from "./copy.json";
  * `voice` is `own` (the site speaking) or `quoted` (somebody else's text, with a required `source`): the word check
  * skips what is quoted. While a sentence of his is unwritten, its text holds `[his: ...]` saying what goes there; the
  * test "his words are written" (src/copy.test.ts) and `scripts/check-dist.mjs` both fail while any remains.
+ *
+ * `draft: true` means Claude wrote the words and he has not approved them. It never fails `make check`; it stops a deploy
+ * (src/nightingale_coxcomb/deploy.py), and `scripts/check-dist.mjs` prints how many remain.
  */
 export const PLACEHOLDER_MARK = "[his:";
 
@@ -33,6 +36,8 @@ export interface Entry {
   /** The `{names}` in the text, each one declared here and each one in the text. */
   slots: readonly string[];
   allow: readonly Allow[];
+  /** Claude's words, not yet approved by him. */
+  draft: boolean;
 }
 
 export type Copy = Readonly<Record<string, readonly Entry[]>>;
@@ -88,7 +93,7 @@ function readEntry(value: unknown, page: string, index: number, seen: Set<string
   if (typeof key !== "string" || key.trim() === "")
     throw new CopyError(`${nth}: "key" must be a non-empty string`);
   const where = `page "${page}", entry "${key}"`;
-  onlyKeys(value, ["key", "voice", "text", "source", "slots", "allow"], where);
+  onlyKeys(value, ["key", "voice", "text", "source", "slots", "allow", "draft"], where);
   if (seen.has(key)) throw new CopyError(`${where}: duplicate key`);
   seen.add(key);
   const { voice, text } = value;
@@ -120,7 +125,9 @@ function readEntry(value: unknown, page: string, index: number, seen: Set<string
       throw new CopyError(`${where}: "slots" declares {${name}}, which the text does not use`);
   }
   const allow = "allow" in value ? readAllow(value["allow"], where) : [];
-  return { key, voice, text, source, slots, allow };
+  if ("draft" in value && value["draft"] !== true)
+    throw new CopyError(`${where}: "draft" must be true, or left out`);
+  return { key, voice, text, source, slots, allow, draft: "draft" in value };
 }
 
 /** Reads the copy file's parsed JSON, and refuses what the page and the word check could not rely on. */

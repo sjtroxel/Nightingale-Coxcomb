@@ -16,7 +16,7 @@ const VERCEL = JSON.parse(
 // The policy of IMPLEMENTATION doc section 12.5, written out here a third time so that a change to it has to be
 // made on purpose in all three places.
 const POLICY =
-  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
 const git = (args: string[]) => (args[0] === "rev-parse" ? "0".repeat(40) : "");
 

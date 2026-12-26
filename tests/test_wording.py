@@ -24,6 +24,7 @@ from nightingale_coxcomb.wording import (
     Entry,
     WordingError,
     check,
+    draft_keys,
     main,
     read_copy,
     read_copy_pages,
@@ -544,6 +545,25 @@ def test_a_reader_refusal_never_carries_an_entrys_text() -> None:
     with pytest.raises(CopyFileError) as error:
         read_copy(doc(entry(text="SURROUNDINGWORDS {undeclared}")))
     assert "SURROUNDINGWORDS" not in str(error.value)
+
+
+def test_the_reader_takes_draft_true_and_names_the_drafts_by_page() -> None:
+    text = json.dumps(
+        {
+            "pages": {
+                "a": {"entries": [entry(), entry(key="two", draft=True)]},
+                "b": {"entries": [entry(draft=True)]},
+            }
+        }
+    )
+    assert len(read_copy(text)) == 3
+    assert draft_keys(text) == ["a/two", "b/one"]
+
+
+@pytest.mark.parametrize("value", [False, "true", 1, None])
+def test_the_reader_refuses_a_draft_that_is_not_true(value: object) -> None:
+    with pytest.raises(CopyFileError, match='"draft" must be true'):
+        read_copy(doc(entry(draft=value)))
 
 
 # --- the real copy file ---------------------------------------------------------------------------

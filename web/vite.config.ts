@@ -1,8 +1,11 @@
 import { execFileSync } from "node:child_process";
+import { readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 import type { ViteUserConfig } from "vitest/config";
+import type { Plugin } from "vite";
 
 // The policy and the headers the deploy serves (Phase 1.5 IMPLEMENTATION doc section 12.5), word for word. They are
 // stated again in vercel.json, which is what Vercel reads; a test (src/headers.test.ts) holds the two sets equal.
@@ -13,6 +16,7 @@ const CONTENT_SECURITY_POLICY = [
   "script-src 'self'",
   "style-src 'self'",
   "img-src 'self'",
+  "font-src 'self'",
   "base-uri 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",
@@ -66,24 +70,59 @@ export function readBuildState(git: Git): BuildState {
   return { commit: head, dirty: status.trim() !== "" };
 }
 
-/** The whole configuration, from the git state it is given (so a test can hand it a made-up one). */
-export function configFor(git: Git): ViteUserConfig {
+/**
+ * `vite preview` answers an address it does not have with an empty 404. Vercel serves `404.html` for one, so this does the
+ * same, under the same headers.
+ */
+function notFoundPage(): Plugin {
+  return {
+    name: "not-found-page",
+    configurePreviewServer(server) {
+      const dist = join(server.config.root, server.config.build.outDir);
+      // Run after Vite's own lookup of folders' index.html, and before it gives up.
+      return () => {
+        server.middlewares.use((request, response, next) => {
+          const address = (request.url ?? "/").split(/[?#]/)[0]!;
+          const file = join(dist, address.endsWith("/") ? `${address}index.html` : address);
+          if (statSync(file, { throwIfNoEntry: false })?.isFile()) return next();
+          response.statusCode = 404;
+          for (const [name, value] of Object.entries(SECURITY_HEADERS)) response.setHeader(name, value);
+          response.setHeader("Content-Type", "text/html; charset=utf-8");
+          response.end(readFileSync(join(dist, "404.html")));
+        });
+      };
+    },
+  };
+}
+
+/**
+ * The whole configuration, from the git state it is given (so a test can hand it a made-up one). `npm run build` runs it
+ * twice: once for the stylesheet, its fonts and pictures and the one reader's script, and once, as an SSR build, for the
+ * code that writes the pages (src/site/render.tsx), which `scripts/prerender.mjs` then runs.
+ */
+export function configFor(git: Git, isSsrBuild = false): ViteUserConfig {
   const state = readBuildState(git);
   return {
-    plugins: [react()],
+    plugins: [react(), notFoundPage()],
+    // Pages are files in folders, not one app: an unknown address is a 404, never the home page.
+    appType: "mpa",
     // Two constants, replaced at build time (src/build.ts reads them). Tests never read the real git state through
     // the page: they hand the page a made-up one.
     define: {
       __BUILD_COMMIT__: JSON.stringify(state.commit),
       __BUILD_DIRTY__: JSON.stringify(state.dirty),
     },
-    build: {
-      // Nothing is inlined as a data: URI, and no preload polyfill (the polyfill is an inline script).
-      assetsInlineLimit: 0,
-      modulePreload: { polyfill: false },
-      cssCodeSplit: false,
-      sourcemap: false,
-    },
+    build: isSsrBuild
+      ? { outDir: "node_modules/.site-build", emptyOutDir: true, copyPublicDir: false, sourcemap: false }
+      : {
+          // Nothing is inlined as a data: URI, and no preload polyfill (the polyfill is an inline script).
+          assetsInlineLimit: 0,
+          modulePreload: { polyfill: false },
+          sourcemap: false,
+          // scripts/prerender.mjs reads the hashed names from the manifest and then removes it: it does not ship.
+          manifest: true,
+          rolldownOptions: { input: { site: "src/site/site.css", mode: "src/site/mode.ts" } },
+        },
     preview: { headers: SECURITY_HEADERS },
     test: {
       environment: "jsdom",
@@ -93,4 +132,4 @@ export function configFor(git: Git): ViteUserConfig {
   };
 }
 
-export default defineConfig(() => configFor(runGit));
+export default defineConfig(({ isSsrBuild }) => configFor(runGit, isSsrBuild));

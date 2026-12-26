@@ -1,0 +1,278 @@
+/*
+ * The site's frame, from the previews he picked (Phase 6 Part A IMPLEMENTATION doc section 14.1): the lit window's
+ * pictures and colors, one sheet of paper, morning and night. Only rules this step uses.
+ *
+ * Morning is on :root. Night is stated twice, under the device's setting (unless the reader chose morning) and under the
+ * reader's choice of night; a test holds the two blocks equal. light-dark() is not used: an older phone would lose
+ * every color.
+ */
+@font-face {
+  font-family: Garamond;
+  src: url(./fonts/eb-garamond.woff2) format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Garamond;
+  src: url(./fonts/eb-garamond-italic.woff2) format("woff2");
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Atkinson;
+  src: url(./fonts/atkinson-hyperlegible-next.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --ground: #e9e3e1;
+  --paper: #fcfbfa;
+  --ink: #22283a;
+  --soft: #565a6b;
+  --line: #cfc7c4;
+  --wood: #7d3a20;
+  --link: #2b4a78;
+  --table: url(../window/wide-table-100-1920.avif);
+  --printed: url(../window/wide-page-100-1920.avif);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode="morning"]) {
+    --ground: #121827;
+    --paper: #1c2436;
+    --ink: #ece6dc;
+    --soft: #b0b2bf;
+    --line: #3b455c;
+    --wood: #d9a07c;
+    --link: #a9c3ea;
+    --table: url(../window/wide-table-000-1920.avif);
+    --printed: url(../window/wide-page-000-1920.avif);
+    color-scheme: dark;
+  }
+}
+:root[data-mode="night"] {
+  --ground: #121827;
+  --paper: #1c2436;
+  --ink: #ece6dc;
+  --soft: #b0b2bf;
+  --line: #3b455c;
+  --wood: #d9a07c;
+  --link: #a9c3ea;
+  --table: url(../window/wide-table-000-1920.avif);
+  --printed: url(../window/wide-page-000-1920.avif);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    400 18px/1.6 Atkinson,
+    system-ui,
+    sans-serif;
+  font-variant-numeric: lining-nums;
+  overflow-wrap: break-word;
+}
+h1,
+p {
+  margin: 0;
+}
+h1 {
+  font-family: Garamond, Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 4px;
+}
+[hidden] {
+  display: none !important;
+}
+
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 8px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--paper);
+}
+.skip:focus {
+  top: 8px;
+}
+
+/* The header lies over the picture on home, story and trial pages, and on the ground elsewhere. */
+.banner {
+  position: relative;
+}
+.site {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  padding: 10px clamp(20px, 5vw, 64px);
+}
+.over .site {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 2;
+  padding-bottom: 34px;
+  color: #fff;
+  background: linear-gradient(#0a0f1ceb, #0a0f1cb8 62%, #0a0f1c00);
+}
+.over .site :focus-visible {
+  outline-color: #fff;
+}
+.name {
+  font:
+    500 24px/1.2 Garamond,
+    Georgia,
+    serif;
+  letter-spacing: 0;
+}
+h1.name {
+  font-size: 24px;
+}
+.end,
+.site nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 22px;
+  font-size: 17px;
+}
+.site a,
+.switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+.site a:hover,
+.site a[aria-current] {
+  text-decoration: underline;
+}
+.switch {
+  padding: 0 12px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The picture in use is the only one fetched. The dark ground behind it keeps the header legible if it fails. */
+.picture {
+  height: clamp(230px, 26vw, 400px);
+  background: #121827 var(--table) 50% 58% / cover no-repeat;
+}
+.picture-home {
+  height: clamp(330px, 40vw, 620px);
+  background-position: 50% 72%;
+}
+.picture-trial {
+  height: clamp(200px, 30vw, 400px);
+  background-image: var(--printed);
+  background-position: 50% 42%;
+}
+
+.sheet {
+  position: relative;
+  max-width: 900px;
+  margin: 24px auto 0;
+  padding: clamp(30px, 5.5vw, 72px) clamp(20px, 7vw, 96px);
+  background: var(--paper);
+  box-shadow:
+    0 1px 2px #0002,
+    0 18px 50px -20px #0005;
+}
+.sheet-wide {
+  max-width: 1140px;
+  padding: clamp(28px, 5.5vw, 76px) clamp(20px, 5.5vw, 80px);
+}
+.under-home {
+  margin-top: clamp(-150px, -10vw, -50px);
+}
+.under-story {
+  margin-top: clamp(-90px, -7vw, -40px);
+}
+.under-trial {
+  margin-top: clamp(-64px, -6vw, -20px);
+}
+.sheet > * + * {
+  margin-top: 28px;
+}
+
+.trial-title {
+  font-size: clamp(29px, 4.4vw, 42px);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+.made {
+  margin-bottom: 4px;
+  color: var(--wood);
+  font-size: 17px;
+  font-weight: 600;
+}
+.soft {
+  color: var(--soft);
+}
+.big-link {
+  display: inline-block;
+  padding: 10px 0;
+}
+/* About 68 characters a line (doc section 5): the previews' 44rem ran to about 85. */
+.notice {
+  max-width: 36rem;
+  padding: 2px 0 2px 20px;
+  border-left: 3px solid var(--wood);
+}
+
+/* As wide as the sheet above it, with the same sides, so that their words line up. */
+footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px clamp(20px, 7vw, 96px) 48px;
+  color: var(--soft);
+  font-size: 16px;
+}
+.sheet-wide + footer {
+  max-width: 1140px;
+  padding-right: clamp(20px, 5.5vw, 80px);
+  padding-left: clamp(20px, 5.5vw, 80px);
+}
+footer p {
+  max-width: 36rem;
+}
+footer a {
+  display: inline-block;
+  padding: 10px 0;
+}
