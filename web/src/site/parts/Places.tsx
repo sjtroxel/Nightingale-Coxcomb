@@ -27,27 +27,38 @@ function ByState({ sites }: { sites: readonly Site[] }) {
   );
 }
 
+interface PlacesProps {
+  say: Say;
+  sites: readonly Site[];
+  copied: string;
+  /** On a story page, where eight trials follow each other: more than one place is always a section to open. */
+  brief?: boolean;
+}
+
 /** Where the trial was recruiting in the United States on the day it was copied. The rest are counted, not named. */
-export function Places({ say, sites, copied }: { say: Say; sites: readonly Site[]; copied: string }) {
+export function Places({ say, sites, copied, brief = false }: PlacesProps) {
   const open = sites.filter((site) => site.status === "RECRUITING");
   const others = sites.length - open.length;
   const [first] = open;
+  const shown = brief ? 1 : PLACES_OPEN;
+  const rest = others > 0 && (
+    <p className="soft">
+      {say(others === 1 ? "places-other-one" : "places-other", { count: String(others), copied })}
+    </p>
+  );
   return (
     <>
       {open.length === 1 && first !== undefined && <p data-quoted="">{`${where(first)}, ${first.state}`}</p>}
-      {open.length > 1 && open.length <= PLACES_OPEN && <ByState sites={open} />}
-      {open.length > PLACES_OPEN && (
-        <details className="closed places">
+      {open.length > 1 && open.length <= shown && <ByState sites={open} />}
+      {open.length > shown && (
+        <details className={brief ? "places" : "closed places"}>
           <summary>{say("places-count", { count: String(open.length) })}</summary>
           <ByState sites={open} />
+          {brief && rest}
         </details>
       )}
-      {others > 0 && (
-        <p className="soft">
-          {say(others === 1 ? "places-other-one" : "places-other", { count: String(others), copied })}
-        </p>
-      )}
-      <p className="soft">{say("places-more")}</p>
+      {!(brief && open.length > shown) && rest}
+      {!brief && <p className="soft">{say("places-more")}</p>}
     </>
   );
 }

@@ -24,8 +24,8 @@ function CrayonMark({ mark, id }: { mark: Mark; id: StoryId }) {
 
 /**
  * One story's drawing, in crayon. Colors come from drawings.css, so it follows morning and night. It has no style
- * attribute: the site's security policy forbids them. The wobble and the wax grain are an SVG filter; step 4 of the
- * Part A doc decides whether a phone gets a picture of the result instead.
+ * attribute: the site's security policy forbids them. The wobble and the wax grain are an SVG filter, which the browser
+ * draws once: about a tenth of a second for the largest on a slowed-down processor (Part A doc section 14.5).
  */
 export function Drawing({ story }: { story: StoryId }) {
   const { alt, marks } = DRAWINGS[story];

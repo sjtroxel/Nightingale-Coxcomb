@@ -172,7 +172,8 @@ of birth and diagnosis. Phone numbers are links a phone can dial. Both are check
 
 Who built it and why; not affiliated with NIH, NCI or ClinicalTrials.gov, no logos; that the stories were drafted with
 Claude from NCI's patient information and checked by him; that the explanations were read by three AI models and by no
-person and no doctor. His words throughout.
+person and no doctor. His words throughout. *Added 2026-12-26:* that the AI models read the same stories with "she" or "he" where the pages say
+the child's name in three places each (§14.5).
 
 ## 7. The card
 
@@ -257,6 +258,9 @@ preview and before the close. Getting his phone to reach a server inside WSL nee
 About 45 short pieces. They go into `copy.json` as placeholders on day one, so the build itself says what is missing. **Claude
 interviews him page by page, or drafts on a pass where he asks for it, flagged as Claude's.** In the order they are needed:
 
+**Approved, his, 2026-12-26 ~1:26 PM:** every sentence in `copy.json` so far, steps 2 and 3, as Claude drafted them. They are Claude's words that he approved, not words he wrote. "This page is not finished yet." keeps its `draft` mark on
+purpose, so that no half-built page can be deployed. **Step 4's 15 pieces, the same way, ~2:43 PM.** Words for steps 5 and 6 are new drafts and need his yes.
+
 | When | What | Roughly |
 |---|---|---|
 | Step 2 | The notice, full and short | 2 |
@@ -276,7 +280,7 @@ estimate from Horizon Compact's pace, not a promise.
 | 1 | **The previews,** throwaway, on his laptop and phone: the trial card (3 to 5 versions, on the real hard cases below), then home, then the story page. He picks each before the next starts. `[done 2026-12-26]`: version A of all three (§14.1) | 12/26-12/27 |
 | 2 | The shell: static build, readers, fonts, notice, checks 3, 6, 8 and 9 `[done 2026-12-26]` (§14.2) | 12/27 |
 | 3 | The card and the trial page; checks 1, 2, 4, 5 and 7. `[done 2026-12-26]` (§14.3, §14.4) | 12/28 |
-| 4 | Story pages | 12/29 |
+| 4 | Story pages `[done 2026-12-26]` (§14.5) | 12/29 |
 | 5 | Home, help, about, page not found, definitions | 12/29-12/30 |
 | 6 | Questions, print, preview images | 12/30 |
 | 7 | Every screen (§11), then Opus's review of the whole part | 12/31 |
@@ -421,7 +425,27 @@ questions are step 6. Item 1 of §4.1 needs no script, because the browser opens
 - **Check 7** runs `axe-core` over all 40 pages with every section open. Color contrast needs a real browser: clean in Chromium on all 32 trial pages, both modes.
 - **The budgets are tightened** (check 8): a page 45 KB (was 90; the longest is about 26), scripts 10 KB in all (was 40; about 1).
 - **Moved to step 6:** choosing questions (§4.1 item 2), because it needs the gathered questions. Until then a trial page still says it is not finished.
-- **Words:** 62 drafts of Claude's in all.
+- **Words:** 62 drafts of Claude's in all, **61 of them approved by him the same day (~1:26 PM), unchanged** (§13).
+
+### 14.5 As built: step 4, the story pages
+
+**Built by Opus, 2026-12-26, three days early.** All four pages are in the look of version A, made from the committed files, and no longer say they are unfinished. The four things of §14.1 are in.
+
+- **Files:** `web/src/site/story.ts` (paragraphs, the live search, the draw, the groups), `pages/StoryPage.tsx`, and `Places.tsx` with a shorter form for a list of trials.
+- **The tests** (`story.test.tsx`) work out what each page should hold from the JSON itself: every word of the story, the eight trials and their places, and every trial set aside, once, with all its reasons. Nine
+  deliberate faults were each caught. `story.ts` stops the build if a count does not agree with its list.
+- **Differs from the preview, in words:** "A computer picked them by chance" could be taken for an AI, so the page says no person and no AI model chose them. The four checks are named. Group 2 reads "Not filed under osteosarcoma by
+  ClinicalTrials.gov", because one trial in it has osteosarcoma in its title. The approved lines on dates and on talking with someone are used again; NCI's phone number comes with step 5.
+- **Added:** how many passed the checks and were not drawn (55 for Nora), so that the numbers add up to all the search returned; and NCI's definition of "clinical trial".
+- **Differs in look:** the story's lines are about 68 characters (§5), not 78.
+- **The crayon texture stays a live SVG filter.** At a phone's resolution, with the processor slowed six times, Chromium draws the large drawing in about 0.11 seconds and a small one in about 0.03, once each. His phone has the last word.
+- **§4.1 item 5:** a drawing the reader chooses moves to its place on the next page in 0.28 seconds, by CSS alone (a view transition), and not for a reader who asked for less motion. A browser that cannot do it just opens the page. The home
+  page's cards get it at step 5 by using the same frame (`drawn-nora` and so on).
+- **Found and fixed on the way:** `drawings.css` was in no page, so the drawings came out black. `site.css` now brings it in, and a test holds that.
+- **Checked in Chromium** at 360, 820 and 1440 px, morning and night, with every section open: no sideways scrolling, no tap target under 44 px, nothing from `axe-core` with contrast on. The heaviest page of the site is now Nora's, 28 KB of 45.
+- **The child's name (his, 2026-12-26, ~2:40 PM).** Each story said the name once and then "she" or "he" 18 to 25 times. On every page, three of those are now the name (`NAMED` in `story.ts`). The frozen `story-v1` files are not
+  touched, because the labels were made from them; the sentences and their numbers are the same, so what a card lights still fits. A test holds that nothing but the name differs. The about page says so (§6.5).
+- **Words:** 15 new drafts of Claude's, **all approved by him the same day (~2:43 PM), unchanged**. He also chose "Nora is in the first phase" over "Nora's in".
 
 ## 15. Decisions for him
 

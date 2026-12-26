@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { renderSite } from "./render";
 import { STORIES, trialPath } from "./routes";
+import type { Story } from "./read/stories";
+import { asShown } from "./story";
 import { layOutTrial } from "./trial";
 import type { Line, TrialRecord } from "./read/records";
 import { WAITING } from "./waiting";
@@ -55,7 +57,8 @@ const trials = files.map((name) => {
   const page = STORIES.find((story) => story.id === raw.story.id)!;
   const html = pages.get(trialPath(page.slug, raw.nct_id))!;
   const units = (json(`demo/split/${name}`) as { units: { position: number; text: string }[] }).units;
-  const story = json(`demo/stories/${raw.story.id}/story-v1.json`) as { sentences: string[]; text: string };
+  // With the names a page puts in; story.test.tsx holds that nothing else differs from the file.
+  const story = asShown(page.id, json(`demo/stories/${raw.story.id}/story-v1.json`) as Story);
   return {
     nct: raw.nct_id,
     name: page.name,

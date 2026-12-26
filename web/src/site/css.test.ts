@@ -43,6 +43,10 @@ describe.each([
 });
 
 describe("site.css", () => {
+  it("brings in the drawings' colors, without which they are black", () => {
+    expect(site).toMatch(/^\s*@import "\.\/drawings\.css";/);
+  });
+
   it("gives the browser's bar the ground of each mode", () => {
     expect(block(site, ":root")).toContain(`--ground: ${THEME_COLOR.morning}`);
     expect(block(site, CHOSEN)).toContain(`--ground: ${THEME_COLOR.night}`);

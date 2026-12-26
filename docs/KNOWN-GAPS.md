@@ -2,15 +2,22 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-26, afternoon (PHASE 6: THE TRIAL PAGES ARE BUILT; NEXT, THE STORY PAGES)
+## START HERE — where things stand, 2026-12-26, afternoon (PHASE 6: THE STORY PAGES ARE BUILT; NEXT, HOME, HELP AND ABOUT)
 
-> **Part A step 3 is DONE (12/26, two days early; Part A doc §14.3, §14.4):** all 32 trial pages show every rule on version A's card, with NCI's definitions, and checks 1, 2, 4, 5 and 7 hold them. The first half is
-> `4ee3a44`, pushed; this block rides in the commit that adds the second ("phase 6: word definitions ..."); read its CI first. To see them: `npm --prefix web run dev`, then
+> **Part A step 4 is DONE (12/26, three days early; Part A doc §14.5):** the four story pages, in the look of version A, each held to its files by tests. This block rides in the commit that adds them ("phase 6: the story
+> pages ..."); read its CI first. To see them: `npm --prefix web run dev`, then `http://localhost:4173/stories/nora/`. He approved their 15 new pieces of wording (~2:43 PM).
+>
+> **Next: Part A step 5: home, help, about, page not found.** Done means: those pages no longer say they are unfinished, `make check` and the browser scan are clean, and §14.6 is written. Home and its opening words are settled (§14.1); help and about are his words, page by page, or drafts he asks for. The phone numbers on help go on the list in
+> `web/scripts/privacy.mjs`, each checked on its own site that day. The about page must also say that the models read the stories with "she" or "he" in the three places where the pages now say
+> the child's name (his, ~2:40 PM; the frozen stories are untouched, §14.5). Home's quotes use the shown text (`asShown` in `story.ts`).
+>
+> **Part A step 3 is DONE (12/26, two days early; Part A doc §14.3, §14.4):** all 32 trial pages show every rule on version A's card, with NCI's definitions, and checks 1, 2, 4, 5 and 7 hold them. Both halves
+> are pushed (`4ee3a44`, `fa58acb`). To see them, on the same server:
 > `http://localhost:4173/stories/sam/NCT04978727/` (the longest). Spend is still **$14.83 of $30**; Phase 6 is $0.
 >
 > **Fixed on the way:** nine rules of NCT01853631 named the wrong heading in their record (`demo/roles.py`). No label or explanation changed. **Atkinson's zero has no slash** (his; `web/fonts/make.py`).
 >
-> **Next: Part A step 4, the story pages** (version A, the letter; the four things in §14.1): Opus. He has said to use Opus freely until 1/03, 4 PM Pacific, when the holiday usage offer ends.
+> **Model:** he has said to use Opus freely until 1/03, 4 PM Pacific, when the holiday usage offer ends.
 > The gathered questions, choosing them and printing are step 6.
 >
 > **Stands, his:** a **dual-purpose site**: calm, **minimalist and elegant** family pages (`phase-6-site-part-a-IMPLEMENTATION.md`, approved ~2:42 AM, its look settled 12/26), and a cinematic showcase for
@@ -39,7 +46,7 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >
 > The home page is settled: its cards quote each story's later lines, and the tab icon is the lit window (his, ~9:12 AM). The page at `/window/` itself is Part C's layer 1, after Part A.
 >
-> **Open, his:** the 62 pieces of wording marked `draft` in `web/src/copy.json`, which stop a deploy until he approves them, and the story page's words at step 4; and **whether the name "Nightingale Coxcomb" is flawed**, which he raised at 2:54 AM. Claude's
+> **Open, his:** nothing on wording: **he has approved all 76 pieces written so far (12/26)**, and "This page is not finished yet." stays a `draft` on purpose, to stop a deploy; still open is **whether the name "Nightingale Coxcomb" is flawed**, which he raised at 2:54 AM. Claude's
 > view is that it is not. Cost of changing it: the repo, the address, the package and most docs. Raised once more on 12/24 by day; it is left with him, so do not raise it again.
 > Also his: `planning/00` §2 has the README tell the name's story through the war's deaths. He wants that off the *site*; the README is his to settle in Phase 7.
 >

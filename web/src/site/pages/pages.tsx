@@ -1,10 +1,9 @@
 /**
- * What each page holds, apart from the trial page (TrialPage.tsx). Step 2 of Phase 6 Part A built the frame: a main
- * heading, the full notice and a line saying the page is not finished. Steps 4 and 5 fill these in (the doc's section 14).
+ * What each page holds, apart from the story and trial pages (StoryPage.tsx, TrialPage.tsx). Step 2 of Phase 6 Part A built the
+ * frame: a main heading, the full notice and a line saying the page is not finished. Step 5 fills these in (the doc's section 14).
  */
 import type { ReactNode } from "react";
 import { HOME, STORIES_ID } from "../routes";
-import type { StoryPage } from "../routes";
 import type { Say } from "../words";
 import { Notice } from "../parts/Notice";
 
@@ -21,19 +20,6 @@ export function HomePage({ say }: { say: Say }) {
       <div id={STORIES_ID}>
         <Unfinished say={say} />
       </div>
-    </>
-  );
-}
-
-export function StoryPageBody({ say, story }: { say: Say; story: StoryPage }) {
-  return (
-    <>
-      <header>
-        <p className="made">{say("made-up-story")}</p>
-        <h1>{`${story.name}, ${story.age}`}</h1>
-      </header>
-      <Notice say={say} />
-      <Unfinished say={say} />
     </>
   );
 }

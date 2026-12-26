@@ -246,25 +246,11 @@ describe("the site's words", () => {
     expect(entriesOf(copy, "site").filter((e) => e.text.includes("[his:"))).toEqual([]);
   });
 
-  it("are Claude's drafts, apart from the site's name and the words he approved", () => {
-    expect(
-      entriesOf(copy, "site")
-        .filter((e) => !e.draft)
-        .map((e) => e.key),
-    ).toEqual([
-      "site-name",
-      "notice-lead",
-      "notice-advice",
-      "notice-more",
-      "lead-1",
-      // The home page's line about each child, which he kept on 2026-12-25 (Part A doc section 14.1).
-      "story-line-nora",
-      "story-line-sam",
-      "story-line-jess",
-      "story-line-lily",
-      // Quoted, not the site's own.
-      "source-disclaimer",
-    ]);
+  // He approved every sentence written so far, twice on 2026-12-26 (Part A doc section 13). A new one of Claude's is a draft again, and is
+  // added here until he approves it. "This page is not finished yet." stays one: it keeps a half-built page from a deploy.
+  it("that he has not approved are these, and no other", () => {
+    const drafts = entriesOf(copy, "site").filter((e) => e.draft);
+    expect(drafts.map((e) => e.key)).toEqual(["unfinished"]);
   });
 
   it("marks a draft with true and nothing else", () => {

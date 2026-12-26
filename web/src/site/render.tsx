@@ -11,12 +11,14 @@ import type { Copy } from "../copy";
 import { Frame } from "./parts/Frame";
 import type { Assets, PageHead } from "./parts/Head";
 import type { PictureKind } from "./parts/Picture";
-import { HomePage, NotFoundPage, PlainPage, StoryPageBody } from "./pages/pages";
+import { HomePage, NotFoundPage, PlainPage } from "./pages/pages";
+import { StoryPage } from "./pages/StoryPage";
 import { TrialPage } from "./pages/TrialPage";
 import { loadDemo } from "./read/demo";
 import type { Demo } from "./read/demo";
 import { STORIES, fileOf, routesFor } from "./routes";
 import type { Route } from "./routes";
+import { asShown } from "./story";
 import { noticeParts, sayFrom } from "./words";
 import type { Say } from "./words";
 
@@ -52,13 +54,23 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
         body: <HomePage say={say} />,
       };
     case "story": {
-      const { name, age } = route.story;
+      const { id, name, age } = route.story;
       return {
         title: titled(say("title-story", { name, age })),
         line: say("story-description", { name, age }),
         picture: "story",
         wide: false,
-        body: <StoryPageBody say={say} story={route.story} />,
+        // loadDemo has read a story, a selection and a sample for each story of the site.
+        body: (
+          <StoryPage
+            say={say}
+            page={route.story}
+            story={asShown(id, demo.stories.get(id)!)}
+            selection={demo.selections.get(id)!}
+            sample={demo.samples.get(id)!}
+            snapshot={demo.summary.snapshot}
+          />
+        ),
       };
     }
     case "trial": {
@@ -73,7 +85,7 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
           <TrialPage
             say={say}
             page={route.story}
-            story={demo.stories.get(route.story.id)!}
+            story={asShown(route.story.id, demo.stories.get(route.story.id)!)}
             record={demo.records.get(route.nct)!}
             sites={demo.selections.get(route.story.id)!.studies.find((s) => s.nct === route.nct)!.usSites}
             snapshot={demo.summary.snapshot}
