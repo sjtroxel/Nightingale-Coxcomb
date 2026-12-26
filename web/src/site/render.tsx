@@ -127,7 +127,7 @@ export function renderSite({ root, build, assets, copy = fileCopy }: RenderOptio
 
   return routesFor(sampled).map((route) => {
     const { title, line, picture, wide, body } = parts(route, say, demo);
-    const page: PageHead = { title, description: `${short} ${line}` };
+    const page: PageHead = { title, description: `${short} ${line}`, follows: route.kind === "trial" };
     const markup = renderToStaticMarkup(
       <Frame
         say={say}

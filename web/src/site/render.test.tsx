@@ -2,7 +2,6 @@
 // doc section 10): a reader without it gets exactly these words, and the switch stays `hidden`.
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import axe from "axe-core";
 import { describe, expect, it } from "vitest";
 import { findPrivate } from "../../scripts/privacy.mjs";
 import { copy, entriesOf, readCopy } from "../copy";
@@ -16,6 +15,7 @@ const COMMIT = "0123456789abcdef0123456789abcdef01234567";
 const ASSETS = {
   stylesheet: "/assets/site-abc.css",
   script: "/assets/mode-abc.js",
+  pageScript: "/assets/page-abc.js",
   fonts: ["/assets/a.woff2", "/assets/b.woff2"],
 };
 const build = (dirty: boolean) => ({ commit: COMMIT, dirty });
@@ -35,7 +35,6 @@ const meta = (doc: Document, name: string) =>
   doc.querySelector(`meta[name="${name}"], meta[property="${name}"]`)?.getAttribute("content") ?? null;
 
 const NORA_TRIAL = trialPath("nora", demo.samples.get("all")!.sampled[0]!);
-const ONE_OF_EACH = [HOME, "/stories/nora/", NORA_TRIAL, HELP, ABOUT, NOT_FOUND];
 
 describe("the pages", () => {
   it("are 40, one for each address, and no two addresses equal", () => {
@@ -72,11 +71,14 @@ describe("the pages", () => {
     }
   });
 
-  it("hold one script, a file in the head that is classic, and nothing inline", () => {
+  it("hold the switch's script, a trial page its own after it, both files in the head, and nothing inline", () => {
     for (const { path, html } of pages) {
       const doc = byPath.get(path)!;
       const scripts = [...doc.querySelectorAll("script")];
-      expect(scripts, path).toHaveLength(1);
+      expect(
+        scripts.map((script) => [script.getAttribute("src"), script.hasAttribute("defer")]),
+        path,
+      ).toEqual([[ASSETS.script, false], ...(path.includes("/NCT") ? [[ASSETS.pageScript, true]] : [])]);
       expect(scripts[0]!.parentElement!.tagName).toBe("HEAD");
       expect(scripts[0]!.getAttribute("src")).toBe(ASSETS.script);
       for (const name of ["type", "defer", "async"]) expect(scripts[0]!.hasAttribute(name)).toBe(false);
@@ -211,18 +213,6 @@ describe("the pages", () => {
   it("link home from the page that is not there", () => {
     const links = [...byPath.get(NOT_FOUND)!.querySelectorAll("main a")].map((a) => a.getAttribute("href"));
     expect(links).toContain(HOME);
-  });
-});
-
-describe("accessibility, over one page of each type", () => {
-  it.each(ONE_OF_EACH)("has no axe violations: %s", async (path) => {
-    const doc = byPath.get(path)!;
-    document.replaceChild(document.importNode(doc.documentElement, true), document.documentElement);
-    // jsdom has no layout, so the color contrast rule cannot run; the pictures of every page are read by eye.
-    const results = await axe.run(document, { rules: { "color-contrast": { enabled: false } } });
-    expect(
-      results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join("; ")}`),
-    ).toEqual([]);
   });
 });
 

@@ -5,10 +5,10 @@
 //   - every HTML file carries a robots meta tag that says noindex;
 //   - nothing a page *requests* comes from another host or from a data: URI: a script, a stylesheet, a font, an image,
 //     a frame, a media file. (A link a reader clicks, an `a href`, is allowed to go anywhere.)
-//   - no inline script, no <style> element, no style attribute; one <script> per page, the morning and night switch, a
-//     classic script whose built file holds no import or export;
-//   - weight, gzipped: a page's HTML with its stylesheet at most 90 KB, the fonts it can load at most 120 KB, all
-//     scripts at most 40 KB;
+//   - no inline script, no <style> element, no style attribute; one <script> per page, the morning and night switch, and on
+//     a trial page a second, deferred; both classic scripts whose built files hold no import or export;
+//   - weight, gzipped: a page's HTML with its stylesheet at most 45 KB, the fonts it can load at most 120 KB, all
+//     scripts at most 10 KB (the doc allows 90 and 40; tightened 2026-12-26 from the longest real page);
 //   - no email address or phone number in any page (scripts/privacy.mjs);
 //   - no `[his:` placeholder is left in any built file. This rule FAILS BY DESIGN until his words are written: it is
 //     the second gate, beside the Vitest test "his words are written";
@@ -21,11 +21,13 @@ import { findPrivate } from "./privacy.mjs";
 
 // src/copy.ts's PLACEHOLDER_MARK, repeated because this script reads no TypeScript.
 const PLACEHOLDER_MARK = "[his:";
-const PAGE_BUDGET = 90 * 1024; // gzipped: one page's HTML and its stylesheet
+const PAGE_BUDGET = 45 * 1024; // gzipped: one page's HTML and its stylesheet
 const FONT_BUDGET = 120 * 1024; // gzipped: the fonts a page can load
-const JS_BUDGET = 40 * 1024; // gzipped, all JavaScript together
-// The one script a reader is sent (src/site/mode.ts).
-const SCRIPT_SRC = /^\/assets\/mode-[\w-]+\.js$/;
+const JS_BUDGET = 10 * 1024; // gzipped, all JavaScript together
+// The two scripts a reader is sent: the switch (src/site/mode.ts), and a trial page's own (src/site/page.ts).
+const SWITCH_SRC = /^\/assets\/mode-[\w-]+\.js$/;
+const PAGE_SRC = /^\/assets\/page-[\w-]+\.js$/;
+const TRIAL_PAGE = /^stories\/[a-z]+\/NCT\d{8}\/index\.html$/;
 const TEXT_EXTENSIONS = new Set([
   ".html",
   ".js",
@@ -102,14 +104,17 @@ for (const file of htmlFiles) {
     fail(`${name} has no robots meta tag that says noindex`);
 
   const scriptTags = html.match(/<script\b[^>]*>/gi) ?? [];
-  if (scriptTags.length !== 1) fail(`${name} has ${scriptTags.length} <script> tags, not the one switch`);
-  for (const tag of scriptTags) {
+  const allowed = TRIAL_PAGE.test(name) ? [SWITCH_SRC, PAGE_SRC] : [SWITCH_SRC];
+  if (scriptTags.length !== allowed.length)
+    fail(`${name} has ${scriptTags.length} <script> tags, not ${allowed.length}`);
+  scriptTags.forEach((tag, index) => {
     const src = attribute(tag, "src");
     if (src === undefined) fail(`inline <script> in ${name}: ${tag}`);
-    else if (!SCRIPT_SRC.test(src)) fail(`${name}: a script other than the switch: ${tag}`);
-    if (/\s(?:type|defer|async|nomodule)\b/i.test(tag))
-      fail(`${name}: the switch must be a classic script: ${tag}`);
-  }
+    else if (!allowed[index]?.test(src)) fail(`${name}: a script it should not have: ${tag}`);
+    if (/\s(?:type|async|nomodule)\b/i.test(tag)) fail(`${name}: not a classic script: ${tag}`);
+    // The switch runs before the page is drawn; the page's own waits until it has been read.
+    if (/\sdefer\b/i.test(tag) !== index > 0) fail(`${name}: deferred when it should not be, or not: ${tag}`);
+  });
   if (/<script\b[^>]*>\s*[^<\s][^<]*<\/script>/i.test(html)) fail(`script with a body in ${name}`);
   if (/<style\b/i.test(html)) fail(`<style> element in ${name}`);
   if (/\sstyle\s*=/i.test(html)) fail(`style attribute in ${name}`);

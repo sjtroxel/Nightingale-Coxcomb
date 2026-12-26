@@ -2,9 +2,12 @@
  * A trial page (Phase 6 Part A IMPLEMENTATION doc section 6.3): every line of the trial, in its own order and its own
  * words, beside one made-up story. Nothing is counted or sorted by label, and "on this page" never jumps by one.
  */
+import { CLINICAL_TRIAL, firstUses } from "../definitions";
+import type { Definition } from "../definitions";
 import { Card } from "../parts/Card";
 import { Notice } from "../parts/Notice";
 import { Places } from "../parts/Places";
+import { WordHelp } from "../parts/WordHelp";
 import type { List, TrialRecord } from "../read/records";
 import type { Site } from "../read/selection";
 import type { Story } from "../read/stories";
@@ -12,7 +15,7 @@ import type { Summary } from "../read/summary";
 import { HELP, storyPath } from "../routes";
 import type { StoryPage } from "../routes";
 import { headingId, layOutTrial } from "../trial";
-import type { TrialList } from "../trial";
+import type { Card as CardData, TrialList } from "../trial";
 import { longDate } from "../words";
 import type { Say } from "../words";
 
@@ -31,7 +34,11 @@ function OnThisPage({ say, lists }: { say: Say; lists: readonly TrialList[] }) {
   return (
     <nav className="on-page" aria-label={say("on-this-page")}>
       <details className="closed">
-        <summary>{say("on-this-page")}</summary>
+        <summary>
+          <span>{say("on-this-page")}</span>
+          {/* The page's script names the section being read here; without it, this stays empty. */}
+          <span className="here" aria-hidden="true" />
+        </summary>
         <ul>
           <li>
             <a href={`#${PLACES_ID}`}>{say("places-heading")}</a>
@@ -45,7 +52,7 @@ function OnThisPage({ say, lists }: { say: Say; lists: readonly TrialList[] }) {
                   <ul>
                     {headings.map(({ heading }) => (
                       <li key={heading.position}>
-                        <a className="own" href={`#${headingId(heading.position)}`}>
+                        <a className="own" data-quoted="" href={`#${headingId(heading.position)}`}>
                           {heading.text}
                         </a>
                       </li>
@@ -69,11 +76,13 @@ function gapWords(say: Say, from: number, to: number): string {
 interface RulesProps extends Pick<TrialPageProps, "say" | "page" | "story"> {
   nct: string;
   laid: TrialList;
+  words: ReadonlyMap<number, readonly Definition[]>;
 }
 
-function Rules({ say, page, story, nct, laid }: RulesProps) {
+function Rules({ say, page, story, nct, laid, words }: RulesProps) {
   const list: List = laid.list;
   const shared = { say, nct, list, story, name: page.name };
+  const one = (card: CardData) => ({ card, words: words.get(card.line.position) ?? [] });
   return (
     <section className="rules" aria-labelledby={list}>
       <h2 id={list}>{say(`list-${list}`)}</h2>
@@ -88,13 +97,13 @@ function Rules({ say, page, story, nct, laid }: RulesProps) {
           const Heading = item.depth === 0 ? "h3" : "h4";
           const id = headingId(item.heading.position);
           return (
-            <Heading className="own-heading" id={id} key={id}>
+            <Heading className="own-heading" data-quoted="" id={id} key={id}>
               {item.heading.text}
             </Heading>
           );
         }
         const level = (3 + Math.min(item.depth, 2)) as 3 | 4 | 5;
-        return <Card key={item.card.number} {...shared} card={item.card} level={level} />;
+        return <Card key={item.card.number} {...shared} {...one(item.card)} level={level} />;
       })}
       {laid.closed.length > 0 && (
         <details className="closed not-applying">
@@ -102,7 +111,7 @@ function Rules({ say, page, story, nct, laid }: RulesProps) {
             <h3>{say("closed-title", { name: page.name })}</h3>
           </summary>
           {laid.closed.map((card) => (
-            <Card key={card.number} {...shared} card={card} level={4} />
+            <Card key={card.number} {...shared} {...one(card)} level={4} />
           ))}
         </details>
       )}
@@ -112,6 +121,7 @@ function Rules({ say, page, story, nct, laid }: RulesProps) {
 
 export function TrialPage({ say, page, story, record, sites, snapshot }: TrialPageProps) {
   const lists = layOutTrial(record);
+  const words = firstUses(lists);
   const { nct, title } = record;
   const { name, age, slug } = page;
   const copied = longDate(snapshot.date);
@@ -119,13 +129,16 @@ export function TrialPage({ say, page, story, record, sites, snapshot }: TrialPa
     <>
       <header className="trial-head">
         <p className="made">{say("trial-beside", { name })}</p>
-        <h1 className="trial-title">{title}</h1>
+        <h1 className="trial-title" data-quoted="">
+          {title}
+        </h1>
         <p className="soft">
           <a className="big-link" href={`https://clinicaltrials.gov/study/${nct}`}>
             {say("trial-record", { nct })}
           </a>
         </p>
         <p className="soft">{say("trial-dates", { copied, processed: longDate(snapshot.dataTimestamp) })}</p>
+        <WordHelp say={say} words={[CLINICAL_TRIAL]} />
       </header>
       <Notice say={say} />
       <div className="reminder">
@@ -144,7 +157,7 @@ export function TrialPage({ say, page, story, record, sites, snapshot }: TrialPa
         <Places say={say} sites={sites} copied={copied} />
       </section>
       {lists.map((laid) => (
-        <Rules key={laid.list} say={say} page={page} story={story} nct={nct} laid={laid} />
+        <Rules key={laid.list} say={say} page={page} story={story} nct={nct} laid={laid} words={words} />
       ))}
       <section aria-labelledby="talk">
         <h2 id="talk">{say("talk-heading")}</h2>

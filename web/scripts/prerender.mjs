@@ -27,6 +27,7 @@ function address(source) {
 const assets = {
   stylesheet: address("src/site/site.css"),
   script: address("src/site/mode.ts"),
+  pageScript: address("src/site/page.ts"),
   // The two upright fonts are fetched first.
   fonts: [
     address("src/site/fonts/atkinson-hyperlegible-next.woff2"),

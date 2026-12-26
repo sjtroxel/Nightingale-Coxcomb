@@ -123,7 +123,8 @@ from the trial pages:
 > Credit the National Cancer Institute as the source.
 
 It asks that a digital copy link to the original by its title. "The NCI logo and the PDQ trademark may only be used in reproductions of original, wholly
-unchanged NCI products", so the site uses neither. **Here:** each quoted definition names NCI and links to its page in the Dictionary of Cancer Terms.
+unchanged NCI products", so the site uses neither. **Here:** each quoted definition names NCI and links to its page in the Dictionary of Cancer Terms. The definitions were copied on 2026-12-26 from the
+dictionary's own service (`webapis.cancer.gov/glossary/v1`), whole, into `web/src/site/definitions.json`; a page quotes the opening sentences.
 
 ## Citations
 

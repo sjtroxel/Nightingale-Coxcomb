@@ -315,6 +315,25 @@ footer a {
   padding: 10px 0;
 }
 
+/* What the reader opens eases open, where the browser can and the reader has not asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (interpolate-size: allow-keywords) {
+    html {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      overflow: clip;
+      height: 0;
+      transition:
+        height 0.25s ease,
+        content-visibility 0.25s allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+    }
+  }
+}
+
 /* The trial page (doc sections 6.3 and 7). */
 .trial-head > * + * {
   margin-top: 10px;
@@ -375,6 +394,43 @@ details[open] > summary::before {
 .states ul {
   padding: 0;
   list-style: none;
+}
+/* The section being read, named by the page's script. */
+.here {
+  overflow: hidden;
+  color: var(--soft);
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.on-page [aria-current] {
+  color: var(--ink);
+  text-decoration-thickness: 3px;
+}
+/* On a wide screen the list stays at the top of the window, and opens over the page rather than push it down. */
+@media (min-width: 960px) and (min-height: 500px) {
+  html:has(.on-page) {
+    scroll-padding-top: 80px;
+  }
+  .on-page {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--paper);
+  }
+  .on-page details > ul {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    overflow: auto;
+    max-height: 70vh;
+    padding: 8px 24px 20px;
+    border: solid var(--line);
+    border-width: 0 1px 1px;
+    background: var(--paper);
+    box-shadow: 0 18px 30px -18px #0006;
+  }
 }
 .on-page a {
   display: inline-block;
@@ -477,6 +533,32 @@ h4.own-heading {
   color: var(--soft);
   font-size: 16px;
 }
+.words {
+  margin-top: 10px;
+}
+.words summary {
+  color: var(--link);
+  font-size: 17px;
+}
+/* NCI's words: in the site's own type, so they are never taken for the trial's. */
+.nci {
+  max-width: 38rem;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+  font-size: 17px;
+}
+.word {
+  margin-bottom: 14px;
+}
+.word a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 9px 0;
+  font-size: 17px;
+}
+.words > .credit {
+  padding-bottom: 8px;
+}
 .told {
   margin-top: 16px;
   padding-left: 18px;
@@ -515,6 +597,7 @@ h4.own-heading {
   margin-top: 4px;
 }
 .by,
+.credit,
 .ask-lead,
 .card-notice {
   color: var(--soft);

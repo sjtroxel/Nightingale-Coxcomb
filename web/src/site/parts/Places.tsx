@@ -10,7 +10,7 @@ const where = (site: Site) => curly(`${site.facility}, ${site.city}`);
 function ByState({ sites }: { sites: readonly Site[] }) {
   const states = [...new Set(sites.map((site) => site.state))].sort();
   return (
-    <ul className="states">
+    <ul className="states" data-quoted="">
       {states.map((state) => (
         <li key={state}>
           <strong>{state}</strong>
@@ -34,7 +34,7 @@ export function Places({ say, sites, copied }: { say: Say; sites: readonly Site[
   const [first] = open;
   return (
     <>
-      {open.length === 1 && first !== undefined && <p>{`${where(first)}, ${first.state}`}</p>}
+      {open.length === 1 && first !== undefined && <p data-quoted="">{`${where(first)}, ${first.state}`}</p>}
       {open.length > 1 && open.length <= PLACES_OPEN && <ByState sites={open} />}
       {open.length > PLACES_OPEN && (
         <details className="closed places">

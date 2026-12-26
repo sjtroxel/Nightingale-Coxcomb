@@ -44,7 +44,7 @@ const pages = new Map(
   renderSite({
     root: ROOT,
     build: { commit: "0".repeat(40), dirty: false },
-    assets: { stylesheet: "/assets/s.css", script: "/assets/m.js", fonts: [] },
+    assets: { stylesheet: "/assets/s.css", script: "/assets/m.js", pageScript: "/assets/p.js", fonts: [] },
   }).map(({ path, html }) => [path, html]),
 );
 const say = sayFrom();
@@ -96,9 +96,9 @@ describe("check 1: every line of every trial is on its page, once and in its pla
     for (const { line, number, id, closed } of want) {
       const card = doc.getElementById(id)!;
       // A line break inside a rule starts a paragraph; nothing else about the trial's words may differ.
-      const said = [...card.querySelectorAll("blockquote p")].map((p) => p.textContent).join(" ");
+      const said = [...card.querySelectorAll(".trial p")].map((p) => p.textContent).join(" ");
       expect(squashed(said) === squashed(line.text), id).toBe(true);
-      expect(card.querySelectorAll("blockquote"), id).toHaveLength(1);
+      expect(card.querySelectorAll(".trial"), id).toHaveLength(1);
       expect(card.querySelector(".num")!.firstElementChild!.textContent, id).toBe(`Rule ${number}`);
       expect(squashed(card.querySelector(".num p")!.textContent), id).toBe(say(`list-${line.list}`));
       expect(card.closest("section")!.getAttribute("aria-labelledby"), id).toBe(line.list);

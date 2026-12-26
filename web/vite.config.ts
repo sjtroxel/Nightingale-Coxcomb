@@ -97,7 +97,7 @@ function notFoundPage(): Plugin {
 
 /**
  * The whole configuration, from the git state it is given (so a test can hand it a made-up one). `npm run build` runs it
- * twice: once for the stylesheet, its fonts and pictures and the one reader's script, and once, as an SSR build, for the
+ * twice: once for the stylesheet, its fonts and pictures and the reader's two scripts, and once, as an SSR build, for the
  * code that writes the pages (src/site/render.tsx), which `scripts/prerender.mjs` then runs.
  */
 export function configFor(git: Git, isSsrBuild = false): ViteUserConfig {
@@ -121,7 +121,9 @@ export function configFor(git: Git, isSsrBuild = false): ViteUserConfig {
           sourcemap: false,
           // scripts/prerender.mjs reads the hashed names from the manifest and then removes it: it does not ship.
           manifest: true,
-          rolldownOptions: { input: { site: "src/site/site.css", mode: "src/site/mode.ts" } },
+          rolldownOptions: {
+            input: { site: "src/site/site.css", mode: "src/site/mode.ts", page: "src/site/page.ts" },
+          },
         },
     preview: { headers: SECURITY_HEADERS },
     test: {

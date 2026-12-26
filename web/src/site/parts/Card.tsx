@@ -6,7 +6,9 @@ import type { Card as CardData } from "../trial";
 import { isWaiting } from "../waiting";
 import { typeset } from "../words";
 import type { Say } from "../words";
+import type { Definition } from "../definitions";
 import { Label } from "./Label";
+import { WordHelp } from "./WordHelp";
 
 export interface CardProps {
   say: Say;
@@ -18,6 +20,8 @@ export interface CardProps {
   story: Story;
   /** The heading level of "Rule 14", one below the heading it stands under. */
   level: 3 | 4 | 5;
+  /** The words used on this card first of all the page's cards, with NCI's definitions. */
+  words: readonly Definition[];
 }
 
 /** A quotation from the trial, with its own line breaks and not a character changed. */
@@ -69,7 +73,7 @@ function InTheStory({ say, name, story, card }: { say: Say; name: string; story:
  * Four forms (section 7): label and explanation; label only; neither; and a line that was never judged, which shows the
  * trial's words alone. The reader of the records has already dropped what must not be shown.
  */
-export function Card({ say, nct, list, card, name, story, level }: CardProps) {
+export function Card({ say, nct, list, card, name, story, level, words }: CardProps) {
   const { line, number, under } = card;
   const Heading = `h${level}` as const;
   const id = cardId(list, number);
@@ -101,6 +105,7 @@ export function Card({ say, nct, list, card, name, story, level }: CardProps) {
         {line.role === "note" && <p className="aside">{say("note-lead")}</p>}
         {line.role === "none" && <p className="aside">{say("no-rules")}</p>}
         {line.role === "against_list" && <p className="aside">{say("against-list")}</p>}
+        <WordHelp say={say} words={words} />
       </div>
       <div className="told">
         {line.label !== null && (

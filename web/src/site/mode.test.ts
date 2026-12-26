@@ -13,7 +13,12 @@ const code = (await transformWithOxc(readFileSync(join(HERE, "mode.ts"), "utf8")
 const html = renderSite({
   root: resolve(HERE, "../../.."),
   build: { commit: "0".repeat(40), dirty: false },
-  assets: { stylesheet: "/assets/s.css", script: "/assets/m.js", fonts: [] },
+  assets: {
+    stylesheet: "/assets/s.css",
+    pageScript: "/assets/page-abc.js",
+    script: "/assets/m.js",
+    fonts: [],
+  },
 }).find((page) => page.path === HELP)!.html;
 
 type Listener = (event?: unknown) => void;

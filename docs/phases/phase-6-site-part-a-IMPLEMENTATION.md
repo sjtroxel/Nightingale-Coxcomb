@@ -275,7 +275,7 @@ estimate from Horizon Compact's pace, not a promise.
 | 0 | On approval: the dated patches; NCI's policy logged in `DATA-LICENSES.md` `[done 2026-12-24]`. **His browser:** Alex's Lemonade Stand Foundation's page `[done 2026-12-26]`. Vercel's free-tier terms (needed now, because of the film) `[done 2026-12-26, read by Claude]`; its largest file size is still to check before the deploy | 12/24-12/26, around the holiday |
 | 1 | **The previews,** throwaway, on his laptop and phone: the trial card (3 to 5 versions, on the real hard cases below), then home, then the story page. He picks each before the next starts. `[done 2026-12-26]`: version A of all three (§14.1) | 12/26-12/27 |
 | 2 | The shell: static build, readers, fonts, notice, checks 3, 6, 8 and 9 `[done 2026-12-26]` (§14.2) | 12/27 |
-| 3 | The card and the trial page; checks 1, 2, 4, 5 and 7. *First half `[done 2026-12-26]`: the card, the page, checks 1 and 2 (§14.3)* | 12/28 |
+| 3 | The card and the trial page; checks 1, 2, 4, 5 and 7. `[done 2026-12-26]` (§14.3, §14.4) | 12/28 |
 | 4 | Story pages | 12/29 |
 | 5 | Home, help, about, page not found, definitions | 12/29-12/30 |
 | 6 | Questions, print, preview images | 12/30 |
@@ -385,8 +385,8 @@ written; it is empty now. **Before the deploy:** what Vercel does with an addres
 
 ### 14.3 As built: step 3, first half (the card and the trial page)
 
-**Built and reviewed by Opus, 2026-12-26.** All 32 trial pages show every line of their trial, in the look of version A. What is **not** here yet: the word definitions, the
-page scripts (§4.1 items 2 to 5; item 1 needs none, because the browser opens the story by itself), and checks 4, 5 and 7 (the second half); the gathered questions (step 6).
+**Built and reviewed by Opus, 2026-12-26.** All 32 trial pages show every line of their trial, in the look of version A. What came after is §14.4; the gathered
+questions are step 6. Item 1 of §4.1 needs no script, because the browser opens the story by itself.
 
 - **A wrong heading in nine records, found and fixed.** In NCT01853631, rules 1 to 9 of the first list named the same heading twice and lost "PROCUREMENT": `roles.py` looked for a heading's
   words inside any earlier heading, and a longer one held them. It now takes the heading that says exactly those words first. The records were rebuilt from the saved run ($0); only that file
@@ -405,6 +405,23 @@ page scripts (§4.1 items 2 to 5; item 1 needs none, because the browser opens t
 - **Atkinson's zero has no slash now (his, ~12:55 PM):** he likes the font and not the slash. The font has no plain zero of its own, so `web/fonts/make.py` redraws its inside as one oval, at every weight. The
   cost is the reason for the slash: a zero and a capital O are told apart by shape alone, as in most fonts.
 - **Words:** 37 more drafts of Claude's (59 now). The four lines about the children are the home page's, which he kept on 12/25.
+
+### 14.4 As built: step 3, second half (words, the list that follows, checks 4, 5 and 7)
+
+**Built and reviewed by Opus, 2026-12-26.** Step 3 is done, two days early. Every line of a trial page is in its HTML; one small script adds to it.
+
+- **What a word means:** 30 words, each with the opening sentences of its entry in NCI's Dictionary of Cancer Terms, unchanged, kept with the whole entry and its date in `web/src/site/definitions.json`. A word is explained on
+  the first open card that uses it, in one section a card, and "clinical trial" at the top of the page. It opens in place by itself, so §4.1 item 3 needs no script.
+- **Left out on purpose:** "organ function" and "prior therapy" (`planning/06` §4.3 lists them; NCI has no entry, and Claude does not write a medical definition), "randomized" (no rule uses it), and entries that would
+  frighten or puzzle beside a rule: "toxicity" ("poisonous"), "leptomeningeal". "Relapse" stops before its line on addiction, and "performance status" stands in for Karnofsky, whose entry speaks of prognosis.
+- **On this page:** on a wide screen the list stays at the top of the window, names the section being read, and opens over the page. On a phone it stays where it is, closed (§6.3). `page.ts` is about half a kilobyte.
+- **What eases open** does so in CSS alone, where the browser can and the reader has not asked for less motion.
+- **Checks 4 and 5** are `src/nightingale_coxcomb/pages.py` (`make pages-check`, after `web-check` in `make check`): every built page as a reader gets it, explanations, screen-reader words and shared-link text included. Quoted
+  text is skipped by its markup (`blockquote`, `q`, `data-quoted`). Clean on all 40 pages.
+- **Check 7** runs `axe-core` over all 40 pages with every section open. Color contrast needs a real browser: clean in Chromium on all 32 trial pages, both modes.
+- **The budgets are tightened** (check 8): a page 45 KB (was 90; the longest is about 26), scripts 10 KB in all (was 40; about 1).
+- **Moved to step 6:** choosing questions (§4.1 item 2), because it needs the gathered questions. Until then a trial page still says it is not finished.
+- **Words:** 62 drafts of Claude's in all.
 
 ## 15. Decisions for him
 

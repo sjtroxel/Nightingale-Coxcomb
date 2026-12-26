@@ -5,6 +5,8 @@ import { THEME_COLOR } from "./colors";
 export interface Assets {
   stylesheet: string;
   script: string;
+  /** The trial pages' own script (src/site/page.ts). */
+  pageScript: string;
   /** The fonts to fetch first: the two upright ones. */
   fonts: readonly string[];
 }
@@ -12,11 +14,13 @@ export interface Assets {
 export interface PageHead {
   title: string;
   description: string;
+  /** Whether the page has a list that follows the reader. */
+  follows: boolean;
 }
 
 /**
  * The script comes last and is neither deferred nor a module, so that it runs before the body is drawn and the page
- * never flashes the wrong colors. The theme-color tags come before it, so that it finds them.
+ * never flashes the wrong colors. The theme-color tags come before it, so that it finds them. A trial page has a second script, which waits until the page has been read.
  */
 export function Head({ page, assets, build }: { page: PageHead; assets: Assets; build: Build }) {
   return (
@@ -50,6 +54,7 @@ export function Head({ page, assets, build }: { page: PageHead; assets: Assets; 
       <meta name="build-commit" content={build.commit} />
       {build.dirty && <meta name="build-dirty" content="true" />}
       <script src={assets.script} />
+      {page.follows && <script src={assets.pageScript} defer />}
     </head>
   );
 }

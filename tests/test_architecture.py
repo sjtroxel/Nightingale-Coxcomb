@@ -117,6 +117,7 @@ STDLIB_ONLY = (
     "instrument/memorization.py",
     "instrument/results.py",
     "score.py",
+    "pages.py",
     "wording.py",
     "deploy.py",
     "testset/trial_info.py",

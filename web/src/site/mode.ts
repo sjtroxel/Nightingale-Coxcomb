@@ -4,7 +4,7 @@
  * `localStorage`, and is removed when it is the same as the device's setting, so the page follows the device again.
  * Nothing is sent anywhere. Storage that is blocked, or holds anything else, means the device's setting.
  *
- * This is the only script a reader is sent. It is built as a classic script in the head, so it holds no import and no
+ * Every page has this script; a trial page has one more (page.ts). It is built as a classic script in the head, so it holds no import and no
  * export, and it runs before the body exists: the choice is applied to the root element at once, the button when the
  * page has been read.
  */
