@@ -1,6 +1,6 @@
 # Phase 6.5 — The Trial Finder: IMPLEMENTATION
 
-> **DRAFTED 2026-12-27, evening (Opus). D6 IS APPROVED (his, ~4:15 PM, "asap") and is being built first (§13.1). D1 to D5 wait on him: no code for the finder itself before them.**
+> **DRAFTED 2026-12-27, evening (Opus). D6 WAS APPROVED (his, ~4:15 PM, "asap") AND IS DONE, the same evening (§13.1). D1 to D5 wait on him: no code for the finder itself before them.**
 > Written from the approved scope doc `phase-6.5-trial-finder.md`; its companion `phase-6.6-own-situation.md`; Phase 6 Part A's IMPLEMENTATION doc (§7, §8, §10, §14); Phase 5 Part B's (§8, §10, §11, §18);
 > `planning/03` §4, `planning/06`, `docs/DATA-LICENSES.md`; the code this builds on; and measurements made against ClinicalTrials.gov the same evening (§2).
 > Each step is marked `[done]` with its date when it lands. This doc may turn out wrong; it may not be silently wrong.
@@ -13,7 +13,7 @@ picked ever reaches this project.
 The scope doc's ten items, unchanged in aim. **Three things change in how, because of what was measured (§3):** a trial is found by its own words, not by NLM's index (D1); a second list holds trials open to a wider group, such as "solid tumors" (D2);
 and the money is spent in a published order until it runs out, not on a fixed 212 (§9.5).
 
-**Cost: at most $6.00, line 8,** and about $1.15 on line 6 for D6. About $4 to $5 by estimate (§9.4). Everything but the plain words is free.
+**Cost: at most $6.00, line 8,** and $1.23 on line 6 for D6. About $4 to $5 by estimate (§9.4). Everything but the plain words is free.
 
 ## 2. Facts measured or checked 2026-12-27
 
@@ -249,7 +249,7 @@ He asked for Opus throughout while usage counts half, to 2027-01-03; after that,
 
 | Step | What | His part | About |
 |---|---|---|---|
-| **0a** | **D6: the story trials put right** (§13.1), before anything else | typed yes a Batch; two commits | 12/27-12/28 |
+| **0a** `[done 12/27]` | **D6: the story trials put right** (§13.1), before anything else | typed yes a Batch; two commits | 12/27 |
 | 0 | On approval: the dated patches (§15); `cancers.json` | reads the list of cancers | 12/27-12/28 |
 | 1 | **The previews:** home, results, a trial's page, with the live search in them | picks; on his phone too | 12/28 |
 | 2 | The snapshot; the rules in Python and TypeScript, held equal; `make finder-live` | | 12/29 |
@@ -263,7 +263,7 @@ Steps 5 and 6 can run side by side. *The dates are a sketch.* Nothing is deploye
 
 ### 13.1 Step 0a: the corrected draw
 
-**As planned and built, 2026-12-27.** *What is `[done]` is said so; the rest is next.*
+**As planned and built, 2026-12-27.** *Two new sentences wait for his approval; everything else is done.*
 
 - **The rule `[done]`.** `hard_rules.condition_rule` reads the trial's title, conditions and keywords for the names in `demo/settings.toml`. Each field is read on its own, so two conditions never join into a name. Rules 1, 3 and 4, the seed and the snapshot are unchanged.
 - **The draw `[done]`.** *A small change from what he approved, and in its spirit:* **a trial of the first draw leaves only if it fails the corrected rule,** and the places left go to the next in the same draw order. A plain redraw would have cost Lily a good neuroblastoma trial for a study of a breathing disorder. The eight development trials are passed over, because the
@@ -279,9 +279,12 @@ Steps 5 and 6 can run side by side. *The dates are a sketch.* Nothing is deploye
 - **Trials that passed the checks:** 68 for Nora (was 63), 21 for Sam (19), 44 for Lily (40), 40 for Jess (50).
 - **The first draw is kept** in `demo/first-draw/`, and `build-1` still verifies on it, to the byte: 863 explanations. The 25 carried records did not change by a character. `demo-check` refuses a carried trial that is not the same in both draws.
 - **The lines `[done]`.** Claude read the 232 lines of the seven before anything was sent: 186 to judge, 5 settled in code, 41 with no label. `demo/roles.json` has each with its reason.
-- **The second build** (`build-2`, `demo/build-2.toml`): build-1's prompts, model and settings, unchanged, so nothing is tuned to these trials. 15 judgment calls, then at most 191 explanations. Projected from build-1's real cost: **about $0.75**. It can send nothing but the seven.
-- **The reads**, as in Phase 5 (Part B doc §11.1): Opus and GPT-6.2 Sol read every one, Gemini 4 Hydrogen settles what they dispute, no person. About $0.40.
-- **Then:** the records, the figures, the pages (two sentences of the story page change, his to approve; `waiting.ts` loses two trials), the word and screen checks, and one push for both commits. **Between the two commits the site cannot build,** because seven trials have no record, so the first is not pushed alone.
+- **The second build `[done]`** (`build-2`, `demo/build-2.toml`): build-1's prompts, model and settings, unchanged. 186 judgments and 191 explanations, every one past the code's checks. **$0.75.**
+- **The reads `[done]`**, as in Phase 5 (Part B doc §11.1). Opus read all 191 and faulted 5. GPT-6.2 Sol read all 191, caught the 4 mistakes planted in what it was sent and 4 of Opus's 5, and showed that Opus had been too lenient on seven more: rules every child in a group must meet, told as "only one has to fit". Of the 43 cards still
+  disputed, Gemini 4 Hydrogen upheld 8, and it was right on all 4 planted mistakes and both false objections mixed in. **20 of the 191 are withheld (5 labels, 15 explanations), 171 shown.** No person read them. $0.24 each; the files are in `evidence/phase-6.5/`.
+- **The commonest serious fault is the same as in Phase 5,** and it comes from the same place, the judgment's `option` flag. §9.2 already leaves that sentence out of the finder's prompt.
+- **What a family can now see:** 32 trials, 1,048 lines, 863 labels and 818 explanations (was 1,001, 836 and 804). Two sentences of the story pages are new and marked `draft`. `waiting.ts` lost two waits with their trials and gained one (NCT06892678, 14 days after chemo).
+- **Line 6 closed again at $7.24:** $1.23 for all of this, of the $1.50. Project total $16.06.
 - **For the methods page:** that the first draw was wrong, how it was found, what left and what came in.
 
 **The fresh reader** (scope DoD 6) is a new Claude session with no history, given the built site and a made-up child, asked what the site is for and what it would do. Two of them, one as a parent on a phone. **A wrong answer is a fix, tested again by a new one.** His question of 12/27, *how would a parent know how to use this*, is the test.

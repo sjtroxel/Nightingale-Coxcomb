@@ -93,9 +93,9 @@ function expected(lines: RawLine[]) {
 }
 
 describe("check 1: every line of every trial is on its page, once and in its place", () => {
-  it("over all 32 trials and all 1,001 lines", () => {
+  it("over all 32 trials and all 1,048 lines", () => {
     expect(trials).toHaveLength(32);
-    expect(trials.reduce((sum, trial) => sum + trial.lines.length, 0)).toBe(1001);
+    expect(trials.reduce((sum, trial) => sum + trial.lines.length, 0)).toBe(1048);
   });
 
   it.each(trials)("$nct has one card for each line, and no other", ({ lines, doc }) => {
@@ -232,7 +232,7 @@ describe("check 2: labels and explanations are the record's, and only those it s
       }
       expect(words).not.toMatch(/not enough information|not applicable|\bnot (?:included|excluded)\b/);
     }
-    expect(withheld).toBe(59);
+    expect(withheld).toBe(70);
   });
 });
 

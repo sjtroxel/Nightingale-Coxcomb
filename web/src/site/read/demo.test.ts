@@ -84,8 +84,10 @@ function madeUp() {
     },
     sample: {
       counts: { passed: 1, sampled: 1 },
+      development: ["NCT00000099"],
+      first_draw: { added: [], kept: [NCT], left_out: ["NCT00000098"] },
       sampled: [NCT],
-      schema_version: 1,
+      schema_version: 2,
       seed: 1,
       snapshot_date: DATE,
       story_id: "all",
@@ -247,7 +249,7 @@ describe("the readers", () => {
     ["a split", (f: Files) => (f.split.schema_version = 2)],
     ["a story", (f: Files) => (f.story.schema_version = 2)],
     ["a selection", (f: Files) => (f.selection.schema_version = 2)],
-    ["a sample", (f: Files) => (f.sample.schema_version = 2)],
+    ["a sample", (f: Files) => (f.sample.schema_version = 1)],
     ["the summary", (f: Files) => (f.summary.schema_version = 2)],
   ])("refuse a schema_version they do not know, in %s", (_name, change) => {
     expect(refusal(write(change))).toContain("schema_version");
@@ -279,7 +281,22 @@ describe("the readers", () => {
   });
 
   it("refuse a record nobody sampled", () => {
-    expect(refusal(write((f) => (f.sample.sampled = [])))).toContain("no sample drew");
+    const nobody = write((f) => {
+      f.sample.sampled = [];
+      f.sample.first_draw.kept = [];
+    });
+    expect(refusal(nobody)).toContain("no sample drew");
+  });
+
+  it.each([
+    ["was left out of the first draw", (f: Files) => (f.sample.first_draw.left_out = [NCT])],
+    ["the prompts were developed on", (f: Files) => (f.sample.development = [NCT])],
+  ])("refuse a drawn trial that %s", (_name, change) => {
+    expect(refusal(write(change))).toContain("must not be shown");
+  });
+
+  it("refuse a draw that is not what was kept and added", () => {
+    expect(refusal(write((f) => (f.sample.first_draw.kept = [])))).toContain("is not what was drawn");
   });
 
   it("refuse a record of a story that did not draw it", () => {
@@ -337,11 +354,11 @@ describe("the committed demo", () => {
   );
   const lines = [...demo.records.values()].flatMap((record) => record.lines);
 
-  it("holds 32 records and 1,001 lines: 836 with a label and 804 with an explanation", () => {
+  it("holds 32 records and 1,048 lines: 863 with a label and 818 with an explanation", () => {
     expect(demo.records.size).toBe(32);
-    expect(lines).toHaveLength(1001);
-    expect(lines.filter((l) => l.label !== null)).toHaveLength(836);
-    expect(lines.filter((l) => l.explanation !== null)).toHaveLength(804);
+    expect(lines).toHaveLength(1048);
+    expect(lines.filter((l) => l.label !== null)).toHaveLength(863);
+    expect(lines.filter((l) => l.explanation !== null)).toHaveLength(818);
   });
 
   it("returns no judgment reason: no reason's text is in what the reader gives back", () => {

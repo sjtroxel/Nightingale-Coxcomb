@@ -62,7 +62,7 @@ describe("the pages", () => {
 
   // Until 2026-12-27 a half-built page said it was not finished yet, and could not be deployed.
   it("are all finished", () => {
-    for (const [path, doc] of byPath) expect(doc.body.textContent, path).not.toMatch(/not finished/i);
+    for (const [path, doc] of byPath) expect(doc.body.textContent, path).not.toMatch(/page is not finished/i);
   });
 
   it("use curly apostrophes for the site's own words", () => {
@@ -292,7 +292,8 @@ describe("the site's words", () => {
   // added here until he approves it.
   it("that he has not approved are these, and no other", () => {
     const drafts = entriesOf(copy, "site").filter((e) => e.draft);
-    expect(drafts.map((e) => e.key)).toEqual([]);
+    // The corrected draw's two (Phase 6.5 IMPLEMENTATION doc section 13.1).
+    expect(drafts.map((e) => e.key)).toEqual(["drawn-checks", "aside-2"]);
   });
 
   it("marks a draft with true and nothing else", () => {

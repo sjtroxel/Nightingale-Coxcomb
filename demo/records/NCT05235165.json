@@ -1,0 +1,695 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children and adults who are younger than 50 years old when they start the trial.",
+        "story": "Jess is fifteen, which is under 50."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The story says Jess is fifteen, which is under 50.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 2,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 4.46,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients must be < 50 years at the time of enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial require lung nodules to be seen on a scan?",
+        "means": "This trial is for children with 4 or fewer small lumps (nodules) per lung that look like, or may be, spread of cancer. At least one is 3 mm or bigger. None is over 3 cm.",
+        "story": "Jess's scans, including a CT scan and a bone scan, showed no sign that the cancer had spread."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The story says scans showed no sign of spread, so no lung nodules are known; the line requires lung nodules, which conflicts with the story.",
+        "sentences": [
+          4
+        ],
+        "timing": true
+      },
+      "kind": "lead_in",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 3,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 3.68,
+      "role": "requirement",
+      "shown": true,
+      "text": "Patients must have =< 4 nodules per lung consistent with or suspicious for metastases, with at least one of which being >= 3 mm and all of which must be =< 3 cm size.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        3
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 4,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Note: Patient must have eligibility confirmed by rapid central imaging review.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This rule is for children who have lung nodules. A surgeon at the hospital decides whether they can be removed by surgery.",
+        "story": "Jess's scans, including a CT scan and a bone scan, showed no sign that her cancer had spread. The story doesn't mention lung nodules."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "The story reports no lung nodules (CT showed no spread), so there is nothing to be resectable, and the line cannot be met; this line applies only to children with lung nodules.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 5,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 5.31,
+      "role": "rule",
+      "shown": true,
+      "text": "Lung nodules must be considered resectable by either open thoracotomy or thoracoscopic surgery. Determination of resectability is made by the institutional surgeon.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial is for children whose cancer was confirmed as osteosarcoma by looking at tissue under a microscope (a histological diagnosis).",
+        "story": "Jess had a biopsy, and it showed osteosarcoma, a bone cancer in her thighbone."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "A biopsy showed osteosarcoma in her thighbone, which confirms the diagnosis.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 6,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 13.15,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients must have a histological diagnosis of osteosarcoma.",
+      "warnings": [
+        "Flesch-Kincaid grade 13.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this trial only for children whose cancer has spread to the lungs?",
+        "means": "This trial is for children whose cancer has spread to the lungs, either when first found or when it first came back after treatment for cancer that had not spread.",
+        "story": "Jess's scans, including a CT scan and a bone scan, showed no sign that the cancer had spread. She is now having chemo after surgery."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The CT and bone scans showed no sign of spread at diagnosis, and she is still in first-course treatment, so there is no recurrence; this conflicts with the line.",
+        "sentences": [
+          4,
+          7
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 7,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.14,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients must have evidence of metastatic lung disease at the time of initial diagnosis, or at time of 1st recurrence following completion of therapy for initially localized disease.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. It is for children with newly diagnosed disease whose main tumor has already been removed by surgery, or whose tumor surgery is planned together with chest surgery.",
+        "story": "Jess had limb-sparing surgery about six weeks ago for the cancer in her thighbone."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "She is newly diagnosed and had limb-sparing surgery on the primary tumor; the story does not say whether the resection was gross and successful, though surgery was done. The surgery shows the tumor was removed, which fits this line.",
+        "sentences": [
+          6
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 8,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 9.78,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients with newly diagnosed disease must have completed successful gross tumor resection for their primary tumor or surgical local control of primary tumor must be planned to be performed simultaneously with thoracic surgery.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.8, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does the treating doctor count Jess's current chemo as standard treatment for this rule?",
+        "means": "This option is for newly diagnosed children who are getting, or finished within 60 days, chemo the treating doctor sees as standard for osteosarcoma. Only one option has to fit.",
+        "story": "Jess is on chemo now with methotrexate, doxorubicin and cisplatin. Doxorubicin and cisplatin are named in the rule as examples."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "She is newly diagnosed and is now on chemo with methotrexate, doxorubicin and cisplatin, a standard osteosarcoma regimen.",
+        "sentences": [
+          7,
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 9,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 9.13,
+      "role": "rule",
+      "shown": false,
+      "text": "Newly diagnosed patients must be receiving or recently completed (within 60 days) systemic therapy considered by the treating physician to be standard treatment for newly diagnosed osteosarcoma (eg, cisplatin-doxorubicin or ifosfamide-based drug regimens) at the time of enrollment on this study. Dose and drug modifications for toxicity do not exclude patients from participation.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options; only one has to fit. This option is for children whose osteosarcoma has come back for the first time, after standard first treatment.",
+        "story": "Jess's osteosarcoma was found a couple of months ago. She is now on chemo after surgery, to kill any cancer cells that are left."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This option is for patients at first recurrence; Jess is newly diagnosed and still on first-line chemo, so it does not apply.",
+        "sentences": [
+          3,
+          7
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 10,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 7.39,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients at time of 1st recurrence must have completed systemic therapy for their initial primary tumor, considered by the treating physician to be standard treatment for newly diagnosed osteosarcoma (eg, cisplatin-doxorubicin or ifosfamide-based drug regimens) at the time of enrollment on this study. Dose and drug modifications for toxicity do not exclude patients from participation.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include children whose first tumor cannot be removed by surgery (\"unresectable\").",
+        "story": "Jess had limb-sparing surgery about six weeks ago, so she still has her leg."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "not excluded",
+        "reason": "The primary thighbone tumor was removed by limb-sparing surgery, so it was resectable, which is the opposite of what this line excludes.",
+        "sentences": [
+          6
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 12,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 9.26,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients with unresectable primary tumor.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.3, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include children who have cancer spots in the lungs that would need a lobe or a whole lung removed, or that sit in a \"central\" part of the lung.",
+        "story": "Jess's scans, including a CT scan and a bone scan, showed no sign that her cancer had spread. The story mentions no lung spots."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Scans showed no sign of spread, so no lung metastatic lesions are known; the line concerns existing lung lesions, so it does not apply to her now.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 13,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 5.81,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients with pulmonary metastatic lesions that would require anatomic resection (lobectomy or pneumonectomy) or lesions that are defined as \"central\" (i.e., central lesion involves or is proximal to segmental bronchi and peripheral is lesion distal to segmental bronchi).",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Did Jess's scans check her chest wall and the space between her lungs?",
+        "means": "The trial can't include children with cancer that has spread to the chest wall or the space between the lungs (mediastinum), or with significant fluid around the lungs (pleural effusion).",
+        "story": "Jess's scans, including a CT scan and a bone scan, showed no sign that it had spread. The story doesn't say which body parts the scans covered, and doesn't mention fluid around the lungs."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Scans including a CT showed no spread, so no chest wall or mediastinal metastases are known. The story does not mention pleural effusion.",
+        "sentences": [
+          4
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 14,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.01,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients with chest wall or mediastinal based metastatic lesions, or with significant pleural effusion.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.0, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include children whose cancer grew, either where it started or in the lungs, during first treatment. Small changes in nodule size alone don't count unless the treatment team sees true growth.",
+        "story": "Scans showed no sign that Jess's cancer had spread. She had chemo to shrink the tumor, then surgery. The story doesn't mention growth."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "not excluded",
+        "reason": "She is still on first-line treatment after surgery, with no sign of spread and no mention of progression. This conflicts with a line asking for progression on initial therapy.",
+        "sentences": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "a read found the label wrong",
+      "position": 15,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 5.0,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients with disease progression at either the primary or pulmonary metastatic site while on initial therapy. Note: Once the patient has been enrolled on the study, additional computed tomography (CT) scans are not anticipated prior to thoracic surgery. Note: Some variation in nodule size measurements over the course of pre-operative therapy is anticipated and does not qualify for exclusion unless deemed true disease progression by the primary treatment team.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Which scans does the trial use to check for spread outside the lungs?",
+        "means": "The trial can't include children whose tests show cancer that has spread to parts of the body other than the lungs.",
+        "story": "Jess had more scans, including a CT scan and a bone scan. They showed no sign that her cancer had spread."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "not excluded",
+        "reason": "CT and bone scans showed no sign that the cancer had spread.",
+        "sentences": [
+          4
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 16,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 3.93,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients with evidence of extrapulmonary metastatic disease.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include children who have had surgery on the lungs to treat cancer that spread there, before being signed up.",
+        "story": "Jess's scans showed no sign that her cancer had spread. Her surgery was on her leg, to spare the limb."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "not excluded",
+        "reason": "No lung metastases were found, and the only surgery described is limb-sparing surgery on the leg. Lung surgery is not mentioned, but with no lung metastasis shown it would not have been done for metastasis.",
+        "sentences": [
+          4,
+          6
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 17,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 4.76,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients who received therapeutic pulmonary surgery for lung metastasis prior to enrollment.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does the trial team read this consent rule, given it is on the list of what the trial can't include?",
+        "means": "The rule says children, or their parents or legal guardians, must sign a written consent form (informed consent). It sits on the list of what the trial can't include, which does not seem to fit its wording.",
+        "story": "The story doesn't mention a consent form or anyone signing one."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "roles",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": null,
+        "reason": null,
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 18,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 7.04,
+      "role": "against_list",
+      "shown": true,
+      "text": "All patients and/or their parents or legal guardians must sign a written informed consent.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What does this rule ask of Jess, given where it sits on the trial's lists?",
+        "means": "The rule says hospital, FDA and NCI requirements for studies with people must be met. It sits on the list of what the trial can't include, but its wording does not seem to fit that list.",
+        "story": "The story doesn't say anything about these requirements for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "roles",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": null,
+        "reason": null,
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 19,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.03,
+      "role": "against_list",
+      "shown": true,
+      "text": "All institutional, Food and Drug Administration (FDA), and National Cancer Institute (NCI) requirements for human studies must be met.",
+      "warnings": []
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT05235165",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 16,
+    "models": [
+      {
+        "date": "2026-12-27",
+        "explanations": 16,
+        "name": "Claude Opus 5.6"
+      },
+      {
+        "date": "2026-12-27",
+        "explanations": 16,
+        "name": "GPT-6.2 Sol"
+      },
+      {
+        "date": "2026-12-27",
+        "explanations": 3,
+        "name": "Gemini 4 Hydrogen"
+      }
+    ],
+    "person_read": 0
+  },
+  "roles_sha256": "8bd7c3c48797e4a84a4dffbaf75f98f1e12cbe5d3b2a9500fa0972e1d769607d",
+  "run_id": "build-2",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "d1e10885e87fd6a61b4bb7d7984ca2ec2126154c03d41ba743fcce984c7c5731",
+  "story": {
+    "id": "osteo",
+    "sha256": "84d558bf2cde5f73d1185fc3138a436d3264077e2c323e323d50497f9e73cfd7",
+    "version": "v1"
+  },
+  "title": "Thoracotomy Versus Thoracoscopic Management of Pulmonary Metastases in Patients With Osteosarcoma"
+}

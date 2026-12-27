@@ -1,0 +1,1067 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 2,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Study Strata I, II, and III are closed for further patient entry as of March 31, 2021. The study remains open for existing medical record submission of Stratum IV",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 3,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "STRATUM I AND STRATUM II: LEUKEMIA AND LYMPHOMA SURVIVORS",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for leukemia and lymphoma survivors from earlier trials (P9404, P9425, P9426, DFCI 95-01) who were in the DRZ part, high-risk only.",
+        "story": "Jess's cancer is osteosarcoma, a bone cancer in her thighbone. The story doesn't mention leukemia or lymphoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This line is for leukemia and lymphoma survivors from earlier trials. Jess has osteosarcoma, so it does not apply to her.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 4,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.72,
+      "role": "rule",
+      "shown": false,
+      "text": "Previously enrolled leukemia and lymphoma survivors, randomized to + or - DRZ on P9404, P9425, P9426, or DFCI 95-01 (high-risk patients only)",
+      "warnings": [
+        "Flesch-Kincaid grade 8.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children in a first remission from leukemia, lymphoblastic lymphoma or Hodgkin lymphoma.",
+        "story": "Jess's cancer is osteosarcoma, a bone cancer in her thighbone. It is not one of the cancers this option names."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This stratum is for leukemia, lymphoma or Hodgkin survivors. Jess has osteosarcoma, so it does not apply.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 5,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.02,
+      "role": "rule",
+      "shown": false,
+      "text": "STRATUM I: Alive and in continuous first complete remission from their original cancer (leukemia/lymphoblastic lymphoma [P9404, high-risk DFCI 95-01] or Hodgkin lymphoma [P9425/P9426])",
+      "warnings": [
+        "Flesch-Kincaid grade 8.0, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. It is for children in Stratum I, a trial group, who did not have cancer that grew or first treatment (induction) that failed, needing care outside the trial plan, including a stem cell transplant.",
+        "story": "Jess's cancer is osteosarcoma, a bone cancer in her thighbone. This rule doesn't seem to apply to her story."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This stratum is for leukemia, lymphoma or Hodgkin survivors. Jess has osteosarcoma, so it does not apply.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 6,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 7.63,
+      "role": "rule",
+      "shown": false,
+      "text": "STRATUM I: Did not have progressive disease or induction failure requiring off-protocol therapy including hematopoietic cell transplantation",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options; only one has to fit. It is for children with no later cancer that needed treatment that can harm the heart, such as chest radiation. The full rule lists more.",
+        "story": "This rule is about a later, second cancer. The story names only Jess's osteosarcoma in her thighbone, and no other cancer."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is a Stratum I line, for leukemia and lymphoma survivors. Jess has osteosarcoma, so it does not apply.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 7,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.04,
+      "role": "rule",
+      "shown": false,
+      "text": "STRATUM I: Must not have been diagnosed with any subsequent malignancy that required additional cardiotoxic therapies (i.e., radiotherapy to the chest [also includes fields directed towards the neck, upper abdomen, or spine], or additional anthracyclines or anthraquinones); patients with history of subsequent malignancy that did not require such therapies remain eligible",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children in Stratum I, a term the trial uses. The child, a parent or a guardian must sign a written consent form.",
+        "story": "Jess has osteosarcoma, a bone cancer in her thighbone. This option seems meant for a different group of children."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is a Stratum I line, for leukemia and lymphoma survivors. Jess has osteosarcoma, so it does not apply.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 8,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 5.83,
+      "role": "rule",
+      "shown": false,
+      "text": "STRATUM I: All patients and/or their parents or legal guardians must sign a written informed consent",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. It is for children treated for leukemia or lymphoma in certain earlier studies whose records on a later relapse or new cancer are unclear. The full rule lists more.",
+        "story": "Jess has osteosarcoma, a bone cancer in her thighbone. It is not leukemia or lymphoma."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This stratum is for leukemia and lymphoma patients from earlier trials. Jess has osteosarcoma, so it does not apply.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 9,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 7.11,
+      "role": "rule",
+      "shown": true,
+      "text": "STRATUM II: Among leukemia and lymphoma patients randomized to + or - DRZ on P9404, P9425, P9426, and DFCI 95-01 (high risk patients only) who have relapsed or have experienced a subsequent malignancy that precludes eligibility since their original diagnosis, the study committee will review the available data (both from Children's Oncology Group's [COG?s] Statistics and Data Center [SDC] and the participating institution) to determine if individual patients are to be selected for Stratum 2; in recognition that local institutions sometimes have more updated relapse/subsequent cancer data than SDC, in cases where local data is more updated, local data will be used preferentially; the study will petition the Institutional Review Board (IRB) specifically for a waiver of consent to include any relapse and subsequent cancer data obtained from existing records for analysis of the secondary aims; patients selected for Stratum 2 will be those for whom late relapse or subsequent cancer is reported but who lack clear confirmation in existing records (either at SDC or at the local institution)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. This option is for children whose original cancer has come back, or who have had a later cancer, other than non-melanomatous skin cancer.",
+        "story": "Jess's osteosarcoma was found a couple of months ago, and she is having chemo after surgery. The story doesn't mention it coming back or a new cancer."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This stratum is for leukemia and lymphoma survivors. Jess has osteosarcoma and is still on first-line treatment, so it does not apply.",
+        "sentences": [
+          3,
+          7
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 10,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 9.11,
+      "role": "rule",
+      "shown": false,
+      "text": "STRATUM II: Alive, but have experienced relapse of their original cancer and/or have developed a subsequent cancer (other than non-melanomatous skin cancer) since their original diagnosis",
+      "warnings": [
+        "Flesch-Kincaid grade 9.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This is one of several options, and only one has to fit. It is for children in Stratum II, a group the trial names. Children or their parents or guardians sign a written consent form (informed consent).",
+        "story": "Jess has osteosarcoma, a bone cancer in her thighbone. The story doesn't seem to place her in Stratum II."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This is a Stratum II line, for leukemia and lymphoma survivors. Jess has osteosarcoma, so it does not apply.",
+        "sentences": [
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 11,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 5.85,
+      "role": "rule",
+      "shown": false,
+      "text": "STRATUM II: All patients and/or their parents or legal guardians must sign a written informed consent",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 12,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "STRATUM III: OSTEOSARCOMA SURVIVORS",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Was Jess's treatment part of the P9754 trial?",
+        "means": "This is one of several options, and only one has to fit. This option is for osteosarcoma survivors who were treated on a trial called P9754, are alive, and can give written consent.",
+        "story": "Jess has osteosarcoma and is on chemo now. The story doesn't say whether she was treated on P9754."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This line is for survivors previously treated on P9754. The story does not say whether Jess was enrolled on P9754, and she is still on treatment now. She may instead fit the comparison group.",
+        "sentences": [
+          3,
+          7
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 13,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.61,
+      "role": "rule",
+      "shown": true,
+      "text": "Previously enrolled osteosarcoma survivors treated on P9754 who are alive and able (themselves and/or parents/legal guardian) to provide written informed consent; note that relapse and subsequent malignancy are not exclusion criteria for P9754 survivors",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 14,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Comparison subjects for P9754 survivors will be eligible to be enrolled from any ALTE11C2 participating COG site (even if that institution did not participate on P9754), according to the following criteria:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Can a child who has already had chemo and surgery meet this rule?",
+        "means": "This rule is for newly found osteosarcoma that has not been treated yet. A biopsy must show it is moderate or high grade, with no spread.",
+        "story": "Jess's biopsy showed osteosarcoma, and scans showed no sign of spread. But she has already had chemo and limb-sparing surgery."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "Jess has biopsy-proven osteosarcoma and scans show no spread. However, she has already had chemo and surgery, so she is no longer previously untreated, and the grade is not stated. The line is not met as written.",
+        "sentences": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        14
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 15,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.81,
+      "role": "rule",
+      "shown": true,
+      "text": "Newly diagnosed, previously untreated biopsy-proven moderate or high grade osteosarcoma without metastasis; patients with low grade osteosarcoma, parosteal or periosteal sarcoma are ineligible",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for people who were younger than 31 when their osteosarcoma (a bone cancer) was first diagnosed.",
+        "story": "Jess is 15. Her osteosarcoma was found after her X-ray, MRI and biopsy, so she was well under 31 at diagnosis."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "Jess is fifteen and was diagnosed a couple of months ago, so she was under 31 at diagnosis.",
+        "sentences": [
+          0,
+          3
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        14
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 16,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 8.49,
+      "role": "rule",
+      "shown": true,
+      "text": "< 31 years of age at time of initial osteosarcoma diagnosis",
+      "warnings": [
+        "a number that is in none of its sources: 15",
+        "Flesch-Kincaid grade 8.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is the comparison group only for children diagnosed from 1999 through 2002?",
+        "means": "This rule is for the trial's comparison group. The cancer must have been diagnosed between January 1, 1999 and December 31, 2002. Treatment can go on after 2002.",
+        "story": "Jess's leg pain began a couple of months ago, and her osteosarcoma was found after that. That is a recent diagnosis, not one from 1999 to 2002."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "Jess was diagnosed a couple of months ago, which is not in 1999-2002.",
+        "sentences": [
+          1,
+          3
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        14
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 17,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.73,
+      "role": "rule",
+      "shown": true,
+      "text": "Diagnosis occurred between January 1, 1999 through December 31, 2002; duration of therapy can extend beyond 2002",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Do Jess's records from her diagnosis include any heart test results?",
+        "means": "The trial asks for no sign of poor heart function when the osteosarcoma was first found. If reports from then exist, they must meet set numbers, such as shortening fraction of 28% or more on a heart ultrasound (echocardiogram). The full rule lists more.",
+        "story": "The story doesn't mention a heart test for Jess at diagnosis."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention her heart function or echocardiogram results.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        14
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 18,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 7.26,
+      "role": "rule",
+      "shown": true,
+      "text": "No evidence of poor or low cardiac function at time of initial osteosarcoma diagnosis; if reports from the time are available: shortening fraction >= 28% by echocardiogram and within the institutional normative range for age, or radionuclide angiogram ejection fraction >= 50%; if imaging reports from the time are no longer available, there must be no documentation within available medical records that suggest poor or low cardiac function at time of diagnosis",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How much doxorubicin has Jess had so far, in mg/m^2?",
+        "means": "Children in the comparison group need records showing 450 to 600 mg/m^2 of doxorubicin (a chemotherapy medicine) in their lifetime. Doses within 10% are acceptable.",
+        "story": "Doxorubicin is one of the drugs named for Jess. The story doesn't say how much she has had in total."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She is receiving doxorubicin, but the story gives no dose or records.",
+        "sentences": [
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        14
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 19,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 7.61,
+      "role": "rule",
+      "shown": true,
+      "text": "Comparison subject must have institutional records (e.g., clinic note, treatment summary, chemotherapy roadmap) documenting lifetime receipt of 450 to 600 mg/m^2 of doxorubicin (doses within 10% are acceptable); this includes initial therapy as well as any subsequent therapy for relapse or second cancer, if relevant; as such, comparison subjects who have had osteosarcoma relapse or subsequent malignancies remain eligible so long as they meet all other eligibility criteria",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Jess ever been given an anthracycline or anthraquinone medicine other than doxorubicin?",
+        "means": "Apart from doxorubicin, no anthracycline or anthraquinone medicine can ever have been given, in first or later treatment. These are kinds of chemo medicine the trial names.",
+        "story": "The story names methotrexate, doxorubicin and cisplatin for Jess. It doesn't say whether she has had any other anthracycline or anthraquinone medicine."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The named drugs are methotrexate, doxorubicin and cisplatin, and none of them is another anthracycline. The story does not give her full treatment history.",
+        "sentences": [
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        14
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 20,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 12.08,
+      "role": "rule",
+      "shown": true,
+      "text": "No anthracycline or anthraquinone aside from doxorubicin was ever given as part of initial or subsequent therapies",
+      "warnings": [
+        "Flesch-Kincaid grade 12.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Jess ever been given DRZ at any point in her treatment?",
+        "means": "This rule asks that a child has never had DRZ, a drug name the trial uses, at any time.",
+        "story": "The story names three drugs for Jess: methotrexate, doxorubicin and cisplatin. It doesn't say whether she has ever had DRZ."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether she has had dexrazoxane. The named drugs do not include it, but the list may be incomplete.",
+        "sentences": [
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        14
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 21,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.04,
+      "role": "rule",
+      "shown": true,
+      "text": "No exposure to DRZ at any point in time",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Who would sign the written consent form for Jess in this trial?",
+        "means": "Children and/or their parents or legal guardians must sign a written form saying they agree (informed consent).",
+        "story": "The story doesn't mention a consent form or who would sign one for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention consent.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        14
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 22,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.22,
+      "role": "rule",
+      "shown": true,
+      "text": "All patients and/or their parents or legal guardians must sign a written informed consent",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 23,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "STRATUM IV: CARDIOMYOPATHY CASES, NOT OTHERWISE ELIGIBLE FOR STRATUMS 1, 2, AND 3",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is the 1 year counted from the end of all of Jess's anti-cancer treatment?",
+        "means": "This trial is for people diagnosed with cancer before age 21 who had chemotherapy or radiation, reached first remission, and lived at least 1 year after finishing treatment.",
+        "story": "Jess was diagnosed with osteosarcoma at 15. She is back on chemo now, so she has not finished her treatment."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "She was diagnosed at 15 and is receiving chemo. However, she is still in treatment and has not completed therapy for a year, so she does not meet this line.",
+        "sentences": [
+          0,
+          3,
+          7
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 24,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.73,
+      "role": "rule",
+      "shown": true,
+      "text": "Individuals diagnosed with cancer prior to age 21 years, who required treatment with chemotherapy and/or radiotherapy, achieved initial remission, and remained alive after completing anti-cancer-therapy for at least 1 year",
+      "warnings": [
+        "a number that is in none of its sources: 15",
+        "Flesch-Kincaid grade 8.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial need heart scans from after treatment ends?",
+        "means": "The trial asks for heart ultrasound scans (echocardiograms) from during and after cancer treatment. They must be digital image files (DICOM). Video tapes and reports without images don't work.",
+        "story": "Jess is still having chemo, so she is not yet off treatment. The story doesn't mention a heart scan."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The story does not mention echocardiograms. She is still on therapy, so off-therapy evaluations cannot exist yet.",
+        "sentences": [
+          7
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 25,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.29,
+      "role": "rule",
+      "shown": true,
+      "text": "Must have screening echocardiograms for heart function as part of cancer therapy and off-therapy evaluations available (Digital Imaging and Communications in Medicine [DICOM] format). Images from Video Home System (VHS) tapes and reports only (without images) are not suitable",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess have a history of a heart condition from birth or a genetic syndrome?",
+        "means": "The trial asks that children have no known heart condition from birth. A patent foramen ovale (a small opening in the heart) is allowed. It also asks for no genetic syndrome that affects heart health, such as Down syndrome.",
+        "story": "The story doesn't mention Jess's heart or any genetic syndrome."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention heart disease or genetic syndromes.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 26,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.92,
+      "role": "rule",
+      "shown": true,
+      "text": "Cannot have a known history of congenital heart disease (patent foramen ovale remain eligible) or underlying genetic syndrome associated with abnormal cardiovascular development or health (e.g., down syndrome)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Would the trial need Jess's heart ultrasound after her chemo ends?",
+        "means": "Two heart ultrasound (echocardiography) results must show fractional shortening of 28.0% or less, or ejection fraction of 50.0% or less. One must come after cancer treatment ends, with no sepsis or uncontrolled infection.",
+        "story": "Jess is back on chemo now, so her cancer treatment is still going."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The story gives no echocardiogram results, and she has not completed cancer therapy.",
+        "sentences": [
+          7
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 27,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 8.6,
+      "role": "rule",
+      "shown": true,
+      "text": "Based on echocardiography, must have either left ventricular fractional shortening =< 28.0% or ejection fraction =< 50.0% on at least two occasions, with at least one of these measurements occurring after cancer therapy completion and be in the absence of sepsis or any uncontrolled infection",
+      "warnings": [
+        "Flesch-Kincaid grade 8.6, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does this heart rule apply to a child still having chemo?",
+        "means": "If the heart measure (fractional shortening or ejection fraction) is met only once, that must be after cancer treatment ends. Then at least 6 months of long-term heart medicine must follow. The full rule lists more.",
+        "story": "Jess is on chemo now, meant to kill any cancer cells left."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "This requires cardiomyopathy found after cancer therapy was completed. She is still on chemo, so it cannot be met now.",
+        "sentences": [
+          7
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 28,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 5.22,
+      "role": "rule",
+      "shown": true,
+      "text": "If the fractional shortening or ejection fraction criteria is only met on one occasion, this must be after cancer therapy completion, be in the absence of sepsis or any uncontrolled infection, and the patient must have subsequently started on chronic medical therapy for cardiomyopathy (e.g., beta-blocker, angiotensin-converting enzyme [ACE]-inhibitor, angiotensin receptor blocker) lasting at least 6 months",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Which hospital, FDA and NCI requirements would Jess need to meet before starting this trial?",
+        "means": "Every child in the trial, in all of its groups (stratums 1, 2, 3 and 4), must meet the rules the hospital, the FDA and the NCI set for studies with people.",
+        "story": "The story doesn't mention any of these requirements for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say anything about regulatory requirements.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 29,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.38,
+      "role": "rule",
+      "shown": true,
+      "text": "For all participants (stratums 1, 2, 3, and 4), all institutional, Food and Drug Administration (FDA), and National Cancer Institute (NCI) requirements for human studies must be met",
+      "warnings": [
+        "Flesch-Kincaid grade 8.4, above 8"
+      ]
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT01790152",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 23,
+    "models": [
+      {
+        "date": "2026-12-27",
+        "explanations": 23,
+        "name": "Claude Opus 5.6"
+      },
+      {
+        "date": "2026-12-27",
+        "explanations": 23,
+        "name": "GPT-6.2 Sol"
+      },
+      {
+        "date": "2026-12-27",
+        "explanations": 5,
+        "name": "Gemini 4 Hydrogen"
+      }
+    ],
+    "person_read": 0
+  },
+  "roles_sha256": "8bd7c3c48797e4a84a4dffbaf75f98f1e12cbe5d3b2a9500fa0972e1d769607d",
+  "run_id": "build-2",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "3a964bb1c356b237fe396b30f8d0da310c7a172064ab08cbfc91de5630b01c12",
+  "story": {
+    "id": "osteo",
+    "sha256": "84d558bf2cde5f73d1185fc3138a436d3264077e2c323e323d50497f9e73cfd7",
+    "version": "v1"
+  },
+  "title": "Effects of Dexrazoxane Hydrochloride on Biomarkers Associated With Cardiomyopathy and Heart Failure After Cancer Treatment"
+}

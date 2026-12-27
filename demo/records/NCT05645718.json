@@ -1,0 +1,1275 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this trial only for B-cell ALL that has come back or did not respond to first treatment?",
+        "means": "This trial is for children, teens and young adults with B-cell ALL that has come back (relapse) or did not respond to first treatment (primary refractory). The full rule lists more.",
+        "story": "Nora has B-cell ALL that was found three weeks ago. She is in the first phase of treatment, called induction."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "The child has B-cell ALL, but she was diagnosed three weeks ago and is in first induction, so the story shows no relapse and no known resistance to treatment. This conflicts with the requirement of relapsed or primary refractory disease.",
+        "sentences": [
+          0,
+          8,
+          9
+        ],
+        "timing": false
+      },
+      "kind": "lead_in",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 2,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 5.53,
+      "role": "requirement",
+      "shown": true,
+      "text": "Pediatric, adolescent, or young adult patients with B-ALL as per NCCN v2.2021 and WHO classification in relapse or primary refractory and, either/both of the following:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does the trial decide a child is unable to receive anthracyclines or intolerant to PEG-asparaginase?",
+        "means": "This option is for children who can't receive anthracyclines (a kind of chemotherapy medicine) or who are intolerant to PEG-asparaginase. It is one of several options, and only one has to fit.",
+        "story": "Nora is in induction, the first phase of treatment. The story doesn't mention either medicine."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "This is one of the 'either/both' conditions under the relapsed/refractory line. The story does not say whether she can take anthracyclines or is intolerant of PEG-asparaginase.",
+        "sentences": [
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 3,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 10.49,
+      "role": "rule",
+      "shown": true,
+      "text": "Unable to receive anthracyclines (see section 3.1.8) or is PEG-asparaginase intolerant.",
+      "warnings": [
+        "Flesch-Kincaid grade 10.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Nora's bone marrow test show for blasts with CD19 and CD22?",
+        "means": "This is one of several options, and only one has to fit. It asks for at least 5% leukemia cells (blasts) in the bone marrow carrying both CD19 and CD22 markers. Blood can be used if marrow can't be taken.",
+        "story": "Nora had a bone marrow sample taken from her hip. The story doesn't say how many blasts it showed, or whether they carried CD19 and CD22."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says a bone marrow sample was taken and B-cell ALL was diagnosed, but it gives no blast percentage and no CD19 or CD22 results.",
+        "sentences": [
+          7,
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 4,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 4.78,
+      "role": "rule",
+      "shown": true,
+      "text": "For leukemia: Patients must have ≥ 5% blasts expressing CD19 and CD22 in the bone marrow as assessed by morphology or flow cytometry. However, if an adequate bone marrow sample cannot be obtained, patients may be enrolled if there is unequivocal evidence of leukemia with ≥ 5% blasts in the peripheral blood.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        2
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 5,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "If patient does not have CD20, they can still be enrolled but will not receive rituximab.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Nora's Lansky score right now?",
+        "means": "For children 16 or younger, the trial asks for a Lansky score of at least 50. Lansky is a score of how active a child is.",
+        "story": "Nora is four, so the Lansky score is the one that applies. She is tired, isn't eating much, and is home from preschool. The story doesn't say her score."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She is four, so the Lansky scale applies, but no score is given. She is tired, eats little and is home from preschool, yet she still draws, which does not settle a score.",
+        "sentences": [
+          0,
+          12,
+          13
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 6,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 3.29,
+      "role": "rule",
+      "shown": true,
+      "text": "Performance status: Lansky ≥ 50 for patients who are ≤ 16 years old and Karnofsky ≥ 50% for patients who are > 16 years old.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Nora's spinal fluid test show about leukemia in the central nervous system?",
+        "means": "A child whose leukemia has reached the brain or spinal fluid (CNS) can still be in the trial, if it causes no symptoms. The full rule lists more.",
+        "story": "Nora had a spinal tap to check her spinal fluid. The story doesn't say what that test showed."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "A spinal tap was done to check her spinal fluid, but the story does not give the result, so CNS involvement is unknown. This line only allows such patients and does not require them.",
+        "sentences": [
+          7
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 7,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 5.61,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients with asymptomatic CNS leukemia are eligible (see also Exclusion Criterion 3.2.2.)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children and young people who are at least 1 year old and less than 25 years old.",
+        "story": "Nora is four, so her age falls within that range."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "Nora is four years old, which is within 1 to under 25 years.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 8,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 4.16,
+      "role": "rule",
+      "shown": true,
+      "text": "Age > = 1 years of age and less than 25 years of age.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 9,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "The following baseline laboratory data:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Nora's total bilirubin result, and does she have Gilbert's syndrome?",
+        "means": "Total bilirubin, a blood test for the liver, must be no more than 1.5 times the upper limit of normal (ULN). Children with known Gilbert's syndrome may go up to 3 times.",
+        "story": "The story doesn't mention a bilirubin test or Gilbert's syndrome. It says a blood count was done."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no bilirubin value.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        9
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 10,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.19,
+      "role": "rule",
+      "shown": true,
+      "text": "Total serum bilirubin ≤1.5x upper limit of normal (ULN). Patients with known Gilbert's syndrome may have a total bilirubin up to ≤3 x ULN.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Nora's kidney blood tests show, and when would the trial want them done?",
+        "means": "The trial asks for kidneys that work well enough for the child's age. A kidney number (estimated glomerular filtration rate) must be 60 mL/min/1.73 m2 or higher, unless the disease causes a lower number.",
+        "story": "The story doesn't mention a kidney test for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no kidney function or GFR.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        9
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 11,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 7.37,
+      "role": "rule",
+      "shown": true,
+      "text": "Adequate renal function per age51 unless related to the disease. Estimated glomerular filtration rate ≥ 60 mL/min/1.73 m2 based on local institutional practice for age-appropriate determination (eg, Schwartz formula for pediatric patients or Cockcroft Gault formula for adults).",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Nora's ALT and AST liver blood tests show?",
+        "means": "Two liver blood tests (ALT and AST) must be no more than 3 times the upper limit of normal. If leukemia is suspected in the liver, up to 5 times.",
+        "story": "The story doesn't mention any liver blood tests for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no ALT or AST values.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        9
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 12,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 5.33,
+      "role": "rule",
+      "shown": true,
+      "text": "Alanine aminotransferase (ALT) and/or aspartate aminotransferase (AST) ≤3 x ULN; ≤5 x ULN in case of suspected leukemic liver involvement",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "For females old enough to become pregnant, the trial asks for a negative pregnancy test and effective birth control during the study and for months afterward. The full rule lists more.",
+        "story": "Nora is four. The rule is for people old enough to become pregnant now, so it doesn't seem to apply to her."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "Nora is four, too young for childbearing potential, so pregnancy testing and contraception do not apply.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "lead_in",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 13,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.5,
+      "role": "requirement",
+      "shown": true,
+      "text": "Females of childbearing potential must have a negative serum or urine beta human chorionic gonadotropin (β-HCG) pregnancy test result within 14 days prior to the first dose of study drugs and must agree to use one of the following effective contraception methods during the study and 30 days after the last treatment and 8 months after the last dose of inotuzumab and 12 months after the last dose of rituximab. Effective methods of birth control include:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        13
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 14,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Birth control pills, shots, implants (placed under the skin by a health care provider) or patches (placed on the skin)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        13
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 15,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Intrauterine devices (IUDs)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        13
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 16,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Condom or occlusive cap (diaphragm or cervical/vault caps) used with Spermicide",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        13
+      ],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 17,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Abstinence",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This rule is for males old enough to father a child. They tell the doctor right away about a partner's pregnancy, avoid sperm donation for reproduction, and use a condom during the trial and for set times after.",
+        "story": "Nora is four years old, and the story calls her \"she.\" This rule is for someone else."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "This line is for male patients. Nora is a four-year-old girl, so it does not apply to her.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 18,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.29,
+      "role": "rule",
+      "shown": true,
+      "text": "Males need to inform the doctor right away if the partner becomes pregnant or suspects pregnancy. While in this study and for 30 days after the last treatment the patient should not donate sperm for the purposes of reproduction. He will need to use a condom while in this study and for 30 days after the last treatment and 5 months after the last dose of inotuzumab.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask for a heart test for Nora?",
+        "means": "This trial is for children with heart disease, such as a heart pumping measure (ejection fraction) under 50%. The full rule lists more.",
+        "story": "The story doesn't mention a heart problem or a heart test for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says nothing about her heart function or prior anthracycline dose.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 19,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 4.8,
+      "role": "rule",
+      "shown": false,
+      "text": "Patients with cardiac disease, include but not limited to: (Left ventricular ejection fraction (EF) < 50% (as determined by the Biplane Simpson method) (but not per exclusion criteria 3.2.3.1), or who have received >450mg/m2 of doxorubicin and cannot receive anthracyclines.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Nora had any other cancer?",
+        "means": "The trial can't include children who have now, or have had, another primary tumor or a secondary tumor, or a chronic myeloid leukemia (CML) blast crisis. The full rule lists more.",
+        "story": "Nora was found to have ALL leukemia three weeks ago. The story doesn't say whether she has had any other cancer."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "Asks about a second cancer or CML blast crisis. The story only describes her own B-cell ALL and says nothing about any other tumor.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "lead_in",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 21,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 7.45,
+      "role": "requirement",
+      "shown": true,
+      "text": "Past or current history of a secondary or other primary tumor or a chronic myeloid leukemia (CML) blast crisis with exception of:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        21
+      ],
+      "list": "exclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 22,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Curatively treated non-melanomatous skin cancer",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "rule",
+      "label_shown": false,
+      "lead_ins": [
+        21
+      ],
+      "list": "exclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 23,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "note",
+      "shown": false,
+      "text": "Other primary solid tumor treated with curative intent and no known active disease present and no treatment administered during the last 2 years",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Nora have any brain or nerve problem that this trial counts as uncontrolled?",
+        "means": "The trial can't include children who currently have uncontrolled problems of the brain or nerves, such as epilepsy, stroke, or psychosis. Headaches, vomiting, and nerve palsy are allowed. The full rule lists more.",
+        "story": "Nora had a spinal tap to check her spinal fluid. The story doesn't mention any seizures, stroke, or other brain or nerve problem."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention seizures, stroke, or other CNS disease. A spinal fluid check was done but no result is given.",
+        "sentences": [
+          7
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 24,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 6.83,
+      "role": "rule",
+      "shown": true,
+      "text": "Presence of clinically significant uncontrolled CNS pathology such as epilepsy, childhood seizure, paresis, aphasia, stroke, severe brain injuries, organic brain syndrome, or psychosis. Presence of the following are allowed: headaches, vomiting, nerve palsy",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Nora had any heart tests, and would the trial team review them for this rule?",
+        "means": "The trial can't include children with a history of heart disease, such as heart failure (NYHA class III or IV) or a heart rhythm problem that needs medicine. The full rule lists more.",
+        "story": "The story doesn't mention Nora's heart or any heart tests."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story says nothing about heart disease or heart rhythm problems.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 25,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 5.96,
+      "role": "rule",
+      "shown": true,
+      "text": "Medical history of cardiovascular disease such as:\n\n  ° Clinically significant cardiac disease including congestive heart failure (NYHA class III or IV) or arrhythmia or conduction abnormality requiring medication",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Nora have any infection now, and is it controlled?",
+        "means": "The trial can't include children who have an uncontrolled infection now, whether from a virus, bacteria or a fungus. Infections kept under control with medicine are acceptable.",
+        "story": "Nora had fevers before her diagnosis. The story doesn't say whether she has an infection now."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She has had fevers, but the story does not say whether there is an infection, or whether it is controlled.",
+        "sentences": [
+          5
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 26,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.8,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients with uncontrolled, active infections (viral, bacterial, or fungal). Infections controlled on concurrent anti-microbial agents are acceptable, and anti-microbial prophylaxis per institutional guidelines are acceptable.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.8, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Nora had blood tests for hepatitis B, hepatitis C or HIV, and what did they show?",
+        "means": "The trial can't include children with a known current hepatitis B or C infection, or a known positive blood test for HIV.",
+        "story": "The story doesn't mention any test for hepatitis B, hepatitis C or HIV for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention hepatitis or HIV status.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 27,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 9.57,
+      "role": "rule",
+      "shown": true,
+      "text": "Known active hepatitis B or C infection or known seropositivity for HIV.",
+      "warnings": [
+        "Flesch-Kincaid grade 9.6, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Nora have any liver disease that this rule would count?",
+        "means": "The trial can't include children who have liver cirrhosis (scarring of the liver) or other serious active liver disease. The rule also names suspected active alcohol abuse.",
+        "story": "The story doesn't mention Nora's liver."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention liver disease. A four-year-old with alcohol abuse is not stated, and liver status is unknown.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 28,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.55,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients with liver cirrhosis or other serious active liver disease or with suspected active alcohol abuse.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Would Nora need a donor for this trial?",
+        "means": "The trial can't include children who have active graft-versus-host disease (GvHD) needing treatment through the body. It also can't include children who had medicine to prevent GvHD within 2 weeks of starting the study treatment.",
+        "story": "Nora is in induction, the first phase of treatment. The story doesn't mention a donor or any GvHD medicine."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She was just diagnosed and is in first induction, so a prior transplant is not stated. The story does not mention a transplant or GvHD, so it is not settled.",
+        "sentences": [
+          0,
+          9
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 29,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 7.71,
+      "role": "rule",
+      "shown": true,
+      "text": "Active acute/chronic Graft-versus-Host Disease (GvHD) requiring systemic treatment; or receiving immunosuppression for GvHD prophylaxis within 2 weeks from the start of study therapy.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How does the trial team decide that Nora has recovered from her induction treatment?",
+        "means": "The trial can't include children who have not recovered from earlier chemotherapy, surgery or radiation before the study drugs start. The full rule lists more.",
+        "story": "Nora is in the first phase of treatment, induction. She is tired, isn't eating much, and is home from preschool. The story doesn't say if the investigator would call her recovered."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "She is in the middle of induction chemotherapy and is tired and eating little. The story does not say whether she has recovered from it.",
+        "sentences": [
+          9,
+          12
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 30,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 7.5,
+      "role": "rule",
+      "shown": true,
+      "text": "If patient has not recovered (as deemed by the investigator) from previous chemotherapy, surgery, radiation before the start of study drugs.\n\n  ° To reduce the circulating blast count or palliation, the following are allowed prior to starting: Single dose intravenous cytarabine, steroids or hydroxyurea. No washout necessary for these agents.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include females who are pregnant or lactating (making breast milk).",
+        "story": "Nora is four years old. This rule is for people who are old enough to be pregnant or to make breast milk."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "She is four, so she cannot be pregnant or lactating.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 31,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 4.47,
+      "role": "rule",
+      "shown": true,
+      "text": "Females who are pregnant or lactating.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "The trial can't include people old enough to become pregnant or father a child who are unwilling to use an approved, effective form of birth control.",
+        "story": "Nora is four. The rule is for people who are old enough now to become pregnant or father a child, so it doesn't seem to apply to her."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to apply to this story",
+        "model_label": "not applicable",
+        "reason": "At age four she is not of childbearing potential.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 32,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 7.82,
+      "role": "rule",
+      "shown": true,
+      "text": "Male or female subjects of childbearing potential, unwilling to use an approved, effective means of contraception in accordance with institution's standards.",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Nora have any other condition or lab result that the trial doctor would count under this rule?",
+        "means": "The trial can't include children who have another severe, uncontrolled medical or mental health condition, or lab result, that the trial doctor thinks adds risk or clouds the results.",
+        "story": "The story doesn't mention any other condition or lab problem for Nora besides her leukemia."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not describe any other severe condition or lab results. The investigator's judgment is unknown.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 33,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 11.69,
+      "role": "rule",
+      "shown": true,
+      "text": "Other severe, uncontrolled acute or chronic medical or psychiatric condition or laboratory abnormality that in the opinion of the investigator may increase the risk associated Protocol 2022-0312 V3 Dated 11/9/2023 Property of Leukemia at MD Anderson 17 with study participation or investigational product administration or may interfere with the interpretation of study results and/or would make the patient inappropriate for enrollment into this study.",
+      "warnings": [
+        "Flesch-Kincaid grade 11.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Nora have Trisomy 21 or a bone marrow failure syndrome?",
+        "means": "The trial can't include children who have Trisomy 21 (Down syndrome) or a bone marrow failure syndrome, where the marrow does not make enough blood cells.",
+        "story": "The story doesn't say whether Nora has Trisomy 21 or a bone marrow failure syndrome."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention Down syndrome or a marrow failure syndrome.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 34,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.87,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients with Trisomy 21, or bone marrow failure syndromes are not eligible.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.9, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Which medicines does this trial count as agents for this allergy rule, and has Nora reacted to any?",
+        "means": "The trial can't include children who have had an allergic reaction to any of the medicines (agents) used in the trial.",
+        "story": "The story doesn't say whether Nora has ever had an allergic reaction to a medicine. It does not name the trial's agents."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention allergies or exposure to the study drugs.",
+        "sentences": [],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 35,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.35,
+      "role": "rule",
+      "shown": true,
+      "text": "Prior history of allergic reaction to any of the agents.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.3, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What visits, tests, and procedures would this trial ask of Nora?",
+        "means": "The trial asks everyone in it to follow all its requirements for clinic visits, exams, tests, and procedures.",
+        "story": "The story doesn't say what the trial's visits and tests would involve for Nora."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say anything about the family's ability or willingness to comply.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 36,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.11,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients who are unable or unwilling to comply with all study requirements for clinical visits, examinations, tests, and procedures.",
+      "warnings": [
+        "Flesch-Kincaid grade 8.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is Nora's current treatment part of another clinical trial?",
+        "means": "The trial may not be able to include children who are now in another ongoing clinical trial. That trial tests investigational products, meaning products still being studied.",
+        "story": "The story doesn't say whether Nora is in another clinical trial."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not say whether she is in another trial.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 37,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 10.58,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients may be excluded if they are currently enrolled in another ongoing clinical trial with investigational products",
+      "warnings": [
+        "Flesch-Kincaid grade 10.6, above 8"
+      ]
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT05645718",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 27,
+    "models": [
+      {
+        "date": "2026-12-27",
+        "explanations": 27,
+        "name": "Claude Opus 5.6"
+      },
+      {
+        "date": "2026-12-27",
+        "explanations": 27,
+        "name": "GPT-6.2 Sol"
+      },
+      {
+        "date": "2026-12-27",
+        "explanations": 8,
+        "name": "Gemini 4 Hydrogen"
+      }
+    ],
+    "person_read": 0
+  },
+  "roles_sha256": "8bd7c3c48797e4a84a4dffbaf75f98f1e12cbe5d3b2a9500fa0972e1d769607d",
+  "run_id": "build-2",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "392f45cb7e1d142a8ca38169313374f0e88c6abcc1c09453443662dca0d72f5a",
+  "story": {
+    "id": "all",
+    "sha256": "10d50f8fc58bfc21226284541e0bc6048bb5b0df0f874fd83b7686683ee9525d",
+    "version": "v1"
+  },
+  "title": "Study of Pedi-cRIB: Mini-Hyper-CVD With Condensed Rituximab, Inotuzumab Ozogamicin and Blinatumomab (cRIB) for Relapsed Therapy for Pediatric With B-Cell Lineage Acute Lymphocytic Leukemia"
+}

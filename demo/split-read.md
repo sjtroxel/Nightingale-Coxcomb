@@ -51,3 +51,10 @@ progressive or refractory" (§21).
 | osteo | NCT07188532 | 17 | 13 | 2 | Right. |
 | osteo | NCT07357519 | 35 | 29 | 2 | Right. The record itself is cut short in places ("immunoglobulin),"; "the first dose o"). |
 | osteo | NCT07477457 | 38 | 26 | 4 | **v2 errors, fixed in v3:** two lines ending in a colon were apart from what they introduce. The record runs most of the organ rules together in one line, so all of them are one rule under "Adequate Hematologic function". |
+
+## The corrected draw, 2026-12-27
+
+Seven trials came in with the corrected draw (Phase 6.5 IMPLEMENTATION doc §13.1): NCT01790152, NCT04276870, NCT04616560, NCT05235165, NCT05480449,
+NCT05645718 and NCT06892678. Claude (Opus 5.6) read every line of the seven split files. No rule is on the wrong list. Three lines are a group's title
+written as a bullet (NCT01790152, positions 3, 12 and 23), and three introductions cover only the first of the lines they introduce, because the
+record does not indent the rest (NCT06892678, positions 9 and 13; NCT05480449, position 10). None of that changes what a rule asks.

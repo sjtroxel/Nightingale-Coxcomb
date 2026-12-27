@@ -16,7 +16,7 @@ studies whose every site is in another country, and studies about a neighboring 
 So four rules in code look at every study the search returned:
 
 1. **Age.** The child in the story is inside the study's age limits.
-2. **Condition.** ClinicalTrials.gov's own index files the study under the story's cancer.
+2. **Condition.** The study names the story's cancer in its own title, conditions or keywords. *(Until 2026-12-27 this rule trusted ClinicalTrials.gov's index instead. See the end of this half.)*
 3. **A site.** At least one place in the United States is recruiting now.
 4. **Readable lists.** The study's text shows which of its two lists each of its rules is on: who can be included, or
    who is left out.
@@ -85,6 +85,18 @@ The score never moved, because it asks only one question: which list? Versions 1
 One caution goes with it. Versions 2 and 3 were written after the closed half had been opened, so only version 1's score
 is a true first look. All three are published.
 
+## The rule that was wrong
+
+On 2026-12-27 the second rule turned out to be a bad one. It had asked ClinicalTrials.gov's index, which files each study under medical headings by software. Nobody had checked what that index leaves out or lets in.
+
+It was wrong in both directions. Many trials that say "B-cell ALL" are filed under a different disease, Burkitt lymphoma, and those were set aside from a story about B-cell ALL. Trials for Ewing sarcoma came up for osteosarcoma, because one heading sits under the other.
+And a few studies that list "Pediatric ALL" mean *all children*, and were filed under leukemia. That is how a study of oxygen sensors ended up beside Nora's story.
+
+**The fix was to the rule, not to the results.** A trial left only if it failed the corrected rule, and the next in the same draw took its place. 25 of the 32 stayed as they were, 7 are new, and the first draw is kept beside the second so that anyone can compare them. Changing a draw because you don't
+like what came out would be cheating. Changing a rule that is measurably wrong is not, as long as you say so.
+
+**The lesson:** when a rule leans on somebody else's labels, count what it hides, not only what it shows.
+
 ## A short check
 
 1. A study passes all four rules. What does that tell a parent, and what does it not?
@@ -146,7 +158,7 @@ To see whether the outside models were really reading, eight explanations were s
 turned round, an allowance reversed. Each caught all eight. Gemini was also handed five false complaints about good
 explanations, and rejected all five.
 
-In the end 58 explanations were taken off, and **804 are shown**. The most common fault was small and easy to miss: "only one
+In the end 58 cards were taken off that first build. *(Since the draw was corrected on 2026-12-27, a second small build covers the 7 new trials, with the same prompts and the same three readers: 20 of its 191 were taken off, and 818 are shown in all.)* The most common fault was small and easy to miss: "only one
 of these has to fit", said of rules that must all be met.
 
 **No person read them, and no doctor.** The plan was for a person to read a share. It turned out that what the models

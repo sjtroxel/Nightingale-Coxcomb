@@ -103,9 +103,10 @@ describe.each(stories)("$name's page", ({ id, name, age, slug, doc, main, told, 
     const url = new URL(outside[live]!);
     expect(url.searchParams.get("cond")).toBe(TELLINGS[id].cancer);
     expect(url.searchParams.get("aggFilters")).toBe("status:rec");
-    // The snapshot's own set-aside reasons name the cancer too.
-    const named = aside.flatMap((study) => study.reasons).find((r) => r.words.includes("don't include"))!;
-    expect(named.words.endsWith(`don't include ${TELLINGS[id].cancer}`)).toBe(true);
+    // The rule's own set-aside reasons name the cancer too.
+    const named = aside.flatMap((study) => study.reasons).filter((r) => r.rule === 2);
+    for (const { words } of named)
+      expect(words).toBe(`it doesn't name ${TELLINGS[id].cancer} in its title, conditions or keywords`);
   });
 
   it("lists the eight drawn trials whole, in the order of their numbers, each linked to its page", () => {
@@ -145,13 +146,16 @@ describe.each(stories)("$name's page", ({ id, name, age, slug, doc, main, told, 
   });
 
   it("lists every trial set aside once, under its first reason, with all its reasons", () => {
+    // A check that set nothing aside first has no group.
+    const rules = [...new Set(aside.map((study) => study.reasons[0]!.rule))].sort();
+    expect(groups).toHaveLength(rules.length);
     const found = groups.flatMap((group, index) => {
       const items = [...group.querySelectorAll("ul > li")];
       expect(group.querySelector(".count")!.textContent).toBe(String(items.length));
       return items.map((li) => ({
         nct: li.querySelector("a")!.getAttribute("href")!.replace("https://clinicaltrials.gov/study/", ""),
         title: li.querySelector("a")!.textContent,
-        rule: index + 1,
+        rule: rules[index],
         words: li.querySelector("p")!.textContent,
       }));
     });

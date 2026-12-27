@@ -1,0 +1,211 @@
+# Which model read which explanations of build-2, and what its read took off the site (Phase 6.5 IMPLEMENTATION doc
+# 13.1; the rules are Phase 5 Part B doc 11.1). Written by Claude. No person read the explanations.
+
+schema_version = 1
+
+[[model_read]]
+reader = "opus"
+date = "2026-12-27"
+evidence = "docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md, section 13.1"
+not_read = []
+
+[[model_read]]
+reader = "sol"
+date = "2026-12-27"
+evidence = "docs/phases/evidence/phase-6.5/build-2-review/sol"
+not_read = []
+
+[tie_break]
+reader = "gemini"
+date = "2026-12-27"
+evidence = "docs/phases/evidence/phase-6.5/build-2-tiebreak/gemini"
+read = [
+    ["NCT01790152", 6],
+    ["NCT01790152", 8],
+    ["NCT01790152", 9],
+    ["NCT01790152", 16],
+    ["NCT01790152", 27],
+    ["NCT04276870", 11],
+    ["NCT04276870", 19],
+    ["NCT04276870", 20],
+    ["NCT04616560", 5],
+    ["NCT04616560", 6],
+    ["NCT04616560", 8],
+    ["NCT04616560", 23],
+    ["NCT04616560", 26],
+    ["NCT04616560", 29],
+    ["NCT04616560", 30],
+    ["NCT04616560", 31],
+    ["NCT04616560", 45],
+    ["NCT04616560", 52],
+    ["NCT04616560", 54],
+    ["NCT04616560", 70],
+    ["NCT04616560", 71],
+    ["NCT04616560", 75],
+    ["NCT04616560", 77],
+    ["NCT04616560", 80],
+    ["NCT04616560", 85],
+    ["NCT04616560", 89],
+    ["NCT04616560", 90],
+    ["NCT05235165", 9],
+    ["NCT05235165", 10],
+    ["NCT05235165", 15],
+    ["NCT05480449", 4],
+    ["NCT05480449", 5],
+    ["NCT05480449", 6],
+    ["NCT05480449", 11],
+    ["NCT05480449", 12],
+    ["NCT05480449", 13],
+    ["NCT05480449", 20],
+    ["NCT05645718", 3],
+    ["NCT05645718", 4],
+    ["NCT05645718", 11],
+    ["NCT05645718", 12],
+    ["NCT05645718", 19],
+    ["NCT05645718", 21],
+    ["NCT05645718", 24],
+    ["NCT05645718", 25],
+    ["NCT06892678", 4],
+    ["NCT06892678", 17],
+    ["NCT06892678", 19],
+]
+
+[[finding]]
+nct_id = "NCT04616560"
+position = 8
+fault = "label"
+found_by = ["opus", "sol"]
+why = "The rule takes only Wilms tumor or another cancer, and Jess has osteosarcoma: it may stand in the way, not \"doesn't seem to apply\"."
+
+[[finding]]
+nct_id = "NCT04616560"
+position = 19
+fault = "label"
+found_by = ["opus"]
+why = "A 21-day wait after chemo is labeled as not said, but the story says Jess is on chemo now."
+
+[[finding]]
+nct_id = "NCT05235165"
+position = 8
+fault = "explanation"
+found_by = ["opus", "sol"]
+why = "It says only one of several options has to fit. Jess is newly diagnosed, and both rules for newly diagnosed children must be met."
+
+[[finding]]
+nct_id = "NCT05235165"
+position = 9
+fault = "explanation"
+found_by = ["opus", "sol"]
+why = "It says only one option has to fit. Jess is newly diagnosed, and both rules for newly diagnosed children must be met."
+
+[[finding]]
+nct_id = "NCT05645718"
+position = 19
+fault = "explanation"
+found_by = ["opus", "sol"]
+why = "It says the trial is for children with heart disease. The line lets such children in; it does not ask for heart disease."
+
+[[finding]]
+nct_id = "NCT01790152"
+position = 4
+fault = "explanation"
+found_by = ["opus", "sol"]
+why = "It says high-risk only for all four earlier trials, and only for those who had the drug. The rule says neither."
+
+[[finding]]
+nct_id = "NCT01790152"
+position = 5
+fault = "explanation"
+found_by = ["opus", "sol"]
+why = "Says only one has to fit, of a rule every child in that group must meet."
+
+[[finding]]
+nct_id = "NCT01790152"
+position = 6
+fault = "explanation"
+found_by = ["opus", "sol"]
+why = "Says only one has to fit, of a rule every child in that group must meet."
+
+[[finding]]
+nct_id = "NCT01790152"
+position = 7
+fault = "explanation"
+found_by = ["opus", "sol"]
+why = "Says only one has to fit, of a rule every child in that group must meet."
+
+[[finding]]
+nct_id = "NCT01790152"
+position = 8
+fault = "explanation"
+found_by = ["opus", "sol"]
+why = "Says only one has to fit, of signed consent, which every child in that group needs."
+
+[[finding]]
+nct_id = "NCT01790152"
+position = 10
+fault = "explanation"
+found_by = ["opus", "sol"]
+why = "Says only one has to fit, of a rule every child in that group must meet."
+
+[[finding]]
+nct_id = "NCT01790152"
+position = 11
+fault = "explanation"
+found_by = ["opus", "sol"]
+why = "Says only one has to fit, of signed consent, which every child in that group needs."
+
+[[finding]]
+nct_id = "NCT04616560"
+position = 89
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "It makes low oxygen a requirement, where the rule gives it as an example of a lung problem."
+
+[[finding]]
+nct_id = "NCT04616560"
+position = 71
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "It calls a strict ban on egg donation or collection a request."
+
+[[finding]]
+nct_id = "NCT06892678"
+position = 17
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "It says the trial can't include children who are breastfeeding. The rule allows a patient who agrees to stop."
+
+[[finding]]
+nct_id = "NCT04616560"
+position = 80
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "It says troponin is checked, not that a level that fits a heart attack keeps a child out."
+
+[[finding]]
+nct_id = "NCT04616560"
+position = 31
+fault = "explanation"
+found_by = ["sol", "gemini"]
+why = "It says every medicine that doesn't target HER2 is allowed, and leaves out cell therapies that do. The rule is narrower on both."
+
+[[finding]]
+nct_id = "NCT05235165"
+position = 15
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "The story doesn't say whether the tumor grew during the first chemo, so the label should say so."
+
+[[finding]]
+nct_id = "NCT04616560"
+position = 70
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "The rule is about male patients, and Jess is a daughter."
+
+[[finding]]
+nct_id = "NCT05480449"
+position = 6
+fault = "label"
+found_by = ["sol", "gemini"]
+why = "The rule needs a poor response to an earlier cell therapy, and Nora is in her first weeks of treatment."

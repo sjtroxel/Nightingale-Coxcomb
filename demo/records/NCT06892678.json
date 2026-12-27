@@ -1,0 +1,666 @@
+{
+  "lines": [
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "",
+        "means": "This trial is for children and adults who are under 40 years old when they are signed up.",
+        "story": "Jess is fifteen, which is under 40."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "Doesn't seem to stand in the way",
+        "model_label": "included",
+        "reason": "The story says Jess is fifteen, which is under 40.",
+        "sentences": [
+          0
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 2,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 3.92,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients < 40 years of age at the time of enrollment",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is this trial only for cancer that has come back?",
+        "means": "This trial is for children whose osteosarcoma or Ewing sarcoma came back, who finished all planned treatment for that, and have no evidence of disease.",
+        "story": "Jess's osteosarcoma was found a couple of months ago. She is still having chemo, and the story doesn't mention it coming back."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "Jess has osteosarcoma, but she is in her first course of treatment and the cancer has not come back after treatment. That conflicts with a relapsed diagnosis.",
+        "sentences": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "timing": false
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 3,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.19,
+      "role": "rule",
+      "shown": true,
+      "text": "Diagnosis of relapsed osteosarcoma or relapsed Ewing sarcoma who have completed all planned therapy for their relapse, as described in the protocol, and have no evidence of disease",
+      "warnings": [
+        "Flesch-Kincaid grade 8.2, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What is Jess's current ECOG score?",
+        "means": "This trial is for children whose daily activity level scores 0, 1, or 2 on the ECOG scale, a way doctors rate how well someone can be up and about.",
+        "story": "Jess is back at school part time and uses her crutches less each week. Chemo days leave her worn out. The story doesn't say her ECOG score."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story describes school part time, crutches and fatigue after chemo, but gives no performance score. It does not settle the ECOG score.",
+        "sentences": [
+          10,
+          11
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 4,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 4.87,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients must have a performance status corresponding to Eastern Cooperative Oncology Group (ECOG) scores of 0, 1, or 2",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Are methotrexate, doxorubicin and cisplatin counted as myelosuppressive chemo under this 14-day rule for Jess?",
+        "means": "Chemotherapy that lowers blood counts (myelosuppressive) must have ended at least 14 days before. This counts from the end of that chemo.",
+        "story": "Jess is now on chemo with methotrexate, doxorubicin and cisplatin. The story doesn't say when her last round ended."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "May stand in the way",
+        "model_label": "not included",
+        "reason": "Jess is currently on chemo (methotrexate, doxorubicin, cisplatin), so she has not completed it and 14 days have not passed. That conflicts with the line.",
+        "sentences": [
+          7,
+          8
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 5,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 9.43,
+      "role": "rule",
+      "shown": true,
+      "text": "Myelosuppressive chemotherapy: At least 14 days must have elapsed since completion of myelosuppressive therapy",
+      "warnings": [
+        "Flesch-Kincaid grade 9.4, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "How long ago was Jess's last monoclonal antibody dose, if she has had one?",
+        "means": "Monoclonal antibodies are medicines made to attack a specific target. At least 21 days must pass after the last antibody infusion. Side effects from it must have eased to Grade < 2.",
+        "story": "The story names methotrexate, doxorubicin and cisplatin for Jess. It doesn't mention an antibody medicine."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any monoclonal antibody therapy. Whether she had one is unknown.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 6,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.57,
+      "role": "rule",
+      "shown": true,
+      "text": "Monoclonal antibodies: At least 21 days must have elapsed from infusion of last dose of antibody, and toxicity related to prior antibody therapy must be recovered to Grade < 2",
+      "warnings": [
+        "Flesch-Kincaid grade 8.6, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Is any of Jess's treatment counted as biologic therapy under this 7-day rule?",
+        "means": "Biologic therapy here means anti-cancer medicines not known to be myelosuppressive (hard on the bone marrow). The trial asks for at least 7 days after the last dose.",
+        "story": "The story names methotrexate, doxorubicin and cisplatin for Jess. It doesn't mention any biologic therapy."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention any biologic therapy, so it is unknown whether she had any.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 7,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 10.06,
+      "role": "rule",
+      "shown": true,
+      "text": "Biologic therapy (defined as anti-cancer agents not known to be myelosuppressive): At least 7 days after the last dose of agent",
+      "warnings": [
+        "Flesch-Kincaid grade 10.1, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Has Jess had any radiation that the trial's waiting times would count?",
+        "means": "The trial asks for a wait after radiation: 14 days after local beam radiation (XRT), 90 days after total body, craniospinal, or over 50% of the pelvis, and 42 days after other substantial bone marrow radiation.",
+        "story": "The story names chemo and surgery for Jess. It doesn't mention radiation therapy."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story does not mention radiation, so whether she had any is unknown.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 8,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 10.67,
+      "role": "rule",
+      "shown": true,
+      "text": "Radiation therapy: At least 14 days must have elapsed after local External Beam Radiation Therapy (XRT), at least 90 days after Total Body Irradiation (TBI), craniospinal XRT or if radiation to greater than 50% of the pelvis, and at least 42 days if other substantial bone marrow radiation",
+      "warnings": [
+        "Flesch-Kincaid grade 10.7, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 9,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Adequate bone marrow function defined as:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Jess's most recent neutrophil count (ANC), and when must it be 750/microliter or more?",
+        "means": "The trial asks for enough neutrophils, white blood cells that protect against germs. The count in the blood must be 750/microliter or more (ANC).",
+        "story": "The story doesn't say what Jess's neutrophil count is. It does say she is on chemo now."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no blood counts.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        9
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 10,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 4.81,
+      "role": "rule",
+      "shown": true,
+      "text": "Peripheral absolute neutrophil count (ANC) greater or equal to 750/microliter",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Jess's most recent platelet count, and has she needed a platelet transfusion?",
+        "means": "Platelets are blood cells that help blood clot. The trial asks for a count of 75,000/microliter or more, without needing a platelet transfusion.",
+        "story": "The story doesn't mention Jess's platelet count or any blood tests."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no platelet count or transfusion information.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 11,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 6.04,
+      "role": "rule",
+      "shown": true,
+      "text": "Platelet count greater or equal to 75,000/microliter (transfusion independent)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What did Jess's most recent creatinine blood test show for the kidneys?",
+        "means": "The trial asks that the kidneys work well enough. It checks this with a blood test (serum creatinine), judged by age and gender. The full rule lists more.",
+        "story": "The story doesn't mention a kidney test for Jess. It does name cisplatin among her chemo drugs."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no kidney function results.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 12,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 4.26,
+      "role": "rule",
+      "shown": true,
+      "text": "Adequate renal function defined by serum creatinine based on age and gender (see protocol)",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "not made",
+        "judgment": "not judged"
+      },
+      "explanation": null,
+      "headings": [],
+      "judgment": null,
+      "kind": "lead_in",
+      "label_shown": false,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": "its role asks for no explanation",
+      "position": 13,
+      "read_by": [],
+      "reading_grade": null,
+      "role": "introduction",
+      "shown": false,
+      "text": "Adequate liver function defined as:",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Jess's most recent total bilirubin result, and is it within the trial's limit?",
+        "means": "The trial asks for a liver blood test (total bilirubin) that is no more than 1.5 times the top of the normal range for the child's age.",
+        "story": "The story doesn't mention a bilirubin test or any liver test for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no bilirubin value.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [
+        13
+      ],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 14,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 8.51,
+      "role": "rule",
+      "shown": true,
+      "text": "Total bilirubin ≤ 1.5 x the upper limit of normal (ULN) for age AND",
+      "warnings": [
+        "Flesch-Kincaid grade 8.5, above 8"
+      ]
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "What was Jess's most recent SGPT (ALT) blood test result?",
+        "means": "This trial is for children whose blood test called SGPT (ALT), a liver check, is no more than 5.0 times the upper normal limit for age. Here that limit is 45 U/L.",
+        "story": "The story doesn't mention a SGPT (ALT) blood test for Jess."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The story gives no ALT value.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "inclusion",
+      "not_shown_because": null,
+      "position": 15,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 4.1,
+      "role": "rule",
+      "shown": true,
+      "text": "SGPT (ALT) ≤ 5.0 x ULN for age. For this study the ULN is 45 U/L",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does this trial ask for a pregnancy test for Jess?",
+        "means": "The trial can't include children who are pregnant or breastfeeding. People old enough now to become pregnant or father a child must agree to use birth control. Those who can become pregnant need a negative pregnancy test.",
+        "story": "Jess is fifteen. The story doesn't mention pregnancy, breastfeeding or birth control."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line excludes pregnant or breastfeeding females and requires a negative pregnancy test. Jess is fifteen, so she is ten or older, and the story says nothing about pregnancy, breastfeeding, contraception or a pregnancy test.",
+        "sentences": [
+          0
+        ],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": "a read found the explanation wrong",
+      "position": 17,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 6.25,
+      "role": "rule",
+      "shown": false,
+      "text": "Pregnant or breastfeeding females. Men and women of childbearing potential and their partners must agree to use adequate contraception while enrolled on this study. Based on the teratogenic potential of the agent, pregnant women will be excluded from this study. Because of potential risks to breastfed infants due to drug metabolites that could be excreted in breast milk, female patients who are lactating must agree to stop breastfeeding or will otherwise be excluded from this study. Females of childbearing potential must have a negative pregnancy test to be eligible for this study",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess have any infection right now that the team would call uncontrolled?",
+        "means": "The trial can't include children who have an uncontrolled infection.",
+        "story": "The story doesn't say whether Jess has any infection now. It tells us she is back on chemo."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line excludes an uncontrolled infection. The story does not mention any infection, so it is unknown.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 18,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol"
+      ],
+      "reading_grade": 5.68,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients must not have an uncontrolled infection",
+      "warnings": []
+    },
+    {
+      "checks": {
+        "explanation": "passed",
+        "judgment": "passed"
+      },
+      "explanation": {
+        "ask": "Does Jess have any other ongoing illness that the trial team would need to look at?",
+        "means": "The trial can't include children who have a significant ongoing illness unrelated to cancer or its treatment. This applies if it is expected to interfere with the trial medicines or make side effects significantly worse.",
+        "story": "The story doesn't mention any illness for Jess other than her cancer and its treatment."
+      },
+      "headings": [],
+      "judgment": {
+        "changed": false,
+        "decided_by": "model",
+        "label": "The story doesn't say. Ask the care team.",
+        "model_label": "not enough information",
+        "reason": "The line excludes a serious ongoing illness unrelated to cancer or its treatment. The story mentions only the osteosarcoma and its treatment effects and does not speak to other illnesses, so it is unknown.",
+        "sentences": [],
+        "timing": true
+      },
+      "kind": "rule",
+      "label_shown": true,
+      "lead_ins": [],
+      "list": "exclusion",
+      "not_shown_because": null,
+      "position": 19,
+      "read_by": [
+        "Claude Opus 5.6",
+        "GPT-6.2 Sol",
+        "Gemini 4 Hydrogen"
+      ],
+      "reading_grade": 9.98,
+      "role": "rule",
+      "shown": true,
+      "text": "Patients with a significant intercurrent illness (any ongoing serious medical problem unrelated to cancer or its treatment) that is not covered by the detailed exclusion criteria and that is expected to interfere with the action of study agents or to significantly increase the severity of the toxicities experienced from study treatment are not eligible",
+      "warnings": [
+        "Flesch-Kincaid grade 10.0, above 8"
+      ]
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "nct_id": "NCT06892678",
+  "prompts": {
+    "explanation": {
+      "sha256": "0bf68e3e372495c14d97c1bff0f4bf05e75e4707212933f375f0d9c738998452",
+      "version": "v5"
+    },
+    "judgment": {
+      "sha256": "46be283ba384ae5fcb1dd06ed53685f3b4488cbc02216e1f42c0c830f774d20c",
+      "version": "v5"
+    }
+  },
+  "reads": {
+    "explanations": 15,
+    "models": [
+      {
+        "date": "2026-12-27",
+        "explanations": 15,
+        "name": "Claude Opus 5.6"
+      },
+      {
+        "date": "2026-12-27",
+        "explanations": 15,
+        "name": "GPT-6.2 Sol"
+      },
+      {
+        "date": "2026-12-27",
+        "explanations": 3,
+        "name": "Gemini 4 Hydrogen"
+      }
+    ],
+    "person_read": 0
+  },
+  "roles_sha256": "8bd7c3c48797e4a84a4dffbaf75f98f1e12cbe5d3b2a9500fa0972e1d769607d",
+  "run_id": "build-2",
+  "schema_version": 1,
+  "snapshot_date": "2026-12-21",
+  "split_sha256": "09dc3685d468be9d2224e2aba82dfb882f577e7bbac4314b5435ec19178805e3",
+  "story": {
+    "id": "osteo",
+    "sha256": "84d558bf2cde5f73d1185fc3138a436d3264077e2c323e323d50497f9e73cfd7",
+    "version": "v1"
+  },
+  "title": "DFMO Maintenance for Patients With Relapsed/Refractory Ewing Sarcoma or Osteosarcoma"
+}

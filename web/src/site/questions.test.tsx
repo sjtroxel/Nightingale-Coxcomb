@@ -91,9 +91,9 @@ const links = (item: Element) =>
   [...item.querySelectorAll(".q-from a")].map((a) => a.getAttribute("href")!.slice(1));
 
 describe("the gathered questions", () => {
-  it("are the 600 of the records, and one for each list with rules that show no explanation", () => {
+  it("are the 599 of the records, and one for each list with rules that show no explanation", () => {
     const own = trials.flatMap((t) => t.lines.filter((l) => l.shown && l.explanation!.ask !== ""));
-    expect(own).toHaveLength(600);
+    expect(own).toHaveLength(599);
   });
 
   it.each(trials)(

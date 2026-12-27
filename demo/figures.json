@@ -4,20 +4,20 @@
       "never word": 1
     },
     "label_matches": {
-      "count": 697,
-      "of": 697,
+      "count": 888,
+      "of": 888,
       "share": 1.0
     },
-    "made": 697,
+    "made": 888,
     "passed_every_check": {
-      "count": 696,
-      "of": 697,
-      "share": 0.998565
+      "count": 887,
+      "of": 888,
+      "share": 0.998874
     },
     "shown": {
-      "count": 647,
-      "of": 697,
-      "share": 0.928264
+      "count": 818,
+      "of": 888,
+      "share": 0.921171
     }
   },
   "judgments": {
@@ -27,59 +27,65 @@
       "quote": 7
     },
     "nothing_in_the_way_with_a_cited_sentence": {
-      "count": 54,
-      "of": 54,
+      "count": 69,
+      "of": 69,
       "share": 1.0
     },
     "passed_every_check": {
-      "count": 687,
-      "of": 703,
-      "share": 0.97724
+      "count": 873,
+      "of": 889,
+      "share": 0.982002
     },
     "quote_matches": {
-      "count": 687,
-      "of": 694,
-      "share": 0.989914
+      "count": 873,
+      "of": 880,
+      "share": 0.992045
     }
   },
   "lines": {
-    "all": 816,
+    "all": 1048,
     "by_role": {
-      "against_list": 7,
-      "introduction": 76,
+      "against_list": 11,
+      "introduction": 90,
       "none": 1,
-      "note": 26,
-      "requirement": 47,
-      "rule": 656,
-      "unclear": 3
+      "note": 53,
+      "requirement": 60,
+      "rule": 829,
+      "unclear": 4
     },
-    "judged_by_the_model": 703,
-    "settled_in_code": 10
+    "judged_by_the_model": 889,
+    "settled_in_code": 15
   },
   "model": "claude-sonnet-5-5",
   "reading_level": {
     "flesch_kincaid_by_explanation": {
-      "at_or_below_8": 469,
-      "count": 647,
+      "at_or_below_8": 589,
+      "count": 818,
       "highest": 15.5,
       "lowest": 1.78,
-      "median": 6.44
+      "median": 6.54
     },
     "smog_by_trial": {
       "at_or_below_8": 3,
-      "count": 25,
+      "count": 32,
       "highest": 10.86,
       "lowest": 7.67,
-      "median": 9.03,
+      "median": 8.98,
       "trials": {
         "NCT00588068": 10.86,
         "NCT01356290": 8.63,
+        "NCT01790152": 9.95,
         "NCT01853631": 7.91,
         "NCT03442465": 9.73,
+        "NCT04276870": 8.42,
+        "NCT04616560": 9.5,
         "NCT04696029": 8.67,
         "NCT04897321": 8.82,
         "NCT04978727": 9.08,
         "NCT05096481": 8.49,
+        "NCT05235165": 8.17,
+        "NCT05480449": 8.21,
+        "NCT05645718": 8.89,
         "NCT05857969": 7.67,
         "NCT06000787": 9.04,
         "NCT06013423": 9.05,
@@ -90,6 +96,7 @@
         "NCT06465199": 8.63,
         "NCT06514898": 9.14,
         "NCT06528496": 8.55,
+        "NCT06892678": 9.51,
         "NCT07085325": 8.94,
         "NCT07357519": 8.67,
         "NCT07390539": 9.18,
@@ -103,30 +110,31 @@
   "reads": {
     "explanations_shown_that_a_person_read": 0,
     "models": {
-      "Claude Opus 5.6": 696,
-      "GPT-6.2 Sol": 696,
-      "Gemini 4 Hydrogen": 160
+      "Claude Opus 5.6": 887,
+      "GPT-6.2 Sol": 887,
+      "Gemini 4 Hydrogen": 208
     },
     "withheld": {
-      "a read found the explanation wrong": 30,
-      "a read found the label wrong": 19
+      "a read found the explanation wrong": 45,
+      "a read found the label wrong": 24
     }
   },
   "run_ids": [
-    "build-1"
+    "build-1",
+    "build-2"
   ],
   "schema_version": 1,
   "stories": {
     "all": {
-      "explanations_shown": 82,
+      "explanations_shown": 147,
       "labels_shown": {
-        "Doesn't seem to apply to this story": 16,
-        "Doesn't seem to stand in the way": 4,
-        "May stand in the way": 3,
-        "The story doesn't say. Ask the care team.": 63
+        "Doesn't seem to apply to this story": 25,
+        "Doesn't seem to stand in the way": 7,
+        "May stand in the way": 5,
+        "The story doesn't say. Ask the care team.": 115
       },
-      "lines": 97,
-      "trials": 5
+      "lines": 175,
+      "trials": 8
     },
     "medullo": {
       "explanations_shown": 322,
@@ -151,15 +159,15 @@
       "trials": 8
     },
     "osteo": {
-      "explanations_shown": 73,
+      "explanations_shown": 179,
       "labels_shown": {
-        "Doesn't seem to apply to this story": 2,
-        "Doesn't seem to stand in the way": 7,
-        "May stand in the way": 11,
-        "The story doesn't say. Ask the care team.": 62
+        "Doesn't seem to apply to this story": 23,
+        "Doesn't seem to stand in the way": 18,
+        "May stand in the way": 23,
+        "The story doesn't say. Ask the care team.": 138
       },
-      "lines": 87,
-      "trials": 4
+      "lines": 241,
+      "trials": 8
     }
   }
 }
