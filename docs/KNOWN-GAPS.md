@@ -2,7 +2,7 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-27, afternoon (PHASE 6 PART A BUILT, ALL SEVEN STEPS; NEXT, PHASE 6.5'S IMPLEMENTATION DOC)
+## START HERE — where things stand, 2026-12-27, afternoon (PHASE 6 PART A BUILT, ALL SEVEN STEPS; PHASE 6.5'S IMPLEMENTATION DOC DRAFTED, WAITS ON HIM)
 
 > **Part A's seven steps are DONE (12/27, four days early; Part A doc §14.7 and §14.8).** Step 6: every trial page gathers its questions, a reader can choose some and print them with room to write, and every page has a picture for a shared link; all its wording is
 > approved (his). Step 7: every page type is clean in Chromium, Firefox and Safari's engine at 12 screen sizes, and he has used it on his phone. Step 7 rides in the commit "phase 6: every screen, three browsers, his phone": read its CI first, because **CI now also
@@ -10,7 +10,13 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >
 > **Left for Phase 6's close, from Part A:** a pass with a real screen reader, a look on a real iPhone, the cold read (which must say whether a trial page is too long on a phone: he found one "quite long"), and, at the first deploy, that `/help` goes to `/help/`.
 >
-> **Next: Phase 6.5's IMPLEMENTATION doc** (the trial finder), from its approved scope doc, for his approval before any code. `web/src/site/questions.ts` and `parts/Questions.tsx` take any trial, as it needs.
+> **BEING FIXED FIRST (his, 12/27 ~4:15 PM, "asap"): 7 of the 32 story trials were the wrong trials.** Phase 5 trusted ClinicalTrials.gov's own index to say what a trial is about, and the index is wrong too often: three of Nora's eight and four of Jess's were let in by it. The rule now reads each trial's own
+> words, the draw is corrected, 25 trials stay as they were, and 7 are new. **All of it, with what is done and what is next: `docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.1.** The benchmark never used that index and is not touched.
+> The first commit is "phase 6.5: the story draw corrected, seven trials to build". **It is not pushed alone:** until `build-2` and its reads are in, the site cannot build. The second commit is the build and the pages; push both together.
+>
+> **Phase 6.5's IMPLEMENTATION doc is drafted.** D6 is approved; **D1 to D5 (§16) wait on him,** and no code for the finder comes before them.
+>
+> ~~**Next: Phase 6.5's IMPLEMENTATION doc**~~ (the trial finder), from its approved scope doc, for his approval before any code. `web/src/site/questions.ts` and `parts/Questions.tsx` take any trial, as it needs.
 >
 > The block below is this morning's, and still governs everything it says about Phases 6.5 and 6.6, the money and the dates.
 

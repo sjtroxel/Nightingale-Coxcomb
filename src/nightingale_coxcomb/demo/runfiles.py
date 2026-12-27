@@ -88,13 +88,19 @@ def run_folder(demo_dir: Path, run_id: str) -> Path:
     return demo_dir / "runs" / run_id
 
 
+def to_build(inputs: Inputs) -> tuple[str, ...]:
+    """The shown trials, less those an earlier draw's build explained."""
+    shown = {n for n, t in inputs.trials.items() if t.use == roles.SHOWN}
+    return tuple(sorted(shown - inputs.carried))
+
+
 def check_trials(kind: str, trials: Sequence[str], inputs: Inputs) -> tuple[str, ...]:
     """The kind's trials, in order. A development run takes development trials only; no flag changes that."""
     listed = tuple(sorted(trials))
     if len(set(listed)) != len(listed):
         raise RunError("a trial is named twice")
     development = sorted(n for n, t in inputs.trials.items() if t.use == roles.DEVELOPMENT)
-    shown = tuple(sorted(n for n, t in inputs.trials.items() if t.use == roles.SHOWN))
+    shown = to_build(inputs)
     if kind == DEVELOPMENT:
         other = sorted(set(listed) - set(development))
         if other or not listed:
@@ -107,7 +113,9 @@ def check_trials(kind: str, trials: Sequence[str], inputs: Inputs) -> tuple[str,
             raise RunError(f"a rehearsal takes exactly {', '.join(REHEARSAL_TRIALS)}")
     elif kind == BUILD:
         if listed != shown:
-            raise RunError(f"a build takes exactly the {len(shown)} shown trials")
+            raise RunError(
+                f"a build takes exactly the {len(shown)} shown trials that no earlier build explained"
+            )
     else:
         raise RunError(f"no run kind {kind!r}")
     return listed
@@ -116,8 +124,9 @@ def check_trials(kind: str, trials: Sequence[str], inputs: Inputs) -> tuple[str,
 def default_trials(kind: str, inputs: Inputs) -> tuple[str, ...]:
     if kind == REHEARSAL:
         return REHEARSAL_TRIALS
-    use = roles.DEVELOPMENT if kind == DEVELOPMENT else roles.SHOWN
-    return tuple(sorted(n for n, t in inputs.trials.items() if t.use == use))
+    if kind == BUILD:
+        return to_build(inputs)
+    return tuple(sorted(n for n, t in inputs.trials.items() if t.use == roles.DEVELOPMENT))
 
 
 def run_record(

@@ -1,19 +1,43 @@
 {
   "counts": {
-    "passed": 50,
+    "passed": 40,
     "sampled": 8
   },
+  "development": [
+    "NCT02508038",
+    "NCT05400603"
+  ],
+  "first_draw": {
+    "added": [
+      "NCT01790152",
+      "NCT04616560",
+      "NCT05235165",
+      "NCT06892678"
+    ],
+    "kept": [
+      "NCT03442465",
+      "NCT06235125",
+      "NCT07357519",
+      "NCT07477457"
+    ],
+    "left_out": [
+      "NCT06395103",
+      "NCT06796543",
+      "NCT07172958",
+      "NCT07188532"
+    ]
+  },
   "sampled": [
+    "NCT01790152",
     "NCT03442465",
+    "NCT04616560",
+    "NCT05235165",
     "NCT06235125",
-    "NCT06395103",
-    "NCT06796543",
-    "NCT07172958",
-    "NCT07188532",
+    "NCT06892678",
     "NCT07357519",
     "NCT07477457"
   ],
-  "schema_version": 1,
+  "schema_version": 2,
   "seed": 20261221,
   "snapshot_date": "2026-12-21",
   "story_id": "osteo",
@@ -31,7 +55,7 @@
     {
       "draw_value": "2cddfc5c45979eeb6c1320bda602a413b085c758f7a7f6851fd0e343402c0e29",
       "nct_id": "NCT01790152",
-      "sampled": false
+      "sampled": true
     },
     {
       "draw_value": "3da9e2829ee77323103e2d7352bb7e09f16d059c83186096229c97f2f9586933",
@@ -59,24 +83,14 @@
       "sampled": false
     },
     {
-      "draw_value": "623125316eedcc3442d7ce133e18dcbba0266f3307f873f0292efc27df96e6df",
-      "nct_id": "NCT03715933",
-      "sampled": false
-    },
-    {
       "draw_value": "a0e1d2466476d3c6d10f406e3a12c7362165ee145e9d80e8681b416778b391d4",
       "nct_id": "NCT03900793",
       "sampled": false
     },
     {
-      "draw_value": "2f5ade13a0ba4d24d040a027670a99a5c1254e90a56ed09f23922b349341a236",
-      "nct_id": "NCT04308330",
-      "sampled": false
-    },
-    {
       "draw_value": "3576a95e527c74cab1c2026535fa61219f38ec1562f8b303b49d44cc7894cb07",
       "nct_id": "NCT04616560",
-      "sampled": false
+      "sampled": true
     },
     {
       "draw_value": "72ae643ee60048e58aba28079aadb75599a313e51274eafb3fb06c3f05854e79",
@@ -101,7 +115,7 @@
     {
       "draw_value": "34829b93467dfc7033e1e35d211a0f4ab5a8a5505dcef4b8d733052ae3a404e3",
       "nct_id": "NCT05235165",
-      "sampled": false
+      "sampled": true
     },
     {
       "draw_value": "2c863fc27734527b868589f09a19f812c14afbebb9c16e7b359a18b541f33bcd",
@@ -124,13 +138,8 @@
       "sampled": false
     },
     {
-      "draw_value": "d3d5bc3544ece48dd47ab2e4adc5c7d5089cd62e40eddbe0dcc58ba934c60f17",
-      "nct_id": "NCT05734066",
-      "sampled": false
-    },
-    {
-      "draw_value": "3f5331548c8f680d461ec6a2d50636a20c96cac6e8116b0d7b01c76e5f6e9995",
-      "nct_id": "NCT05918640",
+      "draw_value": "a3620f4f5f7a53e844d77d3511e88baddf192a19850e9ef89b52da4435afbd6f",
+      "nct_id": "NCT05726383",
       "sampled": false
     },
     {
@@ -159,11 +168,6 @@
       "sampled": false
     },
     {
-      "draw_value": "1ad4662eabe3dd3da170f0e78223d7bcdbfe58ad04f53a046b1250830d3e744f",
-      "nct_id": "NCT06395103",
-      "sampled": true
-    },
-    {
       "draw_value": "82d089055bdcb4794386aa1046ac1f1572d7c34e577a146e138948c238b5f6a4",
       "nct_id": "NCT06465199",
       "sampled": false
@@ -189,33 +193,13 @@
       "sampled": false
     },
     {
-      "draw_value": "2568521b1049693d612af602c28e467c534d89e808abf34ec83139969220e2b4",
-      "nct_id": "NCT06796543",
+      "draw_value": "0ca6dc9327cce6f8d538067b125b65d16c51c7c29e6337906c1b1cc49d6c5f46",
+      "nct_id": "NCT06892678",
       "sampled": true
-    },
-    {
-      "draw_value": "62c486d5bee34a9ee21a666d86d7e05662a0cba2a09aa47b8a7cbac87e6b3244",
-      "nct_id": "NCT07048249",
-      "sampled": false
     },
     {
       "draw_value": "4379f50bd9b1a9e82693cf62ab722ed6afe988a3120ddeae1e8a2089e04cd863",
       "nct_id": "NCT07144254",
-      "sampled": false
-    },
-    {
-      "draw_value": "160645d34be1296572706377b5dd4b2634e622fc053c5c8162128722d11c3978",
-      "nct_id": "NCT07172958",
-      "sampled": true
-    },
-    {
-      "draw_value": "235aa99c155176aa36ab0b2987629de26b84b3045a6ab2c0ca5b155a3652d863",
-      "nct_id": "NCT07188532",
-      "sampled": true
-    },
-    {
-      "draw_value": "4ad21dae7dc37c7966c7e31c3a53b7e7de50054fbdde65ec31866a661f589483",
-      "nct_id": "NCT07194044",
       "sampled": false
     },
     {
@@ -226,11 +210,6 @@
     {
       "draw_value": "d9b24fbec1c7c70b909c10b1e1df8aab270e22b9050f0b2b74dee98791ea15d6",
       "nct_id": "NCT07227571",
-      "sampled": false
-    },
-    {
-      "draw_value": "a5904e30b5ea3844d2b8f1d2c968b3fbb17c9e2ad89c1c86f2abe663aaab6711",
-      "nct_id": "NCT07297979",
       "sampled": false
     },
     {
@@ -247,11 +226,6 @@
       "draw_value": "02bad708c8b57ded9988d027e75fc9477f4211e8ab3ce5d06617d4c0fd54803e",
       "nct_id": "NCT07477457",
       "sampled": true
-    },
-    {
-      "draw_value": "6b32423e272293e6f7940c65a70c2d18d1b105bbc83c11c4f9e2fd56a64adf07",
-      "nct_id": "NCT07502885",
-      "sampled": false
     },
     {
       "draw_value": "d855294efeec43a6b7536d0f484c5d3dac825ec0aa8661e2aa0b2e830704f3dc",

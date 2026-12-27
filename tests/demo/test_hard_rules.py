@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime
 import json
+from typing import Any
 
 import pytest
 
@@ -48,7 +49,7 @@ def test_each_limit_at_its_boundary(unit: str, plural: str) -> None:
 
 
 def test_a_maximum_in_years_admits_the_whole_year() -> None:
-    teen = Story("x", "q", "t", "d", "r", 18, 11)
+    teen = Story("x", "q", ("t",), ("NCT00000009",), "d", "r", 18, 11)
     assert hard_rules.age_rule(study(maximum="18 Years"), teen, SETTINGS) is None
     assert hard_rules.age_rule(study(maximum="17 Years"), teen, SETTINGS) is not None
 
@@ -89,44 +90,58 @@ def test_the_age_words(minimum: str | None, maximum: str | None, words: str) -> 
     assert hard_rules.age_rule(record, ALL, SETTINGS) == words
 
 
-def test_condition_by_mesh_or_by_ancestor_only() -> None:
-    assert hard_rules.condition_rule(study(meshes=["Neuroblastoma"]), NB, SETTINGS) is None
-    record = study(meshes=["Ganglioneuroblastoma"], ancestors=["Neuroblastoma"])
+@pytest.mark.parametrize(
+    "named",
+    [
+        {"title": "Relapsed neuroblastoma: an invented study"},
+        {"official": "A Study of High-Risk NEUROBLASTOMA"},
+        {"conditions": ["Solid Tumor", "Neuroblastoma (High-Risk)"]},
+        {"keywords": ["neuroblastomas"]},
+    ],
+)
+def test_the_trials_own_words_name_the_cancer(named: dict[str, Any]) -> None:
+    record = study(**{"conditions": ["Solid Tumor"], **named})
     assert hard_rules.condition_rule(record, NB, SETTINGS) is None
 
 
 @pytest.mark.parametrize(
-    "terms",
-    [["Glioma"], ["neuroblastoma"], ["Esthesioneuroblastoma, Olfactory"], ["Neuroblastoma "]],
+    "conditions", [["Glioma"], ["Esthesioneuroblastoma"], ["Neuro", "blastoma"], []]
 )
-def test_a_term_that_is_not_exactly_the_storys_fails(terms: list[str]) -> None:
-    words = hard_rules.condition_rule(study(meshes=terms), NB, SETTINGS)
-    assert (
-        words == "its conditions, as ClinicalTrials.gov indexes them, don't include neuroblastoma"
-    )
-
-
-def test_no_index_at_all() -> None:
-    words = "not indexed by condition"
-    assert hard_rules.condition_rule(study(meshes=[]), NB, SETTINGS) == words
-    record = study()
-    record["derivedSection"]["conditionBrowseModule"] = {"meshes": [], "ancestors": []}
-    assert hard_rules.condition_rule(record, NB, SETTINGS) == words
-    record["derivedSection"]["conditionBrowseModule"] = {}
-    assert hard_rules.condition_rule(record, NB, SETTINGS) == words
-    del record["derivedSection"]
-    assert hard_rules.condition_rule(record, NB, SETTINGS) == words
+def test_a_trial_that_does_not_name_it_is_set_aside(conditions: list[str]) -> None:
+    words = hard_rules.condition_rule(study(conditions=conditions), NB, SETTINGS)
+    assert words == "it doesn't name neuroblastoma in its title, conditions or keywords"
 
 
 @pytest.mark.parametrize(
-    "module",
-    [[], {"meshes": {}}, {"meshes": ["Neuroblastoma"]}, {"ancestors": [{"id": "D1"}]},
-     {"meshes": [{"term": 3}]}],
-)  # fmt: skip
-def test_a_malformed_condition_index_is_refused(module: object) -> None:
-    record = study()
-    record["derivedSection"]["conditionBrowseModule"] = module
-    with pytest.raises(hard_rules.RuleError, match="NCT00000001: `conditionBrowseModule"):
+    ("condition", "passes"),
+    [
+        ("B-Cell ALL", True),
+        ("T Cell ALL", True),
+        ("B-ALL", True),
+        ("ALL, Childhood", True),
+        ("Relapsed Pediatric ALL", True),
+        ("Leukemia, Lymphocytic, Acute", True),
+        ("Pediatric ALL", False),  # trials use it for "all children"
+        ("All", False),
+        ("Acute Leukemia", False),
+        ("Burkitt Lymphoma", False),
+    ],
+)
+def test_the_names_of_the_leukemia(condition: str, passes: bool) -> None:
+    record = study(conditions=[condition])
+    assert (hard_rules.condition_rule(record, SETTINGS.story("all"), SETTINGS) is None) == passes
+
+
+def test_two_conditions_are_never_read_as_one_name() -> None:
+    record = study(conditions=["Acute Leukemia", "Acute Lymphoblastic Lymphoma"])
+    assert hard_rules.condition_rule(record, SETTINGS.story("all"), SETTINGS) is not None
+
+
+@pytest.mark.parametrize("module", [[], {"conditions": "x"}, {"conditions": [3]}, {"keywords": {}}])
+def test_malformed_conditions_are_refused(module: object) -> None:
+    record = study(title="An invented study")
+    record["protocolSection"]["conditionsModule"] = module
+    with pytest.raises(hard_rules.RuleError, match="NCT00000001: `conditionsModule"):
         hard_rules.condition_rule(record, NB, SETTINGS)
 
 
@@ -178,12 +193,12 @@ def test_us_sites_keep_four_fields_and_no_contact_ever_comes_out() -> None:
 
 
 def test_every_failing_rule_is_recorded_in_rule_order() -> None:
-    record = study(minimum="30 Years", meshes=["Glioma"], locations=[("Canada", "RECRUITING")])
+    record = study(minimum="30 Years", conditions=["Glioma"], locations=[("Canada", "RECRUITING")])
     judged = hard_rules.judge(record, NB, SETTINGS)
     assert not judged.passed
     assert judged.reasons == (
         (1, "open to ages 30 years and older"),
-        (2, "its conditions, as ClinicalTrials.gov indexes them, don't include neuroblastoma"),
+        (2, "it doesn't name neuroblastoma in its title, conditions or keywords"),
         (3, "no US site is recruiting"),
     )
     assert hard_rules.judge(study(), NB, SETTINGS).passed
@@ -199,13 +214,12 @@ def test_a_study_without_a_brief_title_is_refused() -> None:
 
 def test_the_reasons_pass_the_word_check() -> None:
     words = [
-        hard_rules.NOT_INDEXED,
         hard_rules.NO_US_SITE,
         "open to ages 12 years to 39 years",
         "open to ages 12 years and older",
         "open to ages up to 6 months",
         *(
-            f"its conditions, as ClinicalTrials.gov indexes them, don't include {s.display_name}"
+            f"it doesn't name {s.display_name} in its title, conditions or keywords"
             for s in SETTINGS.stories
         ),
     ]

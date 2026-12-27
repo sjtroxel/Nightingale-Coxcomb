@@ -40,12 +40,11 @@ from nightingale_coxcomb import fetch, ledger
 from nightingale_coxcomb.demo import (
     DEMO_DIR,
     DemoError,
-    build,
+    builds,
     check,
     ctgov,
     figures,
     known_answer,
-    reads,
     records,
     report,
     requests,
@@ -56,6 +55,7 @@ from nightingale_coxcomb.demo import (
     splitter_score,
     stories,
 )
+from nightingale_coxcomb.demo.inputs import inputs_of
 from nightingale_coxcomb.demo.settings import load_settings
 from nightingale_coxcomb.instrument.sentences import load_splitter
 from nightingale_coxcomb.run import backends, spend
@@ -192,12 +192,13 @@ def _runs(args: argparse.Namespace, runner: run.Runner) -> int:
     elif args.command == "run-collect":
         runner.collect(args.run)
     elif args.command == "records":
-        pinned = build.load(demo_dir)
-        found = runfiles.evaluate(demo_dir, pinned.run_id, runner.inputs(demo_dir, splitter_file))
-        build.check_run(pinned, found.run, found.explanation_pin)
-        known = reads.load(demo_dir, found)
-        built = records.build_records(found, known)
-        counted = figures.files(demo_dir, found, known, built)
+        site = builds.load(demo_dir, splitter_file, runner.inputs)
+        if not site.parts:
+            raise runfiles.RunError(f"no build is complete: {'; '.join(site.waiting)}")
+        built = records.build_all(site.parts, site.shown)
+        counted = figures.files(demo_dir, site.parts, built)
+        for why in site.waiting:
+            print(f"demo records: {why}, so its trials have no record yet", file=sys.stderr)
         figures.write(counted)
         count = records.write_records(demo_dir, built)
         print(f"demo records: wrote {count} trials under {records.folder(demo_dir)}")
@@ -206,7 +207,9 @@ def _runs(args: argparse.Namespace, runner: run.Runner) -> int:
         for path in counted:
             print(f"demo records: wrote {path}")
     else:
-        found = runfiles.evaluate(demo_dir, args.run, runner.inputs(demo_dir, splitter_file))
+        run_record = runfiles.load_run(runfiles.run_folder(demo_dir, args.run))
+        inputs = inputs_of(demo_dir, splitter_file, run_record["roles_sha256"], runner.inputs)
+        found = runfiles.evaluate(demo_dir, args.run, inputs)
         print(f"demo run-report: wrote {report.write_report(demo_dir, found)}")
     return EXIT_OK
 

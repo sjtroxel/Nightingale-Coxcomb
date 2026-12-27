@@ -20,6 +20,7 @@ from pathlib import Path
 from nightingale_coxcomb.demo import (
     DemoError,
     build,
+    builds,
     ctgov,
     figures,
     known_answer,
@@ -255,7 +256,7 @@ def _derived(
             story_id: body
             for story_id, (body, _) in selection.build(settings, snapshot, locked=True).items()
         }
-        samples = sample.build(settings, selections)
+        samples = sample.build(settings, selections, sample.first_drawn(demo_dir, settings))
         lines = _folder(demo_dir, "sample", {f"{key}.json": body for key, body in samples.items()})
         sha256 = splitter_score.sha256_of(splitter_file)
         if split_written:
@@ -303,37 +304,39 @@ def _runs(demo_dir: Path) -> list[Line]:
     return lines
 
 
+def _read_line(part: builds.Part) -> Line:
+    names = [reads.MODELS[key] for key in part.read.models]
+    if part.read.tie_break is not None:
+        names.append(reads.THIRD[part.read.tie_break.reader])
+    state = "finished" if part.read.finished else "not finished"
+    run_id = part.found.run["run_id"]
+    return Line(
+        True, f"reads of {run_id}: {state}; by {', '.join(names) or 'no model yet'}; by no person"
+    )
+
+
 def _records(demo_dir: Path, splitter_file: Path) -> list[Line]:
     if not build.path_of(demo_dir).exists():
         if records.folder(demo_dir).exists():
             return [Line(False, "records: exist and there is no build.toml")]
         return [Line(True, "records and reads: not written yet (no build.toml)")]
     try:
-        pinned = build.load(demo_dir)
-        if not (demo_dir / "runs" / pinned.run_id / "run.json").exists():
-            if records.folder(demo_dir).exists():
-                return [Line(False, "records: exist and build.toml's run does not")]
-            return [Line(True, "records and reads: not written yet (the build has not run)")]
-        found = runfiles.evaluate(demo_dir, pinned.run_id, load_inputs(demo_dir, splitter_file))
-        build.check_run(pinned, found.run, found.explanation_pin)
+        site = builds.load(demo_dir, splitter_file, load_inputs)
         written = records.folder(demo_dir).exists()
-        if not found.complete:
-            if written or (demo_dir / "review" / pinned.run_id).exists():
-                return [Line(False, "records or reads: exist and the build run is not complete")]
-            return [Line(True, "records and reads: not written yet (the build is not complete)")]
-        known = reads.load(demo_dir, found)
-        names = [reads.MODELS[key] for key in known.models]
-        if known.tie_break is not None:
-            names.append(reads.THIRD[known.tie_break.reader])
-        state = "finished" if known.finished else "not finished"
-        read = Line(True, f"reads: {state}; by {', '.join(names) or 'no model yet'}; by no person")
+        waiting = [Line(True, f"builds: {why}") for why in site.waiting]
+        if not site.parts:
+            if written:
+                return [Line(False, f"records: exist and {'; '.join(site.waiting)}")]
+            return [Line(True, f"records and reads: not written yet ({'; '.join(site.waiting)})")]
+        read = [_read_line(part) for part in site.parts]
         if not written:
-            return [read, Line(True, "records: not written yet")]
-        wanted = records.build_records(found, known)
-        counted = figures.files(demo_dir, found, known, wanted)
+            return [*read, *waiting, Line(True, "records: not written yet")]
+        wanted = records.build_all(site.parts, site.shown)
+        counted = figures.files(demo_dir, site.parts, wanted)
     except (DemoError, OSError) as error:
         return [Line(False, f"records: {error}")]
-    lines = [read, *_folder(demo_dir, "records", {f"{n}.json": b for n, b in wanted.items()})]
+    lines = [*read, *waiting]
+    lines += [*_folder(demo_dir, "records", {f"{n}.json": b for n, b in wanted.items()})]
     return lines + [_same(path, path.name, body) for path, body in counted.items()]
 
 

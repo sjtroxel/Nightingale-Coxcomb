@@ -9,18 +9,18 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from statistics import median
 from typing import Any
 
 from nightingale_coxcomb.demo import (
+    builds,
     judgments,
     reading,
     reads,
     records,
     requests,
-    runfiles,
     to_json_bytes,
 )
 
@@ -47,18 +47,26 @@ def _spread(values: Iterable[float]) -> dict[str, Any]:
     }
 
 
+def _one(values: set[str]) -> str:
+    (value,) = values  # every build is by the same model, or the figures cannot name one
+    return value
+
+
 def _kind(failure: str) -> str:
     """A failed check's name: the words before the colon, or the whole of it."""
     return "never word" if failure.startswith("never word") else failure.split(":")[0]
 
 
-def figures(
-    found: runfiles.Evaluation, read: reads.Reads, built: Mapping[str, bytes]
-) -> dict[str, Any]:
-    """``built`` is ``records.build_records``' result, so what is counted as shown is what a page can show."""
-    judged = [r for n in found.run["trials"] for r in found.results[n].values()]
+def figures(parts: Sequence[builds.Part], built: Mapping[str, bytes]) -> dict[str, Any]:
+    """``built`` is ``records.build_all``'s result, so what is counted as shown is what a page can show.
+
+    A trial that a build explained and the corrected draw left out is counted nowhere here: the whole first
+    build's own counts are in the Part B doc §18."""
+    mine_of = [(part.found, n) for part in parts for n in part.found.run["trials"] if n in built]
+    stories = {n: found.inputs.trials[n].story_id for found, n in mine_of}
+    judged = [r for found, n in mine_of for r in found.results[n].values()]
     asked = [r for r in judged if r.decided_by == judgments.BY_MODEL]
-    explained = [x for n in found.run["trials"] for x in found.explained[n].values()]
+    explained = [x for found, n in mine_of for x in found.explained[n].values()]
     passed = [x for x in explained if x.passed]
     failed = Counter(_kind(r.failure) for r in asked if r.failure is not None)
     returned = [r for r in asked if "quote" in r.raw]  # a line with no item back quoted nothing
@@ -67,11 +75,11 @@ def figures(
     every = [line for trial in lines.values() for line in trial]
     shown = [line for line in every if line["shown"]]
     by_story: dict[str, Any] = {}
-    for story_id in sorted({found.inputs.trials[n].story_id for n in lines}):
-        mine = [x for n in lines if found.inputs.trials[n].story_id == story_id for x in lines[n]]
+    for story_id in sorted({stories[n] for n in lines}):
+        mine = [x for n in lines if stories[n] == story_id for x in lines[n]]
         labels = Counter(x["judgment"]["label"] for x in mine if x["label_shown"])
         by_story[story_id] = {
-            "trials": sum(found.inputs.trials[n].story_id == story_id for n in lines),
+            "trials": sum(stories[n] == story_id for n in lines),
             "lines": len(mine),
             "explanations_shown": sum(x["shown"] for x in mine),
             "labels_shown": {label: labels[label] for label in requests.SITE_LABELS},
@@ -86,13 +94,13 @@ def figures(
         for n in sorted(lines)
         if any(x["shown"] for x in lines[n])
     }
-    names = [reads.MODELS[key] for key in read.models]
-    if read.tie_break is not None:
-        names.append(reads.THIRD[read.tie_break.reader])
+    keys = {key for part in parts for key in part.read.models}
+    keys |= {part.read.tie_break.reader for part in parts if part.read.tie_break is not None}
+    names = [name for key, name in reads.NAMES.items() if key in keys]
     return {
         "schema_version": SCHEMA_VERSION,
-        "run_id": found.run["run_id"],
-        "model": found.run["model"],
+        "run_ids": [part.found.run["run_id"] for part in parts],
+        "model": _one({part.found.run["model"] for part in parts}),
         "lines": {
             "all": len(every),
             "by_role": dict(sorted(Counter(x["role"] for x in every).items())),
@@ -163,7 +171,10 @@ def tables(data: Mapping[str, Any]) -> str:
     judged, explained, level = data["judgments"], data["explanations"], data["reading_level"]
     grade, smog = level["flesch_kincaid_by_explanation"], level["smog_by_trial"]
     rows = [
-        ("Rules and lead-ins in the 32 records", f"{data['lines']['all']:,}"),
+        (
+            f"Rules and lead-ins in the {sum(x['trials'] for x in data['stories'].values())} records",
+            f"{data['lines']['all']:,}",
+        ),
         ("Of them, by role", _names(data["lines"]["by_role"])),
         (
             "Judged by the model / settled in code",
@@ -212,6 +223,9 @@ def tables(data: Mapping[str, Any]) -> str:
         "these is an accuracy.** The demo has no answer key. What the models' reads found, and how each was tested, is",
         "in the Part B IMPLEMENTATION doc §18c to §18g.",
         "",
+        f"Counted over the trials the site shows, from {' and '.join(f'`{run}`' for run in data['run_ids'])}. *Changed 2026-12-27:* the draw was",
+        "corrected (Phase 6.5 IMPLEMENTATION doc, D6). The first draw's own counts are in the Part B doc §18.",
+        "",
         "| Figure | Value |",
         "|---|---|",
         *(f"| {name} | {value} |" for name, value in rows),
@@ -235,10 +249,10 @@ def tables(data: Mapping[str, Any]) -> str:
 
 
 def files(
-    demo_dir: Path, found: runfiles.Evaluation, read: reads.Reads, built: Mapping[str, bytes]
+    demo_dir: Path, parts: Sequence[builds.Part], built: Mapping[str, bytes]
 ) -> dict[Path, bytes]:
     """``path -> bytes`` for the two files."""
-    data = figures(found, read, built)
+    data = figures(parts, built)
     return {
         demo_dir / FILE: to_json_bytes(data),
         demo_dir.parent / TABLES: tables(data).encode("utf-8"),

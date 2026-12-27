@@ -1,6 +1,7 @@
-"""``demo/build.toml``: the run the site uses, and everything it read (Part B doc §10.1).
+"""``demo/build.toml`` and ``demo/build-2.toml``: the runs the site uses, and everything each read (Part B doc
+§10.1; the second, Phase 6.5 IMPLEMENTATION doc D6, for the trials the corrected draw brought in).
 
-Written by hand at step 5 and committed before the build. Every key is required and no other is accepted. A
+Written by hand and committed before the build. Every key is required and no other is accepted. A
 build's ``run.json`` must agree with it, and so must the files as they are now.
 
 Standard library only.
@@ -39,6 +40,12 @@ class Build:
 
 def path_of(demo_dir: Path) -> Path:
     return demo_dir / "build.toml"
+
+
+def paths(demo_dir: Path) -> list[Path]:
+    """Every build's file, the first build's first. A second needs a first."""
+    first = path_of(demo_dir)
+    return [first, *sorted(demo_dir.glob("build-[2-9].toml"))] if first.exists() else []
 
 
 def _keys(table: Any, wanted: tuple[str, ...], where: str) -> dict[str, Any]:
@@ -117,12 +124,34 @@ def parse(text: str) -> Build:
     )
 
 
-def load(demo_dir: Path) -> Build:
+def _read(path: Path) -> Build:
     try:
-        text = path_of(demo_dir).read_text(encoding="utf-8")
+        text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as error:
-        raise BuildError(f"cannot read build.toml ({type(error).__name__})") from error
+        raise BuildError(f"cannot read {path.name} ({type(error).__name__})") from error
     return parse(text)
+
+
+def load(demo_dir: Path) -> Build:
+    """The first build's file."""
+    return _read(path_of(demo_dir))
+
+
+def load_all(demo_dir: Path) -> list[Build]:
+    found = [_read(path) for path in paths(demo_dir)] or [load(demo_dir)]
+    if len({pinned.run_id for pinned in found}) != len(found):
+        raise BuildError("two build files name one run")
+    return found
+
+
+def of_run(demo_dir: Path, run_id: str) -> Build:
+    """The build file that names this run."""
+    found = load_all(demo_dir)
+    for pinned in found:
+        if pinned.run_id == run_id:
+            return pinned
+    named = " or ".join(repr(pinned.run_id) for pinned in found)
+    raise BuildError(f"build.toml names run {named}, not {run_id!r}")
 
 
 def check_run(

@@ -1,5 +1,5 @@
 /** How the trials for one story were chosen (`demo/selection/`) and which were drawn (`demo/sample/`). */
-import { bool, field, int, list, object, schema, str } from "./shape";
+import { DataError, bool, field, int, list, object, schema, str } from "./shape";
 import type { At } from "./shape";
 
 export interface Site {
@@ -115,10 +115,32 @@ export function readSample(value: unknown, file: string): Sample {
   const at: At = { file };
   const o = object(
     value,
-    ["counts", "sampled", "schema_version", "seed", "snapshot_date", "story_id", "studies"],
+    [
+      "counts",
+      "development",
+      "first_draw",
+      "sampled",
+      "schema_version",
+      "seed",
+      "snapshot_date",
+      "story_id",
+      "studies",
+    ],
     at,
   );
-  schema(o.schema_version, 1, at);
+  schema(o.schema_version, 2, at);
+  // The corrected draw (Phase 6.5 IMPLEMENTATION doc, D6): what it kept and added is what is drawn, and a trial the
+  // prompts were developed on, or one the first draw had and the rule sets aside, is on no page.
+  const drawn = list(o.sampled, str, field(at, "sampled"));
+  const first = object(o.first_draw, ["added", "kept", "left_out"], field(at, "first_draw"));
+  const [added, kept, leftOut] = (["added", "kept", "left_out"] as const).map((key) =>
+    list(first[key], str, field(at, `first_draw.${key}`)),
+  ) as [string[], string[], string[]];
+  if ([...added, ...kept].sort().join() !== [...drawn].sort().join())
+    throw new DataError(field(at, "first_draw"), "what was kept and added is not what was drawn");
+  const never = [...list(o.development, str, field(at, "development")), ...leftOut];
+  if (never.some((nct) => drawn.includes(nct)))
+    throw new DataError(field(at, "sampled"), "holds a trial that must not be shown");
   int(o.seed, field(at, "seed"));
   const counts = object(o.counts, ["passed", "sampled"], field(at, "counts"));
   list(
@@ -137,6 +159,6 @@ export function readSample(value: unknown, file: string): Sample {
     storyId: str(o.story_id, field(at, "story_id")),
     snapshotDate: str(o.snapshot_date, field(at, "snapshot_date")),
     passed: int(counts.passed, field(at, "counts.passed")),
-    sampled: list(o.sampled, str, field(at, "sampled")),
+    sampled: drawn,
   };
 }

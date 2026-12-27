@@ -69,19 +69,23 @@ def test_age(
     assert hard_rules.age_rule(record, SETTINGS.story(story_id), SETTINGS) == words
 
 
-def test_condition_reached_only_by_ancestor(studies: Studies) -> None:
-    record, story = studies["all"]["NCT07159620"], SETTINGS.story("all")
-    module = record["derivedSection"]["conditionBrowseModule"]
-    assert story.index_term not in [item["term"] for item in module["meshes"]]
-    assert story.index_term in [item["term"] for item in module["ancestors"]]
-    assert hard_rules.condition_rule(record, story, SETTINGS) is None
-
-
-def test_no_condition_index(studies: Studies) -> None:
-    record = studies["all"]["NCT04276870"]
-    assert "conditionBrowseModule" not in record["derivedSection"]
-    words = hard_rules.condition_rule(record, SETTINGS.story("all"), SETTINGS)
-    assert words == "not indexed by condition"
+@pytest.mark.parametrize(
+    ("story_id", "nct_id", "names_it"),
+    [
+        ("all", "NCT04546399", True),  # B-cell ALL, which NLM files under Burkitt lymphoma
+        ("all", "NCT04276870", True),  # no index at all
+        ("all", "NCT07159620", False),  # a T-cell leukemia of adults, filed under a parent term
+        ("all", "NCT06529575", False),  # "Pediatric ALL": a skin color and oxygen sensor study
+        ("all", "NCT02990572", False),  # "All": an Amish and Mennonite registry
+        ("osteo", "NCT07188532", False),  # Ewing sarcoma, which NLM files under osteosarcoma
+        ("osteo", "NCT06892678", True),
+    ],
+)
+def test_the_trials_own_words_not_the_index(
+    studies: Studies, story_id: str, nct_id: str, names_it: bool
+) -> None:
+    words = hard_rules.condition_rule(studies[story_id][nct_id], SETTINGS.story(story_id), SETTINGS)
+    assert (words is None) == names_it
 
 
 @pytest.mark.parametrize(

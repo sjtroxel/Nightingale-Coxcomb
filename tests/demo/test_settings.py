@@ -16,14 +16,13 @@ def test_the_committed_settings_are_the_docs_values() -> None:
     assert (settings.sample_seed, settings.splitter_seed) == (20261221, 20261222)
     assert settings.age_reference_date == datetime.date(2026, 12, 21)
     assert [
-        (s.id, s.query_cond, s.index_term, s.display_name, s.age_years, s.age_months, s.region)
+        (s.id, s.query_cond, s.display_name, s.age_years, s.age_months, s.region)
         for s in settings.stories
     ] == [
-        ("all", "acute lymphoblastic leukemia", "Precursor Cell Lymphoblastic Leukemia-Lymphoma",
-         "acute lymphoblastic leukemia", 4, 5, "the Midwest"),
-        ("medullo", "medulloblastoma", "Medulloblastoma", "medulloblastoma", 9, 2, "the South"),
-        ("nb", "neuroblastoma", "Neuroblastoma", "neuroblastoma", 6, 10, "the West"),
-        ("osteo", "osteosarcoma", "Osteosarcoma", "osteosarcoma", 15, 7, "the Northeast"),
+        ("all", "acute lymphoblastic leukemia", "acute lymphoblastic leukemia", 4, 5, "the Midwest"),
+        ("medullo", "medulloblastoma", "medulloblastoma", 9, 2, "the South"),
+        ("nb", "neuroblastoma", "neuroblastoma", 6, 10, "the West"),
+        ("osteo", "osteosarcoma", "osteosarcoma", 15, 7, "the Northeast"),
     ]  # fmt: skip
 
 
@@ -63,6 +62,18 @@ def test_stories_come_back_in_id_order_whatever_the_file_order() -> None:
         ('id = "nb"', 'id = "NB"', "`id` must be lowercase letters"),
         ('id = "nb"', 'id = "../x"', "`id` must be lowercase letters"),
         ('id = "nb"', 'id = "all"', "`all` appears twice"),
+        (
+            'names = ["neuroblastoma"',
+            'names = ["Neuroblastoma"',
+            "`names` holds something that is not",
+        ),
+        (
+            'names = ["neuroblastoma", "neuroblastomas"]',
+            'names = ["neuroblastoma", "neuroblastoma"]',
+            "`names` holds something twice",
+        ),
+        ('names = ["neuroblastoma", "neuroblastomas"]', "names = []", "`names` must be a list"),
+        ('"NCT01109394"', '"NCT1"', "`development` holds something that is not of the form"),
         ("age_months = 10", "age_months = 12", "`age_months` must be 0 to 11"),
         ("age_months = 10", "age_months = -1", "`age_months` must be 0 to 11"),
         ("age_years = 6", "age_years = -1", "`age_years` must not be negative"),

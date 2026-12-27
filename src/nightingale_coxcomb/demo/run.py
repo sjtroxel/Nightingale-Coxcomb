@@ -61,6 +61,9 @@ MUST_BE_COMMITTED = (
     "demo/prompts",
     "demo/roles.json",
     "demo/build.toml",
+    "demo/build-2.toml",
+    "demo/first-draw",
+    "demo/sample",
     "demo/stories",
     "demo/split",
 )
@@ -174,12 +177,10 @@ class Runner:
             kind = given.get("kind")
             if kind not in runfiles.KINDS:
                 raise RunError("a new run needs --kind development, rehearsal or build")
-            pinned_by_build = build.load(self.demo_dir) if kind == runfiles.BUILD else None
+            pinned_by_build = (
+                build.of_run(self.demo_dir, run_id) if kind == runfiles.BUILD else None
+            )
             if pinned_by_build is not None:
-                if pinned_by_build.run_id != run_id:
-                    raise RunError(
-                        f"build.toml names run {pinned_by_build.run_id!r}, not {run_id!r}"
-                    )
                 defaults = {
                     "effort": pinned_by_build.effort,
                     "judgment_max_tokens": pinned_by_build.max_tokens[requests.JUDGMENT],
@@ -247,7 +248,9 @@ class Runner:
         inputs = self.inputs(self.demo_dir, self.splitter_file)
         record, new_run = self._settings(run_id, given, inputs, folder)
         kind = runfiles.KINDS[record["kind"]]
-        pinned_by_build = build.load(self.demo_dir) if kind.name == runfiles.BUILD else None
+        pinned_by_build = (
+            build.of_run(self.demo_dir, run_id) if kind.name == runfiles.BUILD else None
+        )
         pin = None if new_run else runfiles.load_explanation_pin(folder)
         if pinned_by_build is not None:
             build.check_run(pinned_by_build, record, pin)
@@ -376,10 +379,14 @@ class Runner:
         pending: Sequence[requests.Call],
         explained_at_most: int,
     ) -> tuple[Decimal, list[str]]:
-        """The build's projected cost, from the collected rehearsal's replies. No rehearsal, no build."""
+        """The build's projected cost, from the collected rehearsal's replies. No rehearsal, no build.
+
+        A second build may name the first in the rehearsal's place: the same prompts and model, and the cost
+        of a real build, caching included."""
         folder = runfiles.run_folder(self.demo_dir, pinned.rehearsal_run_id)
         rehearsal = runfiles.load_run(folder)
-        if rehearsal["kind"] != runfiles.REHEARSAL:
+        earlier = {other.run_id for other in build.load_all(self.demo_dir)} - {pinned.run_id}
+        if rehearsal["kind"] != runfiles.REHEARSAL and pinned.rehearsal_run_id not in earlier:
             raise RunError(f"{pinned.rehearsal_run_id} is not a rehearsal")
         notes: list[str] = []
         states = {name: runfiles.stage_state(folder, name) for name in requests.STAGES}

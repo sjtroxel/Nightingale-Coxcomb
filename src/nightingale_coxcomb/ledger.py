@@ -51,14 +51,15 @@ REPLAN_POINT = Decimal("15.00")
 # docs/planning/03 §4, the cap column. Lines 3 and 4 (the teacher's answers and the fine-tune, both GPU time)
 # share one pooled cap (05; Phase 0 IMPLEMENTATION doc §7). Lines 1 to 6 are finished: they were closed on
 # 2026-12-27 at what they had spent, so the runner refuses any new charge to them, and that made the room for
-# 8 to 10. tests/test_ledger.py reads 03's table and fails if these drift from it.
+# 8 to 10. Line 6 was reopened that evening by $1.50 (his), for the corrected draw's second build.
+# tests/test_ledger.py reads 03's table and fails if these drift from it.
 CAPS: dict[str, Decimal] = {
     "0": Decimal("0.97"),
     "1": Decimal("0.21"),
     "2": Decimal("3.00"),
     "3+4": Decimal("3.56"),
     "5": Decimal("0.42"),
-    "6": Decimal("6.01"),
+    "6": Decimal("7.51"),
     "7": Decimal("1.25"),
     "8": Decimal("6.00"),
     "9": Decimal("2.00"),

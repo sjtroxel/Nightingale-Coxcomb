@@ -1,11 +1,11 @@
 {
   "counts": {
     "fetched": 469,
-    "passed": 63,
-    "set_aside": 406,
+    "passed": 68,
+    "set_aside": 401,
     "set_aside_by_rule": {
       "1": 259,
-      "2": 121,
+      "2": 52,
       "3": 272,
       "4": 17
     }
@@ -42,6 +42,10 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -1003,10 +1007,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -1021,8 +1021,13 @@
     {
       "brief_title": "Effects of Dexrazoxane Hydrochloride on Biomarkers Associated With Cardiomyopathy and Heart Failure After Cancer Treatment",
       "nct_id": "NCT01790152",
-      "passed": true,
-      "reasons": [],
+      "passed": false,
+      "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        }
+      ],
       "us_sites": [
         {
           "city": "Birmingham",
@@ -1490,7 +1495,7 @@
         },
         {
           "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -1547,10 +1552,6 @@
       "nct_id": "NCT02650414",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 4,
           "words": "its rules aren't separated into the trial's own inclusion and exclusion lists, so this site can't read it rule by rule"
@@ -1622,8 +1623,13 @@
     {
       "brief_title": "Amish/Mennonite Research Contact Registry",
       "nct_id": "NCT02990572",
-      "passed": true,
-      "reasons": [],
+      "passed": false,
+      "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        }
+      ],
       "us_sites": [
         {
           "city": "Pittsburgh",
@@ -1691,8 +1697,13 @@
     {
       "brief_title": "Auto Stem Cell Transplant for Lymphoma Patients",
       "nct_id": "NCT03125642",
-      "passed": true,
-      "reasons": [],
+      "passed": false,
+      "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        }
+      ],
       "us_sites": [
         {
           "city": "Minneapolis",
@@ -1748,10 +1759,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years to 39 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -4523,8 +4530,13 @@
     {
       "brief_title": "Pharmacokinetics of Drugs Administered to Children",
       "nct_id": "NCT03481881",
-      "passed": true,
-      "reasons": [],
+      "passed": false,
+      "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        }
+      ],
       "us_sites": [
         {
           "city": "Durham",
@@ -4667,10 +4679,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -4775,10 +4783,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -6607,10 +6611,6 @@
           "words": "open to ages 18 years to 75 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -6625,6 +6625,10 @@
         {
           "rule": 1,
           "words": "open to ages 1 day to 45 days"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -7965,6 +7969,10 @@
       "passed": false,
       "reasons": [
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -8267,13 +8275,8 @@
     {
       "brief_title": "Orphan Indications for CD19 Redirected Autologous T Cells",
       "nct_id": "NCT04276870",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "not indexed by condition"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Philadelphia",
@@ -8355,10 +8358,6 @@
         {
           "rule": 1,
           "words": "open to ages 12 years to 95 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -8440,10 +8439,6 @@
           "words": "open to ages 14 years and older"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -8456,6 +8451,10 @@
       "passed": false,
       "reasons": [
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -8465,13 +8464,8 @@
     {
       "brief_title": "UCD19 CarT in Treatment of Pediatric B-ALL and B-NHL",
       "nct_id": "NCT04544592",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Aurora",
@@ -8484,13 +8478,8 @@
     {
       "brief_title": "A Study to Compare Blinatumomab Alone to Blinatumomab With Nivolumab in Patients Diagnosed With First Relapse B-Cell Acute Lymphoblastic Leukemia (B-ALL)",
       "nct_id": "NCT04546399",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Birmingham",
@@ -9778,6 +9767,10 @@
       "passed": false,
       "reasons": [
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -10801,13 +10794,8 @@
     {
       "brief_title": "Blinatumomab After TCR Alpha Beta/CD19 Depleted HCT",
       "nct_id": "NCT04746209",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Milwaukee",
@@ -10919,10 +10907,6 @@
           "words": "open to ages 18 years and older"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -10937,10 +10921,6 @@
         {
           "rule": 1,
           "words": "open to ages 19 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         },
         {
           "rule": 3,
@@ -10961,6 +10941,10 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -11075,7 +11059,7 @@
         },
         {
           "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         },
         {
           "rule": 3,
@@ -11458,10 +11442,6 @@
           "words": "open to ages 18 years to 80 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -11588,7 +11568,7 @@
         },
         {
           "rule": 2,
-          "words": "not indexed by condition"
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         },
         {
           "rule": 3,
@@ -11608,7 +11588,7 @@
         },
         {
           "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -11628,10 +11608,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years to 79 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -16277,6 +16253,10 @@
       "passed": false,
       "reasons": [
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -16288,10 +16268,6 @@
       "nct_id": "NCT05366218",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -16389,6 +16365,10 @@
           "words": "open to ages 10 years to 18 years"
         },
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -16398,8 +16378,13 @@
     {
       "brief_title": "Tagraxofusp in Pediatric Patients With Relapsed or Refractory CD123 Expressing Hematologic Malignancies",
       "nct_id": "NCT05476770",
-      "passed": true,
-      "reasons": [],
+      "passed": false,
+      "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        }
+      ],
       "us_sites": [
         {
           "city": "Los Angeles",
@@ -16580,13 +16565,8 @@
     {
       "brief_title": "Autologous HuCART19 T Cells Manufactured Using the CliniMACS Prodigy Platform for Pediatric B-ALL (huCART19 Prodigy)",
       "nct_id": "NCT05480449",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Philadelphia",
@@ -16647,6 +16627,10 @@
         {
           "rule": 1,
           "words": "open to ages 8 years to 16 years"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -16750,10 +16734,6 @@
           "words": "open to ages 18 years to 75 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -16831,13 +16811,8 @@
     {
       "brief_title": "Study of Pedi-cRIB: Mini-Hyper-CVD With Condensed Rituximab, Inotuzumab Ozogamicin and Blinatumomab (cRIB) for Relapsed Therapy for Pediatric With B-Cell Lineage Acute Lymphocytic Leukemia",
       "nct_id": "NCT05645718",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Houston",
@@ -16909,10 +16884,6 @@
       "passed": false,
       "reasons": [
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -16922,13 +16893,8 @@
     {
       "brief_title": "Co-administration of CART22-65s and huCART19 for B-ALL",
       "nct_id": "NCT05674175",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Philadelphia",
@@ -16970,10 +16936,6 @@
         {
           "rule": 1,
           "words": "open to ages 6 years to 39 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -17759,10 +17721,6 @@
           "words": "open to ages 15 years to 65 years"
         },
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -17807,8 +17765,13 @@
     {
       "brief_title": "A Registry for People With T-cell Lymphoma",
       "nct_id": "NCT05978141",
-      "passed": true,
-      "reasons": [],
+      "passed": false,
+      "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        }
+      ],
       "us_sites": [
         {
           "city": "Duarte",
@@ -17976,6 +17939,10 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -18229,10 +18196,6 @@
           "words": "open to ages 18 years to 65 years"
         },
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -18281,10 +18244,6 @@
       "passed": false,
       "reasons": [
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -18301,10 +18260,6 @@
           "words": "open to ages 14 years to 85 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -18319,6 +18274,10 @@
         {
           "rule": 1,
           "words": "open to ages 5 years to 18 years"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -18335,10 +18294,6 @@
       "nct_id": "NCT06099366",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -18370,6 +18325,10 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -18402,13 +18361,8 @@
     {
       "brief_title": "A Study Testing the Combination of Dasatinib or Imatinib to Chemotherapy Treatment With Blinatumomab for Children, Adolescents, and Young Adults With Philadelphia Chromosome Positive (Ph+) or ABL-Class Philadelphia Chromosome-Like (Ph-Like) B-cell Acute Lymphoblastic Leukemia (B-ALL)",
       "nct_id": "NCT06124157",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Birmingham",
@@ -19370,10 +19324,6 @@
         {
           "rule": 1,
           "words": "open to ages 12 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -19476,6 +19426,10 @@
       "passed": false,
       "reasons": [
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -19556,10 +19510,6 @@
       "passed": false,
       "reasons": [
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -19628,10 +19578,6 @@
       "nct_id": "NCT06208735",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -19712,10 +19658,6 @@
       "passed": false,
       "reasons": [
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -19725,8 +19667,13 @@
     {
       "brief_title": "Pediatric Normative Markerless Movement Analysis",
       "nct_id": "NCT06249880",
-      "passed": true,
-      "reasons": [],
+      "passed": false,
+      "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        }
+      ],
       "us_sites": [
         {
           "city": "Puyallup",
@@ -19767,8 +19714,13 @@
     {
       "brief_title": "Safety Study to Evaluate the Occurrence of EFAD in Pediatric Patients With PNAC Who Require More Than Eight Weeks of Omegaven Treatment",
       "nct_id": "NCT06274788",
-      "passed": true,
-      "reasons": [],
+      "passed": false,
+      "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        }
+      ],
       "us_sites": [
         {
           "city": "Fountain Valley",
@@ -19840,10 +19792,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -20007,10 +19955,6 @@
       "passed": false,
       "reasons": [
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -20074,10 +20018,6 @@
         {
           "rule": 1,
           "words": "open to ages up to 365 days"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -20797,6 +20737,10 @@
       "passed": false,
       "reasons": [
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -20825,6 +20769,10 @@
         {
           "rule": 1,
           "words": "open to ages 10 years to 18 years"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         },
         {
           "rule": 3,
@@ -20865,10 +20813,6 @@
       "passed": false,
       "reasons": [
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -20880,10 +20824,6 @@
       "nct_id": "NCT06339775",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -20911,10 +20851,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "not indexed by condition"
         },
         {
           "rule": 3,
@@ -20977,10 +20913,6 @@
           "words": "open to ages 14 years to 75 years"
         },
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -21024,6 +20956,10 @@
       "passed": false,
       "reasons": [
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -21038,6 +20974,10 @@
         {
           "rule": 1,
           "words": "open to ages 18 years to 75 years"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         },
         {
           "rule": 3,
@@ -21128,10 +21068,6 @@
           "words": "open to ages 18 years to 65 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -21141,13 +21077,8 @@
     {
       "brief_title": "Substudy 01A: Zilovertamab Vedotin in Pediatric and Young Adult Participants With Hematologic Malignancies or Solid Tumors (MK-9999-01A/LIGHTBEAM-U01)",
       "nct_id": "NCT06395103",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Los Angeles",
@@ -21302,6 +21233,10 @@
           "words": "open to ages 5 years to 18 years"
         },
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -21363,10 +21298,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         },
         {
           "rule": 3,
@@ -21504,10 +21435,6 @@
           "words": "open to ages 15 years to 65 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -21520,6 +21447,10 @@
       "passed": false,
       "reasons": [
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -21531,10 +21462,6 @@
       "nct_id": "NCT06514768",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -21649,8 +21576,13 @@
     {
       "brief_title": "Evaluating the Relationship Between Skin Color and Pulse Oximeter Accuracy in Children",
       "nct_id": "NCT06529575",
-      "passed": true,
-      "reasons": [],
+      "passed": false,
+      "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        }
+      ],
       "us_sites": [
         {
           "city": "New York",
@@ -21680,10 +21612,6 @@
         {
           "rule": 1,
           "words": "open to ages 13 years to 90 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -21797,6 +21725,10 @@
           "words": "open to ages 18 years and older"
         },
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -21869,13 +21801,8 @@
     {
       "brief_title": "CD19x22 Chimeric Antigen Receptor T-cell Therapy (CAR T) in Pediatric B-ALL",
       "nct_id": "NCT06559189",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Aurora",
@@ -21963,10 +21890,6 @@
           "words": "open to ages 18 years to 75 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -22031,10 +21954,6 @@
       "passed": false,
       "reasons": [
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -22067,10 +21986,6 @@
           "words": "open to ages 16 years to 70 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -22087,6 +22002,10 @@
           "words": "open to ages 8 years to 14 years"
         },
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -22098,6 +22017,10 @@
       "nct_id": "NCT06633341",
       "passed": false,
       "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -22122,10 +22045,6 @@
       "nct_id": "NCT06635330",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -22154,10 +22073,6 @@
       "nct_id": "NCT06649253",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -22221,6 +22136,10 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -22309,10 +22228,6 @@
           "words": "open to ages 19 years to 80 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -22362,6 +22277,10 @@
         {
           "rule": 1,
           "words": "open to ages 18 years to 75 years"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -22378,10 +22297,6 @@
       "nct_id": "NCT06735495",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -22413,6 +22328,10 @@
       "nct_id": "NCT06739447",
       "passed": false,
       "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -22505,10 +22424,6 @@
       "passed": false,
       "reasons": [
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -22542,8 +22457,13 @@
     {
       "brief_title": "Evaluation of Pediatric eCART Implementation",
       "nct_id": "NCT06771830",
-      "passed": true,
-      "reasons": [],
+      "passed": false,
+      "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        }
+      ],
       "us_sites": [
         {
           "city": "Madison",
@@ -22592,10 +22512,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years to 50 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -22613,10 +22529,6 @@
       "passed": false,
       "reasons": [
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -22633,10 +22545,6 @@
           "words": "open to ages 18 years and older"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -22650,7 +22558,7 @@
       "reasons": [
         {
           "rule": 2,
-          "words": "not indexed by condition"
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -22665,13 +22573,8 @@
     {
       "brief_title": "A Prospective Trial of Dalbavancin-Based Prophylaxis in Children and Adolescents With High-Risk Leukemia",
       "nct_id": "NCT06810583",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Memphis",
@@ -22740,10 +22643,6 @@
       "nct_id": "NCT06839456",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 4,
           "words": "its rules aren't separated into the trial's own inclusion and exclusion lists, so this site can't read it rule by rule"
@@ -22927,13 +22826,8 @@
     {
       "brief_title": "Study of Inotuzumab Ozogamicin, Venetoclax, and Dexamethasone for Relapsed B-cell ALL",
       "nct_id": "NCT06863259",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Cincinnati",
@@ -22961,6 +22855,10 @@
       "passed": false,
       "reasons": [
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -22987,10 +22885,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -23056,10 +22950,6 @@
           "words": "open to ages 18 years to 75 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -23074,10 +22964,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years to 70 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         },
         {
           "rule": 3,
@@ -23260,10 +23146,6 @@
       "passed": false,
       "reasons": [
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -23275,6 +23157,10 @@
       "nct_id": "NCT06938009",
       "passed": false,
       "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -23292,10 +23178,6 @@
           "words": "open to ages 12 years to 75 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -23310,6 +23192,10 @@
         {
           "rule": 1,
           "words": "open to ages 8 years to 17 years"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -23480,10 +23366,6 @@
           "words": "open to ages 16 years to 45 years"
         },
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -23498,10 +23380,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "not indexed by condition"
         }
       ],
       "us_sites": [
@@ -23516,13 +23394,8 @@
     {
       "brief_title": "CAR T-cell Long-Term Follow-Up, Quality of Life and Adverse Reactions",
       "nct_id": "NCT07048535",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Memphis",
@@ -23572,6 +23445,10 @@
       "nct_id": "NCT07059624",
       "passed": false,
       "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -23703,10 +23580,6 @@
           "words": "open to ages 18 years and older"
         },
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -23723,6 +23596,10 @@
           "words": "open to ages 20 years to 85 years"
         },
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -23734,10 +23611,6 @@
       "nct_id": "NCT07078929",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -23755,10 +23628,6 @@
           "words": "open to ages 14 years to 65 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -23773,10 +23642,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years to 70 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         },
         {
           "rule": 3,
@@ -23866,10 +23731,6 @@
           "words": "open to ages 18 years to 70 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -23884,10 +23745,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -23931,10 +23788,6 @@
         {
           "rule": 1,
           "words": "open to ages 12 years to 55 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -24071,10 +23924,6 @@
           "words": "open to ages 18 years to 70 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -24140,6 +23989,10 @@
           "words": "open to ages 14 years to 75 years"
         },
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -24154,10 +24007,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "not indexed by condition"
         },
         {
           "rule": 3,
@@ -24223,10 +24072,6 @@
           "words": "open to ages 18 years to 75 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -24256,13 +24101,8 @@
     {
       "brief_title": "A Study of Fludarabine Dosing in Children and Young Adults With B-cell Acute Lymphoblastic Leukemia",
       "nct_id": "NCT07223021",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "New York",
@@ -24363,10 +24203,6 @@
           "words": "open to ages 18 years and older"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -24378,10 +24214,6 @@
       "nct_id": "NCT07244406",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -24411,10 +24243,6 @@
           "words": "open to ages 18 years to 80 years"
         },
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -24429,10 +24257,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "not indexed by condition"
         }
       ],
       "us_sites": [
@@ -24452,10 +24276,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "not indexed by condition"
         },
         {
           "rule": 3,
@@ -24483,6 +24303,10 @@
       "nct_id": "NCT07256210",
       "passed": false,
       "reasons": [
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -24526,10 +24350,6 @@
       "passed": false,
       "reasons": [
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -24541,10 +24361,6 @@
       "nct_id": "NCT07280494",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -24579,7 +24395,7 @@
         },
         {
           "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -24599,10 +24415,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         },
         {
           "rule": 3,
@@ -24697,7 +24509,7 @@
       "reasons": [
         {
           "rule": 2,
-          "words": "not indexed by condition"
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         },
         {
           "rule": 3,
@@ -24772,10 +24584,6 @@
         {
           "rule": 1,
           "words": "open to ages 15 years to 75 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         },
         {
           "rule": 3,
@@ -24865,6 +24673,10 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -24942,6 +24754,10 @@
         {
           "rule": 1,
           "words": "open to ages 18 years to 120 years"
+        },
+        {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
         }
       ],
       "us_sites": [
@@ -25035,13 +24851,8 @@
     {
       "brief_title": "A Multi-site Study to Evaluate the Persistence of Protective Immunity to Routine Childhood Vaccinations in Participants With B-ALL/Ly Who Have Received Blinatumomab",
       "nct_id": "NCT07422337",
-      "passed": false,
-      "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        }
-      ],
+      "passed": true,
+      "reasons": [],
       "us_sites": [
         {
           "city": "Little Rock",
@@ -25067,10 +24878,6 @@
           "words": "open to ages 18 years to 75 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -25082,10 +24889,6 @@
       "nct_id": "NCT07441291",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -25138,10 +24941,6 @@
           "words": "open to ages 12 years to 75 years"
         },
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -25169,10 +24968,6 @@
       "nct_id": "NCT07476729",
       "passed": false,
       "reasons": [
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
         {
           "rule": 3,
           "words": "no US site is recruiting"
@@ -25218,10 +25013,6 @@
           "words": "open to ages 14 years and older"
         },
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -25264,10 +25055,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         },
         {
           "rule": 3,
@@ -25335,10 +25122,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -25358,10 +25141,6 @@
         {
           "rule": 1,
           "words": "open to ages 15 years to 65 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         },
         {
           "rule": 3,
@@ -25413,10 +25192,6 @@
           "words": "open to ages 12 years and older"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -25466,10 +25241,6 @@
           "words": "open to ages 18 years to 85 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -25484,10 +25255,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years to 85 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         },
         {
           "rule": 3,
@@ -25659,10 +25426,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -25780,10 +25543,6 @@
           "words": "open to ages 18 years to 70 years"
         },
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -25885,6 +25644,10 @@
       "passed": false,
       "reasons": [
         {
+          "rule": 2,
+          "words": "it doesn't name acute lymphoblastic leukemia in its title, conditions or keywords"
+        },
+        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -25899,10 +25662,6 @@
         {
           "rule": 1,
           "words": "open to ages 12 years to 24 years"
-        },
-        {
-          "rule": 2,
-          "words": "not indexed by condition"
         }
       ],
       "us_sites": [
@@ -25936,10 +25695,6 @@
           "words": "open to ages 18 years to 75 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -25954,10 +25709,6 @@
         {
           "rule": 1,
           "words": "open to ages 14 years to 75 years"
-        },
-        {
-          "rule": 2,
-          "words": "not indexed by condition"
         },
         {
           "rule": 3,
@@ -25995,10 +25746,6 @@
           "words": "open to ages 18 years to 75 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -26013,10 +25760,6 @@
         {
           "rule": 1,
           "words": "open to ages 8 years to 13 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         },
         {
           "rule": 3,
@@ -26050,10 +25793,6 @@
       "passed": false,
       "reasons": [
         {
-          "rule": 2,
-          "words": "not indexed by condition"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -26068,10 +25807,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years to 75 years"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         },
         {
           "rule": 3,
@@ -26109,10 +25844,6 @@
           "words": "open to ages 14 years to 75 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -26127,10 +25858,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         }
       ],
       "us_sites": [
@@ -26184,10 +25911,6 @@
           "words": "open to ages 18 years to 65 years"
         },
         {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
-        },
-        {
           "rule": 3,
           "words": "no US site is recruiting"
         }
@@ -26226,10 +25949,6 @@
         {
           "rule": 1,
           "words": "open to ages 18 years and older"
-        },
-        {
-          "rule": 2,
-          "words": "its conditions, as ClinicalTrials.gov indexes them, don't include acute lymphoblastic leukemia"
         },
         {
           "rule": 3,

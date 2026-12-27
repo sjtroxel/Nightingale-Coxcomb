@@ -1,4 +1,4 @@
-"""``demo/settings.toml``: each story's search, index term and age, and the two seeds (§8.1).
+"""``demo/settings.toml``: each story's search, the names of its cancer, its age, and the two seeds (§8.1).
 
 Every key is required and no other key is accepted, so a misspelled one cannot be read as a default.
 """
@@ -21,8 +21,11 @@ STORY_ID = re.compile(r"[a-z]+")
 _ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 _TOP_KEYS = ("schema_version", "sample_seed", "splitter_seed", "age_reference_date", "story")
-_STRING_KEYS = ("query_cond", "index_term", "display_name", "region")
-_STORY_KEYS = ("id", *_STRING_KEYS, "age_years", "age_months")
+_NAME = re.compile(r"[a-z0-9]+(?: [a-z0-9]+)*")  # as ``hard_rules.plain`` writes a text
+_NCT_ID = re.compile(r"NCT[0-9]{8}")
+
+_STRING_KEYS = ("query_cond", "display_name", "region")
+_STORY_KEYS = ("id", *_STRING_KEYS, "names", "development", "age_years", "age_months")
 
 
 class SettingsError(DemoError):
@@ -33,7 +36,8 @@ class SettingsError(DemoError):
 class Story:
     id: str
     query_cond: str
-    index_term: str
+    names: tuple[str, ...]  # how a trial can name the cancer
+    development: tuple[str, ...]  # trials the prompts were developed on: never drawn
     display_name: str
     region: str
     age_years: int
@@ -80,6 +84,19 @@ def _string(table: dict[str, Any], key: str, where: str) -> str:
     return value
 
 
+def _strings(
+    table: dict[str, Any], key: str, shape: re.Pattern[str], where: str
+) -> tuple[str, ...]:
+    value = table[key]
+    if not isinstance(value, list) or not value:
+        raise SettingsError(f"{where}: `{key}` must be a list with something in it")
+    if not all(isinstance(item, str) and shape.fullmatch(item) for item in value):
+        raise SettingsError(f"{where}: `{key}` holds something that is not of the form it needs")
+    if len(set(value)) != len(value):
+        raise SettingsError(f"{where}: `{key}` holds something twice")
+    return tuple(value)
+
+
 def _story(table: Any, number: int) -> Story:
     where = f"[[story]] #{number}"
     if not isinstance(table, dict):
@@ -96,7 +113,14 @@ def _story(table: Any, number: int) -> Story:
         raise SettingsError(f"{where}: `age_years` must not be negative")
     if not 0 <= months <= 11:
         raise SettingsError(f"{where}: `age_months` must be 0 to 11")
-    return Story(id=story_id, age_years=years, age_months=months, **texts)
+    return Story(
+        id=story_id,
+        names=_strings(table, "names", _NAME, where),
+        development=_strings(table, "development", _NCT_ID, where),
+        age_years=years,
+        age_months=months,
+        **texts,
+    )
 
 
 def parse_settings(text: str) -> Settings:

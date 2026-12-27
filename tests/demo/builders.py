@@ -21,8 +21,8 @@ SETTINGS_FILE = ROOT / "demo" / "settings.toml"
 START = datetime.datetime(2026, 12, 22, 15, 0, 0, tzinfo=datetime.UTC)
 US = "United States"
 
-INDEX_TERMS = {
-    "all": "Precursor Cell Lymphoblastic Leukemia-Lymphoma",
+CANCERS = {
+    "all": "Acute Lymphoblastic Leukemia",
     "medullo": "Medulloblastoma",
     "nb": "Neuroblastoma",
     "osteo": "Osteosarcoma",
@@ -43,8 +43,9 @@ def study(
     title: str = "An invented study",
     minimum: str | None = None,
     maximum: str | None = None,
-    meshes: Sequence[str] = ("Neuroblastoma",),
-    ancestors: Sequence[str] = (),
+    official: str | None = None,
+    conditions: Sequence[str] = ("Neuroblastoma",),
+    keywords: Sequence[str] = (),
     locations: Sequence[tuple[str, str | None]] = ((US, "RECRUITING"),),
     with_contacts: bool = False,
 ) -> dict[str, Any]:
@@ -81,14 +82,15 @@ def study(
             "statusModule": {"overallStatus": "RECRUITING"},
             "eligibilityModule": eligibility,
             "contactsLocationsModule": contacts,
+            "conditionsModule": {"conditions": list(conditions), "keywords": list(keywords)},
         },
-        "derivedSection": {},
+        # NLM's index, which the condition rule read until 2026-12-27. It must change nothing.
+        "derivedSection": {
+            "conditionBrowseModule": {"meshes": [{"id": "D000001", "term": "Misfiled"}]}
+        },
     }
-    if meshes or ancestors:
-        record["derivedSection"]["conditionBrowseModule"] = {
-            "meshes": [{"id": "D000001", "term": term} for term in meshes],
-            "ancestors": [{"id": "D000002", "term": term} for term in ancestors],
-        }
+    if official is not None:
+        record["protocolSection"]["identificationModule"]["officialTitle"] = official
     return record
 
 
@@ -155,7 +157,7 @@ def api_for(
     api = FakeApi(clock)
     for number, story in enumerate(settings.stories, start=1):
         given = (studies or {}).get(
-            story.id, [study(number, meshes=(INDEX_TERMS.get(story.id, "Neuroblastoma"),))]
+            story.id, [study(number, conditions=(CANCERS.get(story.id, "Neuroblastoma"),))]
         )
         api.answer(ctgov.search_url(story.query_cond), page(given, total=len(given)))
     api.answer(ctgov.VERSION_URL, VERSION)

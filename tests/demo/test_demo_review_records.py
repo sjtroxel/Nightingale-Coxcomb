@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from collections import Counter
 from pathlib import Path
@@ -10,6 +11,7 @@ from typing import Any
 import pytest
 
 from nightingale_coxcomb.demo import (
+    builds,
     check,
     cli,
     figures,
@@ -262,7 +264,7 @@ def test_the_records_command_writes_them_and_counts_them(
 
 def figures_of(rig: Rig) -> dict[str, Any]:
     found, known = evaluation(rig), reading(rig)
-    return figures.figures(found, known, records.build_records(found, known))
+    return figures.figures([builds.Part(found, known)], records.build_records(found, known))
 
 
 def test_the_figures_count_what_the_records_show(built: Rig) -> None:
@@ -293,7 +295,8 @@ def test_a_line_that_never_came_back_is_not_a_quote_that_failed(tmp_path: Path) 
     if not evaluation(rig, "dev-1").complete:
         rig.round("dev-1", "explanation")
     found = evaluation(rig, "dev-1")
-    data = figures.figures(found, reads.Reads(), records.build_records(found, reads.Reads()))
+    part = builds.Part(found, reads.Reads())
+    data = figures.figures([part], records.build_records(found, reads.Reads()))
     judged = data["judgments"]
     assert judged["passed_every_check"]["count"] < judged["passed_every_check"]["of"]
     assert judged["quote_matches"]["share"] == 1.0
@@ -412,7 +415,7 @@ def test_demo_check_rebuilds_the_records_and_fails_on_any_difference(
     assert cli.main(["records"], demo_dir=built.demo_dir, runner=built.runner) == 0
     assert all(x.ok for x in records_lines())
     assert records_lines()[0].text == (
-        "reads: not finished; by Claude Opus 5.6, GPT-6.2 Sol; by no person"
+        "reads of build-1: not finished; by Claude Opus 5.6, GPT-6.2 Sol; by no person"
     )
     record = records.folder(built.demo_dir) / f"{NCT}.json"
     body = record.read_bytes()
@@ -458,6 +461,7 @@ def test_every_rule_and_lead_in_of_every_shown_split_file_is_in_its_record_once(
     """The whole pipeline over the real inputs, with invented prompts and replies and a fake client."""
     demo = ROOT / "demo"
     found = load_inputs(demo, ROOT / splitter_score.SPLITTER_FILE)
+    found = dataclasses.replace(found, carried=frozenset())  # one build of all 32
     rows = (
         "2026-12-20,balance,anthropic,,15.00,Console,read",
         "2026-12-20,month_spend,anthropic,,1.00,Console,read",

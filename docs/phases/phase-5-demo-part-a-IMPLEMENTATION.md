@@ -1,5 +1,8 @@
 # Phase 5 — The Demo, Part A (the terms, the stories, the snapshot, the hard rules, the sample, the splitter): IMPLEMENTATION
 
+> **CORRECTED 2026-12-27: D2 was wrong.** NLM's condition index hides trials that name a cancer and lets in ones that don't. The condition rule now reads the trial's own title, conditions and keywords, and the draw was corrected: `phase-6.5-trial-finder-IMPLEMENTATION.md` §3 item 1
+> and §13.1. Where this doc describes rule 2 or counts what passed, that doc governs.
+>
 > **Drafted 2026-12-21 ~1:50-2:05 AM (Opus). APPROVED 2026-12-21 ~2:12 AM (his), D1-D8 all as recommended (§19);
 > the amendments of §3 are applied at step 0.** **Step 0 [done 2026-12-21 ~9:30 AM]:** the amendment block on the
 > scope doc and the planning patches, except `planning/07` §12, which is hashed and is not edited (§3's last

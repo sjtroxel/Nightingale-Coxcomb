@@ -23,7 +23,6 @@ from nightingale_coxcomb.demo.settings import Settings, Story
 _AGE = re.compile(r"([0-9]+) (Year|Month|Week|Day|Hour|Minute)s?")
 _SITE_FIELDS = ("facility", "city", "state", "status")  # never a contact field
 
-NOT_INDEXED = "not indexed by condition"
 NO_US_SITE = "no US site is recruiting"
 NOT_PLACEABLE = (
     "its rules aren't separated into the trial's own inclusion and exclusion lists, "
@@ -126,27 +125,43 @@ def age_rule(study: dict[str, Any], story: Story, settings: Settings) -> str | N
     return f"open to ages up to {high.written}"
 
 
-# --- rule 2: condition (D2) --------------------------------------------------
+# --- rule 2: the trial names the cancer ------------------------------------------
+#
+# *Changed 2026-12-27 (Phase 6.5 IMPLEMENTATION doc §3 item 1 and D6):* until then NLM's index decided (Part A
+# doc D2). Measured on the live data, it hid trials that name the cancer ("B-cell ALL" is filed under Burkitt
+# lymphoma) and passed trials that do not (Ewing sarcoma sits under osteosarcoma, and "Pediatric ALL", meaning
+# all children, is filed as leukemia). The old rule is in git at ``b5c71c8``.
+
+
+def plain(text: str) -> str:
+    """Lower case, every run of anything but ``a-z`` and ``0-9`` one space, a space at each end."""
+    return f" {re.sub(r'[^a-z0-9]+', ' ', text.lower()).strip()} "
+
+
+def own_words(study: dict[str, Any]) -> list[str]:
+    """What the trial calls itself and what it studies: its titles, conditions and keywords."""
+    nct_id = nct_id_of(study, "own words")
+    protocol = _protocol(study, nct_id)
+    identification = _table(protocol, "identificationModule", nct_id, "identificationModule")
+    found = [
+        _text(identification, key, nct_id, f"identificationModule.{key}")
+        for key in ("briefTitle", "officialTitle")
+    ]
+    module = _table(protocol, "conditionsModule", nct_id, "conditionsModule")
+    for key in ("conditions", "keywords"):
+        value = module.get(key, [])
+        if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+            raise _malformed(nct_id, f"conditionsModule.{key}", "a list of strings")
+        found += value
+    return [text for text in found if text is not None]
 
 
 def condition_rule(study: dict[str, Any], story: Story, settings: Settings) -> str | None:
-    """NLM's own index decides: the story's term among the study's MeSH terms or their ancestors."""
-    nct_id = nct_id_of(study, "condition rule")
-    derived = _table(study, "derivedSection", nct_id, "derivedSection")
-    module = _table(derived, "conditionBrowseModule", nct_id, "conditionBrowseModule")
-    terms = []
-    for key in ("meshes", "ancestors"):
-        name = f"conditionBrowseModule.{key}"
-        for entry in _tables(module, key, nct_id, name):
-            term = _text(entry, "term", nct_id, f"{name}.term")
-            if term is None:
-                raise _malformed(nct_id, f"{name}.term", "present")
-            terms.append(term)
-    if not terms:
-        return NOT_INDEXED
-    if story.index_term in terms:
+    """The trial's own title, conditions or keywords name the story's cancer, as whole words."""
+    texts = [plain(text) for text in own_words(study)]
+    if any(f" {name} " in text for name in story.names for text in texts):
         return None
-    return f"its conditions, as ClinicalTrials.gov indexes them, don't include {story.display_name}"
+    return f"it doesn't name {story.display_name} in its title, conditions or keywords"
 
 
 # --- rule 3: a US site recruiting (planning/08 M9) ---------------------------

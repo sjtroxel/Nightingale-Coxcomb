@@ -212,10 +212,14 @@ def test_amounts_are_decimal_not_float(tmp_path: Path, capsys: pytest.CaptureFix
 
 
 def test_a_finished_line_is_closed_at_what_it_spent() -> None:
-    """Lines 1 to 6 (03 §4, 2026-12-27): a later charge to one of them fails here, not only as a soft flag."""
+    """Lines 1 to 5 (03 §4, 2026-12-27): a later charge to one of them fails here, not only as a soft flag.
+
+    Line 6 was closed too, and reopened the same day by $1.50 for the corrected draw. It goes back on this
+    list, at what it then has spent, when the second build and its reads are done."""
     spent = ledger.summarize(ledger.read_rows(ROOT / ledger.LEDGER)).by_line
-    for line in ("1", "2", "3+4", "5", "6"):
+    for line in ("1", "2", "3+4", "5"):
         assert spent[line] == ledger.CAPS[line], line
+    assert ledger.CAPS["6"] == Decimal("6.01") + Decimal("1.50")
 
 
 def test_a_line_over_its_cap_is_printed_and_passes(

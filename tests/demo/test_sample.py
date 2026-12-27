@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import hashlib
 import json
 import shutil
@@ -23,7 +24,7 @@ from nightingale_coxcomb.demo import (
     splitter_score,
 )
 from tests.demo.builders import (
-    INDEX_TERMS,
+    CANCERS,
     ROOT,
     make_demo,
     nct,
@@ -43,7 +44,7 @@ def studies() -> dict[str, list[dict[str, Any]]]:
     """``nb``: 11 studies that pass, one the splitter cannot place, one with no criteria."""
     found = {}
     for index, story in enumerate(SETTINGS.stories):
-        one = study(100 + index, meshes=(INDEX_TERMS[story.id],))
+        one = study(100 + index, conditions=(CANCERS[story.id],))
         found[story.id] = [one]
     nb = [with_block(n, block_for(n)) for n in range(10, 21)]
     unplaced = with_block(30, NOT_PLACEABLE_BLOCK)
@@ -158,6 +159,51 @@ def test_the_sample_is_the_eight_lowest_draws_in_nct_order(tmp_path: Path) -> No
     assert [s["nct_id"] for s in record["studies"] if s["sampled"]] == record["sampled"]
     fewer = read(demo_dir / "sample" / "all.json")
     assert fewer["counts"] == {"passed": 1, "sampled": 1} and fewer["sampled"] == [nct(100)]
+
+
+def first_draw(demo_dir: Path, nb: list[str]) -> None:
+    folder = demo_dir / sample.FIRST_DRAW / "sample"
+    folder.mkdir(parents=True)
+    for story in SETTINGS.stories:
+        sampled = nb if story.id == "nb" else []
+        (folder / f"{story.id}.json").write_text(json.dumps({"sampled": sampled}))
+
+
+def test_a_corrected_draw_keeps_what_still_passes_and_fills_the_rest_in_draw_order(
+    tmp_path: Path,
+) -> None:
+    demo_dir = built(tmp_path)
+    before = read(demo_dir / "sample" / "nb.json")
+    values = {s["nct_id"]: s["draw_value"] for s in before["studies"]}
+    last = max(values, key=values.__getitem__)  # it would never be drawn by its own value
+    assert last not in before["sampled"]
+    first_draw(demo_dir, [last, nct(30), nct(99)])  # 30 fails rule 4; 99 is not there any more
+    sample.write_sample(demo_dir, SETTINGS)
+    record = read(demo_dir / "sample" / "nb.json")
+    others = sorted(set(values) - {last}, key=values.__getitem__)[:7]
+    assert record["sampled"] == sorted([last, *others])
+    assert record["first_draw"] == {
+        "kept": [last],
+        "left_out": [nct(30), nct(99)],
+        "added": sorted(others),
+    }
+
+
+def test_a_development_trial_is_never_drawn(tmp_path: Path) -> None:
+    demo_dir = built(tmp_path)
+    selected = (demo_dir / "selection" / "nb.json").read_bytes()
+    plain = json.loads(sample.story_sample(SETTINGS, "nb", selected))
+    passed_over = plain["sampled"][0]
+    stories = tuple(
+        dataclasses.replace(s, development=(passed_over,)) if s.id == "nb" else s
+        for s in SETTINGS.stories
+    )
+    changed = dataclasses.replace(SETTINGS, stories=stories)
+    record = json.loads(sample.story_sample(changed, "nb", selected))
+    assert passed_over not in record["sampled"] and len(record["sampled"]) == 8
+    assert record["development"] == [passed_over]
+    with pytest.raises(sample.SampleError, match="development trial was in the first draw"):
+        sample.story_sample(changed, "nb", selected, [passed_over])
 
 
 def test_the_sample_needs_all_four_rules(tmp_path: Path) -> None:

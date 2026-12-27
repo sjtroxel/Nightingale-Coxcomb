@@ -8,6 +8,7 @@
 > part builds on (`run/spend.py`, `run/backends.py`, `run/store.py`, `wording.py`). Facts marked live were checked this
 > morning (§2).
 > **CLOSED 2026-12-23: every step done; the audit is §18h.**
+> **CORRECTED 2026-12-27:** the condition rule (Part A doc D2) let in trials that are not about the story's cancer. 7 of the 32 trials were replaced by a second build with these same prompts: `phase-6.5-trial-finder-IMPLEMENTATION.md` §13.1. This doc's counts are the first draw's.
 > Each step is marked `[done]` with its date when it lands. It may turn out wrong; it may not be silently wrong.
 
 **The point of this part, in one line:** judge every rule of the 32 sampled trials against its made-up story, throw out

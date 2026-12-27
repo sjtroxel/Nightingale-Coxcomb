@@ -7,7 +7,7 @@ Standard library only.
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -24,6 +24,8 @@ from nightingale_coxcomb.demo import (
 from nightingale_coxcomb.demo.settings import Settings
 
 SCHEMA_VERSION = 1
+DRAW_SCHEMA_VERSION = 2  # ``sample/<id>.json``: 1 was the first draw's, kept in ``first-draw/``
+FIRST_DRAW = "first-draw"
 SAMPLE_SIZE = 8
 RULES_NEEDED = [1, 2, 3, 4]
 SCORE_KEYS = (
@@ -36,10 +38,12 @@ SCORE_KEYS = (
 SELECTION_WORDS = (
     "We searched ClinicalTrials.gov for recruiting studies of the cancer in the story, then checked every "
     "study the search returned against four rules. The age in the story is within the study's age limits. "
-    "ClinicalTrials.gov files the study under that cancer. At least one site in the United States is "
+    "The study's own title, conditions or keywords name that cancer. At least one site in the United States is "
     "recruiting. And the study's own text shows which of its two lists, inclusion or exclusion, each of its "
     "rules is on. From the studies that pass all four, up to eight for each story are picked by a random "
-    "draw that was fixed in advance. No person and no AI model chose them."
+    "draw that was fixed in advance. No person and no AI model chose them. On December 27, 2026 we corrected "
+    "the check on the cancer, which had relied on ClinicalTrials.gov's index and let in studies of other "
+    "conditions. The studies it had let in by mistake were replaced by the next ones in the same draw."
 )
 
 
@@ -57,8 +61,26 @@ def _record(body: bytes, where: str) -> dict[str, Any]:
     return data
 
 
-def story_sample(settings: Settings, story_id: str, selection: bytes) -> bytes:
-    """``sample/<id>.json``: every passed study with its draw value; the 8 lowest are sampled."""
+def first_drawn(demo_dir: Path, settings: Settings) -> dict[str, list[str]]:
+    """The first draw's trials by story, from ``first-draw/sample/``; none when there was no earlier draw."""
+    folder = demo_dir / FIRST_DRAW / "sample"
+    if not folder.is_dir():
+        return {story.id: [] for story in settings.stories}
+    return {
+        story.id: list(_record(_read(folder / f"{story.id}.json"), f"first {story.id}")["sampled"])
+        for story in settings.stories
+    }
+
+
+def story_sample(
+    settings: Settings, story_id: str, selection: bytes, first: Sequence[str] = ()
+) -> bytes:
+    """``sample/<id>.json``: every passed study with its draw value, and the 8 that are shown.
+
+    A trial of the first draw stays while it passes the rules as they are now; only one that fails them
+    leaves. The places left are filled by the lowest draw values. A development trial is passed over, because
+    a prompt was developed on it. With no first draw, this is the 8 lowest.
+    """
     record = _record(selection, f"selection/{story_id}.json")
     if record.get("rules_applied") != RULES_NEEDED or record.get("story_id") != story_id:
         raise SampleError(
@@ -67,11 +89,17 @@ def story_sample(settings: Settings, story_id: str, selection: bytes) -> bytes:
         )
     passed = sorted(study["nct_id"] for study in record["studies"] if study["passed"])
     values = {nct_id: draw_value(settings.sample_seed, story_id, nct_id) for nct_id in passed}
-    sampled = sorted(sorted(passed, key=lambda nct_id: values[nct_id])[:SAMPLE_SIZE])
+    development = settings.story(story_id).development
+    kept = sorted(set(first) & set(passed))
+    if set(first) & set(development):
+        raise SampleError(f"story {story_id}: a development trial was in the first draw")
+    order = sorted(set(passed) - set(kept) - set(development), key=lambda nct_id: values[nct_id])
+    added = sorted(order[: SAMPLE_SIZE - len(kept)])
+    sampled = sorted([*kept, *added])
     chosen = set(sampled)
     return to_json_bytes(
         {
-            "schema_version": SCHEMA_VERSION,
+            "schema_version": DRAW_SCHEMA_VERSION,
             "story_id": story_id,
             "snapshot_date": record["snapshot_date"],
             "seed": settings.sample_seed,
@@ -81,13 +109,25 @@ def story_sample(settings: Settings, story_id: str, selection: bytes) -> bytes:
                 for nct_id in passed
             ],
             "sampled": sampled,
+            "development": sorted(development),
+            "first_draw": {
+                "kept": kept,
+                "left_out": sorted(set(first) - set(kept)),
+                "added": added if first else [],
+            },
         }
     )
 
 
-def build(settings: Settings, selections: Mapping[str, bytes]) -> dict[str, bytes]:
+def build(
+    settings: Settings,
+    selections: Mapping[str, bytes],
+    first: Mapping[str, Sequence[str]] | None = None,
+) -> dict[str, bytes]:
     return {
-        story.id: story_sample(settings, story.id, selections[story.id])
+        story.id: story_sample(
+            settings, story.id, selections[story.id], (first or {}).get(story.id, ())
+        )
         for story in settings.stories
     }
 
@@ -208,7 +248,9 @@ def _snapshot(demo_dir: Path) -> ctgov.Snapshot:
 
 
 def write_sample(demo_dir: Path, settings: Settings) -> dict[str, int]:
-    built = build(settings, _committed(demo_dir, settings, "selection"))
+    built = build(
+        settings, _committed(demo_dir, settings, "selection"), first_drawn(demo_dir, settings)
+    )
     target = demo_dir / "sample"
     target.mkdir(parents=True, exist_ok=True)
     for story_id, body in built.items():

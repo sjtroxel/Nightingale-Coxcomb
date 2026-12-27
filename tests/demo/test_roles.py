@@ -35,12 +35,17 @@ KEY = _json("development/silence-key.json")
 
 
 def _development() -> dict[str, str]:
-    """Each story's next two passed trials after the shown eight, by draw value: NCT ID -> story."""
+    """Each story's next two passed trials after the first draw's eight, by draw value: NCT ID -> story.
+
+    They stay the development trials whatever the corrected draw did: the prompts were developed on them."""
     found = {}
     for story in STORIES:
-        rest = [s for s in _json(f"sample/{story}.json")["studies"] if not s["sampled"]]
+        drawn = _json(f"first-draw/sample/{story}.json")
+        rest = [s for s in drawn["studies"] if not s["sampled"]]
         rest.sort(key=lambda s: s["draw_value"])
         found.update({s["nct_id"]: story for s in rest[:DEVELOPMENT_PER_STORY]})
+        named = _json(f"sample/{story}.json")["development"]
+        assert sorted(n for n, s in found.items() if s == story) == named
     return found
 
 
@@ -96,14 +101,14 @@ def test_every_role_is_on_a_line_of_its_kind_once_with_a_reason(lines: dict[str,
 
 def test_the_counts_the_part_b_doc_gives(lines: dict[str, Lines]) -> None:
     shown = _shown()
-    assert sum(len(_judged(nct, lines[nct])) for nct in shown) == 869
+    assert sum(len(_judged(nct, lines[nct])) for nct in shown) == 889  # 869 in the first draw
     coded = [
         line["role"]
         for nct in shown
         for line in ROLES["trials"][nct]["lines"]
         if line["role"] in {"against_list", "unclear"}
     ]
-    assert len(coded) == 10
+    assert len(coded) == 15  # 10 in the first draw
     assert sum(len(_judged(nct, lines[nct])) for nct in _development()) == 239
 
 

@@ -1,0 +1,347 @@
+# Phase 6.5 — The Trial Finder: IMPLEMENTATION
+
+> **DRAFTED 2026-12-27, evening (Opus). D6 IS APPROVED (his, ~4:15 PM, "asap") and is being built first (§13.1). D1 to D5 wait on him: no code for the finder itself before them.**
+> Written from the approved scope doc `phase-6.5-trial-finder.md`; its companion `phase-6.6-own-situation.md`; Phase 6 Part A's IMPLEMENTATION doc (§7, §8, §10, §14); Phase 5 Part B's (§8, §10, §11, §18);
+> `planning/03` §4, `planning/06`, `docs/DATA-LICENSES.md`; the code this builds on; and measurements made against ClinicalTrials.gov the same evening (§2).
+> Each step is marked `[done]` with its date when it lands. This doc may turn out wrong; it may not be silently wrong.
+
+**The point of this phase, in one line:** a parent picks a cancer, an age and a state, sees the clinical trials recruiting now, opens any of them rule by rule in plain words, and leaves with a printed page of questions, and nothing they
+picked ever reaches this project.
+
+## 1. What this phase delivers
+
+The scope doc's ten items, unchanged in aim. **Three things change in how, because of what was measured (§3):** a trial is found by its own words, not by NLM's index (D1); a second list holds trials open to a wider group, such as "solid tumors" (D2);
+and the money is spent in a published order until it runs out, not on a fixed 212 (§9.5).
+
+**Cost: at most $6.00, line 8,** and about $1.15 on line 6 for D6. About $4 to $5 by estimate (§9.4). Everything but the plain words is free.
+
+## 2. Facts measured or checked 2026-12-27
+
+By script, at under one request a second, on data ClinicalTrials.gov processed 2026-12-22. The scripts and records are not in the repo. "Takes children" means the lowest age allowed is under 18.
+
+| Fact | What was found |
+|---|---|
+| The pool to measure against | One broad search for every kind of cancer returned 942 recruiting trials; 932 take children and have a US site that is itself recruiting |
+| Found by the new rule, over 33 cancers | **474 trials name one of them; 144 more name only a wider group. 618 in all.** The locked splitter can place the rules of 563; 55 it can't |
+| The 563 | 13,577 rules and 1,606 lead-ins, **15,183 lines**; a median of 21 rules a trial, 97 at most |
+| Those with an upper age limit of 30 or less | 238 trials, 222 of them readable, 6,924 lines (the scope doc's 212, counted a new way) |
+| What a real search gives | Leukemia (ALL), age 4: 75 trials, 10 with a site in Missouri. Osteosarcoma, 15: 47, 10 in Ohio, none in Wyoming. Neuroblastoma, 6: 52, 17 in California. Retinoblastoma, 1: 8, none in Montana |
+| What the trials are | Of the 474: 334 test a treatment, 103 only observe, and 37 are supportive care, tests, prevention and the like |
+| **Size of a search** | Asking only for the fields the page needs: **52 KB for the leukemia (ALL) search, was 751**; a median of 12 KB over the 33; 84 KB at most. A wider-group search is 90 to 146 KB. Without the age filter (ages 18 to 21), 32 to 255 KB in five tried |
+| The live check of one trial | 6 KB, 0.3 seconds. The text it returns is the same, to the character, as in a search's reply (66 of 66) |
+| Do rules change? | 243 trials are in both the 12/21 snapshot and today's data: **none changed its rules.** Only one processing day lies between them, so this says little yet (§8) |
+| Prices, a million tokens by Batch | Haiku 5.5 $0.05 in, $0.25 out. **Sonnet 5.6 $1 and $5**, the same as 5.5. Both active; 5.6 not retired before 2027-12-21 |
+| Sonnet 5.6's settings | **Its thinking cannot be turned off**, only lowered (`effort: low`), and its default effort is `medium`. A reply that breaks the format can stop with a new reason, `schema_enforcement_failed` |
+| Haiku's real use in Phase 5 | Judging a list: about 360 output tokens a line. Explaining one line at a time: about 1,000 a call, most of it thinking |
+| The Anthropic balance | $8.08 by the ledger ($9.16 read 12/23, less $1.08 since). The next paid call will ask for a fresh reading |
+| Weight of a page | With the story taken out, the longest trial page is 28 KB compressed. All 618 pages come to about 35 MB (*estimated*), against 100 MB an upload. **A preview image for each would add about 85 MB** |
+
+## 3. What writing this doc found
+
+1. **The rule that decides which trials are about a cancer has to change.** Phase 5 asked NLM's index. The index is made by software, and on live data it fails both ways:
+   - **It hides trials that belong.** 25 recruiting trials name acute lymphoblastic leukemia and are not indexed under it, 15 of them for people 30 and under. Most say "B-cell ALL", which the index files under *Burkitt lymphoma*, among them a trial comparing blinatumomab with
+     and without nivolumab, and one for infants. Gliomas lose 14, Hodgkin lymphoma 8; several have no index terms at all.
+   - **It shows trials that don't.** It puts Ewing sarcoma *under* osteosarcoma, so 13 trials that never name osteosarcoma come up for it. Non-Hodgkin lymphoma brings 29 that don't name it, including a study of asthma and one of math skills. And a trial that
+     lists its condition as "Pediatric ALL", meaning *all children*, is filed under leukemia.
+   - **Fix: read the trial's own words.** A trial is listed when its title, its conditions or its keywords name the cancer (§5.2). It is simpler, a parent can check it, and it is far easier to hold equal in two languages. D1.
+2. **A search by a cancer's name misses the trials open to many cancers,** and for a child whose cancer came back those may matter most. Two of Merck's trials for children with relapsed solid tumors name no cancer at all. So there is a second list, for trials that name a
+   wider group (D2). **With both lists, 0 to 5 trials a cancer are left that only their rules name.** That is the number finding 9 of the scope doc asked for, and the methods page can state it.
+3. **The same fault touches the story pages, which are built.** *(Corrected the same evening, after reading the rules themselves: the first draft said 4 of Jess's 8.)* Three of Nora's 8 trials are not about her leukemia: the Amish and Mennonite registry, the skin color and oxygen
+   sensor study, a lymphoma transplant trial. Three of Jess's 8 take Ewing sarcoma and other cancers, and not osteosarcoma; a fourth names no osteosarcoma but takes any bone sarcoma. And **16 trials that do name Nora's leukemia are in her "set aside" list for that reason alone.**
+   The fault is in one rule of Phase 5 (its condition rule). **It does not reach the benchmark,** which uses NIH's patients, trials and labels and never this index, nor the four stories, the splitter, the prompts or the site's code. D6.
+4. **A wrong filter fails silently.** Asked for `ages:bogus`, the API answers normally with zero trials. If ClinicalTrials.gov renamed the filter we use, the page would tell every parent there is nothing. So **zero trials from the search is treated as a failure, never as an
+   answer** (§5.4).
+5. **The splitter stays in Python.** It is 844 lines, locked, and took three versions to get right. A second copy in the browser would be a second thing to get wrong, and a rule on the wrong list means its opposite. The browser only asks whether the live text is the text we read (§8).
+6. **"Nothing you enter reaches this project" needs one honest addition.** Opening a trial's page asks our host for that page, as on any site, and the page then asks ClinicalTrials.gov about that trial. The words beside the button say so.
+7. **`crypto.subtle` does not exist on a page served over plain `http`,** which is how his phone reaches the preview. The freshness check uses a small checksum of its own; nobody is being defended against, only a change noticed.
+
+## 4. The shape of it
+
+- **The search is on the home page, and the results appear there,** under it. No second page to hand a child's details to, and nothing in the address bar.
+- **Every trial the finder can list has a page of its own,** `/trials/NCT01234567/`, written at build time as finished HTML like the 32 (D3). Three forms:
+
+| Form | Which | What the page holds |
+|---|---|---|
+| Explained | as many of the 563 as the money reaches | every rule in the trial's words, plain words, a question, NCI's definitions |
+| Not explained yet | the rest of the 563 | the same cards without plain words; one line at the top says so, instead of a line on every card |
+| Not in two lists | the 55 | the trial's whole text as it wrote it, unbroken, and the link to its record |
+
+- **A trial that opened after our copy** has no page here. Its result links straight to ClinicalTrials.gov and says why.
+- **No label anywhere,** no child's name, no story. The four stories keep their own pages.
+- **Without JavaScript:** the search is hidden; the live search's link, NCI's phone line and the four stories stand in its place. A trial's page works whole, but for the freshness check, and says so.
+
+**Files.** New code in `src/nightingale_coxcomb/finder/` (standard library only, but for the runner). Data in `demo/finder/`: `cancers.json`, `snapshot/<date>/`, `expected.json`, `prompts/`, `runs/`, `trials/`. The site's part in `web/src/site/finder/` and `pages/`. **The repo's root does not grow.**
+The splitter, the locks, the stories, their records and everything under `instrument/` are not touched.
+
+## 5. The search
+
+### 5.1 The cancers (`demo/finder/cancers.json`)
+
+33 entries in five groups, named from NCI's list of childhood cancer treatment summaries (`cancer.gov/publications/pdq/information-summaries/pediatric-treatment`, read today). Each has the name shown, the words searched for, the phrases that name it, its group, and NCI's page.
+
+| Group | Entries |
+|---|---|
+| Leukemia and other blood cancers | ALL; AML; chronic myeloid leukemia; juvenile myelomonocytic leukemia; myelodysplastic syndrome; Langerhans cell histiocytosis |
+| Lymphoma | Hodgkin; non-Hodgkin |
+| Brain and spinal cord tumors | medulloblastoma; glioma, including astrocytoma; DIPG and other diffuse midline gliomas; ependymoma; ATRT and other rhabdoid tumors; craniopharyngioma; germ cell tumors in the brain; choroid plexus tumors |
+| Bone and soft tissue | osteosarcoma; Ewing sarcoma; rhabdomyosarcoma; other soft tissue sarcomas; desmoid tumor; chordoma |
+| Other solid tumors | neuroblastoma; retinoblastoma; Wilms and other kidney tumors; hepatoblastoma and other liver cancers; germ cell tumors outside the brain; thyroid; melanoma; adrenocortical; nasopharyngeal; pheochromocytoma and paraganglioma; pleuropulmonary blastoma |
+
+**"Something else, or not sure"** is always the last choice. It leads to the live search and NCI's phone line, and runs nothing. **Left out:** childhood forms of adult cancers NCI also lists (breast, colorectal, bladder and others). They go through that last choice.
+
+### 5.2 The rules, each the same for everyone
+
+1. **Named:** the title, official title, conditions or keywords hold one of the cancer's phrases. Both sides are lower-cased, and anything that isn't a letter or a digit becomes a space, so "B-ALL" and "B ALL" are the same. Whole words only. "Pediatric ALL" alone does not count as leukemia.
+2. **Wider group:** not named, and the same fields hold a wide phrase of the cancer's group ("solid tumor", "sarcoma", "brain tumor", "leukemia", "hematologic malignancy").
+3. **Age.** A parent gives whole years, so a child of 1 is anywhere from 1 to nearly 2. A trial is set aside only when **no** day of that year fits its limits. The trial's own ages are on every result.
+4. **A US site that is itself recruiting,** as in Phase 5. The state chooses only the grouping. Puerto Rico is on the list of places; today every trial with a site there also has one in a state.
+
+A trial that fails 3 or 4 is in the closed "set aside" list with its reasons. One that ClinicalTrials.gov returned but that fails 1 and 2 is counted there under one line, "doesn't name this cancer or its wider group", and listed.
+
+### 5.3 The same rules in two languages
+
+Python writes `expected.json`: for every study in the finder's snapshot **and** Phase 5's (721, many of them foreign or for adults), what each rule says for each cancer and each age from 0 to 21. A TypeScript test works out the same from the same records, and any difference
+fails. On the four stories' exact ages, the age rule must also equal Phase 5's.
+
+### 5.4 Asking ClinicalTrials.gov
+
+- **What is sent:** the cancer's search words, "recruiting", "United States", and "children" (left out for ages 18 to 21), and the list of fields wanted. **Never the age or the state.** The wider list is a second search, sent only when the reader opens it.
+- **How:** `fetch` without credentials, so the cookie its API sets is not kept; 15 seconds, then it gives up; every page of results followed; one small call for the date the data was processed, which its Terms ask to be shown.
+- **When it fails** (no network, an error, an answer that isn't what we expect, or zero trials): one plain sentence, the live search's link, NCI's phone line. Never an empty list.
+- **What it returns is put on the page as text, never as HTML.** A test feeds it a trial whose title is a script.
+- **The security policy gains one line,** `connect-src 'self' https://clinicaltrials.gov`, in `vercel.json`, `vite.config.ts` and the test that holds them equal. `'self'` is for our own list of which trials have a page.
+
+### 5.5 The results
+
+1. "ClinicalTrials.gov lists N recruiting trials that name this cancer and take a child of this age", the date of the data, and what the filters can't tell. **The live search is linked first.**
+2. **Trials with a site recruiting in the chosen state,** then **the others.** In each, studies that test a treatment, then other studies (registries, surveys, supportive care), by what the record itself says (D4). Inside each, by NCT number. The page says that order means nothing.
+3. Each result: the title, the kind of study, the ages, how many places and where, and whether this site has it in plain words.
+4. **Closed: trials open to a wider group,** with a sentence on what that means. Then **closed: set aside,** with reasons. Then what the search can miss, and NCI's phone line, whose people search by hand.
+
+**Going back from a trial brings the results back.** The three choices are kept in the browser's own history for that tab, not in the address and not in storage, and the search is asked again. Focus moves to the results' heading, and a screen reader is told how many there are.
+
+## 6. A trial's page
+
+The card he picked, with no story: the number, what it is listed under, the rule in the trial's words; beside it, "Written by an AI model. Not checked by a doctor.", the plain words, the question, NCI's definition of a word, the notice. **Every rule has a question here,** because no label says it isn't needed.
+Above the cards: title, number, what kind of study, ages, places by state, the date we copied it, the freshness line (§8), the notice.
+
+- **A line that is not a rule** (a note, an introduction, "None") keeps its place and its quiet form, as on the 32.
+- **A line whose plain words were withheld** keeps the rule, "No explanation is available for this rule", and the standing question.
+- **The notice's wording changes** for these pages: it now speaks of a made-up child, and there is none here.
+- `trial.ts`, `Questions.tsx` and `print.css` are used as they are where they can be; `Card.tsx` splits into the shared half and the story's half, and **the 32 pages must come out of the build unchanged to the byte.**
+
+## 7. Notes that stay on the device
+
+In the gathered questions, checking a box opens a small space to write in, and what is written prints under that question. Each card has a link to its question, so a reader can mark one while reading. The note is held by the open page and nothing else: no storage, no request, and the browser is told not to
+remember it. The page says that it is gone when the page closes, or if they go to another page. Without JavaScript there is no note box, and the printed sheet still has its two lines to write on.
+
+**Also asked here, from his phone (12/27): a trial page "is quite long".** These pages lose the label, the "what the story says" part and the closed copy of the story in every card (46% of the words in the file, though most of that was closed on the screen). The gathered
+questions are not what makes a page long. **So a 90-rule trial will still be long,** because every rule is always shown; the previews and the fresh readers say how much it matters.
+
+## 8. Is it still current?
+
+When a trial's page opens, a script asks ClinicalTrials.gov for that trial's rules, status and date (6 KB) and compares the rules with a checksum of the text we read. The build writes the checksum with the script's own function, so there is one version of it.
+
+| What it finds | What the reader sees |
+|---|---|
+| The same rules | "Checked just now: these are the rules on ClinicalTrials.gov today." |
+| **Different rules** | **Our cards, their plain words and their questions are hidden.** In their place, the trial's current text, whole, as it wrote it; a sentence that it changed since our copy; the link |
+| No longer recruiting | A line saying so, above everything, with the link. The rest stays |
+| No answer | "We couldn't check today", the date of our copy, the link. The rest stays |
+
+*This goes past the scope doc, which hid only the plain words.* Old rules shown as if they were current are worse than no cards at all.
+
+**How fast this wears out is not known.** The phase re-reads every trial at its close, and Phase 7 again in launch week; the two counts are published.
+
+## 9. The plain words
+
+### 9.1 Who writes, who reads
+
+**Haiku 5.5 writes, Sonnet 5.6 reads every line,** both by Batch. No story and no child is in any of it. Each line goes to the page only if the code's checks pass and the reader raises nothing serious.
+
+### 9.2 The writer (`plain-v1`)
+
+- **One call a list, at most 25 lines,** cut between groups as in Phase 5. It sees the trial's title and conditions, the whole list as an outline, and the positions to explain. About 540 calls for the first 222 trials.
+- **It returns, for each line:** `position`; `starts`, the line's first five words, copied; `kind` (rule, introduction, note, none, reads against its list, unclear); `means`, one or two sentences; `ask`, one question.
+- **Built from `explanation-v5`,** whose hard-won lines carry over: which way a rule points, never wider or narrower, what a wait is counted from, whom a rule is about, the never words. Everything about the story and the labels goes. New: "your child" in the question only, never in `means`; and the "only one has to fit" remark is **not written at all**,
+  because in Phase 5 it was the commonest serious fault (§18c there).
+- `starts` replaces copying the whole line. Phase 5 lost eleven lines at once to one bad copy, and copying doubles the output.
+
+### 9.3 The checks in code, then the reader
+
+**Code** (a line that fails is not shown, and is not asked again): the reply is whole and from the right model; every position once, none added; `starts` is that line's own; the never words; no number that is not in the rule or the lines above it; at most 60 words; a question that ends in a question mark. Reading level is measured, not a failure.
+**A line that is not a rule** keeps its plain words out.
+
+**The reader** (`read-v1`, `effort: low`) gets a whole trial at once: each rule, what stands above it, and the plain words, and no hint of who wrote them. It returns only the lines at fault, each with a kind from a fixed list, *serious* or *minor*, and a sentence. *Serious* is as in Phase 5: a parent would believe something false about the trial. **A serious one is withheld.** No
+one argues with it: Phase 5's third model rejected most of the strict reader's objections, but settling 7,000 lines that way costs more than the lines are worth.
+
+### 9.4 The rehearsal, and its bar, written before it runs
+
+1. **The first Batch is two requests,** to prove the format and Sonnet 5.6's settings.
+2. **Development on Phase 5's eight development trials,** at most three rounds on Haiku. Opus reads every line.
+3. **Then the prompts are locked, and tried once on the 32 trials of the stories,** 1,001 lines whose kind is already known and which three models have read. **Twenty mistakes are planted** before the reader sees them: eight rules turned round, and twelve of six other kinds (made wider, made narrower, a wait from the wrong moment, a changed number, an "unless"
+   dropped, the wrong person). Opus reads 200 lines drawn by seed, without seeing what the reader said.
+
+**The build may start only if:**
+
+| | Bar |
+|---|---|
+| The reader finds the planted mistakes | all 8 turned round, and at least 10 of the other 12 |
+| What gets past the reader, in Opus's 200 | **no rule told backwards**, and at most 2 lines with any serious fault |
+| Kinds | at least 9 of the 10 lines that read against their list or are unclear are flagged; at most 10 of the true rules are called something else |
+| Lines lost to code checks | at most 3 in 100, and no whole call |
+| Money | the measured cost a line covers at least the first 222 trials inside line 8 |
+
+**If Haiku misses,** the prompt is not tuned on the 32 to pass. It comes back to him with the measured price of Sonnet writing fewer trials. **The bar's weak point, named:** Opus and Sonnet and Haiku are one company's models and can share a blind spot; 200 lines with none backwards still allows about 1 in 70.
+
+**What it should cost** (*estimated; the reader's thinking is the unknown*):
+
+| Piece | Estimate |
+|---|---|
+| Development and the rehearsal | $0.50 to $0.80 |
+| Writing the first 222 trials: about 2.4M tokens in, 3.1M out | $0.90 |
+| Reading them: about 1.5M in, 0.2M to 0.4M out | $2.40 to $3.60 |
+| Held back for trials that change before the launch | $0.50 |
+| **Total** | **$4.30 to $5.80, of $6.00** |
+
+### 9.5 The order, so that stopping anywhere is safe
+
+A trial is explained when all of its lines are written and read. They are done in this order, and **the methods page publishes it:** (1) trials of a treatment with an upper age limit of 30 or less: 171 trials, 6,338 lines; (2) other studies with that limit: 51, 586; (3) trials of a treatment up to 40: 31, 1,339; (4) the rest, youngest limit first. *Expected: 1 and 2 done, 3 if the
+reader is cheap.* A parent of a four-year-old with leukemia would then find plain words on 37 of the 75 trials listed, and a parent of a fifteen-year-old with osteosarcoma on 16 of 47, because more of a teenager's trials also take adults.
+
+### 9.6 The runner and the money
+
+- **Its own small runner,** `finder/run.py`, on `run/backends.py` and `run/spend.py`: requests saved before they are sent, replies saved before they are read, write-once, provenance beside them, his typed yes for each Batch. The rehearsal is checked by its true worst case and the build by 1.5 times its measured cost, so it goes in several Batches.
+- **`spend.py` learns line 8.** `prices.toml` gains Sonnet 5.6, and the date of the reading becomes today's; many tests read that file at an older fixed date, so they get a copy of their own first (Phase 5 Part B §18a left this).
+- **It can open nothing outside `demo/finder/`,** the splitter and Phase 5's list of kinds. A test fails if it reaches a test patient, a story or `scratch/`.
+- **`make demo-check` rebuilds every trial's record** from the snapshot and the saved replies, and fails on any difference.
+
+## 10. The home page
+
+What it must do in ten seconds: say what the site is, show the search, and make clear that the four stories are examples. **Two or three throwaway previews, in the look he picked, with the real search working in them** and real results: he picks (step 1). They try different answers to three questions: how much stands above the search; whether the notice comes before or after it;
+and how the results and the stories share the page. A trial's page and a page of results are in the same previews, because the rows are new too.
+
+**Whatever he picks:** the notice is above the first result; what is sent is said beside the button; the stories' heading says they are examples. The header gains a way to the search.
+
+## 11. Words
+
+About 45 new pieces: the search and its choices, what is sent, the results and their groups, the wider list, what can be missed, the four freshness lines, the failure sentence, the note box, the new notice, the home page, and changes to about and help. **Drafted by Claude, flagged `draft` in `copy.json`, blocking a deploy until he approves each,** as in Part A. The lines most
+likely to be misread go to him first: the count, the wider group, and "different rules".
+
+**The words the site may use of itself** (`planning/06` §4.1 as patched): it *lists* trials that *name* a cancer. It does not match, rank or choose, and "for you" and "for your child" are not said of any list.
+
+## 12. Checks in code, added to Part A's
+
+1. **Two languages, one answer** (§5.3), and every line of every trial on its page exactly once, with plain words only where the record shows them.
+2. **Privacy:** in all three browser engines, a search and an opened trial make requests to this site and `clinicaltrials.gov` and nowhere else; the age and state are in none of them; no cookie is kept; nothing is in storage or the address.
+3. **Failure:** the network blocked; a slow answer; a 500; a 429; HTML instead of JSON; a missing field; zero trials; a page of results that repeats; a hostile title. Each leaves the reader somewhere useful.
+4. **Freshness:** the four rows of §8, with changed records.
+5. **`pages.py`** runs over all of the pages. `axe-core` runs over all page forms and a seeded 40 of the trials, not 618, to keep CI near its 7 minutes; the whole set runs once at the close.
+6. **Weights:** a page 45 KB as now. **Scripts: 25 KB compressed in all, from 10**; Part A's doc allowed 40. **One preview image for all of the trial pages** (§2), so the rule that each page has its own is loosened for these and no others.
+7. `screens.mjs` gains the results and the three forms of a trial's page.
+8. **`make finder-live`** (network, not in CI): each of the 33 searches, live, with counts against the last run. For the close, and launch week.
+
+**Left alone:** Phase 5's snapshot; its selection, sample and records too, but for D6.
+
+## 13. Order of work
+
+He asked for Opus throughout while usage counts half, to 2027-01-03; after that, Sonnet builds and Opus reviews. The scope calendar gives this phase 12/30 to 01/03.
+
+| Step | What | His part | About |
+|---|---|---|---|
+| **0a** | **D6: the story trials put right** (§13.1), before anything else | typed yes a Batch; two commits | 12/27-12/28 |
+| 0 | On approval: the dated patches (§15); `cancers.json` | reads the list of cancers | 12/27-12/28 |
+| 1 | **The previews:** home, results, a trial's page, with the live search in them | picks; on his phone too | 12/28 |
+| 2 | The snapshot; the rules in Python and TypeScript, held equal; `make finder-live` | | 12/29 |
+| 3 | The pages of all 618, without plain words; the freshness check; notes | **commit, with 0 and 2** | 12/30 |
+| 4 | The runner and prompts; the first two requests; development; the lock; the rehearsal and its bar | typed yes a Batch; **commit, before the build** | 12/31-01/01 |
+| 5 | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
+| 6 | The home page and results, for good; the words | approves the words; **commit, with 5** | 01/01-01/02 |
+| 7 | Every screen in three engines; the failure and privacy tests; a fresh reader told nothing; `docs/finder-explained.md`; the close | his phone; **commit** | 01/03 |
+
+Steps 5 and 6 can run side by side. *The dates are a sketch.* Nothing is deployed (Phase 6 decision 3).
+
+### 13.1 Step 0a: the corrected draw
+
+**As planned and built, 2026-12-27.** *What is `[done]` is said so; the rest is next.*
+
+- **The rule `[done]`.** `hard_rules.condition_rule` reads the trial's title, conditions and keywords for the names in `demo/settings.toml`. Each field is read on its own, so two conditions never join into a name. Rules 1, 3 and 4, the seed and the snapshot are unchanged.
+- **The draw `[done]`.** *A small change from what he approved, and in its spirit:* **a trial of the first draw leaves only if it fails the corrected rule,** and the places left go to the next in the same draw order. A plain redraw would have cost Lily a good neuroblastoma trial for a study of a breathing disorder. The eight development trials are passed over, because the
+  prompts were tuned on them. **So 25 of the 32 stay, and 7 are new:**
+
+| Story | Left | Came in |
+|---|---|---|
+| Nora | NCT02990572 (Amish and Mennonite registry), NCT03125642 (lymphoma transplant), NCT06529575 (oxygen sensors) | NCT04276870, NCT05480449, NCT05645718: all for B-cell ALL |
+| Jess | NCT06395103, NCT07172958, NCT07188532 (Ewing sarcoma and others), NCT06796543 (soft tissue or bone sarcoma) | NCT01790152, NCT04616560, NCT05235165, NCT06892678: all name osteosarcoma |
+| Sam, Lily | none | none |
+
+- **Naming is not taking.** NCT04616560 has osteosarcoma in its title, and its rules as they stand take only Wilms tumor and one other. It stays, because the draw decides; its own rules say so on the page. The finder will list trials like it, so its results page must say that a trial's rules are the last word.
+- **Trials that passed the checks:** 68 for Nora (was 63), 21 for Sam (19), 44 for Lily (40), 40 for Jess (50).
+- **The first draw is kept** in `demo/first-draw/`, and `build-1` still verifies on it, to the byte: 863 explanations. The 25 carried records did not change by a character. `demo-check` refuses a carried trial that is not the same in both draws.
+- **The lines `[done]`.** Claude read the 232 lines of the seven before anything was sent: 186 to judge, 5 settled in code, 41 with no label. `demo/roles.json` has each with its reason.
+- **The second build** (`build-2`, `demo/build-2.toml`): build-1's prompts, model and settings, unchanged, so nothing is tuned to these trials. 15 judgment calls, then at most 191 explanations. Projected from build-1's real cost: **about $0.75**. It can send nothing but the seven.
+- **The reads**, as in Phase 5 (Part B doc §11.1): Opus and GPT-6.2 Sol read every one, Gemini 4 Hydrogen settles what they dispute, no person. About $0.40.
+- **Then:** the records, the figures, the pages (two sentences of the story page change, his to approve; `waiting.ts` loses two trials), the word and screen checks, and one push for both commits. **Between the two commits the site cannot build,** because seven trials have no record, so the first is not pushed alone.
+- **For the methods page:** that the first draw was wrong, how it was found, what left and what came in.
+
+**The fresh reader** (scope DoD 6) is a new Claude session with no history, given the built site and a made-up child, asked what the site is for and what it would do. Two of them, one as a parent on a phone. **A wrong answer is a fix, tested again by a new one.** His question of 12/27, *how would a parent know how to use this*, is the test.
+
+## 14. Definition of done
+
+The scope doc's seven, made exact:
+
+1. For all 33 cancers the live search returns trials, and the two languages agree on every study in both snapshots.
+2. Every line of every trial page is there once; every line with plain words passed the code and the reader; counts of written, failed, withheld and shown are in `demo/finder/figures.json`, rebuilt by `demo-check`.
+3. The four freshness rows are tested, and each was seen once in a real browser.
+4. Every failure of §12 item 3 was seen, not only tested.
+5. Part A's checks, and §12's, pass in `make check` and CI. The story trial pages are unchanged but for the header, and for D6's 7.
+6. Two fresh readers, told nothing, say rightly what the site is for and how they would use it, and neither says it told them which trial suits a child.
+7. The rehearsal's bar was met before the build, and its results are published either way.
+8. Line 8 is at or under $6.00, with the launch's $0.50 still in it.
+9. The plain-English explanation is written, and the methods page's share (scope Delivers 9) is listed for Part B.
+
+## 15. On approval
+
+Dated patches: the scope doc (D1 to D5, the counts, §8's change); `planning/02` §2.6 and `planning/06` §7 (the finder's row: named and wider lists, kinds of study); the Phase 6 scope doc and Part A's doc (D6, one shared preview image); Phase 6.6's doc (it reads `demo/finder/trials/`, and its box goes on explained and unexplained
+trials, not the 55); Phase 7's (launch week: `make finder-live`, the re-read, the refresh); `docs/DATA-LICENSES.md` (what the browser asks for, and that a site showing live data meets the "current" condition better than a copy); `KNOWN-GAPS` and `ROADMAP`.
+
+## 16. Decisions for him
+
+1. **D1. How a trial is found to be about a cancer.**
+   (a) **My recommendation: by its own title, conditions and keywords** (§5.2). It finds the leukemia and glioma trials the index loses, and drops those that don't belong. *What it costs:* the finder's rule is no longer the one on the story pages, and the phrase lists are ours to keep right.
+   (b) NLM's index, as the scope doc says: it would leave out at least 25 recruiting leukemia trials. (c) Either one: nothing lost, but the asthma and math studies come back.
+2. **D2. The second list, "open to a wider group".**
+   (a) **My recommendation: yes, closed until opened.** It is where a relapsed child's options often are. *What it costs:* it is long (typically about 100 trials for a given age; from 58 to 211 in the cancers and ages tried), and many won't take that cancer; only their rules say. The page says exactly that.
+   (b) No list, only a sentence that such trials exist and NCI's phone line.
+3. **D3. A page here for every trial, or only for the explained ones.**
+   (a) **My recommendation: every one, 618.** Even without plain words, a parent gets the rules in two lists, NCI's definitions, questions to choose and a page to print, and Phase 6.6's box needs a page to stand on. *What it costs:* about 35 MB a deploy, and a longer build.
+   (b) Only the explained ones; the rest link to ClinicalTrials.gov. Smaller, and most of a teenager's results would lead off the site.
+4. **D4. Studies of a treatment listed before other studies.**
+   (a) **My recommendation: yes, under two headings,** by what each record says it is. Otherwise a parent meets registries and surveys mixed in with treatments, in number order. It groups; it does not rank.
+   (b) One list, with the kind written on each. (c) Leave the other studies out: no, that hides trials.
+5. **D5. Haiku writes, Sonnet reads, under §9.4's bar.**
+   (a) **My recommendation: yes,** with his typed yes before each Batch, as always. The bar is fixed by approving this doc. (b) Sonnet writes and nobody reads: about the same money for far fewer trials, with no second look.
+6. **D6. The story pages, where the index misfiled trials** (§3 item 3). **DECIDED 2026-12-27 ~4:15 PM (his): (a).** He called the fault fatal, and he was right that the first draft's answer, two sentences on the page, was too little. It had argued that a draw should not be redone because we dislike it. The rule
+   was faulty, and that was measured, whatever it drew.
+   (a) **Correct the rule and draw again, with the same seed and the same snapshot,** and publish what changed and why (§13.1). Line 6 reopened by $1.50.
+   (b) Leave the trials, and add two plain sentences on the pages and the counts in the methods. (c) Rebuild Phase 5 from the start: it would remake the work of trials that have nothing wrong with them, for about $5 the $30 does not have.
+
+**Smaller choices, his to overrule:** ages 0 to 21 in whole years, no months; "different rules" hides our cards (§8); no "back to top of results" memory beyond the tab; the reader's serious findings are final; the finder's trials get one shared preview image; the 32 trials also shown beside stories get a separate finder page, not linked to the story's.
+
+## 17. What is uncertain, named
+
+- **What Sonnet 5.6 spends thinking.** It decides whether 222 trials fit. The rehearsal measures it.
+- **Whether Haiku can do a list at a time** as well as it did a line at a time. Phase 5 tried only the second for explanations.
+- **How fast trials change.** One day's data showed none. If many do in a month, the finder needs a rebuild now and then, which is money after the launch; that is Phase 7's question.
+- **The phrase lists.** Read against today's data. A trial that writes its cancer some new way is missed until the list learns it. `finder-live` prints what the index has and the names don't, for a person to look at.
+- **How the search feels on a slow phone,** and 618 pages in CI.
+- **Whether two lists, two places and two kinds are too much for a frightened reader.** The previews are the first test, and the fresh readers the second.
+- **None of this has been seen by a parent, a nurse or a doctor.** Phase 7's outside review is the first time.
+
+## 18. Deliberately not in this phase
+
+The scope doc's list stands: nothing reads anything about a visitor's child; no server; no account, saving or alerts; no trials outside the United States; no labels; no typed search. Also not here: a filter by phase of trial or by distance; Spanish; plain words for the 55 trials whose rules can't be separated; a splitter v4 to reach them; any change to the four stories, or to their trials beyond D6.
+
+## Sources checked live 2026-12-27
+
+ClinicalTrials.gov API v2.0.5 (searches, single records, headers, a wrong filter); NCI's list of pediatric treatment summaries; Anthropic's pricing page, model deprecations page and the Sonnet 5.6 migration guide. In the repo: Phase 5's runs, records, snapshot and selection files (read only), and the built pages.

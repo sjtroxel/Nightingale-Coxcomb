@@ -13,12 +13,13 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from collections.abc import Mapping
+from collections.abc import Container, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
 from nightingale_coxcomb.demo import (
     DemoError,
+    builds,
     reads,
     requests,
     roles,
@@ -144,14 +145,29 @@ def _reads(read: reads.Reads, nct_id: str, readable: list[reads.Card]) -> dict[s
     }
 
 
-def build_records(found: runfiles.Evaluation, read: reads.Reads) -> dict[str, bytes]:
-    """``NCT ID -> bytes`` for every trial of a complete run."""
+def build_all(parts: Sequence[builds.Part], shown: Container[str]) -> dict[str, bytes]:
+    """The records of every build's trials that the site shows, each trial from one build."""
+    built: dict[str, bytes] = {}
+    for part in parts:
+        mine = build_records(part.found, part.read, shown)
+        if both := sorted(set(mine) & set(built)):
+            raise RecordError(f"{both[0]}: two builds explain it")
+        built |= mine
+    return {nct_id: built[nct_id] for nct_id in sorted(built)}
+
+
+def build_records(
+    found: runfiles.Evaluation, read: reads.Reads, shown: Container[str] | None = None
+) -> dict[str, bytes]:
+    """``NCT ID -> bytes`` for every trial of a complete run, or only for those in ``shown``."""
     run = found.run
     if not found.complete:
         raise RecordError(f"run {run['run_id']}: not every request has a final outcome yet")
     readable = reads.cards(found)
     built = {}
     for nct_id in run["trials"]:
+        if shown is not None and nct_id not in shown:
+            continue  # the corrected draw left it out
         trial = found.inputs.trials[nct_id]
         story = found.inputs.stories[trial.story_id]
         lines = [

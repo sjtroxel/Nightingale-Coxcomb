@@ -12,7 +12,7 @@ from tests.demo.builders import make_demo, nct, real_settings, study, take_snaps
 SETTINGS = real_settings()
 NB_STUDIES = [
     study(9),
-    study(2, minimum="30 Years", meshes=["Glioma"]),
+    study(2, minimum="30 Years", conditions=["Glioma"]),
     study(5, locations=[("Canada", "RECRUITING")]),
     study(7, minimum="30 Years"),
 ]

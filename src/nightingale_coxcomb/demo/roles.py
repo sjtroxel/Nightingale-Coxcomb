@@ -116,18 +116,25 @@ def _object(value: Any, where: str) -> dict[str, Any]:
     return value
 
 
-def trial_uses(demo_dir: Path) -> dict[str, tuple[str, str]]:
-    """NCT ID -> (story, use): each story's sampled trials, and the next two passed ones by draw value."""
+def trial_uses(draw_dir: Path) -> dict[str, tuple[str, str]]:
+    """NCT ID -> (story, use): each story's sampled trials, and its two development trials.
+
+    ``draw_dir`` holds a draw's ``sample/``: the demo's own folder, or ``first-draw/``. The first draw's files
+    do not name the development trials: they were the next two passed ones by draw value."""
     found: dict[str, tuple[str, str]] = {}
     for story in STORIES:
         where = f"sample/{story}.json"
-        record = _object(read_json(demo_dir / "sample" / f"{story}.json", where), where)
+        record = _object(read_json(draw_dir / "sample" / f"{story}.json", where), where)
         try:
             sampled = list(record["sampled"])
-            rest = sorted(
-                (s for s in record["studies"] if not s["sampled"]), key=lambda s: s["draw_value"]
-            )
-            extra = [s["nct_id"] for s in rest[:DEVELOPMENT_PER_STORY]]
+            if "development" in record:
+                extra = list(record["development"])
+            else:
+                rest = sorted(
+                    (s for s in record["studies"] if not s["sampled"]),
+                    key=lambda s: s["draw_value"],
+                )
+                extra = [s["nct_id"] for s in rest[:DEVELOPMENT_PER_STORY]]
         except (KeyError, TypeError) as error:
             raise RolesError(f"{where}: a field is missing or malformed") from error
         if len(sampled) != SHOWN_PER_STORY or len(extra) != DEVELOPMENT_PER_STORY:
@@ -159,9 +166,9 @@ class Roles:
     uses: Mapping[str, str]
 
 
-def load_roles(demo_dir: Path) -> Roles:
+def load_roles(draw_dir: Path) -> Roles:
     """``roles.json`` itself, checked for shape. Its positions are checked against the lines in ``trial``."""
-    path = demo_dir / "roles.json"
+    path = draw_dir / "roles.json"
     body = _object(read_json(path, "roles.json"), "roles.json")
     if body.get("schema_version") != SCHEMA_VERSION:
         raise RolesError(f"roles.json: `schema_version` is not {SCHEMA_VERSION}")
@@ -199,7 +206,7 @@ def load_roles(demo_dir: Path) -> Roles:
             roles[position] = role
         found[nct_id] = roles
         uses[nct_id] = use
-    expected = trial_uses(demo_dir)
+    expected = trial_uses(draw_dir)
     if {n: use for n, (_, use) in expected.items()} != uses:
         raise RolesError("roles.json: its trials and uses are not the sample's")
     return Roles(
@@ -294,20 +301,28 @@ def _lines(nct_id: str, units: list[dict[str, Any]], roles: Mapping[int, str]) -
 
 
 def load_trials(
-    demo_dir: Path, splitter_file: Path = splitter_score.SPLITTER_FILE
+    demo_dir: Path,
+    splitter_file: Path = splitter_score.SPLITTER_FILE,
+    draw_dir: Path | None = None,
 ) -> tuple[Roles, dict[str, Trial]]:
-    """Every trial's lines with their roles. The splitter's lock must match, or nothing is returned."""
+    """Every trial's lines with their roles. The splitter's lock must match, or nothing is returned.
+
+    ``draw_dir`` is an earlier draw's folder. A split file it lacks is the demo's own: the same trial, in both
+    draws, has one."""
+    draw_dir = draw_dir or demo_dir
     if splitter_score.lock_state(demo_dir, splitter_file) != "matches":
         raise RolesError("there is no splitter lock that matches splitter.py")
-    roles = load_roles(demo_dir)
-    uses = trial_uses(demo_dir)
+    roles = load_roles(draw_dir)
+    uses = trial_uses(draw_dir)
     locked_sha = splitter_score.sha256_of(splitter_file)
     blocks: dict[str, str] | None = None
     built: dict[str, Trial] = {}
     for nct_id in sorted(uses):
         story_id, use = uses[nct_id]
         if use == SHOWN:
-            path = demo_dir / "split" / f"{nct_id}.json"
+            path = draw_dir / "split" / f"{nct_id}.json"
+            if not path.exists():
+                path = demo_dir / "split" / f"{nct_id}.json"
             body = _object(read_json(path, f"split/{nct_id}.json"), f"split/{nct_id}.json")
             if body.get("nct_id") != nct_id or body.get("splitter_sha256") != locked_sha:
                 raise RolesError(

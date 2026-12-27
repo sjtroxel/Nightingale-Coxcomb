@@ -449,7 +449,8 @@
         {
           "key": "drawn-checks",
           "voice": "own",
-          "text": "These are 8 of the {passed} recruiting trials that passed four simple checks: the trial is open to {name}'s age, ClinicalTrials.gov files it under {cancer}, a place in the United States is recruiting, and its rules come in two separate lists.",
+          "draft": true,
+          "text": "These are 8 of the {passed} recruiting trials that passed four simple checks: the trial is open to {name}'s age, it names {cancer} in its title, conditions or keywords, a place in the United States is recruiting, and its rules come in two separate lists.",
           "slots": ["passed", "name", "cancer"]
         },
         {
@@ -483,7 +484,8 @@
         {
           "key": "aside-2",
           "voice": "own",
-          "text": "Not filed under {cancer} by ClinicalTrials.gov",
+          "draft": true,
+          "text": "Trials that don't name {cancer}",
           "slots": ["cancer"]
         },
         {

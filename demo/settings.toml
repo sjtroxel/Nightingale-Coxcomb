@@ -1,8 +1,12 @@
 # The demo's settings (Phase 5 Part A IMPLEMENTATION doc §6, §8.1, §19 D2).
 #
 # Committed before the snapshot, so no age and no seed is chosen after the trials are seen. The stories are
-# made up. `index_term` is NLM's MeSH term for the story's cancer (the condition rule reads it); `display_name`
-# is what a set-aside reason calls it. `age_reference_date` is the date on which each story's age is as stated:
+# made up. `names` are the ways a trial can name the story's cancer in its own title, conditions or keywords, which
+# is what the condition rule reads (lower case, every run of other characters one space; whole words only).
+# *Changed 2026-12-27 (Phase 6.5 IMPLEMENTATION doc, D6):* until then the rule read NLM's index, by an `index_term`. The
+# index hid trials that name the cancer and passed trials that don't. "pediatric all" alone is not a name: trials use
+# it for "all children". `development` are the two trials a story's prompts were developed on (Phase 5 Part B doc
+# §9): nobody is shown them, so the draw passes over them. `display_name` is what a set-aside reason calls the cancer. `age_reference_date` is the date on which each story's age is as stated:
 # a story's birth date is that date minus its years and months, by calendar, and is used only for limits given
 # in weeks, days, hours or minutes. Read and checked by `nightingale_coxcomb.demo.settings`.
 
@@ -14,7 +18,27 @@ age_reference_date = "2026-12-21"
 [[story]]
 id = "all"
 query_cond = "acute lymphoblastic leukemia"
-index_term = "Precursor Cell Lymphoblastic Leukemia-Lymphoma"
+names = [
+  "acute lymphoblastic leukemia",
+  "acute lymphoblastic leukaemia",
+  "acute lymphocytic leukemia",
+  "acute lymphoid leukemia",
+  "lymphoblastic leukemia",
+  "lymphoblastic leukaemia",
+  "leukemia lymphocytic acute",
+  "leukemia lymphoblastic acute",
+  "leukemia acute lymphoblastic",
+  "acute b lineage leukemia",
+  "b all",
+  "b cell all",
+  "t all",
+  "t cell all",
+  "pre b all",
+  "childhood all",
+  "all childhood",
+  "relapsed pediatric all",
+]
+development = ["NCT04065399", "NCT04195633"]
 display_name = "acute lymphoblastic leukemia"
 age_years = 4
 age_months = 5
@@ -23,7 +47,8 @@ region = "the Midwest"
 [[story]]
 id = "medullo"
 query_cond = "medulloblastoma"
-index_term = "Medulloblastoma"
+names = ["medulloblastoma", "medulloblastomas"]
+development = ["NCT07087002", "NCT07242963"]
 display_name = "medulloblastoma"
 age_years = 9
 age_months = 2
@@ -32,7 +57,8 @@ region = "the South"
 [[story]]
 id = "nb"
 query_cond = "neuroblastoma"
-index_term = "Neuroblastoma"
+names = ["neuroblastoma", "neuroblastomas"]
+development = ["NCT01109394", "NCT02013336"]
 display_name = "neuroblastoma"
 age_years = 6
 age_months = 10
@@ -41,7 +67,8 @@ region = "the West"
 [[story]]
 id = "osteo"
 query_cond = "osteosarcoma"
-index_term = "Osteosarcoma"
+names = ["osteosarcoma", "osteosarcomas", "osteogenic sarcoma"]
+development = ["NCT02508038", "NCT05400603"]
 display_name = "osteosarcoma"
 age_years = 15
 age_months = 7
