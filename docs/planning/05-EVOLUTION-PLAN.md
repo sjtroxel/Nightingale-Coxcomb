@@ -41,6 +41,7 @@
   record is complete, no later than Monday 2027-01-04. **The 12/17 halfway re-plan (his, the same morning):** nothing
   slipped, no lever pulled; §5.3 item 2, the three-story cut, is not taken: four stories.
 - **Patched 2026-12-24 (his, Phase 6 scope doc's amendment):** §5's Phase 6 row, a third part (the showcase); §5.1, weeks 4 to 6 as they now stand.
+- **Added 2026-12-27 (his): two phases before the launch,** **6.5 `trial-finder`** (v0.6.5) and **6.6 `own-situation`** (v0.6.6). §3.2's last row, §5's table, §5.1's weeks 4 to 6, §5.3 and §6 are patched. Recorded in `docs/ROADMAP.md` §3.
 - **Patched 2026-12-18 (his, Phase 4 Part 2 IMPLEMENTATION doc D1):** §4.5 item 0 and §5's Phase 4 row, the fine-tuned
   arm is exported on the laptop, where the base arm was, not on the rented machine: the toy run found the pod's export
   differs from the laptop's by the machine alone (21 `ssm_a` tensors, 1 ULP).
@@ -116,7 +117,7 @@ in this plan can be changed later.
 | Reading-level measure and target | One function over the demo records (§4.4); re-run for free |
 | The site's look, its charts, its copy | The site reads static JSON (§4.3); it can be rebuilt without touching either pipeline |
 | Static host | The site is plain files; Vercel is the default, not a dependency |
-| A live "type your own story" mode | A new endpoint beside a static site, after v1.0 (§6); the precomputed pages do not change |
+| A live "type your own story" mode | A new endpoint beside a static site, ~~after v1.0 (§6)~~ in v1.0 since 2026-12-27 (Phase 6.6); the precomputed pages do not change |
 
 ## 4. The seams
 
@@ -245,6 +246,8 @@ than after them. Phase 5 starts once `06` is written.
 | **4. The fine-tuned arm** (the cut line) | v0.4 | The teacher confirmed by a live check and a 20-call timing run on a rented GPU, TREC only: **the dense Qwen3.5-27B by default** (§5.2, `08` H4); teacher calls run several at a time and sampled stratified by TREC's relevance labels (`07` §10, `08` M12); the toy end-to-end run: about 50 examples to an adapter that loads in Ollama and answers (`04` §2.2); teacher answers, as many calls as the cap buys; bf16 LoRA training with a held-out TREC slice; the export ~~on the rented machine~~ on the laptop, where the base arm's ran (§4.5; *patched 2026-12-18*); the arm scored on the test set **once**; the teacher's own test score as a reference result, and the teacher-beats-base rule applied (`07` §10, item 7) | Arm 5 scored under the tag, or **cut on the date in §5.1** and moved to v1.1; the GPU provider's balance and dashboard checked last (`04` §2.5) | about $4.30 / $8.00 (`03`'s lines 3-4 kept as the estimate; now all GPU time, unmeasured, re-priced in this phase) |
 | **5. The demo** (second track) | v0.5 | Four or five stories, his wording for anything a reader sees (`06` §6); a dated ClinicalTrials.gov snapshot; hard rules in code with tests (`04` §3.7), recruiting read from US sites' own status and location shown, never used to set a trial aside (`02` §2.6, `08` M9); **the published trial-selection rule: a seeded sample of up to 8 per story** (`08` H3); the splitter, keeping group headings, scored against NIH's split trials and tested on real pediatric records with groups (`04` §3.3, `08` M7); prompts developed on Haiku 5.5; the judgment checks before any explanation is written (quote, evidence for "doesn't stand in the way", `08` H2), timing rules marked (`08` M8), then the label-match and reading-level checks (`04` §3.2); one or two Sonnet 5.5 builds | Every rule of every judged trial is shown, with its explanation or with "no explanation is available" (`08` H1); every record has passed or is marked; every story's trials are set aside with reasons, sampled by the rule, or judged rule by rule; a person has read every explanation shown, or the published sample is fixed (`04` §3.2) | $5.60 / $5.50 (two Sonnet builds fit the cap only if the first costs $2.50 or less, `03` §4) |
 | **6. The site** | v0.6 | `06`'s family-first site: home, the stories, each trial's rule-by-rule view, then results and methods one click away; the notice on every page (`04` §3.1); the independence statement (`04` §5.3); the snapshot date and live links (`04` §3.4) | A person has read every page a visitor can reach (`04` §3.1); the methods page lets a skeptical reader re-run every arm from published inputs (*patched 2026-12-06, his, Phase 6 scope doc decisions 3 and 4:* shown by three checks: re-scoring in CI from the committed raw replies, failing on any difference; request reconstruction by a fresh session, byte for byte, with no model call; and a test that every rule in the demo's records is on its page. The site is built and previewed locally and deployed once, complete, at the close, still `noindex`. *Patched 2026-12-24, his:* a third part, the showcase and its film, `phase-6-site-part-c-IMPLEMENTATION.md`) | $0 |
+| **6.5. The trial finder** (*added 2026-12-27, his*) | v0.6.5 | `docs/phases/phase-6.5-trial-finder.md`: search recruiting US trials by cancer, age and state, in the reader's browser; any trial rule by rule, with plain words made in advance; the home page leads with it | The search agrees with the Python rules by test; every rule on its page; changed trials show no plain words; a fresh reader can say what the site is for | at most $6.00 (line 8) |
+| **6.6. Your own situation** (*added 2026-12-27, his*) | v0.6.6 | `docs/phases/phase-6.6-own-situation.md`: a parent's own words set beside each rule, by one function that can answer only in numbers; consent, privacy page, limits; its own risk pass | The bar written first is met; nothing but numbers can come back; every limit seen to work | at most $2.00 to build, $5.00 for the first month (lines 9 and 10) |
 | **7. Write-up and launch** | v1.0 | **A pre-launch outside review** of the finished site, results and README by another vendor's model, with its claims verified (added 2026-12-02, his yes; Horizon Compact never got one); README and launch post (his prose, `00` §10), the plain-English write-up, the standing reply for families (`04` §3.5), ClinicalTrials.gov's current terms read (`01` §3) (*patched 2026-12-06, Phase 7 scope doc finding 1:* **not here**: read in Phase 5, before any trial text is committed; NCI's reuse policy in Phase 6; this phase instead runs **the launch checks**: the help services re-checked within a week of launch, Vercel's free-tier terms, what a search result shows for each page type, and the outside review's findings resolved, **then `noindex` off**), a definition-of-done audit against `00` §8, published in the repo as Horizon Compact's was | The outside review's findings each fixed or answered; every item in `00` §8 checked with evidence, partial passes marked partial; total spend at or under $30 | $1.00 / $1.25, **inside the $30** (*patched 2026-12-03, `08` §5 item 3*; the review script gives the answer its own room, `08` §6) |
 
 **Total: about $21.35 central, caps $29.97**, including the $0.97 already spent on `08` (`03` §4, patched 2026-12-03),
@@ -274,6 +277,20 @@ each session reports where the build stands against it.
 *Patched 2026-12-24 (his): weeks 4 to 6 as they now stand,* the benchmark and the demo both being done early: previews 12/26-12/27; Phase 6 Part A to about 01/01;
 the showcase's first layer by about 01/05; Part B by 01/07, **the checkpoint** (if it is unfinished, the showcase's second layer waits until after v1.0); the second
 layer and the film by 01/11; one deploy by 01/13; Phase 7 and **v1.0 on 01/17**.
+
+*Patched 2026-12-27 (his): the two new phases go in, nothing is cut, and v1.0 moves from 2027-01-17 to* ***about Sunday 2027-01-24, and no later than 01/31.*** He accepts late January in exchange for both features working. The dates below are a sketch,
+as always.
+
+| Dates | What |
+|---|---|
+| 12/27-12/29 | The two scope docs approved (`[done 12/27]`); Phase 6 Part A steps 6 and 7 |
+| 12/30-01/03 | **Phase 6.5**, the trial finder |
+| 01/04-01/08 | **Phase 6.6**, your own situation. **Checkpoint Friday 01/08:** if its bar is not met, the showcase waits |
+| 01/09-01/11 | Phase 6 Part B: results and methods, with the two new phases in the methods |
+| 01/12-01/15 | Phase 6 Part C, the showcase's first half |
+| 01/16-01/18 | Its second half and the finished film: the first thing to go to after v1.0 if this runs late |
+| 01/19-01/20 | The close: cold reads, his page look, one deploy, still hidden from search |
+| 01/21-01/24 | Phase 7 and **v1.0**; the launch post after it, on his date. The week to 01/31 is room for a slip |
 
 *The calendar as written 2026-12-02, kept as the record:*
 
@@ -359,6 +376,8 @@ In this order, each cut stated on the methods page:
 3. **One Sonnet demo build instead of two** (`03` §4.2).
 4. **The memorization probe** (`04` §1.2), if it was adopted in `07`.
 
+*Added 2026-12-27:* **the showcase gives way before Phases 6.5 and 6.6 do**, second half first, then the first; after that the date moves. The bar and the safety tests of Phase 6.6 are on the never-cut list.
+
 **Never cut:** `07` tagged before any test run; the alignment review; the scorer's 0.873 check; the parse-failure and
 interval reporting; the notice on every page and a person reading every page before launch; the quote check; the rule
 that no Claude output and no test patient is ever training data; the $30 limit.
@@ -374,7 +393,7 @@ and anything after it is his cash.
 | **More conditions** | Stories for a rare childhood disease that is not cancer, first candidate sickle cell disease or cystic fibrosis (`00` §6) | Demo record (§4.4) | Second |
 | **A Claude teacher, only with written approval from Anthropic** | The "learn from Claude" version he would have preferred (`04` §2.1, option B) | Training file (§4.5), with the provenance rule changed only on that approval | Whenever an answer arrives, if he asks |
 | **A second student size** | Qwen3.5-2B or 9B through the same path, to show how accuracy grows with size | Model interface (§4.1), export path (§4.5) | Third |
-| **"Type your own story"** | A live mode, rate-limited and budget-capped (`00` §6) | A new endpoint beside the static site; **the first always-on component**, so it gets its own risk pass, and the first time a visitor's medical details would be sent anywhere | Fourth, and only after its own risk register |
+| ~~**"Type your own story"**~~ (*moved into v1.0 on 2026-12-27, his: Phase 6.6*) | A live mode, rate-limited and budget-capped (`00` §6) | A new endpoint beside the static site; **the first always-on component**, so it gets its own risk pass, and the first time a visitor's medical details would be sent anywhere | Fourth, and only after its own risk register |
 | **A trial watch** | Flags newly opened trials that fit a story | Demo record (§4.4), a scheduled snapshot | Fifth |
 | **Retrieval and ranking** | TrialGPT's other two stages | Frozen test set (§4.2) | Sixth: the largest, dropped with the budget (`02` §4) |
 

@@ -13,9 +13,11 @@
 - **Patched 2026-12-23 (his, Phase 5 Part B IMPLEMENTATION doc D1-D5):** §2.6 step 5, which lines are judged, silence and
   alternatives; step 6, the evidence rule covers every label; step 7, one call per line; step 8, the reading-level code;
   the call count and cost of a build.
+- **Patched 2026-12-27 (his):** the shape in one line, new §2.8 (the finder) and §2.9 (a family's own situation), and §4's first item: v1.0 has one small function.
 - **Reads with:** `00` §4 (principles), §5 (the measurement), §6 (the demo); `01` (the sources).
 - **Shape in one line:** one Python pipeline with swappable model backends produces two sets of static JSON, the
-  benchmark results and the demo, and a static site reads them. **No server and no model call per visitor.**
+  benchmark results and the demo, and a static site reads them. ~~**No server and no model call per visitor.**~~ *Patched 2026-12-27:* **no server and no model call, except one function,
+  called only when a parent asks for their own situation to be read (§2.9).**
 
 ---
 
@@ -176,6 +178,18 @@ no API keys, makes no model calls, and is hosted on **Vercel** directly (no AWS)
 and the patient stories first, then each trial's rule-by-rule view, then the results and methods pages one click
 away.
 
+### 2.8 The trial finder (*added 2026-12-27, his; Phase 6.5, `docs/phases/phase-6.5-trial-finder.md`*)
+
+- **The search runs in the reader's browser,** straight to ClinicalTrials.gov's API, which allows it (*verified 2026-12-27*). It sends the cancer's name, and the number of a trial the reader opens. The age and state are used on the device.
+- **The hard rules of §2.6 step 2 run there too,** in TypeScript, and a test holds them equal to the Python ones on every study in the committed snapshot.
+- **The plain words are made in advance,** by §2.6's pipeline without a story: split, explained, checked in code, read by a second model, committed. The splitter is the locked v3.
+- **The page compares the live record's rules with the text the plain words came from,** and hides them if it changed.
+
+### 2.9 A family's own situation (*added 2026-12-27, his; Phase 6.6, `docs/phases/phase-6.6-own-situation.md`*)
+
+One function on Vercel. In: a trial's number and the parent's numbered sentences, with their consent. Out: **which sentence goes beside which rule, as numbers, and nothing else.** Code checks the numbers; the page shows
+the parent's own words. Nothing is stored and no text is logged. Its key is its own, in a workspace with a monthly maximum.
+
 ## 3. The repo
 
 - **Language and tools:** Python with `uv`, the Anthropic SDK pinned to an exact version, `pydantic` for every
@@ -213,7 +227,7 @@ away.
 ## 4. What this design deliberately leaves out
 
 - **No server, no database, no user accounts.** Nothing a visitor types is ever stored or sent anywhere, because in
-  v1 a visitor types nothing (`00` §6).
+  v1 a visitor types nothing (`00` §6). *Patched 2026-12-27 (his):* **no database and no accounts still.** One function exists (§2.9); what a parent writes is sent only with their consent, and never stored by this project.
 - **No AWS** (`00` §9, decided).
 - **No re-running TrialGPT's GPT-4.** Their published numbers are cited. The scorer reproduces 0.873 from their
   saved answers, which proves the comparison is like for like without spending anything.

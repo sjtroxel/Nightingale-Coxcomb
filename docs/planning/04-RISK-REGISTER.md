@@ -17,6 +17,7 @@
 - **Patched 2026-12-21 (his, Phase 5 Part A IMPLEMENTATION doc D1):** §3.3, the splitter's known answer is today's
   records that still hold NIH's split text word for word, scored once on a held-out half.
 - **Patched 2026-12-26 (Phase 6 Part A step 0):** §4.4, Vercel's free-plan terms checked.
+- **Patched 2026-12-27 (his decision to add Phases 6.5 and 6.6):** new §3.10 to §3.13, a family's own child; §4.3, a second key; new §4.5, a live feature's bill. The full pass is in `docs/phases/phase-6.6-own-situation.md`.
 - **Read after:** `03-COST-MODEL`. **Read before:** `05-EVOLUTION-PLAN`.
 - `03` covered money. This covers everything else that can go wrong, mapped before any code. As with Horizon
   Compact, **the risks that matter most are about whether the measurement means anything.** This project adds a
@@ -366,6 +367,28 @@ leukemia studies the API returned. **Mitigation:** recruiting read from US sites
 used to set a trial aside (`08` M9); then a seeded random sample of up to 8, with the page saying how many passed and
 linking to the full search (`02` §2.6). **Owner:** `02` §2.6, `06` §7.
 
+### 3.10 HIGH — A judgment about a real child (*added 2026-12-27*)
+
+Until now every child on the site was made up. If a model labels a real child against a real trial, a wrong label reaches a family with nobody in between: Phase 5's reads withheld 26 of 862 labels, and a live page has no reads.
+Anthropic's Usage Policy (in effect 2026-12-08) also asks that a qualified person review anything "determining eligibility for" a treatment before the individual sees it. **Mitigation:** no label on a visitor's situation. The model returns
+only numbers, code shows the parent's own words beside the rule, and the question goes to the care team. The policy is read again before the launch (*his, 2026-12-27: Anthropic is not asked*). **Owner:** Phase 6.6.
+
+### 3.11 HIGH — A real child's details leave the parent's device (*added 2026-12-27*)
+
+**Mitigation:** consent on the page each time, saying who receives it and for how long; a list of what to leave out; a check on the device for phone numbers, emails, dates and long numbers; nothing stored or logged here; no model that
+requires 30-day retention; a privacy page. Built to the main asks of Washington's health-data law, whether or not it applies (*not established; not legal advice*). **What is left:** up to 30 days at Anthropic, longer if flagged.
+**Owner:** Phase 6.6.
+
+### 3.12 MEDIUM — A list of trials reads as a list of matches (*added 2026-12-27*)
+
+**Mitigation:** the filters are named on the page, the same for everyone; set-aside trials are shown with their reasons; location groups and never removes; no ranking and no labels; the page says some trials will be missing and who can search by hand.
+**Owner:** Phase 6.5.
+
+### 3.13 MEDIUM — The plain words go stale (*added 2026-12-27*)
+
+Of 535 recruiting trials, 119 had some field changed in the last 30 days (*measured*; how many changed a rule is not known). **Mitigation:** the page compares the live rules with the ones that were read, and hides the plain words if they differ.
+**Owner:** Phase 6.5; what is rebuilt after the launch is Phase 7's.
+
 ## 4. Money, accounts and the laptop
 
 ### 4.1 MEDIUM — Thinking costs more than the plan assumed
@@ -386,6 +409,7 @@ could change it mid-run. **Owner:** the model backends (`05`).
 
 The repo is public from day one (`02` §3). **Mitigation:** the key lives only in his local environment, a CI check fails on
 any key-shaped string (`02` §3, already planned), and the prepaid balance limits what a leaked key could spend.
+*Patched 2026-12-27:* Phase 6.6's live key is a second one, in a workspace of its own with a monthly maximum, kept in Vercel's settings and never in the browser or the repo.
 **Owner:** `02` §3.
 
 ### 4.4 LOW — Vercel's free-tier terms not re-checked
@@ -393,6 +417,11 @@ any key-shaped string (`02` §3, already planned), and the prepaid balance limit
 `03` §3.4 marks it. A static site of this size is very unlikely to hit a limit. **Owner:** checked before launch (`05`).
 *Checked 2026-12-26 (Phase 6 Part A doc §2):* non-commercial use, 100 GB a month, and a site over its limit can be paused.
 Read again in Phase 7.
+
+### 4.5 MEDIUM — Strangers can spend the money (*added 2026-12-27*)
+
+Phase 6.6 is the first thing here that costs money when someone else clicks. **Mitigation, in layers:** a limit by address, a bot check, a daily count, and the workspace's monthly maximum, which holds even if the others fail. The finder's plain words
+are made in advance, so opening trials costs nothing. **What is left:** the feature can go dark for the rest of a month, and the page says so. **Owner:** Phase 6.6.
 
 ## 5. How it reads (narrative and reputation)
 

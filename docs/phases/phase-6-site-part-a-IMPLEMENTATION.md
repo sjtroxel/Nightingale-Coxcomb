@@ -11,6 +11,9 @@
 > §5 gains drawings. His other answers are recorded in §15.
 > Each step is marked `[done]` with its date when it lands. This doc may turn out wrong; it may not be silently wrong.
 
+> **2026-12-27 (his):** the home page will lead with a trial search, so its "how to use this site" draft is withdrawn and home is redone in Phase 6.5 (`phase-6.5-trial-finder.md`). Steps 6 and 7 here do not change, and
+> step 6's gathered questions, choosing and printing are built as shared parts, because Phases 6.5 and 6.6 use them for any trial.
+
 **The point of this part, in one line:** 40 minimalist, elegant pages a frightened parent can read on a phone, where every rule
 of every trial is in the trial's own words and nothing can be mistaken for a verdict, and which look as cared-for as
 anything a children's hospital publishes.
@@ -247,7 +250,7 @@ preview and before the close. Getting his phone to reach a server inside WSL nee
 ## 12. The people checks
 
 - **The cold read** (scope decision 6): fresh Claude sessions with no repo history read the built site as a parent, a
-  teenager, a nurse navigator and a hostile critic, and say what they concluded about each story's child. Any "can join" or
+  teenager, a nurse navigator and a hostile critic, and say what they concluded about each story's child. *Added 2026-12-27 (his):* **first, and told nothing about the site, each says what it is for, how they would use it for their own child, and what they looked for and did not find.** Any "can join" or
   "can't join" is a fix, tested again by a new session.
 - **The page read** (`planning/04` §3.1). He decided on 12/23 that he reads no explanations and does not judge medical wording, and
   that stands. What is left is whether each page works **as a page**. The completeness test covers the 32 trial pages; Claude reads every

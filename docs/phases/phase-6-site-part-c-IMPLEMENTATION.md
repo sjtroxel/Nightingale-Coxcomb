@@ -9,6 +9,9 @@
 > `benchmark/results/`; and the live research in §2. Part A's doc (`phase-6-site-part-a-IMPLEMENTATION.md`) sets the shell this part stands on.
 > Each step is marked `[done]` with its date when it lands. This doc may turn out wrong; it may not be silently wrong.
 
+> **2026-12-27: the dates in §11 are replaced** by `planning/05` §5.1 as patched that day, because Phases 6.5 and 6.6 go first. Layer 1 is now 01/12-01/15 and layer 2 (scene 5 and the finished film) 01/16-01/18.
+> Layer 2 is the first thing to move to after v1.0 if the date is at risk; the film's second cut exists and could carry the launch post. One of the page's doors now leads to the trial finder.
+
 **The point of this part, in one line:** one page that makes an engineer stop scrolling, tells the true story of what was
 measured, and could not belong to any other project.
 

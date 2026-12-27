@@ -30,7 +30,8 @@ SETUP_SHARE_CALLS = Decimal(1000)
 TEST_CALLS = Decimal(210)  # the teacher's test calls
 EPOCHS = Decimal(3)
 VALIDATION_PASSES = Decimal(3)
-CAP = ledger.CAPS["3+4"]
+# The pooled cap of lines 3 and 4 when this rule was applied (2026-12-18), not the closed line's.
+CAP = Decimal("8.00")
 HOUR = Decimal(3600)
 
 

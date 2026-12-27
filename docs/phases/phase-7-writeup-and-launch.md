@@ -9,7 +9,10 @@
 > `planning/05` §5's Phase 7 row and its status line; `planning/06` §10 and its status line; `planning/04` §3.5 and its
 > status line; and an amendment to the Phase 2.5 doc (the review script is reusable).
 >
-> **Patched 2026-12-27 (his):** the outside review asks a third question, how the words read (Delivers item 6).
+> **Patched 2026-12-27 (his):** the outside review asks two more questions, what is missing and how the words read (Delivers item 6).
+>
+> **Patched 2026-12-27 (his decision to add Phases 6.5 and 6.6):** the outside review also reads the finder, the own-situation box and the privacy page, and tries them with a made-up child; the launch checks gain four; the after-launch plan
+> gains the live feature's bill, its key and the finder's upkeep (Delivers 6, 9 and 12); "type your own story" leaves the after-v1 list.
 >
 > **The ninth and last scope doc of the series.** The calendar check follows. **Written to be re-scoped:** this phase
 > starts after every other phase is built, about four weeks from now. Its purpose, its order and its definition of done
@@ -131,7 +134,9 @@ In order (decision 2).
    over its cap named.
 6. **The pre-launch outside review** (`planning/05` Phase 7; decision 3): another vendor's model, chosen at the
    phase's start (`planning/09` §6.3), reads the README, the write-up, the audit, the results and methods pages, the
-   home, story, about and help pages, and a seeded sample of trial pages. It is asked ~~two~~ three things:
+   home, story, about and help pages, and a seeded sample of trial pages (*2026-12-27:* and the finder, the own-situation box with its result for a made-up child, and the privacy page). It is asked ~~two~~ four things:
+   - *patched 2026-12-27 (his), and asked first, before the model is told what the site is for:* **what is this site for, who is it for, what would you do first, and what did you look for and not find?** He found that home never says how to use
+     the site, which questions about its sentences would likely have missed;
    - what a parent could misread as a verdict about a child;
    - what claim is larger than its evidence;
    - *patched 2026-12-27 (his idea):* **what sounds stiff, machine-written, confusing or cold to a parent or a nurse.** The model points at lines and says why; it does not rewrite them. The stories are frozen, so
@@ -154,7 +159,9 @@ In order (decision 2).
    - Vercel's free-tier terms read (`planning/04` §4.4);
    - the search-result check: each page type's title and description as a search engine would show them, with the
      notice present;
-   - the outside review's findings all resolved.
+   - the outside review's findings all resolved;
+   - *added 2026-12-27, for Phases 6.5 and 6.6:* Anthropic's Usage Policy and retention page read again that day; the live workspace's monthly maximum and every limit seen to hold; the off switch tried; the finder
+     tried for every cancer on its list.
 
    Then one deploy removes `noindex` by his command, and the live response is checked.
 10. **The v1.0 tag and a GitHub release,** created by him (Claude never runs `git tag`). If arm 5 was cut, the release
@@ -164,7 +171,8 @@ In order (decision 2).
     interval. How many posts, and when, is his, set at the re-scope.
 12. **The after-launch plan** (decision 6): dated reminders in `KNOWN-GAPS.md` for the snapshot's age, the models'
     retirement, the project key and the provider balances; and the after-v1 list (`planning/05` §6) confirmed, each
-    item still needing its own budget and his yes before its scope doc.
+    item still needing its own budget and his yes before its scope doc. *Added 2026-12-27:* a monthly look at the live feature's bill, and what happens to it after the first month; how many of the finder's trials have lost their plain words, and
+    whether to pay for a rebuild.
 
 ## The rules this phase must not break
 
@@ -186,8 +194,8 @@ In order (decision 2).
 
 - **Any new run, analysis, demo build or page.** v1 is what Phases 1-6 produced. A fix the outside review requires is
   made to what exists; an issue that needs a new run is stated as a limit and moved to the after-v1 list.
-- **Any after-v1 item** (`planning/05` §6): arm 5 if cut (v1.1), more conditions, a second student size, "type your own
-  story", a trial watch. Each needs its own budget and his yes first.
+- **Any after-v1 item** (`planning/05` §6): arm 5 if cut (v1.1), more conditions, a second student size, ~~"type your own
+  story"~~ (*Phase 6.6, 2026-12-27*), a trial watch. Each needs its own budget and his yes first.
 - **Paid promotion of any kind.**
 - **His profile, résumé or portfolio pages.** His, outside this repo.
 

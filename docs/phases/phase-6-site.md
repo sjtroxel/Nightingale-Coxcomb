@@ -16,6 +16,14 @@
 >    §8.1 and §8.3 (motion and its limits, the previews' order) and §10 (who writes the showcase's words);
 >    `planning/05` §5's Phase 6 row and §5.1's weeks 4-6; and decision 6 below, marked with this date.
 >
+> **AMENDED 2026-12-27 (his): two phases go in before this one closes, 6.5 (the trial finder) and 6.6 (a family's own situation).** What changes here:
+> 1. **The order:** Part A, then 6.5, then 6.6, then Part B, then Part C's first half. The one deploy, still `noindex`, covers all of it.
+> 2. **Decision 3 allows protected previews** that only he can open, because 6.6's function cannot be fully tried on a laptop. The public address still does not change before the close.
+> 3. **"No server, no model call" now has one exception,** 6.6's function. The rest of the rule stands: no cookies, analytics or tracking, and one outside host, ClinicalTrials.gov, asked only by the finder.
+> 4. **The home page leads with the search,** and the four stories follow as examples. Its previews are in 6.5. Decision 2 (no tally, no ranking) covers the finder too.
+> 5. **"Type your own story" leaves the not-in-this-phase list** for a phase of its own. The Spanish version and the trial watch stay after v1.0.
+> 6. **Part B's methods page** also covers how the finder filters and what 6.6 measured. Part C keeps both halves, and the launch moves to late January (`planning/05` §5.1).
+>
 > **From Phase 5, 2026-12-23 (his):** the rules labeled "Doesn't seem to apply to this story" sit in a **closed section** on the trial page,
 > each still there in the trial's own words for a reader who opens it; and the page says that **no person and no doctor checked the
 > explanations**, three AI models did. The rest of a trial's cards stay in the trial's own order (decision 2).

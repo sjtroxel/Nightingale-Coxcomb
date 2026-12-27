@@ -51,9 +51,9 @@ def test_the_caps_match_the_cost_model() -> None:
     table = (ROOT / "docs/planning/03-COST-MODEL.md").read_text(encoding="utf-8")
     caps = {
         line: Decimal(cap)
-        for line, cap in re.findall(r"^\| (\d) \|[^\n]*\| \$[\d.]+ \| \$([\d.]+) \|$", table, re.M)
+        for line, cap in re.findall(r"^\| (\d+) \|[^\n]*\| \$[\d.]+ \| \$([\d.]+) \|$", table, re.M)
     }
-    assert sorted(caps) == [str(n) for n in range(8)]
+    assert list(caps) == [str(n) for n in range(11)]
     expected = {k: v for k, v in caps.items() if k not in ("3", "4")} | {
         "3+4": caps["3"] + caps["4"]
     }
@@ -102,7 +102,7 @@ def test_an_unknown_provider_fails(provider: str) -> None:
         ledger.parse_ledger(csv_of(charge("1.00", provider=provider)))
 
 
-@pytest.mark.parametrize("line", ["", "8", "3+4", "-1", "two"])
+@pytest.mark.parametrize("line", ["", "11", "3+4", "-1", "two"])
 def test_a_charge_without_a_real_line_fails(line: str) -> None:
     with pytest.raises(ledger.LedgerError, match="line"):
         ledger.parse_ledger(csv_of(charge("1.00", line=line)))
@@ -211,13 +211,20 @@ def test_amounts_are_decimal_not_float(tmp_path: Path, capsys: pytest.CaptureFix
 # --- the report ------------------------------------------------------------------
 
 
+def test_a_finished_line_is_closed_at_what_it_spent() -> None:
+    """Lines 1 to 6 (03 §4, 2026-12-27): a later charge to one of them fails here, not only as a soft flag."""
+    spent = ledger.summarize(ledger.read_rows(ROOT / ledger.LEDGER)).by_line
+    for line in ("1", "2", "3+4", "5", "6"):
+        assert spent[line] == ledger.CAPS[line], line
+
+
 def test_a_line_over_its_cap_is_printed_and_passes(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     assert run_text(tmp_path, csv_of(FIRST, charge("1.30", line="1"))) == ledger.EXIT_OK
     out = capsys.readouterr().out
     pilot = next(line for line in out.splitlines() if "pilot" in line)
-    assert "$  1.30 of $ 1.25" in pilot
+    assert "$  1.30 of $ 0.21" in pilot
     assert "OVER ITS CAP" in pilot
 
 
@@ -419,7 +426,7 @@ def test_an_append_dated_the_same_day_as_the_last_row_is_allowed(tmp_path: Path)
 @pytest.mark.parametrize(
     "bad",
     [
-        {"line": "9"},
+        {"line": "11"},
         {"provider": "openai"},
         {"amount": Decimal("-1")},
         {"amount": Decimal("NaN")},

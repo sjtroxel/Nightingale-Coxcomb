@@ -49,16 +49,20 @@ HARD_LIMIT = Decimal("30.00")
 REPLAN_POINT = Decimal("15.00")
 
 # docs/planning/03 §4, the cap column. Lines 3 and 4 (the teacher's answers and the fine-tune, both GPU time)
-# share one pooled cap of $8.00 (05; Phase 0 IMPLEMENTATION doc §7). tests/test_ledger.py reads 03's table and
-# fails if these drift from it.
+# share one pooled cap (05; Phase 0 IMPLEMENTATION doc §7). Lines 1 to 6 are finished: they were closed on
+# 2026-12-27 at what they had spent, so the runner refuses any new charge to them, and that made the room for
+# 8 to 10. tests/test_ledger.py reads 03's table and fails if these drift from it.
 CAPS: dict[str, Decimal] = {
     "0": Decimal("0.97"),
-    "1": Decimal("1.25"),
-    "2": Decimal("9.50"),
-    "3+4": Decimal("8.00"),
-    "5": Decimal("0.50"),
-    "6": Decimal("8.50"),
+    "1": Decimal("0.21"),
+    "2": Decimal("3.00"),
+    "3+4": Decimal("3.56"),
+    "5": Decimal("0.42"),
+    "6": Decimal("6.01"),
     "7": Decimal("1.25"),
+    "8": Decimal("6.00"),
+    "9": Decimal("2.00"),
+    "10": Decimal("5.00"),
 }
 LINE_NAMES = {
     "0": "outside review of 00-07",
@@ -68,8 +72,12 @@ LINE_NAMES = {
     "5": "demo prompt development",
     "6": "demo, the Sonnet rehearsal and build",
     "7": "outside reviews, pre-tag and pre-launch",
+    "8": "the trial finder's plain words",
+    "9": "your own situation, build and test",
+    "10": "your own situation, first month live",
 }
 POOLS = {"3": "3+4", "4": "3+4"}
+CHARGE_LINES = frozenset(str(number) for number in range(11))  # 03 §4's rows, 0 to 10
 
 # A plain decimal: digits, optionally a point and more digits. No sign, exponent, comma, "nan" or "inf".
 _AMOUNT = re.compile(r"[0-9]+(\.[0-9]+)?")
@@ -107,8 +115,8 @@ def _parse_row(number: int, fields: list[str]) -> Row:
         raise LedgerError(f"{where}: kind {kind!r} is not one of {', '.join(KINDS)}")
     if provider not in PROVIDERS:
         raise LedgerError(f"{where}: provider {provider!r} is not one of {', '.join(PROVIDERS)}")
-    if kind == "charge" and line not in {"0", "1", "2", "3", "4", "5", "6", "7"}:
-        raise LedgerError(f"{where}: a charge needs its 03 §4 line, 0 to 7 (found {line!r})")
+    if kind == "charge" and line not in CHARGE_LINES:
+        raise LedgerError(f"{where}: a charge needs its 03 §4 line, 0 to 10 (found {line!r})")
     if kind == "balance" and line:
         raise LedgerError(f"{where}: a balance has no line (found {line!r})")
     if kind == "month_spend" and line:

@@ -473,7 +473,7 @@ def test_the_command_line_runs_and_refuses_with_an_exit_code(
 
 
 def test_the_ledger_lines_are_the_ones_a_row_can_name() -> None:
-    assert review.LINES == ("0", "1", "2", "3", "4", "5", "6", "7")
+    assert tuple(str(number) for number in range(11)) == review.LINES
 
 
 def test_outline_reads_only_the_folder_it_is_given(tmp_path: Path) -> None:

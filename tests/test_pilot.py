@@ -40,7 +40,7 @@ from nightingale_coxcomb.run.records import (
     load,
     load_settings,
 )
-from tests import inputs
+from tests import caps, inputs
 from tests.bakeoff_fixtures import full_reply, world
 from tests.fake_backends import succeeded
 from tests.runs import HEX, TREC_ID, a_call, anthropic_message, provenance
@@ -58,6 +58,11 @@ CALL_IDS = (
 )
 FIXED = CALL_IDS[-1]
 OPUS = pilot.MODELS["opus"]
+
+
+@pytest.fixture(autouse=True)
+def the_caps_these_phases_had(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(ledger, "CAPS", caps.WHILE_OPEN)
 
 
 @pytest.fixture(autouse=True)

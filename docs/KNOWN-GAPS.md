@@ -2,7 +2,28 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-27, early morning (PHASE 6: STEP 5 IS DONE; NEXT, QUESTIONS AND PRINTING)
+## START HERE — where things stand, 2026-12-27, morning (THE SCOPE GREW: TWO NEW PHASES BEFORE THE LAUNCH, APPROVED; NEXT, PART A STEP 6)
+
+> **His decision, 12/27 ~9 AM: v1.0 must let a family use the site for their own child, not only read four made-up stories.** Both halves come before the launch, and he accepts late January for them (**v1.0 about Sunday 1/24, no later than 1/31**):
+> - **Phase 6.5, the trial finder** (`docs/phases/phase-6.5-trial-finder.md`): cancer, age and state give the trials recruiting in the US now, searched from the reader's own browser; any of them opens rule by rule, with plain words made and checked in
+>   advance. The home page leads with it, and the four stories become examples.
+> - **Phase 6.6, your own situation** (`docs/phases/phase-6.6-own-situation.md`): a parent writes what is going on, and each rule shows the sentences of theirs that seem to be about it, with a question for the care team.
+>
+> **Both scope docs are approved (his, 12/27 ~9:23 AM). No code for them is written.** They ride in the commit "phase 6.5, 6.6: scope docs, a finder and your own situation". The older docs carry dated patches (`planning/00`, `02`, `03`, `04`, `05`, `06`; the Phase 6 and 7 docs; `ROADMAP`; `CLAUDE.md`).
+>
+> **Decided, his:** **no label on a real child**, only their own words beside each rule; **nothing is cut**, the date moves instead; **Anthropic is not written to**, so the design stays on the clear side of its policy as read.
+> **The money, approved (his, ~9:28 AM), to be spent sparingly:** lines 8 ($6.00), 9 ($2.00) and 10 ($5.00, the first month live), then at most $5 a month. Lines 1 to 6 are closed at what they spent, so the caps total $28.42 and **the runner now refuses any new
+> charge to a finished line**. Before going live: about $5 more on his Anthropic balance.
+>
+> **What is left of Phase 6** (it stays open around the two new phases): Part A steps 6 and 7; **then 6.5 and 6.6**; then Part B (results, methods, the re-run checks), Part C (the showcase, step 1 of it done), and the close (cold reads, his page look, one deploy).
+>
+> **Why no label:** Anthropic's Usage Policy, in effect since 12/08, asks that a qualified person review anything "determining eligibility for" a treatment before the individual sees it, and Phase 5's reads withheld 26 of 862 labels, which nobody could do live.
+>
+> **Next: Part A step 6** (below), then step 7, then Phase 6.5's IMPLEMENTATION doc. The new order and dates are in `planning/05` §5.1. **Step 6's shared parts (questions, choosing, printing) are used by both new phases, so it is not wasted.**
+>
+> **WITHDRAWN: the "how to use this site" draft for the home page.** Asking a parent to choose the closest of four stories was bad advice. Phase 6.5 redoes the home page, from previews he picks.
+
+### Earlier the same morning (step 5; still true where the block above does not change it)
 
 > **Part A step 5 is DONE (12/27, two days early; Part A doc §14.6):** home, help, about and page not found, with all their wording approved by him (~4:47 AM). It rides in the commit "phase 6: home, help, about, page not found, footer": read its
 > CI first. To see them: `npm --prefix web run dev`, then `http://localhost:4173/`, `/help/` and `/about/`.
@@ -10,10 +31,12 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > **Changed for the whole site the same morning, his:** a story's text fills its sheet on a wide screen; every page ends with the footer of his other projects, so about has no "who made this" section ("All rights reserved" beside the MIT and CC BY
 > licenses is his choice, settled: do not raise it again); the notice and each card's last line open with full sentences. NCI's phone line is on the home, story and trial pages.
 >
+> ~~**First, before the rest of step 6: home never says how to use the site (his finding, 12/27 ~4:53 AM).**~~ *Replaced by Phase 6.5's home page, above.*
+>
 > **Next: Part A step 6:** the gathered questions, choosing them, printing, and the link-preview images (Part A doc §4.1 item 2, §8, §9). Done means: the 32 trial pages no longer say "This page is not finished yet.", that sentence leaves
 > `copy.json`, `make check` and the browser scan are clean, his yes on the new words (about 5), and §14.7 is written. Then step 7: every screen size, Safari's engine, Firefox, his phone.
 >
-> **His idea, 12/27, in Phase 7's plan:** the one outside review before launch also asks what sounds stiff, machine-written, confusing or cold to a parent or a nurse (Phase 7 scope doc, item 6). **Open, his, at Phase 7's start:** one model or two (two
+> **His idea, 12/27, in Phase 7's plan:** the one outside review before launch also asks what sounds stiff, machine-written, confusing or cold to a parent or a nurse, and what is missing (Phase 7 scope doc, item 6); the cold read asks that too. **Open, his, at Phase 7's start:** one model or two (two
 > need a small raise of line 7, which has $0.59 left), and an OpenRouter top-up (about $0.25 there on 12/23).
 >
 > **Not true any more, his to reword:** the README's status line (12/22) says the demo's pages are not built yet.
@@ -65,8 +88,7 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >
 > **Part B has no IMPLEMENTATION doc yet, on purpose:** written just before Part B is built, about 1/04.
 >
-> **Dates:** previews done 12/26, Part A to about 1/01, showcase layer 1 by about 1/05 (*the lit window is simpler to build than the old plan*), Part B by 1/07 (checkpoint), layer 2 and the film by 1/11, one
-> deploy by 1/13, v1.0 on **1/17**.
+> **Dates:** replaced 12/27 by `planning/05` §5.1: v1.0 about Sunday **1/24**, no later than 1/31.
 >
 > **Corrected:** the note below that a trial asks one donor question "on some 17 rules in a row" is not true of the final build: no question appears
 > more than twice in a trial. The real problem is 57 different questions on one page (Part A doc §8). The `timing` flag is unreliable (its §3 item 7).

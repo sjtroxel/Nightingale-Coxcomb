@@ -231,14 +231,21 @@ Listed in the order the money is spent. "Cap" is the most this line may spend be
 | # | line | central | cap |
 |---|---|---|---|
 | 0 | **Outside review of `00`-`07`** (`08`, Gemini 4 Carbon via OpenRouter, 2026-12-02): **spent** | $0.97 | $0.97 |
-| 1 | Skeleton and pilot: the walking skeleton's Haiku 5.5 calls (under a cent at worst), then the pilot's 10 calls per Claude arm, **non-test patients** (TREC 2021): **spent $0.21** (skeleton $0.02, 2026-12-07; pilot $0.17, 2026-12-11; Phase 3's rehearsal $0.02, 2026-12-16) | $0.21 | $1.25 |
-| 2 | Criterion test, three Claude arms, and the four extra Haiku runs: **spent $3.00, measured 2026-12-16** (§3.1; *was $4.11 projected from the pilot 2026-12-11, $9.17 and $9.05 before that*) | $3.00 | $9.50 |
-| 3 | Teacher answers, 3,000 calls (*now an open-weights teacher, `04` §2.1; re-priced in `05`*) | $1.33 | $3.00 |
-| 4 | Fine-tune GPU | $3.00 | $5.00 |
-| 5 | Demo prompt development on Haiku 5.5 | $0.50 | $0.50 |
-| 6 | Demo, the Sonnet 5.5 rehearsals ($0.81, spent 2026-12-23), **one** build, and the outside read of its explanations (*was two builds, capped at $5.00*) | $7.91 | $8.50 |
-| 7 | **Outside reviews, pre-tag and pre-launch**: a review of the filled `07` before `eval-v1` (at most $0.25, Phase 2.5), then the pre-launch review (`05` Phase 7), via OpenRouter | $1.00 | $1.25 |
-| | **Total** | **about $17.20** (*2026-12-23, lines 0-5 as spent; was about $15.11, $16.20, and $21.47 before that*) | **$29.97** |
+| 1 | Skeleton and pilot: the walking skeleton's Haiku 5.5 calls (under a cent at worst), then the pilot's 10 calls per Claude arm, **non-test patients** (TREC 2021): **spent $0.21** (skeleton $0.02, 2026-12-07; pilot $0.17, 2026-12-11; Phase 3's rehearsal $0.02, 2026-12-16) | $0.21 | $0.21 |
+| 2 | Criterion test, three Claude arms, and the four extra Haiku runs: **spent $3.00, measured 2026-12-16** (§3.1; *was $4.11 projected from the pilot 2026-12-11, $9.17 and $9.05 before that*) | $3.00 | $3.00 |
+| 3 | Teacher answers, 3,000 calls (*now an open-weights teacher, `04` §2.1; re-priced in `05`*; *in the end all of it was GPU time, on line 4*) | $0.00 | $0.00 |
+| 4 | Fine-tune GPU, and the teacher's answers: **spent $3.56, 2026-12-20** (*was $4.33 with line 3, capped at $8.00*) | $3.56 | $3.56 |
+| 5 | Demo prompt development on Haiku 5.5: **spent $0.42, 2026-12-23** | $0.42 | $0.42 |
+| 6 | Demo, the Sonnet 5.5 rehearsals ($0.81, spent 2026-12-23), **one** build, and the outside read of its explanations (*was two builds, capped at $5.00*): **spent $6.01, 2026-12-23** | $6.01 | $6.01 |
+| 7 | **Outside reviews, pre-tag and pre-launch**: a review of the filled `07` before `eval-v1` (at most $0.25, Phase 2.5), then the pre-launch review (`05` Phase 7), via OpenRouter | $1.09 | $1.25 |
+| 8 | The trial finder's plain words, rehearsal and build (*added 2026-12-27, Phase 6.5*) | $4.00 | $6.00 |
+| 9 | Your own situation, development and test (*added 2026-12-27, Phase 6.6*) | $1.00 | $2.00 |
+| 10 | Your own situation, its first month live (*added 2026-12-27, Phase 6.6*) | $5.00 | $5.00 |
+| | **Total** | **about $25.26** (*2026-12-27, lines 0-6 as spent; was about $17.20, $15.11, $16.20 and $21.47 before that*) | **$28.42** |
+
+**What changed on 2026-12-27 (his, approved ~9:28 AM; `docs/phases/phase-6.6-own-situation.md`, decision 2):** three new lines for Phases 6.5 and 6.6, $13.00 at most. **Lines 1 to 6 are finished and closed at what they spent** ($13.20 together), so
+the caps total **$28.42**, under the $30. Spent so far: $14.83. **The caps are ceilings, not targets:** the cheapest model that passes a bar written first is used, each paid step is rehearsed small, and the free checks run before anything is sent. Line 10's
+central figure is its cap, because nobody knows yet how many people will come. After the first month the live reading is outside the $30, under a monthly maximum he sets: at most $5.
 
 **What changed on 2026-12-23 (his choice of Sonnet for the demo's explanations; Phase 5 Part B doc §10.5):** one build
 measures at about $5.20, not the $2.55 this doc guessed, because every explanation call carries the same long

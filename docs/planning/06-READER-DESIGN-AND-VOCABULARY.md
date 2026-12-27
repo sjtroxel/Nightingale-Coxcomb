@@ -28,6 +28,8 @@
 - **Patched 2026-12-24 (his, Phase 6 scope doc's amendment; Parts A and C IMPLEMENTATION docs):** §7, a showcase page, and the home page's drawings and its door;
   §8.1, minimalist and elegant, and where motion is allowed; §8.3, the previews' order and that they use real records; §10, who writes the showcase's words.
 - **Patched 2026-12-26 (Phase 6 Part A step 0):** §7, what the foundation's own page says about its search and its phone number.
+- **Patched 2026-12-27 (his decision to add Phases 6.5 and 6.6):** §2, the site now lists trials and still never matches, ranks or judges; §4.1's third row; §4.2, no label on a real child's situation; §7, the home
+  page, the finder, the own-situation box and the privacy page.
 - **Read after:** `05-EVOLUTION-PLAN`. **Read before:** `07-EVAL-SPEC`.
 - **What it settles:** who reads the site and what each needs first; the tone; the words used and the words never
   used; how the patient stories are made; what every surface may claim; the visual direction; the reading-level
@@ -59,6 +61,9 @@ family.
 for a child, match a child to a trial, or say whether a child can join one. Every surface is tested against that
 sentence (in substance; the public wording is his, §10).
 
+*Patched 2026-12-27 (his):* **it now also lists the trials recruiting for a kind of childhood cancer, by published filters that are the same for everyone.** So "it does not find trials for a child" becomes: **it does not match, rank or choose
+trials for a child, and it never says whether a child can join one.** The first sentence above stands, and the new pages are tested against both.
+
 This matters for the demo's feel, and it turns a weakness into the point. A story written the way a parent would tell
 it will leave many rules unanswered, because parents do not know every lab value or prior dose. On this site, "the
 story doesn't say" is not a failure: it is where the page tells the family what to ask (§4.2).
@@ -89,7 +94,7 @@ restart (`09`).
 |---|---|---|
 | eligible, qualifies, can join, can enroll | Only the trial team decides | "this rule doesn't seem to stand in the way" (§4.2) |
 | disqualified, ruled out, excluded (as a verdict) | Reads as a door closing | "this rule may stand in the way" (§4.2) |
-| matches you / your child with trials; finds trials for you | The site does neither | "shows how one made-up story reads against each rule of a trial" |
+| matches you / your child with trials; finds trials for you | The site does neither | "shows how one made-up story reads against each rule of a trial"; *2026-12-27, for the finder:* "trials ClinicalTrials.gov lists as recruiting for this cancer" |
 | cure, breakthrough, promising, hope (as a promise) | False hope | say what the trial studies, in its own words |
 | fight, battle, warrior, beat | §3 | "treatment", "living with" |
 | AI doctor, as accurate as a doctor, validated | Not what was measured (`04` §5.1) | the claim templates in §5 |
@@ -139,6 +144,9 @@ published (`07` §12).
 - **Lines without a label (D1).** A note, an exception, or a list that says "None" is shown in its place, in the trial's
   words, with no label. A line that reads as the opposite of the list it is on, or that the record cuts off, gets "The
   story doesn't say. Ask the care team."
+
+*Added 2026-12-27 (his, Phase 6.6 scope doc decision 1):* **the four labels are for the made-up stories only.** A real child's situation gets no label, in any wording. Its card shows the parent's own sentences, or says that nothing they
+wrote seemed to be about this rule, and gives the question. The page says why: only the care team can answer that.
 
 ### 4.3 Terms that need a plain definition at first use
 
@@ -218,7 +226,10 @@ a limit of the demo.
 
 | Surface | Rules |
 |---|---|
-| **Home page** | What this is (§2), in two or three sentences of his; the stories as the way in; the notice (below); a quiet link to "how this was measured". No numbers on the home page. *Patched 2026-12-06 (his, Phase 6 decision 6):* his illustration idea (§6.2) is offered in the home page's previews, and is the first thing cut if time runs short. *Patched 2026-12-24 (his, Phase 6 amendment):* the drawings, of things each story's child loves and never of a child, are part of the design, not the first cut; one panel near the bottom is the door to the showcase. |
+| **Home page** | What this is (§2), in two or three sentences of his; the stories as the way in; the notice (below); a quiet link to "how this was measured". No numbers on the home page. *Patched 2026-12-06 (his, Phase 6 decision 6):* his illustration idea (§6.2) is offered in the home page's previews, and is the first thing cut if time runs short. *Patched 2026-12-24 (his, Phase 6 amendment):* the drawings, of things each story's child loves and never of a child, are part of the design, not the first cut; one panel near the bottom is the door to the showcase. *Patched 2026-12-27 (his, Phase 6.5):* **the search leads, and the four stories follow as examples** of what a family will see; how to use the site is plain in the first ten seconds. New previews, his choice. |
+| **The finder and its trial pages** (*added 2026-12-27, Phase 6.5*) | Cancer, age and state; what is sent and what is not, beside the button; the filters named; trials grouped by state, never ranked; set-aside trials with reasons; the live search linked first; what the search can miss, and who searches by hand. A trial opens in the same card, with **no label**. |
+| **Your own situation** (*added 2026-12-27, Phase 6.6*) | For a parent, guardian or adult patient, 18 or over. What to leave out; who receives it and for how long; consent before sending. Then the parent's own words beside each rule, in the trial's order, with the question. No label, count or summary. A line to people who can help, with a crisis line. |
+| **Privacy** (*added 2026-12-27, Phase 6.6*) | One plain page: what leaves the device, when, to whom and for how long. Linked from the home page and the box. |
 | **Story page** | The story, labeled made-up; the trials that were considered, with the ones set aside by the hard rules shown with their reason (`02` §2.6), never silently dropped. **Which trials it shows, and how many there were** (*added 2026-12-03, `08` H3*): a seeded random sample of up to 8 of the trials that passed the hard rules, with a line in substance like "8 of the 212 recruiting trials that passed these checks" and a link to the full search on ClinicalTrials.gov. Each trial's US sites are listed; location never sets a trial aside (`08` M9). *Patched 2026-12-06 (his, Phase 6 decision 2):* the sampled trials are listed in a fixed, stated order (by NCT ID), **never ranked, and with no count of labels beside any trial**: a tally would rank the trials for the child, and one rule can stand in the way whatever the others say. *Patched 2026-12-21 (his, Phase 5 Part A D9 (a)):* **the live full search comes first on the page, before the sample**, because ClinicalTrials.gov asks sites to send readers to its live search rather than show copies. |
 | **Trial page** | The trial's title and NCT ID, linked to its live record; the snapshot date and the line that the live record governs (`04` §3.4) (*patched 2026-12-21, D9 (a):* and the date ClinicalTrials.gov processed the data, its `dataTimestamp`, which its Terms ask to be shown); then one card per rule, **for every rule the trial has, always** (`08` H1), **in the trial's own order as the splitter cut it, with no tally of labels and no sorting or filtering by label** (*patched 2026-12-06, his, Phase 6 decision 2*; navigation within the page may jump by group heading, never by label): the trial's exact words as cut from its record (visually a quotation), whether it is an inclusion or exclusion rule in plain words, **the group it applies to if the trial lists rules by group** (~~"This rule is for the trial's relapsed-disease group"~~; *patched 2026-12-21, his, Phase 5 Part A IMPLEMENTATION doc D4:* **the heading the rule sits under, quoted as the trial wrote it**, "Listed under: Stratum 2 (Children and Adolescents)", never a sentence saying which group it is, because code cannot tell a cohort heading from a topic heading reliably; `08` M7), the label (§4.2), the explanation, and for "the story doesn't say" a suggested question for the care team. **A timing rule** ("at least 7 days since the last chemotherapy") gets the question "when would this rule be met?" rather than "may stand in the way" alone (`08` M8). **If an explanation failed a check,** the card still shows the rule, says "no explanation is available for this rule", and gives the standing question for the care team. At the bottom, the questions gathered in one list a family could print. |
 | **The notice** | On every page, and inside every trial card so a single cropped card still carries it (*patched 2026-12-06, his, Phase 6 decision 6:* and inside each page's link-preview image and description, generated at build time, so a shared link carries it too): this is information to discuss with the care team, not advice or a decision; the stories are made up; the explanations were written by an AI model and have not been checked by a doctor; it has not been tested on children's medical records. Content fixed here; wording his. |

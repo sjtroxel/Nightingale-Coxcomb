@@ -95,7 +95,7 @@ HELD_WAIT_SECONDS = 150.0  # its Retry-After said 120 on 2026-12-23
 MAX_HELD_WAITS = 4  # for one chunk
 CENT = Decimal("0.01")
 # The ledger lines a charge can name: CAPS' keys, with the pooled "3+4" named by its two lines.
-LINES = tuple(sorted({key for key in ledger.CAPS if "+" not in key} | set(ledger.POOLS)))
+LINES = tuple(sorted({k for k in ledger.CAPS if "+" not in k} | set(ledger.POOLS), key=int))
 INSTRUMENT = Path(__file__).resolve().parent / "instrument"
 
 EXIT_OK = 0

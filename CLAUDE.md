@@ -11,7 +11,8 @@ small open-weights model on his laptop through Ollama; the same model fine-tuned
 scored on NIH's TrialGPT benchmark (1,013 physician-labeled patient-criterion judgments, before alignment exclusions), with intervals, cost and
 time per judgment. **A demo for families:** made-up childhood-cancer patient stories read against real recruiting
 trials from ClinicalTrials.gov, every rule shown in the trial's own words and explained in plain language. Python
-with `uv`, a static Vite + React + TypeScript site on Vercel, no server, no AWS.
+with `uv`, a static Vite + React + TypeScript site on Vercel, no AWS. **Since 2026-12-27 (his), v1.0 also lets a family use it for their own child:** a trial finder that runs in the reader's browser (Phase 6.5)
+and a place to put in their own situation (Phase 6.6, the only server function). The four stories are worked examples.
 
 **The project measures; it does not argue.** If the free model is far behind, or the fine-tune does not help, that
 ships (`docs/planning/00` §4, principle 6). Push back when the work starts arguing a conclusion.
@@ -21,7 +22,8 @@ ships (`docs/planning/00` §4, principle 6). Push back when the work starts argu
 The site **informs; it never decides** (`00` §4, principle 1). Never write "eligible", "qualifies", "can enroll",
 "cure", "breakthrough" or battle words into anything a family reads; the full list and the replacements are
 `docs/planning/06` §4.1. Every rule of every trial is always shown, in the trial's own text (`08` H1). A story's
-silence is never shown as reassurance (`06` §4.2). **Flag medical wording** in anything bound for the site, with a
+silence is never shown as reassurance (`06` §4.2). **No label, and no sentence written by a model, about a real child** (his, 2026-12-27; Phase 6.6's scope doc, findings 1-3). Nobody's real
+situation is ever used as test data. **Flag medical wording** in anything bound for the site, with a
 neutral alternative.
 
 ## The order of operations (the benchmark's one-way door)
@@ -42,7 +44,7 @@ neutral alternative.
   place, hashed. Inputs pinned with checksums.
 - Both local arms come from the publisher's weights through one export path (`05` §4.5; its Phase 2 fallback, `09`
   F4).
-- No secret in the public repo, ever. The API key lives only in his local environment.
+- No secret in the public repo, ever. The API key lives only in his local environment. Phase 6.6's live key is a separate one, in its own workspace with a monthly maximum, kept in Vercel's settings.
 
 ## How the work is done
 

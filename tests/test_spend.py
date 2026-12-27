@@ -21,6 +21,7 @@ from nightingale_coxcomb.instrument.request_builder import MatchingCall
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run import spend
 from nightingale_coxcomb.run.records import ReplyRecord
+from tests import caps
 from tests.runs import a_call, anthropic_message, provenance, reply_record
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +43,14 @@ ROOMY = (OPENROUTER, BALANCE, MONTH)
 ONE = [spend.Counted("r1", 1000, 8000)]
 # Its worst case at the standard price: ((1000 x 1.05 + 100) x 0.10 + 8000 x 0.50) / 1e6.
 ONE_WORST = Decimal("0.004115")
+
+
+CLOSED_CAPS = dict(ledger.CAPS)  # the real ones, read before the fixture below replaces them
+
+
+@pytest.fixture(autouse=True)
+def the_caps_these_phases_had(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(ledger, "CAPS", caps.WHILE_OPEN)
 
 
 def write_ledger(tmp_path: Path, *rows: str) -> Path:
@@ -422,6 +431,17 @@ def test_the_worst_case_exactly_at_line_1s_room_passes(tmp_path: Path) -> None:
     run = authorize(tmp_path, rows)
     assert run.asked == [YES_PROMPT]
     assert run.figures is not None and run.figures.line_room == run.figures.worst == ONE_WORST
+
+
+def test_a_closed_line_refuses_the_smallest_request(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Line 1 was closed on 2026-12-27 at the $0.21 it had spent (planning/03 §4): it has no room left."""
+    monkeypatch.setattr(ledger, "CAPS", CLOSED_CAPS)
+    rows = (OPENROUTER, "2026-12-03,charge,anthropic,1,0.21,runner,all it spent", BALANCE, MONTH)
+    run, message = refused(tmp_path, rows)
+    assert "over line 1's room $0.0000" in message
+    assert YES_PROMPT not in run.asked
 
 
 @pytest.mark.parametrize("line", ["0", "3", "7", "", "one"])

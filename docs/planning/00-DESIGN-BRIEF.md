@@ -8,6 +8,8 @@
   of 2026-11-29 and 2026-11-30. Pre-IMPLEMENTATION-doc. Anything marked *proposed* is Claude's and waits on his yes.
   **Patched 2026-12-03 (his, `08` §5 and §8):** header read order (`08` done); §3 two overclaims (L2); §4 principle 3
   (M9); §5.3 and §8 (H1, H3); §9 checks 6 closed; §10 working rules carried from Horizon Compact's `CLAUDE.md` (A5).
+  **Patched 2026-12-27 (his): v1.0 is for a family's own child too, not only the four stories.** §4 principle 9, §6, §7 and §8: a trial finder (Phase 6.5) and a way to put in
+  a family's own situation (Phase 6.6), both before the launch.
 - **Date captured:** 2026-12-01
 - **Read order (proposed; a slimmer series than Horizon Compact's, five weeks instead of about seven):**
   `00-DESIGN-BRIEF` (this) -> `01-DATA-SOURCES` -> `02-ARCHITECTURE` -> `03-COST-MODEL` -> `04-RISK-REGISTER` ->
@@ -97,7 +99,8 @@ model's answers closes the gap.* (The teacher changed from Claude to an open-wei
    treated judgments as independent), and the arms may all land between 0.87 and 0.90.
 8. **Disclose contamination risk.** The benchmark's patients have been public since 2016-2022 and may be in any
    model's training data.
-9. **Nothing always-on.** The public site serves precomputed results. $0 per visitor.
+9. **Nothing always-on.** The public site serves precomputed results. $0 per visitor. *Patched 2026-12-27 (his):* **with one exception, Phase 6.6's reading of a family's own situation**, which
+   runs only when asked, has a monthly maximum, and can be switched off without touching anything else. The finder is free: the reader's browser asks ClinicalTrials.gov.
 10. **Every result records what produced it:** model, version, quantization, context size, prompt version, date.
 11. **Budget: $30 hard limit, re-plan at $15 spent. No AWS.** (His decisions, 2026-11-29.)
 
@@ -168,7 +171,16 @@ straight to the numbers; this one must not. The reader is a parent or patient, f
 least. So the home page and the patient stories lead, in a warm, calm register, and the five-arm comparison and
 methods sit one click away for the technical reader. Detail in `06`.
 
-**Later (not v1):** a visitor types their own story (live, rate-limited, budget-capped); a watch that flags newly
+**Added 2026-12-27 (his), for v1.0. The four stories become worked examples, and a family can use the site for their own child:**
+
+1. **Look up trials** (Phase 6.5, `docs/phases/phase-6.5-trial-finder.md`). The kind of childhood cancer, an age and a state give the trials recruiting in the US now, by the same published filters as the stories, and any of them opens rule by
+   rule with plain words made and checked in advance. Nothing a visitor enters is sent anywhere but the cancer's name and the number of a trial they open, to ClinicalTrials.gov.
+2. **Put in their own situation** (Phase 6.6, `docs/phases/phase-6.6-own-situation.md`). A parent writes it in their own words, and each rule shows the sentences that seem to be about it and a question for the care team.
+   **No label and no AI sentence about a real child** (his).
+
+*Why:* the closest of four made-up children is no use to a real family, and a visitor to a project like this expects to be able to use it. "No visitor types in medical details in v1" (item 1) is reversed by this.
+
+**Later (not v1):** ~~a visitor types their own story (live, rate-limited, budget-capped)~~ (*in v1.0 since 2026-12-27, in the form above*); a watch that flags newly
 opened trials that fit; more conditions (first candidate: a rare childhood disease that is not cancer, such as
 sickle cell disease or cystic fibrosis, same reader and tone); the fine-tuned arm, if it slips past v1.0.
 
@@ -179,6 +191,7 @@ sickle cell disease or cystic fibrosis, same reader and tone); the fine-tuned ar
   pediatric cases are illustrations.
 - **Not a replacement for people who already do this:** trial navigators, nurse navigators, the care team.
 - **Not a claim that AI matches doctors.** The physicians' own spread is reported beside every score.
+- **Not a judge of a real child's case** (*added 2026-12-27*). It lists trials by filters that are the same for everyone, and sets a parent's words beside a trial's rules. It never says whether a rule is met.
 
 ## 8. Definition of done for v1.0 (draft, finalized in `05` and `07`)
 
@@ -188,10 +201,11 @@ sickle cell disease or cystic fibrosis, same reader and tone); the fine-tuned ar
 - The demo live: patient stories; the trials each story is shown, chosen by a published rule (`08` H3); every rule of
   each trial in its own words, with an explanation or a note that none is available (`08` H1); reading level measured.
 - A methods page from which a skeptical reader can re-run every arm from the published inputs.
+- *Added 2026-12-27 (his):* the trial finder live, and a family able to put in their own situation, each having met the bar written for it before it was tested (Phases 6.5 and 6.6).
 - Total spend at or under $30.
 - Target date about 2027-01-03, with builds held to about a quarter of the week alongside other work. *Patched
   2026-12-06 (his, the calendar check):* target **2027-01-17**; the quarter-week pace was never consistent with
-  Horizon Compact's measured pace, and the calendar is now a rough sketch reported against each session (`05` §5.1).
+  Horizon Compact's measured pace, and the calendar is now a rough sketch reported against each session (`05` §5.1). *Patched 2026-12-27 (his):* **about 2027-01-24, no later than 01/31**, to make room for Phases 6.5 and 6.6.
 
 ## 9. Open decisions (his) and open checks (Claude's, live sources only)
 
