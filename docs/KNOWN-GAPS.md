@@ -2,15 +2,15 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-27, late morning (PHASE 6 PART A STEP 6 DONE; NEXT, STEP 7, EVERY SCREEN)
+## START HERE — where things stand, 2026-12-27, afternoon (PHASE 6 PART A BUILT, ALL SEVEN STEPS; NEXT, PHASE 6.5'S IMPLEMENTATION DOC)
 
-> **Part A step 6 is DONE (12/27, three days early; Part A doc §14.7):** every trial page gathers its questions, a reader can choose some and print them with room to write, and every page has a picture for a shared link. **No page says it is unfinished any more.** It rides in
-> the commit "phase 6: questions to choose and print, link-preview images": read its CI first.
+> **Part A's seven steps are DONE (12/27, four days early; Part A doc §14.7 and §14.8).** Step 6: every trial page gathers its questions, a reader can choose some and print them with room to write, and every page has a picture for a shared link; all its wording is
+> approved (his). Step 7: every page type is clean in Chromium, Firefox and Safari's engine at 12 screen sizes, and he has used it on his phone. Step 7 rides in the commit "phase 6: every screen, three browsers, his phone": read its CI first, because **CI now also
+> installs a browser and runs `make screens-check`**.
 >
-> **All its wording is approved (his, ~10:02 AM), unchanged:** 12 pieces. Nothing in `copy.json` is a draft now.
+> **Left for Phase 6's close, from Part A:** a pass with a real screen reader, a look on a real iPhone, the cold read (which must say whether a trial page is too long on a phone: he found one "quite long"), and, at the first deploy, that `/help` goes to `/help/`.
 >
-> **Next: Part A step 7** (Part A doc §11): every screen size in Chromium, Safari's engine and Firefox; 200% zoom, keyboard only and a screen reader on one of each page type; his phone, which needs the small Windows setting; the print buttons outside Chromium; then the
-> review of the whole part. **After it, Phase 6.5's IMPLEMENTATION doc.**
+> **Next: Phase 6.5's IMPLEMENTATION doc** (the trial finder), from its approved scope doc, for his approval before any code. `web/src/site/questions.ts` and `parts/Questions.tsx` take any trial, as it needs.
 >
 > The block below is this morning's, and still governs everything it says about Phases 6.5 and 6.6, the money and the dates.
 
@@ -31,7 +31,7 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >
 > **Why no label:** Anthropic's Usage Policy, in effect since 12/08, asks that a qualified person review anything "determining eligibility for" a treatment before the individual sees it, and Phase 5's reads withheld 26 of 862 labels, which nobody could do live.
 >
-> ~~**Next: Part A step 6** (below), then~~ *Step 6 is done.* Next: step 7, then Phase 6.5's IMPLEMENTATION doc. The new order and dates are in `planning/05` §5.1. **Step 6's shared parts (questions, choosing, printing) are used by both new phases, so it is not wasted.**
+> ~~**Next: Part A step 6** (below), then~~ *Steps 6 and 7 are done.* Next: Phase 6.5's IMPLEMENTATION doc. The new order and dates are in `planning/05` §5.1. **Step 6's shared parts (questions, choosing, printing) are used by both new phases, so it is not wasted.**
 >
 > **WITHDRAWN: the "how to use this site" draft for the home page.** Asking a parent to choose the closest of four stories was bad advice. Phase 6.5 redoes the home page, from previews he picks.
 

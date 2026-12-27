@@ -286,7 +286,7 @@ estimate from Horizon Compact's pace, not a promise.
 | 4 | Story pages `[done 2026-12-26]` (§14.5) | 12/29 |
 | 5 | Home, help, about, page not found `[done 2026-12-27]` (§14.6) | 12/29-12/30 |
 | 6 | Questions, print, preview images `[done 2026-12-27]` (§14.7) | 12/30 |
-| 7 | Every screen (§11), then Opus's review of the whole part | 12/31 |
+| 7 | Every screen (§11), then Opus's review of the whole part `[done 2026-12-27]` (§14.8), except a real screen reader and a real iPhone | 12/31 |
 
 *Added in the revision:* the scripts of §4.1 land with the page they belong to (items 1 to 4 with step 3, item 5 with step 4), and the drawings with step 4.
 That is about one more day, so this part ends around 1/01 rather than 12/31.
@@ -494,6 +494,21 @@ questions are step 6. Item 1 of §4.1 needs no script, because the browser opens
   `check-dist` holds that each page names an image of its own that exists. In Chromium at 360 and 1440 px: no sideways scrolling, no tap target under 44 px, nothing from `axe-core`. The heaviest page is about 36 KB of 45, scripts 1.5 KB of 10.
 - **For step 7:** the two print buttons in Safari's engine, in Firefox and on his phone. Only Chromium has printed so far.
 - **Words:** 12 drafts of Claude's, **approved by him 2026-12-27 ~10:02 AM, unchanged**. The preview images needed none of their own. No entry of `copy.json` is marked `draft` now.
+
+### 14.8 As built: step 7 (every screen, and the review)
+
+**Built and reviewed by Opus, 2026-12-27, four days early.** Clean in Chromium 161, Firefox 162 and Safari's engine (WebKit 27.2).
+
+- **`web/scripts/screens.mjs`** opens each of the 7 page types (the longest and the shortest trial among them) at 12 sizes: §11's nine widths, a phone on its side, and a 1280 px laptop zoomed to 200% (640 by 400) and to 400% (320 by 256). It fails on sideways
+  scrolling, text on text, a tap target under 44 px, a browser error, an `axe-core` fault with contrast on, a keyboard reader who cannot see where they are, and a printed page that shows or loses the wrong thing. Nine deliberate faults were each caught.
+- **`make screens-check`** is the Chromium part, inside `make check`, so CI runs it (9 seconds here, 14 on two processors). **`make screens-all`** is all three engines, about a minute, with sheets of pictures in `scratch/screens/`; Safari's engine needs system libraries.
+  The keyboard part does not run in Safari's engine, which leaves links out of the Tab order unless its owner asks for them.
+- **His phone (12/27, ~1:26 PM):** the drawings appear at once; a trial page, choosing and the print preview are right. **Two findings, both fixed.** The site's name was no larger than the words under it, so on a phone it is now 36 px on home and 28 elsewhere (24 before).
+  And an address without its last slash gave "Page not found": `trailingSlash` in `vercel.json` sends it to the page, and the preview server does the same. That answers §14.2's open question before the deploy; the first deploy should confirm it.
+- **His third remark:** a trial page "is quite long" on a phone (Jess's NCT07172958, 69 lines). Nothing is changed for it: §17 names it, the cold read is to say how much it matters, and Phase 6.5 uses the same page for any trial, so it is asked again there.
+- **Found by the keyboard check, fixed:** on a laptop, the bar with the print buttons lay over a question reached with the Tab key.
+- **Found by the review, fixed:** the gathered questions and the printed sheet did not say that an AI model wrote them. They now carry the line every card has.
+- **What a screen reader is given** was read in Chromium for five pages: the headings nest, each card is named by its rule, each box carries its question. **Not done: a pass with a real screen reader,** and a real iPhone. Both go to the phase's close.
 
 ## 15. Decisions for him
 

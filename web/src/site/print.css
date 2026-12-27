@@ -211,6 +211,12 @@ footer {
 :root[data-print="questions"] .sheet + footer {
   padding-top: 10pt;
 }
+:root[data-print="questions"] .trial-head > * + * {
+  margin-top: 4pt;
+}
+:root[data-print="questions"] .questions > .by {
+  margin-top: 2pt;
+}
 :root[data-print="questions"] h1 {
   font-size: 18pt;
 }
@@ -251,7 +257,7 @@ footer {
   content: "";
   display: block;
   height: 21pt;
-  margin: 18pt 0 5pt calc(13pt + 14px);
+  margin: 16pt 0 4pt calc(13pt + 14px);
   border: solid var(--soft);
   border-width: 0.5pt 0;
 }

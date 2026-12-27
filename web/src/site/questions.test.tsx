@@ -161,6 +161,14 @@ describe("the gathered questions", () => {
     ]);
   });
 
+  it("says an AI model wrote them, where it is read and where it is printed", () => {
+    for (const { doc } of trials) {
+      const by = doc.querySelector(".questions > .by")!;
+      expect(squashed(by.textContent)).toBe(say("ai-line"));
+      expect(by.closest("[hidden], details")).toBeNull();
+    }
+  });
+
   it("has a box for each that the browser is told not to remember, and hides what only the script can do", () => {
     for (const { doc } of trials) {
       for (const item of items(doc)) {

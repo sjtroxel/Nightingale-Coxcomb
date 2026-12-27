@@ -72,6 +72,8 @@ export function Questions({ say, name, lists }: QuestionsProps) {
         {many && <span className="q-lead">{say("questions-lead")} </span>}
         {say(many ? "questions-about" : "questions-about-one", { name })}
       </p>
+      {/* As on every card: a sheet handed to a care team must say who wrote it. The standing questions are the site's. */}
+      {all.some(({ asked }) => asked.kind === "own") && <p className="by">{say("ai-line")}</p>}
       {many && (
         <p className="q-choose" hidden>
           {say("questions-choose")}

@@ -10,6 +10,7 @@ const VERCEL = JSON.parse(
   framework: string;
   buildCommand: string;
   outputDirectory: string;
+  trailingSlash: boolean;
   headers: { source: string; headers: { key: string; value: string }[] }[];
 };
 
@@ -47,5 +48,7 @@ describe("the headers", () => {
     expect(VERCEL.framework).toBe("vite");
     expect(VERCEL.buildCommand).toBe("npm run build");
     expect(VERCEL.outputDirectory).toBe("dist");
+    // An address typed without its last slash goes to the page (his phone, 2026-12-27).
+    expect(VERCEL.trailingSlash).toBe(true);
   });
 });

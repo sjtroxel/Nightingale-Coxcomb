@@ -72,13 +72,22 @@ export function readBuildState(git: Git): BuildState {
 
 /**
  * `vite preview` answers an address it does not have with an empty 404. Vercel serves `404.html` for one, so this does the
- * same, under the same headers.
+ * same, under the same headers. And an address typed without its last slash (`/help`) goes to the page, as Vercel does
+ * with `trailingSlash` in vercel.json.
  */
 function notFoundPage(): Plugin {
   return {
     name: "not-found-page",
     configurePreviewServer(server) {
       const dist = join(server.config.root, server.config.build.outDir);
+      server.middlewares.use((request, response, next) => {
+        const [address, query] = (request.url ?? "/").split("?");
+        if (!/^\/(?:[^/]+\/)*[^/.]+$/.test(address!)) return next();
+        response.statusCode = 308;
+        for (const [name, value] of Object.entries(SECURITY_HEADERS)) response.setHeader(name, value);
+        response.setHeader("Location", `${address}/${query === undefined ? "" : `?${query}`}`);
+        response.end();
+      });
       // Run after Vite's own lookup of folders' index.html, and before it gives up.
       return () => {
         server.middlewares.use((request, response, next) => {

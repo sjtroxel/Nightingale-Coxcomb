@@ -71,6 +71,12 @@ jobs:
       - name: Install the page's dependencies
         run: npm --prefix web ci
 
+      # The browser `make screens-check` opens every page type in (Phase 6 Part A doc section 11), at the version the lock
+      # file's Playwright names, with the system libraries it needs.
+      - name: Install the browser for the screen check
+        working-directory: web
+        run: npx playwright install --with-deps chromium-headless-shell
+
       # The same target as local. GitHub sets CI=true, so `make check` skips `doctor` by name and says so.
       # CI fetches the two inputs above and nothing else (the 46 MB TREC file stays local; tests/inputs.py).
       - name: make check

@@ -199,6 +199,15 @@ a {
 h1.name {
   font-size: 24px;
 }
+/* On a phone the name has a line to itself, and stands above the words under the picture (his, 2026-12-27). */
+@media (max-width: 560px) {
+  .name {
+    font-size: 28px;
+  }
+  h1.name {
+    font-size: 36px;
+  }
+}
 .end,
 .site nav {
   display: flex;
@@ -816,7 +825,7 @@ h4.own-heading {
   text-decoration: underline;
 }
 /* The gathered questions (doc section 8): the questions in the site's type, the trial's headings in the trial's. */
-.sheet > section > p {
+.sheet > .questions > p {
   max-width: 38rem;
 }
 .sheet > section > .q-list {
@@ -922,6 +931,10 @@ button.button {
 }
 /* Where there is room, the count and the buttons stay in sight while the questions are. */
 @media (min-width: 960px) and (min-height: 500px) {
+  /* So that a question reached with the keyboard is never under the bar. */
+  html:has(.q-print) {
+    scroll-padding-bottom: 110px;
+  }
   .q-print {
     position: sticky;
     bottom: 0;

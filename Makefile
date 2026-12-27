@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check story-check known-answer-check web-check pages-check deploy-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check story-check known-answer-check web-check pages-check screens-check screens-all deploy-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -143,6 +143,14 @@ web-check: ## The page: Prettier, strict TypeScript, Vitest, the production buil
 pages-check: ## No never word and no tally in any built page, explanations included (inside check; CI runs it)
 	@$(PY).pages check
 
+# After web-check too. It needs Playwright's browser once a machine: npx --prefix web playwright install chromium-headless-shell
+screens-check: ## Every page type at 12 screen sizes, by keyboard and on paper, in Chromium (inside check; CI runs it)
+	@cd web && node scripts/screens.mjs chromium
+
+# Slower, and Safari's engine needs system libraries: before a part of the site closes, not in `check`.
+screens-all: ## The same in Chromium, Firefox and Safari's engine, with sheets of pictures in scratch/screens/
+	@cd web && node scripts/screens.mjs chromium firefox webkit --shots=../scratch/screens
+
 # Not in `check`: it runs the Vercel build (network) and needs the folder linked. It never deploys; it prints the
 # command he types (Phase 1.5 IMPLEMENTATION doc §12.7).
 deploy-check: ## Clean, pushed tree; the Vercel build; noindex, the policy and the commit in its output (never deploys)
@@ -153,7 +161,7 @@ doctor: ## Check the hooks are installed; report Ollama's version (never a failu
 
 # CI never has the hooks, so `doctor` is skipped there BY NAME, and says so (scope doc, decision 2).
 # Everything else is identical, so a green local `make check` predicts a green check on GitHub.
-check: lint typecheck test score-check results-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check demo-check web-check pages-check ## Everything CI runs, plus doctor when not in CI
+check: lint typecheck test score-check results-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check demo-check web-check pages-check screens-check ## Everything CI runs, plus doctor when not in CI
 ifdef CI
 	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
 else
