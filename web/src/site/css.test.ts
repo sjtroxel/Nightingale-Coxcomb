@@ -9,6 +9,7 @@ const read = (name: string) =>
   readFileSync(fileURLToPath(new URL(name, import.meta.url)), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 const site = read("./site.css");
 const drawings = read("./drawings.css");
+const print = read("./print.css");
 
 /** The declarations of the one block this selector opens, trimmed, in order. */
 function block(css: string, selector: string): string[] {
@@ -39,6 +40,38 @@ describe.each([
     const names = (lines: string[]) => lines.map((line) => line.split(":")[0]).sort();
     expect(names(block(css, CHOSEN))).toEqual(names(block(css, ":root")));
     expect(css).not.toMatch(/light-dark\(|\.night\b/);
+  });
+});
+
+describe("print.css", () => {
+  it("prints in the morning's colors, whichever mode the page is in, on white", () => {
+    const paper = block(print, ":root:root:root");
+    const morning = [...block(site, ":root"), ...block(drawings, ":root")].filter(
+      (line) => !line.includes("url("),
+    );
+    const white = (line: string) => line.replace(/^(--ground|--paper): .*/, "$1: #fff");
+    expect([...paper].sort()).toEqual(morning.map(white).sort());
+  });
+
+  it("hides no part of a page that a reader would miss, and opens the closed section", () => {
+    const hidden = [...print.matchAll(/([^{}]+)\{\s*display: none/g)].map((match) => match[1]!.trim());
+    const always = hidden.flatMap((list) => list.split(",\n")).filter((one) => !one.includes("data-print"));
+    expect(always.sort()).toEqual(
+      [
+        ".copyright",
+        ".not-applying > summary::before",
+        ".on-page",
+        ".picture",
+        ".places > summary::before",
+        ".q-choose",
+        ".q-print",
+        ".site .end",
+        ".skip",
+        ".where:not([open])",
+        ".words:not([open])",
+      ].sort(),
+    );
+    expect(block(print, ".not-applying::details-content")).toContain("content-visibility: visible");
   });
 });
 

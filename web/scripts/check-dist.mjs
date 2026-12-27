@@ -12,6 +12,7 @@
 //   - no email address or phone number in any page (scripts/privacy.mjs);
 //   - no `[his:` placeholder is left in any built file. This rule FAILS BY DESIGN until his words are written: it is
 //     the second gate, beside the Vitest test "his words are written";
+//   - each page names a link-preview image of its own that dist/ holds, 1200 by 630 and at most 300 KB;
 //   - the Vite manifest does not ship.
 // It also prints how many entries of copy.json are still Claude's drafts; `make deploy-check` refuses while any are.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -23,6 +24,7 @@ import { findPrivate } from "./privacy.mjs";
 const PLACEHOLDER_MARK = "[his:";
 const PAGE_BUDGET = 45 * 1024; // gzipped: one page's HTML and its stylesheet
 const FONT_BUDGET = 120 * 1024; // gzipped: the fonts a page can load
+const IMAGE_BUDGET = 300 * 1024; // one preview image, which only a site that shows a link fetches
 const JS_BUDGET = 10 * 1024; // gzipped, all JavaScript together
 // The two scripts a reader is sent: the switch (src/site/mode.ts), and a trial page's own (src/site/page.ts).
 const SWITCH_SRC = /^\/assets\/mode-[\w-]+\.js$/;
@@ -94,6 +96,7 @@ for (const required of ["index.html", "404.html"]) {
   if (!htmlFiles.some((f) => rel(f) === required)) fail(`dist/ has no ${required}`);
 }
 const weights = [];
+const images = new Set();
 for (const file of htmlFiles) {
   const name = rel(file);
   const html = readFileSync(file, "utf8");
@@ -145,6 +148,21 @@ for (const file of htmlFiles) {
   if (bytes > PAGE_BUDGET) fail(`${name} with its stylesheet is ${bytes} bytes gzipped, over ${PAGE_BUDGET}`);
   if (fonts > FONT_BUDGET) fail(`${name} can load ${fonts} bytes of fonts gzipped, over ${FONT_BUDGET}`);
   weights.push({ name, bytes, fonts });
+
+  // The picture a shared link shows. Its address is whole, so the check of what a page names does not see it.
+  const image = (html.match(/<meta\b[^>]*>/gi) ?? []).find(
+    (tag) => attribute(tag, "property") === "og:image",
+  );
+  const at = new URL(attribute(image ?? "", "content") ?? "none:").pathname;
+  if (!/^\/previews\/[\w-]+\.png$/.test(at) || !existsSync(fileAt(at)))
+    fail(`${name} names no preview image that dist/ holds`);
+  else {
+    const png = readFileSync(fileAt(at));
+    if (images.has(at)) fail(`${name} has another page's preview image`);
+    images.add(at);
+    if (png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) fail(`${at} is not 1200 by 630`);
+    if (png.length > IMAGE_BUDGET) fail(`${at} is ${png.length} bytes, over ${IMAGE_BUDGET}`);
+  }
 
   // Privacy. The message names the page and the kind, never what was found.
   for (const { kind } of findPrivate(html))

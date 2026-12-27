@@ -46,7 +46,13 @@ const pages = new Map(
   renderSite({
     root: ROOT,
     build: { commit: "0".repeat(40), dirty: false },
-    assets: { stylesheet: "/assets/s.css", script: "/assets/m.js", pageScript: "/assets/p.js", fonts: [] },
+    assets: {
+      stylesheet: "/assets/s.css",
+      printStylesheet: "/assets/print.css",
+      script: "/assets/m.js",
+      pageScript: "/assets/p.js",
+      fonts: [],
+    },
   }).map(({ path, html }) => [path, html]),
 );
 const say = sayFrom();
@@ -286,7 +292,8 @@ describe("a trial page", () => {
         last = level;
       }
       const jumps = [...doc.querySelectorAll(".on-page a")].map((a) => a.getAttribute("href"));
-      for (const jump of jumps) expect(jump).toMatch(/^#(?:places|inclusion|exclusion|heading-\d+)$/);
+      for (const jump of jumps)
+        expect(jump).toMatch(/^#(?:places|inclusion|exclusion|questions|heading-\d+)$/);
     }
   });
 

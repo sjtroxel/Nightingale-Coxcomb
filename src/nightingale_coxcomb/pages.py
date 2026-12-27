@@ -53,7 +53,7 @@ INLINE = (
     "sub",
     "sup",
 )
-DESCRIPTIONS = ("description", "og:title", "og:description")
+DESCRIPTIONS = ("description", "og:title", "og:description", "og:image:alt")
 
 # The four labels, whole (``planning/06`` §4.2), and the shorter ways a count could name them.
 LABELS = (

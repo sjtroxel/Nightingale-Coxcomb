@@ -262,7 +262,7 @@ About 45 short pieces. They go into `copy.json` as placeholders on day one, so t
 interviews him page by page, or drafts on a pass where he asks for it, flagged as Claude's.** In the order they are needed:
 
 **Approved, his, 2026-12-26 ~1:26 PM:** every sentence in `copy.json` so far, steps 2 and 3, as Claude drafted them. They are Claude's words that he approved, not words he wrote. "This page is not finished yet." keeps its `draft` mark on
-purpose, so that no half-built page can be deployed. **Step 4's 15 pieces, the same way, ~2:43 PM. Step 5's 33, on 2026-12-27** (§14.6). Words for step 6 are new drafts and need his yes.
+purpose, so that no half-built page can be deployed. **Step 4's 15 pieces, the same way, ~2:43 PM. Step 5's 33, on 2026-12-27** (§14.6). **Step 6's 12, the same day, ~10:02 AM** (§14.7).
 
 | When | What | Roughly |
 |---|---|---|
@@ -285,7 +285,7 @@ estimate from Horizon Compact's pace, not a promise.
 | 3 | The card and the trial page; checks 1, 2, 4, 5 and 7. `[done 2026-12-26]` (§14.3, §14.4) | 12/28 |
 | 4 | Story pages `[done 2026-12-26]` (§14.5) | 12/29 |
 | 5 | Home, help, about, page not found `[done 2026-12-27]` (§14.6) | 12/29-12/30 |
-| 6 | Questions, print, preview images | 12/30 |
+| 6 | Questions, print, preview images `[done 2026-12-27]` (§14.7) | 12/30 |
 | 7 | Every screen (§11), then Opus's review of the whole part | 12/31 |
 
 *Added in the revision:* the scripts of §4.1 land with the page they belong to (items 1 to 4 with step 3, item 5 with step 4), and the drawings with step 4.
@@ -473,6 +473,27 @@ questions are step 6. Item 1 of §4.1 needs no script, because the browser opens
 - **Words:** four drafts of Claude's for home (`lead-2`, `stories-heading`, `talk-nci`, `talk-call`), **approved by him 2026-12-27 ~4:32 AM**. The 26 for help and about, and the notice's three below, **approved ~4:47 AM.** Only "This page is not finished yet." is still marked.
 - **The notice opens with a full sentence (his, 2026-12-27 ~4:40 AM):** "Something to talk over with your child's care team." was a fragment and jarred. It is now "Please talk over anything you read here with your child's care team. This site is not medical
   advice, and it does not decide anything.", and each card's line "Please talk this over with the care team. It is not a decision, and Nora is a made-up child."
+
+### 14.7 As built: step 6 (questions, choosing, printing, preview images)
+
+**Built by Opus, 2026-12-27, three days early.** All 40 pages are finished: "This page is not finished yet." is gone from the site and from `copy.json`.
+
+- **Files:** `web/src/site/questions.ts` (what a page asks, from any laid-out trial) and `parts/Questions.tsx` are the shared parts Phases 6.5 and 6.6 use. `print.css` is the page on paper, `page.ts` has a second part for choosing and printing, and
+  `preview.tsx` with `scripts/preview-render.mjs` draws the images.
+- **The questions** stand under each list and the trial's own headings, in the trial's order, each linked to its rule. The 600 are all there. A question that repeats word for word in a list is shown once with both rule numbers (five are). Rules in the closed section
+  keep their place in the order.
+- **Added: the rules with no explanation.** Their cards ask "What does this rule mean for us?", as many as 21 times on one page, and §2's 600 did not count them. Each list has them once, at its end, with every rule number.
+- **526 of the 600 questions name the made-up child,** so the opening lines say who they were written about and to change them to fit your own.
+- **Added: each rule's own words on the printed sheet.** Many questions say "this rule", which means nothing on paper alone. The rule, and what it is listed under, print whole beneath the question; on the screen they are hidden, because the card is one tap away.
+- **Choosing** is a box beside each question. The boxes work without JavaScript; the count and the two buttons are hidden until the script runs. Nothing is stored, and the browser is told not to remember a box.
+- **Printing:** "Print the questions" (or "the questions you chose") prints the trial, its dates, the notice, the story reminder and the questions, with two lines to write on. "Print the whole page", and the browser's own print command, print every rule, the
+  closed section too. Paper is always in the morning's colors. **On Letter paper, in Chromium:** three chosen questions, 1 page; all the questions, 1 page on the shortest trial (NCT00588068) and 14 on the longest (NCT04978727); the whole page, 3 and 42.
+- **Preview images:** 40, 1200 by 630, at `/previews/`: the page's title whole, the story's drawing, "made-up story" on the 36 it is true of, and the short notice. Never a label. `@resvg/resvg-js` 2.6.2, build time only, with three plain TTFs `web/fonts/make.py previews`
+  makes; no reader is sent them. The address of an image must be whole, so `routes.ts` now holds the site's address (`ORIGIN`): change it if the site moves.
+- **Tests** (`questions.test.tsx`, `preview.test.tsx`, and more in `page.test.ts` and `css.test.ts`) work out each page's questions from the record files. Twelve deliberate faults were each caught. One real fault was found by printing twice: a click beside a button printed again.
+  `check-dist` holds that each page names an image of its own that exists. In Chromium at 360 and 1440 px: no sideways scrolling, no tap target under 44 px, nothing from `axe-core`. The heaviest page is about 36 KB of 45, scripts 1.5 KB of 10.
+- **For step 7:** the two print buttons in Safari's engine, in Firefox and on his phone. Only Chromium has printed so far.
+- **Words:** 12 drafts of Claude's, **approved by him 2026-12-27 ~10:02 AM, unchanged**. The preview images needed none of their own. No entry of `copy.json` is marked `draft` now.
 
 ## 15. Decisions for him
 

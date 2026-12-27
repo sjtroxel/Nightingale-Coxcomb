@@ -122,14 +122,20 @@ export function configFor(git: Git, isSsrBuild = false): ViteUserConfig {
           // scripts/prerender.mjs reads the hashed names from the manifest and then removes it: it does not ship.
           manifest: true,
           rolldownOptions: {
-            input: { site: "src/site/site.css", mode: "src/site/mode.ts", page: "src/site/page.ts" },
+            input: {
+              site: "src/site/site.css",
+              print: "src/site/print.css",
+              mode: "src/site/mode.ts",
+              page: "src/site/page.ts",
+            },
           },
         },
     preview: { headers: SECURITY_HEADERS },
     test: {
       environment: "jsdom",
       include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
-      css: false,
+      // Only the stylesheets that code reads as text (src/site/preview.tsx); the rest are left out.
+      css: { include: /\?raw$/ },
     },
   };
 }

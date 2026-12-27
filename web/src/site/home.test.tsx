@@ -15,7 +15,13 @@ const pages = new Map(
   renderSite({
     root: ROOT,
     build: { commit: "0".repeat(40), dirty: false },
-    assets: { stylesheet: "/assets/s.css", script: "/assets/m.js", pageScript: "/assets/p.js", fonts: [] },
+    assets: {
+      stylesheet: "/assets/s.css",
+      printStylesheet: "/assets/print.css",
+      script: "/assets/m.js",
+      pageScript: "/assets/p.js",
+      fonts: [],
+    },
   }).map(({ path, html }) => [path, new DOMParser().parseFromString(html, "text/html")]),
 );
 const say = sayFrom();
@@ -74,20 +80,15 @@ describe("the home page", () => {
       expect(quote).toBe(typeset(blurbOf(id, asShown(id, told(id)))));
     });
   });
-
-  it("is finished", () => {
-    expect(home.textContent).not.toContain(say("unfinished"));
-  });
 });
 
 describe("the page that is not there", () => {
-  it("links home and to all four stories, and is finished", () => {
+  it("links home and to all four stories", () => {
     const page = main(NOT_FOUND);
     expect([...page.querySelectorAll("a")].map((a) => a.getAttribute("href"))).toEqual([
       HOME,
       ...STORIES.map((story) => storyPath(story.slug)),
     ]);
-    expect(page.textContent).not.toContain(say("unfinished"));
   });
 });
 
@@ -111,7 +112,6 @@ describe("the help page", () => {
     expect(words.indexOf(say("help-alsf-form"))).toBeLessThan(words.indexOf(say("help-alsf-ask")));
     for (const shown of [NCI.phone, NCI.digits, NCI.email, ALSF.email, ALSF.phone])
       expect(words).toContain(shown);
-    expect(words).not.toContain(say("unfinished"));
   });
 });
 
@@ -121,7 +121,6 @@ describe("the about page", () => {
   it("says who checked what, and that the stories are made up", () => {
     for (const key of ["about-stories-words", "about-names"]) expect(words).toContain(say(key));
     expect(words).toContain(say("about-plain-checks"));
-    expect(words).not.toContain(say("unfinished"));
   });
 
   it("is true to the record of who read the plain words", () => {

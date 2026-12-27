@@ -159,12 +159,6 @@
           "text": "This page isn't here. The stories are on the home page."
         },
         {
-          "key": "unfinished",
-          "voice": "own",
-          "text": "This page is not finished yet.",
-          "draft": true
-        },
-        {
           "key": "independence",
           "voice": "own",
           "text": "An independent project. Not affiliated with or endorsed by the National Institutes of Health, the National Cancer Institute or ClinicalTrials.gov."
@@ -666,6 +660,69 @@
           "key": "about-private",
           "voice": "own",
           "text": "This site doesn't ask for any information about you or your child, and it has no ads."
+        },
+        {
+          "key": "questions-heading",
+          "voice": "own",
+          "text": "Questions for the care team"
+        },
+        {
+          "key": "questions-lead",
+          "voice": "own",
+          "text": "These are the questions from the rules above, in the same order. You don't need to ask all of them."
+        },
+        {
+          "key": "questions-about",
+          "voice": "own",
+          "text": "The questions were written about {name}, a made-up child. Change them to fit your own child.",
+          "slots": ["name"]
+        },
+        {
+          "key": "questions-about-one",
+          "voice": "own",
+          "text": "This question was written about {name}, a made-up child. Change it to fit your own child.",
+          "slots": ["name"]
+        },
+        {
+          "key": "questions-choose",
+          "voice": "own",
+          "text": "Check the boxes next to the ones you want to print. Your choices are not saved or sent anywhere, and they are gone when you close this page."
+        },
+        {
+          "key": "questions-unexplained",
+          "voice": "own",
+          "text": "Rules with no explanation on this page"
+        },
+        {
+          "key": "standing-question-many",
+          "voice": "own",
+          "text": "What do these rules mean for us?"
+        },
+        {
+          "key": "chosen-one",
+          "voice": "own",
+          "text": "1 question chosen"
+        },
+        {
+          "key": "chosen-many",
+          "voice": "own",
+          "text": "{count} questions chosen",
+          "slots": ["count"]
+        },
+        {
+          "key": "print-questions",
+          "voice": "own",
+          "text": "Print the questions"
+        },
+        {
+          "key": "print-chosen",
+          "voice": "own",
+          "text": "Print the questions you chose"
+        },
+        {
+          "key": "print-page",
+          "voice": "own",
+          "text": "Print the whole page"
         },
         {
           "key": "source-heading",

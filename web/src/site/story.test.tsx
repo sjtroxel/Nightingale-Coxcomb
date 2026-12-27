@@ -32,7 +32,13 @@ const pages = new Map(
   renderSite({
     root: ROOT,
     build: { commit: "0".repeat(40), dirty: false },
-    assets: { stylesheet: "/assets/s.css", script: "/assets/m.js", pageScript: "/assets/p.js", fonts: [] },
+    assets: {
+      stylesheet: "/assets/s.css",
+      printStylesheet: "/assets/print.css",
+      script: "/assets/m.js",
+      pageScript: "/assets/p.js",
+      fonts: [],
+    },
   }).map(({ path, html }) => [path, html]),
 );
 const say = sayFrom();
@@ -168,10 +174,9 @@ describe.each(stories)("$name's page", ({ id, name, age, slug, doc, main, told, 
     expect(words).toContain(`listed ${studies.length} recruiting trials that day`);
   });
 
-  it("shows no label beside any trial, and is finished", () => {
+  it("shows no label beside any trial", () => {
     const words = squashed(main.textContent).replaceAll("\u2019", "'");
     expect(words).not.toMatch(/stand in the way|seem to apply|story doesn't say/i);
-    expect(words).not.toContain(say("unfinished"));
     expect([...doc.querySelectorAll("main a")].map((a) => a.getAttribute("href"))).toContain(HELP);
   });
 });

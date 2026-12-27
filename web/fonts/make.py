@@ -4,7 +4,8 @@
 # ///
 """Make the site's font files (Phase 6 Part A IMPLEMENTATION doc, section 14.1).
 
-    uv run web/fonts/make.py
+    uv run web/fonts/make.py            the pages' three fonts
+    uv run web/fonts/make.py previews   the link-preview images' two, in web/fonts/previews/
 
 Downloads three font files from one commit of github.com/google/fonts, refuses any whose hash is not the
 one below, keeps the characters the site needs, and writes web/src/site/fonts/. It stops if a font lacks a
@@ -15,14 +16,16 @@ tests/test_site_fonts.py checks the results.
 
 import hashlib
 import json
-import tempfile
+import sys
 import urllib.request
 from array import array
+from io import BytesIO
 from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
+from fontTools.varLib import instancer
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "web" / "src" / "site" / "fonts"
@@ -42,6 +45,14 @@ FONTS = {
         "atkinsonhyperlegiblenext/AtkinsonHyperlegibleNext%5Bwght%5D.ttf",
         "5a455d1cfa099b601ab70751bb9673e8fe1854dc4500c80e1a220d0d75e31745",
     ),
+}
+# The program that draws the link-preview images reads neither a woff2 nor a font of many weights, so each
+# weight it uses is a plain TTF. They are read at build time and never sent to a reader.
+PREVIEWS = ROOT / "web" / "fonts" / "previews"
+PREVIEW_FONTS = {
+    "eb-garamond-500.ttf": ("eb-garamond.woff2", 500),
+    "atkinson-hyperlegible-next-400.ttf": ("atkinson-hyperlegible-next.woff2", 400),
+    "atkinson-hyperlegible-next-600.ttf": ("atkinson-hyperlegible-next.woff2", 600),
 }
 LICENSES = {
     "eb-garamond-OFL.txt": "ebgaramond/OFL.txt",
@@ -122,6 +133,47 @@ def open_zero(font: TTFont) -> None:
     glyph.recalcBounds(font["glyf"])
 
 
+def pinned(name: str) -> TTFont:
+    """One of FONTS, downloaded and held to its hash, with Atkinson's zero already open."""
+    path, sha256 = FONTS[name]
+    data = download(path)
+    if hashlib.sha256(data).hexdigest() != sha256:
+        raise SystemExit(f"{path} is not the file this script was written for")
+    font = TTFont(BytesIO(data))
+    if name.startswith("atkinson"):
+        open_zero(font)
+    return font
+
+
+def previews() -> None:
+    """The fonts of the link-preview images, one weight a file, each under its family's plain name."""
+    titles = "".join(
+        json.loads(path.read_text())["title"] for path in (ROOT / "demo" / "records").glob("*.json")
+    )
+    PREVIEWS.mkdir(parents=True, exist_ok=True)
+    for name, (source, weight) in PREVIEW_FONTS.items():
+        font = instancer.instantiateVariableFont(pinned(source), {"wght": weight})
+        needed = BASE | {ord(c) for c in titles}
+        if name.startswith("eb") and (
+            missing := {ord(c) for c in titles} - set(font.getBestCmap())
+        ):
+            raise SystemExit(f"{name} lacks {sorted(map(chr, missing))}")
+        family = "EB Garamond" if name.startswith("eb") else "Atkinson Hyperlegible Next"
+        for record in list(font["name"].names):
+            if record.nameID in (16, 17, 21, 22, 25):
+                font["name"].removeNames(nameID=record.nameID)
+        font["name"].setName(family, 1, 3, 1, 0x409)
+        font["OS/2"].usWeightClass = weight
+        options = subset.Options()
+        options.layout_features = ["kern", "liga", "lnum", "pnum", "ccmp", "locl", "mark"]
+        options.name_IDs = ["*"]
+        cut = subset.Subsetter(options)
+        cut.populate(unicodes=needed & set(font.getBestCmap()))
+        cut.subset(font)
+        font.save(PREVIEWS / name)
+        print(f"previews/{name}: {(PREVIEWS / name).stat().st_size:,} bytes")
+
+
 def download(path: str) -> bytes:
     with urllib.request.urlopen(SOURCE + path, timeout=60) as reply:
         data: bytes = reply.read()
@@ -131,37 +183,29 @@ def download(path: str) -> bytes:
 def main() -> None:
     text = shown_text()
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, (path, sha256) in FONTS.items():
+    for name in FONTS:
         needed = {ord(c) for c in text[name.split("-")[0]] if c not in "\n\r\t"}
-        data = download(path)
-        if hashlib.sha256(data).hexdigest() != sha256:
-            raise SystemExit(f"{path} is not the file this script was written for")
-        with tempfile.TemporaryDirectory() as folder:
-            source = Path(folder) / "font.ttf"
-            source.write_bytes(data)
-            font = TTFont(source)
-            has = set(font.getBestCmap())
-            missing = {chr(c) for c in needed - has} - KNOWN_MISSING.get(name, set())
-            if missing:
-                raise SystemExit(f"{name} lacks {sorted((c, f'U+{ord(c):04X}') for c in missing)}")
-            if name.startswith("atkinson"):
-                open_zero(font)
-            options = subset.Options()
-            options.flavor = "woff2"
-            options.layout_features = [
-                "kern",
-                "liga",
-                "lnum",
-                "pnum",
-                "tnum",
-                "ccmp",
-                "locl",
-                "mark",
-            ]
-            cut = subset.Subsetter(options)
-            cut.populate(unicodes=(BASE | needed) & has)
-            cut.subset(font)
-            subset.save_font(font, str(OUT / name), options)
+        font = pinned(name)
+        has = set(font.getBestCmap())
+        missing = {chr(c) for c in needed - has} - KNOWN_MISSING.get(name, set())
+        if missing:
+            raise SystemExit(f"{name} lacks {sorted((c, f'U+{ord(c):04X}') for c in missing)}")
+        options = subset.Options()
+        options.flavor = "woff2"
+        options.layout_features = [
+            "kern",
+            "liga",
+            "lnum",
+            "pnum",
+            "tnum",
+            "ccmp",
+            "locl",
+            "mark",
+        ]
+        cut = subset.Subsetter(options)
+        cut.populate(unicodes=(BASE | needed) & has)
+        cut.subset(font)
+        subset.save_font(font, str(OUT / name), options)
         print(f"{name}: {(OUT / name).stat().st_size:,} bytes")
     for name, path in LICENSES.items():
         # The commit hooks trim trailing spaces, so the copy is written trimmed: the words are untouched.
@@ -170,4 +214,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    previews() if sys.argv[1:] == ["previews"] else main()

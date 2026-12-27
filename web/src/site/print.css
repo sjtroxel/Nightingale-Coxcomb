@@ -1,0 +1,262 @@
+/*
+ * The page on paper (Phase 6 Part A IMPLEMENTATION doc section 8). A file of its own, linked for print only, after site.css.
+ *
+ * The browser's print command prints the whole page. "Print the questions" puts `data-print="questions"` on the root
+ * first (page.ts), and then only what a family would carry is left: the trial, the notice, the story's reminder and the
+ * questions, each with its rule and room to write. If any question is checked, only the checked ones print.
+ *
+ * Paper is always the morning's: three `:root`s outrank both ways of choosing the night. A test holds the colors equal.
+ */
+:root:root:root {
+  --ground: #fff;
+  --paper: #fff;
+  --ink: #22283a;
+  --soft: #565a6b;
+  --line: #cfc7c4;
+  --wood: #7d3a20;
+  --link: #2b4a78;
+  --mark: #dfe5ef;
+  --stand: #33638a;
+  --may: #7a4f2c;
+  --say: #8f6410;
+  --apply: #6b6f7e;
+  --crayon-paper: #fcfbfa;
+  --crayon-ink: #22283a;
+  --crayon-wood: #a5673c;
+  --crayon-gold: #d79a2b;
+  --crayon-blue: #4a7fab;
+  --crayon-sage: #7c9468;
+  color-scheme: light;
+}
+@page {
+  margin: 0.6in;
+}
+body {
+  font-size: 11pt;
+  line-height: 1.4;
+}
+.sheet .notice,
+.reminder,
+.trial-head p,
+.sheet > section > p,
+footer p {
+  max-width: none;
+}
+
+/* What only a screen needs. */
+.skip,
+.picture,
+.site .end,
+.on-page,
+.words:not([open]),
+.where:not([open]),
+.q-choose,
+.q-print,
+.copyright {
+  display: none !important;
+}
+
+/* One plain sheet, with the site's name at its head. */
+.over .site,
+.site {
+  position: static;
+  padding: 0 0 14pt;
+  background: none;
+  color: var(--soft);
+}
+.sheet,
+.sheet-wide,
+footer,
+.sheet-wide + footer {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+}
+footer,
+.sheet-wide + footer {
+  padding-top: 20pt;
+}
+.sheet > * + * {
+  margin-top: 14pt;
+}
+.sheet > section {
+  margin-top: 20pt;
+}
+h1,
+h1.trial-title {
+  font-size: 21pt;
+}
+h2 {
+  font-size: 18pt;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+summary {
+  break-after: avoid;
+}
+p,
+li,
+blockquote {
+  orphans: 3;
+  widows: 3;
+}
+.big-link,
+.on-page a,
+.q-from a,
+.word a {
+  min-height: 0;
+  padding: 0;
+}
+
+/* The trial's rules, in the two columns of a wide screen. The closed section is printed open: every rule is always there. */
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18pt;
+  padding: 9pt 0;
+  break-inside: avoid;
+}
+.told {
+  margin-top: 0;
+}
+.trial,
+.quiet .trial {
+  margin-top: 4pt;
+  font-size: 12pt;
+  line-height: 1.32;
+}
+.told,
+.label {
+  font-size: 10.5pt;
+  line-height: 1.38;
+}
+.label {
+  font-size: 11.5pt;
+}
+.under,
+.under q,
+.num,
+.num > :first-child,
+.aside,
+.by,
+.credit,
+.ask-lead,
+.card-notice,
+.made,
+.source,
+footer {
+  font-size: 9.5pt;
+}
+.told > * + *,
+.plain > * + * {
+  margin-top: 5pt;
+}
+.not-applying::details-content {
+  content-visibility: visible;
+  height: auto;
+}
+.not-applying > summary::before,
+.places > summary::before {
+  display: none;
+}
+
+/* The questions. */
+.q-list h3 {
+  font-size: 14pt;
+}
+.q-list h4,
+.q-list .q-own {
+  font-size: 11.5pt;
+}
+.q-group input {
+  width: 13pt;
+  height: 13pt;
+}
+.sheet > section > .q-list {
+  margin-top: 18pt;
+}
+.q-group {
+  margin-top: 12pt;
+}
+.q-group li {
+  display: block;
+  padding: 6pt 0;
+  break-inside: avoid;
+}
+.q-group label {
+  max-width: none;
+  min-height: 0;
+  padding: 0;
+}
+.q-from {
+  justify-content: flex-start;
+  font-size: 9.5pt;
+  padding-left: calc(13pt + 14px);
+}
+:root[data-print="questions"] .sheet > :not(.trial-head, .notice, .reminder, .questions),
+:root[data-print="questions"] .trial-head .words,
+:root[data-print="questions"] .reminder .big-link,
+:root[data-print="questions"] .q-from,
+:root[data-print="questions"] .q-lead,
+:root[data-print="questions"] footer p + p {
+  display: none;
+}
+:root[data-print="questions"] .site {
+  padding-bottom: 6pt;
+}
+:root[data-print="questions"] .sheet + footer {
+  padding-top: 10pt;
+}
+:root[data-print="questions"] h1 {
+  font-size: 18pt;
+}
+:root[data-print="questions"] .sheet > * + * {
+  margin-top: 9pt;
+}
+:root[data-print="questions"] .sheet > section > .q-list {
+  margin-top: 10pt;
+}
+:root[data-print="questions"] .q-list > .q-group {
+  margin-top: 6pt;
+}
+:root[data-print="questions"] .q-group li {
+  padding: 6pt 0 0;
+  border: 0;
+}
+:root[data-print="questions"] .q-group label {
+  font-weight: 600;
+}
+:root[data-print="questions"] .q-rule {
+  display: block;
+  margin-top: 4pt;
+  padding-left: calc(13pt + 14px);
+  color: var(--soft);
+  font-size: 10pt;
+}
+.q-rule blockquote,
+.q-rule q {
+  color: var(--ink);
+  font:
+    400 11.5pt/1.35 Garamond,
+    Georgia,
+    serif;
+  white-space: pre-line;
+}
+/* Room to write. */
+:root[data-print="questions"] .q-group li::after {
+  content: "";
+  display: block;
+  height: 21pt;
+  margin: 18pt 0 5pt calc(13pt + 14px);
+  border: solid var(--soft);
+  border-width: 0.5pt 0;
+}
+:root[data-print="questions"] .questions:has(input:checked) li:not(:has(input:checked)),
+:root[data-print="questions"] .questions:has(input:checked) .q-group:not(:has(input:checked)),
+:root[data-print="questions"] .questions:has(input:checked) .q-list:not(:has(input:checked)) {
+  display: none;
+}

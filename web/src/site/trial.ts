@@ -44,7 +44,7 @@ function isClosed(line: Line, byPosition: ReadonlyMap<number, Line>): boolean {
 }
 
 /** The headings above a line; a line back under none, after some, stands under the list's own title. */
-function pathOf(line: Line, afterHeadings: boolean): Above[] {
+export function pathOf(line: Line, afterHeadings: boolean): Above[] {
   if (line.headings.length > 0) return line.headings;
   return afterHeadings && line.section !== null ? [line.section] : [];
 }

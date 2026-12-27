@@ -5,12 +5,13 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { assertFaces, makeMeasure, rasterize } from "./preview-render.mjs";
 
 const WEB = fileURLToPath(new URL("../", import.meta.url));
 const ROOT = join(WEB, "..");
 const DIST = join(WEB, "dist");
 
-const { BUILD, fileOf, filesNamed, renderSite } = await import(
+const { BUILD, FACES, fileOf, filesNamed, previewPath, previewSvg, renderSite } = await import(
   pathToFileURL(join(WEB, "node_modules/.site-build/render.js")).href
 );
 
@@ -26,6 +27,7 @@ function address(source) {
 
 const assets = {
   stylesheet: address("src/site/site.css"),
+  printStylesheet: address("src/site/print.css"),
   script: address("src/site/mode.ts"),
   pageScript: address("src/site/page.ts"),
   // The two upright fonts are fetched first.
@@ -42,6 +44,13 @@ for (const page of pages) {
   writeFileSync(file, page.html);
 }
 
+// The picture a shared link to each page shows.
+assertFaces(Object.values(FACES));
+const measure = makeMeasure(FACES);
+mkdirSync(join(DIST, "previews"), { recursive: true });
+for (const { preview } of pages)
+  writeFileSync(join(DIST, fileOf(previewPath(preview.name))), rasterize(previewSvg(preview, measure)));
+
 const named = [...pages.map((page) => page.html), readFileSync(join(DIST, assets.stylesheet), "utf8")];
 for (const text of named) {
   for (const file of filesNamed(text)) {
@@ -49,4 +58,4 @@ for (const text of named) {
   }
 }
 
-console.log(`prerender: ${pages.length} pages written`);
+console.log(`prerender: ${pages.length} pages and their preview images written`);

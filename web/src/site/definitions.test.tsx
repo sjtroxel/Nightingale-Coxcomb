@@ -9,7 +9,13 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const trials = renderSite({
   root: ROOT,
   build: { commit: "0".repeat(40), dirty: false },
-  assets: { stylesheet: "/s.css", script: "/m.js", pageScript: "/p.js", fonts: [] },
+  assets: {
+    stylesheet: "/s.css",
+    printStylesheet: "/assets/print.css",
+    script: "/m.js",
+    pageScript: "/p.js",
+    fonts: [],
+  },
 })
   .filter(({ path }) => path.includes("/NCT"))
   .map(({ path, html }) => ({ path, doc: new DOMParser().parseFromString(html, "text/html") }));

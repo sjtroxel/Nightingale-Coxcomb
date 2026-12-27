@@ -75,3 +75,82 @@ describe("the list that follows the reader", () => {
     await expect(run()).resolves.toBeUndefined();
   });
 });
+
+describe("choosing questions and printing", () => {
+  const root = document.documentElement;
+  const box = (index: number) => document.querySelectorAll<HTMLInputElement>("input")[index]!;
+  const words = () => [document.querySelector("[role='status']")!.textContent, buttons()[0]!.textContent];
+  const buttons = () => document.querySelectorAll("button");
+  const event = (name: string) => window.dispatchEvent(new Event(name));
+  /** What the page is set to print, as the browser starts to. */
+  const printed: (string | undefined)[] = [];
+
+  // Each run of the script listens to the window, and a page runs it once: the last test's listeners are taken away.
+  const listening: [string, EventListener][] = [];
+  const add = window.addEventListener.bind(window);
+  window.addEventListener = ((name: string, listener: EventListener) => {
+    listening.push([name, listener]);
+    add(name, listener);
+  }) as typeof window.addEventListener;
+
+  beforeEach(async () => {
+    for (const [name, listener] of listening.splice(0)) window.removeEventListener(name, listener);
+    delete root.dataset.print;
+    printed.length = 0;
+    document.body.innerHTML = `<main><section><details class="closed not-applying"><p id="rule">Rule</p></details>
+      </section><section class="questions"><p class="q-choose" hidden></p>
+      <input type="checkbox"><input type="checkbox"><a href="#rule">Rule 1</a>
+      <div class="q-print" hidden><p role="status" data-one="1 chosen" data-many="# chosen"></p>
+      <button data-print="questions" data-all="All" data-chosen="Chosen">All</button>
+      <button data-print="page">Page</button></div></section></main>`;
+    window.print = () => {
+      event("beforeprint");
+      printed.push(root.dataset.print);
+      event("afterprint");
+    };
+    await run();
+  });
+
+  it("shows its part, and counts what is chosen", () => {
+    expect(document.querySelectorAll("[hidden]")).toHaveLength(0);
+    expect(words()).toEqual(["", "All"]);
+    box(0).click();
+    expect(words()).toEqual(["1 chosen", "Chosen"]);
+    box(1).click();
+    expect(words()).toEqual(["2 chosen", "Chosen"]);
+    box(0).click();
+    box(1).click();
+    expect(words()).toEqual(["", "All"]);
+  });
+
+  it("prints what each button says, and the browser's own command prints the whole page", () => {
+    buttons()[0]!.click();
+    buttons()[1]!.click();
+    buttons()[0]!.click();
+    window.print();
+    expect(printed).toEqual(["questions", undefined, "questions", undefined]);
+  });
+
+  it("does not print when something beside a button is clicked after a first print", () => {
+    buttons()[0]!.click();
+    document.querySelector<HTMLElement>("[role='status']")!.click();
+    expect(printed).toHaveLength(1);
+  });
+
+  it("opens the closed section for the whole page on paper, and closes it again", () => {
+    const closed = list();
+    event("beforeprint");
+    expect(closed.open).toBe(true);
+    event("afterprint");
+    expect(closed.open).toBe(false);
+    closed.open = true;
+    event("beforeprint");
+    event("afterprint");
+    expect(closed.open).toBe(true);
+  });
+
+  it("opens the closed section when a question's link leads into it", () => {
+    document.querySelector<HTMLElement>("a[href='#rule']")!.click();
+    expect(list().open).toBe(true);
+  });
+});

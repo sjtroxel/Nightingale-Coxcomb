@@ -15,6 +15,7 @@ const html = renderSite({
   build: { commit: "0".repeat(40), dirty: false },
   assets: {
     stylesheet: "/assets/s.css",
+    printStylesheet: "/assets/print.css",
     pageScript: "/assets/page-abc.js",
     script: "/assets/m.js",
     fonts: [],

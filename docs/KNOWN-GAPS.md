@@ -2,7 +2,19 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-27, morning (THE SCOPE GREW: TWO NEW PHASES BEFORE THE LAUNCH, APPROVED; NEXT, PART A STEP 6)
+## START HERE — where things stand, 2026-12-27, late morning (PHASE 6 PART A STEP 6 DONE; NEXT, STEP 7, EVERY SCREEN)
+
+> **Part A step 6 is DONE (12/27, three days early; Part A doc §14.7):** every trial page gathers its questions, a reader can choose some and print them with room to write, and every page has a picture for a shared link. **No page says it is unfinished any more.** It rides in
+> the commit "phase 6: questions to choose and print, link-preview images": read its CI first.
+>
+> **All its wording is approved (his, ~10:02 AM), unchanged:** 12 pieces. Nothing in `copy.json` is a draft now.
+>
+> **Next: Part A step 7** (Part A doc §11): every screen size in Chromium, Safari's engine and Firefox; 200% zoom, keyboard only and a screen reader on one of each page type; his phone, which needs the small Windows setting; the print buttons outside Chromium; then the
+> review of the whole part. **After it, Phase 6.5's IMPLEMENTATION doc.**
+>
+> The block below is this morning's, and still governs everything it says about Phases 6.5 and 6.6, the money and the dates.
+
+### Earlier the same morning (THE SCOPE GREW: TWO NEW PHASES BEFORE THE LAUNCH, APPROVED)
 
 > **His decision, 12/27 ~9 AM: v1.0 must let a family use the site for their own child, not only read four made-up stories.** Both halves come before the launch, and he accepts late January for them (**v1.0 about Sunday 1/24, no later than 1/31**):
 > - **Phase 6.5, the trial finder** (`docs/phases/phase-6.5-trial-finder.md`): cancer, age and state give the trials recruiting in the US now, searched from the reader's own browser; any of them opens rule by rule, with plain words made and checked in
@@ -19,7 +31,7 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >
 > **Why no label:** Anthropic's Usage Policy, in effect since 12/08, asks that a qualified person review anything "determining eligibility for" a treatment before the individual sees it, and Phase 5's reads withheld 26 of 862 labels, which nobody could do live.
 >
-> **Next: Part A step 6** (below), then step 7, then Phase 6.5's IMPLEMENTATION doc. The new order and dates are in `planning/05` §5.1. **Step 6's shared parts (questions, choosing, printing) are used by both new phases, so it is not wasted.**
+> ~~**Next: Part A step 6** (below), then~~ *Step 6 is done.* Next: step 7, then Phase 6.5's IMPLEMENTATION doc. The new order and dates are in `planning/05` §5.1. **Step 6's shared parts (questions, choosing, printing) are used by both new phases, so it is not wasted.**
 >
 > **WITHDRAWN: the "how to use this site" draft for the home page.** Asking a parent to choose the closest of four stories was bad advice. Phase 6.5 redoes the home page, from previews he picks.
 

@@ -1,9 +1,13 @@
 import type { Build } from "../../build";
+import { PREVIEW_HEIGHT, PREVIEW_WIDTH } from "../preview";
+import { ORIGIN } from "../routes";
 import { THEME_COLOR } from "./colors";
 
 /** The hashed files a page names, as the Vite build left them. */
 export interface Assets {
   stylesheet: string;
+  /** The page on paper (src/site/print.css). */
+  printStylesheet: string;
   script: string;
   /** The trial pages' own script (src/site/page.ts). */
   pageScript: string;
@@ -14,6 +18,8 @@ export interface Assets {
 export interface PageHead {
   title: string;
   description: string;
+  /** The picture a shared link shows, and what it says to a reader who cannot see it. */
+  image: { path: string; alt: string };
   /** Whether the page has a list that follows the reader. */
   follows: boolean;
 }
@@ -32,6 +38,12 @@ export function Head({ page, assets, build }: { page: PageHead; assets: Assets; 
       <meta name="description" content={page.description} />
       <meta property="og:title" content={page.title} />
       <meta property="og:description" content={page.description} />
+      <meta property="og:type" content="website" />
+      <meta property="og:image" content={`${ORIGIN}${page.image.path}`} />
+      <meta property="og:image:width" content={String(PREVIEW_WIDTH)} />
+      <meta property="og:image:height" content={String(PREVIEW_HEIGHT)} />
+      <meta property="og:image:alt" content={page.image.alt} />
+      <meta name="twitter:card" content="summary_large_image" />
       <meta
         name="theme-color"
         media="(prefers-color-scheme: light)"
@@ -51,6 +63,7 @@ export function Head({ page, assets, build }: { page: PageHead; assets: Assets; 
         <link key={font} rel="preload" href={font} as="font" type="font/woff2" crossOrigin="anonymous" />
       ))}
       <link rel="stylesheet" href={assets.stylesheet} />
+      <link rel="stylesheet" href={assets.printStylesheet} media="print" />
       <meta name="build-commit" content={build.commit} />
       {build.dirty && <meta name="build-dirty" content="true" />}
       <script src={assets.script} />

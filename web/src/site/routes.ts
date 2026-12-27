@@ -20,6 +20,9 @@ export const STORIES: readonly StoryPage[] = [
   { id: "nb", slug: "lily", name: "Lily", age: "six" },
 ];
 
+/** Where the site is served. A shared link's picture needs a whole address; nothing else names the host. */
+export const ORIGIN = "https://nightingale-coxcomb.vercel.app";
+
 export const HOME = "/";
 export const HELP = "/help/";
 export const ABOUT = "/about/";
@@ -62,6 +65,9 @@ export function routesFor(sampled: ReadonlyMap<string, readonly string[]>): Rout
     { kind: "not-found", path: NOT_FOUND },
   ];
 }
+
+/** The address of a page's link-preview image, by the image's name. */
+export const previewPath = (name: string) => `/previews/${name}.png`;
 
 /** The file of `dist/` that serves an address: a folder's is its `index.html`. */
 export function fileOf(path: string): string {

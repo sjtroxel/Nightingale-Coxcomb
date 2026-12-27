@@ -8,13 +8,14 @@ import { REPOSITORY } from "../build";
 import { copy, entriesOf, readCopy } from "../copy";
 import { loadDemo } from "./read/demo";
 import { filesNamed, renderSite } from "./render";
-import { ABOUT, HELP, HOME, NOT_FOUND, STORIES, routesFor, trialPath } from "./routes";
+import { ABOUT, HELP, HOME, NOT_FOUND, ORIGIN, STORIES, previewPath, routesFor, trialPath } from "./routes";
 import { noticeParts, sayFrom } from "./words";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const COMMIT = "0123456789abcdef0123456789abcdef01234567";
 const ASSETS = {
   stylesheet: "/assets/site-abc.css",
+  printStylesheet: "/assets/print.css",
   script: "/assets/mode-abc.js",
   pageScript: "/assets/page-abc.js",
   fonts: ["/assets/a.woff2", "/assets/b.woff2"],
@@ -59,6 +60,11 @@ describe("the pages", () => {
     }
   });
 
+  // Until 2026-12-27 a half-built page said it was not finished yet, and could not be deployed.
+  it("are all finished", () => {
+    for (const [path, doc] of byPath) expect(doc.body.textContent, path).not.toMatch(/not finished/i);
+  });
+
   it("use curly apostrophes for the site's own words", () => {
     expect(notice.lead).toContain("child\u2019s");
     for (const [path, doc] of byPath) {
@@ -90,6 +96,31 @@ describe("the pages", () => {
       expect(scripts[0]!.textContent).toBe("");
       expect(html, path).not.toMatch(/<style\b|\sstyle\s*=|\son[a-z]+\s*=/i);
     }
+  });
+
+  it("link the print stylesheet for paper only, after the page's own", () => {
+    for (const [path, doc] of byPath) {
+      const sheets = [...doc.querySelectorAll('link[rel="stylesheet"]')];
+      expect(
+        sheets.map((sheet) => [sheet.getAttribute("href"), sheet.getAttribute("media")]),
+        path,
+      ).toEqual([
+        [ASSETS.stylesheet, null],
+        [ASSETS.printStylesheet, "print"],
+      ]);
+    }
+  });
+
+  it("each name a preview image of their own at a whole address, and say the notice with it", () => {
+    const images = new Set<string>();
+    for (const { path, preview } of pages) {
+      const doc = byPath.get(path)!;
+      expect(meta(doc, "og:image"), path).toBe(`${ORIGIN}${previewPath(preview.name)}`);
+      expect(meta(doc, "og:image:alt"), path).toContain(notice.short);
+      expect(meta(doc, "twitter:card"), path).toBe("summary_large_image");
+      images.add(meta(doc, "og:image")!);
+    }
+    expect(images.size).toBe(40);
   });
 
   it("set the theme-color tags before the script", () => {
@@ -182,8 +213,9 @@ describe("the pages", () => {
   it("hide the switch until the script shows it, so a reader without JavaScript sees no dead button", () => {
     for (const [path, doc] of byPath) {
       const buttons = [...doc.querySelectorAll("button")];
-      expect(buttons, path).toHaveLength(1);
-      expect(buttons[0]!.hasAttribute("hidden"), path).toBe(true);
+      // A trial's page also has the two that print, in a part that is hidden as a whole.
+      expect(buttons, path).toHaveLength(path.includes("/NCT") ? 3 : 1);
+      for (const button of buttons) expect(button.closest("[hidden]"), path).not.toBeNull();
     }
   });
 
@@ -257,10 +289,10 @@ describe("the site's words", () => {
   });
 
   // He approved every sentence written so far, on 2026-12-26 and 2026-12-27 (Part A doc section 13). A new one of Claude's is a draft again, and is
-  // added here until he approves it. "This page is not finished yet." stays one: it keeps a half-built page from a deploy.
+  // added here until he approves it.
   it("that he has not approved are these, and no other", () => {
     const drafts = entriesOf(copy, "site").filter((e) => e.draft);
-    expect(drafts.map((e) => e.key)).toEqual(["unfinished"]);
+    expect(drafts.map((e) => e.key)).toEqual([]);
   });
 
   it("marks a draft with true and nothing else", () => {

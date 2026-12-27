@@ -17,22 +17,26 @@ import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { StoryPage } from "./pages/StoryPage";
 import { TrialPage } from "./pages/TrialPage";
+import type { Preview } from "./preview";
 import { loadDemo } from "./read/demo";
 import type { Demo } from "./read/demo";
-import { STORIES, fileOf, routesFor } from "./routes";
+import { STORIES, fileOf, previewPath, routesFor } from "./routes";
 import type { Route } from "./routes";
 import { asShown } from "./story";
 import { noticeParts, sayFrom } from "./words";
 import type { Say } from "./words";
 
 export { BUILD } from "../build";
-export { fileOf };
+export { FACES, previewSvg } from "./preview";
+export { fileOf, previewPath };
 export type { Assets };
 
 export interface Rendered {
   /** The address, such as `/stories/nora/`. */
   path: string;
   html: string;
+  /** What the page's link-preview image shows. */
+  preview: Preview;
 }
 
 interface PageParts {
@@ -42,7 +46,10 @@ interface PageParts {
   picture: PictureKind | null;
   wide: boolean;
   body: ReactElement;
+  preview: Pick<Preview, "name" | "kicker" | "title" | "line" | "drawings">;
 }
+
+const ALL_FOUR = STORIES.map((story) => story.id);
 
 function parts(route: Route, say: Say, demo: Demo): PageParts {
   const site = say("site-name");
@@ -55,6 +62,7 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
         picture: "home",
         wide: true,
         body: <HomePage say={say} stories={demo.stories} />,
+        preview: { name: "home", kicker: null, title: site, line: say("lead-1"), drawings: ALL_FOUR },
       };
     case "story": {
       const { id, name, age } = route.story;
@@ -74,6 +82,13 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
             snapshot={demo.summary.snapshot}
           />
         ),
+        preview: {
+          name: route.story.slug,
+          kicker: null,
+          title: say("title-story", { name, age }),
+          line: say(`story-line-${route.story.slug}`),
+          drawings: [id],
+        },
       };
     }
     case "trial": {
@@ -94,6 +109,13 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
             snapshot={demo.summary.snapshot}
           />
         ),
+        preview: {
+          name: route.nct,
+          kicker: say("trial-beside", { name: route.story.name }),
+          title: demo.records.get(route.nct)!.title,
+          line: say("trial-record", { nct: route.nct }),
+          drawings: [route.story.id],
+        },
       };
     }
     case "help":
@@ -103,6 +125,13 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
         picture: null,
         wide: false,
         body: <HelpPage say={say} />,
+        preview: {
+          name: "help",
+          kicker: null,
+          title: say("heading-help"),
+          line: say("help-description"),
+          drawings: ALL_FOUR,
+        },
       };
     case "about":
       return {
@@ -111,6 +140,13 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
         picture: null,
         wide: false,
         body: <AboutPage say={say} snapshot={demo.summary.snapshot} />,
+        preview: {
+          name: "about",
+          kicker: null,
+          title: say("heading-about"),
+          line: say("about-description"),
+          drawings: ALL_FOUR,
+        },
       };
     case "not-found":
       return {
@@ -119,6 +155,13 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
         picture: null,
         wide: false,
         body: <NotFoundPage say={say} />,
+        preview: {
+          name: "not-found",
+          kicker: null,
+          title: say("heading-not-found"),
+          line: say("not-found"),
+          drawings: ALL_FOUR,
+        },
       };
   }
 }
@@ -137,12 +180,25 @@ export function renderSite({ root, build, assets, copy = fileCopy }: RenderOptio
     STORIES.map((story) => story.id),
   );
   const say = sayFrom(copy);
-  const short = noticeParts(say).short;
+  const { lead, advice, short } = noticeParts(say);
+  const site = say("site-name");
   const sampled = new Map([...demo.samples].map(([id, sample]) => [id, sample.sampled] as const));
 
   return routesFor(sampled).map((route) => {
-    const { title, line, picture, wide, body } = parts(route, say, demo);
-    const page: PageHead = { title, description: `${short} ${line}`, follows: route.kind === "trial" };
+    const { title, line, picture, wide, body, preview: shows } = parts(route, say, demo);
+    const preview: Preview = {
+      ...shows,
+      site: shows.title === site ? null : site,
+      notice: { lead, advice },
+    };
+    // A trial is named by its number here, as in the page's title: its own title is quoted on the page.
+    const alt = `${title.split(" | ")[0]}. ${short}`;
+    const page: PageHead = {
+      title,
+      description: `${short} ${line}`,
+      image: { path: previewPath(preview.name), alt },
+      follows: route.kind === "trial",
+    };
     const markup = renderToStaticMarkup(
       <Frame
         say={say}
@@ -157,7 +213,7 @@ export function renderSite({ root, build, assets, copy = fileCopy }: RenderOptio
       </Frame>,
     );
     const html = markup.startsWith("<!DOCTYPE") ? markup : `<!DOCTYPE html>${markup}`;
-    return { path: route.path, html };
+    return { path: route.path, html, preview };
   });
 }
 

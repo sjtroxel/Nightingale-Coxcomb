@@ -34,6 +34,15 @@ def test_each_font_family_travels_with_its_license() -> None:
         assert "SIL Open Font License, Version 1.1" in text
 
 
+def test_the_preview_images_fonts_are_the_ones_the_script_makes() -> None:
+    """Plain TTFs, read when the site is built and never sent to a reader (Part A doc §9)."""
+    made = set(re.findall(r'^    "([a-z0-9-]+\.ttf)": \(', MAKER.read_text(), re.MULTILINE))
+    files = {path.name: path.read_bytes() for path in (ROOT / "web/fonts/previews").iterdir()}
+    assert made == set(files)
+    assert len(made) == 3
+    assert all(data[:4] == b"\x00\x01\x00\x00" for data in files.values())
+
+
 def test_the_sources_are_pinned_to_one_commit_and_a_hash_each() -> None:
     text = MAKER.read_text()
     addresses = re.findall(r"https?://[^\"\s]+", text)

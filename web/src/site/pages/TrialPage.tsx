@@ -7,8 +7,10 @@ import type { Definition } from "../definitions";
 import { Card } from "../parts/Card";
 import { Notice } from "../parts/Notice";
 import { Places } from "../parts/Places";
+import { QUESTIONS_ID, Questions } from "../parts/Questions";
 import { Talk } from "../parts/Talk";
 import { WordHelp } from "../parts/WordHelp";
+import { gatherQuestions } from "../questions";
 import type { List, TrialRecord } from "../read/records";
 import type { Site } from "../read/selection";
 import type { Story } from "../read/stories";
@@ -63,6 +65,9 @@ function OnThisPage({ say, lists }: { say: Say; lists: readonly TrialList[] }) {
               </li>
             );
           })}
+          <li>
+            <a href={`#${QUESTIONS_ID}`}>{say("questions-heading")}</a>
+          </li>
         </ul>
       </details>
     </nav>
@@ -160,6 +165,7 @@ export function TrialPage({ say, page, story, record, sites, snapshot }: TrialPa
       {lists.map((laid) => (
         <Rules key={laid.list} say={say} page={page} story={story} nct={nct} laid={laid} words={words} />
       ))}
+      <Questions say={say} name={name} lists={gatherQuestions(nct, lists)} />
       <Talk say={say} />
       <section className="source" aria-labelledby="source">
         <h2 id="source">{say("source-heading")}</h2>
@@ -169,7 +175,6 @@ export function TrialPage({ say, page, story, record, sites, snapshot }: TrialPa
           <a href="https://clinicaltrials.gov/about-site/disclaimer">{say("source-disclaimer-link")}</a>
         </p>
       </section>
-      <p className="soft">{say("unfinished")}</p>
     </>
   );
 }
