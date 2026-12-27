@@ -9,6 +9,8 @@
 > `planning/05` §5's Phase 7 row and its status line; `planning/06` §10 and its status line; `planning/04` §3.5 and its
 > status line; and an amendment to the Phase 2.5 doc (the review script is reusable).
 >
+> **Patched 2026-12-27 (his):** the outside review asks a third question, how the words read (Delivers item 6).
+>
 > **The ninth and last scope doc of the series.** The calendar check follows. **Written to be re-scoped:** this phase
 > starts after every other phase is built, about four weeks from now. Its purpose, its order and its definition of done
 > are fixed here. Much of its content cannot be, because it depends on what the benchmark found and what was cut. The
@@ -129,9 +131,14 @@ In order (decision 2).
    over its cap named.
 6. **The pre-launch outside review** (`planning/05` Phase 7; decision 3): another vendor's model, chosen at the
    phase's start (`planning/09` §6.3), reads the README, the write-up, the audit, the results and methods pages, the
-   home, story, about and help pages, and a seeded sample of trial pages. It is asked two things:
+   home, story, about and help pages, and a seeded sample of trial pages. It is asked ~~two~~ three things:
    - what a parent could misread as a verdict about a child;
-   - what claim is larger than its evidence.
+   - what claim is larger than its evidence;
+   - *patched 2026-12-27 (his idea):* **what sounds stiff, machine-written, confusing or cold to a parent or a nurse.** The model points at lines and says why; it does not rewrite them. The stories are frozen, so
+     a finding there can change only how a page shows a sentence, never a fact. It does not make the site "checked by a doctor". All in one sitting, for his sake.
+
+   *For the choice of model at the phase's start (2026-12-27, Claude's recommendation, not decided):* two models from two companies, GPT-6.2 Sol ($2/$10 a million) and Gemini 4 Neon ($3/$15), about $0.50 together and $0.75
+   at worst for about 35,000 tokens in. Line 7 has $0.59 left, so two need a small raise, his; OpenRouter had about $0.25 on 2026-12-23. Prices are read live again then.
 
    Run through Phase 2.5's script: test call first, the reasoning budget split, the worst case printed before it
    sends, and his typed yes. The brief, the raw reply and a resolution for each finding are committed, as

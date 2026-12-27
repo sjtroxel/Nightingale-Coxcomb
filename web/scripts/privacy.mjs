@@ -2,8 +2,23 @@
 // One module, so that scripts/check-dist.mjs (over the built pages) and the Vitest tests (over the pages and every text
 // the readers return) search the same way. Plain JavaScript, because check-dist.mjs reads no TypeScript.
 
-/** Addresses and numbers a page may show, exactly as written. Empty until step 5 adds the help page's. */
-export const ALLOWED = [];
+/**
+ * Addresses and numbers a page may show, exactly as written, each read on its owner's own site on the day given. A
+ * link that dials is found twice, with its "tel:" and without.
+ */
+export const ALLOWED = [
+  // NCI's Cancer Information Service, cancer.gov/contact, 2026-12-27.
+  "1-800-4-CANCER",
+  "tel:+18004226237",
+  "+18004226237",
+  "1-800-422-6237",
+  "NCIinfo@nih.gov",
+  // Alex's Lemonade Stand Foundation, its Clinical Trials Navigation page, read in his browser, 2026-12-26.
+  "ClinicalTrials@AlexsLemonade.org",
+  "866-333-1213",
+  "tel:+18663331213",
+  "+18663331213",
+];
 
 const PATTERNS = [
   { kind: "email address", pattern: /[A-Z0-9._%+-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)*\.[A-Z]{2,}/gi },
@@ -25,6 +40,7 @@ const PATTERNS = [
 /** Each email address or phone number in the text that is not on the list, as `{ kind, found }`. */
 export function findPrivate(text) {
   return PATTERNS.flatMap(({ kind, pattern }) =>
-    [...text.matchAll(pattern)].map((match) => ({ kind, found: match[0] })),
+    // A number spelled in letters is found with the space after it.
+    [...text.matchAll(pattern)].map((match) => ({ kind, found: match[0].trim() })),
   ).filter(({ found }) => !ALLOWED.includes(found));
 }

@@ -2,14 +2,24 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-26, afternoon (PHASE 6: THE STORY PAGES ARE BUILT; NEXT, HOME, HELP AND ABOUT)
+## START HERE — where things stand, 2026-12-27, early morning (PHASE 6: STEP 5 IS DONE; NEXT, QUESTIONS AND PRINTING)
 
+> **Part A step 5 is DONE (12/27, two days early; Part A doc §14.6):** home, help, about and page not found, with all their wording approved by him (~4:47 AM). It rides in the commit "phase 6: home, help, about, page not found, footer": read its
+> CI first. To see them: `npm --prefix web run dev`, then `http://localhost:4173/`, `/help/` and `/about/`.
+>
+> **Changed for the whole site the same morning, his:** a story's text fills its sheet on a wide screen; every page ends with the footer of his other projects, so about has no "who made this" section ("All rights reserved" beside the MIT and CC BY
+> licenses is his choice, settled: do not raise it again); the notice and each card's last line open with full sentences. NCI's phone line is on the home, story and trial pages.
+>
+> **Next: Part A step 6:** the gathered questions, choosing them, printing, and the link-preview images (Part A doc §4.1 item 2, §8, §9). Done means: the 32 trial pages no longer say "This page is not finished yet.", that sentence leaves
+> `copy.json`, `make check` and the browser scan are clean, his yes on the new words (about 5), and §14.7 is written. Then step 7: every screen size, Safari's engine, Firefox, his phone.
+>
+> **His idea, 12/27, in Phase 7's plan:** the one outside review before launch also asks what sounds stiff, machine-written, confusing or cold to a parent or a nurse (Phase 7 scope doc, item 6). **Open, his, at Phase 7's start:** one model or two (two
+> need a small raise of line 7, which has $0.59 left), and an OpenRouter top-up (about $0.25 there on 12/23).
+>
+> **Not true any more, his to reword:** the README's status line (12/22) says the demo's pages are not built yet.
+>
 > **Part A step 4 is DONE (12/26, three days early; Part A doc §14.5):** the four story pages, in the look of version A, each held to its files by tests. The commit is `955990d`; its CI is red
 > only because one test ran past five seconds there, and the next commit ("phase 6: a slow test ...") fixes that: read that one's CI. To see them: `npm --prefix web run dev`, then `http://localhost:4173/stories/nora/`. He approved their 15 new pieces of wording (~2:43 PM).
->
-> **Next: Part A step 5: home, help, about, page not found.** Done means: those pages no longer say they are unfinished, `make check` and the browser scan are clean, and §14.6 is written. Home and its opening words are settled (§14.1); help and about are his words, page by page, or drafts he asks for. The phone numbers on help go on the list in
-> `web/scripts/privacy.mjs`, each checked on its own site that day. The about page must also say that the models read the stories with "she" or "he" in the three places where the pages now say
-> the child's name (his, ~2:40 PM; the frozen stories are untouched, §14.5). Home's quotes use the shown text (`asShown` in `story.ts`).
 >
 > **Part A step 3 is DONE (12/26, two days early; Part A doc §14.3, §14.4):** all 32 trial pages show every rule on version A's card, with NCI's definitions, and checks 1, 2, 4, 5 and 7 hold them. Both halves
 > are pushed (`4ee3a44`, `fa58acb`). To see them, on the same server:

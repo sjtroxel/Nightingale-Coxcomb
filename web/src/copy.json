@@ -111,12 +111,12 @@
         {
           "key": "notice-lead",
           "voice": "own",
-          "text": "Something to talk over with your child's care team."
+          "text": "Please talk over anything you read here with your child's care team."
         },
         {
           "key": "notice-advice",
           "voice": "own",
-          "text": "It is not medical advice, and it does not decide anything."
+          "text": "This site is not medical advice, and it does not decide anything."
         },
         {
           "key": "notice-more",
@@ -127,6 +127,16 @@
           "key": "lead-1",
           "voice": "own",
           "text": "Every clinical trial has a long list of rules about who can take part. Here are four made-up children and real childhood cancer trials."
+        },
+        {
+          "key": "lead-2",
+          "voice": "own",
+          "text": "Each rule is shown in the trial's own words, most with plain words beside them, and many with a question to bring to the care team."
+        },
+        {
+          "key": "stories-heading",
+          "voice": "own",
+          "text": "Four stories"
         },
         {
           "key": "heading-help",
@@ -165,6 +175,21 @@
           "text": "Looking for someone to talk to? Here is where to get help."
         },
         {
+          "key": "footer-copyright",
+          "voice": "own",
+          "text": "© 2026 sjtroxel"
+        },
+        {
+          "key": "footer-github",
+          "voice": "own",
+          "text": "GitHub, Nightingale Coxcomb (opens in a new tab)"
+        },
+        {
+          "key": "footer-rights",
+          "voice": "own",
+          "text": ". All rights reserved."
+        },
+        {
           "key": "title-story",
           "voice": "own",
           "text": "{name}, {age}: a made-up story",
@@ -196,7 +221,7 @@
         {
           "key": "about-description",
           "voice": "own",
-          "text": "Who made this site, and how."
+          "text": "How this site was made."
         },
         {
           "key": "story-line-nora",
@@ -342,7 +367,7 @@
         {
           "key": "card-notice",
           "voice": "own",
-          "text": "Something to talk over with the care team, not a decision. {name} is a made-up child.",
+          "text": "Please talk this over with the care team. It is not a decision, and {name} is a made-up child.",
           "slots": ["name"]
         },
         {
@@ -493,9 +518,154 @@
           "text": "Your child's care team knows your child, so start with them."
         },
         {
+          "key": "talk-nci",
+          "voice": "own",
+          "text": "The National Cancer Institute also answers questions about clinical trials. Its service is free and confidential."
+        },
+        {
+          "key": "talk-call",
+          "voice": "own",
+          "text": "Call {phone}",
+          "slots": ["phone"]
+        },
+        {
           "key": "talk-more",
           "voice": "own",
           "text": "More places to get help"
+        },
+        {
+          "key": "help-team",
+          "voice": "own",
+          "text": "Your child's care team"
+        },
+        {
+          "key": "help-team-bring",
+          "voice": "own",
+          "text": "You can bring them any page of this site, or just the questions on it."
+        },
+        {
+          "key": "help-nci",
+          "voice": "own",
+          "text": "The National Cancer Institute"
+        },
+        {
+          "key": "help-nci-what",
+          "voice": "own",
+          "text": "Its Cancer Information Service answers questions about cancer and clinical trials. A specialist can search for trials while you talk, or search afterward and send you the results. The service is free and confidential."
+        },
+        {
+          "key": "help-nci-hours",
+          "voice": "own",
+          "text": "Phone and chat are open Monday to Friday, 9 a.m. to 9 p.m. Eastern time, in English and Spanish."
+        },
+        {
+          "key": "help-nci-call",
+          "voice": "own",
+          "text": "Call {phone} ({digits})",
+          "slots": ["phone", "digits"]
+        },
+        {
+          "key": "help-nci-chat",
+          "voice": "own",
+          "text": "Chat online"
+        },
+        {
+          "key": "help-email",
+          "voice": "own",
+          "text": "Email {email}",
+          "slots": ["email"]
+        },
+        {
+          "key": "help-alsf",
+          "voice": "own",
+          "text": "Alex's Lemonade Stand Foundation"
+        },
+        {
+          "key": "help-alsf-what",
+          "voice": "own",
+          "text": "This childhood cancer foundation has a free service that searches for clinical trials in the United States. You or someone on the care team fills in a form, and someone from the foundation follows up."
+        },
+        {
+          "key": "help-alsf-form",
+          "voice": "own",
+          "text": "The form asks for your child's name, date of birth and diagnosis, and the name of someone on the care team."
+        },
+        {
+          "key": "help-alsf-ask",
+          "voice": "own",
+          "text": "Fill in the request form"
+        },
+        {
+          "key": "help-alsf-call",
+          "voice": "own",
+          "text": "Call {phone}, the foundation's main number",
+          "slots": ["phone"]
+        },
+        {
+          "key": "help-alsf-page",
+          "voice": "own",
+          "text": "Read about the service"
+        },
+        {
+          "key": "about-how",
+          "voice": "own",
+          "text": "How it was made"
+        },
+        {
+          "key": "about-stories",
+          "voice": "own",
+          "text": "The stories"
+        },
+        {
+          "key": "about-stories-words",
+          "voice": "own",
+          "text": "The four children are made up, and no real child's story was used. An AI model, Claude, drafted the stories from the National Cancer Institute's patient information, and the person who built this site read and approved each one."
+        },
+        {
+          "key": "about-names",
+          "voice": "own",
+          "text": "In three places in each story, this site shows the child's name where the AI models read a word like \"she\" or \"he\". Nothing else in the stories was changed."
+        },
+        {
+          "key": "about-trials",
+          "voice": "own",
+          "text": "The clinical trials"
+        },
+        {
+          "key": "about-trials-words",
+          "voice": "own",
+          "text": "The trials are real. Their rules were copied from ClinicalTrials.gov on {copied}, and they may have changed since then. Every trial's page links to its live record.",
+          "slots": ["copied"]
+        },
+        {
+          "key": "about-plain",
+          "voice": "own",
+          "text": "The plain words"
+        },
+        {
+          "key": "about-plain-words",
+          "voice": "own",
+          "text": "Claude also read each trial's rules beside a story and wrote the plain words and the questions."
+        },
+        {
+          "key": "about-plain-checks",
+          "voice": "own",
+          "text": "Another Claude model and one from a second company then checked that work, and a third company's model checked where those two didn't agree. What they found wrong was left out. No person has checked the plain words, and no doctor has."
+        },
+        {
+          "key": "about-limits",
+          "voice": "own",
+          "text": "What it can't do"
+        },
+        {
+          "key": "about-limits-words",
+          "voice": "own",
+          "text": "This site can't tell you whether a trial is right for a child, or whether a trial would take them. Only the trial's own team can answer that, and your child's care team can help you ask."
+        },
+        {
+          "key": "about-private",
+          "voice": "own",
+          "text": "This site doesn't ask for any information about you or your child, and it has no ads."
         },
         {
           "key": "source-heading",

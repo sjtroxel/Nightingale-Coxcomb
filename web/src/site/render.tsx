@@ -11,7 +11,10 @@ import type { Copy } from "../copy";
 import { Frame } from "./parts/Frame";
 import type { Assets, PageHead } from "./parts/Head";
 import type { PictureKind } from "./parts/Picture";
-import { HomePage, NotFoundPage, PlainPage } from "./pages/pages";
+import { AboutPage } from "./pages/AboutPage";
+import { HelpPage } from "./pages/HelpPage";
+import { HomePage } from "./pages/HomePage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 import { StoryPage } from "./pages/StoryPage";
 import { TrialPage } from "./pages/TrialPage";
 import { loadDemo } from "./read/demo";
@@ -51,7 +54,7 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
         line: say("lead-1"),
         picture: "home",
         wide: true,
-        body: <HomePage say={say} />,
+        body: <HomePage say={say} stories={demo.stories} />,
       };
     case "story": {
       const { id, name, age } = route.story;
@@ -99,7 +102,7 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
         line: say("help-description"),
         picture: null,
         wide: false,
-        body: <PlainPage say={say} heading="heading-help" />,
+        body: <HelpPage say={say} />,
       };
     case "about":
       return {
@@ -107,7 +110,7 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
         line: say("about-description"),
         picture: null,
         wide: false,
-        body: <PlainPage say={say} heading="heading-about" />,
+        body: <AboutPage say={say} snapshot={demo.summary.snapshot} />,
       };
     case "not-found":
       return {

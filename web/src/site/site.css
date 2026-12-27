@@ -316,6 +316,28 @@ footer a {
   display: inline-block;
   padding: 10px 0;
 }
+/* His line from his other projects. The mark's link is large enough to tap, and takes little room between the words. */
+footer .copyright {
+  max-width: none;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+footer .copyright a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 -14px 0 -10px;
+  padding: 0;
+  color: inherit;
+  vertical-align: middle;
+}
+footer .copyright a:hover {
+  color: var(--link);
+}
 
 /* What the reader opens eases open, where the browser can and the reader has not asked for less motion. */
 @media (prefers-reduced-motion: no-preference) {
@@ -664,6 +686,78 @@ h4.own-heading {
     padding-left: 24px;
   }
 }
+/* The home page (doc section 6.1): a larger opening, then the stories in rows. */
+.opening {
+  max-width: 31em;
+  font:
+    400 clamp(25px, 2.6vw, 33px)/1.36 Garamond,
+    Georgia,
+    serif;
+  text-wrap: pretty;
+}
+.under-home > section {
+  margin-top: 76px;
+}
+.under-home > section > p {
+  max-width: 38rem;
+}
+.sheet > section > .rows {
+  margin-top: 12px;
+}
+.rows {
+  padding: 0;
+  list-style: none;
+}
+.rows > li {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 34px 0;
+  border-top: 1px solid var(--line);
+}
+.rows .drawn {
+  max-width: 250px;
+}
+.rows h3 {
+  font:
+    500 32px/1.15 Garamond,
+    Georgia,
+    serif;
+}
+.rows h3 + p {
+  margin-top: 6px;
+}
+.rows .blurb {
+  max-width: 26em;
+  margin: 14px 0 2px;
+  font:
+    400 22px/1.4 Garamond,
+    Georgia,
+    serif;
+  text-wrap: pretty;
+}
+.rows a {
+  display: inline-block;
+  padding: 8px 0;
+}
+.rows a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+.rows > li:hover a {
+  text-decoration-thickness: 2px;
+}
+@media (min-width: 641px) {
+  .rows > li {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  .rows .drawn {
+    max-width: none;
+  }
+}
 /* The story page (doc section 6.2): one sheet, set as a letter. */
 .story-head {
   display: grid;
@@ -676,8 +770,8 @@ h4.own-heading {
   width: 210px;
   order: -1;
 }
+/* No width of its own: the story fills the sheet, so both sides match on a wide screen (his, 2026-12-27). About 78 characters a line. */
 .letter {
-  max-width: 40rem;
   font:
     400 23px/1.52 Garamond,
     Georgia,
@@ -691,8 +785,23 @@ h4.own-heading {
   max-width: 36rem;
   font-size: 16px;
 }
-.under-story > section > p {
+.sheet:not(.sheet-wide) > section > p {
   max-width: 38rem;
+}
+/* Help and about (doc sections 6.4 and 6.5). */
+.ways {
+  padding: 0;
+  list-style: none;
+}
+.sheet > section > h3 {
+  margin-top: 30px;
+  font:
+    500 24px/1.28 Garamond,
+    Georgia,
+    serif;
+}
+.sheet > section > h3 + p {
+  margin-top: 6px;
 }
 .button {
   display: inline-block;
@@ -800,7 +909,14 @@ h4.own-heading {
   max-width: 200px;
   margin-bottom: 6px;
 }
+/* All four, on the page that is not there. */
+.others:has(> li:nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 @media (min-width: 641px) {
+  .others:has(> li:nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
   .story-head {
     grid-template-columns: minmax(0, 1fr) minmax(0, 270px);
     gap: 32px;

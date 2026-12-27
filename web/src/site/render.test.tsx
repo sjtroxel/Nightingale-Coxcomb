@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { findPrivate } from "../../scripts/privacy.mjs";
+import { REPOSITORY } from "../build";
 import { copy, entriesOf, readCopy } from "../copy";
 import { loadDemo } from "./read/demo";
 import { filesNamed, renderSite } from "./render";
@@ -194,6 +195,10 @@ describe("the pages", () => {
       const footer = doc.querySelector("footer")!;
       expect(footer.textContent).toContain(say("independence"));
       expect(footer.querySelector("a")!.getAttribute("href")).toBe(HELP);
+      const his = footer.querySelector(".copyright")!;
+      expect(his.textContent, path).toBe("\u00a9 2026 sjtroxel. All rights reserved.");
+      expect(his.querySelector("a")!.getAttribute("href")).toBe(REPOSITORY);
+      expect(his.querySelector("a svg path")).not.toBeNull();
     }
   });
 
@@ -202,7 +207,8 @@ describe("the pages", () => {
     for (const [path, doc] of byPath) {
       for (const link of doc.querySelectorAll("a")) {
         const href = link.getAttribute("href")!;
-        expect(link.textContent!.trim(), `${path} ${href}`).not.toBe("");
+        // The GitHub mark has no words of its own, so it is named for a screen reader.
+        expect((link.getAttribute("aria-label") ?? link.textContent!).trim(), `${path} ${href}`).not.toBe("");
         if (!href.startsWith("/") && !href.startsWith("#")) continue; // another host: none yet
         const [target, id] = href.split("#") as [string, string?];
         const to = target === "" ? doc : byPath.get(target);
@@ -250,7 +256,7 @@ describe("the site's words", () => {
     expect(entriesOf(copy, "site").filter((e) => e.text.includes("[his:"))).toEqual([]);
   });
 
-  // He approved every sentence written so far, twice on 2026-12-26 (Part A doc section 13). A new one of Claude's is a draft again, and is
+  // He approved every sentence written so far, on 2026-12-26 and 2026-12-27 (Part A doc section 13). A new one of Claude's is a draft again, and is
   // added here until he approves it. "This page is not finished yet." stays one: it keeps a half-built page from a deploy.
   it("that he has not approved are these, and no other", () => {
     const drafts = entriesOf(copy, "site").filter((e) => e.draft);

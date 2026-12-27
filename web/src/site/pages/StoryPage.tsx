@@ -4,14 +4,16 @@
  * aside with its reasons. No trial is ranked, and no label is counted.
  */
 import { CLINICAL_TRIAL } from "../definitions";
-import { Drawing } from "../Drawing";
+import { Framed } from "../parts/Framed";
 import { Notice } from "../parts/Notice";
 import { Places } from "../parts/Places";
+import { StoryLinks } from "../parts/StoryLinks";
+import { Talk } from "../parts/Talk";
 import { WordHelp } from "../parts/WordHelp";
 import type { Sample, Selection } from "../read/selection";
 import type { Story } from "../read/stories";
 import type { Summary } from "../read/summary";
-import { HELP, STORIES, storyPath, trialPath } from "../routes";
+import { STORIES, trialPath } from "../routes";
 import type { StoryPage as Page } from "../routes";
 import { TELLINGS, liveSearch, paragraphsOf, trialsOf } from "../story";
 import type { SetAside, StoryTrials } from "../story";
@@ -25,15 +27,6 @@ export interface StoryPageProps {
   selection: Selection;
   sample: Sample;
   snapshot: Summary["snapshot"];
-}
-
-/** A drawing in its frame. The frame's name lets the browser carry a drawing from one page to the next (site.css). */
-function Framed({ page }: { page: Page }) {
-  return (
-    <span className={`drawn drawn-${page.slug}`}>
-      <Drawing story={page.id} />
-    </span>
-  );
 }
 
 interface TrialsProps extends Pick<StoryPageProps, "say" | "page" | "snapshot"> {
@@ -137,27 +130,10 @@ export function StoryPage({ say, page, story, selection, sample, snapshot }: Sto
       </section>
       <DrawnTrials say={say} page={page} snapshot={snapshot} trials={trials} cancer={cancer} />
       <SetAsideTrials say={say} page={page} trials={trials} cancer={cancer} />
-      <section aria-labelledby="talk">
-        <h2 id="talk">{say("talk-heading")}</h2>
-        <p>{say("talk-start")}</p>
-        <p>
-          <a className="big-link" href={HELP}>
-            {say("talk-more")}
-          </a>
-        </p>
-      </section>
+      <Talk say={say} />
       <section aria-labelledby="others">
         <h2 id="others">{say("others-heading")}</h2>
-        <ul className="others">
-          {STORIES.filter((other) => other.id !== id).map((other) => (
-            <li key={other.id}>
-              <a href={storyPath(other.slug)}>
-                <Framed page={other} />
-                <span>{`${other.name}, ${other.age}`}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <StoryLinks stories={STORIES.filter((other) => other.id !== id)} />
       </section>
     </>
   );

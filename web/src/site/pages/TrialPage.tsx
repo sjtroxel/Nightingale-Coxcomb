@@ -7,12 +7,13 @@ import type { Definition } from "../definitions";
 import { Card } from "../parts/Card";
 import { Notice } from "../parts/Notice";
 import { Places } from "../parts/Places";
+import { Talk } from "../parts/Talk";
 import { WordHelp } from "../parts/WordHelp";
 import type { List, TrialRecord } from "../read/records";
 import type { Site } from "../read/selection";
 import type { Story } from "../read/stories";
 import type { Summary } from "../read/summary";
-import { HELP, storyPath } from "../routes";
+import { storyPath } from "../routes";
 import type { StoryPage } from "../routes";
 import { headingId, layOutTrial } from "../trial";
 import type { Card as CardData, TrialList } from "../trial";
@@ -159,15 +160,7 @@ export function TrialPage({ say, page, story, record, sites, snapshot }: TrialPa
       {lists.map((laid) => (
         <Rules key={laid.list} say={say} page={page} story={story} nct={nct} laid={laid} words={words} />
       ))}
-      <section aria-labelledby="talk">
-        <h2 id="talk">{say("talk-heading")}</h2>
-        <p>{say("talk-start")}</p>
-        <p>
-          <a className="big-link" href={HELP}>
-            {say("talk-more")}
-          </a>
-        </p>
-      </section>
+      <Talk say={say} />
       <section className="source" aria-labelledby="source">
         <h2 id="source">{say("source-heading")}</h2>
         <p>{say("source-words")}</p>

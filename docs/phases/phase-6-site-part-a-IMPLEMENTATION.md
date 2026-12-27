@@ -172,7 +172,7 @@ of birth and diagnosis. Phone numbers are links a phone can dial. Both are check
 
 Who built it and why; not affiliated with NIH, NCI or ClinicalTrials.gov, no logos; that the stories were drafted with
 Claude from NCI's patient information and checked by him; that the explanations were read by three AI models and by no
-person and no doctor. His words throughout. *Added 2026-12-26:* that the AI models read the same stories with "she" or "he" where the pages say
+person and no doctor. His words throughout. *Changed 2026-12-27 (his):* who built it is the footer's, and why is left out (§14.6). *Added 2026-12-26:* that the AI models read the same stories with "she" or "he" where the pages say
 the child's name in three places each (§14.5).
 
 ## 7. The card
@@ -259,7 +259,7 @@ About 45 short pieces. They go into `copy.json` as placeholders on day one, so t
 interviews him page by page, or drafts on a pass where he asks for it, flagged as Claude's.** In the order they are needed:
 
 **Approved, his, 2026-12-26 ~1:26 PM:** every sentence in `copy.json` so far, steps 2 and 3, as Claude drafted them. They are Claude's words that he approved, not words he wrote. "This page is not finished yet." keeps its `draft` mark on
-purpose, so that no half-built page can be deployed. **Step 4's 15 pieces, the same way, ~2:43 PM.** Words for steps 5 and 6 are new drafts and need his yes.
+purpose, so that no half-built page can be deployed. **Step 4's 15 pieces, the same way, ~2:43 PM. Step 5's 33, on 2026-12-27** (§14.6). Words for step 6 are new drafts and need his yes.
 
 | When | What | Roughly |
 |---|---|---|
@@ -281,7 +281,7 @@ estimate from Horizon Compact's pace, not a promise.
 | 2 | The shell: static build, readers, fonts, notice, checks 3, 6, 8 and 9 `[done 2026-12-26]` (§14.2) | 12/27 |
 | 3 | The card and the trial page; checks 1, 2, 4, 5 and 7. `[done 2026-12-26]` (§14.3, §14.4) | 12/28 |
 | 4 | Story pages `[done 2026-12-26]` (§14.5) | 12/29 |
-| 5 | Home, help, about, page not found, definitions | 12/29-12/30 |
+| 5 | Home, help, about, page not found `[done 2026-12-27]` (§14.6) | 12/29-12/30 |
 | 6 | Questions, print, preview images | 12/30 |
 | 7 | Every screen (§11), then Opus's review of the whole part | 12/31 |
 
@@ -437,7 +437,7 @@ questions are step 6. Item 1 of §4.1 needs no script, because the browser opens
 - **Differs from the preview, in words:** "A computer picked them by chance" could be taken for an AI, so the page says no person and no AI model chose them. The four checks are named. Group 2 reads "Not filed under osteosarcoma by
   ClinicalTrials.gov", because one trial in it has osteosarcoma in its title. The approved lines on dates and on talking with someone are used again; NCI's phone number comes with step 5.
 - **Added:** how many passed the checks and were not drawn (55 for Nora), so that the numbers add up to all the search returned; and NCI's definition of "clinical trial".
-- **Differs in look:** the story's lines are about 68 characters (§5), not 78.
+- **Differs in look:** the story's lines are about 68 characters (§5), not 78. *Changed 2026-12-27 (his):* the story now fills the sheet, because on a wide screen the right side looked cut off; about 78 characters a line, 83 in a window near 1100 px.
 - **The crayon texture stays a live SVG filter.** At a phone's resolution, with the processor slowed six times, Chromium draws the large drawing in about 0.11 seconds and a small one in about 0.03, once each. His phone has the last word.
 - **§4.1 item 5:** a drawing the reader chooses moves to its place on the next page in 0.28 seconds, by CSS alone (a view transition), and not for a reader who asked for less motion. A browser that cannot do it just opens the page. The home
   page's cards get it at step 5 by using the same frame (`drawn-nora` and so on).
@@ -446,6 +446,30 @@ questions are step 6. Item 1 of §4.1 needs no script, because the browser opens
 - **The child's name (his, 2026-12-26, ~2:40 PM).** Each story said the name once and then "she" or "he" 18 to 25 times. On every page, three of those are now the name (`NAMED` in `story.ts`). The frozen `story-v1` files are not
   touched, because the labels were made from them; the sentences and their numbers are the same, so what a card lights still fits. A test holds that nothing but the name differs. The about page says so (§6.5).
 - **Words:** 15 new drafts of Claude's, **all approved by him the same day (~2:43 PM), unchanged**. He also chose "Nora is in the first phase" over "Nora's in".
+
+### 14.6 As built: step 5 (home, page not found, help, about)
+
+**Built by Opus, 2026-12-27, two days early.** All four pages are finished; only the trial pages still say they are not, until step 6.
+
+- **Files:** `web/src/site/pages/HomePage.tsx`; `parts/Framed.tsx`, `StoryLinks.tsx` and `Talk.tsx`, shared with the story and trial pages; `contacts.ts`, the one place a phone number is written.
+- **Home** is version A: the opening paragraph, the notice, the four stories in rows, "Talk with someone". The quotes are the ones he kept, with the names he asked for (`blurbOf` in `story.ts`). One link a row, which covers the row.
+- **The opening paragraph's last sentence is changed (his yes, 2026-12-27 ~4:32 AM).** He had approved "Each rule is shown in the trial's own words, with plain words beside it and a question to bring to the care team." That is not true of every rule: of the 879
+  judged, 804 have plain words and 675 a question. The page says "most with plain words beside them, and many with a question to bring to the care team."
+- **NCI's phone line is in "Talk with someone"** on the home, story and trial pages (37), read on cancer.gov/contact on 2026-12-27: 1-800-4-CANCER (1-800-422-6237), Monday to Friday, 9 a.m. to 9 p.m. ET, "a free and confidential service", in English and Spanish;
+  live chat the same hours; NCIinfo@nih.gov. `contacts.ts` and `privacy.mjs` hold it and the foundation's details, which are from his browser on 2026-12-26. A test holds the two lists equal, and that each link dials what is shown.
+- **The door to the showcase is not on the page.** It would lead nowhere until Part C is built, so Part C adds it.
+- **Page not found** shows the four drawings, each a link to its story, under the way home.
+- **Help** (`HelpPage.tsx`): the care team, NCI, then the foundation, with what its form asks for said before the link to it. NCI's help page (updated July 25, 2025) says a specialist will search for trials with the caller, or afterward and send the results.
+- **About** (`AboutPage.tsx`): drafted by Claude at his ask. It names Claude as the model that drafted the stories and wrote the plain words, and says that one of the two models that checked them is also a Claude model. A test ties "no person has checked"
+  to `demo/figures.json`.
+- **No "Who made this" section (his, 2026-12-27 ~4:39 AM).** In its place, **every page ends with the footer of his other projects:** "© 2026 sjtroxel", the GitHub mark linking to this repository, ". All rights reserved.", under the independence line and the
+  way to help. §6.5's "who built it and why" is therefore not on the site. *Noted for him:* the repository's licenses are MIT and CC BY 4.0, which grant rights that "All rights reserved" says are kept; Horizon Compact has the same pair and the same line.
+- **The footer puts a link to the public repository in front of parents,** so the issue form of Phase 7's decision 5 must be in place before the site can be found.
+- **The privacy search** now ignores the space it catches after a number spelled in letters.
+- **Tests** (`home.test.tsx`) read the frozen stories from disk; six deliberate faults were each caught. In Chromium at 360, 390, 820 and 1440 px: no sideways scrolling, no tap target under 44 px, nothing from `axe-core`.
+- **Words:** four drafts of Claude's for home (`lead-2`, `stories-heading`, `talk-nci`, `talk-call`), **approved by him 2026-12-27 ~4:32 AM**. The 26 for help and about, and the notice's three below, **approved ~4:47 AM.** Only "This page is not finished yet." is still marked.
+- **The notice opens with a full sentence (his, 2026-12-27 ~4:40 AM):** "Something to talk over with your child's care team." was a fragment and jarred. It is now "Please talk over anything you read here with your child's care team. This site is not medical
+  advice, and it does not decide anything.", and each card's line "Please talk this over with the care team. It is not a decision, and Nora is a made-up child."
 
 ## 15. Decisions for him
 

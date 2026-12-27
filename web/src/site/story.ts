@@ -61,6 +61,28 @@ export function asShown(id: StoryId, story: Story): Story {
   return { ...story, sentences, text: sentences.join(" ") };
 }
 
+/**
+ * What the home page quotes of each story, by sentence: how the child is doing, and the thing in the drawing (he kept these on
+ * 2026-12-25, section 14.1). Whole sentences only, with an ellipsis where some are skipped.
+ */
+const BLURBS: Record<StoryId, readonly number[]> = {
+  all: [12, 13],
+  medullo: [10, 13],
+  osteo: [10, 12],
+  nb: [12, 14],
+};
+
+export function blurbOf(id: StoryId, shown: Story): string {
+  return BLURBS[id]
+    .map((position, index, all) => {
+      const sentence = shown.sentences[position];
+      if (sentence === undefined) throw new Error(`story "${id}" has no sentence ${position}`);
+      const skipped = index > 0 && position !== all[index - 1]! + 1;
+      return skipped ? `\u2026 ${sentence}` : sentence;
+    })
+    .join(" ");
+}
+
 /** The page's heading says eight in words. */
 export const SAMPLED = 8;
 
