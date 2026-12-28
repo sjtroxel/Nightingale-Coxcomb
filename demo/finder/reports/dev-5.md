@@ -1,0 +1,903 @@
+# Finder run dev-5 (development)
+
+Writer: claude-haiku-5-5, plain-v4, effort medium. Reader: not asked yet.
+
+- Trials written: 8 of 8; read: 0
+- Lines: 275; failed a check: 3; plain words that would be shown: 0
+- rule: 250
+- introduction: 15
+- note: 8
+- unclear: 1
+- Writer: $0.0418 for 275 lines, $0.000152 a line (134,751 tokens in, 157,885 out)
+- Second reader (gaps): nothing collected
+- Reader: nothing collected
+
+## Whole calls that failed
+
+None.
+
+## Lines that failed a check
+
+- NCT01109394 [8]: 63 words, more than 60
+- NCT02508038 [39]: left out of the reply
+- NCT02508038 [40]: a number that is not in the rule or above it: 18, 65
+
+## Kinds that differ from Phase 5's
+
+- NCT02508038 [41] (inclusion): rule, and Phase 5 said introduction: Must meet donor criteria for human cells, tissues, and cellular and tissue-based products per Code of Federal Regulations 21 CFR 1271, subpart C. Specifically:
+- NCT02508038 [42] (inclusion): rule, and Phase 5 said introduction: Donor screening in accordance with 1271.75 indicates that the donor:
+- NCT02508038 [47] (inclusion): rule, and Phase 5 said note: Preference will be given to donors who demonstrate KIR incompatibility with recipient HLA class I ligands defined as the donor expressing a KIR gene for which t
+- NCT04065399 [28] (inclusion): rule, and Phase 5 said note: 1. Cytoreductive therapy with hydroxyurea, low-dose cytarabine (20 mg/square meter (m^2)/day subcutaneously [SC] for 10 days) or low-dose etoposide (up to 200 m
+- NCT04065399 [29] (inclusion): rule, and Phase 5 said note: 2. Intrathecal chemotherapy for CNS prophylaxis is permitted at the treating physician's discretion.
+- NCT04065399 [30] (inclusion): rule, and Phase 5 said note: 3. Steroids at physiologic dosing (equivalent to ≤10 mg prednisone daily for participants ≥18 years or ≤10 mg/m^2/day for participants <18 years) or for cytored
+- NCT04195633 [40] (inclusion): rule, and Phase 5 said note: For cytomegalovirus (CMV) seronegative recipients, a CMV seronegative donor
+- NCT04195633 [41] (inclusion): unclear, and Phase 5 said introduction: Red blood cell compatibility
+- NCT04195633 [42] (inclusion): rule, and Phase 5 said note: Red blood cell (RBC) cross match compatible
+- NCT04195633 [43] (inclusion): rule, and Phase 5 said note: Minor ABO incompatibility
+- NCT04195633 [44] (inclusion): rule, and Phase 5 said note: Major ABO incompatibility
+- NCT05400603 [5] (inclusion): introduction, and Phase 5 said rule: High-risk neuroblastoma with refractory, relapsed or progressive disease, defined as:
+- NCT05400603 [9] (inclusion): rule, and Phase 5 said note: Note that this excludes patients initially considered low or intermediate-risk neuroblastoma that progressed to high-risk disease but the patient has not progre
+- NCT07087002 [19] (inclusion): rule, and Phase 5 said introduction: 9. Normal Organ and Marrow Function [supportive care is allowed per institutional standards, i.e., filgrastim, transfusion]
+- NCT07242963 [9] (exclusion): rule, and Phase 5 said note: Subjects not meeting the inclusion criteria will be excluded.
+
+## The reader's faults
+
+None.
+
+## Entries for lines never asked about
+
+None.
+
+## NCT01109394: Comprehensive Omics Analysis of Pediatric and Adult Solid Tumors and Establishment of a Repository for Related Biological Studies
+
+- **INCLUSION CRITERIA**
+- **Inclusion Criteria for Sample Collection**
+- [3] Diagnosis of any tumor, malignancy, pre-malignant disorder, or suspected premalignant familial syndromes or;
+  - means: This choice is for a person with any tumor, malignancy, pre-malignant disorder, or suspected familial pre-malignant syndrome. (grade 12.4)
+  - ask: What tumor or condition has your child been diagnosed with?
+- [4] Biological relatives of any patient with a tumor, malignancy, pre-malignant disorder, or suspected familial pre-malignant syndrome regardless of patient age or the diagnosis of an adult malignancy or pre-malignant disorder; or;
+  - means: This choice is for biological relatives of a person with a tumor, malignancy, pre-malignant disorder, or suspected familial pre-malignant syndrome. The patient's age does not matter. An adult cancer or adult pre-malignant disorder also counts. (grade 11.9)
+  - ask: Which family member has the tumor or condition, and what is their relationship to the person enrolled?
+  - warning: means says "the patient"
+- [5] Healthy Volunteer without history of malignancy who are undergoing surgery, treatment or during 'well' visits; or
+  - means: This choice is for healthy volunteers with no history of cancer. The volunteer must be having surgery, treatment, or a well visit. (grade 7.9)
+  - ask: Which surgery, treatment, or well visit would the healthy volunteer be having?
+- [6] Human samples, specimens and data collected on IRB approved protocols that are now closed.
+  - means: This choice is for samples, specimens and data collected under ethics board (IRB) approved studies that are now closed. (grade 7.6)
+  - ask: Which closed study's samples and data would the trial use?
+- [7] Age >= 2 weeks old for prospective sample/data collection
+  - means: For samples or data collected going forward, the person must be at least 2 weeks old. (grade 6.7)
+  - ask: How does the trial count the 2-week minimum age for new samples?
+- [8] Ability of subject, Legally Authorized Representative (LAR)- see Exclusion Criteria for exception for healthy volunteers, or parent/legal guardian of children <= 18 to understand and be willing to sign an IRB-approved informed consent document that permits the use of the tumor and other samples for genomic-based molecular characterization projects.
+  - means: The person, or a legal representative, or a parent or guardian of a child 18 or younger, must understand and be willing to sign an ethics board (IRB) approved consent form. The form must allow tumor and other samples to be used for genomic (gene-based) studies. The full rule lists more. (grade 7.4)
+  - ask: What does the consent form allow the samples to be used for?
+  - FAILED: 63 words, more than 60
+- **Inclusion Criteria for Social and Behavioral Outcome Interviews (Closed)**
+- [10] Parent/caregiver of a participating pediatric or adult patient who is being treated for, or who has previously been treated for any form of pediatric cancer.
+  - means: The person is a parent or caregiver of a participant in the trial. That participant is being treated for, or was treated before for, any form of childhood cancer. (grade 8.5)
+  - ask: Which stage of cancer treatment does this interview group cover?
+- [11] Must be able to give consent and sign the informed consent able to understand the English language.
+  - means: The person must be able to give consent and sign the consent form. The person must understand English. (grade 6.2)
+  - ask: Are the consent form and the interview available in English?
+- **EXCLUSION CRITERIA**
+- [13] For Healthy Volunteers without family history of malignancy: Inability of subject to understand and be willing to sign an IRB-approved informed consent. LAR consent is not applicable for this population.
+  - means: The trial can't include healthy volunteers with no family history of cancer who are unable to understand and be willing to sign the consent form approved by the ethics board (IRB). A legally authorized representative cannot consent for this group. (grade 11.3)
+  - ask: Who signs the consent form for healthy volunteers with no family history of cancer?
+
+## NCT02013336: Phase 1 Dose-escalating Study of MM-398 (Irinotecan Sucrosofate Liposome Injection) Plus Intravenous Cyclophosphamide in Recurrent or Refractory Pediatric Solid Tumors
+
+- **Inclusion Criteria:**
+- [2] Histologically or cytologically-confirmed Ewing sarcoma, rhabdomyosarcoma, neuroblastoma, or osteosarcoma
+  - means: The cancer must be confirmed under a microscope, from tissue or cells. It must be Ewing sarcoma, rhabdomyosarcoma, neuroblastoma or osteosarcoma. (grade 9.9)
+  - ask: What test confirmed the type of your child's cancer?
+- [3] Disease progression after prior therapy in locally advanced or metastatic setting
+  - means: The cancer must have grown after earlier treatment. It must be locally advanced or have spread (metastatic). (grade 6.5)
+  - ask: Is this trial only for cancer that has grown after earlier treatment?
+- [4] Measurable or evaluable disease based on the Response Evaluation Criteria in Solid Tumors (RECIST v1.1) criteria
+  - means: The cancer must be measurable, or at least able to be seen and checked. The measuring rules are RECIST v1.1. There are two ways to meet this rule. (grade 3.7)
+  - ask: Which scans will the team use to measure the tumor under RECIST v1.1?
+- [5] Age 12 months to <21 years
+  - means: The child must be at least 12 months old. The child must be under 21 years old. (grade 0.6)
+  - ask: On what day does the trial count your child's age?
+- [6] Adequate bone marrow reserves, hepatic function, and renal function
+  - means: The child must have enough bone marrow reserve, liver function and kidney function for the trial. The trial uses a term, adequate, for these. (grade 5.8)
+  - ask: What blood, liver and kidney tests does the trial use to check these?
+- [7] Recovered from effects of any prior surgery or cancer therapy
+  - means: The child must have recovered from the effects of any earlier surgery or cancer treatment. (grade 7.6)
+  - ask: How does the team decide that your child has recovered from earlier treatment?
+- [8] Patients 18 years or older will provide written consent. A parent or legal guardian of a patient <18 years of age will provide informed consent and patients 11 to 18 years of age will provide written assent or as per participating institutional policy.
+  - means: Adults aged 18 or older give their own written consent. A parent or legal guardian gives informed consent for a child under 18. Children aged 11 to 18 give written assent, or follow the institution's policy. (grade 6.5)
+  - ask: What consent and assent forms does this trial need for your child?
+- **Exclusion Criteria:**
+- [10] Clinically significant gastrointestinal disorders
+  - means: The trial can't include children who have a stomach or bowel problem that is clinically significant, meaning it matters for medical care. (grade 12.6)
+  - ask: Does your child have any stomach or bowel problem that the trial team considers clinically significant?
+- [11] NYHA Class III or IV congestive heart failure, ventricular arrhythmias or uncontrolled blood pressure
+  - means: The trial can't include children with NYHA Class III or IV congestive heart failure (a heart-failure scale). It also can't include children with ventricular arrhythmias or uncontrolled blood pressure. (grade 8.7)
+  - ask: What were your child's most recent heart function and blood pressure test results?
+- [12] Active infection or unexplained fever
+  - means: The trial can't include children who have an active infection. It also can't include children with a fever that has no known cause. (grade 5.8)
+  - ask: Does your child currently have an infection or a fever, and what is the cause?
+- [13] Known hypersensitivity to any of the components of MM-398 or other liposomal products
+  - means: The trial can't include children known to be allergic to any part of MM-398. It also can't include children allergic to other liposomal products, which are medicines wrapped in tiny fat bubbles. (grade 9.7)
+  - ask: Has your child ever had an allergic reaction to a liposome medicine?
+- [14] Recent Investigational therapy
+  - means: The trial can't include children who have recently had an investigational therapy. Investigational means still being tested and not yet approved. (grade 10.7)
+  - ask: When did your child last receive an investigational treatment?
+- [15] Pregnant or breast feeding; females of child-bearing potential must test negative for pregnancy at the time of enrollment
+  - means: The trial can't include children who are pregnant or breastfeeding. Girls old enough to become pregnant must have a negative pregnancy test when signed up for the trial. (grade 6.5)
+  - ask: Does this trial ask for a pregnancy test?
+
+## NCT02508038: Alpha/Beta CD19+ Depleted Haploidentical Transplantation + Zometa for Pediatric Hematologic Malignancies and Solid Tumors
+
+- **Inclusion Criteria:**
+- [2] Availability of an eligible haploidentical donor
+  - means: A donor who shares half of the tissue type (haploidentical) must be available for the child. (grade 6.3)
+  - ask: Has a donor who shares half of the tissue type been found?
+- [3] Hematologic malignancy or solid tumor
+  - means: The child must have a blood cancer (hematologic malignancy) or a solid tumor. (grade 6.5)
+  - ask: What type of cancer does your child have?
+- [4] Patients with more than one malignancy (hematologic or solid tumor) are eligible
+  - means: A child with more than one cancer, blood or solid, can still be in the trial. (grade 2.9)
+  - ask: Does your child have more than one cancer?
+- [5] Patients with hematologic malignancy must have no HLA identical sibling or suitable unrelated donor OR time needed to find an acceptable unrelated donor match would likely result in disease progression such that the patient may become ineligible for any type of potentially curative transplant
+  - means: There are two ways to meet this rule. One: no brother or sister with the same tissue type, and no suitable unrelated donor. Two: a search for an unrelated donor would take so long the cancer would likely worsen. (grade 5.8)
+  - ask: Is there a brother or sister with the same tissue type?
+  - [6] Relapsed or primary therapy-refractory AML with bone marrow blast < 20%
+    - means: This choice is for children with acute myeloid leukemia (AML) that came back, or did not respond from the start. Fewer than 20% of the bone marrow cells must be blasts (leukemia cells). (grade 6.5)
+    - ask: What percent of your child's bone marrow cells were leukemia blasts?
+  - [7] High-risk refractory or relapsed ALL in patients for whom transplantation is deemed indicated (relapse occurring < 30 months from diagnosis, patients relapsing after previous allogeneic transplant, relapse after 2nd remission, primary induction failure or hypodiploidy)
+    - means: This choice is for children with high-risk acute lymphoblastic leukemia (ALL) that came back or did not respond, when a transplant is judged needed. The full rule lists more. (grade 7.0)
+    - ask: Did your child's leukemia come back less than 30 months after diagnosis?
+  - [8] Relapsed Hodgkin lymphoma unable to achieve 2nd remission or Very Good Partial Response (VGPR) and therefore ineligible to receive autologous hematopoietic stem cell transplant (auto-HSCT)
+    - means: This choice is for children whose Hodgkin lymphoma came back and did not reach second remission or a very good partial response (VGPR). They cannot have a transplant using their own stem cells (auto-HSCT). (grade 6.5)
+    - ask: Can your child have a transplant using their own stem cells?
+  - [9] Hodgkin lymphoma relapsing after auto-HSCT
+    - means: This choice is for children whose Hodgkin lymphoma came back after a transplant using their own stem cells (auto-HSCT). (grade 8.4)
+    - ask: Did your child's Hodgkin lymphoma come back after an own-stem-cell transplant?
+  - [10] Primary refractory or relapsed non-Hodgkin lymphoma unable to achieve 2nd remission or VGPR and therefore ineligible to receive auto-HSCT
+    - means: This choice is for children with non-Hodgkin lymphoma that did not respond from the start or came back, and did not reach second remission or a very good partial response. They cannot have an own-stem-cell transplant (auto-HSCT). (grade 7.4)
+    - ask: Can your child have a transplant using their own stem cells?
+  - [11] Non-Hodgkin lymphoma relapsing after auto-HSCT
+    - means: This choice is for children whose non-Hodgkin lymphoma came back after a transplant using their own stem cells (auto-HSCT). (grade 9.1)
+    - ask: Did your child's non-Hodgkin lymphoma come back after an own-stem-cell transplant?
+  - [12] Myelodysplastic Syndrome/Myeloproliferative Syndrome
+    - means: This choice is for children with myelodysplastic syndrome or myeloproliferative syndrome, which are disorders of the blood and bone marrow. (grade 9.9)
+    - ask: Which of these conditions has your child been diagnosed with?
+- **Solid Tumor**
+- [14] Patients with solid tumor must have failed or have been ineligible to receive auto-HSCT or if auto-HSCT would not offer > 20% chance of cure
+  - means: There are two ways to meet this rule. One: an own-stem-cell transplant (auto-HSCT) failed, or the child cannot have one. Two: that transplant would give no more than a 20% chance the cancer goes away for good. (grade 3.9)
+  - ask: Did an own-stem-cell transplant fail, or can your child not have one?
+- [15] Neuroblastoma
+  - (introduction)
+  - [16] high risk with relapsed or refractory disease
+    - means: This choice is for children with neuroblastoma that is high-risk and came back or did not respond to treatment. (grade 7.2)
+    - ask: Is your child's neuroblastoma classed as high-risk?
+- [17] Soft tissue sarcomas (Rhabdomyosarcoma, Ewing sarcoma, Primitive Neuroectodermal Tumor or other high-risk extracranial solid tumors)
+  - (introduction)
+  - [18] Relapsed or primary refractory metastatic
+    - means: This choice is for children whose sarcoma has spread to other parts of the body (metastatic) and came back or did not respond from the start. (grade 7.6)
+    - ask: Has your child's sarcoma spread to other parts of the body?
+  - [19] 1st complete remission, but very high-risk features (i.e., < 20% survival with conventional therapy)
+    - means: This choice is for children whose sarcoma is in first complete remission (no sign of cancer after first treatment), but with very high-risk features. The trial counts this as less than 20% survival with usual treatment. (grade 7.3)
+    - ask: How does the trial team decide on this rule?
+- [20] Osteosarcoma
+  - (introduction)
+  - [21] Failure to achieve Complete Response (CR) following initial therapy
+    - means: This choice is for children whose osteosarcoma did not reach complete response (no sign of cancer) after first treatment. (grade 10.0)
+    - ask: Did your child's osteosarcoma reach complete response after first treatment?
+  - [22] Relapsed with pulmonary or bone metastases and did not achieve a CR with surgery and/or chemotherapy
+    - means: This choice is for children whose osteosarcoma came back with spread to the lungs or bones, and did not reach complete response with surgery or chemotherapy, or both. (grade 9.9)
+    - ask: What did the tests show about where the osteosarcoma has spread?
+- [23] Karnofsky (patients > 16 years) or Lansky (patients 16 years or older) performance score of ≥ 60
+  - means: Karnofsky applies to children over 16. Lansky applies to children 16 or older. Either way, a score of 60 or more is needed. The scores rate daily activity. (grade 5.5)
+  - ask: What were your child's Karnofsky or Lansky performance scores?
+- [24] Life expectancy of ≥ 3 months
+  - means: The child must be expected to live for at least 3 months. (grade 2.6)
+  - ask: How does the trial team decide on this rule?
+- [25] Patient must have fully recovered from acute toxic effects of all prior chemotherapy, immunotherapy, or radiotherapy prior to entering this study
+  - means: The child must have fully recovered from short-term side effects of all earlier chemotherapy, immunotherapy or radiation. This is needed before the child is signed up for the trial. (grade 9.0)
+  - ask: What did the team check to confirm your child recovered from earlier treatments?
+- [26] Study enrollment no earlier than 3 months after preceding HSCT
+  - means: The child must be signed up for the trial at least 3 months after an earlier stem cell transplant (HSCT). (grade 4.3)
+  - ask: On what date did your child's last stem cell transplant take place?
+- [27] Glomerular Filtration Rate (GFR) ≥ 60 ml/min/1.73m2
+  - means: The child's kidney filter score (glomerular filtration rate, GFR) must be 60 ml/min/1.73m2 or more. (grade 6.3)
+  - ask: What was your child's most recent kidney filter (GFR) result?
+- [28] Total bilirubin < 3 mg/dL
+  - means: The child's total bilirubin, a blood test of the liver, must be under 3 mg/dL. (grade 6.7)
+  - ask: What was your child's most recent total bilirubin result?
+- [29] ALT (alanine aminotransferase, SCPT) ≤ 5 x Upper LImit of Normal (ULN) for age
+  - means: A liver blood test called ALT (SCPT) must be no more than 5 times the upper normal limit for the child's age. (grade 5.0)
+  - ask: What was your child's most recent ALT liver test result?
+- [30] Ejection fraction of > 40% by Multigated Acquisition Scan (MUGA) or echocardiogram
+  - means: The heart's ejection fraction, which is how much blood it pumps out, must be more than 40%. It is measured by a heart scan (MUGA) or an echocardiogram (ultrasound of the heart). (grade 5.9)
+  - ask: What was your child's most recent heart pumping test result?
+- [31] No evidence of dyspnea at rest
+  - means: The child must not show shortness of breath while resting. (grade 2.6)
+  - ask: What did the team find about your child's breathing at rest?
+- [32] No supplemental oxygen requirement
+  - means: The child must not need extra oxygen. (grade 3.9)
+  - ask: Does your child need extra oxygen to breathe?
+- [33] If measured, carbon monoxide diffusion capacity (DLCO) >50%
+  - means: If the lung test DLCO is done, the result must be more than 50%. DLCO measures how well the lungs pass gas into the blood. (grade 2.5)
+  - ask: What was the result of your child's DLCO lung test, if one was done?
+- [34] No severe peripheral neuropathy, signs of leukoencephalopathy or active Central Nervous System (CNS) infection
+  - means: The child must not have severe nerve damage in the hands and feet (peripheral neuropathy). The child must not show signs of leukoencephalopathy, a brain disease of the white matter. The child must not have an active infection of the brain or spinal cord (CNS). (grade 5.8)
+  - ask: What did your child's nerve and brain checks show?
+- [35] Patients with seizure disorders may be enrolled if seizures are well controlled on anticonvulsant therapy
+  - means: A child with a seizure disorder can still be in the trial if seizures are well controlled on anticonvulsant (seizure-preventing) medicine. (grade 10.2)
+  - ask: How well are your child's seizures controlled on seizure medicine?
+- [36] If of reproductive potential, negative pregnancy test and willing to use effective birth control method
+  - means: If the child is old enough to become pregnant or father a child, the child needs a negative pregnancy test. The child must also be willing to use an effective birth control method. (grade 6.4)
+  - ask: Does this trial ask for a pregnancy test?
+- [37] Informed consent from patient or legal guardian (if patient is minor)
+  - means: Informed consent must come from the child or the child's legal guardian. The guardian gives consent if the child is a minor. (grade 4.5)
+  - ask: Who gives informed consent for your child?
+- **Inclusion Criteria for Donors:**
+- [39] Donor must be 18 years of age minimum, 65 years of age maximum
+  - (None)
+  - FAILED: left out of the reply
+- [40] Donor must be in good general health as determined by evaluating medical provider
+  - means: The donor must be in good general health, as judged by the medical provider who checks them. The donor is an adult, aged 18 to 65. (grade 4.8)
+  - ask: How does the team check the donor's general health?
+  - FAILED: a number that is not in the rule or above it: 18, 65
+- [41] Must meet donor criteria for human cells, tissues, and cellular and tissue-based products per Code of Federal Regulations 21 CFR 1271, subpart C. Specifically:
+  - means: The donor must meet US federal rules for donated human cells and tissues (21 CFR 1271, subpart C). The full rule lists more. (grade 5.2)
+  - ask: How does the team confirm the donor meets these federal cell and tissue rules?
+  - [42] Donor screening in accordance with 1271.75 indicates that the donor:
+    - means: Donor screening under federal rule 1271.75 must show the two points below. Both points must be true. (grade 3.7)
+    - ask: What did the donor screening under rule 1271.75 show?
+    - [43] Is free from risk factors for, and clinical evidence of, infection due to relevant communicable disease agents and diseases; and
+      - means: The donor must have no risk factors for infection from relevant spreadable diseases. The donor must also show no clinical signs of such infection. (grade 7.9)
+      - ask: What did the donor's infection screening show?
+    - [44] Is free from communicable disease risks associated with xenotransplantation; and
+      - means: The donor must be free from communicable disease risks linked to xenotransplantation, a term the trial uses. (grade 10.2)
+      - ask: Was the donor checked for disease risks linked to xenotransplantation?
+  - [45] The results of donor testing for relevant communicable disease agents in accordance with 1271.80 and 1271.85 are negative or nonreactive, except as provided in 1271.80(d)(1).
+    - means: The donor's infection tests under federal rules 1271.80 and 1271.85 must be negative or nonreactive. There is an exception, given in rule 1271.80(d)(1). (grade 6.6)
+    - ask: What were the donor's infection test results?
+- [46] Haploidentical by HLA-typing
+  - means: The donor must be haploidentical, meaning the donor shares half of the child's tissue type (HLA typing). (grade 6.7)
+  - ask: What did the HLA typing show about the donor?
+- [47] Preference will be given to donors who demonstrate KIR incompatibility with recipient HLA class I ligands defined as the donor expressing a KIR gene for which the corresponding HLA class I ligand is not expressed by the recipient.
+  - means: Donors are preferred when they carry a KIR gene for which the child lacks the HLA class I ligand, the protein that KIR gene binds. (grade 5.4)
+  - ask: What did the KIR gene testing show for the donor?
+- [48] Negative testing for relevant communicable diseases:
+  - (introduction)
+  - [49] Hepatitis B surface antigen (HBsAg)
+    - means: The donor's blood test for hepatitis B surface antigen must be negative. (grade 9.1)
+    - ask: What did the donor's hepatitis B surface antigen test show?
+  - [50] Hepatitis B core antibody (Anti-HBc)
+    - means: The donor's blood test for hepatitis B core antibody must be negative. (grade 9.1)
+    - ask: What did the donor's hepatitis B core antibody test show?
+  - [51] Hepatitis C antibody (Anti-HCV)
+    - means: The donor's blood test for hepatitis C antibody must be negative. (grade 9.6)
+    - ask: What did the donor's hepatitis C antibody test show?
+  - [52] HIV 1 & 2 antibody (Anti-HIV-1, 2 plus O)
+    - means: The donor's blood test for HIV antibodies must be negative. (grade 6.3)
+    - ask: What did the donor's HIV antibody test show?
+    - GONE, by code: the number 1
+    - GONE, by code: the number 2
+  - [53] HTLV I/II antibody (Anti-HTLV I/II)
+    - means: The donor's blood test for HTLV I/II antibody must be negative. (grade 5.9)
+    - ask: What did the donor's HTLV I/II antibody test show?
+  - [54] RPR (Syphilis TP)
+    - means: The donor's blood test for syphilis, called RPR, must be negative. (grade 4.9)
+    - ask: What did the donor's RPR syphilis test show?
+  - [55] CMV (Capture CMV)
+    - means: The donor's blood test for cytomegalovirus (CMV) must be negative. (grade 6.5)
+    - ask: What did the donor's CMV test show?
+  - [56] MPX for: HepB (HBV-PCR), HepC (HCV-PCR), HIV (HIV-PCR)
+    - means: The donor's MPX test, a term the trial uses, for hepatitis B, hepatitis C and HIV must be negative. (grade 9.1)
+    - ask: What did the donor's MPX test for hepatitis B, hepatitis C and HIV show?
+  - [57] NAT for West Nile Virus (WNV-PCR)
+    - means: The donor's NAT test, a term the trial uses, for West Nile virus must be negative. (grade 5.0)
+    - ask: What did the donor's NAT test for West Nile virus show?
+  - [58] T. Cruzi - EIA (Chagas)
+    - means: The donor's blood test for Chagas disease (T. cruzi) must be negative. (grade 3.6)
+    - ask: What did the donor's T. cruzi test for Chagas disease show?
+- **Exclusion Criteria:**
+- [60] Pregnant or breast-feeding
+  - means: The trial can't include children who are pregnant or breastfeeding. (grade 5.6)
+  - ask: Does this trial ask for a pregnancy test?
+- [61] HIV infection
+  - means: The trial can't include children who have HIV infection. (grade 3.7)
+  - ask: What did your child's most recent HIV test show?
+- [62] Heart failure or uncontrolled cardiac rhythm disturbance
+  - means: The trial can't include children who have heart failure. It also can't include children with an uncontrolled heart rhythm problem. (grade 4.5)
+  - ask: What did your child's most recent heart test show?
+- [63] Uncontrolled, Serious Active Infection
+  - means: The trial can't include children who have an uncontrolled, serious, active infection. (grade 8.0)
+  - ask: What infections is your child being treated for right now?
+- [64] Prior organ allograft
+  - means: The trial can't include children who have had a transplant of an organ from another person. (grade 6.7)
+  - ask: Has your child ever had a donor organ transplant?
+- [65] Significant serious intercurrent illness unrelated to cancer or its treatment not covered by other exclusion criteria expected to significantly increase the risk of HSCT
+  - means: The trial can't include children who have a significant serious illness not related to cancer or its treatment. The illness must be one expected to significantly increase the risk of the transplant. Illnesses covered by other exclusion rules are not counted here. (grade 8.8)
+  - ask: What illnesses other than cancer does your child have?
+- [66] Any mental or physical condition, in the opinion of the PI (or PI designee), which could interfere with the ability of the subject (or the only parent or legal guardian available to care for the subject) to understand or adhere to the requirements of the study
+  - means: The trial can't include children with a mental or physical condition that the study doctor judges could stop them understanding or following the study rules. The same applies if the only parent or guardian available to care for the child could not understand or follow the rules. (grade 9.8)
+  - ask: What would the study doctor look at to judge this?
+- [67] Enrollment in any other clinical study from screening up to Day 100 (unless PI judges such enrollment would not interfere with endpoints of this study)
+  - means: The trial can't include children who are in another clinical study from screening up to Day 100. The study doctor may allow it if the other study would not affect this trial's results. (grade 8.1)
+  - ask: Is your child now taking part in any other clinical study?
+- **Exclusion Criteria for Donors:**
+- [69] Lactating females
+  - means: A female donor who is breastfeeding can't be the donor. (grade 6.9)
+  - ask: How does the team check whether a possible female donor is breastfeeding?
+- [70] Pregnant females
+  - means: A female donor who is pregnant can't be the donor. (grade 5.9)
+  - ask: How does the team check whether a possible female donor is pregnant?
+
+## NCT04065399: A Study of Revumenib in R/R Leukemias Including Those With an MLL/KMT2A Gene Rearrangement or NPM1 Mutation
+
+- **Key Inclusion Criteria:**
+- [2] Participants must have active acute leukemia (bone marrow blasts ≥5% or reappearance of blasts in peripheral blood) as defined by the National Comprehensive Cancer Network (NCCN) in the NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines®) for Acute Lymphoblastic Leukemia (Version 1.2020) and Acute Myeloid Leukemia (Version 3.2020), or acute leukemia harboring KMT2A rearrangement, NUP98 rearrangement, or NPM1 mutation that have detectable disease in the bone marrow.
+  - means: Children must have active acute leukemia: blasts at 5% or more in bone marrow, or back in blood. Or they can have leukemia with a KMT2A or NUP98 rearrangement, or NPM1 mutation, plus disease in bone marrow. (grade 7.1)
+  - ask: What did your child's latest bone marrow test show?
+- [3] 1. Phase 1:
+  - (introduction)
+  - [4] Arm A: Participants not receiving any strong CYP3A4 inhibitor/inducers or fluconazole.
+    - means: For Phase 1, group A: children must not be taking any strong CYP3A4 inhibitor or inducer, or fluconazole. These are medicines that change how other drugs are broken down. (grade 9.3)
+    - ask: Is your child taking any strong CYP3A4 inhibitor or inducer, or fluconazole?
+  - [5] Arm B: Participants receiving itraconazole, ketoconazole, posaconazole, or voriconazole (strong CYP3A4 inhibitors) for antifungal prophylaxis.
+    - means: For Phase 1, group B: children must take one of these strong CYP3A4 inhibitors to prevent fungal infection: itraconazole, ketoconazole, posaconazole or voriconazole. (grade 13.8)
+    - ask: Is your child taking one of these medicines to prevent fungal infection?
+  - [6] Arm C: Participants receiving revumenib in combination with cobicistat.
+    - means: For Phase 1, group C: children must be getting revumenib together with cobicistat (a medicine that raises levels of other drugs). (grade 11.6)
+    - ask: Is your child getting revumenib together with cobicistat?
+  - [7] Arm D: Participants receiving fluconazole (moderate CYP3A4 inhibitor).
+    - means: For Phase 1, group D: children must be taking fluconazole, a moderate CYP3A4 inhibitor. (grade 9.2)
+    - ask: Is your child taking fluconazole?
+  - [8] Arm E: Participants not receiving any weak, moderate, or strong CYP3A4 inhibitors/inducers.
+    - means: For Phase 1, group E: children must not be taking any weak, moderate or strong CYP3A4 inhibitor or inducer. (grade 10.2)
+    - ask: Is your child taking any weak, moderate or strong CYP3A4 inhibitor or inducer?
+  - [9] Arm F: Participants receiving isavuconazole (moderate CYP3A4 inhibitor) for antifungal prophylaxis.
+    - means: For Phase 1, group F: children must be taking isavuconazole, a moderate CYP3A4 inhibitor, to prevent fungal infection. (grade 13.3)
+    - ask: Is your child taking isavuconazole to prevent fungal infection?
+- [10] 2. Phase 2: Documented R/R active acute leukemia (bone marrow blasts ≥5% or reappearance of blasts in peripheral blood) as defined by the NCCN Guidelines® for Acute Lymphoblastic Leukemia (Version 1.2020) and Acute Myeloid Leukemia (Version 3.2020).
+  - means: For Phase 2, children must have documented relapsed or refractory (not responding to treatment) active acute leukemia. Blasts must be 5% or more in bone marrow, or back in blood. (grade 7.7)
+  - ask: What tests showed your child's leukemia is active?
+  - [11] Cohort 2A: Documented R/R ALL/MPAL with KMT2A rearrangement.
+    - means: This choice is for children with relapsed or refractory ALL (acute lymphoblastic leukemia) or MPAL (mixed phenotype acute leukemia) that has a KMT2A rearrangement. (grade 12.6)
+    - ask: Has your child's leukemia been tested for a KMT2A rearrangement?
+  - [12] Cohort 2B: Documented R/R AML with KMT2A rearrangement.
+    - means: This choice is for children with relapsed or refractory AML (acute myeloid leukemia) that has a KMT2A rearrangement. (grade 8.8)
+    - ask: Has your child's AML been tested for a KMT2A rearrangement?
+  - [13] Cohort 2C: Documented R/R AML with NPM1m.
+    - means: This choice is for children with relapsed or refractory AML (acute myeloid leukemia) that has an NPM1 mutation. (grade 8.0)
+    - ask: Has your child's AML been tested for an NPM1 mutation?
+  - [14] Cohort 2D: Documented R/R acute leukemia with a genetic mutation expected to lead to HOX/MEIS upregulation (for example, KMT2Ar, NPM1m, and NUP98r), including participants who are MRD-positive by multiparametric flow cytometry or molecular methods only, and including participants with isolated extramedullary disease.
+    - means: This choice is for children with relapsed or refractory (not responding to treatment) acute leukemia that has a gene change such as KMT2A, NPM1 or NUP98. The full rule lists more. (grade 5.8)
+    - ask: What gene change does your child's leukemia have?
+- [15] 3. White blood cell count below 25,000/ microliter at time of enrollment. Participants may receive cytoreduction prior to enrollment per protocol-specified criteria.
+  - means: At sign-up for the trial, the white blood cell count must be below 25,000 per microliter. Cytoreduction (medicine to lower the count) before sign-up is allowed under set criteria. (grade 7.6)
+  - ask: What was your child's white blood cell count when signed up for the trial?
+- [16] 4. Male or female participants aged ≥30 days old. Participants intended to receive SNDX-5613 in combination with cobicistat must weigh ≥35 kilograms (kg). Participants in Cohort 2D must be ≥18 years of age and have a body weight ≥40 kg.
+  - means: Children must be male or female, aged 30 days or more. Children given revumenib with cobicistat must weigh 35 kg or more. Adults in Cohort 2D must be 18 or older and weigh 40 kg or more. (grade 4.6)
+  - ask: What is your child's age in days and weight in kilograms?
+- [17] 5. Eastern Cooperative Oncology Group (ECOG) performance status score 0-2 or Karnofsky/Lansky score ≥50.
+  - means: There are two ways to meet this rule: ECOG score 0 to 2 (a daily-activity scale), or Karnofsky or Lansky score of 50 or more. (grade 6.9)
+  - ask: What performance scores did your child's team record?
+- [18] 6. Any prior treatment-related toxicities resolved to ≤Grade 1 prior to enrollment, with the exception of ≤Grade 2 neuropathy or alopecia. Phase 1 and Phase 2 Cohorts 2A-2C only:
+  - means: Side effects from earlier treatment must have settled to grade 1 or lower before sign-up. Grade 2 nerve damage (neuropathy) or hair loss (alopecia) is allowed. (grade 7.1)
+  - ask: What grade were your child's side effects from earlier treatment at sign-up?
+- [19] 7. Radiation Therapy: At least 60 days from prior total body irradiation (TBI), craniospinal radiation and/or ≥50% radiation of the pelvis, or at least 14 days from local palliative radiation therapy (small port).
+  - means: After total body irradiation, craniospinal radiation, or radiation to 50% or more of the pelvis, 60 days must pass. After local palliative radiation (a small field, or small port), 14 days must pass. (grade 10.2)
+  - ask: When did your child's last radiation treatment end?
+- [20] 8. Stem Cell Infusion: At least 60 days must have elapsed from hematopoietic stem cell transplant and at least 4 weeks must have elapsed from donor lymphocyte infusion.
+  - means: At least 60 days must pass since a stem cell transplant. At least 4 weeks must pass since a donor lymphocyte infusion (a dose of donor white blood cells). (grade 3.6)
+  - ask: When was your child's last stem cell transplant?
+- [21] 9. Immunotherapy: At least 42 days since prior immunotherapy, including tumor vaccines, and at least 21 days since receipt of chimeric antigen receptor therapy or other modified T or NK cell therapy.
+  - means: At least 42 days must pass since earlier immunotherapy, including tumor vaccines. At least 21 days must pass since CAR (chimeric antigen receptor) therapy or other modified T or NK cell therapy. (grade 10.0)
+  - ask: When did your child's last immunotherapy treatment end?
+- [22] 10. Antileukemia Therapy: At least 14 days, or 5 half-lives, whichever is shorter, since the completion of antileukemic therapy.
+  - means: At least 14 days, or 5 half-lives (five times the time it takes half a drug to leave the body), whichever is shorter, must pass since the last anti-leukemia treatment. (grade 9.3)
+  - ask: When did your child finish the last anti-leukemia treatment?
+- [23] 11. Hematopoietic Growth Factors: At least 7 days since the completion of therapy with short-acting hematopoietic growth factors and 14 days with long-acting growth factors.
+  - means: At least 7 days must pass since the last short-acting growth factor (a medicine that boosts blood cell making). At least 14 days must pass since the last long-acting one. (grade 4.8)
+  - ask: When did your child last get a blood cell growth factor medicine?
+- [24] 12. Biologics: At least 90 days, or 5 half-lives, whichever is shorter, since the completion of therapy with an antineoplastic biologic agent.
+  - means: At least 90 days, or 5 half-lives, whichever is shorter, must pass since the last cancer-treating biologic (a treatment made from living cells or proteins). (grade 9.1)
+  - ask: When did your child's last biologic cancer treatment end?
+- [25] 13. Steroids: At least 7 days since systemic glucocorticoid therapy, unless receiving physiologic dosing or cytoreductive therapy.
+  - means: At least 7 days must pass since the child's last steroid medicine given through the body. This does not apply to steroids at physiologic doses (a term the trial uses) or for cytoreductive therapy. (grade 8.1)
+  - ask: When did your child last receive a steroid medicine?
+  - [26] Phase 2 Cohort 2D only:
+    - (introduction)
+    - [27] At least 14 days since any other investigational or commercially available antileukemic therapy, with the following exceptions:
+      - means: For adults in Cohort 2D, at least 14 days must pass since any other investigational (still being tested) or commercially available (already approved and sold) leukemia treatment. Some exceptions apply. (grade 11.4)
+      - ask: When did your child last receive any other leukemia treatment?
+      - [28] 1. Cytoreductive therapy with hydroxyurea, low-dose cytarabine (20 mg/square meter (m^2)/day subcutaneously [SC] for 10 days) or low-dose etoposide (up to 200 mg/day orally for 10 days) may be administered concurrently with SNDX-5613.
+        - means: This choice is for adults in Cohort 2D: hydroxyurea, low-dose cytarabine, or low-dose etoposide may be given at the same time as SNDX-5613. The full rule lists doses. (grade 10.2)
+        - ask: Is your child receiving hydroxyurea, low-dose cytarabine, or low-dose etoposide?
+      - [29] 2. Intrathecal chemotherapy for CNS prophylaxis is permitted at the treating physician's discretion.
+        - means: For adults in Cohort 2D, intrathecal chemotherapy (put into the spinal fluid) for CNS prophylaxis (prevention of spread to the brain and spinal cord) is allowed at the treating doctor's discretion. (grade 13.1)
+        - ask: Is your child getting spinal fluid chemotherapy to prevent spread?
+      - [30] 3. Steroids at physiologic dosing (equivalent to ≤10 mg prednisone daily for participants ≥18 years or ≤10 mg/m^2/day for participants <18 years) or for cytoreductive therapy.
+        - means: For adults in Cohort 2D, steroids are allowed at physiologic doses (equivalent to 10 mg of prednisone or less a day) or for cytoreductive therapy. The full rule lists more. (grade 7.9)
+        - ask: What steroid dose, if any, is your child taking now?
+- [31] 14. Adequate organ function.
+  - means: The child's organs must be working well enough for the trial. (grade 3.8)
+  - ask: Which tests does the team use to check your child's organ function?
+- [32] 15. If of childbearing potential, willing to use a highly effective method of contraception from the time of enrollment through 120 days following the last study drug dose.
+  - means: A child old enough to become pregnant must be willing to use a highly effective birth control method. This runs from the time the child is signed up for the trial until 120 days after the last dose of study drug. (grade 6.4)
+  - ask: What does this trial ask about birth control?
+- **Key Exclusion Criteria:**
+- **Participants meeting any of the following criteria are not eligible for study participation:**
+- [35] 1. Diagnosis of active acute promyelocytic leukemia.
+  - means: The trial can't include children with active acute promyelocytic leukemia. (grade 14.1)
+  - ask: Does your child currently have acute promyelocytic leukemia?
+- [36] 2. Isolated extramedullary relapse (Phase 2 Cohorts 2A-2C only).
+  - means: The trial can't include children whose leukemia came back only outside the bone marrow. This applies only to Phase 2 Cohorts 2A-2C. (grade 6.7)
+  - ask: Where was the leukemia found at its last relapse?
+- [37] 3. Active central nervous system disease (cytologic, such as any blasts on cytospin, or radiographic).
+  - means: The trial can't include children with active disease in the brain or spinal cord. It can be seen under a microscope, such as blasts (leukemia cells) on a cytospin, or on a scan. (grade 6.2)
+  - ask: What did your child's spinal fluid test and brain scan show?
+- [38] 4. Detectable human immunodeficiency virus (HIV) viral load within the previous 6 months. Participants with a known history of HIV 1/2 antibodies must have viral load testing prior to study enrollment.
+  - means: The trial can't include children with HIV seen on a viral load blood test in the 6 months before. Children known to have HIV 1 or 2 antibodies need a viral load test before signing up for the trial. (grade 6.2)
+  - ask: What did your child's most recent HIV viral load test show?
+- [39] 5. Hepatitis B or C.
+  - means: The trial can't include children who have hepatitis B or hepatitis C. (grade 8.5)
+  - ask: Has your child tested positive for hepatitis B or C?
+- [40] 6. Pregnant or nursing women.
+  - means: The trial can't include pregnant women or women who are breastfeeding. (grade 6.1)
+  - ask: Does this trial ask for a pregnancy test?
+- [41] 7. Cardiac Disease:
+  - (introduction)
+  - [42] Any of the following within the 6 months prior to study entry: myocardial infarction, uncontrolled/unstable angina, congestive heart failure (New York Heart Association Classification Class ≥II), life-threatening, uncontrolled arrhythmia, cerebrovascular accident, or transient ischemic attack.
+    - means: The trial can't include children with heart trouble in the 6 months before signing up. Examples are a heart attack, a stroke, or a mini-stroke (transient ischemic attack). The full rule lists more. (grade 5.1)
+    - ask: Has your child had any of these heart problems in the last 6 months?
+  - [43] Corrected QT interval (QTc) >450 milliseconds.
+    - means: The trial can't include children whose corrected QT interval (QTc) is over 450 milliseconds. QTc is a heart rhythm reading from an electrocardiogram (ECG). (grade 7.5)
+    - ask: What was your child's most recent QTc reading on an ECG?
+- [44] 8. Gastrointestinal Disease:
+  - (introduction)
+  - [45] any gastrointestinal issue of the upper GI tract that might affect oral drug absorption or ingestion (that is, gastric bypass and gastroparesis).
+    - means: The trial can't include children with an upper gut problem that might affect taking in or absorbing mouth medicine. Examples are gastric bypass and gastroparesis (slow stomach emptying). (grade 9.3)
+    - ask: Does your child have an upper gut problem that could affect taking mouth medicine?
+  - [46] Cirrhosis with a Child-Pugh score of B or C.
+    - means: The trial can't include children with cirrhosis (scarring of the liver) that has a Child-Pugh score of B or C. Child-Pugh is a scoring system for liver disease. (grade 5.8)
+    - ask: What Child-Pugh score did your child's liver tests give?
+- [47] 9. Graft-Versus-Host Disease (GVHD): Signs or symptoms of acute or chronic GVHD >Grade 0 within 4 weeks of enrollment. All transplant participants must have been off all systemic immunosuppressive therapy and calcineurin inhibitors for at least 4 weeks prior to enrollment. Participants may be on physiological doses of steroids.
+  - means: The trial can't include children with signs of GVHD above Grade 0 within 4 weeks before signing up. Children who had a transplant must have stopped immune-lowering drugs at least 4 weeks before signing up. Steroids at physiological doses are allowed. (grade 6.8)
+  - ask: What GVHD grade did your child have recently?
+- [48] 10. Concurrent malignancy in the previous 2 years with the exception of basal cell carcinoma of the skin, squamous cell carcinoma of the skin, or carcinoma in situ (for example, breast carcinoma, cervical cancer in situ, melanoma in situ) treated with potentially curative therapy, or concurrent low-grade lymphoma, that is asymptomatic and lacks bulky disease and shows no evidence of progression, and for which the participant is not receiving any systemic therapy or radiation.
+  - means: The trial can't include children with another cancer in the previous 2 years, with exceptions. Exceptions include basal or squamous cell skin cancer, treated carcinoma in situ, and low-grade lymphoma, under conditions. The full rule lists more. (grade 8.2)
+  - ask: Has your child had any other cancer in the last 2 years?
+- [49] 11. In Phase 1 and Phase 2: Participants requiring the concurrent use of medications known or suspected to prolong the QT/QTc interval, with the exception of drugs with low risk of QT/QTc prolongation that are used as standard supportive therapies (for example, diphenhydramine, famotidine, ondansetron, Bactrim) and the azoles permitted in the relevant arms of Phase 1 and in Phase 2.
+  - means: In Phase 1 and Phase 2, the trial can't include children who need medicines known or suspected to lengthen the QT/QTc interval. Some low-risk supportive drugs and certain azoles are exceptions. (grade 8.4)
+  - ask: Is your child taking any medicine that affects the QT interval?
+- [50] Note: Other protocol defined inclusion/exclusion criteria may apply.
+  - (note)
+
+## NCT04195633: Donor Stem Cell Transplant With Treosulfan, Fludarabine, and Total-Body Irradiation for the Treatment of Hematological Malignancies
+
+- **Inclusion Criteria:**
+- [2] Acute leukemia (AL) that includes acute myeloid leukemia (AML) / acute lymphoblastic leukemia (ALL) / mixed phenotype leukemia (MPAL) in complete morphological remission (CR) with or without detectable minimal residual disease (MRD); complete morphological remission is defined by the presence of less than 5% of detectable blasts in bone marrow specimen, evaluated per standard of care. Patients with documented CR but without hematologic recovery since last chemotherapy are considered eligible to the study
+  - means: Children with acute leukemia must be in complete remission, meaning under 5% blasts (immature cells) in the bone marrow. Leftover leukemia (MRD) is allowed. Children whose blood counts have not recovered can still be in the trial. (grade 7.4)
+  - ask: What was your child's latest bone marrow test result?
+- [3] Chronic myelogenous leukemia (CML), except refractory blast crisis. To be eligible in first chronic phase, patients must have failed or be intolerant to at least one tyrosine-kinase inhibitor
+  - means: Children with chronic myelogenous leukemia (CML) can be in the trial. Refractory blast crisis is the exception. In first chronic phase, a child must have failed, or not tolerated, at least one tyrosine-kinase inhibitor (a targeted drug). (grade 9.9)
+  - ask: Which tyrosine-kinase inhibitors has your child tried?
+- [4] Chronic myelomonocytic leukemia (CMML)
+  - means: Children with chronic myelomonocytic leukemia (CMML) can be in the trial. (grade 13.1)
+  - ask: Has your child been diagnosed with chronic myelomonocytic leukemia?
+- [5] Myelodysplastic syndromes (MDS)
+  - means: Children with myelodysplastic syndromes (MDS) can be in the trial. (grade 8.9)
+  - ask: Has your child been diagnosed with myelodysplastic syndrome?
+- [6] Lymphoblastic, Burkitt's and other high-grade lymphoma in any complete (CR) or partial (PR) response
+  - means: This choice is for children with lymphoblastic, Burkitt or other high-grade lymphoma. The lymphoma must be in complete response (CR) or partial response (PR), meaning it has shrunk or gone away. (grade 7.9)
+  - ask: What did your child's latest scan show about the lymphoma's response?
+  - [7] CR and PR are defined according to Lugano classification: Recommendations for Initial Evaluation, Staging, and Response Assessment of Hodgkin and Non-Hodgkin Lymphoma: The Lugano Classification
+    - (note)
+- [8] Low grade lymphoma (chronic lymphocytic leukemia [CLL]/small lymphocytic lymphoma [SLL], marginal zone lymphoma, follicular lymphoma) progressed after two treatment regimens, in CR/PR
+  - means: This choice is for children with low grade lymphoma of these types: CLL/SLL, marginal zone or follicular lymphoma. The lymphoma must have got worse after two treatment plans and be in CR or PR. (grade 6.8)
+  - ask: How many treatment plans has your child had for this lymphoma?
+  - [9] For CLL/SLL, CR and PR are defined according to: International Workshop on CLL (iwCLL) guidelines for diagnosis, indications for treatment, response assessment, and supportive management of CLL
+    - (note)
+  - [10] CR and PR are defined according to Lugano classification: Recommendations for Initial Evaluation, Staging, and Response Assessment of Hodgkin and Non-Hodgkin Lymphoma: The Lugano Classification
+    - (note)
+- [11] Large cell lymphoma in > second CR (CR2)/ >= PR2
+  - means: This choice is for children with large cell lymphoma. There are two ways to meet it: a response beyond a second complete response (more than CR2), or a second partial response or better (PR2 or better). (grade 6.3)
+  - ask: What response did your child's latest lymphoma scan show?
+  - [12] CR and PR are defined according to Lugano classification: Recommendations for Initial Evaluation, Staging, and Response Assessment of Hodgkin and Non-Hodgkin Lymphoma: The Lugano Classification
+    - (note)
+- [13] Mantle cell lymphoma, lymphoplasmacytic lymphoma and prolymphocytic leukemia may be eligible after initial therapy if in CR/PR
+  - means: This choice is for children with mantle cell lymphoma, lymphoplasmacytic lymphoma, or prolymphocytic leukemia. After first treatment, they can still be in the trial if the disease is in CR or PR. (grade 8.5)
+  - ask: What response did your child's first treatment reach?
+  - [14] CR and PR are defined according to Lugano classification: Recommendations for Initial Evaluation, Staging, and Response Assessment of Hodgkin and Non-Hodgkin Lymphoma: The Lugano Classification
+    - (note)
+  - [15] For prolymphocytic leukemia (PLL), CR is defined as a normalization of lymphadenopathies (long-axis diameter < 1 cm) and splenomegaly (< 13 cm), absence of constitutional symptoms, PLL cells < 5% in bone marrow and circulating lymphocytes count < 4 x 10^9/L. Patients without hematopoietic recovery are considered eligible to the study. PR is defined as a decrease of >= 30% of the sum of lymphadenopathies' long-axis diameters, a decrease of >= 50% in spleen vertical length beyond normal from baseline, peripheral blood (PB) lymphocytes =< 30 x 10^9/L (and a decrease of >= 50% from baseline)
+    - (note)
+- [16] Hodgkin Lymphoma in > CR2/PR2
+  - means: This choice is for children with Hodgkin lymphoma. There are two ways to meet it: a response beyond a second complete response (more than CR2), or a second partial response or better (PR2 or better). (grade 6.8)
+  - ask: What response did your child's latest Hodgkin lymphoma scan show?
+  - [17] CR and PR are defined according to Lugano classification: Recommendations for Initial Evaluation, Staging, and Response Assessment of Hodgkin and Non-Hodgkin Lymphoma: The Lugano Classification
+    - (note)
+- [18] Subjects must be >= 6 months old
+  - means: Children must be 6 months old or older. (grade 1.7)
+  - ask: On what day does the trial count your child's age?
+- [19] Karnofsky >= 70 or Eastern Cooperative Oncology Group (ECOG) 0-1 (for adults)
+  - means: This rule is for adults only. Adults must have a Karnofsky score of 70 or more, or an ECOG score of 0 to 1. These scores rate how well a person can do daily activities. There are two ways to meet this rule. (grade 3.9)
+  - ask: Does this trial use the Karnofsky or ECOG score for adults?
+- [20] Lansky score >= 50 (for children)
+  - means: Children must have a Lansky score of 50 or more. The Lansky score rates how active a child is. (grade 2.3)
+  - ask: What was your child's most recent Lansky score?
+- [21] Adequate cardiac function defined as absence of decompensated congestive heart failure or uncontrolled arrhythmia AND left ventricular ejection fraction >= 40% or shortening fraction > 22%
+  - means: Children need a working heart. Heart failure and rhythm problems must not be out of control. The left ventricular ejection fraction must be 40% or more, or the shortening fraction over 22%. (grade 4.8)
+  - ask: What did your child's latest heart test show?
+- [22] Adequate pulmonary function defined as absence of oxygen (O2) requirements and one of the following:
+  - means: Children must have adequate lung function and must not need extra oxygen. They must also meet one of the three lung tests that follow. (grade 5.1)
+  - ask: Does your child need any extra oxygen to breathe?
+  - [23] Diffusion capacity of the lung for carbon monoxide (DLCO) corrected >= 70% mm Hg
+    - means: One way to meet the lung rule: corrected DLCO (a test of how well the lungs pass gas into the blood) must be 70% or more, written as 70% mm Hg. (grade 6.4)
+    - ask: What was your child's most recent corrected DLCO result?
+  - [24] DLCO corrected between 60% - 69% mm Hg and partial pressure of oxygen (pO2) >= 70 mm Hg
+    - means: Another way to meet the lung rule: corrected DLCO between 60% and 69%, with pO2 70 mm Hg or more. (grade 4.6)
+    - ask: What was your child's latest pO2 blood result?
+  - [25] DLCO corrected between 50% - 59% mm Hg and pO2 >= 80 mm Hg Pediatric patients unable to perform pulmonary function tests must have O2 saturation >= 92% on room air. May not be on supplemental oxygen
+    - means: A third way: corrected DLCO between 50% and 59%, with pO2 80 mm Hg or more. Children who cannot do lung tests need an oxygen level of 92% or more on room air, with no extra oxygen. (grade 5.6)
+    - ask: Has your child been able to do lung function tests?
+- [26] Total bilirubin < 2 x upper limit of normal (ULN) unless felt to be related to Gilbert's disease or hemolysis
+  - means: Total bilirubin, a blood test, must be under 2 times the upper limit of normal (ULN). A higher level is allowed if it is felt to be due to Gilbert's disease or hemolysis (red blood cell breakdown). (grade 8.1)
+  - ask: What was your child's most recent total bilirubin result?
+- [27] Aspartate aminotransferase (AST) and alanine aminotransferase (ALT) =< 2.5 x ULN
+  - means: AST and ALT are liver blood tests. Each must be no more than 2.5 times the upper limit of normal. (grade 2.4)
+  - ask: What were the child's latest AST and ALT results?
+- [28] Alkaline phosphatase =< 5 x ULN
+  - means: Alkaline phosphatase, a blood test, must be no more than 5 times the upper limit of normal. (grade 7.2)
+  - ask: What was the child's latest alkaline phosphatase result?
+- [29] Creatinine < 2.0 mg/dl (adults) or estimated creatinine clearance > 40 ml/min (pediatrics)
+  - means: There are two ways to meet this rule. For adults, creatinine (a kidney blood test) must be under 2.0 mg/dl. For children, estimated creatinine clearance (a kidney filter measure) must be over 40 ml/min. (grade 6.2)
+  - ask: What were the latest kidney test results?
+  - [30] All adults with a creatinine > 1.2 or a history of renal dysfunction must have estimated creatinine clearance > 40 ml/min
+    - means: Adults with creatinine above 1.2, or a past kidney problem, must have creatinine clearance over 40 ml/min. (grade 9.6)
+    - ask: What was this adult's latest creatinine level?
+- [31] If recent mold infection, e.g., aspergillus, must be cleared by infectious disease to proceed
+  - means: A recent mold infection, such as aspergillus, must be cleared by the infectious disease team before the child can go ahead. (grade 9.1)
+  - ask: Has the infectious disease team cleared any recent mold infection?
+- [32] Patients who have undergone prior allogeneic hematopoietic cell transplant are eligible, but the prior transplant must have been performed at least 3 months prior to enrollment, unless in case of graft failure from the prior transplant
+  - means: A child with an earlier donor transplant can still be in the trial. The earlier transplant must be 3 months or more before the child is signed up. Graft failure from that transplant is an exception. (grade 4.0)
+  - ask: When did the child's earlier transplant take place?
+- [33] Written and signed informed consent
+  - means: A written and signed consent form must be given. (grade 3.1)
+  - ask: What does the consent form cover?
+- [34] DONOR: Donors must be haploidentical relatives of the patients. Donor-recipient compatibility will be tested through HLA typing at high resolution for the HLA loci (-A, -B, -C, -DRB1, -DQB1). Donor and recipient should share at least 5/10 HLA loci
+  - means: The donor must be a haploidentical relative, sharing half of the tissue type. The donor and child should share at least 5 of 10 HLA loci (tissue-type genes). (grade 6.8)
+  - ask: How is a possible donor's tissue type tested?
+- [35] DONOR: Age >= 12 years
+  - means: The donor must be 12 years old or older. (grade 2.3)
+  - ask: How does the trial count the donor's age?
+- [36] DONOR: Weight >= 40 Kg
+  - means: The donor must weigh 40 kg or more. (grade 1.5)
+  - ask: What was the donor's latest weight?
+- [37] DONOR: Ability of donors younger than 18 years of age to undergo apheresis without use of a vascular access device. Vein check must be performed and verified by an apheresis nurse prior to arrival.
+  - means: A donor under 18 must be able to give cells by apheresis (blood-cell collection) without a vascular access device (a line in a vein). A nurse must check the veins before arrival. (grade 6.7)
+  - ask: Has the donor's vein check been done?
+- [38] DONOR: Donor must meet selection criteria as defined by the Foundation of the Accreditation of Cell Therapy (FACT) and will be screened per the American Association of Blood Banks (AABB) guidelines
+  - means: The donor must meet selection criteria set by FACT (Foundation of the Accreditation of Cell Therapy). Screening follows AABB (American Association of Blood Banks) guidelines. (grade 9.9)
+  - ask: How does the team screen the donor under FACT and AABB guidelines?
+- [39] DONOR: In case of more available haploidentical donors, selection criteria should include, in this order:
+  - (introduction)
+  - [40] For cytomegalovirus (CMV) seronegative recipients, a CMV seronegative donor
+    - means: If the child is seronegative for CMV (no CMV antibodies in the blood), a CMV-seronegative donor comes first when several donors are available. (grade 11.0)
+    - ask: What is the child's CMV antibody test result?
+  - [41] Red blood cell compatibility
+    - (unclear)
+    - [42] Red blood cell (RBC) cross match compatible
+      - means: The donor's red blood cells must be compatible with the child's. A lab test that mixes the two bloods checks this. (grade 2.6)
+      - ask: What did the lab test that mixes the two bloods show?
+    - [43] Minor ABO incompatibility
+      - means: A donor with a minor ABO blood group difference ranks after a donor who is compatible. (grade 6.9)
+      - ask: What is the donor's ABO blood group?
+    - [44] Major ABO incompatibility
+      - means: A donor with a major ABO blood group difference ranks last of these choices. (grade 4.8)
+      - ask: What is the donor's ABO blood group?
+- **Exclusion Criteria:**
+- [46] Active, uncontrolled, life-threatening viral, bacterial or fungal infection requiring treatment at time of conditioning regiment administration and transplantation
+  - means: The trial can't include children with an active infection that is uncontrolled and life-threatening. The infection is viral, bacterial or fungal and needs treatment at the time of conditioning and transplant. (grade 10.0)
+  - ask: Does the team check for infections before conditioning starts?
+- [47] Presence of a malignancy other than the one for which the transplant is being performed, with an expected survival less than 75% at 5 years
+  - means: The trial can't include children with another cancer, apart from the one the transplant treats, if its expected survival is less than 75% at 5 years. (grade 9.1)
+  - ask: Has your child ever been diagnosed with any other cancer?
+- [48] Pregnant or breastfeeding
+  - means: The trial can't include children who are pregnant or breastfeeding. (grade 5.6)
+  - ask: Does this trial ask for a pregnancy test?
+- [49] Known hypersensitivity to treosulfan, fludarabine or cyclophosphamide
+  - means: The trial can't include children with a known hypersensitivity (an allergy-type reaction) to treosulfan, fludarabine or cyclophosphamide. These are medicines given before transplant. (grade 11.7)
+  - ask: Has your child ever had a reaction to any of these three medicines?
+- [50] Dosing with another investigational agent within 30 days prior to entry in the study
+  - means: The trial can't include children who got another investigational medicine (one still being tested) in the 30 days before they are signed up for the trial. (grade 10.5)
+  - ask: Has your child had any study medicine in the 30 days before signing up?
+- [51] Central nervous system (CNS) leukemic involvement not clearing with intrathecal chemotherapy and/or cranial radiation prior to initiation of conditioning (day -6)
+  - means: The trial can't include children whose leukemia in the brain and spinal fluid (CNS) has not cleared with spinal chemotherapy (intrathecal), brain radiation, or both. This must be done before conditioning starts, on day -6. (grade 9.7)
+  - ask: What did your child's spinal fluid test show before conditioning?
+- [52] DONOR: Since detection of anti-donor-specific-antigen antibodies (anti-DSA) is associated with higher graft rejection rate, patients will be screened for anti-DSA pre-transplant. Patients with DSA mean fluorescent intensity (MFI) < 5000 after desensitization treatment, will be considered eligible to participate in the study. The first 10 subjects enrolled in the trial will be DSA-negative.
+  - means: Donor antibodies (anti-DSA) are checked before transplant. A child can still be in the trial if the level (MFI) is under 5000 after desensitization, a treatment to lower them. The first 10 children signed up must have none. (grade 7.3)
+  - ask: What do the donor antibody tests show before transplant?
+
+## NCT05400603: Allogeneic Expanded Gamma Delta T Cells With GD2 Chemoimmunotherapy in Relapsed /Refractory Neuroblastoma or Refractory/ Relapsed Osteosarcoma
+
+- **Inclusion Criteria:**
+- [2] Patients must be ≥ 12 months of age at the time of enrollment in the study.
+  - means: Children must be at least 12 months old when signed up for the trial. (grade 2.4)
+  - ask: On what day does the trial count your child's age?
+- [3] Diagnosis: Histological confirmation of neuroblastoma or ganglioneuroblastoma at initial diagnosis. (Bone marrow samples with positive catecholamines are acceptable as confirmation of neuroblastoma) OR histological confirmation of osteosarcoma at diagnosis
+  - means: This choice is for children whose neuroblastoma or ganglioneuroblastoma was confirmed by a tissue test at first diagnosis. Bone marrow samples with positive catecholamines (a term the trial uses) can also confirm neuroblastoma. (grade 12.3)
+  - ask: How was your child's first diagnosis confirmed?
+- [4] Response to prior therapy:
+  - (introduction)
+  - [5] High-risk neuroblastoma with refractory, relapsed or progressive disease, defined as:
+    - (introduction)
+    - [6] First or greater relapse of neuroblastoma following completion of aggressive multi- drug frontline therapy.
+      - means: This choice is for children whose neuroblastoma came back for a first or later time. The relapse must come after they finished aggressive treatment with several drugs given first (frontline). (grade 7.6)
+      - ask: How many times has your child's neuroblastoma come back?
+  - [7] First episode of progressive neuroblastoma during aggressive multi-drug frontline therapy.
+    - means: This choice is for children whose neuroblastoma first got worse during aggressive treatment with several drugs given first. (grade 9.3)
+    - ask: During which treatment did your child's neuroblastoma first get worse?
+  - [8] Persistent/refractory neuroblastoma as defined by less than a complete response by the revised International Neuroblastoma Response Criteria (INRC) after at least 4 cycles of aggressive multidrug induction chemotherapy on or according to a high-risk neuroblastoma protocol (such as A3973 or ANBL0532).
+    - means: This choice is for children whose neuroblastoma is less than a complete response on the revised INRC. It must follow at least 4 cycles of aggressive multidrug induction chemotherapy. The full rule lists more. (grade 8.0)
+    - ask: How many cycles of induction chemotherapy has your child had?
+  - [9] Note that this excludes patients initially considered low or intermediate-risk neuroblastoma that progressed to high-risk disease but the patient has not progressed after the diagnosis of high-risk neuroblastoma.
+    - means: The trial can't include children first thought to have low- or intermediate-risk neuroblastoma who got worse and became high-risk. This applies if they have not got worse since the high-risk diagnosis. (grade 9.4)
+    - ask: Was your child first diagnosed as low- or intermediate-risk, and later as high-risk?
+  - [10] Relapsed or refractory osteosarcoma that is not responsive to standard treatment
+    - means: This choice is for children whose osteosarcoma came back or did not respond, and does not respond to standard treatment. (grade 8.8)
+    - ask: Which standard osteosarcoma treatments has your child had?
+- [11] Disease Status
+  - (introduction)
+  - [12] Patients must have measurable or evaluable disease per revised INRC for subjects with neuroblastoma or measurable or evaluable disease by Response Evaluation Criteria in Solid Tumors (RECIST) v1.1 for subjects with Osteosarcoma
+    - means: Children with neuroblastoma need cancer that can be measured or seen and checked, per the revised INRC. Children with osteosarcoma need the same, per RECIST v1.1. (grade 6.5)
+    - ask: How was your child's tumor measured for this rule?
+  - [13] Performance Level:Patients must have a Lansky (≤16 years) or Karnofsky (>16 years) score of ≥50
+    - means: Children aged 16 or younger need a Lansky score of 50 or more. Children older than 16 need a Karnofsky score of 50 or more. Both scores rate how active a child is. (grade 3.7)
+    - ask: What is your child's most recent Lansky or Karnofsky score?
+- [14] Prior Therapy
+  - (introduction)
+  - [15] Patients must have fully recovered from the acute toxic effects of all prior chemotherapy, immunotherapy, or radiotherapy before study registration.
+    - means: Children must have fully recovered from the short-term side effects of all earlier chemotherapy, immunotherapy or radiotherapy. This must be done before they are signed up for the trial. (grade 10.0)
+    - ask: Has your child fully recovered from side effects of earlier treatments?
+    - [16] Prior dinutuximab therapy is allowed regardless of prior response or progression on dinutuximab
+      - means: A child who has had dinutuximab before can still be in the trial. This holds whether or not the cancer responded to it or got worse on it. (grade 6.2)
+      - ask: Has your child had dinutuximab treatment before?
+    - [17] Prior temozolomide therapy is allowed
+      - means: A child who has had temozolomide (a chemotherapy drug) before can still be in the trial. (grade 8.5)
+      - ask: Has your child had temozolomide before?
+    - [18] Prior zoledronate is allowed
+      - means: A child who has had zoledronate (a drug for bones) before can still be in the trial. (grade 5.3)
+      - ask: Has your child had zoledronate before?
+    - [19] Prior dinutuximab/temozolomide/irinotecan chemoimmunotherapy is allowed
+      - means: A child who has had combined dinutuximab, temozolomide and irinotecan (chemotherapy plus immunotherapy) can still be in the trial. (grade 17.3)
+      - ask: Has your child had dinutuximab, temozolomide and irinotecan together?
+    - [20] Prior T cell therapy is excluded
+      - means: The trial can't include children who have had earlier T cell therapy. (grade 5.4)
+      - ask: Has your child ever had T cell therapy?
+- [21] Organ Function Requirements:
+  - (introduction)
+  - [22] Hematologic Functions : Absolute Neutrofil count ≥750/uL and platelet count ≥ 75,000/µl, transfusion independent .
+    - means: Children must have an absolute neutrophil count (white blood cells that protect against germs) of 750/uL or more. Platelets must be 75,000/µl or more, with no need for transfusions. (grade 4.6)
+    - ask: What were your child's most recent blood counts?
+  - [23] Renal Function: Patients must have adequate renal function defined as age-adjusted serum creatinine ≤1.5 ULN for age.
+    - means: Children must have kidney function that is good enough for their age. Their creatinine (a blood test for the kidneys) must be 1.5 times the upper limit of normal for age (ULN) or less. (grade 6.2)
+    - ask: What was your child's most recent creatinine blood test result?
+  - [24] Liver Function: Total bilirubin ≤ 1.5 x ULN for age and serum glutamic-pyruvic transaminase (SGPT) (ALT) ≤ 135 U/L (≤ 3x ULN).
+    - means: Children's total bilirubin (a liver blood test) must be 1.5 times the upper limit of normal for age or less. ALT, also called SGPT (a liver enzyme test), must be 135 U/L or less, which is 3 times the upper limit. Both tests must meet their limit. (grade 5.5)
+    - ask: What were your child's most recent liver blood test results?
+  - [25] Cardiac Function: Normal ejection fraction (≥ 55%) documented by either echocardiogram or radionuclide multigated acquisition scan (MUGA) evaluation OR Normal fractional shortening (≥ 27%) documented by echocardiogram
+    - means: There are two ways to meet this rule. Way one: ejection fraction of 55% or more, on an echocardiogram or a MUGA heart scan (a radionuclide heart scan). Way two: fractional shortening of 27% or more, on an echocardiogram. (grade 6.8)
+    - ask: What were your child's most recent heart test results?
+  - [26] Pulmonary Function: Normal pulmonary function with no evidence of dyspnea at rest, no exercise intolerance.
+    - means: Children must have normal lung function. They must have no sign of shortness of breath at rest and no trouble with exercise. (grade 3.7)
+    - ask: What did your child's most recent lung function test show?
+- **Exclusion Criteria:**
+- [28] Prior T cell therapy
+  - means: The trial can't include children who have had T cell therapy before. (grade 5.9)
+  - ask: Has your child had any earlier T cell therapy?
+- [29] Pregnancy, breast feeding, or unwillingness to use effective contraception during the study will not be entered on this study.
+  - means: The trial can't include children who are pregnant or breastfeeding. Children who won't use effective birth control during the study can't be in the trial. (grade 6.2)
+  - ask: What does this trial ask about birth control?
+- [30] Patients who, in the opinion of the investigator, may not be able to comply with the safety monitoring requirements of the study.
+  - means: The trial can't include children whom the study doctor thinks may not be able to follow the safety checks. (grade 8.4)
+  - ask: How does the study doctor decide whether a child can follow the safety checks?
+- [31] Patients with known active Central Nervous System (CNS) disease (excluding skull disease with intracranial extension). Patients with a history of CNS disease are required to have a brain CT and/ or MRI at study registration.
+  - means: The trial can't include children with active CNS (central nervous system) disease. Skull disease that spreads inside the skull doesn't count. Children with past CNS disease need a brain CT and/or MRI scan when signed up for the trial. (grade 4.4)
+  - ask: What did your child's brain or spine scans show?
+  - KEPT BACK by code: it asks for something, on the exclusion list
+- [32] Patients with prior allogeneic stem cell transplant
+  - means: The trial can't include children who have had an allogeneic stem cell transplant before. This is a transplant from a donor. (grade 5.1)
+  - ask: Has your child had an earlier stem cell transplant from a donor?
+- [33] Patients who are on hemodialysis
+  - means: The trial can't include children who are on hemodialysis, a machine that cleans the blood. (grade 9.9)
+  - ask: Is your child currently getting hemodialysis?
+- [34] Patients with an active or uncontrolled infection. Patients on prolonged antifungal therapy are still eligible if they are culture negative, afebrile, and meet other organ function criteria
+  - means: The trial can't include children with an active or uncontrolled infection. Children on long antifungal treatment can still be in the trial if cultures are negative, there is no fever, and other organ tests are met. (grade 8.4)
+  - ask: What do your child's latest infection cultures show?
+- [35] Known history of human immunodeficiency virus (HIV) infection, hepatitis B, or hepatitis C. Testing is not required in the absence of clinical findings or suspicion.
+  - means: The trial can't include children with known HIV, hepatitis B or hepatitis C. Testing for them isn't required without clinical signs or suspicion. (grade 9.0)
+  - ask: Has your child ever had HIV, hepatitis B or hepatitis C?
+- [36] Patients with disease of any major organ system that would compromise their ability to withstand therapy.
+  - means: The trial can't include children with disease of any major organ system that would weaken their ability to cope with the treatment. (grade 8.4)
+  - ask: What organ tests show whether a child can cope with the treatment?
+- [37] Patients who have had to permanently discontinue Dinutuximab due to toxicity
+  - means: The trial can't include children who had to stop dinutuximab for good because of side effects (toxicity). (grade 10.4)
+  - ask: Did your child have to stop dinutuximab permanently because of side effects?
+- [38] Patients with serious, uncontrolled cardiac arrhythmias
+  - means: The trial can't include children with serious, uncontrolled heart rhythm problems (cardiac arrhythmias). (grade 8.0)
+  - ask: What did your child's recent heart rhythm tests show?
+- [39] Patients with a history of myocarditis
+  - means: The trial can't include children who have had myocarditis (swelling of the heart muscle) in the past. (grade 7.7)
+  - ask: Has your child ever been diagnosed with myocarditis?
+- [40] Patients who have received any live vaccines within 30 days before enrollment
+  - means: The trial can't include children who got a live vaccine in the 30 days before they are signed up for the trial. (grade 5.3)
+  - ask: When did your child last receive a live vaccine?
+
+## NCT07087002: GPC2-CAR T Cell Therapy for Relapsed or Refractory Medulloblastoma in Children and Young Adults
+
+- **Inclusion Criteria:**
+- [2] 1. Diagnosis: Histologically confirmed diagnosis of medulloblastoma or other primary CNS embryonal tumor according to 2021 CNS WHO Classification (5th edition)
+  - means: The child's tumor must be confirmed under a microscope as medulloblastoma or another embryonal tumor of the brain or spinal cord. The rule uses the 2021 WHO classification of brain tumors. The full rule lists more. (grade 7.8)
+  - ask: Which tumor type did the pathology report confirm for the child?
+  - [3] Other acceptable CNS embryonal tumors include:
+    - (introduction)
+    - [4] Embryonal Tumor with Multilayered Rosettes (ETMR)
+      - means: This choice is for children whose tumor is an embryonal tumor with multilayered rosettes (ETMR). (grade 5.8)
+      - ask: Has the child's tumor been confirmed as ETMR?
+  - [5] Pineoblastoma
+    - means: This choice is for children whose tumor is a pineoblastoma. (grade 8.6)
+    - ask: Has the child's tumor been confirmed as a pineoblastoma?
+  - [6] Atypical Teratoid/Rhabdoid Tumor (ATRT) of the CNS
+    - means: This choice is for children whose tumor is an atypical teratoid/rhabdoid tumor (ATRT) of the central nervous system. (grade 8.7)
+    - ask: Has the child's tumor been confirmed as ATRT of the central nervous system?
+  - [7] CNS neuroblastoma, FOXR2-activated
+    - means: This choice is for children whose tumor is a CNS neuroblastoma that is FOXR2-activated. (grade 8.6)
+    - ask: Has the child's tumor been tested and found to be FOXR2-activated?
+  - [8] CNS Embryonal Tumor NOS
+    - means: This choice is for children whose tumor is a CNS embryonal tumor not otherwise specified (NOS). (grade 8.7)
+    - ask: Did the pathology report give the child's tumor as a CNS embryonal tumor NOS?
+- [9] 2. Recurrent/Refractory Disease: History of relapsed and/or recurrent disease defined as tumor progression or recurrence following initial diagnosis and upfront treatment with curative intent, or failure to achieve disease control with standard curative-intent therapy.
+  - means: The cancer must have come back or grown after first treatment meant to get rid of it. Or it must not have come under control with standard treatment meant to get rid of it. (grade 5.7)
+  - ask: Is this trial only for cancer that has come back or not responded to treatment?
+- [10] 3. GPC2 Positive: H-score ≥ 100 by IHC staining performed on the (Prescreening Protocol IRB-78780, PI: Katherine Ryan, DO) at Stanford Clinical Anatomic Pathology Lab for GPC2 from a tumor sample any time since initial diagnosis.
+  - means: A sample of the tumor must show a GPC2 H-score of 100 or more. The test stains tumor tissue and is done at Stanford's pathology lab. The sample can be from any time since the first diagnosis. The full rule lists more. (grade 4.1)
+  - ask: What was the GPC2 H-score on the child's tumor sample?
+- [11] 4. Evaluable Disease: Evaluable disease as per radiographic findings and/or positive cerebrospinal fluid cytology within 28 days of enrollment.
+  - means: The cancer must be able to be seen and checked on scans or in spinal fluid. This must be shown within 28 days of the child being signed up for the trial. Evaluable means it can be checked, even if it cannot be measured. (grade 5.3)
+  - ask: When were the child's most recent scans or spinal fluid tests done?
+- [12] 5. Patients with VP shunts: Patients with pre-existing ventriculo-peritoneal (VP) shunt devices must have a programmable shunt device to enroll on this study. A VP shunt is not a requirement for this study.
+  - means: A child who has a VP shunt (a tube that drains brain fluid into the belly) must have a programmable shunt. A child does not need a shunt to be in the trial. (grade 4.4)
+  - ask: Is the child's shunt a programmable type?
+- [13] 6. Prior therapy: No limit to the number of prior treatment regimens. Toxicities due to prior therapy must be stable or recovered to ≤ Grade 1 (except for clinically non-significant toxicities such as alopecia, nutritional support measures, electrolyte abnormalities, or those not impacting the investigator's ability to assess treatment emergent toxicities). At time of enrollment, subjects are on track to meet the required therapy wash out period(s) prior to apheresis.
+  - means: A child can have had any number of earlier treatments. Side effects from earlier treatment must be stable or recovered to Grade 1 or lower. Some side effects, such as hair loss, are excepted. The full rule lists more. (grade 4.1)
+  - ask: What side effects from earlier treatment does the child still have?
+  - [14] a. At least 6 weeks following craniospinal radiation therapy. i. At least 14 days wash-out needed following small volume radiotherapy (i.e., Stereotactic Radiosurgery (SRS)).
+    - means: At least 6 weeks must pass after craniospinal radiation (radiation to the whole brain and spine). At least 14 days must pass after small-volume radiation such as stereotactic radiosurgery (SRS). (grade 9.8)
+    - ask: When did the child last have radiation to the brain and spine?
+  - [15] b. At least 21 days or 5 half-lives (whichever is shorter) must have elapsed since any prior systemic therapy, except for systemic inhibitory/stimulatory immune checkpoint therapy, which requires 5 half-lives.
+    - means: At least 21 days or 5 half-lives, whichever is shorter, must pass after earlier whole-body drug treatment. Immune checkpoint therapy needs 5 half-lives instead. (grade 7.2)
+    - ask: When did the child last receive a whole-body drug treatment?
+  - [16] c. At least 28 days following bevacizumab treatment. d. At least 30 days following any investigational drug. e. At least 12 weeks following systemic inhibitory or stimulatory immune checkpoint therapy.
+    - means: At least 28 days must pass after bevacizumab treatment. At least 30 days must pass after any investigational drug (a drug still being tested). At least 12 weeks must pass after immune checkpoint therapy. (grade 7.4)
+    - ask: When did the child last receive bevacizumab?
+- [17] 7. Age: ≥ 12 months to ≤ 30 years of age at time of enrollment The first 3 subjects treated with GPC2-CAR T cells must be ≥ 3 years old at time of infusion
+  - means: The child must be at least 12 months old and no more than 30 years old when signed up for the trial. The first 3 children given GPC2-CAR T cells must be at least 3 years old when the cells are infused. (grade 4.3)
+  - ask: On what day does the trial count your child's age?
+- [18] 8. Performance Status: Subjects ≥ 16 years of age must have Karnofsky ≥ 60%. Subjects < 16 years of age must have Lansky scale 60%; or ECOG performance status ≤ 2 (see Section 11.3).
+  - means: Children 16 or older must have a Karnofsky score of 60% or more. For children under 16, there are two ways to meet this rule. One is a Lansky score of 60% or more. The other is an ECOG score of 2 or less. (grade 3.5)
+  - ask: What is the child's most recent Karnofsky, Lansky or ECOG score?
+- [19] 9. Normal Organ and Marrow Function [supportive care is allowed per institutional standards, i.e., filgrastim, transfusion]
+  - means: Supportive care is allowed for these tests, as the institution's standards set. This includes filgrastim (a medicine that raises white blood cell counts) and transfusions of blood or platelets. (grade 7.9)
+  - ask: Which supportive care, such as filgrastim or transfusions, has your child had?
+  - [20] 1. Hemoglobin ≥ 8 g/dL
+    - means: Hemoglobin, the protein in red blood cells that carries oxygen, must be 8 g/dL or more. (grade 6.7)
+    - ask: What was your child's most recent hemoglobin level?
+  - [21] 2. Absolute Neutrophil Count (ANC) ≥ 1,000/μL
+    - means: Neutrophils, a type of white blood cell that protects against germs, must be 1,000/μL or more. (grade 4.5)
+    - ask: What was your child's most recent neutrophil count (ANC)?
+  - [22] 3. Platelet count ≥ 75,000/μL, with no platelet transfusion within 96 hours prior to enrollment
+    - means: Platelets, the cell pieces that help blood clot, must be 75,000/μL or more. No platelet transfusion may be given in the 96 hours before the child is signed up for the trial. (grade 4.7)
+    - ask: When was your child's last platelet transfusion?
+  - [23] 4. Absolute lymphocyte count (ALC) ≥ 150/μL
+    - means: Lymphocytes, a type of white blood cell, must be 150/μL or more. (grade 3.2)
+    - ask: What was your child's most recent lymphocyte count (ALC)?
+  - [24] 5. PT/INR, PTT ≤ 1.5 x ULN for age Adequate renal, hepatic, cardiac, and pulmonary function defined as:
+    - means: PT/INR and PTT, blood clotting tests, must be 1.5 times the upper limit of normal for age or less. The trial also requires adequate kidney, liver, heart and lung function, as the lines below define. (grade 6.5)
+    - ask: What were your child's most recent clotting test results?
+  - [25] 6. Serum creatinine < 1.5 x ULN for age and gender, OR creatinine clearance or GFR (radioisotope or iothalamate) ≥ 70 mL/min/1.73 m2
+    - means: Serum creatinine, a kidney blood test, must be under 1.5 times the upper limit of normal for age and gender. There are two ways to meet this rule. Creatinine clearance or GFR, kidney filtering tests, may instead be 70 mL/min/1.73 m2 or more. (grade 6.1)
+    - ask: Which kidney test result will the trial use to check your child?
+  - [26] 7. Serum ALT or AST ≤ 3x ULN
+    - means: The liver blood tests ALT or AST must be 3 times the upper limit of normal or less. (grade 4.8)
+    - ask: What were your child's most recent ALT and AST liver test results?
+  - [27] 8. Total bilirubin ≤ 1.5 mg/dL, unless subject has Gilbert's Syndrome
+    - means: Total bilirubin, a liver blood test, must be 1.5 mg/dL or less. An exception applies if the child has Gilbert's syndrome, a liver condition. (grade 7.2)
+    - ask: What was your child's most recent total bilirubin level?
+  - [28] 9. Cardiac ejection fraction ≥ 45%
+    - means: The ejection fraction, a heart test of how much blood the heart pumps out with each squeeze, must be 45% or more. (grade 5.3)
+    - ask: What was your child's most recent ejection fraction from a heart test?
+  - [29] 10. No evidence of physiologically significant pericardial effusion as determined by an ECHO
+    - means: The child must have no physiologically significant pericardial effusion (fluid around the heart) on an ECHO (heart ultrasound). (grade 11.5)
+    - ask: What did the most recent ECHO show about fluid around the heart?
+  - [30] 11. No clinically significant ECG findings
+    - means: The child must have no clinically significant findings on an ECG (heart rhythm test). (grade 4.8)
+    - ask: What did your child's most recent ECG show?
+  - [31] 12. No clinically significant pleural effusion
+    - means: The child must have no clinically significant pleural effusion (fluid around the lungs). (grade 9.1)
+    - ask: What did the latest lung imaging show about fluid around the lungs?
+  - [32] 13. Pulse oximetry ≥ 92% on room air, OR forced vital capacity ≥ 50% of predicted value
+    - means: There are two ways to meet this rule. Pulse oximetry, a finger sensor that reads blood oxygen, must be 92% or more on room air. Or, forced vital capacity, a breathing test, must be 50% or more of the predicted value. (grade 6.0)
+    - ask: What were your child's latest oxygen reading and breathing test results?
+- [33] 10. Not Pregnant: Females of childbearing potential must have a negative pregnancy test.
+  - means: Females old enough to become pregnant must have a negative pregnancy test. (grade 6.6)
+  - ask: Does this trial ask for a pregnancy test?
+- [34] 11. Contraception: Subjects of child-bearing or child-fathering potential must be willing to practice birth control from the time of enrollment on this study and for four (4) months after receiving the preparative regimen or for as long as CAR T cells are detectable in peripheral blood.
+  - means: Children who can become pregnant or father a child must be willing to use birth control. This lasts 4 months after the preparative regimen (a term the trial uses), or as long as CAR T cells are in the blood. (grade 6.6)
+  - ask: What does this trial ask about birth control?
+- [35] 12. Must provide informed consent. All subjects ≥ 18 years of age must be able to give informed consent. For subjects <18 years old or adults with limited decision-making capacity, their legal authorized representative (LAR) (i.e., parent or guardian) must give informed consent. Pediatric subjects will be included in age-appropriate discussion and assent will be obtained for those > 7 years of age, when appropriate. If a minor becomes of age during participation of this study, he/she will be asked to reconsent as an adult.
+  - means: Informed consent must be given. Adults must be able to give their own consent. For children under 18, a legal representative (a parent or guardian) must give consent. The full rule lists more. (grade 6.1)
+  - ask: Who does the trial count as the legal representative for consent?
+- **Exclusion Criteria**
+- [37] 1. Any patient with metastatic disease OUTSIDE the CNS.
+  - means: The trial can't include children whose cancer has spread outside the brain and spinal cord (metastatic disease). (grade 7.1)
+  - ask: Has your child's cancer spread outside the brain and spinal cord?
+- [38] 2. Unwilling or unable, in the investigator's judgement, to have a CSF reservoir (Ommaya or Rickham) placed. Does not apply to subjects who have a pre-existing device suitable for ICV delivery of CAR T cells and ICP monitoring.
+  - means: The trial can't include children unwilling or unable, in the investigator's judgement, to have a head reservoir (Ommaya or Rickham) placed. Children with a suitable device already in place can still be in the trial. (grade 9.8)
+  - ask: Does your child already have a suitable device in place for this treatment?
+- [39] 3. Clinical evidence of active/on-going significant increased intracranial pressure (i.e., impending herniation) or uncontrolled seizures.
+  - means: The trial can't include children with current significant raised pressure in the head, such as impending herniation. Children with uncontrolled seizures also can't be in the trial. (grade 8.6)
+  - ask: Are there current signs of raised head pressure or uncontrolled seizures?
+- [40] 4. Prior receipt of a chimeric antigen receptor (CAR)-based therapy.
+  - means: The trial can't include children who have had a CAR-based therapy before. CAR-based means treatment with immune cells engineered to attack cancer cells. (grade 7.1)
+  - ask: Has your child ever had a CAR-based therapy?
+- [41] 5. Currently receiving anticoagulation therapy.
+  - means: The trial can't include children who are now getting anticoagulation therapy, medicine that thins the blood. (grade 10.7)
+  - ask: Is your child currently taking a blood-thinning medicine?
+- [42] 6. Known history of infection with HIV or hepatitis B (HBsAg positive) or hepatitis C virus (anti-HCV positive). EXCEPTION: A history of hepatitis B or hepatitis C is permitted if the viral load is undetectable per quantitative PCR and/or nucleic acid testing.
+  - means: The trial can't include children with HIV, or with hepatitis B (HBsAg positive) or hepatitis C (anti-HCV positive). Past hepatitis B or C is allowed if a blood test finds no detectable virus. (grade 8.9)
+  - ask: What did your child's HIV and hepatitis blood tests show?
+- [43] 7. Pregnancy or breastfeeding in a postpartum female.
+  - means: The trial can't include children who are pregnant, or breastfeeding after recent childbirth. (grade 7.0)
+  - ask: Does this trial ask for a pregnancy test?
+- [44] 8. Known sensitivity or allergy to any agents/reagents used in this study.
+  - means: The trial can't include children with a known sensitivity or allergy to any agent or reagent used in the study. A reagent is a lab substance used in the study. (grade 7.8)
+  - ask: Has your child had a reaction to any study medicine or lab substance?
+- [45] 9. History of prior other malignancy. EXCEPTION: Previously diagnosed and definitively treated more than 5 years prior to enrollment or whose prognosis is deemed good enough to not warrant surveillance.
+  - means: The trial can't include children who had another cancer before. Exception: an earlier cancer definitively treated more than 5 years before signing up for the trial is allowed. So is one whose outlook is good enough that no checks are needed. (grade 7.8)
+  - ask: Has your child had any other cancer before, and when was it treated?
+- [46] 10. Primary immunodeficiency or history of autoimmune disease (e.g., Crohn's, rheumatoid arthritis, systemic lupus) resulting in end organ injury or requiring systemic immunosuppression/systemic disease modifying agents within the last 2 years.
+  - means: The trial can't include children with an inborn immune deficiency. It also can't include children with an autoimmune disease (such as lupus) that damaged an organ or needed whole-body immune-lowering medicine within the last 2 years. (grade 11.1)
+  - ask: Has your child had an autoimmune disease or an inborn immune deficiency?
+- [47] 11. History of myocardial infarction, cardiac angioplasty or stenting, unstable angina, or other clinically significant cardiac disease within 12 months of enrollment.
+  - means: The trial can't include children with a heart attack, heart angioplasty or stent, or unstable angina within 12 months of signing up for the trial. Other clinically significant heart disease in that period also counts. (grade 10.0)
+  - ask: Has your child had any serious heart problem within 12 months of signing up?
+- [48] 12. Significant medical diseases or poorly controlled conditions that, in the judgement of the investigator, put the subject at an unacceptable risk of complications, including but not limited to: uncontrolled diabetes mellitus, chronic obstructive pulmonary disease, pulmonary fibrosis, clinically significant inflammatory disorders, immunodeficiency (e.g., HIV infection), immunocompromised for reasons other than malignancy (e.g., chronic corticosteroid therapy or other immunosuppressive therapy), renal failure including patients requiring dialysis, or clinically significant liver dysfunction.
+  - means: The trial can't include children whose poorly controlled or significant illness, judged by the investigator, carries an unacceptable risk of complications. Examples are uncontrolled diabetes and kidney failure, including needing dialysis. The full rule lists more. (grade 11.2)
+  - ask: Does your child have any poorly controlled or serious illness?
+- [49] 13. In the Investigator's judgment, the subject or parents/caregivers (as required) will not be able to comply with the study procedures outlined in the study protocol including follow-up visits.
+  - means: The trial can't include children when, in the investigator's judgement, the child, or the parents or caregivers as needed, can't follow the study steps, including follow-up visits. (grade 12.4)
+  - ask: What do the study visits and follow-up involve for families?
+
+## NCT07242963: Relapsed and Progressive Sonic Hedgehog Medulloblastoma With U1 Mutation Registry Study
+
+- **Inclusion Criteria:**
+- **For Groups 1 and 2, subjects are eligible to be included in the study only if all of the following criteria are met:**
+- [3] Age Patients must be ≥ 3 and ≤ 50 years of age at the time of initial diagnosis.
+  - means: The trial takes people who were 3 to 50 years old when first diagnosed. Only the age at first diagnosis counts. (grade 4.8)
+  - ask: On what day does the trial count your child's age at first diagnosis?
+- [4] Diagnosis Participants must have a diagnosis of SHH medulloblastoma by histologic or molecular criteria at the time of original diagnosis or relapse.
+  - means: The child must have SHH medulloblastoma, a type of brain tumor. This must be shown at first diagnosis or at relapse, by tumor look under a microscope or by gene tests. (grade 7.3)
+  - ask: Which tests showed that your child's tumor is SHH medulloblastoma?
+- [5] Disease status The disease must be recurrent, refractory, or progressive following therapy, including radiotherapy and chemotherapy.
+  - means: There are three ways to meet this rule. This choice is for children whose cancer has come back after treatment. This choice is for children whose cancer did not respond to treatment. This choice is for children whose cancer grew after treatment. Treatment includes radiation and chemotherapy. (grade 5.0)
+  - ask: Which of these three applies to your child's cancer, according to the team?
+- [6] Available tumor tissue sample for U1 testing Participants must have available tumor tissue samples to be tested for the U1 mutation.
+  - means: The child must have saved tumor tissue that can be tested for the U1 mutation. (grade 6.7)
+  - ask: Is a saved tumor sample available for the U1 mutation test?
+- [7] For Group 3, biological parent(s) of a subject participating in Group 1 or 2 are eligible.
+  - means: A biological parent of a child in Group 1 or 2 can be in Group 3. (grade 5.9)
+  - ask: What does Group 3 ask of the biological parents who take part?
+- **Exclusion Criteria:**
+- [9] Subjects not meeting the inclusion criteria will be excluded.
+  - means: The trial can't include children who do not meet the inclusion criteria. Those are the trial's own requirements for who may be in it. (grade 7.0)
+  - ask: What are the inclusion criteria for this trial?

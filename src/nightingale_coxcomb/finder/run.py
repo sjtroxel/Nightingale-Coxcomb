@@ -40,16 +40,16 @@ from nightingale_coxcomb.run import prices as pricing
 MUST_BE_COMMITTED = (
     "src",
     "demo/roles.json",
-    *(f"{FINDER_DIR}/{name}" for name in ("prompts", "trials", "snapshot", lock.NAME)),
+    *(f"{FINDER_DIR}/{name}" for name in ("prompts", "trials", "snapshot", lock.NAME, runs.KINDS)),
 )
 WAIT_SECONDS = 30.0
 MAX_WAITS = 240  # two hours; a Batch may take up to a day, and `collect` works at any time
 MAX_UNREACHABLE = 5  # in a row
 COMMAND = "uv run --no-sync python -m nightingale_coxcomb.finder"
 DEFAULTS = {
-    WRITE: Setting(runs.MODELS[WRITE], "high", 32000),
-    GAPS: Setting(runs.MODELS[GAPS], "medium", 32000),
-    READ: Setting(runs.MODELS[READ], "low", 16000),
+    WRITE: Setting(runs.MODELS[WRITE], "medium", 32000, cache=True),
+    GAPS: Setting(runs.MODELS[GAPS], "medium", 32000, cache=True),
+    READ: Setting(runs.MODELS[READ], "low", 16000, cache=True),
 }
 
 
@@ -119,7 +119,10 @@ class Runner(BatchRunner):
                 raise RunError(f"the {stage} stage needs --prompt, such as {stage}'s v1")
             default = DEFAULTS[stage]
             return plain.load_prompt(prompts, stage, prompt), Setting(
-                default.model, effort or default.effort, max_tokens or default.max_tokens
+                default.model,
+                effort or default.effort,
+                max_tokens or default.max_tokens,
+                default.cache,
             )
         given = {"prompt": prompt, "effort": effort, "max_tokens": max_tokens}
         has = {**saved, "prompt": saved["prompt"]["version"]}
@@ -194,7 +197,7 @@ class Runner(BatchRunner):
             loaded, setting = self._setting(stage, saved, prompt, effort, max_tokens, locked)
             if found is None:
                 known = self._load([]).known
-                usual = known.development if locked is None else known.beside_stories
+                usual = known.development if locked is None else known.to_rehearse
                 named = runs.check_trials(kind or "", trials or usual, known)
                 inputs = self._load(named)
                 files["run.json"] = to_json_bytes(
@@ -281,7 +284,7 @@ class Runner(BatchRunner):
         """The twenty mistakes, checked against the words they stand in for, before anything is sent."""
         if len(found.written) != len(found.inputs.trials):
             raise RunError("a rehearsal is read only when all of its trials are written")
-        path = self.finder_dir / rehearsal.PLANTED
+        path = rehearsal.folder(self.finder_dir, run_id) / rehearsal.PLANTED
         if not path.is_file():
             raise RunError(f"the mistakes are not planted yet: there is no {path}")
         found.plants = rehearsal.load_planted(path, run_id)
@@ -407,6 +410,11 @@ class Runner(BatchRunner):
             run_id, WRITE, kind=kind, trials=trials, prompt=writer, effort=effort, wait=True
         )
         self.submit(run_id, READ, prompt=reader, wait=True)
+
+    def readers(self, run_id: str) -> None:
+        """Both readers of a run whose settings are locked: one key, and a typed yes before each Batch."""
+        self.submit(run_id, GAPS, wait=True)
+        self.submit(run_id, READ, wait=True)
 
     def collect(self, run_id: str) -> None:
         spend.refuse_key_in_environment(self.environ)

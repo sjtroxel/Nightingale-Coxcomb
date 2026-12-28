@@ -48,7 +48,12 @@ def load(finder_dir: Path, checks: Path = CHECKS) -> Lock:
                 raise PlainError(f"{path}: {prompt.version} has changed since it was locked")
             stages[stage] = (
                 prompt,
-                Setting(named["model"], named["effort"], named["max_tokens"]),
+                Setting(
+                    named["model"],
+                    named["effort"],
+                    named["max_tokens"],
+                    named.get("cache", False) is True,
+                ),
             )
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise PlainError(f"{path}: cannot be read ({type(error).__name__})") from error

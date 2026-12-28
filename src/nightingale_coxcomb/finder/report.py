@@ -73,6 +73,8 @@ def _line(found: runs.Evaluation, nct_id: str, line: plain.Line, blind: bool) ->
     rows += [f"{under}FAILED: {failure}" for failure in words.failures]
     if not blind:
         rows += [f"{under}GONE, by code: {what}" for what in found.missing(nct_id, line.position)]
+        if found.against(nct_id, line.position):
+            rows.append(f"{under}KEPT BACK by code: it asks for something, on the exclusion list")
         gap = found.gaps.get(nct_id, {}).get(line.position)
         if gap is not None and (gap.gone or gap.withholds):
             size = "SERIOUS" if gap.withholds else "minor"
@@ -91,14 +93,14 @@ def _line(found: runs.Evaluation, nct_id: str, line: plain.Line, blind: bool) ->
     return rows
 
 
-def first_lines(snapshot: Snapshot, trials_dir: Path) -> int:
-    """How many lines the first two groups of §9.5 have to explain."""
+def first_lines(snapshot: Snapshot, trials_dir: Path, done: frozenset[str] = frozenset()) -> int:
+    """How many lines the first two groups of §9.5 have to explain, less the trials that are ``done``."""
     placed: dict[str, plain.Trial] = {}
     for path in sorted(trials_dir.glob("NCT*.json")):
         if b'"lines": null' not in path.read_bytes():
             placed[path.stem] = plain.load_trial(trials_dir, snapshot.studies[path.stem], path.stem)
     first, second, *_ = order.groups(snapshot.studies, placed)
-    return sum(len(placed[nct_id].asked()) for nct_id in (*first, *second))
+    return sum(len(placed[nct_id].asked()) for nct_id in (*first, *second) if nct_id not in done)
 
 
 def measure(
@@ -124,7 +126,9 @@ def measure(
     ) | frozenset(
         (nct_id, position)
         for nct_id, position in rehearsal.with_words(found.written)
-        if found.missing(nct_id, position) or found.gap_withholds(nct_id, position)
+        if found.missing(nct_id, position)
+        or found.against(nct_id, position)
+        or found.gap_withholds(nct_id, position)
     )
     odd: dict[rehearsal.Key, bool] = {}
     miscalled = lines = failed = 0
@@ -133,9 +137,15 @@ def measure(
             words = found.written[nct_id][line.position]
             known = found.inputs.known.kind(nct_id, line)
             lines += 1
+            odd_one = known in ("against_list", "unclear")
             # A number or a group gone from the words is lost to a check in code too, unless it was planted.
-            failed += bool(words.failures or plain.missing(line, words))
-            if known in ("against_list", "unclear"):
+            # So is a true rule that code takes for a line its list turns round.
+            failed += bool(
+                words.failures
+                or plain.missing(line, words)
+                or (plain.against(line, words) and not odd_one)
+            )
+            if odd_one:
                 odd[nct_id, line.position] = not found.shown(nct_id, line.position)
             elif known == plain.RULE and words.kind not in (None, plain.RULE):
                 miscalled += 1
@@ -170,9 +180,13 @@ def measure(
 def planting(found: runs.Evaluation, seed: int, count: int) -> str:
     """The lines in the order the seed gives, for the planted mistakes: each with its rule and its words."""
     out = []
-    for nct_id, position in rehearsal.draw(rehearsal.with_words(found.written), seed, "plant")[
-        :count
-    ]:
+    # A line that code keeps back anyway could carry a mistake that no reader has to find.
+    open_lines = [
+        key
+        for key in rehearsal.with_words(found.written)
+        if not found.missing(*key) and not found.against(*key)
+    ]
+    for nct_id, position in rehearsal.draw(open_lines, seed, "plant")[:count]:
         trial = found.inputs.trials[nct_id]
         line = next(one for one in trial.lines if one.position == position)
         words = found.written[nct_id][position]

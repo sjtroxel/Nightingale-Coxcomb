@@ -1,0 +1,852 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-28",
+  "read_on": "2026-12-28",
+  "read_by": "Claude (Opus 5.6), every line, before any model was sent any of them",
+  "why": "The second rehearsal's 32 trials (Phase 6.5 IMPLEMENTATION doc §13.6). A role means what demo/roles.json says it means; a line not listed is a rule, or an introduction if it is a lead-in.",
+  "draw": {
+    "seed": 20261230,
+    "purpose": "rehearsal-2",
+    "from": "the first two groups of §9.5, less Phase 5's 40 trials",
+    "places": [
+      33,
+      64
+    ],
+    "passed_over": {
+      "why": "The first 32 in the order were read by Opus, and a check in code (plain.against) was then written. Testing it on them would not be fair, so the next 32 were taken. No model has seen the 32 passed over either.",
+      "trials": [
+        "NCT01050296",
+        "NCT02402244",
+        "NCT04732065",
+        "NCT05304585",
+        "NCT05468359",
+        "NCT05504291",
+        "NCT05555550",
+        "NCT05642455",
+        "NCT05794880",
+        "NCT05849662",
+        "NCT05865301",
+        "NCT05947045",
+        "NCT05956821",
+        "NCT06023641",
+        "NCT06198296",
+        "NCT06342453",
+        "NCT06397027",
+        "NCT06466395",
+        "NCT06579469",
+        "NCT06674811",
+        "NCT06803875",
+        "NCT06915727",
+        "NCT07017816",
+        "NCT07027748",
+        "NCT07061626",
+        "NCT07110246",
+        "NCT07129317",
+        "NCT07222345",
+        "NCT07444619",
+        "NCT07502885",
+        "NCT07549321",
+        "NCT07830134"
+      ]
+    }
+  },
+  "trials": {
+    "NCT02356653": {
+      "lines": [
+        {
+          "position": 9,
+          "role": "note",
+          "reason": "waives the lines above it in an emergency"
+        },
+        {
+          "position": 10,
+          "role": "requirement",
+          "reason": "states an identified living donor"
+        },
+        {
+          "position": 11,
+          "role": "note",
+          "reason": "says how donors are chosen; asks nothing of the child"
+        },
+        {
+          "position": 14,
+          "role": "note",
+          "reason": "says how donors are screened"
+        },
+        {
+          "position": 16,
+          "role": "note",
+          "reason": "says where donors come from"
+        }
+      ]
+    },
+    "NCT03810196": {
+      "lines": [
+        {
+          "position": 8,
+          "role": "note",
+          "reason": "repeats that the hospital's own criteria must be met"
+        },
+        {
+          "position": 14,
+          "role": "against_list",
+          "reason": "asks that the donor meet a standard, on the exclusion list"
+        },
+        {
+          "position": 15,
+          "role": "unclear",
+          "reason": "only a topic"
+        },
+        {
+          "position": 16,
+          "role": "against_list",
+          "reason": "asks for a willing donor, on the exclusion list"
+        }
+      ]
+    },
+    "NCT03810651": {
+      "lines": []
+    },
+    "NCT03959085": {
+      "lines": [
+        {
+          "position": 3,
+          "role": "note",
+          "reason": "says what is not required"
+        },
+        {
+          "position": 8,
+          "role": "requirement",
+          "reason": "states an age range and a white cell count"
+        },
+        {
+          "position": 14,
+          "role": "requirement",
+          "reason": "states newly diagnosed leukemia and a blast count"
+        },
+        {
+          "position": 19,
+          "role": "note",
+          "reason": "says how the diagnosis is made"
+        },
+        {
+          "position": 23,
+          "role": "note",
+          "reason": "an exception to the line above it"
+        }
+      ]
+    },
+    "NCT04546399": {
+      "lines": [
+        {
+          "position": 3,
+          "role": "requirement",
+          "reason": "states a first relapse"
+        },
+        {
+          "position": 10,
+          "role": "requirement",
+          "reason": "states a performance status"
+        },
+        {
+          "position": 11,
+          "role": "note",
+          "reason": "says which scale may be used"
+        },
+        {
+          "position": 12,
+          "role": "requirement",
+          "reason": "states recovery from earlier treatment"
+        },
+        {
+          "position": 16,
+          "role": "requirement",
+          "reason": "states what treatment is allowed first"
+        },
+        {
+          "position": 17,
+          "role": "note",
+          "reason": "says what the trial will give"
+        },
+        {
+          "position": 18,
+          "role": "note",
+          "reason": "says what the trial will do"
+        },
+        {
+          "position": 19,
+          "role": "note",
+          "reason": "says there is no wait"
+        },
+        {
+          "position": 20,
+          "role": "requirement",
+          "reason": "states a kidney function limit"
+        },
+        {
+          "position": 27,
+          "role": "requirement",
+          "reason": "is itself a row of the creatinine table"
+        },
+        {
+          "position": 28,
+          "role": "note",
+          "reason": "says where the table comes from"
+        },
+        {
+          "position": 40,
+          "role": "requirement",
+          "reason": "states an active infection"
+        },
+        {
+          "position": 48,
+          "role": "requirement",
+          "reason": "states a serious brain or nerve illness"
+        },
+        {
+          "position": 49,
+          "role": "note",
+          "reason": "says who the line above leaves in"
+        },
+        {
+          "position": 51,
+          "role": "requirement",
+          "reason": "states disease in other places, for Down syndrome"
+        },
+        {
+          "position": 52,
+          "role": "note",
+          "reason": "says who the line above leaves in"
+        }
+      ]
+    },
+    "NCT04928677": {
+      "lines": [
+        {
+          "position": 7,
+          "role": "note",
+          "reason": "defines refractory"
+        },
+        {
+          "position": 8,
+          "role": "note",
+          "reason": "defines recurrent"
+        },
+        {
+          "position": 15,
+          "role": "requirement",
+          "reason": "states recovery from earlier treatment"
+        }
+      ]
+    },
+    "NCT04968834": {
+      "lines": []
+    },
+    "NCT05425992": {
+      "lines": []
+    },
+    "NCT05477589": {
+      "lines": [
+        {
+          "position": 7,
+          "role": "requirement",
+          "reason": "states remission"
+        }
+      ]
+    },
+    "NCT05528939": {
+      "lines": []
+    },
+    "NCT05848687": {
+      "lines": []
+    },
+    "NCT05963971": {
+      "lines": []
+    },
+    "NCT06047977": {
+      "lines": [
+        {
+          "position": 4,
+          "role": "requirement",
+          "reason": "states a high-risk solid tumor in first treatment"
+        },
+        {
+          "position": 15,
+          "role": "requirement",
+          "reason": "lets other tumors in after a review"
+        },
+        {
+          "position": 16,
+          "role": "note",
+          "reason": "says what happens before a diagnosis"
+        },
+        {
+          "position": 19,
+          "role": "note",
+          "reason": "says when the surgery may be"
+        },
+        {
+          "position": 53,
+          "role": "against_list",
+          "reason": "asks for birth control, on the exclusion list"
+        }
+      ]
+    },
+    "NCT06177067": {
+      "lines": []
+    },
+    "NCT06191978": {
+      "lines": [
+        {
+          "position": 11,
+          "role": "requirement",
+          "reason": "states a negative pregnancy test and birth control"
+        },
+        {
+          "position": 12,
+          "role": "note",
+          "reason": "birth control methods that the line above accepts"
+        },
+        {
+          "position": 20,
+          "role": "requirement",
+          "reason": "states hepatitis or HIV"
+        },
+        {
+          "position": 21,
+          "role": "note",
+          "reason": "an exception to the line above it"
+        },
+        {
+          "position": 22,
+          "role": "note",
+          "reason": "an exception to the line above it"
+        },
+        {
+          "position": 25,
+          "role": "requirement",
+          "reason": "states recent treatment"
+        },
+        {
+          "position": 26,
+          "role": "note",
+          "reason": "an exception to the line above it"
+        },
+        {
+          "position": 32,
+          "role": "note",
+          "reason": "says that some medicines will be reviewed"
+        }
+      ]
+    },
+    "NCT06390319": {
+      "lines": [
+        {
+          "position": 9,
+          "role": "requirement",
+          "reason": "states a kidney function limit"
+        }
+      ]
+    },
+    "NCT06401330": {
+      "lines": [
+        {
+          "position": 5,
+          "role": "requirement",
+          "reason": "states a group assigned by day 14"
+        },
+        {
+          "position": 8,
+          "role": "requirement",
+          "reason": "states a tumor sample sent for tests"
+        },
+        {
+          "position": 9,
+          "role": "note",
+          "reason": "says when results may come"
+        },
+        {
+          "position": 10,
+          "role": "requirement",
+          "reason": "states a lymph node sampled"
+        },
+        {
+          "position": 11,
+          "role": "note",
+          "reason": "says what a later surgery will need"
+        },
+        {
+          "position": 15,
+          "role": "requirement",
+          "reason": "states a heart function limit"
+        },
+        {
+          "position": 16,
+          "role": "note",
+          "reason": "says whom the line above is for"
+        },
+        {
+          "position": 24,
+          "role": "requirement",
+          "reason": "states stage I with a syndrome"
+        },
+        {
+          "position": 26,
+          "role": "note",
+          "reason": "defines a word"
+        },
+        {
+          "position": 31,
+          "role": "note",
+          "reason": "defines the syndromes"
+        },
+        {
+          "position": 33,
+          "role": "note",
+          "reason": "defines a condition"
+        },
+        {
+          "position": 34,
+          "role": "note",
+          "reason": "defines a condition"
+        },
+        {
+          "position": 36,
+          "role": "requirement",
+          "reason": "states lung nodules already removed"
+        },
+        {
+          "position": 37,
+          "role": "note",
+          "reason": "says what happens during the trial"
+        }
+      ]
+    },
+    "NCT06448013": {
+      "lines": [
+        {
+          "position": 3,
+          "role": "unclear",
+          "reason": "names two scales and gives no score"
+        },
+        {
+          "position": 4,
+          "role": "requirement",
+          "reason": "states relapsed or refractory leukemia"
+        },
+        {
+          "position": 28,
+          "role": "note",
+          "reason": "says what is allowed"
+        }
+      ]
+    },
+    "NCT06458036": {
+      "lines": [
+        {
+          "position": 4,
+          "role": "requirement",
+          "reason": "states disease seen on a chest scan"
+        },
+        {
+          "position": 14,
+          "role": "note",
+          "reason": "only a topic; the limits are in the lines after it"
+        },
+        {
+          "position": 22,
+          "role": "against_list",
+          "reason": "asks for no earlier treatment, on the exclusion list"
+        }
+      ]
+    },
+    "NCT06559189": {
+      "lines": [
+        {
+          "position": 2,
+          "role": "requirement",
+          "reason": "states B precursor ALL"
+        },
+        {
+          "position": 17,
+          "role": "requirement",
+          "reason": "states an earlier transplant"
+        }
+      ]
+    },
+    "NCT06647953": {
+      "lines": [
+        {
+          "position": 3,
+          "role": "requirement",
+          "reason": "states newly diagnosed PPB"
+        },
+        {
+          "position": 14,
+          "role": "note",
+          "reason": "says how kidney function may be measured"
+        },
+        {
+          "position": 16,
+          "role": "requirement",
+          "reason": "states a liver test limit"
+        },
+        {
+          "position": 17,
+          "role": "note",
+          "reason": "a note on the liver test limit"
+        },
+        {
+          "position": 26,
+          "role": "against_list",
+          "reason": "asks for signed consent, on the exclusion list"
+        },
+        {
+          "position": 27,
+          "role": "against_list",
+          "reason": "asks that study requirements be met, on the exclusion list"
+        }
+      ]
+    },
+    "NCT06831552": {
+      "lines": []
+    },
+    "NCT06981156": {
+      "lines": [
+        {
+          "position": 7,
+          "role": "none",
+          "reason": "the exclusion list says none"
+        }
+      ]
+    },
+    "NCT07085338": {
+      "lines": [
+        {
+          "position": 14,
+          "role": "note",
+          "reason": "only opens the lines after it"
+        },
+        {
+          "position": 16,
+          "role": "note",
+          "reason": "only opens the lines after it"
+        },
+        {
+          "position": 20,
+          "role": "requirement",
+          "reason": "states a PET-avid site"
+        },
+        {
+          "position": 21,
+          "role": "requirement",
+          "reason": "states a biopsy"
+        },
+        {
+          "position": 23,
+          "role": "note",
+          "reason": "only a topic"
+        },
+        {
+          "position": 29,
+          "role": "requirement",
+          "reason": "states when a biopsy is needed"
+        },
+        {
+          "position": 34,
+          "role": "note",
+          "reason": "says how a wheelchair user is scored"
+        },
+        {
+          "position": 36,
+          "role": "requirement",
+          "reason": "states recovery from earlier treatment"
+        },
+        {
+          "position": 50,
+          "role": "requirement",
+          "reason": "states no strong CYP3A4 medicines"
+        },
+        {
+          "position": 51,
+          "role": "note",
+          "reason": "advice for during the trial"
+        },
+        {
+          "position": 52,
+          "role": "note",
+          "reason": "only a topic"
+        },
+        {
+          "position": 54,
+          "role": "note",
+          "reason": "only opens the lines after it"
+        },
+        {
+          "position": 58,
+          "role": "requirement",
+          "reason": "states a kidney function limit"
+        },
+        {
+          "position": 59,
+          "role": "note",
+          "reason": "the title of the creatinine table"
+        },
+        {
+          "position": 67,
+          "role": "note",
+          "reason": "only a topic"
+        },
+        {
+          "position": 72,
+          "role": "requirement",
+          "reason": "states a limit on nerve side effects"
+        },
+        {
+          "position": 74,
+          "role": "note",
+          "reason": "only a topic"
+        }
+      ]
+    },
+    "NCT07346157": {
+      "lines": [
+        {
+          "position": 13,
+          "role": "requirement",
+          "reason": "states a liver test limit"
+        },
+        {
+          "position": 15,
+          "role": "requirement",
+          "reason": "states a liver test limit"
+        },
+        {
+          "position": 16,
+          "role": "requirement",
+          "reason": "states controlled seizures"
+        },
+        {
+          "position": 21,
+          "role": "note",
+          "reason": "a finding that does not count"
+        },
+        {
+          "position": 22,
+          "role": "note",
+          "reason": "a finding that does not count"
+        },
+        {
+          "position": 23,
+          "role": "note",
+          "reason": "a finding that does not count"
+        },
+        {
+          "position": 24,
+          "role": "note",
+          "reason": "a finding that does not count"
+        },
+        {
+          "position": 25,
+          "role": "note",
+          "reason": "a finding that does not count"
+        },
+        {
+          "position": 31,
+          "role": "requirement",
+          "reason": "states recovery from surgery"
+        },
+        {
+          "position": 42,
+          "role": "against_list",
+          "reason": "asks for a 7-day wait, on the exclusion list"
+        }
+      ]
+    },
+    "NCT07358260": {
+      "lines": [
+        {
+          "position": 2,
+          "role": "note",
+          "reason": "only a topic"
+        },
+        {
+          "position": 3,
+          "role": "note",
+          "reason": "says what the first check is for"
+        },
+        {
+          "position": 11,
+          "role": "note",
+          "reason": "only opens the lines after it"
+        },
+        {
+          "position": 12,
+          "role": "note",
+          "reason": "says when tests are done"
+        },
+        {
+          "position": 13,
+          "role": "note",
+          "reason": "says how long the checks may take"
+        },
+        {
+          "position": 21,
+          "role": "note",
+          "reason": "says whom the lines after it are not for"
+        },
+        {
+          "position": 35,
+          "role": "requirement",
+          "reason": "says which steroids are allowed"
+        },
+        {
+          "position": 39,
+          "role": "requirement",
+          "reason": "states a platelet limit"
+        },
+        {
+          "position": 48,
+          "role": "requirement",
+          "reason": "is itself a row of the creatinine table"
+        },
+        {
+          "position": 49,
+          "role": "note",
+          "reason": "only a topic; the limits are in the lines after it"
+        },
+        {
+          "position": 51,
+          "role": "requirement",
+          "reason": "states a bilirubin limit"
+        },
+        {
+          "position": 52,
+          "role": "note",
+          "reason": "only a topic; the limits are in the lines after it"
+        },
+        {
+          "position": 53,
+          "role": "requirement",
+          "reason": "states a heart function limit"
+        },
+        {
+          "position": 54,
+          "role": "note",
+          "reason": "only a topic; the limits are in the lines after it"
+        },
+        {
+          "position": 57,
+          "role": "requirement",
+          "reason": "states an oxygen limit"
+        }
+      ]
+    },
+    "NCT07566377": {
+      "lines": [
+        {
+          "position": 2,
+          "role": "note",
+          "reason": "only opens the lines after it"
+        },
+        {
+          "position": 3,
+          "role": "note",
+          "reason": "only a topic"
+        },
+        {
+          "position": 6,
+          "role": "requirement",
+          "reason": "states first remission at high risk"
+        },
+        {
+          "position": 16,
+          "role": "requirement",
+          "reason": "states first remission at high risk"
+        },
+        {
+          "position": 22,
+          "role": "requirement",
+          "reason": "states second remission"
+        },
+        {
+          "position": 34,
+          "role": "requirement",
+          "reason": "states lymphoma at high risk"
+        },
+        {
+          "position": 39,
+          "role": "requirement",
+          "reason": "states remission after an earlier transplant"
+        },
+        {
+          "position": 43,
+          "role": "requirement",
+          "reason": "states relapsed or refractory disease"
+        },
+        {
+          "position": 46,
+          "role": "requirement",
+          "reason": "states a lung function limit"
+        },
+        {
+          "position": 52,
+          "role": "note",
+          "reason": "a table of normal values"
+        },
+        {
+          "position": 53,
+          "role": "note",
+          "reason": "explains the table"
+        },
+        {
+          "position": 67,
+          "role": "note",
+          "reason": "says what will be discussed"
+        },
+        {
+          "position": 69,
+          "role": "against_list",
+          "reason": "asks for no detectable virus, on the exclusion list"
+        },
+        {
+          "position": 70,
+          "role": "against_list",
+          "reason": "asks for treated hepatitis C, on the exclusion list"
+        }
+      ]
+    },
+    "NCT07664176": {
+      "lines": []
+    },
+    "NCT07700758": {
+      "lines": []
+    },
+    "NCT07790913": {
+      "lines": [
+        {
+          "position": 12,
+          "role": "requirement",
+          "reason": "states poorly controlled blood pressure"
+        },
+        {
+          "position": 20,
+          "role": "requirement",
+          "reason": "states serious heart disease"
+        }
+      ]
+    },
+    "NCT07796061": {
+      "lines": [
+        {
+          "position": 65,
+          "role": "requirement",
+          "reason": "states heart disease"
+        }
+      ]
+    },
+    "NCT07923370": {
+      "lines": []
+    }
+  }
+}

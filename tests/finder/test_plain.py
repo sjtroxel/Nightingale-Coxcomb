@@ -81,9 +81,9 @@ def words(means: str) -> plain.Written:
     return plain.Written(1, (), "rule", means, "Is that so?")
 
 
-def written(*items: dict[str, Any]) -> plain.WriteResult:
+def written(*items: dict[str, Any], version: str = "plain-v3") -> plain.WriteResult:
     return plain.check_written(
-        TRIAL, INCLUSION, reply({"lines": list(items)}, HAIKU.model), HAIKU.model
+        TRIAL, INCLUSION, reply({"lines": list(items)}, HAIKU.model), HAIKU.model, version
     )
 
 
@@ -146,8 +146,16 @@ def test_the_reader_sees_the_words_that_passed_and_the_whole_trial_and_no_sign_o
     assert not re.search(r"haiku|sonnet|claude|anthropic|\bmodel\b|\bai\b", said)
 
 
+def test_caching_marks_the_instructions_and_changes_no_word_of_them() -> None:
+    plainly = plain.write_calls(TRIAL, WRITER, HAIKU)[0].body
+    cached = plain.write_calls(TRIAL, WRITER, dataclasses.replace(HAIKU, cache=True))[0].body
+    (block,) = cached["system"]
+    assert block["text"] == plainly["system"] and block["cache_control"] == {"type": "ephemeral"}
+    assert {**cached, "system": ""} == {**plainly, "system": ""}
+
+
 def test_a_trial_with_no_words_is_not_sent_to_the_reader() -> None:
-    failed = plain.check_written(TRIAL, INCLUSION, None, HAIKU.model).lines
+    failed = plain.check_written(TRIAL, INCLUSION, None, HAIKU.model, "plain-v4").lines
     assert plain.read_call(TRIAL, failed, READER, SONNET) is None
 
 
@@ -174,7 +182,7 @@ def test_a_good_reply_passes_and_its_reading_level_is_measured() -> None:
     ],
 )
 def test_a_reply_that_is_not_whole_fails_every_line(bad: Any, why: str) -> None:
-    found = plain.check_written(TRIAL, INCLUSION, bad, HAIKU.model)
+    found = plain.check_written(TRIAL, INCLUSION, bad, HAIKU.model, "plain-v4")
     assert found.failure is not None and why in found.failure
     assert set(found.lines) == {4, 5, 6, 7}
     assert not any(w.shown_to_reader for w in found.lines.values())
@@ -203,6 +211,26 @@ def test_a_line_left_out_or_given_twice_fails_and_one_never_asked_about_is_count
 )
 def test_the_first_words_must_be_that_lines_own(text: str, starts: str, same: bool) -> None:
     assert plain.starts_with(text, starts) is same
+
+
+def test_one_opening_label_may_be_left_out_from_plain_v4_on() -> None:
+    text = "STEP 1: Patients must have a pretend score"
+    assert not plain.starts_with(text, "Patients must have a pretend")
+    assert plain.starts_with(text, "Patients must have a pretend", label=True)
+    assert plain.starts_with(text, "STEP 1: Patients must have", label=True)
+    assert not plain.starts_with(text, "must have a pretend score", label=True)
+
+
+def test_three_point_oh_is_three_from_plain_v4_on() -> None:
+    trial = dataclasses.replace(
+        TRIAL, lines=(*TRIAL.lines[:6], line(7, "rule", INC, "ALT at most 3.0 times normal"))
+    )
+    item = entry(7, "ALT at most 3.0 times", means="ALT must be at most 3 times normal.")
+    call = dataclasses.replace(INCLUSION, positions=(7,))
+    sent = reply({"lines": [item]}, HAIKU.model)
+    for version, passes in (("plain-v3", False), ("plain-v4", True)):
+        found = plain.check_written(trial, call, sent, HAIKU.model, version)
+        assert found.lines[7].shown_to_reader is passes
 
 
 def test_words_that_are_another_lines_fail() -> None:
@@ -301,6 +329,32 @@ def test_code_lets_a_number_go_that_was_said_another_way(rule: str, means: str) 
 def test_more_to_read_never_excuses_a_group() -> None:
     rule = line(1, "rule", INC, "Stratum II: Alive and 20 or younger")
     assert plain.missing(rule, words("Alive. The full rule lists more.")) == ("the group II",)
+
+
+@pytest.mark.parametrize(
+    ("section", "text", "kept"),
+    [
+        (EXC, "All parents must sign the pretend form", True),
+        (EXC, "Pretend heart trouble should all be < grade 2", True),
+        (EXC, "Patients must not donate pretend cells during the study", True),
+        (EXC, "A pretend test is required; the trial pays for it", True),
+        (INC, "All parents must sign the pretend form", False),
+        (EXC, "Patients must not have a pretend infection", False),
+        (EXC, "Patients who must take pretend pills are not eligible", False),
+        (EXC, "Pregnant; others must have a pretend test", False),
+        (EXC, "Pretend steroids (the last dose must be a day before)", False),
+        (EXC, "Pretend surgery within 28 days. Wounds must be healed", False),
+        (EXC, "Anticipated need to give pretend cells", False),
+        (EXC, "A pretend infection", False),
+    ],
+)
+def test_an_exclusion_line_that_asks_for_something_is_kept_back(
+    section: str, text: str, kept: bool
+) -> None:
+    rule = line(1, "rule", section, text)
+    assert plain.against(rule, words("The child has it.")) is kept
+    note = dataclasses.replace(words(""), kind="against_list")
+    assert not plain.against(rule, note)
 
 
 def test_a_line_without_shown_words_misses_nothing() -> None:

@@ -197,7 +197,7 @@ def rig(tmp_path: Path) -> Rig:
 def test_a_dry_run_asks_no_key_and_writes_nothing(rig: Rig) -> None:
     rig.write(dry_run=True)
     said = "\n".join(rig.said)
-    assert "4 request(s) of 4, 6 lines, to claude-haiku-5-5, effort high" in said
+    assert "4 request(s) of 4, 6 lines, to claude-haiku-5-5, effort medium" in said
     assert f"w-{ONE}-inc-1" in said and '"json_schema"' in said
     assert rig.keys == 0 and rig.files() == [] and rig.client.batches.created == []
 
@@ -603,8 +603,8 @@ def test_a_real_run_opens_no_story_no_test_patient_and_nothing_of_scratch(tmp_pa
     assert done.returncode == 0, done.stderr
     assert "21 request(s) of 21, 275 lines" in done.stdout
     allowed = re.compile(
-        r"demo/finder/(?:snapshot|trials|prompts)/.*|demo/roles\.json|benchmark/prices\.toml"
-        r"|docs/spend-ledger\.csv|src/.*\.pyc?|\.venv/.*|\.git/.*"
+        r"demo/finder/(?:snapshot|trials|prompts)/.*|demo/finder/kinds-2\.json|demo/roles\.json"
+        r"|benchmark/prices\.toml|docs/spend-ledger\.csv|src/.*\.pyc?|\.venv/.*|\.git/.*"
     )
     opened = out.read_text().splitlines()
     assert [path for path in opened if not allowed.fullmatch(path)] == []

@@ -30,6 +30,7 @@ from nightingale_coxcomb.finder import plain
 
 PLANTED = "planted.json"
 VERDICTS = "verdicts.json"
+RESULT = "result.json"
 BACKWARDS = "backwards"
 TO_PLANT: Mapping[str, int] = {BACKWARDS: 8} | dict.fromkeys(
     ("wider", "narrower", "wait", "number", "exception", "person"), 2
@@ -47,6 +48,11 @@ class Plant:
     means: str
     ask: str
     was: tuple[str, str]  # the writer's own words
+
+
+def folder(finder_dir: Path, run_id: str) -> Path:
+    """What a rehearsal's reader writes down and what it came to; the run's own files are in ``runs/``."""
+    return finder_dir / "rehearsals" / run_id
 
 
 def draw(keys: Iterable[Key], seed: int, purpose: str) -> list[Key]:

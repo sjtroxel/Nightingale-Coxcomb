@@ -11,11 +11,12 @@
 | ``gaps`` | Send the lines that passed to the reader of what is missing. **Paid, after his typed yes** |
 | ``read`` | Send the trials that are written to the reader. **Paid, after his typed yes** |
 | ``round`` | ``write``, wait, ``read``, wait: one key, and a typed yes before each. **Paid** |
+| ``readers`` | A rehearsal's ``gaps`` and then ``read``: one key, and a typed yes before each. **Paid** |
 | ``collect`` | Save an ended Batch's replies and charge them to the ledger |
 | ``report`` | What a run's replies came to: ``demo/finder/reports/<run>.md`` |
 | ``planting`` | A rehearsal's lines in the seed's order, for the twenty planted mistakes |
 | ``sheet`` | The 200 lines Opus reads: ``demo/finder/reports/<run>-200.md`` |
-| ``bar`` | Hold a rehearsal to its bar: ``demo/finder/rehearsal.json`` |
+| ``bar`` | Hold a rehearsal to its bar: ``demo/finder/rehearsals/<run>/result.json`` |
 
 Run from the repository root. Exit codes: 0 done; 1 refused or a check failed; 2 a usage error.
 """
@@ -168,7 +169,8 @@ def _parser() -> argparse.ArgumentParser:
     both.add_argument("--writer", required=True, help="the writer's prompt, such as plain-v2")
     both.add_argument("--reader", required=True, help="the reader's prompt, such as read-v2")
     both.add_argument("--effort", choices=plain.EFFORTS, help="the writer's")
-    commands.add_parser("collect").add_argument("--run", required=True)
+    for name in ("readers", "collect"):
+        commands.add_parser(name).add_argument("--run", required=True)
     planting = commands.add_parser("planting")
     planting.add_argument("--run", required=True)
     planting.add_argument("--first", type=int, default=60)
@@ -186,8 +188,8 @@ def _rehearsal(asked: argparse.Namespace, runner: Runner) -> int:
     if asked.command == "planting":
         print(report.planting(found, seed, asked.first))
         return 0
-    planted = runner.finder_dir / rehearsal.PLANTED
-    plants = found.plants or rehearsal.load_planted(planted, asked.run)
+    folder = rehearsal.folder(runner.finder_dir, asked.run)
+    plants = found.plants or rehearsal.load_planted(folder / rehearsal.PLANTED, asked.run)
     drawn = rehearsal.sample(found.written, plants, seed)
     if asked.command == "sheet":
         path = runner.finder_dir / "reports" / f"{asked.run}-200.md"
@@ -196,8 +198,10 @@ def _rehearsal(asked: argparse.Namespace, runner: Runner) -> int:
         path.write_text(text, encoding="utf-8")
         print(f"finder sheet: wrote {path}")
         return 0
-    verdicts = rehearsal.load_verdicts(runner.finder_dir / rehearsal.VERDICTS, asked.run, drawn)
-    lines = report.first_lines(snapshot.load(snapshot.latest()), trials.TRIALS)
+    verdicts = rehearsal.load_verdicts(folder / rehearsal.VERDICTS, asked.run, drawn)
+    # If the bar is met these trials' words are used, so they are not paid for again.
+    done = frozenset(found.inputs.trials)
+    lines = report.first_lines(snapshot.load(snapshot.latest()), trials.TRIALS, done)
     spent = ledger.read_rows(runner.ledger_path)
     rows = rehearsal.bar(report.measure(found, verdicts, lines, spent))
     met = all(row.met for row in rows)
@@ -207,7 +211,7 @@ def _rehearsal(asked: argparse.Namespace, runner: Runner) -> int:
         "met": met,
         "bar": [vars(row) for row in rows],
     }
-    path = runner.finder_dir / "rehearsal.json"
+    path = folder / rehearsal.RESULT
     path.write_text(rehearsal.dumps(result), encoding="utf-8")
     for row in rows:
         print(f"{'met   ' if row.met else 'MISSED'}  {row.what}: {row.found} (the bar: {row.bar})")
@@ -218,6 +222,8 @@ def _rehearsal(asked: argparse.Namespace, runner: Runner) -> int:
 def _plain_words(asked: argparse.Namespace, runner: Runner) -> int:
     if asked.command == "collect":
         runner.collect(asked.run)
+    elif asked.command == "readers":
+        runner.readers(asked.run)
     elif asked.command == "report":
         path = report.write_report(runner.finder_dir, runner.evaluate(asked.run), asked.blind)
         print(f"finder report: wrote {path}")

@@ -53,6 +53,7 @@ RUN_KEYS = (
     "date",
 )
 SETTING_KEYS = ("model", "effort", "max_tokens", "prompt")
+KINDS = "kinds-2.json"  # the second rehearsal's trials, and what kind each of their lines is
 WORDS_FROM = "words-from.json"  # the run whose written words this one reads again
 EXTRA_FILES = ("run.json", *PIN_FILES.values(), WORDS_FROM, lock.NAME, rehearsal.PLANTED)
 MAY_DIFFER = ("package_version", "git_commit", "git_clean", "date")
@@ -67,10 +68,16 @@ class Known:
 
     development: tuple[str, ...]
     listed: Mapping[str, Mapping[int, str]]  # only the lines that differ from the default
+    fresh: tuple[str, ...] = ()  # the second rehearsal's, drawn by seed (``KINDS``)
 
     @property
     def beside_stories(self) -> tuple[str, ...]:
-        return tuple(sorted(set(self.listed) - set(self.development)))
+        return tuple(sorted(set(self.listed) - set(self.development) - set(self.fresh)))
+
+    @property
+    def to_rehearse(self) -> tuple[str, ...]:
+        """The trials no model has seen. The ones beside the stories were spent on the first rehearsal."""
+        return self.fresh or self.beside_stories
 
     def kind(self, nct_id: str, line: plain.Line) -> str:
         role = self.listed[nct_id].get(line.position)
@@ -79,16 +86,24 @@ class Known:
         return "introduction" if line.kind == splitter.LEAD_IN else plain.RULE
 
 
-def load_known(path: Path) -> Known:
+def load_known(path: Path, kinds: Path | None = None) -> Known:
+    """``path`` is Phase 5's file; ``kinds`` the second rehearsal's, once there is one."""
     try:
         trials = json.loads(path.read_bytes())["trials"]
-        return Known(
-            tuple(sorted(n for n, trial in trials.items() if trial["use"] == roles.DEVELOPMENT)),
-            {
-                n: {line["position"]: line["role"] for line in trial["lines"]}
-                for n, trial in trials.items()
-            },
+        development = tuple(
+            sorted(n for n, trial in trials.items() if trial["use"] == roles.DEVELOPMENT)
         )
+        fresh = {}
+        if kinds is not None and kinds.is_file():
+            path = kinds
+            fresh = json.loads(kinds.read_bytes())["trials"]
+            if both := sorted(set(fresh) & set(trials)):
+                raise RunError(f"{kinds}: {both[0]} is one of Phase 5's trials")
+        listed = {
+            n: {line["position"]: line["role"] for line in trial["lines"]}
+            for n, trial in (trials | fresh).items()
+        }
+        return Known(development, listed, tuple(sorted(fresh)))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         raise RunError(f"{path}: cannot be read ({type(error).__name__})") from error
 
@@ -109,7 +124,7 @@ def load_inputs(finder_dir: Path, nct_ids: Sequence[str], demo_dir: Path = DEMO_
     return Inputs(
         found.date,
         {n: plain.load_trial(finder_dir / "trials", found.studies[n], n) for n in nct_ids},
-        load_known(demo_dir / "roles.json"),
+        load_known(demo_dir / "roles.json", finder_dir / KINDS),
     )
 
 
@@ -120,9 +135,9 @@ def check_trials(kind: str, nct_ids: Sequence[str], known: Known) -> tuple[str, 
     if not listed or len(set(listed)) != len(listed):
         raise RunError("a run needs at least one trial, and each only once")
     if kind == REHEARSAL:
-        if listed != known.beside_stories:
+        if listed != known.to_rehearse:
             raise RunError(
-                f"a rehearsal takes exactly the {len(known.beside_stories)} trials beside the stories"
+                f"a rehearsal takes exactly the {len(known.to_rehearse)} trials set aside for it"
             )
         return listed
     if other := sorted(set(listed) - set(known.development)):
@@ -136,6 +151,7 @@ def setting_record(setting: Setting, prompt: Prompt) -> dict[str, Any]:
         "effort": setting.effort,
         "max_tokens": setting.max_tokens,
         "prompt": {"version": prompt.version, "sha256": prompt.sha256},
+        **({"cache": True} if setting.cache else {}),
     }
 
 
@@ -168,7 +184,8 @@ def differences(saved: Mapping[str, Any], built: Mapping[str, Any]) -> list[str]
 
 
 def _setting(value: Any, stage: str, where: str) -> dict[str, Any]:
-    found = exactly(value, SETTING_KEYS, where)
+    caches = isinstance(value, dict) and value.get("cache") is True
+    found = exactly(value, (*SETTING_KEYS, "cache") if caches else SETTING_KEYS, where)
     exactly(found["prompt"], ("version", "sha256"), f"{where}: prompt")
     if found["model"] != MODELS[stage]:
         raise RunError(f"{where}: `model` is not the {stage} stage's")
@@ -233,7 +250,9 @@ def pinned(prompts: Path, stage: str, record: Mapping[str, Any]) -> tuple[Prompt
     prompt = plain.load_prompt(prompts, stage, record["prompt"]["version"])
     if prompt.sha256 != record["prompt"]["sha256"]:
         raise RunError(f"prompt {prompt.version} has changed since the run pinned it")
-    return prompt, Setting(record["model"], record["effort"], record["max_tokens"])
+    return prompt, Setting(
+        record["model"], record["effort"], record["max_tokens"], record.get("cache", False)
+    )
 
 
 def write_calls(inputs: Inputs, prompt: Prompt, setting: Setting) -> list[Call]:
@@ -275,6 +294,7 @@ class Evaluation:
             and words.shown_to_reader
             and (nct_id, position) not in {plant.key for plant in self.plants}
             and not self.missing(nct_id, position)
+            and not self.against(nct_id, position)
             and not self.gap_withholds(nct_id, position)
             and read is not None
             and read.failure is None
@@ -286,6 +306,11 @@ class Evaluation:
         sent = rehearsal.plant(self.written, self.plants)
         line = next(x for x in self.inputs.trials[nct_id].lines if x.position == position)
         return plain.missing(line, sent[nct_id][position])
+
+    def against(self, nct_id: str, position: int) -> bool:
+        """Whether code finds that an exclusion line's words tell as a rule what its list turns round."""
+        line = next(x for x in self.inputs.trials[nct_id].lines if x.position == position)
+        return plain.against(line, self.written[nct_id][position])
 
     def gap_withholds(self, nct_id: str, position: int) -> bool:
         if self.gaps_reader is None:
@@ -346,7 +371,7 @@ def evaluate(finder_dir: Path, folder: Path, inputs: Inputs) -> Evaluation:
         for call in own:
             if state.final(call.request_id):
                 result = plain.check_written(
-                    trial, call, state.replies.get(call.request_id), setting.model
+                    trial, call, state.replies.get(call.request_id), setting.model, prompt.version
                 )
                 found.whole[call.request_id] = result
                 lines |= result.lines

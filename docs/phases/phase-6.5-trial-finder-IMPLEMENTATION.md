@@ -562,6 +562,19 @@ What is there and wrong stands out beside the rule; what is missing has to be lo
 **The money no longer fits, and that is a row of the bar.** With a third call the cost is about $0.00077 a line, so the first two groups' 6,859 lines come to about $5.29. Line 8 has $4.63 left, and a second rehearsal takes about $0.75 of it, and $0.50 is held back. Two things help: the second rehearsal's 32 trials are drawn from those same groups, so if it passes their words are used and not paid for again; and the readers' instructions can be cached in the build.
 **About $1 is still missing. It needs his decision on line 8 before the second rehearsal.** The caps already come to $29.65 of the $30.00 (line 6 rose by $1.23 on 12/27), so it can't simply be added: it has to be moved from another line, or fewer trials get plain words. **DECIDED, his, ~4:08 PM: $1.15 moved from line 10,** so line 8 is $7.15.
 
+**Before a second rehearsal was paid for, the first one's words were held to the bar again, with every check (2026-12-28, ~4:25 PM; free).** Three rows would have missed:
+
+1. **Lines lost to the code's checks: 35 of 1,047 (3.3 in 100; the bar is 3).** The check for what is missing counts here too. Nine of the 35 were one trial whose lines all begin "STEP 1:", which the writer leaves out when it copies a line's first words; one was "3" for "3.0". From `plain-v4` on both are let off. An earlier run's outcome stays as it was, because what it sent must still rebuild.
+2. **Lines against their list: 13 of 15 (14 wanted).** Nothing withheld NCT04616560 [71] or NCT07698899 [44]. New: `plain.against`, in code. It keeps back an exclusion line, told as a rule, whose first clause says "must", "should" or "is required" and names no problem. On the 40 trials of Phase 5 it finds 9 of the 11 such lines.
+3. **The money.** The instructions are now cached (`cache = true` in the lock); `dev-5` read back 95% of the tokens it could. And the bar's lines are the ones still to be paid for: if the rehearsal meets the bar its own trials' words are used, so they are not counted again. *That is a change in how the row is worked out, not in the bar's figure, and it was written down before the rehearsal.*
+
+**A first draw of 32 was read by Opus and set aside (`kinds-2.json`, `passed_over`).** `plain.against` was written after that reading, so a test on those trials would not have been fair. They were used to try the check instead: it found all 4 lines against their list among 274 exclusion lines, and took 4 others for one; two of those causes were then corrected. **The rehearsal's trials are the next 32 in the same order,** so nobody chose them. A test rebuilds the draw.
+
+**`dev-5` (`plain-v4`, writer only, 21 calls, 275 lines, $0.05):** 3 lines lost to the checks, 1 number gone, 1 line kept back, $0.000152 a line.
+
+**THE SECOND LOCK (`demo/finder/lock.toml`): `plain-v4`, `gaps-v2`, `read-v4`.** The kinds of the 1,002 lines were written down by Opus before any model was sent one: 9 against their list, 2 unclear. So that row wants 10 of 11. Three of the 9 are lines `plain.against` can't see, and it was left as it is.
+**The bar is §9.4's, unchanged.** Planted mistakes are now drawn only from lines that code does not keep back anyway, so that each one has to be found by a reader. A rehearsal's own files are in `demo/finder/rehearsals/<run>/`.
+
 ## 14. Definition of done
 
 The scope doc's seven, made exact:

@@ -101,6 +101,23 @@ _IN_PASSING = re.compile(
 # The same time twice, "4 weeks (28 days)": either one is enough.
 _TIME = r"(\d+(?:\.\d+)?)\s*(?:hours?|days?|weeks?|months?|years?)"
 _TWICE = re.compile(rf"{_TIME}\s*\(\s*[≥>=~]*\s*{_TIME}\s*\)", re.IGNORECASE)
+# "STEP 1: Patients with ...": a label the writer may leave out when it copies a line's first words.
+_LABEL = re.compile(r"^[A-Z][^:.;,]{0,39}:\s+(?=\S)")
+# An exclusion line that asks for something, so that its list turns it round: "must sign", "is required".
+_ASKS = re.compile(
+    r"\b(?:must|should|(?<!anticipated )needs? to|ha(?:s|ve) to|(?:is|are|will be) required)\b",
+    re.IGNORECASE,
+)
+# What makes such a line an ordinary exclusion after all: it names a problem, or says who is left out.
+_NAMES_A_PROBLEM = re.compile(
+    r"\b(?:not eligible|ineligible|exclu\w+|not be (?:entered|enrolled|eligible|included)|may not|cannot|can't"
+    r"|unless|unable|unwilling|inability|refus\w+|pregnant|(?:do|does|did|has|have) not"
+    r"|(?:must|should) not (?:have|be|currently|previously|require|receive|take)"
+    r"|(?:must|should) be discussed)\b",
+    re.IGNORECASE,
+)
+_IN_BRACKETS = re.compile(r"\([^()]*\)")
+_FIRST_CLAUSE = re.compile(r"(?<=[a-z)])[.;]\s+(?=\S)")
 _THIS_GROUP = re.compile(r"\bthis (?:group|cohort|choice|part|stratum|phase)\b", re.IGNORECASE)
 _LISTS_MORE = re.compile(r"\bthe full rule\b", re.IGNORECASE)
 _YOU = re.compile(r"\b(?:you|your|we|our|the\s+patient)\b", re.IGNORECASE)
@@ -217,6 +234,7 @@ class Setting:
     model: str
     effort: str
     max_tokens: int
+    cache: bool = False  # the instructions, for five minutes; the model reads the same text
 
     def __post_init__(self) -> None:
         if self.effort not in EFFORTS:
@@ -285,7 +303,15 @@ def _body(setting: Setting, prompt: Prompt, user: str, schema: dict[str, Any]) -
     return {
         "model": setting.model,
         "max_tokens": setting.max_tokens,
-        "system": prompt.files["system.txt"],
+        "system": [
+            {
+                "type": "text",
+                "text": prompt.files["system.txt"],
+                "cache_control": {"type": "ephemeral"},
+            }
+        ]
+        if setting.cache
+        else prompt.files["system.txt"],
         "messages": [{"role": "user", "content": user}],
         "output_config": {
             "effort": setting.effort,
@@ -427,11 +453,13 @@ def _tokens(text: str) -> list[str]:
     return [token.casefold() for token in _TOKEN.findall(text)]
 
 
-def starts_with(line: str, starts: str) -> bool:
-    """``starts`` is the line's own beginning. Marks do not count; the trial's own "4." may be left out."""
+def starts_with(line: str, starts: str, label: bool = False) -> bool:
+    """``starts`` is the line's own beginning. Marks do not count; the trial's own "4." may be left out, and
+    with ``label`` so may one opening label ("STEP 1:")."""
     said = _tokens(starts)
     text = evened(line)
-    for own in (text, _OWN_MARK.sub("", text, count=1)):
+    unmarked = _OWN_MARK.sub("", text, count=1)
+    for own in (text, unmarked, *([_LABEL.sub("", unmarked, count=1)] if label else [])):
         words = _tokens(own)
         if said and len(said) >= min(2, len(words)) and words[: len(said)] == said:
             return True
@@ -472,8 +500,9 @@ def missing(line: Line, words: Written) -> tuple[str, ...]:
         said |= {_ORDINALS[token] for token in _tokens(words.means) if token in _ORDINALS}
         for first, again in _TWICE.findall(rule):
             said |= {first, again} if {first, again} & said else set()
+        said |= {_plain_number(number) for number in said}
         asked = {
-            number.replace(",", "").rstrip(".")
+            _plain_number(number.replace(",", "").rstrip("."))
             for number in _FREE_NUMBER.findall(_IN_PASSING.sub(" ", rule))
         }
         found += [f"the number {number}" for number in sorted(asked - said - {"0"})]
@@ -484,10 +513,32 @@ def missing(line: Line, words: Written) -> tuple[str, ...]:
     return tuple(found)
 
 
-def _check_line(trial: Trial, line: Line, item: Mapping[str, Any]) -> Written:
+def against(line: Line, words: Written) -> bool:
+    """Whether an exclusion line told as a rule seems to ask for something, so that its list reverses it.
+
+    Nobody can say what such a line means for a child, so its words are kept back ("Heart side effects must be
+    mild", on the list of who can't be in the trial). A line that names a problem is an ordinary exclusion."""
+    if line.section != splitter.EXCLUSION or not words.shown_to_reader:
+        return False
+    said = _IN_BRACKETS.sub(" ", evened(line.text))
+    first = _FIRST_CLAUSE.split(said, maxsplit=1)[0]
+    return bool(_ASKS.search(first)) and not _NAMES_A_PROBLEM.search(first)
+
+
+def _version(prompt_version: str) -> int:
+    return int(prompt_version.rpartition("-v")[2])
+
+
+def _plain_number(number: str) -> str:
+    """ "3.0" is "3"."""
+    return number.rstrip("0").rstrip(".") if "." in number else number
+
+
+def _check_line(trial: Trial, line: Line, item: Mapping[str, Any], version: int) -> Written:
+    later = version >= 4  # what is let off since; an earlier run's outcome must stay what it was
     kind = item["kind"]
     means, ask = evened(item["means"]), evened(item["ask"])
-    if not starts_with(line.text, item["starts"]):
+    if not starts_with(line.text, item["starts"], label=later):
         return Written(line.position, ("starts: not this line's own words",), kind)
     if kind != RULE:
         # Its words are kept out: a line that is not a rule is shown as the trial wrote it.
@@ -504,7 +555,11 @@ def _check_line(trial: Trial, line: Line, item: Mapping[str, Any]) -> Written:
         for term in never_words(together, f"{trial.nct_id} line {line.position}")
     ]
     known = set().union(*(_all_numbers(source) for source in sources_of(trial, line)))
-    if unknown := sorted(numbers(together) - known):
+    said_numbers = numbers(together)
+    if later:
+        known = {_plain_number(number) for number in known}
+        said_numbers = {_plain_number(number) for number in said_numbers}
+    if unknown := sorted(said_numbers - known):
         failures.append(f"a number that is not in the rule or above it: {', '.join(unknown)}")
     found = reading.pooled([part for part in (means, ask) if part])
     if found.words > MAX_WORDS:
@@ -544,7 +599,7 @@ def _items(value: Any, key: str, schema: Mapping[str, Any]) -> list[dict[str, An
 
 
 def check_written(
-    trial: Trial, call: Call, reply: Mapping[str, Any] | None, model: str
+    trial: Trial, call: Call, reply: Mapping[str, Any] | None, model: str, prompt_version: str
 ) -> WriteResult:
     """``reply`` is one line of a ``replies.jsonl``, or None where there is no reply."""
     value, why = whole_reply(reply, model)
@@ -563,7 +618,9 @@ def check_written(
             said = "left out of the reply" if not given else "in the reply more than once"
             found[position] = Written(position, (said,))
         else:
-            found[position] = _check_line(trial, lines[position], given[0])
+            found[position] = _check_line(
+                trial, lines[position], given[0], _version(prompt_version)
+            )
     return WriteResult(None, found, sum(len(rest) for rest in by_position.values()))
 
 

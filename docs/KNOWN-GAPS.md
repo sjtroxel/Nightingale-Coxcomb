@@ -2,13 +2,14 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-28, ~4:15 PM (PHASE 6.5: TWO MORE CHECKS BUILT; THE SECOND REHEARSAL NEXT)
+## START HERE — where things stand, 2026-12-28, ~5 PM (PHASE 6.5: THE SECOND REHEARSAL IS LOCKED AND READY)
 
 > **The first rehearsal of the plain words missed its bar** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.6): the reader caught every rule turned round, but not what plain words leave out. **His decision: "it has to pass the bar".** The bar stays.
 > **Two checks for what is left out are built:** one in code, and a second reader (Haiku, `gaps-v2`). In practice on the spent trials, all the checks together caught 12 of 12 of the mistakes where Sonnet alone had caught 7, and 19 of 20 new omissions. They withhold about 10% of good lines. This block rides in "phase 6.5: two checks for what is left out": read its CI first, because the one before it was red for a slow test.
 >
-> **Decided (his, ~4:08 PM): $1.15 moved from line 10 to line 8,** now $7.15 and $3.85; the caps still total $29.65. He would spend $40 on the project if it needed it; the limit stays $30 until something is named that needs more. Line 8 is $1.37 spent; the project is at $17.43.
-> **Next, Claude, free:** a new lock, 32 fresh trials drawn by seed from §9.5's first two groups, and their kinds read by Opus before any model writes. **Then the second rehearsal,** about $0.75.
+> **Decided (his, ~4:08 PM): $1.15 moved from line 10 to line 8,** now $7.15 and $3.85; the caps still total $29.65. He would spend $40 on the project if it needed it; the limit stays $30 until something is named that needs more. Line 8 is $1.42 spent; the project is at $17.48.
+> **Done since, free but for $0.05 (~5 PM):** holding the first rehearsal's words to the bar again showed three rows that would still have missed. Fixed: a check in code for exclusion lines that ask for something, two faults of the code's own, caching, and `plain-v4` (`dev-5`). **The second lock is written** (`plain-v4`, `gaps-v2`, `read-v4`), and 32 trials no model has seen are set aside, with their kinds (`demo/finder/kinds-2.json`).
+> **Next: the second rehearsal, about $0.70 in three Batches.** His: commit, push, then `bash scratch/next.sh` (the writer). Then Claude, free: plant the twenty in the seed's order and read the 200 with nothing from a reader in sight, both written down first. Then his: `next.sh` again (the two readers, one key). Then `finder bar --run rehearsal-2`.
 > **No build before the bar is met.** Steps 6 and 7 (home page, results) do not depend on it.
 > **The Anthropic balance:** the last reading is of 12/23, and the runner refuses to go on it after 12/30.
 

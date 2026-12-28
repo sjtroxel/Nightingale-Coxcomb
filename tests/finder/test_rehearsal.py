@@ -19,6 +19,7 @@ from nightingale_coxcomb.finder import (
     order,
     plain,
     rehearsal,
+    report,
     runs,
     snapshot,
     trials,
@@ -86,7 +87,7 @@ CHECKS = hashlib.sha256(lock.CHECKS.read_bytes()).hexdigest()
 
 def test_the_real_lock_is_what_is_there_when_there_is_one() -> None:
     if not (REAL / lock.NAME).exists():
-        pytest.skip("nothing is locked: the checks for what is missing are being developed")
+        pytest.skip("nothing is locked: the prompts or the checks are being developed")
     found = lock.load(REAL)
     assert {s: setting.model for s, (_, setting) in found.stages.items()} == dict(runs.MODELS)
 
@@ -289,6 +290,58 @@ def test_nothing_is_read_before_the_mistakes_are_planted(locked: Rig) -> None:
         locked.read(prompt=None)
 
 
+def test_once_trials_are_set_aside_a_rehearsal_takes_those_and_no_others(tmp_path: Path) -> None:
+    kinds = tmp_path / runs.KINDS
+    roles_file = ROOT / "demo" / "roles.json"
+    before = runs.load_known(roles_file, kinds)
+    assert before.fresh == () and before.to_rehearse == before.beside_stories
+    line = {"position": 4, "role": "against_list", "reason": "asks for a form"}
+    kinds.write_text(json.dumps({"trials": {"NCT90000009": {"lines": [line]}}}))
+    after = runs.load_known(roles_file, kinds)
+    assert after.to_rehearse == ("NCT90000009",)
+    assert after.beside_stories == before.beside_stories and after.development == before.development
+    asks = plain.Line(4, "rule", "exclusion", (), "Signed form", False)
+    assert after.kind("NCT90000009", asks) == "against_list"
+    with pytest.raises(RunError, match="set aside"):
+        runs.check_trials("rehearsal", before.beside_stories, after)
+    kinds.write_text(json.dumps({"trials": {before.development[0]: {"lines": []}}}))
+    with pytest.raises(RunError, match="one of Phase 5's trials"):
+        runs.load_known(roles_file, kinds)
+
+
+def test_the_trials_set_aside_are_the_next_in_the_seeds_order() -> None:
+    draw = json.loads((REAL / runs.KINDS).read_bytes())["draw"]
+    known = runs.load_known(ROOT / "demo" / "roles.json", REAL / runs.KINDS)
+    studies = snapshot.load(snapshot.latest(REAL / "snapshot")).studies
+    placed = [
+        path.stem
+        for path in (REAL / "trials").glob("NCT*.json")
+        if b'"lines": null' not in path.read_bytes()
+    ]
+    first, second, *_ = order.groups(studies, placed)
+    phase_5 = set(known.development) | set(known.beside_stories)
+    pool = [(n, 0) for n in (*first, *second) if n not in phase_5]
+    drawn = [n for n, _ in rehearsal.draw(pool, draw["seed"], draw["purpose"])]
+    assert sorted(drawn[:32]) == draw["passed_over"]["trials"]
+    assert tuple(sorted(drawn[32:64])) == known.fresh
+
+
+def test_words_already_paid_for_are_not_counted_again() -> None:
+    found = snapshot.load(snapshot.latest(REAL / "snapshot"))
+    every = report.first_lines(found, REAL / "trials")
+    first = order.groups(
+        found.studies,
+        [
+            path.stem
+            for path in (REAL / "trials").glob("NCT*.json")
+            if b'"lines": null' not in path.read_bytes()
+        ],
+    )[0][0]
+    own = plain.load_trial(REAL / "trials", found.studies[first], first)
+    left = report.first_lines(found, REAL / "trials", frozenset({first}))
+    assert every - left == len(own.asked()) > 0
+
+
 def test_a_spent_rehearsals_words_are_practice_and_need_no_lock(locked: Rig) -> None:
     locked.write(kind="rehearsal", prompt=None)
     locked.collect()
@@ -319,7 +372,9 @@ def test_the_reader_is_sent_the_mistakes_and_they_are_never_shown(
         **{"ask": own.ask, "was_means": own.means, "was_ask": own.ask},
     }
     record = {"schema_version": 1, "run": RUN, "lines": [line]}
-    (locked.finder_dir / rehearsal.PLANTED).write_text(json.dumps(record))
+    folder = rehearsal.folder(locked.finder_dir, RUN)
+    folder.mkdir(parents=True)
+    (folder / rehearsal.PLANTED).write_text(json.dumps(record))
     locked.read(prompt=None)
     user = locked.client.batches.created[-1][0]["params"]["messages"][0]["content"]
     assert user.count("The child can't have it.") == 1
