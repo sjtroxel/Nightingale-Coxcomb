@@ -16,6 +16,7 @@ from typing import Any
 
 import pytest
 
+from nightingale_coxcomb import ledger
 from nightingale_coxcomb.demo import cli, requests, roles, run, runfiles
 from nightingale_coxcomb.run import backends, spend, store
 from nightingale_coxcomb.run import prices as pricing
@@ -375,9 +376,10 @@ def test_spend_lines_5_and_6_take_the_right_figure(tmp_path: Path) -> None:
         authorize("7")
     # Line 8, the finder's, takes either check too, and its cap is its own.
     assert authorize("8").projected is None
-    assert authorize("8", Decimal("6.00")).projected == Decimal("6.00")
+    cap = ledger.CAPS["8"]
+    assert authorize("8", cap).projected == cap
     with pytest.raises(spend.SpendRefused, match="line 8's room"):
-        authorize("8", Decimal("6.01"))
+        authorize("8", cap + Decimal("0.01"))
 
 
 # --- collect, the charge, and what is sent again -------------------------------------------

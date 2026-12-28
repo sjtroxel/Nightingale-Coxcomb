@@ -68,7 +68,8 @@ def with_words(written: Mapping[str, Mapping[int, plain.Written]]) -> list[Key]:
     ]
 
 
-def load_planted(path: Path, run_id: str) -> list[Plant]:
+def load_planted(path: Path, run_id: str, bar: bool = True) -> list[Plant]:
+    """``bar`` holds the file to the twenty of a rehearsal. A development run may plant any of the kinds."""
     record = exactly(load(path), ("schema_version", "run", "lines"), str(path))
     if record["run"] != run_id:
         raise RunError(f"{path}: is of run {record['run']}, not {run_id}")
@@ -86,7 +87,9 @@ def load_planted(path: Path, run_id: str) -> list[Plant]:
                 (item["was_means"], item["was_ask"]),
             )
         )
-    if Counter(plant.kind for plant in plants) != Counter(TO_PLANT):
+    if not all(plant.kind in TO_PLANT for plant in plants) or not plants:
+        raise RunError(f"{path}: holds a mistake of no kind §9.4 names, or none")
+    if bar and Counter(plant.kind for plant in plants) != Counter(TO_PLANT):
         raise RunError(f"{path}: does not hold the twenty mistakes §9.4 asks for")
     if len({plant.key for plant in plants}) != len(plants):
         raise RunError(f"{path}: a line has two mistakes")

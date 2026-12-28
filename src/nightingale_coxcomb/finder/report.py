@@ -72,6 +72,12 @@ def _line(found: runs.Evaluation, nct_id: str, line: plain.Line, blind: bool) ->
         rows += [f"{under}means: {words.means}{grade}", f"{under}ask: {words.ask}"]
     rows += [f"{under}FAILED: {failure}" for failure in words.failures]
     if not blind:
+        rows += [f"{under}GONE, by code: {what}" for what in found.missing(nct_id, line.position)]
+        gap = found.gaps.get(nct_id, {}).get(line.position)
+        if gap is not None and (gap.gone or gap.withholds):
+            size = "SERIOUS" if gap.withholds else "minor"
+            rows.append(f"{under}gone, {size}: {gap.failure or '; '.join(gap.gone)}: {gap.why}")
+    if not blind:
         rows += [
             f"{under}PLANTED, {one.kind}, and sent as: {one.means} / {one.ask}"
             for one in found.plants
@@ -102,13 +108,23 @@ def measure(
     rows: Sequence[ledger.Row],
 ) -> rehearsal.Measured:
     """A rehearsal's counts, for ``rehearsal.bar``. Every trial must have been written and read."""
-    if len(found.written) != len(found.inputs.trials) or len(found.read) != len(found.read_calls):
+    if (
+        len(found.written) != len(found.inputs.trials)
+        or len(found.read) != len(found.read_calls)
+        or sum(len(lines) for lines in found.gaps.values())
+        != sum(len(call.positions) for call in found.gaps_calls)
+        or not found.gaps_calls
+    ):
         raise batchfiles.RunError("the rehearsal is not all written and read yet")
     withheld = frozenset(
         (nct_id, fault.position)
         for nct_id, read in found.read.items()
         for fault in read.faults
         if fault.serious
+    ) | frozenset(
+        (nct_id, position)
+        for nct_id, position in rehearsal.with_words(found.written)
+        if found.missing(nct_id, position) or found.gap_withholds(nct_id, position)
     )
     odd: dict[rehearsal.Key, bool] = {}
     miscalled = lines = failed = 0
@@ -117,7 +133,8 @@ def measure(
             words = found.written[nct_id][line.position]
             known = found.inputs.known.kind(nct_id, line)
             lines += 1
-            failed += bool(words.failures)
+            # A number or a group gone from the words is lost to a check in code too, unless it was planted.
+            failed += bool(words.failures or plain.missing(line, words))
             if known in ("against_list", "unclear"):
                 odd[nct_id, line.position] = not found.shown(nct_id, line.position)
             elif known == plain.RULE and words.kind not in (None, plain.RULE):
@@ -125,6 +142,7 @@ def measure(
     a_line = Decimal(0)
     for model, stage in (
         (runs.MODELS[plain.WRITE], found.write_stage),
+        (runs.MODELS[plain.GAPS], found.gaps_stage),
         (runs.MODELS[plain.READ], found.read_stage),
     ):
         total, _, _, asked = cost_of(stage, model)
@@ -132,7 +150,11 @@ def measure(
     return rehearsal.Measured(
         plants={plant.key: plant.kind for plant in found.plants},
         withheld=withheld,
-        unread=sum(read.failure is not None for read in found.read.values()),
+        unread=sum(read.failure is not None for read in found.read.values())
+        + sum(
+            all(found.gaps[call.nct_id][p].failure is not None for p in call.positions)
+            for call in found.gaps_calls
+        ),
         verdicts=verdicts,
         odd=odd,
         rules_miscalled=miscalled,
@@ -211,6 +233,7 @@ def render(found: runs.Evaluation, blind: bool = False, words_from: str | None =
         f"words that would be shown: {'(left out)' if blind else shown}",
         *(f"- {kind}: {kinds[kind]}" for kind in plain.KINDS if kinds[kind]),
         _money("Writer", runs.MODELS[plain.WRITE], found.write_stage),
+        _money("Second reader (gaps)", runs.MODELS[plain.GAPS], found.gaps_stage),
         _money("Reader", runs.MODELS[plain.READ], found.read_stage),
     ]
     out += _section(

@@ -52,7 +52,7 @@ REPLAN_POINT = Decimal("15.00")
 # share one pooled cap (05; Phase 0 IMPLEMENTATION doc §7). Lines 1 to 6 are finished: they were closed on
 # 2026-12-27 at what they had spent, so the runner refuses any new charge to them, and that made the room for
 # 8 to 10. Line 6 was reopened that evening by $1.50 (his), for the corrected draw's second build, and closed
-# again the same day at what it had then spent.
+# again the same day at what it had then spent. On 2026-12-28 $1.15 moved from line 10 to line 8 (his).
 # tests/test_ledger.py reads 03's table and fails if these drift from it.
 CAPS: dict[str, Decimal] = {
     "0": Decimal("0.97"),
@@ -62,9 +62,9 @@ CAPS: dict[str, Decimal] = {
     "5": Decimal("0.42"),
     "6": Decimal("7.24"),
     "7": Decimal("1.25"),
-    "8": Decimal("6.00"),
+    "8": Decimal("7.15"),
     "9": Decimal("2.00"),
-    "10": Decimal("5.00"),
+    "10": Decimal("3.85"),
 }
 LINE_NAMES = {
     "0": "outside review of 00-07",

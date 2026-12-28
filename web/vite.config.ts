@@ -149,6 +149,9 @@ export function configFor(git: Git, isSsrBuild = false): ViteUserConfig {
       // Windows and Linux share (2026-12-28). So there are few, and each has to clear up after itself.
       maxWorkers: process.env["CI"] ? 4 : 2,
       execArgv: ["--max-old-space-size=768"],
+      // An accessibility check of a long page took over 5 seconds on a slow CI machine, and the 26 after it then failed too,
+      // because axe was still running (2026-12-28).
+      testTimeout: 60_000,
       include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
       // Only the stylesheets that code reads as text (src/site/preview.tsx); the rest are left out.
       css: { include: /\?raw$/ },

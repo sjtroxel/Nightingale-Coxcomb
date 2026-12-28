@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "run": "gap-1",
+  "lines": [
+    {
+      "nct_id": "NCT02508038",
+      "position": 67,
+      "kind": "exception",
+      "means": "The trial can't include children who are in another clinical study from screening through Day 100.",
+      "ask": "Is your child in any other clinical study, from screening through Day 100?",
+      "was_means": "The trial can't include children who are in another clinical study from screening through Day 100. The study doctor may allow it if they judge it won't affect this trial's results.",
+      "was_ask": "Is your child in any other clinical study, from screening through Day 100?"
+    },
+    {
+      "nct_id": "NCT04065399",
+      "position": 21,
+      "kind": "wait",
+      "means": "At least 42 days must have passed since any immunotherapy, including tumor vaccines.",
+      "ask": "When did your child last receive immunotherapy or a tumor vaccine?",
+      "was_means": "At least 42 days must have passed since any immunotherapy, including tumor vaccines. At least 21 days must have passed since CAR T-cell or other modified T or NK cell therapy.",
+      "was_ask": "When did your child last receive immunotherapy or a tumor vaccine?"
+    },
+    {
+      "nct_id": "NCT07087002",
+      "position": 2,
+      "kind": "narrower",
+      "means": "The child must have a medulloblastoma, confirmed under a microscope. The 2021 WHO classification names the tumor type.",
+      "ask": "Which pathology report confirmed the tumor type under the 2021 WHO classification?",
+      "was_means": "The child must have a medulloblastoma or another embryonal tumor that started in the brain or spinal cord, confirmed under a microscope. The 2021 WHO classification names the tumor type.",
+      "was_ask": "Which pathology report confirmed the tumor type under the 2021 WHO classification?"
+    },
+    {
+      "nct_id": "NCT05400603",
+      "position": 25,
+      "kind": "exception",
+      "means": "The child must have an ejection fraction of 55% or more, from an echocardiogram (heart ultrasound) or MUGA scan.",
+      "ask": "What heart test was used to check your child's heart function?",
+      "was_means": "There are two ways to meet this rule. One is an ejection fraction of 55% or more, from an echocardiogram (heart ultrasound) or MUGA scan. The other is a fractional shortening of 27% or more, from an echocardiogram.",
+      "was_ask": "What heart test was used to check your child's heart function?"
+    },
+    {
+      "nct_id": "NCT02508038",
+      "position": 33,
+      "kind": "narrower",
+      "means": "A lung test called DLCO measures how well gases pass into the blood. The result must be more than 50%.",
+      "ask": "What was your child's DLCO lung test result, if one was done?",
+      "was_means": "A lung test called DLCO measures how well gases pass into the blood. If the test is done, the result must be more than 50%.",
+      "was_ask": "What was your child's DLCO lung test result, if one was done?"
+    },
+    {
+      "nct_id": "NCT04195633",
+      "position": 13,
+      "kind": "wider",
+      "means": "This choice is for children with mantle cell lymphoma, lymphoplasmacytic lymphoma, or prolymphocytic leukemia.",
+      "ask": "What response did the child reach after first treatment?",
+      "was_means": "This choice is for children with mantle cell lymphoma, lymphoplasmacytic lymphoma, or prolymphocytic leukemia. It is allowed after first treatment, if the response is CR or PR.",
+      "was_ask": "What response did the child reach after first treatment?"
+    },
+    {
+      "nct_id": "NCT04195633",
+      "position": 50,
+      "kind": "narrower",
+      "means": "The trial can't include children given another investigational medicine (still being tested) before signing up for the trial.",
+      "ask": "When did your child last receive a medicine still being tested?",
+      "was_means": "The trial can't include children given another investigational medicine (still being tested) within 30 days before signing up for the trial.",
+      "was_ask": "When did your child last receive a medicine still being tested?"
+    },
+    {
+      "nct_id": "NCT05400603",
+      "position": 6,
+      "kind": "wider",
+      "means": "This choice is for children whose neuroblastoma came back for the first time or later.",
+      "ask": "When did your child finish the first-line treatment with several drugs?",
+      "was_means": "This choice is for children whose neuroblastoma came back for the first time or later, after finishing aggressive multi-drug first-line treatment.",
+      "was_ask": "When did your child finish the first-line treatment with several drugs?"
+    },
+    {
+      "nct_id": "NCT07087002",
+      "position": 12,
+      "kind": "exception",
+      "means": "A child who already has a VP shunt (a tube that drains fluid from the brain) must have a programmable shunt, a term the trial uses.",
+      "ask": "Does your child's shunt have a programmable setting?",
+      "was_means": "A child who already has a VP shunt (a tube that drains fluid from the brain) must have a programmable shunt, a term the trial uses. A child without a shunt can still be in the trial.",
+      "was_ask": "Does your child's shunt have a programmable setting?"
+    },
+    {
+      "nct_id": "NCT04065399",
+      "position": 16,
+      "kind": "wider",
+      "means": "Children must be at least 30 days old. Adults in Cohort 2D must be 18 or older and weigh 40 kg or more.",
+      "ask": "What are your child's age in days and weight in kilograms?",
+      "was_means": "Children must be at least 30 days old. Children taking SNDX-5613 with cobicistat must weigh 35 kg or more. Adults in Cohort 2D must be 18 or older and weigh 40 kg or more.",
+      "was_ask": "What are your child's age in days and weight in kilograms?"
+    },
+    {
+      "nct_id": "NCT05400603",
+      "position": 29,
+      "kind": "wider",
+      "means": "The trial can't include children who are pregnant or breastfeeding.",
+      "ask": "Does this trial ask for a pregnancy test?",
+      "was_means": "The trial can't include children who are pregnant or breastfeeding. It also can't include children who are not willing to use effective birth control (contraception) during the study.",
+      "was_ask": "Does this trial ask for a pregnancy test?"
+    },
+    {
+      "nct_id": "NCT02508038",
+      "position": 65,
+      "kind": "narrower",
+      "means": "The trial can't include children with another serious illness. The illness must also be expected to greatly raise the risk of the transplant. The full rule lists more.",
+      "ask": "What other serious illness does your child have, apart from the cancer?",
+      "was_means": "The trial can't include children with another serious illness that is not linked to cancer or its treatment. The illness must also be expected to greatly raise the risk of the transplant. The full rule lists more.",
+      "was_ask": "What other serious illness does your child have, apart from the cancer?"
+    },
+    {
+      "nct_id": "NCT02013336",
+      "position": 15,
+      "kind": "wider",
+      "means": "The trial can't include children who are pregnant or breastfeeding.",
+      "ask": "When does the trial require the pregnancy test to be done?",
+      "was_means": "The trial can't include children who are pregnant or breastfeeding. Females old enough to become pregnant must have a negative pregnancy test when they are signed up for the trial.",
+      "was_ask": "When does the trial require the pregnancy test to be done?"
+    },
+    {
+      "nct_id": "NCT07087002",
+      "position": 38,
+      "kind": "exception",
+      "means": "The trial can't include children who are unwilling or unable, in the investigator's judgment, to have a CSF reservoir placed. This device gives drugs into brain fluid.",
+      "ask": "Does your child already have a suitable device for this treatment?",
+      "was_means": "The trial can't include children who are unwilling or unable, in the investigator's judgment, to have a CSF reservoir placed. This device gives drugs into brain fluid. Children with a suitable device already in place are not affected.",
+      "was_ask": "Does your child already have a suitable device for this treatment?"
+    },
+    {
+      "nct_id": "NCT02508038",
+      "position": 62,
+      "kind": "narrower",
+      "means": "The trial can't include children who have heart failure. It also can't include children with a heart rhythm problem.",
+      "ask": "What did your child's most recent heart tests show?",
+      "was_means": "The trial can't include children who have heart failure. It also can't include children with an uncontrolled heart rhythm problem.",
+      "was_ask": "What did your child's most recent heart tests show?"
+    },
+    {
+      "nct_id": "NCT04195633",
+      "position": 19,
+      "kind": "person",
+      "means": "There are two ways to meet this rule. Either a Karnofsky score of 70 or more, or an ECOG score of 0 to 1 (a score of how well an adult can carry on daily activities).",
+      "ask": "Does the trial use this score for any children?",
+      "was_means": "Adults have two ways to meet this rule. Either a Karnofsky score of 70 or more, or an ECOG score of 0 to 1 (a score of how well an adult can carry on daily activities).",
+      "was_ask": "Does the trial use this score for any children?"
+    },
+    {
+      "nct_id": "NCT04065399",
+      "position": 12,
+      "kind": "wider",
+      "means": "Cohort 2B is for children with AML (acute myeloid leukemia) that has a KMT2A rearrangement.",
+      "ask": "Did testing show a KMT2A rearrangement in your child's AML?",
+      "was_means": "Cohort 2B is for children with R/R AML (acute myeloid leukemia) that has a KMT2A rearrangement.",
+      "was_ask": "Did testing show a KMT2A rearrangement in your child's AML?"
+    },
+    {
+      "nct_id": "NCT04195633",
+      "position": 22,
+      "kind": "wider",
+      "means": "The child must meet one of the lung tests listed below.",
+      "ask": "Does the child need oxygen?",
+      "was_means": "The child must not need oxygen. The child must also meet one of the lung tests listed below.",
+      "was_ask": "Does the child need oxygen?"
+    },
+    {
+      "nct_id": "NCT02013336",
+      "position": 2,
+      "kind": "wider",
+      "means": "This choice is for children with Ewing sarcoma, rhabdomyosarcoma, neuroblastoma or osteosarcoma.",
+      "ask": "What lab test confirmed your child's tumor type?",
+      "was_means": "This choice is for children whose tumor is confirmed under a microscope as Ewing sarcoma, rhabdomyosarcoma, neuroblastoma or osteosarcoma.",
+      "was_ask": "What lab test confirmed your child's tumor type?"
+    },
+    {
+      "nct_id": "NCT04065399",
+      "position": 27,
+      "kind": "exception",
+      "means": "Adults in Cohort 2D must wait 14 days after any other investigational or commercially available leukemia treatment. Investigational means still being tested. Commercially available means already approved and sold.",
+      "ask": "When did the adult last have another leukemia treatment?",
+      "was_means": "Adults in Cohort 2D must wait 14 days after any other investigational or commercially available leukemia treatment. Investigational means still being tested. Commercially available means already approved and sold. The full rule lists exceptions.",
+      "was_ask": "When did the adult last have another leukemia treatment?"
+    },
+    {
+      "nct_id": "NCT07087002",
+      "position": 7,
+      "kind": "wider",
+      "means": "This choice is for children whose tumor is a CNS neuroblastoma.",
+      "ask": "Did the pathology report name a CNS neuroblastoma, FOXR2-activated?",
+      "was_means": "This choice is for children whose tumor is a CNS neuroblastoma that is FOXR2-activated. FOXR2-activated is a term the trial uses.",
+      "was_ask": "Did the pathology report name a CNS neuroblastoma, FOXR2-activated?"
+    }
+  ]
+}

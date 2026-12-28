@@ -13,6 +13,7 @@ import sys
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,7 @@ import pytest
 from anthropic._models import construct_type
 from anthropic.types.messages import MessageBatchIndividualResponse
 
+from nightingale_coxcomb import ledger
 from nightingale_coxcomb.demo import DEMO_DIR, roles
 from nightingale_coxcomb.demo.batchfiles import RunError
 from nightingale_coxcomb.finder import FINDER_DIR, cli, plain, report, run, runs
@@ -89,6 +91,22 @@ def write_text(params: dict[str, Any]) -> str:
     return json.dumps({"lines": lines})
 
 
+def gaps_text(params: dict[str, Any], gone: Sequence[int]) -> str:
+    asked = re.search(r"each once: ([0-9, ]+)", params["messages"][0]["content"])
+    assert asked is not None
+    lines = [
+        {
+            "position": position,
+            "parts": ["the thing"],
+            "gone": ["a limit"] if position in gone else [],
+            "why": "",
+            "serious": position in gone,
+        }
+        for position in map(int, asked[1].split(", "))
+    ]
+    return json.dumps({"lines": lines})
+
+
 @dataclass
 class Rig:
     finder_dir: Path
@@ -99,6 +117,7 @@ class Rig:
     answers: list[str] = field(default_factory=lambda: ["yes"])
     keys: int = 0
     faults: list[dict[str, Any]] = field(default_factory=list)
+    gone: tuple[int, ...] = ()  # the positions the second reader finds something serious gone from
     replaced: dict[str, MessageBatchIndividualResponse] = field(default_factory=dict)
 
     @property
@@ -134,6 +153,8 @@ class Rig:
         text = (
             write_text(params)
             if custom_id.startswith("w-")
+            else gaps_text(params, self.gone)
+            if custom_id.startswith("g-")
             else json.dumps({"faults": self.faults if custom_id == f"r-{ONE}" else []})
         )
         return succeeded(custom_id, message(text, params["model"], tokens=(1000, 500)))
@@ -211,7 +232,8 @@ def test_a_trial_beside_a_story_is_refused_and_no_flag_lets_it_in(rig: Rig) -> N
 
 
 def test_the_ledgers_room_for_line_8_is_checked_by_the_worst_case(rig: Rig) -> None:
-    full = "2026-12-28,charge,anthropic,8,5.999,runner,nearly all of it"
+    spent = ledger.CAPS["8"] - Decimal("0.001")
+    full = f"2026-12-28,charge,anthropic,8,{spent},runner,nearly all of it"
     rig.ledger.write_text("\n".join([HEADER, full, *LEDGER_ROWS]) + "\n", encoding="utf-8")
     with pytest.raises(spend.SpendRefused, match="over line 8's room"):
         rig.write()
@@ -368,6 +390,56 @@ def test_a_runs_words_can_be_read_again_and_are_not_paid_for_again(rig: Rig) -> 
     path.write_bytes(path.read_bytes() + b"\n")
     with pytest.raises(RunError, match=f"is not {RUN}'s"):
         runs.check_folder(folder)
+
+
+def test_the_second_reader_withholds_what_it_finds_gone_and_is_charged_to_line_8(rig: Rig) -> None:
+    rig.write()
+    rig.collect()
+    rig.gone = (3,)
+    rig.runner.submit(RUN, plain.GAPS, prompt="gaps-v1")
+    sent = rig.client.batches.created[-1]
+    assert {r["custom_id"] for r in sent} == {
+        f"g-{n}-{s}-1" for n in (ONE, TWO) for s in ("inc", "exc")
+    }
+    assert sent[0]["params"]["model"] == "claude-haiku-5-5"
+    assert not rig.runner.evaluate(RUN).shown(ONE, 2)  # sent, and not back yet
+    rig.collect()
+    rig.read()
+    rig.collect()
+    found = rig.runner.evaluate(RUN)
+    assert found.shown(ONE, 2) and not found.shown(ONE, 3) and not found.shown(TWO, 3)
+    assert [row[3] for row in rig.charges()] == ["8", "8", "8"]
+    runs.check_folder(rig.folder)
+    assert "gone, SERIOUS: a limit" in report.render(found)
+    assert "gone, SERIOUS" not in report.render(found, blind=True)
+
+
+def test_mistakes_can_be_planted_in_a_development_run_before_anyone_reads_it(rig: Rig) -> None:
+    rig.write()
+    rig.collect()
+    own = rig.runner.evaluate(RUN).written[ONE][3]
+    line = {
+        **{"nct_id": ONE, "position": 3, "kind": "wider", "means": "The child has something."},
+        **{"ask": own.ask, "was_means": own.means, "was_ask": own.ask},
+    }
+    path = rig.finder_dir / "omissions.json"
+    path.write_text(json.dumps({"schema_version": 1, "run": "gap-1", "lines": [line]}))
+    rig.runner.submit("gap-1", plain.GAPS, prompt="gaps-v1", words_from=RUN, planted=path)
+    first = rig.client.batches.created[-1][0]["params"]["messages"][0]["content"]
+    assert "MEANS: The child has something." in first
+    rig.client.batches.status = "ended"
+    rig.client.batches.result_items = [
+        rig._answer(r["custom_id"], r["params"]) for r in rig.client.batches.created[-1]
+    ]
+    rig.runner.collect("gap-1")
+    found = rig.runner.evaluate("gap-1")
+    assert not found.shown(ONE, 3) and [plant.key for plant in found.plants] == [(ONE, 3)]
+    # The first reader is sent the same words, and no others can be planted now.
+    with pytest.raises(RunError, match="mistakes go in before that"):
+        rig.runner.submit("gap-1", plain.READ, prompt="read-v4", planted=path)
+    rig.runner.submit("gap-1", plain.READ, prompt="read-v4")
+    sent = rig.client.batches.created[-1][0]["params"]["messages"][0]["content"]
+    assert "MEANS: The child has something." in sent
 
 
 # --- waiting, and a whole round in one command ----------------------------------------------------

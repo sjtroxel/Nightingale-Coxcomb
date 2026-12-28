@@ -5,6 +5,7 @@ The trials are invented but for the last section's. No test sends a request.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import re
 from typing import Any
@@ -13,11 +14,12 @@ import pytest
 
 from nightingale_coxcomb import wording
 from nightingale_coxcomb.finder import FINDER_DIR, plain, snapshot, trials
-from nightingale_coxcomb.finder.plain import READ, WRITE, Line, Setting, Trial
+from nightingale_coxcomb.finder.plain import GAPS, READ, WRITE, Line, Setting, Trial
 
 PROMPTS = FINDER_DIR / "prompts"
 WRITER = plain.load_prompt(PROMPTS, WRITE, "plain-v1")
 READER = plain.load_prompt(PROMPTS, READ, "read-v1")
+GAPPER = plain.load_prompt(PROMPTS, GAPS, "gaps-v1")
 HAIKU = Setting("claude-haiku-5-5", "high", 16000)
 SONNET = Setting("claude-sonnet-5-6", "low", 16000)
 
@@ -73,6 +75,10 @@ def reply(value: Any, model: str, stop: str = "end_turn") -> dict[str, Any]:
     text = value if isinstance(value, str) else json.dumps(value)
     message = {"model": model, "stop_reason": stop, "content": [{"type": "text", "text": text}]}
     return {"result": {"type": "succeeded", "message": message}}
+
+
+def words(means: str) -> plain.Written:
+    return plain.Written(1, (), "rule", means, "Is that so?")
 
 
 def written(*items: dict[str, Any]) -> plain.WriteResult:
@@ -253,6 +259,92 @@ def test_your_child_is_for_the_question_only() -> None:
     assert with_line(7, means="Your child must sign.").warnings == ('means says "your"',)
 
 
+@pytest.mark.parametrize(
+    ("rule", "means", "gone"),
+    [
+        ("Age 6 months to 65 years", "The child must be at least 6 months old.", "the number 65"),
+        ("Platelets ≥ 50 x 10^9/L", "Platelets must be 50 or more.", "the number 10"),
+        ("STRATUM I: No relapse", "The cancer must not have come back.", "the group I"),
+        ("Phase 2: DSRCT (Part B2): age 12 to 39", "They must be 12 to 39.", "the group 2, B2"),
+        ("STEP 1: ALT ≤ 3 x ULN, or 5", "ALT must be at most 3 times normal.", "the number 5"),
+        ("At least 14 days, or 21 if treated twice", "Wait 14 days, or longer.", "the number 21"),
+    ],
+)
+def test_code_sees_a_number_or_a_group_that_is_gone(rule: str, means: str, gone: str) -> None:
+    assert gone in plain.missing(line(1, "rule", INC, rule), words(means))
+
+
+@pytest.mark.parametrize(
+    ("rule", "means"),
+    [
+        ("Unable to reach 2nd remission", "They cannot reach a second remission."),
+        ("At least 4 weeks (28 days) since antibodies", "At least 28 days must pass."),
+        ("At least 7 days (1 week) before", "At least 7 days must pass."),
+        ("STEP 1: Albumin >= 2 g/dL", "Albumin must be 2 g/dL or more."),
+        ("GFR ≥ 70 mL/min/1.73 m^2", "GFR must be 70 mL/min/1.73 m² or more."),
+        ("CD19-positive tumor per NCCN (Version 1.2020)", "The tumor has the CD19 marker."),
+        ("WHO Classification (5th edition)", "The WHO classification names it."),
+        ("One of: 1. Another illness 2. No donor", "Another illness, or no donor."),
+        ("Cohorts 1 and 2: age over 6", "In Cohort 2 and Cohort 1, over 6."),
+        ("Arm A: No strong inhibitors", "This group is for children who take none."),
+        ("No fever for 2 days. Phase 1 only:", "There must be no fever for 2 days."),
+        ("eGFR ≥ 70 The equation is: 0.413 x height", "eGFR must be 70 or more."),
+        ("Must be 5 to 9, or 10 to 12", "It must be 5 to 9. The full rule lists more."),
+        ("Must be fifteen or older", "The child must be 15 or older."),
+        ("0 to 20 years", "From birth to 20 years."),
+    ],
+)
+def test_code_lets_a_number_go_that_was_said_another_way(rule: str, means: str) -> None:
+    assert plain.missing(line(1, "rule", INC, rule), words(means)) == ()
+
+
+def test_more_to_read_never_excuses_a_group() -> None:
+    rule = line(1, "rule", INC, "Stratum II: Alive and 20 or younger")
+    assert plain.missing(rule, words("Alive. The full rule lists more.")) == ("the group II",)
+
+
+def test_a_line_without_shown_words_misses_nothing() -> None:
+    rule = line(1, "rule", INC, "Age 6 to 65")
+    failed = dataclasses.replace(words("Age 6."), failures=("too long",))
+    note = dataclasses.replace(words("Age 6."), kind="note")
+    assert plain.missing(rule, failed) == plain.missing(rule, note) == ()
+
+
+# --- the second reader, who looks for what is gone ----
+
+
+GAP_CALLS = plain.gaps_calls(TRIAL, written(*GOOD).lines, GAPPER, HAIKU)
+
+
+def gap(position: int, **changes: Any) -> dict[str, Any]:
+    base = {"position": position, "parts": ["a", "b"], "gone": [], "why": "", "serious": False}
+    return {**base, **changes}
+
+
+def gaps(*items: dict[str, Any]) -> dict[int, plain.Gap]:
+    return plain.check_gaps(GAP_CALLS[0], reply({"lines": list(items)}, HAIKU.model), HAIKU.model)
+
+
+def test_the_second_reader_is_asked_about_the_words_that_passed_and_not_shown_the_question() -> (
+    None
+):
+    (call,) = GAP_CALLS  # the exclusion list has no words here
+    assert (call.request_id, call.positions) == ("g-NCT90000001-inc-1", (4, 5, 6, 7))
+    user = call.body["messages"][0]["content"]
+    assert user.count("MEANS: ") == 4 and "ASK" not in user
+    fields = call.body["output_config"]["format"]["schema"]["properties"]["lines"]["items"]
+    assert list(fields["properties"]) == ["position", "parts", "gone", "why", "serious"]
+
+
+def test_a_serious_gap_withholds_and_a_line_nobody_looked_at_is_withheld_too() -> None:
+    found = gaps(gap(4), gap(5, gone=["the wait"], serious=True), gap(6, gone=["a name"]))
+    assert [found[p].withholds for p in (4, 5, 6, 7)] == [False, True, False, True]
+    assert found[7].failure == "left out of the reply"
+    assert gaps(gap(4), gap(4))[4].withholds
+    bad = gaps(gap(4, parts=[1]), gap(5), gap(6), gap(7))
+    assert all(one.withholds for one in bad.values())
+
+
 # --- the reader's reply ----------------------------------------------------------------------
 
 
@@ -343,7 +435,7 @@ def test_the_writer_is_told_every_never_word_the_check_would_throw_its_words_awa
 
 
 def test_the_prompts_know_no_story() -> None:
-    for prompt in (*WRITERS, *READERS):
+    for prompt in (*WRITERS, *READERS, GAPPER):
         everything = " ".join(prompt.files.values())
         assert not re.search(r"\b(?:Nora|Sam|Jess|Lily|Mia|story|stories)\b", everything)
 

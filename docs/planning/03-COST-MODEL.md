@@ -238,10 +238,10 @@ Listed in the order the money is spent. "Cap" is the most this line may spend be
 | 5 | Demo prompt development on Haiku 5.5: **spent $0.42, 2026-12-23** | $0.42 | $0.42 |
 | 6 | Demo, the Sonnet 5.5 rehearsals ($0.81, spent 2026-12-23), **one** build, and the outside read of its explanations (*was two builds, capped at $5.00*): **spent $6.01, 2026-12-23**; *reopened by $1.50 on 2026-12-27 (his) for the second build, the 7 trials of the corrected draw, and its reads, and closed the same day: **$7.24 in all*** | $7.24 | $7.24 |
 | 7 | **Outside reviews, pre-tag and pre-launch**: a review of the filled `07` before `eval-v1` (at most $0.25, Phase 2.5), then the pre-launch review (`05` Phase 7), via OpenRouter | $1.09 | $1.25 |
-| 8 | The trial finder's plain words, rehearsal and build (*added 2026-12-27, Phase 6.5*) | $4.00 | $6.00 |
+| 8 | The trial finder's plain words, rehearsal and build (*added 2026-12-27, Phase 6.5; $6.00 until 2026-12-28*) | $5.90 | $7.15 |
 | 9 | Your own situation, development and test (*added 2026-12-27, Phase 6.6*) | $1.00 | $2.00 |
-| 10 | Your own situation, its first month live (*added 2026-12-27, Phase 6.6*) | $5.00 | $5.00 |
-| | **Total** | **about $26.49** (*2026-12-27, lines 0-6 as spent; was about $17.20, $15.11, $16.20 and $21.47 before that*) | **$29.65** |
+| 10 | Your own situation, its first month live (*added 2026-12-27, Phase 6.6; $5.00 until 2026-12-28*) | $3.85 | $3.85 |
+| | **Total** | **about $27.24** (*2026-12-28; was about $26.49 on 12-27, with lines 0-6 as spent, and about $17.20, $15.11, $16.20 and $21.47 before that*) | **$29.65** |
 
 **What changed on 2026-12-27 (his, approved ~9:28 AM; `docs/phases/phase-6.6-own-situation.md`, decision 2):** three new lines for Phases 6.5 and 6.6, $13.00 at most. **Lines 1 to 6 are finished and closed at what they spent** ($13.20 together), so
 the caps total **$28.42**, under the $30. Spent so far: $14.83. **The caps are ceilings, not targets:** the cheapest model that passes a bar written first is used, each paid step is rehearsed small, and the free checks run before anything is sent. Line 10's
@@ -249,6 +249,9 @@ central figure is its cap, because nobody knows yet how many people will come. A
 
 **What changed that evening (his, ~4:15 PM; Phase 6.5 IMPLEMENTATION doc, D6):** the rule that decides what a trial is about was found to be faulty, so the demo's draw was corrected, and 7 of its 32 trials are new. Their build and reads are estimated at about $1.40, on **line 6,
 reopened by $1.50**. **It cost $1.23** ($0.75 the build, $0.24 each outside read), and line 6 closed again the same evening at $7.24. The caps total **$29.65**: 35 cents are left, so anything new has to come out of another line.
+
+**What changed on 2026-12-28 (his, ~4:08 PM; Phase 6.5 IMPLEMENTATION doc §13.6):** **$1.15 moved from line 10 to line 8**, which are now $3.85 and $7.15. The first rehearsal of the plain words missed its bar, and the two checks added for what they leave out make a third call for every line. The total is unchanged, $29.65. He also said he would spend $40 on the project if it needed it.
+**The limit stays $30** until something is named that needs more, with its price; line 10 can be looked at again before the launch.
 
 **What changed on 2026-12-23 (his choice of Sonnet for the demo's explanations; Phase 5 Part B doc §10.5):** one build
 measures at about $5.20, not the $2.55 this doc guessed, because every explanation call carries the same long

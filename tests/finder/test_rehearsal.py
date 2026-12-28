@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import dataclasses
+import hashlib
 import json
 import shutil
 from decimal import Decimal
@@ -66,16 +67,33 @@ def saved(tmp_path: Path, value: Any) -> Path:
 # --- the lock ----
 
 
-def test_the_real_lock_names_the_prompts_and_checks_that_are_there() -> None:
+def a_lock(finder_dir: Path) -> None:
+    """A lock on the newest prompts, for a test: the real one comes and goes with development."""
+    newest = {"write": "plain-v3", "gaps": "gaps-v1", "read": "read-v4"}
+    text = f'schema_version = 1\ndate = "2026-12-28"\nseed = 7\nchecks_sha256 = "{CHECKS}"\n'
+    for stage, version in newest.items():
+        sha = plain.load_prompt(finder_dir / "prompts", stage, version).sha256
+        effort = "low" if stage == "read" else "medium"
+        text += (
+            f'[{stage}]\nmodel = "{runs.MODELS[stage]}"\neffort = "{effort}"\nmax_tokens = 16000\n'
+        )
+        text += f'prompt = "{version}"\nprompt_sha256 = "{sha}"\n'
+    (finder_dir / lock.NAME).write_text(text, encoding="utf-8")
+
+
+CHECKS = hashlib.sha256(lock.CHECKS.read_bytes()).hexdigest()
+
+
+def test_the_real_lock_is_what_is_there_when_there_is_one() -> None:
+    if not (REAL / lock.NAME).exists():
+        pytest.skip("nothing is locked: the checks for what is missing are being developed")
     found = lock.load(REAL)
-    versions = {stage: prompt.version for stage, (prompt, _) in found.stages.items()}
-    assert versions == {"write": "plain-v3", "read": "read-v4"}
     assert {s: setting.model for s, (_, setting) in found.stages.items()} == dict(runs.MODELS)
 
 
 def test_a_change_to_a_prompt_or_to_the_checks_breaks_the_lock(tmp_path: Path) -> None:
     shutil.copytree(REAL / "prompts", tmp_path / "prompts")
-    shutil.copy(REAL / lock.NAME, tmp_path / lock.NAME)
+    a_lock(tmp_path)
     lock.load(tmp_path)
     changed = tmp_path / "plain.py"
     changed.write_text(lock.CHECKS.read_text() + "\n")
@@ -237,7 +255,7 @@ def test_a_verdict_must_be_on_a_line_that_was_drawn(tmp_path: Path) -> None:
 
 @pytest.fixture
 def locked(rig: Rig) -> Rig:  # noqa: F811
-    shutil.copy(REAL / lock.NAME, rig.finder_dir / lock.NAME)
+    a_lock(rig.finder_dir)
     rig.runner.changed = lambda _root: []
     return rig
 
@@ -269,6 +287,19 @@ def test_nothing_is_read_before_the_mistakes_are_planted(locked: Rig) -> None:
     locked.collect()
     with pytest.raises(RunError, match="not planted yet"):
         locked.read(prompt=None)
+
+
+def test_a_spent_rehearsals_words_are_practice_and_need_no_lock(locked: Rig) -> None:
+    locked.write(kind="rehearsal", prompt=None)
+    locked.collect()
+    (locked.finder_dir / lock.NAME).unlink()
+    locked.runner.changed = lambda _root: ["src/a.py"]
+    locked.runner.submit("again", plain.GAPS, prompt="gaps-v1", words_from=RUN)
+    record = json.loads((locked.finder_dir / "runs" / "again" / "run.json").read_text())
+    assert record["kind"] == "practice" and record["trials"].keys() == {SHOWN}
+    runs.check_folder(locked.finder_dir / "runs" / "again")
+    with pytest.raises(RunError, match="needs --kind"):
+        locked.runner.submit("third", plain.WRITE, kind="practice", prompt="plain-v1")
 
 
 def test_the_reader_is_sent_the_mistakes_and_they_are_never_shown(

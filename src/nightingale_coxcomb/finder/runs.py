@@ -23,15 +23,22 @@ from nightingale_coxcomb.demo import DEMO_DIR, batchfiles, roles, splitter
 from nightingale_coxcomb.demo.batchfiles import RunError, exactly, load
 from nightingale_coxcomb.demo.requests import Call, Prompt
 from nightingale_coxcomb.finder import lock, plain, rehearsal, snapshot
-from nightingale_coxcomb.finder.plain import READ, WRITE, Setting, Trial
+from nightingale_coxcomb.finder.plain import GAPS, READ, WRITE, Setting, Trial
 
 SCHEMA_VERSION = 1
 LEDGER_LINE = "8"  # planning/03 §4
 DEVELOPMENT = "development"
 REHEARSAL = "rehearsal"  # the 32 trials beside the stories, once, under the lock (§9.4)
 # The build is added once the rehearsal has met its bar.
-RUN_KINDS = (DEVELOPMENT, REHEARSAL)
-MODELS: Mapping[str, str] = {WRITE: "claude-haiku-5-5", READ: "claude-sonnet-5-6"}
+# A spent rehearsal's words, read again with other prompts. It is practice and can meet no bar.
+PRACTICE = "practice"
+RUN_KINDS = (DEVELOPMENT, REHEARSAL, PRACTICE)
+MODELS: Mapping[str, str] = {
+    WRITE: "claude-haiku-5-5",
+    GAPS: "claude-haiku-5-5",
+    READ: "claude-sonnet-5-6",
+}
+PIN_FILES: Mapping[str, str] = {stage: f"{stage}.json" for stage in plain.READERS}
 
 RUN_KEYS = (
     "schema_version",
@@ -47,7 +54,7 @@ RUN_KEYS = (
 )
 SETTING_KEYS = ("model", "effort", "max_tokens", "prompt")
 WORDS_FROM = "words-from.json"  # the run whose written words this one reads again
-EXTRA_FILES = ("run.json", "read.json", WORDS_FROM, lock.NAME, rehearsal.PLANTED)
+EXTRA_FILES = ("run.json", *PIN_FILES.values(), WORDS_FROM, lock.NAME, rehearsal.PLANTED)
 MAY_DIFFER = ("package_version", "git_commit", "git_clean", "date")
 
 # Phase 5's roles, as the kinds of ``plain.py``.
@@ -107,8 +114,8 @@ def load_inputs(finder_dir: Path, nct_ids: Sequence[str], demo_dir: Path = DEMO_
 
 
 def check_trials(kind: str, nct_ids: Sequence[str], known: Known) -> tuple[str, ...]:
-    if kind not in RUN_KINDS:
-        raise RunError(f"a new run needs --kind, one of {', '.join(RUN_KINDS)}")
+    if kind not in (DEVELOPMENT, REHEARSAL):
+        raise RunError(f"a new run needs --kind, {DEVELOPMENT} or {REHEARSAL}")
     listed = tuple(sorted(nct_ids))
     if not listed or len(set(listed)) != len(listed):
         raise RunError("a run needs at least one trial, and each only once")
@@ -184,12 +191,12 @@ def load_run(folder: Path) -> dict[str, Any]:
     return record
 
 
-def load_reader(folder: Path) -> dict[str, Any] | None:
-    path = folder / "read.json"
+def load_reader(folder: Path, stage: str) -> dict[str, Any] | None:
+    path = folder / PIN_FILES[stage]
     if not path.exists():
         return None
     record = exactly(load(path), ("schema_version", "reader"), str(path))
-    return _setting(record["reader"], READ, f"{path}: reader")
+    return _setting(record["reader"], stage, f"{path}: reader")
 
 
 def check_folder(folder: Path) -> None:
@@ -200,7 +207,8 @@ def check_folder(folder: Path) -> None:
         if path.name not in EXTRA_FILES and not ours:
             raise RunError(f"{path}: not a file of a run")
     load_run(folder)
-    load_reader(folder)
+    for stage in plain.READERS:
+        load_reader(folder, stage)
     for stage in plain.STAGES:
         batchfiles.read_stage(folder, stage)
     if (source := words_from(folder)) is not None:
@@ -246,6 +254,10 @@ class Evaluation:
     write_stage: batchfiles.Stage
     whole: dict[str, plain.WriteResult] = field(default_factory=dict)  # by request ID
     written: dict[str, dict[int, plain.Written]] = field(default_factory=dict)
+    gaps_reader: Mapping[str, Any] | None = None
+    gaps_calls: list[Call] = field(default_factory=list)
+    gaps_stage: batchfiles.Stage = field(default_factory=lambda: batchfiles.Stage([]))
+    gaps: dict[str, dict[int, plain.Gap]] = field(default_factory=dict)
     reader: Mapping[str, Any] | None = None
     read_calls: list[Call] = field(default_factory=list)
     read_stage: batchfiles.Stage = field(default_factory=lambda: batchfiles.Stage([]))
@@ -253,17 +265,49 @@ class Evaluation:
     plants: list[rehearsal.Plant] = field(default_factory=list)
 
     def shown(self, nct_id: str, position: int) -> bool:
-        """Its words passed the code, the trial was read, and the reader found nothing serious."""
+        """Its words passed the code, the trial was read, and no reader found anything serious.
+
+        The second reader counts from its first Batch on: a run made before there was one had none."""
         words = self.written.get(nct_id, {}).get(position)
         read = self.read.get(nct_id)
         return (
             words is not None
             and words.shown_to_reader
             and (nct_id, position) not in {plant.key for plant in self.plants}
+            and not self.missing(nct_id, position)
+            and not self.gap_withholds(nct_id, position)
             and read is not None
             and read.failure is None
             and not read.serious(position)
         )
+
+    def missing(self, nct_id: str, position: int) -> tuple[str, ...]:
+        """What code finds gone from the words the readers were sent, planted mistakes included."""
+        sent = rehearsal.plant(self.written, self.plants)
+        line = next(x for x in self.inputs.trials[nct_id].lines if x.position == position)
+        return plain.missing(line, sent[nct_id][position])
+
+    def gap_withholds(self, nct_id: str, position: int) -> bool:
+        if self.gaps_reader is None:
+            return False
+        gap = self.gaps.get(nct_id, {}).get(position)
+        return gap is None or gap.withholds
+
+    def reader_calls(self, stage: str, prompt: Prompt, setting: Setting) -> list[Call]:
+        return (
+            self.build_gaps_calls(prompt, setting)
+            if stage == GAPS
+            else self.build_read_calls(prompt, setting)
+        )
+
+    def build_gaps_calls(self, prompt: Prompt, setting: Setting) -> list[Call]:
+        sent = rehearsal.plant(self.written, self.plants)
+        return [
+            call
+            for n in self.inputs.trials
+            if n in sent
+            for call in plain.gaps_calls(self.inputs.trials[n], sent[n], prompt, setting)
+        ]
 
     def build_read_calls(self, prompt: Prompt, setting: Setting) -> list[Call]:
         """One call for each trial that is written, in the run's order."""
@@ -310,8 +354,9 @@ def evaluate(finder_dir: Path, folder: Path, inputs: Inputs) -> Evaluation:
             found.written[nct_id] = lines
 
     if (planted := folder / rehearsal.PLANTED).exists():
-        found.plants = rehearsal.load_planted(planted, run["run_id"])
-    found.reader = load_reader(folder)
+        found.plants = rehearsal.load_planted(planted, run["run_id"], run["kind"] == REHEARSAL)
+    _read_gaps(found, prompts, folder)
+    found.reader = load_reader(folder, READ)
     found.read_stage = batchfiles.stage_state(folder, READ)
     if found.reader is None:
         if found.read_stage.batches:
@@ -329,3 +374,21 @@ def evaluate(finder_dir: Path, folder: Path, inputs: Inputs) -> Evaluation:
                 prompt.version,
             )
     return found
+
+
+def _read_gaps(found: Evaluation, prompts: Path, folder: Path) -> None:
+    """The second reader's Batches, checked as the first reader's are."""
+    found.gaps_reader = load_reader(folder, GAPS)
+    found.gaps_stage = batchfiles.stage_state(folder, GAPS)
+    if found.gaps_reader is None:
+        if found.gaps_stage.batches:
+            raise RunError(f"run {found.run['run_id']}: has a gaps Batch and no gaps.json")
+        return
+    prompt, setting = pinned(prompts, GAPS, found.gaps_reader)
+    found.gaps_calls = found.build_gaps_calls(prompt, setting)
+    batchfiles.verify_sent(found.gaps_stage, found.gaps_calls)
+    for call in found.gaps_calls:
+        if found.gaps_stage.final(call.request_id):
+            reply = found.gaps_stage.replies.get(call.request_id)
+            lines = plain.check_gaps(call, reply, setting.model)
+            found.gaps.setdefault(call.nct_id, {}).update(lines)

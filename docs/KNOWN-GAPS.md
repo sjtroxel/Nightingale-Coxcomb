@@ -2,13 +2,14 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-28, ~3:45 PM (PHASE 6.5: THE REHEARSAL MISSED ITS BAR; TWO MORE CHECKS COME NEXT)
+## START HERE — where things stand, 2026-12-28, ~4:15 PM (PHASE 6.5: TWO MORE CHECKS BUILT; THE SECOND REHEARSAL NEXT)
 
-> **The plain words are not good enough to build yet.** The runner is built, the prompts were locked and pushed, and the rehearsal ran once on the 32 trials beside the stories (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.6, the end). **It met five rows of its bar and missed four.** The reader caught every rule turned round, but let through plain words that leave something out: 7 of 12 other planted mistakes caught, where 10 were needed.
-> Line 8 is $1.24 of $6.00; the project is at $17.30. **No build, and no tuning on those 32 trials.**
+> **The first rehearsal of the plain words missed its bar** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.6): the reader caught every rule turned round, but not what plain words leave out. **His decision: "it has to pass the bar".** The bar stays.
+> **Two checks for what is left out are built:** one in code, and a second reader (Haiku, `gaps-v2`). In practice on the spent trials, all the checks together caught 12 of 12 of the mistakes where Sonnet alone had caught 7, and 19 of 20 new omissions. They withhold about 10% of good lines. This block rides in "phase 6.5: two checks for what is left out": read its CI first, because the one before it was red for a slow test.
 >
-> **Decided (his, ~3:46 PM): "it has to pass the bar".** The bar stays. Two checks that look only for what is missing are added (one in code, one by Haiku), developed on the eight development trials, then a new lock and a second rehearsal on 32 trials nobody has seen (§13.6, the end). About $1 before any build.
-> **Next: Claude builds both checks, free.** Nothing is waiting to be paid for. This block rides in "phase 6.5: first rehearsal, bar missed, recorded".
+> **Decided (his, ~4:08 PM): $1.15 moved from line 10 to line 8,** now $7.15 and $3.85; the caps still total $29.65. He would spend $40 on the project if it needed it; the limit stays $30 until something is named that needs more. Line 8 is $1.37 spent; the project is at $17.43.
+> **Next, Claude, free:** a new lock, 32 fresh trials drawn by seed from §9.5's first two groups, and their kinds read by Opus before any model writes. **Then the second rehearsal,** about $0.75.
+> **No build before the bar is met.** Steps 6 and 7 (home page, results) do not depend on it.
 > **The Anthropic balance:** the last reading is of 12/23, and the runner refuses to go on it after 12/30.
 
 ### The same afternoon (STEPS 0 TO 3 DONE)

@@ -532,6 +532,36 @@ What is there and wrong stands out beside the rule; what is missing has to be lo
 
 **How it is developed:** on the eight development trials only, over `dev-4`'s saved words, with omissions planted in them. What counts is how many it catches, and how many good lines it costs. **Then a new lock, and a rehearsal on 32 trials that no model and no prompt of ours has seen,** drawn by seed, against the same bar. The first lock stays in `rehearsal-1`'s folder.
 
+**Both checks are built, 2026-12-28 (~4:15 PM), $0:**
+
+- **In code** (`plain.missing`): it withholds a line whose words lose a number or the group the rule names. It flags none of `dev-4`'s 249 lines and 21 of the first rehearsal's 933 (2.3%), most of them real losses: "Stratum I" five times over, a platelet limit's unit, an age of 18 months. *Differs from the decision above, and said here on purpose:* its false alarms were also learned from the 32 trials of the first rehearsal. On the eight alone it looked perfect, and on the 32 it first flagged 76 lines, most of them noise. Those 32 are spent as a test, and the second rehearsal takes others.
+- **The second reader** (`gaps-v1`, Haiku, a stage of its own, `finder gaps`). A line it did not look at is withheld too.
+- **A bug found on the way, and fixed:** the pattern that takes a rule's own "4." off its front could also cut a bracket out of its middle. No earlier run is changed by it: all six still rebuild byte for byte.
+- **The first lock is gone from `demo/finder/`,** since the checks have changed; its copy is in `runs/rehearsal-1/`. A new one comes after development.
+
+**Development, `gap-1`:** `dev-4`'s words with 21 omissions planted (`demo/finder/omissions-1.json`), on lines the seed ordered. Code alone sees four; the other 17 are for the second reader. A real one is there too, which both of the others had missed: NCT05400603 [10].
+
+**`gap-1` read (`gaps-v1`), $0.03: 16 of the 21 omissions caught, 4 of them by code too.** The five missed: two that matter ("(for adults)", and a second kind of tumor that would also do), and three that the line above or the words themselves half say. It did not see NCT05400603 [10] either. It withheld 15 of the other 228 lines (6.6%); by Opus's read about half are real omissions that both of the others had passed, and the rest are strict.
+
+**`gap-2`, practice, is next:** `gaps-v2` over the first rehearsal's 933 lines, which are spent as a test. It carries that rehearsal's twenty mistakes and twenty new omissions (`demo/finder/omissions-2.json`); code alone sees 8 of the 40. The runner marks such a run `practice`, and it can meet no bar.
+
+**CI was red on the commit "first rehearsal, bar missed, recorded",** and not because of it: one accessibility check passed its 5 seconds on a slow machine, and the 26 after it failed because the first was still running. The limit is now 60 seconds (`web/vite.config.ts`).
+
+**`gap-2` read (`gaps-v2`), practice, $0.10 (exactly $0.0971, or $0.000104 a line):**
+
+| | Sonnet alone, in the first rehearsal | With the code check and the second reader |
+|---|---|---|
+| Planted, turned round | 8 of 8 | 8 of 8 |
+| Planted, other kinds | 7 of 12 | **12 of 12** |
+| The twenty new omissions | not tried | **19 of 20**, without Sonnet |
+| Opus's three serious faults | none caught | two caught (by code); NCT01790152 [21] still gets past |
+| Against their list or unclear | 13 of 15 | 13 of 15 |
+
+*It is practice, not a pass:* the trials are spent, and the code check was shaped on them. **What it costs:** 90 of the 893 lines without a planted mistake are withheld (10%). Opus read what is said of each: most are long rules whose words did drop something, and perhaps a third are strict. A line withheld is shown in the trial's own words, as it is without any of this.
+
+**The money no longer fits, and that is a row of the bar.** With a third call the cost is about $0.00077 a line, so the first two groups' 6,859 lines come to about $5.29. Line 8 has $4.63 left, and a second rehearsal takes about $0.75 of it, and $0.50 is held back. Two things help: the second rehearsal's 32 trials are drawn from those same groups, so if it passes their words are used and not paid for again; and the readers' instructions can be cached in the build.
+**About $1 is still missing. It needs his decision on line 8 before the second rehearsal.** The caps already come to $29.65 of the $30.00 (line 6 rose by $1.23 on 12/27), so it can't simply be added: it has to be moved from another line, or fewer trials get plain words. **DECIDED, his, ~4:08 PM: $1.15 moved from line 10,** so line 8 is $7.15.
+
 ## 14. Definition of done
 
 The scope doc's seven, made exact:

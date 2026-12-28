@@ -1,8 +1,11 @@
-"""The two requests behind a trial's plain words, and the checks on their replies (§9.2, §9.3).
+"""The requests behind a trial's plain words, and the checks on their replies (§9.2, §9.3, §13.6).
 
 **The writer** (``plain-v1``) is asked about one list at a time, at most 25 lines a call. **The reader**
 (``read-v1``) is given a whole trial with the plain words that passed the checks here, and is not told who
-wrote them. Neither is given a story or anything about a child: there is no slot for one.
+wrote them. **The second reader** (``gaps-v1``, added 2026-12-28, when the first rehearsal showed that the
+first does not see what is left out) is asked only what is missing, and must take each rule apart before it
+answers; ``missing`` looks for the same in code. None of them is given a story or anything about a child:
+there is no slot for one.
 
 **The prompt text is not here.** Each prompt is a folder under ``demo/finder/prompts/``, never edited in
 place. A slot's value is put in as it is and never read again, because a trial's rule may hold braces.
@@ -32,8 +35,10 @@ from nightingale_coxcomb.demo.roles import evened
 from nightingale_coxcomb.finder import FinderError
 
 WRITE = "write"
+GAPS = "gaps"
 READ = "read"
-STAGES = (WRITE, READ)
+STAGES = (WRITE, GAPS, READ)
+READERS = (GAPS, READ)
 EFFORTS = ("low", "medium", "high")
 MAX_WORDS = 60  # over what a line's two parts say together
 
@@ -54,16 +59,17 @@ ALWAYS_SERIOUS = frozenset(("backwards", "number", "list"))  # whatever the read
 
 SLOTS = {
     WRITE: ("title", "conditions", "list", "purpose", "outline", "positions"),
+    GAPS: ("title", "list", "purpose", "outline", "positions"),
     READ: ("title", "inclusion", "exclusion"),
 }
-_PREFIX = {WRITE: "plain", READ: "read"}
+_PREFIX = {WRITE: "plain", GAPS: "gaps", READ: "read"}
 _FILES = ("system.txt", "user.txt")
 _SLOT = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
-_VERSION = re.compile(r"(plain|read)-v[1-9][0-9]{0,2}")
+_VERSION = re.compile(r"(plain|gaps|read)-v[1-9][0-9]{0,2}")
 
 _TOKEN = re.compile(r"[^\W_]+")
 # The trial's own list mark: "4.", "b)", "(iii)". A model often leaves it out of a copy.
-_OWN_MARK = re.compile(r"\(?(?:[0-9]{1,3}|[A-Za-z]|[ivxIVX]{1,5})[.)]\s+(?=\S)")
+_OWN_MARK = re.compile(r"^\(?(?:[0-9]{1,3}|[A-Za-z]|[ivxIVX]{1,5})[.)]\s+(?=\S)")
 _NUMBER_WORDS = {
     word: str(number)
     for number, word in enumerate(
@@ -75,6 +81,28 @@ _NUMBER_WORDS = {
         start=1,
     )
 } | {"thirty": "30", "sixty": "60", "ninety": "90"}
+_ORDINALS = {"first": "1", "second": "2", "third": "3", "thirds": "3", "fourth": "4", "half": "2"}
+# A number that stands by itself in a rule: not a part of a code ("CD19", "1271.75", "177Lu", "P9404").
+_FREE_NUMBER = re.compile(r"(?<![A-Za-z0-9.,/^-])\d[\d,]*(?:\.\d+)?(?![A-Za-z0-9]*\d|[A-Z]|\.\d)")
+_GROUP_NOUN = r"(?:[Ss]trat(?:um|a|ums)|STRAT(?:UM|A)|[Cc]ohorts?|COHORTS?|[Pp]hases?|[Aa]rms?|[Gg]roups?|[Pp]arts?)"
+_GROUP_NAME = r"(?:[A-F]?[0-9]+[A-Da-d]?|[IVX]+|[A-F])"
+_GROUP = re.compile(rf"\b{_GROUP_NOUN}\s+({_GROUP_NAME})\b")
+_GROUP_STARTS_WITHIN = 40  # characters: a rule that is for a group says so first
+# What a rule says in passing: a group's or a step's own number, a list mark inside the line, a version, a
+# section, a formula.
+_IN_PASSING = re.compile(
+    rf"\b{_GROUP_NOUN}\s+{_GROUP_NAME}\b(?:(?:,|\s+and|\s+&|,\s+and)\s+{_GROUP_NAME}\b)*"
+    r"|\b(?:step|day|dose level|version|section|appendix|protocol|criterion|table|v)\s*\.?\s*\d[\d.]*"
+    r"|\d+(?:st|nd|rd|th)\s+edition"
+    r"|(?:^|(?<=\s))\(?\d{1,2}[.)](?=\s+[A-Za-z])"
+    r"|\[[^\]]*\].*$|\b(?:equation|formula) is:.*$",
+    re.IGNORECASE,
+)
+# The same time twice, "4 weeks (28 days)": either one is enough.
+_TIME = r"(\d+(?:\.\d+)?)\s*(?:hours?|days?|weeks?|months?|years?)"
+_TWICE = re.compile(rf"{_TIME}\s*\(\s*[≥>=~]*\s*{_TIME}\s*\)", re.IGNORECASE)
+_THIS_GROUP = re.compile(r"\bthis (?:group|cohort|choice|part|stratum|phase)\b", re.IGNORECASE)
+_LISTS_MORE = re.compile(r"\bthe full rule\b", re.IGNORECASE)
 _YOU = re.compile(r"\b(?:you|your|we|our|the\s+patient)\b", re.IGNORECASE)
 
 
@@ -220,6 +248,20 @@ def write_schema() -> dict[str, Any]:
     return _object({"lines": {"type": "array", "items": item}})
 
 
+def gaps_schema() -> dict[str, Any]:
+    """The rule's parts come first, so that it is taken apart before the plain words are looked at."""
+    item = _object(
+        {
+            "position": {"type": "integer"},
+            "parts": {"type": "array", "items": {"type": "string"}},
+            "gone": {"type": "array", "items": {"type": "string"}},
+            "why": {"type": "string"},
+            "serious": {"type": "boolean"},
+        }
+    )
+    return _object({"lines": {"type": "array", "items": item}})
+
+
 def read_schema(version: str) -> dict[str, Any]:
     """``why`` comes before the verdict, so the model says what it saw before it names it.
 
@@ -264,7 +306,9 @@ def chunks(trial: Trial, section: str) -> list[tuple[int, ...]]:
     return packed
 
 
-def _rows(trial: Trial, section: str, under: Mapping[int, Written] | None = None) -> str:
+def _rows(
+    trial: Trial, section: str, under: Mapping[int, Written] | None = None, ask: bool = True
+) -> str:
     """A whole list, a line a unit, every heading in its place. ``under`` puts plain words below a line."""
     rows = []
     for line in trial.in_list(section):
@@ -276,7 +320,9 @@ def _rows(trial: Trial, section: str, under: Mapping[int, Written] | None = None
         rows.append(f"{margin}[{line.position}] {text}")
         words = None if under is None else under.get(line.position)
         if words is not None and words.shown_to_reader:
-            rows += [f"{margin}  MEANS: {words.means}", f"{margin}  ASK: {words.ask}"]
+            rows.append(f"{margin}  MEANS: {words.means}")
+            if ask:
+                rows.append(f"{margin}  ASK: {words.ask}")
     return "\n".join(rows) if rows else "(The trial lists no rules here.)"
 
 
@@ -306,6 +352,35 @@ def write_calls(trial: Trial, prompt: Prompt, setting: Setting) -> list[Call]:
                     _body(setting, prompt, user, write_schema()),
                 )
             )
+    return built
+
+
+def gaps_calls(
+    trial: Trial, written: Mapping[int, Written], prompt: Prompt, setting: Setting
+) -> list[Call]:
+    """One call a list, more past 25 lines, over the lines whose words passed. The question is not shown."""
+    built = []
+    for section in LISTS:
+        groups: dict[int, list[int]] = {}
+        for line in trial.in_list(section):
+            words = written.get(line.position)
+            if words is not None and words.shown_to_reader:
+                top = line.lead_ins[0] if line.lead_ins else line.position
+                groups.setdefault(top, []).append(line.position)
+        for number, positions in enumerate(pack(list(groups.values())), start=1):
+            user = _filled(
+                prompt,
+                {
+                    "title": evened(trial.title),
+                    "list": section,
+                    "purpose": _PURPOSE[section],
+                    "outline": _rows(trial, section, written, ask=False),
+                    "positions": ", ".join(str(p) for p in positions),
+                },
+            )
+            request_id = f"g-{trial.nct_id}-{_SHORT[section]}-{number}"
+            body = _body(setting, prompt, user, gaps_schema())
+            built.append(Call(request_id, GAPS, trial.nct_id, section, positions, body))
     return built
 
 
@@ -380,6 +455,35 @@ def _all_numbers(text: str) -> set[str]:
     return numbers(text) | {_NUMBER_WORDS[t] for t in _tokens(text) if t in _NUMBER_WORDS}
 
 
+def missing(line: Line, words: Written) -> tuple[str, ...]:
+    """What the rule has and its plain words don't, as far as code can see: a number, or a group's name.
+
+    Words that say there is more to read ("The full rule lists more.") are let off a number, never a group. It
+    is not one of the checks above, because it came later: what an earlier run sent must still rebuild."""
+    if not words.shown_to_reader:
+        return ()
+    rule = _OWN_MARK.sub("", evened(line.text), count=1)
+    # "... before enrollment. Phase 1 only:": those last words open the next lines, and are right to be gone.
+    if rule.endswith(":") and ". " in rule:
+        rule = rule[: rule.rindex(". ") + 1]
+    found = []
+    if not _LISTS_MORE.search(words.means):
+        said = _all_numbers(words.means)
+        said |= {_ORDINALS[token] for token in _tokens(words.means) if token in _ORDINALS}
+        for first, again in _TWICE.findall(rule):
+            said |= {first, again} if {first, again} & said else set()
+        asked = {
+            number.replace(",", "").rstrip(".")
+            for number in _FREE_NUMBER.findall(_IN_PASSING.sub(" ", rule))
+        }
+        found += [f"the number {number}" for number in sorted(asked - said - {"0"})]
+    groups = {name.upper() for name in _GROUP.findall(rule[:_GROUP_STARTS_WITHIN])}
+    named = {name.upper() for name in _GROUP.findall(words.means)}
+    if groups and not groups & named and not _THIS_GROUP.search(words.means):
+        found.append(f"the group {', '.join(sorted(groups))}")
+    return tuple(found)
+
+
 def _check_line(trial: Trial, line: Line, item: Mapping[str, Any]) -> Written:
     kind = item["kind"]
     means, ask = evened(item["means"]), evened(item["ask"])
@@ -425,7 +529,7 @@ def _items(value: Any, key: str, schema: Mapping[str, Any]) -> list[dict[str, An
     if not isinstance(value[key], list):
         return None
     fields = schema["properties"][key]["items"]["properties"]
-    types = {"integer": int, "string": str, "boolean": bool}
+    types = {"integer": int, "string": str, "boolean": bool, "array": list}
     for item in value[key]:
         if not isinstance(item, Mapping) or set(item) != set(fields):
             return None
@@ -433,6 +537,8 @@ def _items(value: Any, key: str, schema: Mapping[str, Any]) -> list[dict[str, An
             if type(item[name]) is not types[field["type"]]:
                 return None
             if "enum" in field and item[name] not in field["enum"]:
+                return None
+            if field["type"] == "array" and not all(isinstance(one, str) for one in item[name]):
                 return None
     return list(value[key])
 
@@ -461,7 +567,49 @@ def check_written(
     return WriteResult(None, found, sum(len(rest) for rest in by_position.values()))
 
 
-# --- what the reader sent back --------------------------------------------------------------
+# --- what the readers sent back --------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Gap:
+    """What the second reader said of one line. ``failure`` is why it counts as not looked at."""
+
+    position: int
+    failure: str | None
+    parts: tuple[str, ...] = ()
+    gone: tuple[str, ...] = ()
+    why: str = ""
+    serious: bool = False
+
+    @property
+    def withholds(self) -> bool:
+        """A line that was not looked at is not shown either."""
+        return self.failure is not None or self.serious
+
+
+def check_gaps(call: Call, reply: Mapping[str, Any] | None, model: str) -> dict[int, Gap]:
+    value, why = whole_reply(reply, model)
+    items = None if why else _items(value, "lines", gaps_schema())
+    if items is None:
+        why = why or "the reply is not the JSON that was asked for"
+        return {p: Gap(p, why) for p in call.positions}
+    found = {}
+    for position in call.positions:
+        given = [item for item in items if item["position"] == position]
+        if len(given) != 1:
+            said = "left out of the reply" if not given else "in the reply more than once"
+            found[position] = Gap(position, said)
+            continue
+        item = given[0]
+        found[position] = Gap(
+            position,
+            None,
+            tuple(evened(part) for part in item["parts"]),
+            tuple(evened(part) for part in item["gone"]),
+            evened(item["why"]),
+            item["serious"],
+        )
+    return found
 
 
 @dataclass(frozen=True)

@@ -8,6 +8,7 @@
 | ``check`` | What can be recomputed from committed files (inside ``make demo-check``) |
 | ``live`` | Run every search now and compare (network; ``make finder-live``) |
 | ``write`` | Send a run's lists to the writer of plain words. **Paid, after his typed yes** |
+| ``gaps`` | Send the lines that passed to the reader of what is missing. **Paid, after his typed yes** |
 | ``read`` | Send the trials that are written to the reader. **Paid, after his typed yes** |
 | ``round`` | ``write``, wait, ``read``, wait: one key, and a typed yes before each. **Paid** |
 | ``collect`` | Save an ended Batch's replies and charge them to the ledger |
@@ -24,6 +25,7 @@ from __future__ import annotations
 import argparse
 import sys
 from collections.abc import Sequence
+from pathlib import Path
 
 from nightingale_coxcomb import ledger
 from nightingale_coxcomb.demo import DEMO_DIR, DemoError
@@ -155,10 +157,11 @@ def _parser() -> argparse.ArgumentParser:
             "--wait", action="store_true", help="wait for the Batch, then collect it"
         )
         if stage == plain.WRITE:
-            sending.add_argument("--kind", choices=runs.RUN_KINDS)
+            sending.add_argument("--kind", choices=(runs.DEVELOPMENT, runs.REHEARSAL))
             sending.add_argument("--trials", nargs="+", metavar="NCT")
         else:
             sending.add_argument("--words-from", metavar="RUN", help="read that run's words again")
+            sending.add_argument("--planted", type=Path, help="mistakes to put into them first")
     both = commands.add_parser("round")
     both.add_argument("--run", required=True)
     both.add_argument("--kind", choices=(runs.DEVELOPMENT,), required=True)
@@ -239,6 +242,7 @@ def _plain_words(asked: argparse.Namespace, runner: Runner) -> int:
             dry_run=asked.dry_run,
             wait=asked.wait,
             words_from=getattr(asked, "words_from", None),
+            planted=getattr(asked, "planted", None),
         )
     return 0
 

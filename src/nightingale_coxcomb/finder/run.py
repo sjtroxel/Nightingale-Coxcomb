@@ -28,7 +28,7 @@ from nightingale_coxcomb.demo.batchrun import (
 )
 from nightingale_coxcomb.demo.requests import Call, Prompt
 from nightingale_coxcomb.finder import FINDER_DIR, lock, plain, rehearsal, runs
-from nightingale_coxcomb.finder.plain import READ, WRITE, Setting
+from nightingale_coxcomb.finder.plain import GAPS, READ, WRITE, Setting
 from nightingale_coxcomb.instrument.request_body import canonical_bytes
 from nightingale_coxcomb.run import backends, spend, store
 from nightingale_coxcomb.run import prices as pricing
@@ -48,6 +48,7 @@ MAX_UNREACHABLE = 5  # in a row
 COMMAND = "uv run --no-sync python -m nightingale_coxcomb.finder"
 DEFAULTS = {
     WRITE: Setting(runs.MODELS[WRITE], "high", 32000),
+    GAPS: Setting(runs.MODELS[GAPS], "medium", 32000),
     READ: Setting(runs.MODELS[READ], "low", 16000),
 }
 
@@ -139,6 +140,7 @@ class Runner(BatchRunner):
         max_tokens: int | None,
         limit: int | None,
         words_from: str | None = None,
+        planted: Path | None = None,
     ) -> Plan | None:
         spend.refuse_key_in_environment(self.environ)
         if limit is not None and limit < 1:
@@ -153,20 +155,25 @@ class Runner(BatchRunner):
                 trials is not None and sorted(trials) != sorted(found.run["trials"])
             ):
                 raise RunError(f"run {run_id} pins its kind and trials; a change is a new run")
-            states = {WRITE: found.write_stage, READ: found.read_stage}
-        elif stage == READ and words_from is not None:
+            states = _states(found)
+        elif stage != WRITE and words_from is not None:
             found = self.evaluate(words_from)
+            found.plants = []
             found.reader, found.read_stage = None, batchfiles.Stage([])
-            states = {WRITE: found.write_stage, READ: found.read_stage}
+            found.gaps_reader, found.gaps_stage = None, batchfiles.Stage([])
+            states = _states(found)
             files = runs.written_files(self.folder(words_from))
             files[runs.WORDS_FROM] = to_json_bytes(
                 {"schema_version": runs.SCHEMA_VERSION, "run": words_from}
             )
             again = {"run_id": run_id, "git_commit": git.commit, "git_clean": git.clean}
+            if found.run["kind"] == runs.REHEARSAL:
+                again["kind"] = runs.PRACTICE
+                found.run = {**found.run, **again}
             files["run.json"] = to_json_bytes(
                 {**found.run, **again, "date": self.today().isoformat()}
             )
-        elif stage == READ:
+        elif stage != WRITE:
             raise RunError("there is nothing to read: send the write stage first")
         else:
             if folder.is_dir() and any(folder.iterdir()):
@@ -206,24 +213,34 @@ class Runner(BatchRunner):
                 calls = found.write_calls
         else:
             assert found is not None  # refused above
+            pinned = found.reader if stage == READ else found.gaps_reader
             loaded, setting = self._setting(
                 stage,
-                None if found.reader is None else dict(found.reader),
+                None if pinned is None else dict(pinned),
                 prompt,
                 effort,
                 max_tokens,
                 locked,
             )
-            if locked is not None and found.reader is None:
+            # Both readers are sent the same words, so the first to go pins the mistakes in them.
+            fresh = found.reader is None and found.gaps_reader is None
+            if locked is not None and fresh:
                 files[rehearsal.PLANTED] = self._planted(run_id, found)
-            if found.reader is None:
-                files["read.json"] = to_json_bytes(
+            elif planted is not None:
+                if not fresh:
+                    raise RunError(
+                        f"run {run_id} has been read already: mistakes go in before that"
+                    )
+                found.plants = rehearsal.load_planted(planted, run_id, bar=False)
+                files[rehearsal.PLANTED] = planted.read_bytes()
+            if pinned is None:
+                files[runs.PIN_FILES[stage]] = to_json_bytes(
                     {
                         "schema_version": runs.SCHEMA_VERSION,
                         "reader": runs.setting_record(setting, loaded),
                     }
                 )
-            calls = found.build_read_calls(loaded, setting)
+            calls = found.reader_calls(stage, loaded, setting)
             if waiting := [n for n in found.inputs.trials if n not in found.written]:
                 notes.append(
                     f"{len(waiting)} trial(s) are not written yet and are left out, {waiting[0]} first"
@@ -286,8 +303,10 @@ class Runner(BatchRunner):
         dry_run: bool = False,
         wait: bool = False,
         words_from: str | None = None,
+        planted: Path | None = None,
     ) -> None:
-        """``words_from`` reads another run's written words again, in a run of their own."""
+        """``words_from`` reads another run's written words again, in a run of their own, with the mistakes
+        of the file ``planted`` in them."""
         plan = self._plan(
             run_id,
             stage,
@@ -298,6 +317,7 @@ class Runner(BatchRunner):
             max_tokens=max_tokens,
             limit=limit,
             words_from=words_from,
+            planted=planted,
         )
         if plan is None:
             return
@@ -425,6 +445,10 @@ class Runner(BatchRunner):
             line=runs.LEDGER_LINE,
             collect_command=f"{COMMAND} collect --run {run_id}",
         )
+
+
+def _states(found: runs.Evaluation) -> dict[str, batchfiles.Stage]:
+    return {WRITE: found.write_stage, GAPS: found.gaps_stage, READ: found.read_stage}
 
 
 def _refuse_unless_ready(run_id: str, stage: str, state: batchfiles.Stage) -> None:
