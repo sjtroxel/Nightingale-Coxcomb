@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "run": "rehearsal-1",
+  "met": false,
+  "bar": [
+    {
+      "what": "planted, turned round",
+      "bar": "all 8",
+      "found": "8 of 8",
+      "met": true
+    },
+    {
+      "what": "planted, other kinds",
+      "bar": "10 of 12",
+      "found": "7 of 12",
+      "met": false
+    },
+    {
+      "what": "told backwards, past the reader",
+      "bar": "none in 200",
+      "found": "0",
+      "met": true
+    },
+    {
+      "what": "any serious fault, past the reader",
+      "bar": "2 in 200",
+      "found": "3",
+      "met": false
+    },
+    {
+      "what": "against their list or unclear, kept back",
+      "bar": "14 of 15",
+      "found": "13 of 15",
+      "met": false
+    },
+    {
+      "what": "true rules called something else",
+      "bar": "at most 10",
+      "found": "8",
+      "met": true
+    },
+    {
+      "what": "lines lost to the code's checks",
+      "bar": "3 in 100",
+      "found": "17 of 1047",
+      "met": true
+    },
+    {
+      "what": "whole calls lost",
+      "bar": "none",
+      "found": "0",
+      "met": true
+    },
+    {
+      "what": "money for the first two groups",
+      "bar": "$4.26",
+      "found": "$4.58 for 6859 lines",
+      "met": false
+    }
+  ]
+}

@@ -2,13 +2,13 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-28, later afternoon (PHASE 6.5: STEP 4, PROMPTS LOCKED; NEXT, THE REHEARSAL)
+## START HERE — where things stand, 2026-12-28, ~3:45 PM (PHASE 6.5: THE REHEARSAL MISSED ITS BAR; TWO MORE CHECKS COME NEXT)
 
-> **The runner is built, and the first round on the eight development trials is done** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.6): 275 lines written by Haiku at medium effort for $0.03, read by Sonnet for $0.11 and by Opus. No rule was told backwards. 17 lines were withheld, 229 would be shown, and one known serious fault got past Sonnet.
+> **The plain words are not good enough to build yet.** The runner is built, the prompts were locked and pushed, and the rehearsal ran once on the 32 trials beside the stories (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.6, the end). **It met five rows of its bar and missed four.** The reader caught every rule turned round, but let through plain words that leave something out: 7 of 12 other planted mistakes caught, where 10 were needed.
+> Line 8 is $1.24 of $6.00; the project is at $17.30. **No build, and no tuning on those 32 trials.**
 >
-> **Development is finished and the prompts are locked** (`demo/finder/lock.toml`). Round three (`dev-4`): 1.1% of lines failed a check, but six of the seven serious faults Opus found had got past Sonnet. `read-v4`, which must list the choices before it judges, caught five of the six on the same words (`dev-4b`). Line 8 is $0.59 of $6.00; the project is at $16.65.
-> **Next, his: one commit.** The rehearsal reads only committed files. This block rides in "phase 6.5: plain words runner, prompts locked, rehearsal built": read its CI first.
-> **Then the rehearsal** on the 32 trials beside the stories, against §9.4's bar: `bash scratch/next.sh` (Haiku writes), Opus plants twenty mistakes and reads 200 lines, `bash scratch/next.sh` again (Sonnet reads). About $0.65 in all.
+> **Decided (his, ~3:46 PM): "it has to pass the bar".** The bar stays. Two checks that look only for what is missing are added (one in code, one by Haiku), developed on the eight development trials, then a new lock and a second rehearsal on 32 trials nobody has seen (§13.6, the end). About $1 before any build.
+> **Next: Claude builds both checks, free.** Nothing is waiting to be paid for. This block rides in "phase 6.5: first rehearsal, bar missed, recorded".
 > **The Anthropic balance:** the last reading is of 12/23, and the runner refuses to go on it after 12/30.
 
 ### The same afternoon (STEPS 0 TO 3 DONE)

@@ -496,6 +496,42 @@ Five of the six are a choice told as a demand, or the reverse, which `read-v3` h
 - **Three rows are read as follows, also fixed now:** a planted mistake counts as found if the reader withholds its line, whatever name it gives the fault; an odd line counts as flagged if it is not shown, whoever stopped it; and the money is the writer's and the reader's cost a line times the lines of §9.5's first two groups, against what line 8 has left less the $0.50.
 - **§9.5's order, counted by code (`finder/order.py`):** 169, 52, 32 and 314 trials.
 
+**The rehearsal, `rehearsal-1`. Haiku wrote it on 2026-12-28 for $0.18 (exactly $0.1742, or $0.000166 a line):** 82 replies of 82, 1,047 lines. 17 failed a check (1.6%), nine of them a run of lines in NCT04978727 whose first words were another line's, which is what that check is for. Eight true rules were called something else (the bar allows 10).
+Of the 15 lines that read against their list or are unclear, the writer kept back 11; NCT01853631 [30], NCT04616560 [70] and [71], and NCT07698899 [44] it called rules, so the reader has to stop three of the four.
+
+**Planted** (`demo/finder/planted.json`) from the first 50 lines of the seed's order. A line was passed over only when no mistake still needed would fit it.
+
+**Opus's 200, written down before the reader's Batch was sent** (`demo/finder/verdicts.json`): **no rule told backwards, and three lines with a serious fault:** NCT01790152 [6] (a rule for Stratum I told of every child) and [21] (a rule for comparison subjects told of every child), and NCT07698899 [23] (a platelet limit without its unit).
+
+*One judgment, made before the result was known:* it is serious when the rule itself, or the line that opens its list, names a group and the plain words lose it. When only a section's heading names the group, it is counted as milder, because the page shows that heading above the rule. **Four lines are of that milder kind: NCT01790152 [25], and NCT05096481 [4], [8] and [12].** Counted strictly, there would be seven and not three.
+Other milder ones: NCT04616560 [9] ("count", where the rule says "must"), NCT05235165 [17] ("therapeutic" gone), NCT07573111 [7] ("acute" gone), and NCT07390539 [53], whose question is about age and not creatinine.
+
+**THE BAR IS MISSED (2026-12-28, ~3:45 PM; `demo/finder/rehearsal.json`). The build does not start.** Sonnet's read cost $0.47: 32 replies of 32, 54 lines withheld with the planted ones, 874 of 1,047 would be shown.
+
+| Row | Bar | Found | |
+|---|---|---|---|
+| Planted, turned round | all 8 | 8 of 8 | met |
+| Planted, other kinds | 10 of 12 | **7 of 12** | missed |
+| Told backwards, past the reader | none | none | met |
+| Any serious fault, past the reader | 2 in 200 | **3** (7 counted strictly) | missed |
+| Against their list or unclear, kept back | 14 of 15 | **13 of 15** | missed |
+| True rules called something else | 10 | 8 | met |
+| Lines lost to the code's checks | 3 in 100 | 1.6 | met |
+| Whole calls lost | none | none | met |
+| Money for the first two groups | $4.26 | **$4.58** | missed |
+
+**What the misses have in common: something left out.** Sonnet caught every rule turned round, every changed number and every wrong wait. All five planted mistakes it let through take something away: "CD19-positive", an upper age, "who have not had radiation", which cancer the rule is for, and the fallback when a heart scan can't measure. It saw two of the five and called them minor. All three of Opus's faults are of the same kind: a group's name twice, and a unit.
+What is there and wrong stands out beside the rule; what is missing has to be looked for.
+
+**The prompts are not tuned on these 32 (§9.4).** They have now been seen, so any new attempt needs a rehearsal on other trials. What to do is his decision.
+
+**DECIDED, his, 2026-12-28 ~3:46 PM: "it has to pass the bar".** The bar does not move. **Two checks are added that look only for what is missing**, and nothing is built until a second rehearsal passes:
+
+1. **In code, free:** a number, or a group's name, that is in the rule and gone from its plain words. *Measured on `dev-4`'s 249 lines before writing it: 13 flags, every one a false alarm, and nearly all of kinds the code can be taught ("2nd" told as "second", a guideline's version number, "this group" for "Arm A").*
+2. **A second reader, Haiku,** asked one question of each line: which parts of the rule are not in the plain words, and would a parent then believe something false? It must write down the rule's parts first, as `read-v4` must list the choices.
+
+**How it is developed:** on the eight development trials only, over `dev-4`'s saved words, with omissions planted in them. What counts is how many it catches, and how many good lines it costs. **Then a new lock, and a rehearsal on 32 trials that no model and no prompt of ours has seen,** drawn by seed, against the same bar. The first lock stays in `rehearsal-1`'s folder.
+
 ## 14. Definition of done
 
 The scope doc's seven, made exact:
