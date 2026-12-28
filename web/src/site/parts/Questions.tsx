@@ -3,6 +3,7 @@ import type { List } from "../read/records";
 import { cardId } from "../trial";
 import { typeset } from "../words";
 import type { Say } from "../words";
+import { PrintBar } from "./PrintBar";
 
 export const QUESTIONS_ID = "questions";
 
@@ -108,22 +109,13 @@ export function Questions({ say, name, lists }: QuestionsProps) {
           )}
         </div>
       ))}
-      <div className="q-print" hidden>
-        {/* The page's script fills this in; "#" stands for the count. */}
-        <p role="status" data-one={say("chosen-one")} data-many={say("chosen-many", { count: "#" })} />
-        <button
-          type="button"
-          className="button"
-          data-print="questions"
-          data-all={say("print-questions")}
-          data-chosen={say("print-chosen")}
-        >
-          {say("print-questions")}
-        </button>
-        <button type="button" className="button" data-print="page">
-          {say("print-page")}
-        </button>
-      </div>
+      <PrintBar
+        one={say("chosen-one")}
+        many={say("chosen-many", { count: "#" })}
+        all={say("print-questions")}
+        chosen={say("print-chosen")}
+        page={say("print-page")}
+      />
     </section>
   );
 }

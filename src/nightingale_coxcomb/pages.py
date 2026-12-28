@@ -175,7 +175,10 @@ def tallies(blocks: Sequence[tuple[str, bool]]) -> list[int]:
 
 def check_page(html: str, name: str) -> list[str]:
     """What is wrong with one page's words, as messages that never carry them."""
-    words = read_page(html)
+    return check_words(read_page(html), name)
+
+
+def check_words(words: Words, name: str) -> list[str]:
     head = [
         wording.Entry(text, "own", f"{name}, title or description {i}")
         for i, text in enumerate(words.head, start=1)
@@ -198,11 +201,10 @@ def run_check(folder: Path) -> int:
     faults: list[str] = []
     own = quoted = 0
     for page in pages:
-        html = page.read_text(encoding="utf-8")
-        faults += check_page(html, str(page.relative_to(folder)))
-        body = read_page(html).body
-        own += sum(mine for _, mine in body)
-        quoted += sum(not mine for _, mine in body)
+        words = read_page(page.read_text(encoding="utf-8"))
+        faults += check_words(words, str(page.relative_to(folder)))
+        own += sum(mine for _, mine in words.body)
+        quoted += sum(not mine for _, mine in words.body)
     print(f"pages-check: {len(pages)} pages, {own} blocks of the site's own words, {quoted} quoted")
     for fault in faults:
         print(f"pages-check FAILED: {fault}", file=sys.stderr)

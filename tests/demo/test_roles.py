@@ -133,7 +133,7 @@ def test_the_heading_that_says_the_words_wins_over_a_longer_one_that_holds_them(
         {"position": 2, "kind": splitter.HEADING, "text": "BLOOD"},
         {"position": 3, "kind": splitter.HEADING, "text": "Consented for blood tests:"},
     ]
-    found = roles._heading_positions(
+    found = roles.heading_positions_of(
         units, 3, ["Group A", "BLOOD", "Consented for blood tests"], ""
     )
     assert found == (1, 2, 3)

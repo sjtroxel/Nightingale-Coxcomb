@@ -2,7 +2,18 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-28, morning (PHASE 6.5: STEPS 0 TO 2 DONE)
+## START HERE — where things stand, 2026-12-28, afternoon (PHASE 6.5: STEPS 0 TO 3 DONE)
+
+> **Step 3 is done** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.5): 622 trial pages at `/trials/NCT.../`, 567 with their rules on two lists and 55 whole; each asks ClinicalTrials.gov whether its rules have changed; notes that stay on the page. No plain words yet, and nothing links to them until step 6. $0.
+> It rides in the commit "phase 6.5: 622 trial pages, a live check, notes": read its CI first.
+>
+> **Two small faults on the story pages are fixed** (his yes; §13.5): an empty "can't include" list on Jess's NCT01790152, and headings missing on Lily's NCT00588068 and NCT04897321. 43 new pieces of wording are drafts until step 6.
+>
+> **Heavy commands: one at a time, inside a memory limit.** The laptop went down three times on 12/28. The tests are fixed (two workers, 1.3 GB), but browsers, test suites and builds must not be run side by side on it.
+>
+> **Next: step 4,** the runner and the prompts for the plain words: its first two requests need his typed yes and a fresh reading of the Anthropic balance.
+
+### The same morning (STEPS 0 TO 2)
 
 > **D1 to D5 are approved, all as recommended (his, ~7:37 AM),** and the dated patches are made. The plan is `docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md`; its §13 is the order of work.
 >
@@ -14,7 +25,7 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >
 > **All of steps 0 to 2 rides in the commit "phase 6.5: cancer list, snapshot, rules in two languages"** (*earlier than the doc planned, so that a day's work is not left loose*): read its CI first.
 >
-> **Next: step 3,** the pages of the 622 trials, without plain words yet; the check against the live record; the notes. Port them from `scratch/previews/finder-2026-12-28/`.
+> ~~**Next: step 3,** the pages of the 622 trials.~~ *Done the same day.*
 
 ### The evening before (PHASE 6 PART A BUILT, ALL SEVEN STEPS; PHASE 6.5'S IMPLEMENTATION DOC DRAFTED)
 

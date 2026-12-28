@@ -1,11 +1,17 @@
 /** A trial's split (`demo/split/`): the trial's own text cut into units. A record names headings by position in it. */
-import { field, int, list, nullable, object, schema, str } from "./shape";
+import { field, int, list, nullable, object, oneOf, schema, str } from "./shape";
 import type { At } from "./shape";
+import { LISTS } from "./records";
+import type { List } from "./records";
 
 export interface Unit {
   position: number;
   kind: string;
   text: string;
+  /** The list it is on; null above the trial's first. */
+  list: List | null;
+  /** How many of the trial's headings stand above it. */
+  depth: number;
 }
 
 export interface Split {
@@ -30,14 +36,16 @@ function readUnit(value: unknown, at: At): Unit {
   const o = object(value, UNIT_KEYS, at);
   int(o.start, field(at, "start"));
   int(o.end, field(at, "end"));
-  list(o.headings, str, field(at, "headings"));
+  const headings = list(o.headings, str, field(at, "headings"));
   list(o.lead_ins, int, field(at, "lead_ins"));
-  nullable(o.section, str, field(at, "section"));
+  const section = nullable(o.section, (v, a) => oneOf(v, LISTS, a), field(at, "section"));
   str(o.text_as_served, field(at, "text_as_served"));
   return {
     position: int(o.position, field(at, "position")),
     kind: str(o.kind, field(at, "kind")),
     text: str(o.text, field(at, "text")),
+    list: section,
+    depth: headings.length,
   };
 }
 

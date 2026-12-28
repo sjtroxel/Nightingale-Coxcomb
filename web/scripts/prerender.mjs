@@ -11,7 +11,7 @@ const WEB = fileURLToPath(new URL("../", import.meta.url));
 const ROOT = join(WEB, "..");
 const DIST = join(WEB, "dist");
 
-const { BUILD, FACES, fileOf, filesNamed, previewPath, previewSvg, renderSite } = await import(
+const { BUILD, FACES, fileOf, filesNamed, previewPath, previewSvg, renderFinder, renderSite } = await import(
   pathToFileURL(join(WEB, "node_modules/.site-build/render.js")).href
 );
 
@@ -30,6 +30,7 @@ const assets = {
   printStylesheet: address("src/site/print.css"),
   script: address("src/site/mode.ts"),
   pageScript: address("src/site/page.ts"),
+  finderScript: address("src/site/finder/trial.ts"),
   // The two upright fonts are fetched first.
   fonts: [
     address("src/site/fonts/atkinson-hyperlegible-next.woff2"),
@@ -37,25 +38,25 @@ const assets = {
   ],
 };
 
-const pages = renderSite({ root: ROOT, build: BUILD, assets });
+const options = { root: ROOT, build: BUILD, assets };
+const pages = [...renderSite(options), ...renderFinder(options)];
 for (const page of pages) {
   const file = join(DIST, fileOf(page.path));
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, page.html);
 }
 
-// The picture a shared link to each page shows.
+// The picture a shared link to each page shows. The finder's trials share one.
 assertFaces(Object.values(FACES));
 const measure = makeMeasure(FACES);
 mkdirSync(join(DIST, "previews"), { recursive: true });
-for (const { preview } of pages)
+const previews = new Map(pages.map(({ preview }) => [preview.name, preview]));
+for (const preview of previews.values())
   writeFileSync(join(DIST, fileOf(previewPath(preview.name))), rasterize(previewSvg(preview, measure)));
 
-const named = [...pages.map((page) => page.html), readFileSync(join(DIST, assets.stylesheet), "utf8")];
-for (const text of named) {
-  for (const file of filesNamed(text)) {
-    if (!existsSync(join(DIST, file))) throw new Error(`prerender: a page names /${file}, which dist/ lacks`);
-  }
+const texts = [...pages.map((page) => page.html), readFileSync(join(DIST, assets.stylesheet), "utf8")];
+for (const file of new Set(texts.flatMap(filesNamed))) {
+  if (!existsSync(join(DIST, file))) throw new Error(`prerender: a page names /${file}, which dist/ lacks`);
 }
 
-console.log(`prerender: ${pages.length} pages and their preview images written`);
+console.log(`prerender: ${pages.length} pages and ${previews.size} preview images written`);

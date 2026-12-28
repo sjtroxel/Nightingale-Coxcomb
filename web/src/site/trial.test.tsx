@@ -51,6 +51,7 @@ const pages = new Map(
       printStylesheet: "/assets/print.css",
       script: "/assets/m.js",
       pageScript: "/assets/p.js",
+      finderScript: "/f.js",
       fonts: [],
     },
   }).map(({ path, html }) => [path, html]),
@@ -157,6 +158,25 @@ describe("check 1: every line of every trial is on its page, once and in its pla
     const shown = [...doc.querySelectorAll(".own-heading")].map((h) => squashed(h.textContent));
     for (const position of new Set(lines.flatMap((line) => line.headings)))
       expect(shown.includes(squashed(words.get(position))), String(position)).toBe(true);
+  });
+
+  it("shows a heading that no rule names, and says so when a list has no rules", () => {
+    const page = (nct: string) => trials.find((trial) => trial.nct === nct)!.doc;
+    const own = [...page("NCT00588068").querySelectorAll(".own-heading")].map((h) => h.textContent);
+    expect(own).toEqual(["PK DRAW INCLUSION CRITERIA (FOR PK DRAWS ONLY):", "PK Draw Inclusion Criteria"]);
+    // Its second part, treatment, starts over with lists of its own.
+    const parts = [...page("NCT04897321").querySelectorAll(".own-heading")].map((h) => h.id);
+    expect(parts).toEqual(["heading-2", "heading-18", "heading-19", "heading-41"]);
+    const bare = trials.flatMap(({ nct, doc }) =>
+      [...doc.querySelectorAll("section.rules")]
+        .filter((section) => section.querySelector(".card") === null)
+        .map((section) => [
+          nct,
+          section.getAttribute("aria-labelledby"),
+          section.querySelector("p")?.textContent,
+        ]),
+    );
+    expect(bare).toEqual([["NCT01790152", "exclusion", say("no-rules")]]);
   });
 
   it.each(trials)("$nct closes the sections without a count", ({ doc, name }) => {

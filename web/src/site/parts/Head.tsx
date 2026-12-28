@@ -11,6 +11,8 @@ export interface Assets {
   script: string;
   /** The trial pages' own script (src/site/page.ts). */
   pageScript: string;
+  /** The script of a trial the finder lists (src/site/finder/trial.ts). */
+  finderScript: string;
   /** The fonts to fetch first: the two upright ones. */
   fonts: readonly string[];
 }
@@ -22,6 +24,8 @@ export interface PageHead {
   image: { path: string; alt: string };
   /** Whether the page has a list that follows the reader. */
   follows: boolean;
+  /** Whether the page asks ClinicalTrials.gov if its rules have changed. */
+  asks: boolean;
 }
 
 /**
@@ -68,6 +72,7 @@ export function Head({ page, assets, build }: { page: PageHead; assets: Assets; 
       {build.dirty && <meta name="build-dirty" content="true" />}
       <script src={assets.script} />
       {page.follows && <script src={assets.pageScript} defer />}
+      {page.asks && <script src={assets.finderScript} defer />}
     </head>
   );
 }

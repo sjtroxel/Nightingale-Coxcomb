@@ -43,6 +43,11 @@ export function trialPath(slug: string, nct: string): string {
   return `${storyPath(slug)}${nct}/`;
 }
 
+/** The page of a trial the finder lists, read beside no story. The 32 of the stories have one of these too. */
+export function finderPath(nct: string): string {
+  return `/trials/${nct}/`;
+}
+
 export type Route =
   | { kind: "home" | "help" | "about" | "not-found"; path: string }
   | { kind: "story"; path: string; story: StoryPage }

@@ -11,7 +11,11 @@
 //   - the browser reports an error, which includes anything the security policy blocks;
 //   - axe-core finds a fault, color contrast included, which the Vitest run cannot see (at two sizes, one in each mode);
 //   - a reader using only the keyboard reaches something they cannot see: no focus ring, or hidden under a bar;
-//   - the page as printed shows what it should not, or leaves out a rule or a chosen question.
+//   - the page as printed shows what it should not, or leaves out a rule or a chosen question;
+//   - a page asks another host for anything, but for the one question a trial of the finder asks ClinicalTrials.gov.
+//
+// ClinicalTrials.gov's answers are made up here, so that no run depends on it: the same rules, changed ones, a trial that has
+// closed, and no answer. The security policy is the real one, so a page that could not ask would be seen.
 //
 // `--shots` also saves one sheet of small pictures for each page type and browser, to look at.
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
@@ -52,7 +56,73 @@ const engines = named.length === 0 ? ["chromium"] : named;
 // Pages open at once in each engine; the engines run side by side.
 const AT_ONCE = engines.length === 1 ? 6 : 4;
 
-/** One of each page type; of the trials, the heaviest and the lightest file. */
+/** The trials the finder lists: the heaviest page, one shown whole, and a middling one after each other answer. */
+function finderTypes() {
+  const all = readdirSync(join(WEB, "dist/trials"))
+    .map((nct) => ({
+      nct,
+      path: `/trials/${nct}/`,
+      html: readFileSync(join(WEB, "dist/trials", nct, "index.html"), "utf8"),
+    }))
+    .sort((a, b) => a.html.length - b.html.length);
+  const listed = all.filter(({ html }) => html.includes('class="on-page"'));
+  const whole = all.filter(({ html }) => !html.includes('class="on-page"'));
+  const middling = listed[Math.floor(listed.length / 2)];
+  const type = (name, { nct, path }, answer) => ({ name, path, nct, answer });
+  return [
+    type("trial-rules", listed.at(-1), "same"),
+    type("whole", whole.at(-1), "same"),
+    type("changed", middling, "changed"),
+    type("closed", middling, "closed"),
+    type("none", middling, "none"),
+  ];
+}
+
+const API = "https://clinicaltrials.gov/api/v2/studies/";
+const NEW_RULES =
+  "Inclusion Criteria:\n\n* Age \\>= 2 years\n  * With a part\n\nExclusion Criteria:\n\n* None";
+const snapshots = join(WEB, "../demo/finder/snapshot");
+const criteria = new Map(
+  readdirSync(join(snapshots, readdirSync(snapshots).sort().at(-1)))
+    .filter((name) => /^studies-\d+\.json$/.test(name))
+    .flatMap(
+      (name) =>
+        JSON.parse(readFileSync(join(snapshots, readdirSync(snapshots).sort().at(-1), name), "utf8")).studies,
+    )
+    .map(({ protocolSection: s }) => [s.identificationModule.nctId, s.eligibilityModule.eligibilityCriteria]),
+);
+
+/** Answers for ClinicalTrials.gov, and refuses every other host. */
+async function answerFor(context, type, faults) {
+  await context.route(
+    (url) => url.hostname !== "127.0.0.1",
+    async (route) => {
+      const url = route.request().url();
+      if (
+        type.nct === undefined ||
+        url !== `${API}${type.nct}?fields=NCTId,OverallStatus,EligibilityCriteria`
+      ) {
+        faults.push(`asked for ${url.slice(0, 120)}`);
+        return route.abort();
+      }
+      if (type.answer === "none") return route.fulfill({ status: 500, body: "" });
+      return route.fulfill({
+        headers: { "Access-Control-Allow-Origin": "*" },
+        json: {
+          protocolSection: {
+            identificationModule: { nctId: type.nct },
+            statusModule: { overallStatus: type.answer === "closed" ? "COMPLETED" : "RECRUITING" },
+            eligibilityModule: {
+              eligibilityCriteria: type.answer === "changed" ? NEW_RULES : criteria.get(type.nct),
+            },
+          },
+        },
+      });
+    },
+  );
+}
+
+/** One of each page type; of the trials beside a story, the heaviest and the lightest file. */
 function pageTypes() {
   const stories = join(WEB, "dist/stories");
   const trials = readdirSync(stories)
@@ -68,6 +138,7 @@ function pageTypes() {
     { name: "help", path: "/help/" },
     { name: "about", path: "/about/" },
     { name: "not-found", path: "/404.html" },
+    ...finderTypes(),
   ];
 }
 
@@ -139,7 +210,7 @@ function focusFault() {
   const style = getComputedStyle(el);
   const name = `${el.tagName.toLowerCase()}.${el.className || "-"} "${el.textContent.trim().slice(0, 28)}"`;
   const box = el.getClientRects()[0] ?? el.getBoundingClientRect();
-  const at = [...document.querySelectorAll("a, button, summary, input, main")].indexOf(el);
+  const at = [...document.querySelectorAll("a, button, summary, input, textarea, main")].indexOf(el);
   if (style.outlineStyle === "none" || Number.parseFloat(style.outlineWidth) < 1)
     return { at, fault: `no ring: ${name}` };
   const x = Math.min(Math.max(box.left + Math.min(box.width / 2, 20), 0), innerWidth - 1);
@@ -150,21 +221,34 @@ function focusFault() {
   return seen ? { at } : { at, fault: `focused and out of sight: ${name}` };
 }
 
-async function open(browser, size, night, url, faults) {
+async function open(browser, size, night, type, url, faults) {
   const context = await browser.newContext({
     viewport: { width: size[0], height: size[1] },
     colorScheme: night ? "dark" : "light",
     reducedMotion: "reduce",
   });
+  await answerFor(context, type, faults);
   const page = await context.newPage();
-  // The page that is not there is a 404, and a browser says so.
+  // The page that is not there is a 404, and a browser says so; so it does of the answer that is made to fail.
+  const expected = type.answer === "none" ? /500/ : /404/;
   page.on("console", (message) => {
-    if (message.type() === "error" && !/404/.test(message.text()))
+    if (message.type() === "error" && !expected.test(message.text()))
       faults.push(`console: ${message.text().slice(0, 160)}`);
   });
   page.on("pageerror", (error) => faults.push(`error: ${String(error).slice(0, 160)}`));
   await page.goto(url);
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  if (type.answer !== undefined) {
+    const said = page.locator(`[data-fresh="${type.answer}"]`);
+    await said.waitFor({ timeout: 10_000 }).catch(() => faults.push(`never said "${type.answer}"`));
+    const [cards, now] = await page.evaluate(() =>
+      [".card, section .whole", ".now"].map((all) =>
+        [...document.querySelectorAll(all)].some((el) => el.checkVisibility()),
+      ),
+    );
+    if (!cards) faults.push("shows no rules at all");
+    if (now !== (type.answer === "changed")) faults.push("today's rules are shown, or not, by mistake");
+  }
   return page;
 }
 
@@ -176,7 +260,7 @@ const openAll = () => {
 async function screen(browser, engine, type, size, index, url) {
   const faults = [];
   const night = index % 2 === 1;
-  const page = await open(browser, size, night, url, faults);
+  const page = await open(browser, size, night, type, url, faults);
   let picture;
   if (shots !== undefined) {
     await page.waitForLoadState("networkidle");
@@ -208,7 +292,7 @@ async function screen(browser, engine, type, size, index, url) {
 /** Tab through a page. The longest pages stop after 150 steps, by when every kind of thing has had the focus. */
 async function keyboard(browser, engine, type, size, url) {
   const faults = [];
-  const page = await open(browser, size, false, url, faults);
+  const page = await open(browser, size, false, type, url, faults);
   let last = -1;
   let steps = 0;
   for (; steps < 150; steps += 1) {
@@ -231,6 +315,14 @@ async function keyboard(browser, engine, type, size, url) {
     await page.keyboard.press("Space");
     const said = await page.evaluate(() => document.querySelector(".q-print [role='status']").textContent);
     if (!said.startsWith("1 ")) faults.push(`the space bar did not choose a question: "${said}"`);
+    if (type.name === "trial-rules") {
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("Tab");
+      const note = await page.evaluate(() => document.activeElement.matches(".note textarea"));
+      if (!note) faults.push("the keyboard does not reach the note of a chosen rule");
+      const { fault } = await page.evaluate(focusFault);
+      if (fault !== undefined) faults.push(`note: ${fault}`);
+    }
   }
   await page.context().close();
   return { where: `${engine} ${type.name} ${size.join("x")} keyboard`, faults };
@@ -239,7 +331,7 @@ async function keyboard(browser, engine, type, size, url) {
 /** A trial's page as the browser prints it: from each button, and from the browser's own command. */
 async function paper(browser, engine, type, url) {
   const faults = [];
-  const page = await open(browser, [720, 960], true, url, faults);
+  const page = await open(browser, [720, 960], true, type, url, faults);
   const look = (press) =>
     page.evaluate((selector) => {
       window.print = () => {};
@@ -253,6 +345,8 @@ async function paper(browser, engine, type, url) {
         rules: seen(".q-rule"),
         notice: seen(".notice"),
         written: seen(".questions > .by"),
+        paper: [...document.querySelectorAll(".note-paper")].filter((el) => el.checkVisibility()).length,
+        boxes: seen("textarea"),
         screenOnly: seen(".picture, .switch, .on-page, .q-print, .q-choose"),
         colors: `${body.backgroundColor} ${body.color}`,
       };
@@ -263,7 +357,9 @@ async function paper(browser, engine, type, url) {
   const want = (name, got, wanted) => {
     for (const [key, value] of Object.entries({
       notice: 1,
-      written: 1,
+      written: type.name === "trial-rules" ? 0 : 1,
+      paper: 0,
+      boxes: 0,
       screenOnly: 0,
       colors: "rgb(255, 255, 255) rgb(34, 40, 58)",
       ...wanted,
@@ -273,9 +369,21 @@ async function paper(browser, engine, type, url) {
   const questions = "button[data-print='questions']";
   want("the questions", await look(questions), { cards: 0, questions: all });
   await page.evaluate(() => document.querySelector(".questions input").click());
-  want("the chosen one", await look(questions), { cards: 0, questions: 1 });
-  want("the whole page", await look("button[data-print='page']"), { cards, questions: all, rules: 0 });
-  want("the browser's own print", await look(null), { cards, questions: all, rules: 0 });
+  const notes = type.name === "trial-rules" ? { paper: 1 } : {};
+  if (type.name === "trial-rules") {
+    // A note is printed whole, as words; the box it was typed in is not.
+    await page.emulateMedia({ media: "screen" });
+    await page.locator(".note textarea").fill("Ask on Tuesday.\n".repeat(12));
+    await page.emulateMedia({ media: "print" });
+  }
+  want("the chosen one", await look(questions), { cards: 0, questions: 1, ...notes });
+  want("the whole page", await look("button[data-print='page']"), {
+    cards,
+    questions: all,
+    rules: 0,
+    ...notes,
+  });
+  want("the browser's own print", await look(null), { cards, questions: all, rules: 0, ...notes });
   await page.context().close();
   return { where: `${engine} ${type.name} paper`, faults };
 }

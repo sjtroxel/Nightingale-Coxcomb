@@ -5,14 +5,16 @@
 //   - every HTML file carries a robots meta tag that says noindex;
 //   - nothing a page *requests* comes from another host or from a data: URI: a script, a stylesheet, a font, an image,
 //     a frame, a media file. (A link a reader clicks, an `a href`, is allowed to go anywhere.)
-//   - no inline script, no <style> element, no style attribute; one <script> per page, the morning and night switch, and on
-//     a trial page a second, deferred; both classic scripts whose built files hold no import or export;
+//   - no inline script, no <style> element, no style attribute; one <script> per page, the morning and night switch, on a
+//     trial page a second, and on the page of a trial the finder lists its own, both deferred; all classic scripts whose
+//     built files hold no import or export;
 //   - weight, gzipped: a page's HTML with its stylesheet at most 45 KB, the fonts it can load at most 120 KB, all
-//     scripts at most 10 KB (the doc allows 90 and 40; tightened 2026-12-26 from the longest real page);
+//     scripts at most 25 KB (the doc allows 90 and 40; Phase 6.5's doc section 12 set 25, for the finder);
 //   - no email address or phone number in any page (scripts/privacy.mjs);
 //   - no `[his:` placeholder is left in any built file. This rule FAILS BY DESIGN until his words are written: it is
 //     the second gate, beside the Vitest test "his words are written";
-//   - each page names a link-preview image of its own that dist/ holds, 1200 by 630 and at most 300 KB;
+//   - each page names a link-preview image of its own that dist/ holds, 1200 by 630 and at most 300 KB (the trials the
+//     finder lists share one: over 600 would weigh more than all the rest of the site);
 //   - the Vite manifest does not ship.
 // It also prints how many entries of copy.json are still Claude's drafts; `make deploy-check` refuses while any are.
 import { existsSync, readFileSync, readdirSync } from "node:fs";
@@ -25,10 +27,13 @@ const PLACEHOLDER_MARK = "[his:";
 const PAGE_BUDGET = 45 * 1024; // gzipped: one page's HTML and its stylesheet
 const FONT_BUDGET = 120 * 1024; // gzipped: the fonts a page can load
 const IMAGE_BUDGET = 300 * 1024; // one preview image, which only a site that shows a link fetches
-const JS_BUDGET = 10 * 1024; // gzipped, all JavaScript together
-// The two scripts a reader is sent: the switch (src/site/mode.ts), and a trial page's own (src/site/page.ts).
+const JS_BUDGET = 25 * 1024; // gzipped, all JavaScript together
+// The scripts a reader is sent: the switch (src/site/mode.ts), a trial page's own (src/site/page.ts), and the one that asks
+// whether a trial's rules have changed (src/site/finder/trial.ts).
 const SWITCH_SRC = /^\/assets\/mode-[\w-]+\.js$/;
 const PAGE_SRC = /^\/assets\/page-[\w-]+\.js$/;
+const FINDER_SRC = /^\/assets\/trial-[\w-]+\.js$/;
+const FINDER_PAGE = /^trials\/NCT\d{8}\/index\.html$/;
 const TRIAL_PAGE = /^stories\/[a-z]+\/NCT\d{8}\/index\.html$/;
 const TEXT_EXTENSIONS = new Set([
   ".html",
@@ -88,7 +93,11 @@ const REQUESTING_TAGS = {
 
 /** The dist/ file an absolute address names. */
 const fileAt = (address) => join(DIST, address.slice(1));
-const gzipOf = (path) => gzipSync(readFileSync(path)).length;
+const gzips = new Map();
+const gzipOf = (path) => {
+  if (!gzips.has(path)) gzips.set(path, gzipSync(readFileSync(path)).length);
+  return gzips.get(path);
+};
 
 // HTML.
 const htmlFiles = files.filter((f) => extname(f) === ".html");
@@ -107,7 +116,10 @@ for (const file of htmlFiles) {
     fail(`${name} has no robots meta tag that says noindex`);
 
   const scriptTags = html.match(/<script\b[^>]*>/gi) ?? [];
-  const allowed = TRIAL_PAGE.test(name) ? [SWITCH_SRC, PAGE_SRC] : [SWITCH_SRC];
+  const finds = FINDER_PAGE.test(name);
+  // A trial shown whole has no list to follow and nothing to choose.
+  const follows = TRIAL_PAGE.test(name) || (finds && html.includes('class="on-page"'));
+  const allowed = [SWITCH_SRC, ...(follows ? [PAGE_SRC] : []), ...(finds ? [FINDER_SRC] : [])];
   if (scriptTags.length !== allowed.length)
     fail(`${name} has ${scriptTags.length} <script> tags, not ${allowed.length}`);
   scriptTags.forEach((tag, index) => {
@@ -154,9 +166,10 @@ for (const file of htmlFiles) {
     (tag) => attribute(tag, "property") === "og:image",
   );
   const at = new URL(attribute(image ?? "", "content") ?? "none:").pathname;
+  if (finds !== (at === "/previews/trial.png")) fail(`${name} has the wrong kind of preview image`);
   if (!/^\/previews\/[\w-]+\.png$/.test(at) || !existsSync(fileAt(at)))
     fail(`${name} names no preview image that dist/ holds`);
-  else {
+  else if (!finds || !images.has(at)) {
     const png = readFileSync(fileAt(at));
     if (images.has(at)) fail(`${name} has another page's preview image`);
     images.add(at);

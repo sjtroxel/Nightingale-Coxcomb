@@ -159,6 +159,7 @@ STDLIB_ONLY = (
     "finder/live.py",
     "finder/rules.py",
     "finder/snapshot.py",
+    "finder/trials.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py", "testset/notes.py", "testset/criteria.py"}

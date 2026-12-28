@@ -520,6 +520,9 @@ details[open] > summary::before {
     Georgia,
     serif;
 }
+h3.own-heading + h3.own-heading {
+  padding-top: 0;
+}
 h4.own-heading {
   padding-top: 8px;
   font-size: 22px;
@@ -939,6 +942,111 @@ button.button {
     position: sticky;
     bottom: 0;
     background: var(--paper);
+  }
+}
+/* The page of a trial the finder lists (Phase 6.5 doc sections 6 to 8). */
+.facts {
+  display: grid;
+  gap: 4px;
+  max-width: 38rem;
+  margin: 0;
+  font-size: 17px;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 12px;
+}
+.facts dt {
+  color: var(--soft);
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+/* What ClinicalTrials.gov says today. Its place is kept while it is asked, so that the page does not jump. */
+.fresh {
+  max-width: 38rem;
+  padding: 10px 16px;
+  border: 1.5px solid var(--mark);
+  border-radius: 4px;
+  background: var(--mark);
+  font-size: 17px;
+}
+.fresh:not(:has(> :not([hidden]))) {
+  display: none;
+}
+.fresh.warn {
+  border-color: var(--wood);
+  background: none;
+}
+.fresh a {
+  display: block;
+  width: fit-content;
+}
+.whole {
+  max-width: 44rem;
+  font:
+    400 21px/1.5 Garamond,
+    Georgia,
+    serif;
+  white-space: pre-wrap;
+}
+/* A line that wraps stays right of where it began. */
+.whole p {
+  padding-left: 1.4em;
+  text-indent: -1.4em;
+}
+.whole p + p {
+  margin-top: 0.4em;
+}
+.mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+/* A rule's own words among the rules to ask about: cut short here, whole on its card and on paper. */
+.q-words {
+  display: -webkit-box;
+  overflow: hidden;
+  font:
+    400 20px/1.35 Garamond,
+    Georgia,
+    serif;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.note {
+  padding: 0 0 14px 38px;
+}
+.q-group .note label {
+  display: block;
+  min-height: 0;
+  padding: 0 0 4px;
+  color: var(--soft);
+  font-size: 16px;
+}
+.note textarea {
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  min-height: 90px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--soft);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.note-paper {
+  display: none;
+}
+@media (min-width: 960px) {
+  .q-group li > .note {
+    grid-column: 1 / -1;
   }
 }
 .drawn-trials,

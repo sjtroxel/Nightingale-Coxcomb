@@ -12,6 +12,7 @@ import { Frame } from "./parts/Frame";
 import type { Assets, PageHead } from "./parts/Head";
 import type { PictureKind } from "./parts/Picture";
 import { AboutPage } from "./pages/AboutPage";
+import { FinderTrialPage } from "./pages/FinderTrialPage";
 import { HelpPage } from "./pages/HelpPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -20,7 +21,8 @@ import { TrialPage } from "./pages/TrialPage";
 import type { Preview } from "./preview";
 import { loadDemo } from "./read/demo";
 import type { Demo } from "./read/demo";
-import { STORIES, fileOf, previewPath, routesFor } from "./routes";
+import { loadFinder } from "./read/finder";
+import { STORIES, fileOf, finderPath, previewPath, routesFor } from "./routes";
 import type { Route } from "./routes";
 import { asShown } from "./story";
 import { noticeParts, sayFrom } from "./words";
@@ -47,6 +49,8 @@ interface PageParts {
   wide: boolean;
   body: ReactElement;
   preview: Pick<Preview, "name" | "kicker" | "title" | "line" | "drawings">;
+  follows?: boolean;
+  asks?: boolean;
 }
 
 const ALL_FOUR = STORIES.map((story) => story.id);
@@ -98,6 +102,7 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
         line: say("trial-description", values),
         picture: "trial",
         wide: true,
+        follows: true,
         // loadDemo has held every sampled trial to a record, and every story to a selection.
         body: (
           <TrialPage
@@ -174,46 +179,69 @@ export interface RenderOptions {
   copy?: Copy;
 }
 
-export function renderSite({ root, build, assets, copy = fileCopy }: RenderOptions): Rendered[] {
-  const demo = loadDemo(
-    root,
-    STORIES.map((story) => story.id),
-  );
-  const say = sayFrom(copy);
+/** One page: its parts in the site's frame, with its head and its link-preview image. */
+function pageOf(path: string, found: PageParts, say: Say, { build, assets }: RenderOptions): Rendered {
+  const { title, line, picture, wide, body, preview: shows, follows = false, asks = false } = found;
   const { lead, advice, short } = noticeParts(say);
   const site = say("site-name");
-  const sampled = new Map([...demo.samples].map(([id, sample]) => [id, sample.sampled] as const));
+  const preview: Preview = {
+    ...shows,
+    site: shows.title === site ? null : site,
+    notice: { lead, advice },
+  };
+  // A trial is named by its number here, as in the page's title: its own title is quoted on the page.
+  const alt = `${title.split(" | ")[0]}. ${short}`;
+  const page: PageHead = {
+    title,
+    description: `${short} ${line}`,
+    image: { path: previewPath(preview.name), alt },
+    follows,
+    asks,
+  };
+  const markup = renderToStaticMarkup(
+    <Frame say={say} path={path} page={page} assets={assets} build={build} picture={picture} wide={wide}>
+      {body}
+    </Frame>,
+  );
+  const html = markup.startsWith("<!DOCTYPE") ? markup : `<!DOCTYPE html>${markup}`;
+  return { path, html, preview };
+}
 
-  return routesFor(sampled).map((route) => {
-    const { title, line, picture, wide, body, preview: shows } = parts(route, say, demo);
-    const preview: Preview = {
-      ...shows,
-      site: shows.title === site ? null : site,
-      notice: { lead, advice },
+export function renderSite(options: RenderOptions): Rendered[] {
+  const demo = loadDemo(
+    options.root,
+    STORIES.map((story) => story.id),
+  );
+  const say = sayFrom(options.copy ?? fileCopy);
+  const sampled = new Map([...demo.samples].map(([id, sample]) => [id, sample.sampled] as const));
+  return routesFor(sampled).map((route) => pageOf(route.path, parts(route, say, demo), say, options));
+}
+
+/**
+ * The pages of the trials the finder lists (Phase 6.5 IMPLEMENTATION doc section 6), apart from the rest: there are over
+ * 600, and most tests need none of them. They share one link-preview image.
+ */
+export function renderFinder(options: RenderOptions, finder = loadFinder(options.root)): Rendered[] {
+  const say = sayFrom(options.copy ?? fileCopy);
+  return finder.trials.map((trial) => {
+    const { nct } = trial.study;
+    const found: PageParts = {
+      title: `${say("title-finder", { nct })} | ${say("site-name")}`,
+      line: say("finder-description", { nct }),
+      picture: "trial",
+      wide: true,
+      follows: trial.rules !== null,
+      asks: true,
+      body: <FinderTrialPage say={say} trial={trial} snapshot={finder.snapshot} />,
+      preview: {
+        name: "trial",
+        kicker: null,
+        title: say("finder-preview-title"),
+        line: say("finder-preview-line"),
+        drawings: ALL_FOUR,
+      },
     };
-    // A trial is named by its number here, as in the page's title: its own title is quoted on the page.
-    const alt = `${title.split(" | ")[0]}. ${short}`;
-    const page: PageHead = {
-      title,
-      description: `${short} ${line}`,
-      image: { path: previewPath(preview.name), alt },
-      follows: route.kind === "trial",
-    };
-    const markup = renderToStaticMarkup(
-      <Frame
-        say={say}
-        path={route.path}
-        page={page}
-        assets={assets}
-        build={build}
-        picture={picture}
-        wide={wide}
-      >
-        {body}
-      </Frame>,
-    );
-    const html = markup.startsWith("<!DOCTYPE") ? markup : `<!DOCTYPE html>${markup}`;
-    return { path: route.path, html, preview };
+    return pageOf(finderPath(nct), found, say, options);
   });
 }
 

@@ -14,6 +14,7 @@ const trials = renderSite({
     printStylesheet: "/assets/print.css",
     script: "/m.js",
     pageScript: "/p.js",
+    finderScript: "/f.js",
     fonts: [],
   },
 })

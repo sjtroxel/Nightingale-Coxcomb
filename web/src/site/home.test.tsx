@@ -20,6 +20,7 @@ const pages = new Map(
       printStylesheet: "/assets/print.css",
       script: "/assets/m.js",
       pageScript: "/assets/p.js",
+      finderScript: "/f.js",
       fonts: [],
     },
   }).map(({ path, html }) => [path, new DOMParser().parseFromString(html, "text/html")]),

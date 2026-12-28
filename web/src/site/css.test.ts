@@ -59,6 +59,8 @@ describe("print.css", () => {
     expect(always.sort()).toEqual(
       [
         ".copyright",
+        ".note label",
+        ".note textarea",
         ".not-applying > summary::before",
         ".on-page",
         ".picture",

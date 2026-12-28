@@ -6,8 +6,11 @@ import { CLINICAL_TRIAL, firstUses } from "../definitions";
 import type { Definition } from "../definitions";
 import { Card } from "../parts/Card";
 import { Notice } from "../parts/Notice";
+import { OnThisPage, PLACES_ID } from "../parts/OnThisPage";
+import { OwnHeading } from "../parts/OwnHeading";
 import { Places } from "../parts/Places";
-import { QUESTIONS_ID, Questions } from "../parts/Questions";
+import { Questions } from "../parts/Questions";
+import { Source } from "../parts/Source";
 import { Talk } from "../parts/Talk";
 import { WordHelp } from "../parts/WordHelp";
 import { gatherQuestions } from "../questions";
@@ -17,7 +20,7 @@ import type { Story } from "../read/stories";
 import type { Summary } from "../read/summary";
 import { storyPath } from "../routes";
 import type { StoryPage } from "../routes";
-import { headingId, layOutTrial } from "../trial";
+import { layOutTrial } from "../trial";
 import type { Card as CardData, TrialList } from "../trial";
 import { longDate } from "../words";
 import type { Say } from "../words";
@@ -29,49 +32,6 @@ export interface TrialPageProps {
   record: TrialRecord;
   sites: readonly Site[];
   snapshot: Summary["snapshot"];
-}
-
-const PLACES_ID = "places";
-
-function OnThisPage({ say, lists }: { say: Say; lists: readonly TrialList[] }) {
-  return (
-    <nav className="on-page" aria-label={say("on-this-page")}>
-      <details className="closed">
-        <summary>
-          <span>{say("on-this-page")}</span>
-          {/* The page's script names the section being read here; without it, this stays empty. */}
-          <span className="here" aria-hidden="true" />
-        </summary>
-        <ul>
-          <li>
-            <a href={`#${PLACES_ID}`}>{say("places-heading")}</a>
-          </li>
-          {lists.map(({ list, items }) => {
-            const headings = items.flatMap((item) => (item.kind === "heading" ? [item] : []));
-            return (
-              <li key={list}>
-                <a href={`#${list}`}>{say(`list-${list}`)}</a>
-                {headings.length > 0 && (
-                  <ul>
-                    {headings.map(({ heading }) => (
-                      <li key={heading.position}>
-                        <a className="own" data-quoted="" href={`#${headingId(heading.position)}`}>
-                          {heading.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            );
-          })}
-          <li>
-            <a href={`#${QUESTIONS_ID}`}>{say("questions-heading")}</a>
-          </li>
-        </ul>
-      </details>
-    </nav>
-  );
 }
 
 function gapWords(say: Say, from: number, to: number): string {
@@ -92,6 +52,7 @@ function Rules({ say, page, story, nct, laid, words }: RulesProps) {
   return (
     <section className="rules" aria-labelledby={list}>
       <h2 id={list}>{say(`list-${list}`)}</h2>
+      {laid.items.length === 0 && <p className="soft">{say("no-rules")}</p>}
       {laid.items.map((item) => {
         if (item.kind === "gap")
           return (
@@ -99,15 +60,7 @@ function Rules({ say, page, story, nct, laid, words }: RulesProps) {
               {gapWords(say, item.from, item.to)}
             </p>
           );
-        if (item.kind === "heading") {
-          const Heading = item.depth === 0 ? "h3" : "h4";
-          const id = headingId(item.heading.position);
-          return (
-            <Heading className="own-heading" data-quoted="" id={id} key={id}>
-              {item.heading.text}
-            </Heading>
-          );
-        }
+        if (item.kind === "heading") return <OwnHeading key={item.id} item={item} />;
         const level = (3 + Math.min(item.depth, 2)) as 3 | 4 | 5;
         return <Card key={item.card.number} {...shared} {...one(item.card)} level={level} />;
       })}
@@ -157,7 +110,12 @@ export function TrialPage({ say, page, story, record, sites, snapshot }: TrialPa
           </a>
         </p>
       </div>
-      <OnThisPage say={say} lists={lists} />
+      <OnThisPage
+        say={say}
+        lists={lists}
+        nameOf={(list) => say(`list-${list}`)}
+        questions={say("questions-heading")}
+      />
       <section aria-labelledby={PLACES_ID}>
         <h2 id={PLACES_ID}>{say("places-heading")}</h2>
         <Places say={say} sites={sites} copied={copied} />
@@ -167,14 +125,9 @@ export function TrialPage({ say, page, story, record, sites, snapshot }: TrialPa
       ))}
       <Questions say={say} name={name} lists={gatherQuestions(nct, lists)} />
       <Talk say={say} />
-      <section className="source" aria-labelledby="source">
-        <h2 id="source">{say("source-heading")}</h2>
+      <Source say={say}>
         <p>{say("source-words")}</p>
-        <p>
-          {say("source-disclaimer-lead")} <q>{say("source-disclaimer")}</q>{" "}
-          <a href="https://clinicaltrials.gov/about-site/disclaimer">{say("source-disclaimer-link")}</a>
-        </p>
-      </section>
+      </Source>
     </>
   );
 }

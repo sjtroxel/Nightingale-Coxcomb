@@ -18,6 +18,7 @@ const ASSETS = {
   printStylesheet: "/assets/print.css",
   script: "/assets/mode-abc.js",
   pageScript: "/assets/page-abc.js",
+  finderScript: "/assets/trial-abc.js",
   fonts: ["/assets/a.woff2", "/assets/b.woff2"],
 };
 const build = (dirty: boolean) => ({ commit: COMMIT, dirty });
@@ -292,7 +293,52 @@ describe("the site's words", () => {
   // added here until he approves it.
   it("that he has not approved are these, and no other", () => {
     const drafts = entriesOf(copy, "site").filter((e) => e.draft);
-    expect(drafts.map((e) => e.key)).toEqual([]);
+    // Phase 6.5 step 3: the page of a trial the finder lists. He reads them all at step 6.
+    expect(drafts.map((e) => e.key)).toEqual([
+      "title-finder",
+      "finder-description",
+      "finder-preview-title",
+      "finder-preview-line",
+      "finder-kicker",
+      "fact-studies",
+      "fact-more",
+      "fact-kind",
+      "fact-ages",
+      "kind-treats",
+      "kind-watches",
+      "kind-other",
+      "ages-range",
+      "ages-from",
+      "ages-to",
+      "ages-any",
+      "fresh-asking",
+      "fresh-same",
+      "fresh-closed",
+      "fresh-changed",
+      "fresh-none",
+      "fresh-script",
+      "fresh-link",
+      "now-heading",
+      "finder-unexplained",
+      "whole-heading",
+      "whole-lead",
+      "list-people-inclusion",
+      "list-people-exclusion",
+      "ask-rule",
+      "ask-rule-on",
+      "card-notice-own",
+      "choose-heading",
+      "choose-lead",
+      "choose-ask",
+      "choose-keep",
+      "note-label",
+      "note-printed",
+      "rules-chosen-one",
+      "rules-chosen-many",
+      "print-rules",
+      "print-rules-chosen",
+      "source-words-whole",
+    ]);
   });
 
   it("marks a draft with true and nothing else", () => {

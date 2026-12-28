@@ -8,7 +8,7 @@ import { typeset } from "../words";
 import type { Say } from "../words";
 import type { Definition } from "../definitions";
 import { Label } from "./Label";
-import { WordHelp } from "./WordHelp";
+import { Said } from "./Said";
 
 export interface CardProps {
   say: Say;
@@ -22,18 +22,6 @@ export interface CardProps {
   level: 3 | 4 | 5;
   /** The words used on this card first of all the page's cards, with NCI's definitions. */
   words: readonly Definition[];
-}
-
-/** A quotation from the trial, with its own line breaks and not a character changed. */
-function Words({ nct, text }: { nct: string; text: string }) {
-  const paragraphs = text.split(/\n+/).filter((part) => part.trim() !== "");
-  return (
-    <blockquote className="trial" cite={`https://clinicaltrials.gov/study/${nct}`}>
-      {paragraphs.map((part, index) => (
-        <p key={index}>{part.trim()}</p>
-      ))}
-    </blockquote>
-  );
 }
 
 function Ask({ say, children }: { say: Say; children: ReactNode }) {
@@ -74,8 +62,7 @@ function InTheStory({ say, name, story, card }: { say: Say; name: string; story:
  * trial's words alone. The reader of the records has already dropped what must not be shown.
  */
 export function Card({ say, nct, list, card, name, story, level, words }: CardProps) {
-  const { line, number, under } = card;
-  const Heading = `h${level}` as const;
+  const { line, number } = card;
   const id = cardId(list, number);
   const never = isNeverJudged(line);
   const waiting = isWaiting(nct, line.position);
@@ -86,27 +73,15 @@ export function Card({ say, nct, list, card, name, story, level, words }: CardPr
 
   return (
     <article className={never ? "card quiet" : "card"} id={id} aria-labelledby={`${id}-n`}>
-      <div className="said">
-        <div className="num">
-          <Heading id={`${id}-n`}>{say("rule-number", { number: String(number) })}</Heading>{" "}
-          <p>{say(`list-${list}`)}</p>
-        </div>
-        {line.headings.map((heading) => (
-          <p className="under" key={heading.position}>
-            {say("listed-under")} <q>{heading.text}</q>
-          </p>
-        ))}
-        {under.map((above) => (
-          <p className="under" key={above.number}>
-            {say("listed-under-rule", { number: String(above.number) })} <q>{above.text}</q>
-          </p>
-        ))}
-        <Words nct={nct} text={line.text} />
-        {line.role === "note" && <p className="aside">{say("note-lead")}</p>}
-        {line.role === "none" && <p className="aside">{say("no-rules")}</p>}
-        {line.role === "against_list" && <p className="aside">{say("against-list")}</p>}
-        <WordHelp say={say} words={words} />
-      </div>
+      <Said
+        say={say}
+        nct={nct}
+        list={list}
+        listName={say(`list-${list}`)}
+        card={card}
+        level={level}
+        words={words}
+      />
       <div className="told">
         {line.label !== null && (
           <>

@@ -255,7 +255,7 @@ He asked for Opus throughout while usage counts half, to 2027-01-03; after that,
 | **0** `[done 12/28]` | On approval: the dated patches (§15); `cancers.json` (§13.2) | reads the list of cancers | 12/27-12/28 |
 | **1** `[done 12/28]` (§13.3) | **The previews:** home, results, a trial's page, with the live search in them | picks; on his phone too | 12/28 |
 | **2** `[done 12/28]` (§13.4) | The snapshot; the rules in Python and TypeScript, held equal; `make finder-live` | | 12/29 |
-| 3 | The pages of all 618, without plain words; the freshness check; notes | **commit, with 0 and 2** | 12/30 |
+| **3** `[done 12/28]` (§13.5) | The pages of all ~~618~~ 622, without plain words; the freshness check; notes | **commit** | 12/30 |
 | 4 | The runner and prompts; the first two requests; development; the lock; the rehearsal and its bar | typed yes a Batch; **commit, before the build** | 12/31-01/01 |
 | 5 | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
 | 6 | The home page and results, for good; the words | approves the words; **commit, with 5** | 01/01-01/02 |
@@ -344,6 +344,34 @@ search, a search that returns nothing and the four freshness rows were each seen
 - **`make finder-live`** runs every search now and compares it with the snapshot, in under a minute. *Differs from §12 item 8 and §17:* it does not consult the index, but lists each trial that a search returned and that names nothing on our list. There were 52 on the first run; read by Claude, none is one of the 34 cancers under another name (neurofibromatosis, Niemann-Pick disease,
   "Pediatric ALL" meaning all children, and the like).
 - **`finder check` runs inside `make demo-check`,** so CI rebuilds `expected.json` each time.
+
+### 13.5 Step 3: the trial pages, the freshness check, the notes
+
+**As built, 2026-12-28.** $0. 622 pages at `/trials/NCT01234567/`: **567 with the rules on two lists, 55 whole.** Nothing links to them until step 6. Of the 40 pages of before, 37 come out unchanged to the byte, but for the names of the stylesheets and scripts; the other three are the fixes at the end of this section.
+
+- **`demo/finder/trials/`** (`finder/trials.py`, no model): one file a trial, 4 MB, each line on a line of its own, tied to the text it was cut from by a hash. `make demo-check` rebuilds them all. The site reads titles, ages and places from the snapshot itself.
+- **The page** is as he saw it in the preview, with three changes. The first press of "Ask about rule 5" puts the rule on the list and leaves the reader where they are; the second goes there. A trial with nothing on one list says so. The date of the check is written out, so that a printed sheet stays true.
+- **The live check** (`web/src/site/finder/trial.ts`, 1.4 KB) asks for one trial and nothing else, with no cookie and no saved answer. *Differs from §8:* it does not ask for the date of the last update, which no sentence uses. Its four answers were each seen in Chromium, Firefox and Safari's engine, with made-up replies; "the same rules" was also seen with the real one.
+- **Notes** are kept if a rule is unchecked by mistake. Spell-checking is off in them, because some browsers can send what is typed to a spelling service. The words say the notes "may be lost" on leaving, not that they are gone: a browser's Back can bring a page back as it was.
+- **43 new pieces of wording are Claude's drafts,** and block a deploy until he approves them at step 6.
+
+**What making them found:**
+
+1. **A page could lose one of the trial's own headings.** The splitter names one heading a level, so of two in a row ("For Groups 4 and 5:", then "Patients must meet all of the following") the rules name only the second, and a page showed only named headings. It touches about a dozen of the 567. The finder's pages show every heading, and a test holds every line and heading of every trial to its page, once, in order.
+2. **Five trials' exclusions said they were listed under an inclusion rule,** because the record's indentation runs past "Exclusion Criteria:". The lists were right; that link is dropped.
+3. **NCT07148050 is shown whole** though the splitter calls it placeable: its "2. Treatment eligibility" would have been a reason to be turned away. So 567, not §13.4's 568.
+4. **For step 4:** a few trials put later checks under their exclusion list (NCT03829540: "Negative pregnancy testing"). The page is faithful to the record; the writer's *reads against its list* must catch them.
+5. **The tests used up the laptop's memory and brought it down, three times.** They ran one worker for each of 22 cores, and jsdom keeps every page it has parsed. Windows and Linux share 16 GB, of which about 1.5 GB is free on a working day. Now there are two workers here and four in CI, each with a limit, and each page is closed after its check: 1.3 GB at the peak, in the same minute.
+
+**Found on the story pages, and fixed the same day `[done]` (his yes, ~1:41 PM).** Only three pages changed; they use the heading code of the finder's pages:
+
+- **NCT01790152 (Jess)** lists no exclusions, and its page had that heading with nothing under it. It now says, in words already approved, "The trial lists no rules here."
+- **NCT00588068 (Lily)** had lost a heading by fault 1, "PK DRAW INCLUSION CRITERIA (FOR PK DRAWS ONLY):". It is back in its place.
+- **NCT04897321 (Lily)** came with the same fix: the trial has two parts, collecting cells and then treatment, each with both lists. Its second "Inclusion criteria" and "Exclusion criteria" now stand where the second part starts; before, the treatment exclusions ran on from the first part's.
+
+**For step 7:** in Firefox at 390 px, tabbing to the longest title on Nora's page shows only its top 41 px. The build before this step does the same.
+
+**How it was tried:** six breaks on purpose, each caught (a lost heading, a wrong order, a rule missing from the list to ask about, live text put in as HTML, the policy without ClinicalTrials.gov, a note missing from the paper).
 
 ## 14. Definition of done
 

@@ -4,6 +4,7 @@
 |---|---|
 | ``snapshot`` | Fetch every trial the finder can list into ``demo/finder/snapshot/<today>/`` (network) |
 | ``expected`` | Write what the rules say of every study we hold: ``demo/finder/expected.json`` |
+| ``trials`` | Cut every listed trial's rules into its page's lines: ``demo/finder/trials/`` |
 | ``check`` | What can be recomputed from committed files (inside ``make demo-check``) |
 | ``live`` | Run every search now and compare (network; ``make finder-live``) |
 
@@ -17,7 +18,7 @@ import sys
 from collections.abc import Sequence
 
 from nightingale_coxcomb.demo import DEMO_DIR, DemoError
-from nightingale_coxcomb.finder import FINDER_DIR, expected, live, rules, snapshot
+from nightingale_coxcomb.finder import FINDER_DIR, expected, live, snapshot, trials
 from nightingale_coxcomb.finder.cancers import load_cancers
 
 
@@ -37,6 +38,14 @@ def _expected() -> int:
     return 0
 
 
+def _trials() -> int:
+    built = trials.build(snapshot.load(snapshot.latest()), load_cancers())
+    trials.write(built)
+    size = sum(len(body) for body in built.values()) // 1024
+    print(f"finder trials: wrote {len(built)} files to {trials.TRIALS} ({size} KB)")
+    return 0
+
+
 def _check() -> int:
     listed = load_cancers()
     print(
@@ -44,16 +53,25 @@ def _check() -> int:
     )
     folder = snapshot.latest()
     found = snapshot.load(folder)
-    paged = sum(rules.has_a_page(rules.read(study), listed) for study in found.studies.values())
-    print(
-        f"finder-check: ok: snapshot/{found.date}: {len(found.studies)} trials verified, "
-        f"{paged} to have a page"
-    )
+    print(f"finder-check: ok: snapshot/{found.date}: {len(found.studies)} trials verified")
     path = FINDER_DIR / expected.NAME
     if not path.is_file() or path.read_bytes() != expected.expected_bytes(DEMO_DIR):
         print(f"finder-check: FAILED: {expected.NAME} is not what the rules say", file=sys.stderr)
         return 1
     print(f"finder-check: ok: {expected.NAME}: equals the rebuild")
+    built = trials.build(found, listed)
+    if differ := trials.differing(built):
+        print(
+            f"finder-check: FAILED: trials/: {len(differ)} files are not what the snapshot gives, "
+            f"{differ[0]} first",
+            file=sys.stderr,
+        )
+        return 1
+    whole = sum(b'"lines": null' in body for body in built.values())
+    print(
+        f"finder-check: ok: trials/: {len(built)} trials with a page, {whole} of them shown whole; "
+        "equal the rebuild"
+    )
     return 0
 
 
@@ -63,7 +81,13 @@ def _live() -> int:
     return 0
 
 
-COMMANDS = {"snapshot": _snapshot, "expected": _expected, "check": _check, "live": _live}
+COMMANDS = {
+    "snapshot": _snapshot,
+    "expected": _expected,
+    "trials": _trials,
+    "check": _check,
+    "live": _live,
+}
 
 
 def main(argv: Sequence[str] | None = None) -> int:

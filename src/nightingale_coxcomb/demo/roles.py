@@ -218,7 +218,7 @@ def _sha256(body: bytes) -> str:
     return hashlib.sha256(body).hexdigest()
 
 
-def _heading_positions(
+def heading_positions_of(
     units: list[dict[str, Any]], index: int, headings: list[str], where: str
 ) -> tuple[int, ...]:
     """Each heading above a unit is the latest earlier heading line that says it: one whose words are the
@@ -288,7 +288,7 @@ def _lines(nct_id: str, units: list[dict[str, Any]], roles: Mapping[int, str]) -
                 kind=kind,
                 section=section,
                 headings=tuple(headings),
-                heading_positions=_heading_positions(units, index, headings, where),
+                heading_positions=heading_positions_of(units, index, headings, where),
                 lead_ins=tuple(lead_ins),
                 text=text,
                 role=role,

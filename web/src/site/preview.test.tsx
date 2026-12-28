@@ -19,6 +19,7 @@ const drawn = renderSite({
     printStylesheet: "/p.css",
     script: "/m.js",
     pageScript: "/p.js",
+    finderScript: "/f.js",
     fonts: [],
   },
 }).map(({ path, preview }) => {

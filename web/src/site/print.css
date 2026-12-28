@@ -52,6 +52,8 @@ footer p {
 .where:not([open]),
 .q-choose,
 .q-print,
+.note label,
+.note textarea,
 .copyright {
   display: none !important;
 }
@@ -197,7 +199,7 @@ footer {
   font-size: 9.5pt;
   padding-left: calc(13pt + 14px);
 }
-:root[data-print="questions"] .sheet > :not(.trial-head, .notice, .reminder, .questions),
+:root[data-print="questions"] .sheet > :not(.trial-head, .fresh, .notice, .reminder, .questions),
 :root[data-print="questions"] .trial-head .words,
 :root[data-print="questions"] .reminder .big-link,
 :root[data-print="questions"] .q-from,
@@ -251,6 +253,34 @@ footer {
     Georgia,
     serif;
   white-space: pre-line;
+}
+/* A rule to ask about is whole on paper, and so is a note, which stands above the room to write. */
+.q-group .q-words {
+  display: block;
+  font-size: 11.5pt;
+}
+.note {
+  padding: 0;
+}
+.note-paper {
+  display: block;
+  margin-top: 4pt;
+  padding-left: calc(13pt + 14px);
+  white-space: pre-wrap;
+}
+.fresh {
+  max-width: none;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.fresh,
+.facts {
+  font-size: 11pt;
+}
+.whole {
+  font-size: 12pt;
+  line-height: 1.35;
 }
 /* Room to write. */
 :root[data-print="questions"] .q-group li::after {

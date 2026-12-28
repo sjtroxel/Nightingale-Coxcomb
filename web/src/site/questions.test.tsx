@@ -40,6 +40,7 @@ const pages = new Map(
       printStylesheet: "/p.css",
       script: "/m.js",
       pageScript: "/p.js",
+      finderScript: "/f.js",
       fonts: [],
     },
   }).map(({ path, html }) => [path, html]),

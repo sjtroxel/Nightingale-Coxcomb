@@ -5,7 +5,8 @@
  * - each list keeps the trial's order, and a line's number is its place on its list;
  * - a rule that doesn't seem to apply goes to the closed section at the end of its list, and a line marks the gap;
  * - a note or an introduction goes where the rule it belongs to went, and the gap counts it;
- * - every heading of the trial stands in its place, even when all the rules under it are in the closed section.
+ * - every heading of the trial stands in its place, even when all the rules under it are in the closed section;
+ * - so does a heading that no rule names, where the record says which those are (the finder's trials, `Loose`).
  */
 import { LISTS } from "./read/records";
 import type { Above, Line, List, TrialRecord } from "./read/records";
@@ -18,7 +19,8 @@ export interface Card {
 }
 
 export type Item =
-  | { kind: "heading"; heading: Above; depth: number }
+  /** `id` is the heading's own on the page: a list's title is said again each time the trial goes back to its rules. */
+  | { kind: "heading"; heading: Above; depth: number; id: string }
   | { kind: "card"; card: Card; depth: number }
   | { kind: "gap"; from: number; to: number };
 
@@ -26,6 +28,13 @@ export interface TrialList {
   list: List;
   items: Item[];
   closed: Card[];
+}
+
+/** A heading that no rule names: another came right after it ("For Groups 4 and 5:", then "Disease status:"). */
+export interface Loose extends Above {
+  list: List;
+  /** How many of the trial's headings stand above it. */
+  depth: number;
 }
 
 /** Lines the model was never asked about: the trial's words are shown, with no label and no explanation. */
@@ -49,12 +58,25 @@ export function pathOf(line: Line, afterHeadings: boolean): Above[] {
   return afterHeadings && line.section !== null ? [line.section] : [];
 }
 
-function layOut(list: List, lines: readonly Line[], byPosition: ReadonlyMap<number, Line>): TrialList {
+function layOut(
+  list: List,
+  lines: readonly Line[],
+  byPosition: ReadonlyMap<number, Line>,
+  loose: readonly Loose[],
+): TrialList {
   const numbers = new Map(lines.map((line, index) => [line.position, index + 1]));
   const items: Item[] = [];
   const closed: Card[] = [];
   let path: Above[] = [];
   let gap: { from: number; to: number } | null = null;
+  let waiting = loose;
+  const said = new Map<number, number>();
+  const headingItem = ({ heading, depth }: { heading: Above; depth: number }): Item => {
+    const times = (said.get(heading.position) ?? 0) + 1;
+    said.set(heading.position, times);
+    const id = headingId(heading.position);
+    return { kind: "heading", heading, depth, id: times === 1 ? id : `${id}-${times}` };
+  };
   const endGap = () => {
     if (gap !== null) items.push({ kind: "gap", ...gap });
     gap = null;
@@ -64,14 +86,19 @@ function layOut(list: List, lines: readonly Line[], byPosition: ReadonlyMap<numb
     const number = numbers.get(line.position)!;
     const next = pathOf(line, path.length > 0);
     const same = next.findIndex((heading, depth) => heading.position !== path[depth]?.position);
+    const above: { heading: Above; depth: number }[] = waiting
+      .filter(({ position }) => position < line.position && !next.some((h) => h.position === position))
+      .map(({ position, text, depth }) => ({ heading: { position, text }, depth }));
+    waiting = waiting.filter(({ position }) => position > line.position);
     if (same !== -1 || next.length < path.length) {
       endGap();
       const from = same === -1 ? next.length : same;
-      next.slice(from).forEach((heading, index) => {
-        items.push({ kind: "heading", heading, depth: from + index });
-      });
+      above.push(...next.slice(from).map((heading, index) => ({ heading, depth: from + index })));
       path = next;
     }
+    if (above.length > 0) endGap();
+    above.sort((a, b) => a.heading.position - b.heading.position);
+    items.push(...above.map(headingItem));
     const under = line.leadIns.map(({ position, text }) => {
       const above = numbers.get(position);
       if (above === undefined) throw new Error(`position ${line.position}: its lead-in is on another list`);
@@ -87,10 +114,13 @@ function layOut(list: List, lines: readonly Line[], byPosition: ReadonlyMap<numb
     }
   }
   endGap();
+  items.push(
+    ...waiting.map(({ position, text, depth }) => headingItem({ heading: { position, text }, depth })),
+  );
   return { list, items, closed };
 }
 
-export function layOutTrial(record: TrialRecord): TrialList[] {
+export function layOutTrial(record: Pick<TrialRecord, "lines"> & { loose?: readonly Loose[] }): TrialList[] {
   const lines = [...record.lines].sort((a, b) => a.position - b.position);
   const byPosition = new Map(lines.map((line) => [line.position, line]));
   return LISTS.map((list) =>
@@ -98,6 +128,7 @@ export function layOutTrial(record: TrialRecord): TrialList[] {
       list,
       lines.filter((line) => line.list === list),
       byPosition,
+      (record.loose ?? []).filter((heading) => heading.list === list),
     ),
   );
 }

@@ -17,6 +17,8 @@ const CONTENT_SECURITY_POLICY = [
   "style-src 'self'",
   "img-src 'self'",
   "font-src 'self'",
+  // The one other host a reader's browser may ask, and only from the finder and its trials' pages (Phase 6.5).
+  "connect-src 'self' https://clinicaltrials.gov",
   "base-uri 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",
@@ -106,7 +108,7 @@ function notFoundPage(): Plugin {
 
 /**
  * The whole configuration, from the git state it is given (so a test can hand it a made-up one). `npm run build` runs it
- * twice: once for the stylesheet, its fonts and pictures and the reader's two scripts, and once, as an SSR build, for the
+ * twice: once for the stylesheet, its fonts and pictures and the reader's scripts, and once, as an SSR build, for the
  * code that writes the pages (src/site/render.tsx), which `scripts/prerender.mjs` then runs.
  */
 export function configFor(git: Git, isSsrBuild = false): ViteUserConfig {
@@ -136,12 +138,17 @@ export function configFor(git: Git, isSsrBuild = false): ViteUserConfig {
               print: "src/site/print.css",
               mode: "src/site/mode.ts",
               page: "src/site/page.ts",
+              trial: "src/site/finder/trial.ts",
             },
           },
         },
     preview: { headers: SECURITY_HEADERS },
     test: {
       environment: "jsdom",
+      // Each worker holds whole pages in memory. With one for every core, 22 of them brought down a laptop with 16 GB, which
+      // Windows and Linux share (2026-12-28). So there are few, and each has to clear up after itself.
+      maxWorkers: process.env["CI"] ? 4 : 2,
+      execArgv: ["--max-old-space-size=768"],
       include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
       // Only the stylesheets that code reads as text (src/site/preview.tsx); the rest are left out.
       css: { include: /\?raw$/ },

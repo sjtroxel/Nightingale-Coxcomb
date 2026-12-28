@@ -749,6 +749,277 @@
           "key": "source-disclaimer-link",
           "voice": "own",
           "text": "Its full disclaimer"
+        },
+        {
+          "key": "title-finder",
+          "voice": "own",
+          "text": "Clinical trial {nct}",
+          "slots": ["nct"],
+          "draft": true
+        },
+        {
+          "key": "finder-description",
+          "voice": "own",
+          "text": "The rules of clinical trial {nct}, in the trial's own words.",
+          "slots": ["nct"],
+          "draft": true
+        },
+        {
+          "key": "finder-preview-title",
+          "voice": "own",
+          "text": "A clinical trial's rules, one at a time",
+          "draft": true
+        },
+        {
+          "key": "finder-preview-line",
+          "voice": "own",
+          "text": "Copied from ClinicalTrials.gov, in the trial's own words.",
+          "draft": true
+        },
+        {
+          "key": "finder-kicker",
+          "voice": "own",
+          "text": "A clinical trial",
+          "draft": true
+        },
+        {
+          "key": "fact-studies",
+          "voice": "own",
+          "text": "Studies",
+          "draft": true
+        },
+        {
+          "key": "fact-more",
+          "voice": "own",
+          "text": "and {count} more",
+          "slots": ["count"],
+          "draft": true
+        },
+        {
+          "key": "fact-kind",
+          "voice": "own",
+          "text": "Kind",
+          "draft": true
+        },
+        {
+          "key": "fact-ages",
+          "voice": "own",
+          "text": "Ages",
+          "draft": true
+        },
+        {
+          "key": "kind-treats",
+          "voice": "own",
+          "text": "Tests a treatment",
+          "draft": true
+        },
+        {
+          "key": "kind-watches",
+          "voice": "own",
+          "text": "Observes people, and doesn't choose their treatment",
+          "draft": true
+        },
+        {
+          "key": "kind-other",
+          "voice": "own",
+          "text": "Another kind of study",
+          "draft": true
+        },
+        {
+          "key": "ages-range",
+          "voice": "own",
+          "text": "{from} to {to}",
+          "slots": ["from", "to"],
+          "draft": true
+        },
+        {
+          "key": "ages-from",
+          "voice": "own",
+          "text": "{from} and older",
+          "slots": ["from"],
+          "draft": true
+        },
+        {
+          "key": "ages-to",
+          "voice": "own",
+          "text": "Up to {to}",
+          "slots": ["to"],
+          "draft": true
+        },
+        {
+          "key": "ages-any",
+          "voice": "own",
+          "text": "Any age",
+          "draft": true
+        },
+        {
+          "key": "fresh-asking",
+          "voice": "own",
+          "text": "Checking ClinicalTrials.gov for changes...",
+          "draft": true
+        },
+        {
+          "key": "fresh-same",
+          "voice": "own",
+          "text": "Checked on {today}: these are still the trial's rules on ClinicalTrials.gov.",
+          "slots": ["today"],
+          "draft": true
+        },
+        {
+          "key": "fresh-closed",
+          "voice": "own",
+          "text": "ClinicalTrials.gov says this trial is not recruiting now. Its rules are still here to read.",
+          "draft": true
+        },
+        {
+          "key": "fresh-changed",
+          "voice": "own",
+          "text": "This trial's rules have changed since this site copied them on {copied}. Here they are as they stand today.",
+          "slots": ["copied"],
+          "draft": true
+        },
+        {
+          "key": "fresh-none",
+          "voice": "own",
+          "text": "This site couldn't check for changes just now. These are the rules as they were on {copied}.",
+          "slots": ["copied"],
+          "draft": true
+        },
+        {
+          "key": "fresh-script",
+          "voice": "own",
+          "text": "This page needs JavaScript to check whether the rules have changed. These are the rules as they were on {copied}.",
+          "slots": ["copied"],
+          "draft": true
+        },
+        {
+          "key": "fresh-link",
+          "voice": "own",
+          "text": "See the live record",
+          "draft": true
+        },
+        {
+          "key": "now-heading",
+          "voice": "own",
+          "text": "The trial's rules today",
+          "draft": true
+        },
+        {
+          "key": "finder-unexplained",
+          "voice": "own",
+          "text": "This site hasn't put this trial's rules in plain words yet. Here they are as the trial wrote them, one at a time.",
+          "draft": true
+        },
+        {
+          "key": "whole-heading",
+          "voice": "own",
+          "text": "The trial's rules",
+          "draft": true
+        },
+        {
+          "key": "whole-lead",
+          "voice": "own",
+          "text": "This site couldn't separate this trial's rules into two lists, so here they are whole, just as the trial wrote them.",
+          "draft": true
+        },
+        {
+          "key": "list-people-inclusion",
+          "voice": "own",
+          "text": "The trial is looking for people who...",
+          "draft": true
+        },
+        {
+          "key": "list-people-exclusion",
+          "voice": "own",
+          "text": "The trial can't include people who...",
+          "draft": true
+        },
+        {
+          "key": "ask-rule",
+          "voice": "own",
+          "text": "Ask about rule {number}",
+          "slots": ["number"],
+          "draft": true
+        },
+        {
+          "key": "ask-rule-on",
+          "voice": "own",
+          "text": "Rule {number} is on your list. Add a note",
+          "slots": ["number"],
+          "draft": true
+        },
+        {
+          "key": "card-notice-own",
+          "voice": "own",
+          "text": "Please talk this over with the care team. It is not a decision.",
+          "draft": true
+        },
+        {
+          "key": "choose-heading",
+          "voice": "own",
+          "text": "Rules to ask about",
+          "draft": true
+        },
+        {
+          "key": "choose-lead",
+          "voice": "own",
+          "text": "Check the rules you want to ask the care team about.",
+          "draft": true
+        },
+        {
+          "key": "choose-ask",
+          "voice": "own",
+          "text": "For each one, you could ask: What does this rule mean for us?",
+          "draft": true
+        },
+        {
+          "key": "choose-keep",
+          "voice": "own",
+          "text": "A space for a note opens under each rule you check. Your choices and notes are not saved or sent anywhere. Print them before you leave this page, or they may be lost.",
+          "draft": true
+        },
+        {
+          "key": "note-label",
+          "voice": "own",
+          "text": "A note for yourself. It stays on this page and prints with the rule.",
+          "draft": true
+        },
+        {
+          "key": "note-printed",
+          "voice": "own",
+          "text": "Your note:",
+          "draft": true
+        },
+        {
+          "key": "rules-chosen-one",
+          "voice": "own",
+          "text": "1 rule chosen",
+          "draft": true
+        },
+        {
+          "key": "rules-chosen-many",
+          "voice": "own",
+          "text": "{count} rules chosen",
+          "slots": ["count"],
+          "draft": true
+        },
+        {
+          "key": "print-rules",
+          "voice": "own",
+          "text": "Print these rules",
+          "draft": true
+        },
+        {
+          "key": "print-rules-chosen",
+          "voice": "own",
+          "text": "Print the rules you chose",
+          "draft": true
+        },
+        {
+          "key": "source-words-whole",
+          "voice": "own",
+          "text": "The rules are the trial's own words, from its record on ClinicalTrials.gov.",
+          "draft": true
         }
       ]
     }

@@ -9,6 +9,8 @@
 import { DataError, bool, field, int, list, nullable, num, object, oneOf, schema, str } from "./shape";
 import type { At } from "./shape";
 import type { Unit } from "./split";
+import type { Loose } from "../trial";
+import { looseOf } from "./loose";
 
 export const LABELS = [
   "Doesn't seem to stand in the way",
@@ -77,6 +79,8 @@ export interface TrialRecord {
   splitSha256: string;
   story: { id: string; version: string; sha256: string };
   lines: Line[];
+  /** The trial's headings that no line names, which stand in their places all the same. */
+  loose: Loose[];
 }
 
 function readExplanation(value: unknown, at: At): Explanation {
@@ -237,6 +241,7 @@ export function readRecord(value: unknown, file: string, units: ReadonlyMap<numb
   const trial: At = { file, trial: nct };
   checkProvenance(o, trial);
   const story = object(o.story, ["id", "sha256", "version"], field(trial, "story"));
+  const lines = list(o.lines, (line, where) => readLine(line, where, units), { ...trial, field: "lines" });
   return {
     nct,
     title: str(o.title, field(trial, "title")),
@@ -247,6 +252,7 @@ export function readRecord(value: unknown, file: string, units: ReadonlyMap<numb
       version: str(story.version, field(trial, "story.version")),
       sha256: str(story.sha256, field(trial, "story.sha256")),
     },
-    lines: list(o.lines, (line, where) => readLine(line, where, units), { ...trial, field: "lines" }),
+    lines,
+    loose: looseOf([...units.values()], lines, trial),
   };
 }
