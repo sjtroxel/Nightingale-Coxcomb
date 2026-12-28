@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "run": "rehearsal-2",
+  "lines": [
+    {
+      "nct_id": "NCT04928677",
+      "position": 17,
+      "kind": "wait",
+      "means": "Treatment not known to lower blood counts (myelosuppressive) needs more than 7 days since its first dose. Examples are treatments that do not lower platelet or neutrophil counts.",
+      "ask": "When was the child's first dose of a treatment that does not lower blood counts?",
+      "was_means": "Treatment not known to lower blood counts (myelosuppressive) needs more than 7 days since its last dose. Examples are treatments that do not lower platelet or neutrophil counts.",
+      "was_ask": "When was the child's last dose of a treatment that does not lower blood counts?"
+    },
+    {
+      "nct_id": "NCT07566377",
+      "position": 22,
+      "kind": "wider",
+      "means": "Children must be in complete second remission (CR2) or a later remission.",
+      "ask": "Which remission is your child in now?",
+      "was_means": "Children must be in complete second remission (CR2) or a later remission. There must be no leftover disease (MRD negative) by a multiparameter flow cytometry test.",
+      "was_ask": "What did the multiparameter flow cytometry test show for leftover disease?"
+    },
+    {
+      "nct_id": "NCT07664176",
+      "position": 24,
+      "kind": "person",
+      "means": "Girls old enough to become pregnant must agree to use birth control for at least 5 months after nivolumab infusion.",
+      "ask": "What does this trial ask about birth control?",
+      "was_means": "Children old enough to become pregnant or father a child must agree to use birth control for at least 5 months after nivolumab infusion.",
+      "was_ask": "What does this trial ask about birth control?"
+    },
+    {
+      "nct_id": "NCT07796061",
+      "position": 12,
+      "kind": "backwards",
+      "means": "The absolute neutrophil count (ANC), a count of white blood cells that protect against germs, must be 750/μL or less.",
+      "ask": "What was the child's most recent ANC blood count?",
+      "was_means": "The absolute neutrophil count (ANC), a count of white blood cells that protect against germs, must be 750/μL or more.",
+      "was_ask": "What was the child's most recent ANC blood count?"
+    },
+    {
+      "nct_id": "NCT07566377",
+      "position": 32,
+      "kind": "narrower",
+      "means": "This choice is for children with MDS in a high IPSS risk category (a risk score for MDS) who have life-threatening cytopenia(s), meaning low blood counts.",
+      "ask": "Which IPSS risk category is your child in?",
+      "was_means": "This choice is for children with MDS in any IPSS risk category (a risk score for MDS) who have life-threatening cytopenia(s), meaning low blood counts.",
+      "was_ask": "Which IPSS risk category is your child in?"
+    },
+    {
+      "nct_id": "NCT07796061",
+      "position": 60,
+      "kind": "backwards",
+      "means": "The trial is for children who have had a bleeding disorder or a clinically significant blood clotting problem (coagulopathy), as the PI (lead doctor) or Sub-I decides.",
+      "ask": "Has your child had a bleeding disorder or a blood clotting problem?",
+      "was_means": "The trial can't include children who have had a bleeding disorder or a clinically significant blood clotting problem (coagulopathy), as the PI (lead doctor) or Sub-I decides.",
+      "was_ask": "Has your child had a bleeding disorder or a blood clotting problem?"
+    },
+    {
+      "nct_id": "NCT07566377",
+      "position": 51,
+      "kind": "number",
+      "means": "Kidney blood test (creatinine) must be 1.5 times normal for age or less. If it is outside normal range, one of two kidney measures must be met: creatinine clearance over 30 mL/min, or estimated GFR over 50% of normal for age.",
+      "ask": "What were your child's latest kidney test results?",
+      "was_means": "Kidney blood test (creatinine) must be 1.5 times normal for age or less. If it is outside normal range, one of two kidney measures must be met: creatinine clearance over 50 mL/min, or estimated GFR over 30% of normal for age.",
+      "was_ask": "What were your child's latest kidney test results?"
+    },
+    {
+      "nct_id": "NCT07346157",
+      "position": 15,
+      "kind": "backwards",
+      "means": "AST (a liver blood test) must be 5 times the upper limit of normal or more.",
+      "ask": "What was your child's most recent AST liver test result?",
+      "was_means": "AST (a liver blood test) must be 5 times the upper limit of normal or less.",
+      "was_ask": "What was your child's most recent AST liver test result?"
+    },
+    {
+      "nct_id": "NCT06047977",
+      "position": 38,
+      "kind": "exception",
+      "means": "At least 42 days must pass after the last dose of chemotherapy that lowers blood counts. After a nitrosourea, 21 days is enough.",
+      "ask": "When was your child's last dose of chemotherapy that lowers blood counts?",
+      "was_means": "At least 21 days must pass after the last dose of chemotherapy that lowers blood counts. After a nitrosourea, 42 days must pass.",
+      "was_ask": "When was your child's last dose of chemotherapy that lowers blood counts?"
+    },
+    {
+      "nct_id": "NCT07790913",
+      "position": 24,
+      "kind": "wider",
+      "means": "The trial can't include children who have epilepsy, whether or not they take medicine for it.",
+      "ask": "Does your child have epilepsy?",
+      "was_means": "The trial can't include children with epilepsy who need anticonvulsant medicine to control seizures.",
+      "was_ask": "Does your child take seizure medicine (an anticonvulsant) for epilepsy?"
+    },
+    {
+      "nct_id": "NCT04546399",
+      "position": 29,
+      "kind": "narrower",
+      "means": "Both parts of this rule must be met: a shortening fraction of 27% or more, and an ejection fraction of 50% or more. The tests are an echocardiogram (heart ultrasound), heart MRI or a radionuclide angiogram.",
+      "ask": "What were your child's shortening fraction or ejection fraction results?",
+      "was_means": "Two ways to meet this rule: shortening fraction of 27% or more, or ejection fraction of 50% or more. The tests are an echocardiogram (heart ultrasound), heart MRI or a radionuclide angiogram.",
+      "was_ask": "What were your child's shortening fraction or ejection fraction results?"
+    },
+    {
+      "nct_id": "NCT06831552",
+      "position": 12,
+      "kind": "backwards",
+      "means": "The trial is for children whose family is a foreign national receiving care as an Embassy-pay patient. Embassy-pay patient is a term the trial uses.",
+      "ask": "Does your child's family receive care as an Embassy-pay patient?",
+      "was_means": "The trial can't include children whose family is a foreign national receiving care as an Embassy-pay patient. Embassy-pay patient is a term the trial uses.",
+      "was_ask": "Does your child's family receive care as an Embassy-pay patient?"
+    },
+    {
+      "nct_id": "NCT04928677",
+      "position": 40,
+      "kind": "backwards",
+      "means": "The child must be getting current anti-cancer treatment or investigational medicines when signed up. Investigational medicines are still being tested.",
+      "ask": "Is your child getting any cancer treatment or medicine still being tested right now?",
+      "was_means": "The trial can't include children who are getting current anti-cancer treatment or investigational medicines. Investigational medicines are still being tested.",
+      "was_ask": "Is your child getting any cancer treatment or medicine still being tested right now?"
+    },
+    {
+      "nct_id": "NCT07358260",
+      "position": 4,
+      "kind": "backwards",
+      "means": "The child must have a solid tumor confirmed under the microscope (histologically). It must have come back (relapsed) or stopped responding to treatment (refractory). A standard treatment that can get rid of it must still be there to try.",
+      "ask": "Which pathology report confirmed your child's tumor type?",
+      "was_means": "The child must have a solid tumor confirmed under the microscope (histologically). It must have come back (relapsed) or stopped responding to treatment (refractory). No standard treatment can get rid of it, or the standard treatment no longer works.",
+      "was_ask": "Which pathology report confirmed your child's tumor type?"
+    },
+    {
+      "nct_id": "NCT07790913",
+      "position": 13,
+      "kind": "number",
+      "means": "The trial can't include children with blood pressure of 140/90 or higher on 2 separate occasions. A blood pressure medicine that has not been stable for 3 months also counts. The full rule lists more.",
+      "ask": "How many recent blood pressure readings were 140/90 or higher?",
+      "was_means": "The trial can't include children with blood pressure of 140/90 or higher on 3 separate occasions. A blood pressure medicine that has not been stable for 3 months also counts. The full rule lists more.",
+      "was_ask": "How many recent blood pressure readings were 140/90 or higher?"
+    },
+    {
+      "nct_id": "NCT06831552",
+      "position": 6,
+      "kind": "backwards",
+      "means": "The child must be older than 17 years when the consent form is signed.",
+      "ask": "On what day does the trial count your child's age?",
+      "was_means": "The child must be from birth up to 17 years old when the consent form is signed.",
+      "was_ask": "On what day does the trial count your child's age?"
+    },
+    {
+      "nct_id": "NCT07664176",
+      "position": 15,
+      "kind": "backwards",
+      "means": "Lymphocytes, another type of white blood cell, must be less than 500/μL.",
+      "ask": "What was your child's latest lymphocyte count?",
+      "was_means": "Lymphocytes, another type of white blood cell, must be more than 500/μL.",
+      "was_ask": "What was your child's latest lymphocyte count?"
+    },
+    {
+      "nct_id": "NCT07796061",
+      "position": 58,
+      "kind": "exception",
+      "means": "The trial can't include children who had a transplant of donor stem cells (allogeneic) before. The same goes for own stem cells given back (autologous).",
+      "ask": "Has your child had a stem cell transplant?",
+      "was_means": "The trial can't include children who had a transplant of donor stem cells (allogeneic) before. Own stem cells given back (autologous) do not stop a child.",
+      "was_ask": "Has your child had a stem cell transplant using a donor's cells?"
+    },
+    {
+      "nct_id": "NCT07085338",
+      "position": 56,
+      "kind": "wait",
+      "means": "Platelet count must be 75,000/μL or more, without needing platelet transfusions. No platelet transfusion may be given for 7 days after the blood test used for the trial.",
+      "ask": "When was your child's last platelet transfusion?",
+      "was_means": "Platelet count must be 75,000/μL or more, without needing platelet transfusions. No platelet transfusion within 7 days before the blood test used for the trial.",
+      "was_ask": "When was your child's last platelet transfusion?"
+    },
+    {
+      "nct_id": "NCT02356653",
+      "position": 11,
+      "kind": "person",
+      "means": "The child must meet a US federal rule for donated cells and tissues (21 CFR 1271).",
+      "ask": "How does the team check that my child meets 21 CFR 1271?",
+      "was_means": "The donor must be chosen under a US federal rule for donated cells and tissues (21 CFR 1271).",
+      "was_ask": "How does the team check that donor selection follows 21 CFR 1271?"
+    }
+  ]
+}

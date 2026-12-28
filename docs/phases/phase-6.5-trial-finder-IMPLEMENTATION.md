@@ -575,6 +575,26 @@ What is there and wrong stands out beside the rule; what is missing has to be lo
 **THE SECOND LOCK (`demo/finder/lock.toml`): `plain-v4`, `gaps-v2`, `read-v4`.** The kinds of the 1,002 lines were written down by Opus before any model was sent one: 9 against their list, 2 unclear. So that row wants 10 of 11. Three of the 9 are lines `plain.against` can't see, and it was left as it is.
 **The bar is §9.4's, unchanged.** Planted mistakes are now drawn only from lines that code does not keep back anyway, so that each one has to be found by a reader. A rehearsal's own files are in `demo/finder/rehearsals/<run>/`.
 
+**THE SECOND REHEARSAL (2026-12-28, ~5:30 PM; `rehearsals/rehearsal-2/result.json`): THE BAR IS MISSED, ON ONE ROW OF NINE, BY ONE LINE. The build does not start.** The 20 mistakes and Opus's 2 verdicts were written down before either reader's Batch was sent.
+
+| Row | The bar | Found | |
+|---|---|---|---|
+| Planted, turned round | all 8 | 8 of 8 | met |
+| Planted, other kinds | 10 of 12 | 12 of 12 | met |
+| Told backwards, past the reader | none in 200 | 0 | met |
+| Any serious fault, past the reader | 2 in 200 | 1 | met |
+| **Against their list or unclear, kept back** | **10 of 11** | **9 of 11** | **missed** |
+| True rules called something else | at most 10 | 5 | met |
+| Lines lost to the code's checks | 3 in 100 | 2.1 | met |
+| Whole calls lost | none | 0 | met |
+| Money for the first two groups | $4.58 | $3.94 | met |
+
+- **The two that got through:** NCT06047977 [53], on the exclusion list, says that some patients "are eligible if they have agreed" to birth control; the writer told it as a rule. NCT06448013 [3] names two activity scales and gives no score ("Karnofsky for children >16yo and Lansky <16yo"); the writer said that a score is needed. Neither is told falsely, and both were put in this row before any model saw them, so they count.
+- **None of the 20 planted mistakes could be seen by code.** Sonnet found 20, the second reader 17.
+- **The serious fault that got past:** NCT07566377 [6], one choice told as a demand.
+- **Shown:** 749 of 1,002 lines. Every other line is shown in the trial's own words.
+- **Cost:** $0.65 for the three Batches, $0.000673 a line.
+
 ## 14. Definition of done
 
 The scope doc's seven, made exact:
