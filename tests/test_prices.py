@@ -43,8 +43,8 @@ def write(tmp_path: Path, text: str) -> Path:
 
 
 def test_the_real_file_holds_haiku_5_5s_prices_as_read_from_the_page() -> None:
-    prices = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 10))
-    assert prices.date_read == date(2026, 12, 10)
+    prices = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 28))
+    assert prices.date_read == date(2026, 12, 28)
     assert prices.source_url == "https://platform.claude.com/docs/en/about-claude/pricing"
     haiku = prices.for_model("claude-haiku-5-5")
     assert haiku.max_prompt_tokens == 100_000
@@ -52,18 +52,24 @@ def test_the_real_file_holds_haiku_5_5s_prices_as_read_from_the_page() -> None:
     assert (haiku.batch.input, haiku.batch.output) == (Decimal("0.05"), Decimal("0.25"))
 
 
-def test_the_real_file_prices_all_three_claude_arms() -> None:
-    prices = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 10))
-    assert sorted(prices.models) == ["claude-haiku-5-5", "claude-opus-5-5", "claude-sonnet-5-5"]
+def test_the_real_file_prices_the_three_claude_arms_and_the_finders_reader() -> None:
+    prices = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 28))
+    assert sorted(prices.models) == [
+        "claude-haiku-5-5",
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "claude-sonnet-5-6",
+    ]
 
 
-def test_the_real_file_holds_sonnet_and_opus_as_read_on_2026_12_10() -> None:
-    prices = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 10))
+def test_the_real_file_holds_sonnet_and_opus_as_read_on_2026_12_28() -> None:
+    prices = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 28))
     sonnet, opus = prices.for_model("claude-sonnet-5-5"), prices.for_model("claude-opus-5-5")
     assert (sonnet.standard.input, sonnet.standard.output) == (Decimal("2"), Decimal("10"))
     assert (sonnet.batch.input, sonnet.batch.output) == (Decimal("1"), Decimal("5"))
     assert (opus.standard.input, opus.standard.output) == (Decimal("4"), Decimal("20"))
     assert (opus.batch.input, opus.batch.output) == (Decimal("2"), Decimal("10"))
+    assert prices.for_model("claude-sonnet-5-6") == sonnet
     # No prompt-length tier: the limit is the 1M context window.
     assert sonnet.max_prompt_tokens == opus.max_prompt_tokens == 1_000_000
 
@@ -72,7 +78,7 @@ def test_sonnet_and_opus_are_never_refused_by_the_tier_check_below_the_context_w
     """spend.authorize refuses a request whose padded input could pass `max_prompt_tokens`."""
     from nightingale_coxcomb.run import spend
 
-    prices = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 10))
+    prices = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 28))
     for model in ("claude-sonnet-5-5", "claude-opus-5-5"):
         limit = prices.for_model(model).max_prompt_tokens
         # The largest test prompt is 2,832 tokens and the largest TREC one about 6,500: far below.

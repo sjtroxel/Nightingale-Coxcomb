@@ -28,7 +28,7 @@ from nightingale_coxcomb.run.records import (
     NotAnAnswer,
     load_settings,
 )
-from tests import inputs
+from tests import inputs, old_prices
 from tests.fake_backends import (
     FakeAnthropic,
     FakeOllama,
@@ -170,9 +170,9 @@ def make_rig(
     settings_path.write_text(settings_without_the_pair() + skeleton, encoding="utf-8")
     prices_path = tmp_path / "prices.toml"
     prices_path.write_text(
-        (ROOT / "benchmark/prices.toml")
-        .read_text(encoding="utf-8")
-        .replace('date_read = "2026-12-10"', f'date_read = "{prices_date}"'),
+        old_prices.PATH.read_text(encoding="utf-8").replace(
+            'date_read = "2026-12-10"', f'date_read = "{prices_date}"'
+        ),
         encoding="utf-8",
     )
 

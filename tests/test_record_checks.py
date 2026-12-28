@@ -39,11 +39,11 @@ from nightingale_coxcomb.run.records import (
     RunRecord,
     dump,
 )
-from tests import lock_tree
+from tests import lock_tree, old_prices
 from tests.runs import a_call, anthropic_message, ollama_response, provenance
 
 ROOT = lock_tree.ROOT
-PRICES = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 15))
+PRICES = pricing.load_prices(old_prices.PATH, today=date(2026, 12, 15))
 CALLS = [a_call(patient="sigir-1"), a_call(patient="sigir-1", kind="exclusion")]
 IDS = [call.request_id for call in CALLS]
 STARTED = "2026-12-16T10:00:00Z"

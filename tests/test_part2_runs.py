@@ -34,7 +34,7 @@ from nightingale_coxcomb.run.records import (
     git_state,
     load,
 )
-from tests import lock_tree, part2_tree
+from tests import lock_tree, old_prices, part2_tree
 from tests.fake_backends import FakeOllama, ollama_ok
 from tests.lock_tree import commit_all, put
 from tests.runs import ollama_response, provenance
@@ -81,7 +81,7 @@ def a_rig(root: Path, http: FakeOllama) -> Rig:
         environ={},
         today=lambda: TODAY,
         ledger_path=root / part2_tree.LEDGER,
-        prices_path=ROOT / pricing.PRICES,
+        prices_path=old_prices.PATH,
         git=lambda: git_state(root),
         runs_base=root / "benchmark/runs/dev",
     )
@@ -386,7 +386,7 @@ def part2_inputs(root: Path, specs: list[official.RunSpec]) -> record_checks.Inp
         test_ids=IDS[:2],
         probe_patients=[],
         rows=ledger.read_rows(root / part2_tree.LEDGER),
-        prices=pricing.load_prices(ROOT / pricing.PRICES, today=TODAY),
+        prices=pricing.load_prices(old_prices.PATH, today=TODAY),
         frozen_at=lambda _commit: [],
         runs_ok=lambda: (0, ["runs-check: fine"]),
         specs=specs,
@@ -491,7 +491,7 @@ def test_default_inputs_adds_only_the_runs_asked_for(root: Path) -> None:
             lambda arm: gate.request_settings(arm, settings, root),
             IDS,
             [],
-            pricing.load_prices(ROOT / pricing.PRICES, today=TODAY),
+            pricing.load_prices(old_prices.PATH, today=TODAY),
             part2=part2,
         )
 
@@ -506,7 +506,7 @@ def test_default_inputs_adds_only_the_runs_asked_for(root: Path) -> None:
             lambda arm: gate.request_settings(arm, settings),
             IDS,
             [],
-            pricing.load_prices(ROOT / pricing.PRICES, today=TODAY),
+            pricing.load_prices(old_prices.PATH, today=TODAY),
             rehearsal=True,
             part2=[TEACHER_RUN],
         )

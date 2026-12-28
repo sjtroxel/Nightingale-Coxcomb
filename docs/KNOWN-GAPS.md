@@ -2,7 +2,16 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-28, afternoon (PHASE 6.5: STEPS 0 TO 3 DONE)
+## START HERE — where things stand, 2026-12-28, later afternoon (PHASE 6.5: STEP 4, PROMPTS LOCKED; NEXT, THE REHEARSAL)
+
+> **The runner is built, and the first round on the eight development trials is done** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.6): 275 lines written by Haiku at medium effort for $0.03, read by Sonnet for $0.11 and by Opus. No rule was told backwards. 17 lines were withheld, 229 would be shown, and one known serious fault got past Sonnet.
+>
+> **Development is finished and the prompts are locked** (`demo/finder/lock.toml`). Round three (`dev-4`): 1.1% of lines failed a check, but six of the seven serious faults Opus found had got past Sonnet. `read-v4`, which must list the choices before it judges, caught five of the six on the same words (`dev-4b`). Line 8 is $0.59 of $6.00; the project is at $16.65.
+> **Next, his: one commit.** The rehearsal reads only committed files. This block rides in "phase 6.5: plain words runner, prompts locked, rehearsal built": read its CI first.
+> **Then the rehearsal** on the 32 trials beside the stories, against §9.4's bar: `bash scratch/next.sh` (Haiku writes), Opus plants twenty mistakes and reads 200 lines, `bash scratch/next.sh` again (Sonnet reads). About $0.65 in all.
+> **The Anthropic balance:** the last reading is of 12/23, and the runner refuses to go on it after 12/30.
+
+### The same afternoon (STEPS 0 TO 3 DONE)
 
 > **Step 3 is done** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.5): 622 trial pages at `/trials/NCT.../`, 567 with their rules on two lists and 55 whole; each asks ClinicalTrials.gov whether its rules have changed; notes that stay on the page. No plain words yet, and nothing links to them until step 6. $0.
 > It rides in the commit "phase 6.5: 622 trial pages, a live check, notes": read its CI first.
@@ -11,7 +20,7 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >
 > **Heavy commands: one at a time, inside a memory limit.** The laptop went down three times on 12/28. The tests are fixed (two workers, 1.3 GB), but browsers, test suites and builds must not be run side by side on it.
 >
-> **Next: step 4,** the runner and the prompts for the plain words: its first two requests need his typed yes and a fresh reading of the Anthropic balance.
+> ~~**Next: step 4,** the runner and the prompts for the plain words.~~ *Its free half is done, above.*
 
 ### The same morning (STEPS 0 TO 2)
 

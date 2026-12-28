@@ -6,7 +6,9 @@
 # changed in the commit.
 #
 # All three Claude arms are priced here: Haiku 5.5 (read 2026-12-07, confirmed unchanged 2026-12-10), and Sonnet 5.5
-# and Opus 5.5 (added in Phase 2.5, read 2026-12-10 from the same page). The file has one `date_read` for all three.
+# and Opus 5.5 (added in Phase 2.5, read 2026-12-10 from the same page). Sonnet 5.6 was added 2026-12-28 (Phase 6.5: it
+# reads the finder's plain words). The whole page was read again that day and the three older prices had not changed.
+# The file has one `date_read` for all four.
 #
 # Haiku 5.5 is priced by prompt length: a request whose prompt is over 100,000 tokens pays higher prices (the
 # page, "Long context pricing"). The prices below are for prompts up to `max_prompt_tokens`; the runner refuses
@@ -14,7 +16,7 @@
 # 5,800 tokens.)
 
 source_url = "https://platform.claude.com/docs/en/about-claude/pricing"
-date_read = "2026-12-10"
+date_read = "2026-12-28"
 
 [models."claude-haiku-5-5"]
 max_prompt_tokens = 100000
@@ -52,3 +54,16 @@ output = "20"
 [models."claude-opus-5-5".batch]
 input = "2"
 output = "10"
+
+# Sonnet 5.6: the same prices as Sonnet 5.5, and no prompt-length tier. Read 2026-12-28.
+
+[models."claude-sonnet-5-6"]
+max_prompt_tokens = 1000000
+
+[models."claude-sonnet-5-6".standard]
+input = "2"
+output = "10"
+
+[models."claude-sonnet-5-6".batch]
+input = "1"
+output = "5"

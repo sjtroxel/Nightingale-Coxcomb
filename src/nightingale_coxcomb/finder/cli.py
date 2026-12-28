@@ -7,6 +7,14 @@
 | ``trials`` | Cut every listed trial's rules into its page's lines: ``demo/finder/trials/`` |
 | ``check`` | What can be recomputed from committed files (inside ``make demo-check``) |
 | ``live`` | Run every search now and compare (network; ``make finder-live``) |
+| ``write`` | Send a run's lists to the writer of plain words. **Paid, after his typed yes** |
+| ``read`` | Send the trials that are written to the reader. **Paid, after his typed yes** |
+| ``round`` | ``write``, wait, ``read``, wait: one key, and a typed yes before each. **Paid** |
+| ``collect`` | Save an ended Batch's replies and charge them to the ledger |
+| ``report`` | What a run's replies came to: ``demo/finder/reports/<run>.md`` |
+| ``planting`` | A rehearsal's lines in the seed's order, for the twenty planted mistakes |
+| ``sheet`` | The 200 lines Opus reads: ``demo/finder/reports/<run>-200.md`` |
+| ``bar`` | Hold a rehearsal to its bar: ``demo/finder/rehearsal.json`` |
 
 Run from the repository root. Exit codes: 0 done; 1 refused or a check failed; 2 a usage error.
 """
@@ -17,9 +25,26 @@ import argparse
 import sys
 from collections.abc import Sequence
 
+from nightingale_coxcomb import ledger
 from nightingale_coxcomb.demo import DEMO_DIR, DemoError
-from nightingale_coxcomb.finder import FINDER_DIR, expected, live, snapshot, trials
+from nightingale_coxcomb.finder import (
+    FINDER_DIR,
+    expected,
+    live,
+    lock,
+    plain,
+    rehearsal,
+    report,
+    runs,
+    snapshot,
+    trials,
+)
 from nightingale_coxcomb.finder.cancers import load_cancers
+from nightingale_coxcomb.finder.run import Runner
+from nightingale_coxcomb.run.backends import CountFailed
+from nightingale_coxcomb.run.prices import PriceError
+from nightingale_coxcomb.run.spend import ChargeNotRecorded, SpendRefused, UnreadableUsage
+from nightingale_coxcomb.run.store import AlreadyWritten
 
 
 def _snapshot() -> int:
@@ -72,6 +97,15 @@ def _check() -> int:
         f"finder-check: ok: trials/: {len(built)} trials with a page, {whole} of them shown whole; "
         "equal the rebuild"
     )
+    if (FINDER_DIR / lock.NAME).exists():
+        lock.load(FINDER_DIR)
+        print(f"finder-check: ok: {lock.NAME}: the prompts and the checks are the locked ones")
+    folders = sorted(path for path in (FINDER_DIR / "runs").glob("*") if path.is_dir())
+    for run in folders:
+        runs.check_folder(run)
+    print(
+        f"finder-check: ok: runs/: {len(folders)} runs of plain words, every file as it was saved"
+    )
     return 0
 
 
@@ -88,16 +122,135 @@ COMMANDS = {
     "check": _check,
     "live": _live,
 }
+REFUSALS = (
+    DemoError,
+    SpendRefused,
+    ChargeNotRecorded,
+    UnreadableUsage,
+    ledger.LedgerError,
+    PriceError,
+    CountFailed,
+    AlreadyWritten,
+)
 
 
-def main(argv: Sequence[str] | None = None) -> int:
+def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m nightingale_coxcomb.finder", description="The trial finder's build steps."
     )
-    parser.add_argument("command", choices=sorted(COMMANDS))
-    asked = parser.parse_args(argv)
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in sorted(COMMANDS):
+        commands.add_parser(name)
+    for stage in plain.STAGES:
+        sending = commands.add_parser(stage)
+        sending.add_argument("--run", required=True, help="the run's name, such as dev-1")
+        sending.add_argument(
+            "--prompt", help="the prompt's folder, such as plain-v1; a run pins it"
+        )
+        sending.add_argument("--effort", choices=plain.EFFORTS)
+        sending.add_argument("--max-tokens", type=int)
+        sending.add_argument("--limit", type=int, help="send only the first N that are waiting")
+        sending.add_argument("--dry-run", action="store_true", help="show it; no key, nothing sent")
+        sending.add_argument(
+            "--wait", action="store_true", help="wait for the Batch, then collect it"
+        )
+        if stage == plain.WRITE:
+            sending.add_argument("--kind", choices=runs.RUN_KINDS)
+            sending.add_argument("--trials", nargs="+", metavar="NCT")
+        else:
+            sending.add_argument("--words-from", metavar="RUN", help="read that run's words again")
+    both = commands.add_parser("round")
+    both.add_argument("--run", required=True)
+    both.add_argument("--kind", choices=(runs.DEVELOPMENT,), required=True)
+    both.add_argument("--writer", required=True, help="the writer's prompt, such as plain-v2")
+    both.add_argument("--reader", required=True, help="the reader's prompt, such as read-v2")
+    both.add_argument("--effort", choices=plain.EFFORTS, help="the writer's")
+    commands.add_parser("collect").add_argument("--run", required=True)
+    planting = commands.add_parser("planting")
+    planting.add_argument("--run", required=True)
+    planting.add_argument("--first", type=int, default=60)
+    for name in ("sheet", "bar"):
+        commands.add_parser(name).add_argument("--run", required=True)
+    showing = commands.add_parser("report")
+    showing.add_argument("--run", required=True)
+    showing.add_argument("--blind", action="store_true", help="leave out what the reader found")
+    return parser
+
+
+def _rehearsal(asked: argparse.Namespace, runner: Runner) -> int:
+    found = runner.evaluate(asked.run)
+    seed = lock.load(runner.finder_dir).seed
+    if asked.command == "planting":
+        print(report.planting(found, seed, asked.first))
+        return 0
+    planted = runner.finder_dir / rehearsal.PLANTED
+    plants = found.plants or rehearsal.load_planted(planted, asked.run)
+    drawn = rehearsal.sample(found.written, plants, seed)
+    if asked.command == "sheet":
+        path = runner.finder_dir / "reports" / f"{asked.run}-200.md"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        text = rehearsal.sheet(found.inputs.trials, found.written, drawn)
+        path.write_text(text, encoding="utf-8")
+        print(f"finder sheet: wrote {path}")
+        return 0
+    verdicts = rehearsal.load_verdicts(runner.finder_dir / rehearsal.VERDICTS, asked.run, drawn)
+    lines = report.first_lines(snapshot.load(snapshot.latest()), trials.TRIALS)
+    spent = ledger.read_rows(runner.ledger_path)
+    rows = rehearsal.bar(report.measure(found, verdicts, lines, spent))
+    met = all(row.met for row in rows)
+    result = {
+        "schema_version": 1,
+        "run": asked.run,
+        "met": met,
+        "bar": [vars(row) for row in rows],
+    }
+    path = runner.finder_dir / "rehearsal.json"
+    path.write_text(rehearsal.dumps(result), encoding="utf-8")
+    for row in rows:
+        print(f"{'met   ' if row.met else 'MISSED'}  {row.what}: {row.found} (the bar: {row.bar})")
+    print(f"finder bar: {'met' if met else 'MISSED'}; wrote {path}")
+    return 0
+
+
+def _plain_words(asked: argparse.Namespace, runner: Runner) -> int:
+    if asked.command == "collect":
+        runner.collect(asked.run)
+    elif asked.command == "report":
+        path = report.write_report(runner.finder_dir, runner.evaluate(asked.run), asked.blind)
+        print(f"finder report: wrote {path}")
+    elif asked.command == "round":
+        runner.round(
+            asked.run,
+            kind=asked.kind,
+            writer=asked.writer,
+            reader=asked.reader,
+            effort=asked.effort,
+        )
+    else:
+        runner.submit(
+            asked.run,
+            asked.command,
+            kind=getattr(asked, "kind", None),
+            trials=getattr(asked, "trials", None),
+            prompt=asked.prompt,
+            effort=asked.effort,
+            max_tokens=asked.max_tokens,
+            limit=asked.limit,
+            dry_run=asked.dry_run,
+            wait=asked.wait,
+            words_from=getattr(asked, "words_from", None),
+        )
+    return 0
+
+
+def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int:
+    asked = _parser().parse_args(argv)
     try:
-        return COMMANDS[asked.command]()
-    except DemoError as error:
+        if asked.command in COMMANDS:
+            return COMMANDS[asked.command]()
+        if asked.command in ("planting", "sheet", "bar"):
+            return _rehearsal(asked, runner or Runner())
+        return _plain_words(asked, runner or Runner())
+    except REFUSALS as error:
         print(f"finder {asked.command}: {error}", file=sys.stderr)
         return 1

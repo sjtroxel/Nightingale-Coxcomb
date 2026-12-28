@@ -256,7 +256,7 @@ He asked for Opus throughout while usage counts half, to 2027-01-03; after that,
 | **1** `[done 12/28]` (§13.3) | **The previews:** home, results, a trial's page, with the live search in them | picks; on his phone too | 12/28 |
 | **2** `[done 12/28]` (§13.4) | The snapshot; the rules in Python and TypeScript, held equal; `make finder-live` | | 12/29 |
 | **3** `[done 12/28]` (§13.5) | The pages of all ~~618~~ 622, without plain words; the freshness check; notes | **commit** | 12/30 |
-| 4 | The runner and prompts; the first two requests; development; the lock; the rehearsal and its bar | typed yes a Batch; **commit, before the build** | 12/31-01/01 |
+| 4 *(free half `[done 12/28]`, §13.6)* | The runner and prompts; the first two requests; development; the lock; the rehearsal and its bar | typed yes a Batch; **commit, before the build** | 12/31-01/01 |
 | 5 | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
 | 6 | The home page and results, for good; the words | approves the words; **commit, with 5** | 01/01-01/02 |
 | 7 | Every screen in three engines; the failure and privacy tests; a fresh reader told nothing; `docs/finder-explained.md`; the close | his phone; **commit** | 01/03 |
@@ -372,6 +372,129 @@ search, a search that returns nothing and the four freshness rows were each seen
 **For step 7:** in Firefox at 390 px, tabbing to the longest title on Nora's page shows only its top 41 px. The build before this step does the same.
 
 **How it was tried:** six breaks on purpose, each caught (a lost heading, a wrong order, a rule missing from the list to ask about, live text put in as HTML, the policy without ClinicalTrials.gov, a note missing from the paper).
+
+### 13.6 Step 4: the runner and the prompts
+
+**As built, 2026-12-28 (the free half).** $0; nothing sent. The first paid call waits for his typed yes.
+
+- **`prices.toml` has Sonnet 5.6** ($2 in, $10 out, half that by Batch; read live that day, with the three older prices unchanged). The benchmark's tests read a copy of the old file, `tests/prices-2026-12-10.toml`.
+- **`spend.py` knows line 8:** the worst case for a trial run, a projection for a build, as line 6 had.
+- **`finder/plain.py`** builds both requests and holds the code's checks; `finder/runs.py` reads a run's folder; `finder/run.py` sends, collects and charges; `finder/report.py` writes what Opus reads. Commands: `finder write`, `read`, `collect`, `report`.
+- **The code that sends, collects and charges a Batch is now one copy** for the demo and the finder (`demo/batchrun.py`, `demo/batchfiles.py`), moved out of Phase 5's runner unchanged. Its tests passed as they were.
+- **15,316 lines in 1,304 calls** for all 567 trials; the eight development trials are 275 lines in 21 calls. They and the 32 story trials have the same text in this snapshot as in Phase 5's, so Phase 5's kinds can be held against the writer's.
+- **How it was tried:** nine breaks on purpose, each caught. A dry run over the real trials writes down every file it opens: nothing of a story, a test patient or `scratch/`.
+
+**Differs from §9:**
+
+1. **The first Batch is the two lists of one small trial, both to Haiku,** and Sonnet's settings are proved by a second Batch of one request, which reads those same lines. A Batch in the runner has one model and one price.
+2. **A run can go in parts.** A trial is read once both of its lists are written, so the same run continues after the first two requests, and nothing is paid for twice.
+3. **A changed number is always serious,** whatever the reader calls it, as is a rule turned round and a line that reads against its list.
+4. **"Fifteen" in a rule may be "15" in the plain words;** Phase 5's only number warnings were of that kind. A number may also come from any heading above the line, since the splitter names only one of two in a row.
+5. **"Your child" in the meaning is a warning, not a failure:** it is clumsy, not false.
+6. **The rehearsal, its planted mistakes, the lock and the build are not in the runner yet.** They come once development has settled the prompts; until then the runner refuses any trial but the eight.
+
+**The money, from the real sizes** (*the replies' length is the unknown*):
+
+| Piece | Writer | Reader | Worst case, both |
+|---|---|---|---|
+| The eight development trials, once | $0.02 to $0.05 | $0.08 to $0.15 | $0.78 |
+| The rehearsal's 32 | $0.07 to $0.18 | $0.30 to $0.61 | $3.13 |
+| The first 221 to explain | $0.48 to $1.16 | $2.02 to $4.12 | in several Batches |
+
+**`dev-1`, its first Batch, 2026-12-28, $0.01:** two replies of two, 9 lines, every check passed, every kind as Phase 5 has it, and Opus found no rule turned round. **It cost $0.000374 a line, about twice the top of the estimate above,** because one reply thought for most of 10,909 tokens over 8 lines.
+At that rate the first 221 trials would cost about $2.57 to write, not $0.48 to $1.16. The writer's room for a reply is now 32,000 tokens, and a lower effort is to be tried. For the next prompt: sentences are still long (grade 10 to 13 on six of the nine), and one question asks "Will you sign the consent form?", which presses.
+
+**Its reader's Batch, the same day, $0.01:** Sonnet 5.6 at low effort, one request, the right format, 1,228 tokens out ($0.001 a line, most of it the instructions, on a trial this small). It called two lines serious and two minor, and Opus agrees with all four. **Opus's own read had missed one of the serious ones:** position 13 says only that a legal
+representative can't sign for healthy volunteers, and the plain words said that no other person can, which a parent would take to mean them. The other, position 8, left out that same exception. Seven of the nine lines would be shown.
+
+**Next, `dev-2`:** all eight trials, the same prompt, at medium effort, so that only one thing changes and this trial's nine lines can be compared.
+
+**`dev-2` written, 2026-12-28, $0.03 (exactly $0.0297):** 21 replies of 21, none cut off, 275 lines, $0.000108 a line: under a third of `dev-1`'s rate, and inside the first estimate. The longest reply was 13,077 tokens.
+
+- **Kinds:** no true rule was called something else. The writer called 16 of Phase 5's introductions and notes rules, most of them exceptions, or a tumor's name that opens a group.
+- **9 of 275 lines failed a check (3.3%; the bar allows 3 in 100):** six for a never word ("half-matched", "cross-match", "meant to cure", "exclude"), one for the 2 of "GD2", one at 62 words, one for skipping the rule's own "Diagnosis:" when it copied the first words.
+- **Reading level:** median grade 8.4 of the 246 lines that passed; 26 are above 12.
+
+**Opus's read of all 275, written before the reader saw them. No rule is told backwards. Six lines with a serious fault:**
+
+| Line | Fault |
+|---|---|
+| NCT04195633 [43] and [44] | minor and major blood group differences are explained the wrong way round, each as the other |
+| NCT02508038 [5] | "no HLA identical sibling" became "no full sibling donor" |
+| NCT04065399 [27] | "commercially available" treatment became "store-bought" |
+| NCT07087002 [38] | the rule is "unwilling or unable"; "unwilling" is gone |
+| NCT07087002 [43] | a woman who has recently given birth is shut out by herself; the rule is about breastfeeding after a birth |
+
+**Milder, and for `plain-v2`:** a choice told as enough to be in the trial (NCT01109394 [4], [5]); "children in Cohort 2D", which takes adults only (NCT04065399 [28] to [30]); something added ("as the trial team judges", "after the trial has been explained", "serious" side effects); "The full rule lists more" where there is no more; a birth control rule whose question is about a pregnancy test, which the prompt itself caused;
+"greater than a second complete response", which nobody can read (NCT04195633 [11], [16]); "joining the trial".
+
+**`dev-2` read, the same day, $0.11 (exactly $0.1087, or $0.000442 a line):** 8 replies of 8. **17 of the 246 lines withheld, 229 of 275 would be shown.**
+
+- **Opus's six against the reader's list:** it called five of them serious. The sixth, "store-bought", it called minor, so that line would have been shown. That is the one serious fault known to have got past both checks.
+- **The reader found more than Opus did.** Opus agrees with 15 of its 17. It had put four of them down as milder (three on "children in Cohort 2D", one unreadable line), and had missed the rest: two routes told as one, a heading run into a rule, an exception that reads the wrong way round, adults who can't decide for themselves. Of the 17, one is wrong
+  (NCT04195633 [48], where words our own prompt had suggested were called an addition) and one is strict (NCT07087002 [11]).
+- **What that means for the rehearsal:** its bar rests on Opus reading 200 lines, and a quick read by Opus misses things. Those 200 are to be read one at a time, each against its whole trial.
+- **The true rate:** about 6 in 100 of the writer's lines had a serious fault under `plain-v1`.
+- **The money, measured:** at these rates the first 221 trials cost about $0.74 to write and $3.03 to read. With development, the rehearsal and the $0.50 held back, that is about $5 of the $6.00.
+
+**`plain-v2` and `read-v2`** answer these faults one by one (`demo/finder/prompts/CHANGES.md`). `dev-1` was the test of the format; `dev-2` was round one of the three on Haiku.
+
+**`dev-3` written (`plain-v2`), 2026-12-28, $0.04 (exactly $0.0337):** 21 replies of 21. 10 of 275 lines failed a check (3.6%): seven for length, at 61 to 71 words, one never word, one number, one line left out.
+
+**Opus's read, line by line, written before the reader saw them. Ten lines with a serious fault; none is told backwards:**
+
+| Line | Fault |
+|---|---|
+| NCT01109394 [3], [4], [5] | three choices joined by "or", each told as if it were the whole trial: "The trial is for healthy people" |
+| NCT02508038 [36] | "reproductive potential" told as girls only |
+| NCT04065399 [2] | two routes still told as one |
+| NCT04065399 [14] | "children" in a group for adults only, though the prompt now warns of it |
+| NCT04065399 [18] | the heading run into its end is still told as part of the rule |
+| NCT04065399 [19] | two waits, each for its own kind of radiation, told as "two ways to meet this rule". **`plain-v2`'s own words caused this** |
+| NCT07087002 [43] | still shuts out a woman only for having given birth |
+| NCT07242963 [5] | "radiotherapy and chemotherapy" became "or" |
+
+**Fixed since `dev-2`:** all six mistold terms, the blood groups, the exception after a failed transplant, "unwilling or unable", "signed up". **Milder:** six cancers of NCT04195633 told as "The trial is for ..." and not as choices; "Counting starts on the day the child is signed up" (NCT05400603 [2]) and "The trial does not say what the 7 days are counted up to" (NCT04065399 [25]), both added;
+"histologically confirmed" gone (NCT07087002 [2]); some questions say "the child" and some "your child".
+
+**`dev-3` read (`read-v2`), the same day, $0.11 (exactly $0.1022):** **10 of 244 lines withheld, 234 of 275 would be shown** (17 and 229 the round before). Eight of the ten were on the list Opus had written down first. The other two are "child" said of the adults-only group ([16] and [27] of NCT04065399), which Opus had passed over. **Two of Opus's ten got past the reader:**
+NCT01109394 [3] and [5], one choice told as the whole trial. `read-v3` names that fault.
+
+**`dev-4` is round three, the last on Haiku:** `plain-v3` and `read-v3`, by one command.
+
+**`dev-4` (`plain-v3`), 2026-12-28, $0.05 (exactly $0.0477, $0.000173 a line, because it now thinks longer):** 21 replies of 21. **3 of 275 lines failed a check (1.1%), inside the bar for the first time:** two for length, one line left out. No never word. One true rule was called "unclear" ("Adequate organ function").
+
+**Opus's read, written with the reader's findings hidden. Seven lines with a serious fault; none is told backwards:**
+
+| Line | Fault |
+|---|---|
+| NCT04195633 [2], [4], [5] | one cancer of eight choices, told as "The child must have ..." |
+| NCT05400603 [5] | the same: neuroblastoma or osteosarcoma, told as "must have" neuroblastoma |
+| NCT02013336 [2] | the other way round: a requirement of everyone, told as "This choice is for ..." |
+| NCT05400603 [10] | "came back, or did not respond" and also no response to standard treatment: the second half is gone |
+| NCT07087002 [43] | the third round that shuts out a woman only for having given birth |
+
+**Fixed since `dev-3`:** the two routes, the two waits, the heading run into a line, and adults in the adults-only group, which every line now says.
+
+**`dev-4` read (`read-v3`), $0.10: 3 of 249 lines withheld, 246 would be shown, and six of Opus's seven got past the reader.** It caught only NCT07087002 [43]. It was right about two that Opus had not listed (NCT04065399 [49], NCT07087002 [35], each an exception left out). Its short list is therefore not good news: the writer had improved, and the reader had stopped finding what was left.
+Five of the six are a choice told as a demand, or the reverse, which `read-v3` had been told to look for. **At this rate the rehearsal would fail its bar** (at most 2 lines in 200 with a serious fault past the reader; this is 6 in 246).
+
+**Haiku's three rounds are used. The reader alone gets one more try on `dev-4`'s saved words** (`dev-4b`, `read-v4`): it must list the choices as a part of its answer before it judges. *This differs from §9.4 only in that a reading is repeated; nothing is written again.* The runner can do that now (`read --words-from`), and the copied files must equal the originals.
+
+**`dev-4b` read (`read-v4`), $0.12 (exactly $0.1150):** **it caught five of the six,** with 9 lines withheld and 240 that would be shown. Its lists of choices were right in all eight trials. Of its nine, Opus agrees with eight; the ninth (NCT07242963 [7]) is strict. The one it missed again, NCT05400603 [10], drops half of a rule. **By Opus's list that is 1 line in 240 past the reader.**
+*A caution:* `read-v4` was written with those six in view, so this shows that it can catch them, not how often it will. The rehearsal is the test of that.
+
+**Locked, 2026-12-28 (`demo/finder/lock.toml`):** `plain-v3` on Haiku 5.5 at medium effort, `read-v4` on Sonnet 5.6 at low, the seed, and the hash of `finder/plain.py`, whose checks decide what is shown. No model has seen a trial beside a story yet.
+
+**The rehearsal is built (`finder/rehearsal.py`), and nothing of it has run:**
+
+- It takes exactly the 32 trials, only what the lock names, only committed files, and one run a lock.
+- **Planting.** The seed puts the writer's lines in an order, and each in turn takes a mistake it can carry, so Opus doesn't pick easy ones. The runner won't send the reader's Batch without all twenty, each tied to the very words it replaces. A line that was changed is never shown.
+- **Opus's 200** are drawn by the same seed from the lines that weren't changed, onto a sheet that says nothing of the reader. The verdicts are written to a file before anything is compared.
+- `finder bar` prints each row of §9.4's table, met or missed, and writes `demo/finder/rehearsal.json`.
+- **One row is put in proportion, before the run:** the table says 9 of the 10 lines that read against their list or are unclear. With the seven trials that came later there are 15, so the bar is 14 of 15.
+- **Three rows are read as follows, also fixed now:** a planted mistake counts as found if the reader withholds its line, whatever name it gives the fault; an odd line counts as flagged if it is not shown, whoever stopped it; and the money is the writer's and the reader's cost a line times the lines of §9.5's first two groups, against what line 8 has left less the $0.50.
+- **§9.5's order, counted by code (`finder/order.py`):** 169, 52, 32 and 314 trials.
 
 ## 14. Definition of done
 

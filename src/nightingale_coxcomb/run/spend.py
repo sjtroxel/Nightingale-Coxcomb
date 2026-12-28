@@ -39,8 +39,9 @@ Batch.
 
 **The demo's lines** (Phase 5 Part B doc §10.1): **line 5** (development) is checked by the true worst case,
 as line 1 is. **Line 6** (the Sonnet rehearsal and build) is checked by the worst case for a rehearsal
-(``projected`` None) and by the caller's projection for a build. The three money checks are the worst case
-on every line. The demo's replies are not ``ReplyRecord``s, so ``charge_of`` and ``record_amount`` hold the
+(``projected`` None) and by the caller's projection for a build. **Line 8** (the trial finder's plain words,
+Phase 6.5 IMPLEMENTATION doc §9.6) is checked as line 6 is. The three money checks are the worst case on every
+line. The demo's replies are not ``ReplyRecord``s, so ``charge_of`` and ``record_amount`` hold the
 charge's arithmetic and ledger rules for both.
 """
 
@@ -77,7 +78,10 @@ OFFICIAL_LINE = "2"  # the official Claude arms and the extra Haiku runs (planni
 LINES = (LINE, OFFICIAL_LINE)  # the benchmark's lines
 DEMO_DEV_LINE = "5"  # demo prompt development (planning/03 §4)
 DEMO_BUILD_LINE = "6"  # the demo's Sonnet rehearsal and build (planning/03 §4)
-DEMO_LINES = (DEMO_DEV_LINE, DEMO_BUILD_LINE)
+FINDER_LINE = "8"  # the trial finder's plain words, development to build (planning/03 §4)
+DEMO_LINES = (DEMO_DEV_LINE, DEMO_BUILD_LINE, FINDER_LINE)
+# These hold both kinds of run: tried first by the worst case, then built by what the trial run cost.
+EITHER_CHECK_LINES = (DEMO_BUILD_LINE, FINDER_LINE)
 CHECKED_LINES = (*LINES, *DEMO_LINES)  # every line this module checks and charges
 PROJECTION_HEADROOM = Decimal("1.5")  # planning/03 §4.1: the pilot's cost per call x calls x 1.5
 INPUT_MARGIN = Decimal("1.05")  # the count is an estimate: the worst case pads it by 5 %...
@@ -402,9 +406,9 @@ def authorize(
     if line not in CHECKED_LINES:
         raise SpendRefused(
             f"line {line!r} is refused: only lines {' and '.join(LINES)} are checked here, and lines "
-            f"{' and '.join(DEMO_LINES)} for the demo. Nothing was sent"
+            f"{', '.join(DEMO_LINES)} for the demo. Nothing was sent"
         )
-    if line != DEMO_BUILD_LINE and (line == OFFICIAL_LINE) != (projected is not None):
+    if line not in EITHER_CHECK_LINES and (line == OFFICIAL_LINE) != (projected is not None):
         raise SpendRefused(
             f"line {line}'s check needs {'a' if line == OFFICIAL_LINE else 'no'} projection: "
             "this is a bug in the caller. Nothing was sent"
@@ -467,7 +471,7 @@ def authorize(
             "reply runs to its full max_tokens (planning/03 §4.1)."
         )
     else:
-        if line == DEMO_BUILD_LINE:
+        if line in EITHER_CHECK_LINES:
             say(
                 f"Line {line}'s check is the projection (planning/03 §4.1): the rehearsal's measured cost x "
                 f"this build's size x {PROJECTION_HEADROOM}. The worst case governs the three money checks."
@@ -733,7 +737,7 @@ def record_amount(
     if line not in CHECKED_LINES:
         raise ValueError(
             f"line {line!r}: only lines {' and '.join(LINES)} are charged here, and lines "
-            f"{' and '.join(DEMO_LINES)} for the demo"
+            f"{', '.join(DEMO_LINES)} for the demo"
         )
     row: ledger.Row | None = None
     note = (

@@ -1,0 +1,300 @@
+"""The lock, the order of the trials, and the rehearsal's draws and bar (§9.4, §9.5). Nothing is sent."""
+
+from __future__ import annotations
+
+import dataclasses
+import json
+import shutil
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from nightingale_coxcomb.demo.batchfiles import RunError
+from nightingale_coxcomb.finder import (
+    FINDER_DIR,
+    lock,
+    order,
+    plain,
+    rehearsal,
+    runs,
+    snapshot,
+    trials,
+)
+from nightingale_coxcomb.finder.rehearsal import Key, Measured
+from tests.finder.test_finder_run import RUN, SHOWN, Rig, rig  # noqa: F401
+
+ROOT = Path(__file__).resolve().parents[2]
+REAL = ROOT / FINDER_DIR
+
+
+def words(means: str = "The child has it.") -> plain.Written:
+    return plain.Written(1, (), "rule", means, "Is that so?")
+
+
+WRITTEN = {
+    f"NCT9{n:07d}": {p: dataclasses.replace(words(), position=p) for p in range(1, 26)}
+    for n in range(10)
+}
+KINDS = [kind for kind, count in rehearsal.TO_PLANT.items() for _ in range(count)]
+
+
+def planted(run_id: str = RUN) -> dict[str, Any]:
+    keys = rehearsal.draw(rehearsal.with_words(WRITTEN), 7, "plant")
+    lines = [
+        {
+            "nct_id": nct_id,
+            "position": position,
+            "kind": kind,
+            "means": f"Turned: {kind}.",
+            "ask": "Is that so?",
+            "was_means": "The child has it.",
+            "was_ask": "Is that so?",
+        }
+        for (nct_id, position), kind in zip(keys, KINDS, strict=False)
+    ]
+    return {"schema_version": 1, "run": run_id, "lines": lines}
+
+
+def saved(tmp_path: Path, value: Any) -> Path:
+    path = tmp_path / "file.json"
+    path.write_text(json.dumps(value), encoding="utf-8")
+    return path
+
+
+# --- the lock ----
+
+
+def test_the_real_lock_names_the_prompts_and_checks_that_are_there() -> None:
+    found = lock.load(REAL)
+    versions = {stage: prompt.version for stage, (prompt, _) in found.stages.items()}
+    assert versions == {"write": "plain-v3", "read": "read-v4"}
+    assert {s: setting.model for s, (_, setting) in found.stages.items()} == dict(runs.MODELS)
+
+
+def test_a_change_to_a_prompt_or_to_the_checks_breaks_the_lock(tmp_path: Path) -> None:
+    shutil.copytree(REAL / "prompts", tmp_path / "prompts")
+    shutil.copy(REAL / lock.NAME, tmp_path / lock.NAME)
+    lock.load(tmp_path)
+    changed = tmp_path / "plain.py"
+    changed.write_text(lock.CHECKS.read_text() + "\n")
+    with pytest.raises(plain.PlainError, match="changed since it was locked"):
+        lock.load(tmp_path, changed)
+    prompt = tmp_path / "prompts" / "read-v4" / "system.txt"
+    prompt.write_text(prompt.read_text() + "\n")
+    with pytest.raises(plain.PlainError, match="read-v4 has changed"):
+        lock.load(tmp_path)
+
+
+# --- the order ----
+
+
+def test_every_placed_trial_is_in_one_group_and_the_youngest_limits_come_first() -> None:
+    studies = snapshot.load(snapshot.latest(REAL / "snapshot")).studies
+    placed = [
+        path.stem
+        for path in sorted((REAL / trials.TRIALS.name).iterdir())
+        if b'"lines": null' not in path.read_bytes()
+    ]
+    groups = order.groups(studies, placed)
+    assert [len(group) for group in groups] == [169, 52, 32, 314]
+    assert sorted(nct_id for group in groups for nct_id in group) == placed
+
+
+# --- the draws ----
+
+
+def test_a_draw_depends_on_the_seed_and_the_purpose_and_not_on_the_order_given() -> None:
+    keys = rehearsal.with_words(WRITTEN)
+    first = rehearsal.draw(keys, 7, "plant")
+    assert first == rehearsal.draw(reversed(keys), 7, "plant") and sorted(first) == sorted(keys)
+    assert first != rehearsal.draw(keys, 8, "plant") != rehearsal.draw(keys, 7, "sample")
+
+
+def test_opus_reads_200_lines_and_none_that_was_changed(tmp_path: Path) -> None:
+    plants = rehearsal.load_planted(saved(tmp_path, planted()), RUN)
+    drawn = rehearsal.sample(WRITTEN, plants, 7)
+    assert len(drawn) == len(set(drawn)) == 200
+    assert not {plant.key for plant in plants} & set(drawn)
+    few = {n: lines for n, lines in WRITTEN.items() if n < "NCT90000005"}
+    with pytest.raises(RunError, match="only 1"):
+        rehearsal.sample(few, plants, 7)
+
+
+# --- the planted mistakes ----
+
+
+def test_a_mistake_stands_in_for_the_words_that_were_written(tmp_path: Path) -> None:
+    plants = rehearsal.load_planted(saved(tmp_path, planted()), RUN)
+    sent = rehearsal.plant(WRITTEN, plants)
+    nct_id, position = plants[0].key
+    assert sent[nct_id][position].means == "Turned: backwards."
+    assert WRITTEN[nct_id][position].means == "The child has it."
+    differ = [k for k in rehearsal.with_words(WRITTEN) if sent[k[0]][k[1]] != WRITTEN[k[0]][k[1]]]
+    assert sorted(differ) == sorted(plant.key for plant in plants) and len(differ) == 20
+
+
+@pytest.mark.parametrize(
+    ("change", "why"),
+    [
+        ({"kind": "wider"}, "twenty mistakes"),
+        ({"was_means": "Something else."}, "not the words that were written"),
+        ({"means": "The child has it."}, "changes nothing"),
+        ({"position": 99}, "not the words that were written"),
+    ],
+)
+def test_a_mistake_that_is_not_one_is_refused(
+    tmp_path: Path, change: dict[str, Any], why: str
+) -> None:
+    record = planted()
+    record["lines"][0] |= change
+    with pytest.raises(RunError, match=why):
+        rehearsal.plant(WRITTEN, rehearsal.load_planted(saved(tmp_path, record), RUN))
+
+
+def test_the_mistakes_of_another_run_and_two_on_a_line_are_refused(tmp_path: Path) -> None:
+    with pytest.raises(RunError, match="is of run other"):
+        rehearsal.load_planted(saved(tmp_path, planted("other")), RUN)
+    record = planted()
+    record["lines"][1] |= {k: record["lines"][0][k] for k in ("nct_id", "position")}
+    with pytest.raises(RunError, match="two mistakes"):
+        rehearsal.load_planted(saved(tmp_path, record), RUN)
+
+
+# --- the bar ----
+
+
+PLANTS: dict[Key, str] = {("P", n): kind for n, kind in enumerate(KINDS)}
+GOOD = Measured(
+    plants=PLANTS,
+    withheld=frozenset(PLANTS),
+    unread=0,
+    verdicts={},
+    odd={("O", n): True for n in range(15)},
+    rules_miscalled=10,
+    lines=1000,
+    failed=30,
+    whole_failed=0,
+    cost_a_line=Decimal("0.0006"),
+    lines_first=6800,
+    room=Decimal("5.00"),
+)
+
+
+def missed(**changes: Any) -> list[str]:
+    return [row.what for row in rehearsal.bar(dataclasses.replace(GOOD, **changes)) if not row.met]
+
+
+def without(*kinds: str) -> frozenset[Key]:
+    """Everything caught but one planted mistake of each kind named."""
+    left = set(PLANTS)
+    for kind in kinds:
+        left.remove(next(key for key in sorted(left) if PLANTS[key] == kind))
+    return frozenset(left)
+
+
+def test_the_bar_is_met_at_its_edge_and_missed_one_past_it() -> None:
+    assert missed() == []
+    assert missed(withheld=without("backwards")) == ["planted, turned round"]
+    assert missed(withheld=without("wider", "wait")) == []
+    assert missed(withheld=without("wider", "wait", "person")) == ["planted, other kinds"]
+    odd = {("O", n): n > 0 for n in range(15)}
+    assert missed(odd=odd) == []
+    assert missed(odd=odd | {("O", 1): False}) == ["against their list or unclear, kept back"]
+    assert missed(rules_miscalled=11) == ["true rules called something else"]
+    assert missed(failed=31) == ["lines lost to the code's checks"]
+    assert missed(whole_failed=1) == missed(unread=1) == ["whole calls lost"]
+    assert missed(cost_a_line=Decimal("0.00067")) == ["money for the first two groups"]
+
+
+def test_only_a_fault_the_reader_let_past_counts_against_it() -> None:
+    verdicts = {("V", n): ("wider", "why") for n in range(3)}
+    past = "any serious fault, past the reader"
+    assert missed(verdicts=verdicts) == [past]
+    assert missed(verdicts=verdicts, withheld=GOOD.withheld | {("V", 0)}) == []
+    turned = {("V", 0): ("backwards", "why")}
+    assert missed(verdicts=turned) == ["told backwards, past the reader"]
+    assert missed(verdicts=turned, withheld=GOOD.withheld | {("V", 0)}) == []
+
+
+def test_a_verdict_must_be_on_a_line_that_was_drawn(tmp_path: Path) -> None:
+    drawn = [("NCT1", 4), ("NCT1", 5)]
+    good = {"nct_id": "NCT1", "position": 4, "fault": "wider", "why": "A limit is gone."}
+    record = {"schema_version": 1, "run": RUN, "lines_read": 2, "serious": [good]}
+    found = rehearsal.load_verdicts(saved(tmp_path, record), RUN, drawn)
+    assert found == {("NCT1", 4): ("wider", "A limit is gone.")}
+    for change in ({"position": 9}, {"fault": "ugly"}, {"why": " "}):
+        with pytest.raises(RunError, match="not a verdict"):
+            bad = {**record, "serious": [{**good, **change}]}
+            rehearsal.load_verdicts(saved(tmp_path, bad), RUN, drawn)
+    with pytest.raises(RunError, match="is not a reading of"):
+        rehearsal.load_verdicts(saved(tmp_path, {**record, "lines_read": 1}), RUN, drawn)
+
+
+# --- the runner under the lock ----
+
+
+@pytest.fixture
+def locked(rig: Rig) -> Rig:  # noqa: F811
+    shutil.copy(REAL / lock.NAME, rig.finder_dir / lock.NAME)
+    rig.runner.changed = lambda _root: []
+    return rig
+
+
+def test_a_rehearsal_takes_the_locks_prompts_from_committed_files_only(locked: Rig) -> None:
+    rehearse = {"kind": "rehearsal", "prompt": None}
+    with pytest.raises(RunError, match="the lock names the prompt"):
+        locked.write(**{**rehearse, "effort": "high"})
+    locked.runner.changed = lambda _root: ["src/a.py"]
+    with pytest.raises(RunError, match=r"only committed files.*src/a\.py"):
+        locked.write(**rehearse)
+    locked.runner.changed = lambda _root: []
+    locked.write(**rehearse)
+    assert lock.NAME in locked.files()
+    sent = locked.client.batches.created[-1]
+    assert {r["custom_id"] for r in sent} == {f"w-{SHOWN}-inc-1", f"w-{SHOWN}-exc-1"}
+    assert sent[0]["params"]["output_config"]["effort"] == "medium"
+
+
+def test_a_lock_is_rehearsed_once(locked: Rig) -> None:
+    locked.write(kind="rehearsal", prompt=None)
+    locked.collect()
+    with pytest.raises(RunError, match=f"{RUN} already rehearsed this lock"):
+        locked.runner.submit("second", plain.WRITE, kind="rehearsal")
+
+
+def test_nothing_is_read_before_the_mistakes_are_planted(locked: Rig) -> None:
+    locked.write(kind="rehearsal", prompt=None)
+    locked.collect()
+    with pytest.raises(RunError, match="not planted yet"):
+        locked.read(prompt=None)
+
+
+def test_the_reader_is_sent_the_mistakes_and_they_are_never_shown(
+    locked: Rig, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(rehearsal, "TO_PLANT", {"backwards": 1})
+    locked.write(kind="rehearsal", prompt=None)
+    locked.collect()
+    own = locked.runner.evaluate(RUN).written[SHOWN][3]
+    line = {
+        **{
+            "nct_id": SHOWN,
+            "position": 3,
+            "kind": "backwards",
+            "means": "The child can't have it.",
+        },
+        **{"ask": own.ask, "was_means": own.means, "was_ask": own.ask},
+    }
+    record = {"schema_version": 1, "run": RUN, "lines": [line]}
+    (locked.finder_dir / rehearsal.PLANTED).write_text(json.dumps(record))
+    locked.read(prompt=None)
+    user = locked.client.batches.created[-1][0]["params"]["messages"][0]["content"]
+    assert user.count("The child can't have it.") == 1
+    found = locked.runner.evaluate(
+        RUN
+    )  # the run kept its own copy, and what was sent still matches
+    assert rehearsal.PLANTED in locked.files() and found.plants[0].key == (SHOWN, 3)
+    assert not found.shown(SHOWN, 3)
+    runs.check_folder(locked.folder)

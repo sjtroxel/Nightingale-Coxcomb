@@ -21,14 +21,14 @@ from nightingale_coxcomb.instrument.request_builder import MatchingCall
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run import spend
 from nightingale_coxcomb.run.records import ReplyRecord
-from tests import caps
+from tests import caps, old_prices
 from tests.runs import a_call, anthropic_message, provenance, reply_record
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADER = "date,kind,provider,line,amount_usd,source,note"
 TODAY = date(2026, 12, 8)
 # The real price file was read 2026-12-10 (Phase 2.5), after this module's TODAY: loaded as of its own day.
-PRICES = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 10))
+PRICES = pricing.load_prices(old_prices.PATH, today=date(2026, 12, 10))
 MODEL = "claude-haiku-5-5"
 YES_PROMPT = "Type yes to spend: "
 BALANCE_PROMPT = "Prepaid credit balance now: $"

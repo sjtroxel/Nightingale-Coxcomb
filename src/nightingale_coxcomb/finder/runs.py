@@ -1,0 +1,331 @@
+"""A run of the plain words: its folder, and what its saved replies come to (§9.6).
+
+``demo/finder/runs/<run-id>/`` holds, everything written once: ``run.json`` (the kind, the trials, and how the
+writer was asked); ``read.json`` (how the reader was, pinned at its first send); and each Batch's files, which
+``demo/batchfiles.py`` reads. This module only reads. ``run.py`` writes and spends.
+
+**What a run may name.** A development run takes Phase 5's eight development trials and no others, and no flag
+changes that: the 32 trials beside the stories are kept unseen for the rehearsal (§9.4). Which trials those
+are, and what kind of line each of theirs is, comes from ``demo/roles.json``, the one file read outside
+``demo/finder/``.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from nightingale_coxcomb import __version__ as PACKAGE_VERSION
+from nightingale_coxcomb.demo import DEMO_DIR, batchfiles, roles, splitter
+from nightingale_coxcomb.demo.batchfiles import RunError, exactly, load
+from nightingale_coxcomb.demo.requests import Call, Prompt
+from nightingale_coxcomb.finder import lock, plain, rehearsal, snapshot
+from nightingale_coxcomb.finder.plain import READ, WRITE, Setting, Trial
+
+SCHEMA_VERSION = 1
+LEDGER_LINE = "8"  # planning/03 §4
+DEVELOPMENT = "development"
+REHEARSAL = "rehearsal"  # the 32 trials beside the stories, once, under the lock (§9.4)
+# The build is added once the rehearsal has met its bar.
+RUN_KINDS = (DEVELOPMENT, REHEARSAL)
+MODELS: Mapping[str, str] = {WRITE: "claude-haiku-5-5", READ: "claude-sonnet-5-6"}
+
+RUN_KEYS = (
+    "schema_version",
+    "run_id",
+    "kind",
+    "trials",
+    "snapshot_date",
+    "writer",
+    "package_version",
+    "git_commit",
+    "git_clean",
+    "date",
+)
+SETTING_KEYS = ("model", "effort", "max_tokens", "prompt")
+WORDS_FROM = "words-from.json"  # the run whose written words this one reads again
+EXTRA_FILES = ("run.json", "read.json", WORDS_FROM, lock.NAME, rehearsal.PLANTED)
+MAY_DIFFER = ("package_version", "git_commit", "git_clean", "date")
+
+# Phase 5's roles, as the kinds of ``plain.py``.
+_KIND_OF = {roles.REQUIREMENT: plain.RULE}
+
+
+@dataclass(frozen=True)
+class Known:
+    """Phase 5's reading of its own trials: which are for development, and each line's kind."""
+
+    development: tuple[str, ...]
+    listed: Mapping[str, Mapping[int, str]]  # only the lines that differ from the default
+
+    @property
+    def beside_stories(self) -> tuple[str, ...]:
+        return tuple(sorted(set(self.listed) - set(self.development)))
+
+    def kind(self, nct_id: str, line: plain.Line) -> str:
+        role = self.listed[nct_id].get(line.position)
+        if role is not None:
+            return _KIND_OF.get(role, role)
+        return "introduction" if line.kind == splitter.LEAD_IN else plain.RULE
+
+
+def load_known(path: Path) -> Known:
+    try:
+        trials = json.loads(path.read_bytes())["trials"]
+        return Known(
+            tuple(sorted(n for n, trial in trials.items() if trial["use"] == roles.DEVELOPMENT)),
+            {
+                n: {line["position"]: line["role"] for line in trial["lines"]}
+                for n, trial in trials.items()
+            },
+        )
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise RunError(f"{path}: cannot be read ({type(error).__name__})") from error
+
+
+@dataclass(frozen=True)
+class Inputs:
+    snapshot_date: str
+    trials: Mapping[str, Trial]
+    known: Known
+
+
+def load_inputs(finder_dir: Path, nct_ids: Sequence[str], demo_dir: Path = DEMO_DIR) -> Inputs:
+    """The named trials, from the newest snapshot and the files cut from it."""
+    found = snapshot.load(snapshot.latest(finder_dir / "snapshot"))
+    missing = sorted(set(nct_ids) - set(found.studies))
+    if missing:
+        raise RunError(f"{missing[0]} is not in the finder's snapshot")
+    return Inputs(
+        found.date,
+        {n: plain.load_trial(finder_dir / "trials", found.studies[n], n) for n in nct_ids},
+        load_known(demo_dir / "roles.json"),
+    )
+
+
+def check_trials(kind: str, nct_ids: Sequence[str], known: Known) -> tuple[str, ...]:
+    if kind not in RUN_KINDS:
+        raise RunError(f"a new run needs --kind, one of {', '.join(RUN_KINDS)}")
+    listed = tuple(sorted(nct_ids))
+    if not listed or len(set(listed)) != len(listed):
+        raise RunError("a run needs at least one trial, and each only once")
+    if kind == REHEARSAL:
+        if listed != known.beside_stories:
+            raise RunError(
+                f"a rehearsal takes exactly the {len(known.beside_stories)} trials beside the stories"
+            )
+        return listed
+    if other := sorted(set(listed) - set(known.development)):
+        raise RunError(f"a development run takes development trials only; {other[0]} is not one")
+    return listed
+
+
+def setting_record(setting: Setting, prompt: Prompt) -> dict[str, Any]:
+    return {
+        "model": setting.model,
+        "effort": setting.effort,
+        "max_tokens": setting.max_tokens,
+        "prompt": {"version": prompt.version, "sha256": prompt.sha256},
+    }
+
+
+def run_record(
+    *,
+    run_id: str,
+    kind: str,
+    inputs: Inputs,
+    writer: Mapping[str, Any],
+    git_commit: str,
+    git_clean: bool,
+    date: str,
+) -> dict[str, Any]:
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "run_id": run_id,
+        "kind": kind,
+        "trials": {n: trial.sha256 for n, trial in sorted(inputs.trials.items())},
+        "snapshot_date": inputs.snapshot_date,
+        "writer": dict(writer),
+        "package_version": PACKAGE_VERSION,
+        "git_commit": git_commit,
+        "git_clean": git_clean,
+        "date": date,
+    }
+
+
+def differences(saved: Mapping[str, Any], built: Mapping[str, Any]) -> list[str]:
+    return [key for key in RUN_KEYS if key not in MAY_DIFFER and saved[key] != built[key]]
+
+
+def _setting(value: Any, stage: str, where: str) -> dict[str, Any]:
+    found = exactly(value, SETTING_KEYS, where)
+    exactly(found["prompt"], ("version", "sha256"), f"{where}: prompt")
+    if found["model"] != MODELS[stage]:
+        raise RunError(f"{where}: `model` is not the {stage} stage's")
+    return found
+
+
+def load_run(folder: Path) -> dict[str, Any]:
+    path = folder / "run.json"
+    if not path.is_file():
+        raise RunError(f"{folder}: there is no run.json, so no run here")
+    record = exactly(load(path), RUN_KEYS, str(path))
+    if (
+        record["schema_version"] != SCHEMA_VERSION
+        or record["run_id"] != folder.name
+        or record["kind"] not in RUN_KINDS
+        or not isinstance(record["trials"], dict)
+    ):
+        raise RunError(f"{path}: a field is wrong")
+    _setting(record["writer"], WRITE, f"{path}: writer")
+    return record
+
+
+def load_reader(folder: Path) -> dict[str, Any] | None:
+    path = folder / "read.json"
+    if not path.exists():
+        return None
+    record = exactly(load(path), ("schema_version", "reader"), str(path))
+    return _setting(record["reader"], READ, f"{path}: reader")
+
+
+def check_folder(folder: Path) -> None:
+    """Every file parses, bodies match their hashes and replies match the Batch's IDs; nothing extra."""
+    for path in sorted(folder.iterdir()):
+        found = batchfiles.STAGE_FILE.fullmatch(path.name)
+        ours = found is not None and found[1] in plain.STAGES
+        if path.name not in EXTRA_FILES and not ours:
+            raise RunError(f"{path}: not a file of a run")
+    load_run(folder)
+    load_reader(folder)
+    for stage in plain.STAGES:
+        batchfiles.read_stage(folder, stage)
+    if (source := words_from(folder)) is not None:
+        for name, body in written_files(folder.parent / source).items():
+            if not (folder / name).is_file() or (folder / name).read_bytes() != body:
+                raise RunError(f"{folder}: its {name} is not {source}'s")
+
+
+def words_from(folder: Path) -> str | None:
+    path = folder / WORDS_FROM
+    if not path.exists():
+        return None
+    return str(exactly(load(path), ("schema_version", "run"), str(path))["run"])
+
+
+def written_files(folder: Path) -> dict[str, bytes]:
+    """The writer's Batches, as they were saved."""
+    return {path.name: path.read_bytes() for path in sorted(folder.glob(f"{WRITE}-*"))}
+
+
+def pinned(prompts: Path, stage: str, record: Mapping[str, Any]) -> tuple[Prompt, Setting]:
+    prompt = plain.load_prompt(prompts, stage, record["prompt"]["version"])
+    if prompt.sha256 != record["prompt"]["sha256"]:
+        raise RunError(f"prompt {prompt.version} has changed since the run pinned it")
+    return prompt, Setting(record["model"], record["effort"], record["max_tokens"])
+
+
+def write_calls(inputs: Inputs, prompt: Prompt, setting: Setting) -> list[Call]:
+    return [
+        call
+        for trial in inputs.trials.values()
+        for call in plain.write_calls(trial, prompt, setting)
+    ]
+
+
+@dataclass
+class Evaluation:
+    """A run's saved replies, checked. A trial is in ``written`` once all of its lists have an outcome."""
+
+    run: Mapping[str, Any]
+    inputs: Inputs
+    write_calls: list[Call]
+    write_stage: batchfiles.Stage
+    whole: dict[str, plain.WriteResult] = field(default_factory=dict)  # by request ID
+    written: dict[str, dict[int, plain.Written]] = field(default_factory=dict)
+    reader: Mapping[str, Any] | None = None
+    read_calls: list[Call] = field(default_factory=list)
+    read_stage: batchfiles.Stage = field(default_factory=lambda: batchfiles.Stage([]))
+    read: dict[str, plain.ReadResult] = field(default_factory=dict)
+    plants: list[rehearsal.Plant] = field(default_factory=list)
+
+    def shown(self, nct_id: str, position: int) -> bool:
+        """Its words passed the code, the trial was read, and the reader found nothing serious."""
+        words = self.written.get(nct_id, {}).get(position)
+        read = self.read.get(nct_id)
+        return (
+            words is not None
+            and words.shown_to_reader
+            and (nct_id, position) not in {plant.key for plant in self.plants}
+            and read is not None
+            and read.failure is None
+            and not read.serious(position)
+        )
+
+    def build_read_calls(self, prompt: Prompt, setting: Setting) -> list[Call]:
+        """One call for each trial that is written, in the run's order."""
+        sent = rehearsal.plant(self.written, self.plants)
+        built = (
+            plain.read_call(self.inputs.trials[n], sent[n], prompt, setting)
+            for n in self.inputs.trials
+            if n in sent
+        )
+        return [call for call in built if call is not None]
+
+
+def evaluate(finder_dir: Path, folder: Path, inputs: Inputs) -> Evaluation:
+    """Read a run, check it against these inputs, and check every reply it has."""
+    run = load_run(folder)
+    built = run_record(
+        run_id=run["run_id"],
+        kind=run["kind"],
+        inputs=inputs,
+        writer=run["writer"],
+        git_commit=run["git_commit"],
+        git_clean=run["git_clean"],
+        date=run["date"],
+    )
+    if changed := differences(run, built):
+        raise RunError(f"run {run['run_id']}: these no longer match what run.json pins: {changed}")
+    prompts = finder_dir / "prompts"
+    prompt, setting = pinned(prompts, WRITE, run["writer"])
+    calls = write_calls(inputs, prompt, setting)
+    state = batchfiles.stage_state(folder, WRITE)
+    batchfiles.verify_sent(state, calls)
+    found = Evaluation(run, inputs, calls, state)
+    for nct_id, trial in inputs.trials.items():
+        own = [call for call in calls if call.nct_id == nct_id]
+        lines: dict[int, plain.Written] = {}
+        for call in own:
+            if state.final(call.request_id):
+                result = plain.check_written(
+                    trial, call, state.replies.get(call.request_id), setting.model
+                )
+                found.whole[call.request_id] = result
+                lines |= result.lines
+        if own and all(state.final(call.request_id) for call in own):
+            found.written[nct_id] = lines
+
+    if (planted := folder / rehearsal.PLANTED).exists():
+        found.plants = rehearsal.load_planted(planted, run["run_id"])
+    found.reader = load_reader(folder)
+    found.read_stage = batchfiles.stage_state(folder, READ)
+    if found.reader is None:
+        if found.read_stage.batches:
+            raise RunError(f"run {run['run_id']}: has a read Batch and no read.json")
+        return found
+    prompt, setting = pinned(prompts, READ, found.reader)
+    found.read_calls = found.build_read_calls(prompt, setting)
+    batchfiles.verify_sent(found.read_stage, found.read_calls)
+    for call in found.read_calls:
+        if found.read_stage.final(call.request_id):
+            found.read[call.nct_id] = plain.check_read(
+                call,
+                found.read_stage.replies.get(call.request_id),
+                setting.model,
+                prompt.version,
+            )
+    return found

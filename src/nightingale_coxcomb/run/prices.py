@@ -38,7 +38,12 @@ Mode = Literal["standard", "batch"]
 CACHE_WRITE_5M = Decimal("1.25")
 CACHE_WRITE_1H = Decimal("2")
 CACHE_READ = Decimal("0.1")
-CACHE_READ_BY_MODEL = {"claude-sonnet-5-5": Decimal("0.05"), "claude-opus-5-5": Decimal("0.05")}
+# Sonnet 5.6's was read from the pricing page on 2026-12-28.
+CACHE_READ_BY_MODEL = {
+    "claude-sonnet-5-5": Decimal("0.05"),
+    "claude-sonnet-5-6": Decimal("0.05"),
+    "claude-opus-5-5": Decimal("0.05"),
+}
 
 _PRICE = re.compile(r"[0-9]+(\.[0-9]+)?")
 

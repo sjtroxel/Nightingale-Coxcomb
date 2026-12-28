@@ -1,0 +1,391 @@
+"""``finder/plain.py``: what the writer and the reader are sent, and what their replies must pass.
+
+The trials are invented but for the last section's. No test sends a request.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from typing import Any
+
+import pytest
+
+from nightingale_coxcomb import wording
+from nightingale_coxcomb.finder import FINDER_DIR, plain, snapshot, trials
+from nightingale_coxcomb.finder.plain import READ, WRITE, Line, Setting, Trial
+
+PROMPTS = FINDER_DIR / "prompts"
+WRITER = plain.load_prompt(PROMPTS, WRITE, "plain-v1")
+READER = plain.load_prompt(PROMPTS, READ, "read-v1")
+HAIKU = Setting("claude-haiku-5-5", "high", 16000)
+SONNET = Setting("claude-sonnet-5-6", "low", 16000)
+
+
+def line(
+    position: int, kind: str, section: str, text: str, *lead_ins: int, none: bool = False
+) -> Line:
+    return Line(position, kind, section, lead_ins, text, none)
+
+
+INC, EXC = plain.LISTS
+TRIAL = Trial(
+    "NCT90000001",
+    "A pretend study of {title}",
+    ("Pretend illness", "Another"),
+    (
+        line(1, "section_heading", INC, "Inclusion Criteria:"),
+        line(2, "heading", INC, "For Groups 4 and 5:"),
+        line(3, "heading", INC, "Patients must meet all of these"),
+        line(4, "lead_in", INC, "Must have recovered from {positions}, as follows:"),
+        line(5, "rule", INC, "At least fifteen days since  the last dose", 4),
+        line(6, "rule", INC, "4. Platelets ≥ 1,000 unless given a transfusion", 4),
+        line(7, "rule", INC, "Signed form"),
+        line(8, "section_heading", EXC, "Exclusion Criteria:"),
+        line(9, "rule", EXC, "None", none=True),
+        line(10, "rule", EXC, "Has a made-up infection"),
+    ),
+    "a" * 64,
+)
+INCLUSION, EXCLUSION = plain.write_calls(TRIAL, WRITER, HAIKU)
+
+
+def entry(position: int, starts: str, **changes: Any) -> dict[str, Any]:
+    base = {
+        "position": position,
+        "starts": starts,
+        "kind": "rule",
+        "means": "The child must have this made-up thing.",
+        "ask": "Does your child have this made-up thing?",
+    }
+    return {**base, **changes}
+
+
+GOOD = (
+    entry(4, "Must have recovered from {positions},"),
+    entry(5, "At least fifteen days since"),
+    entry(6, "Platelets ≥ 1,000 unless given"),
+    entry(7, "Signed form"),
+)
+
+
+def reply(value: Any, model: str, stop: str = "end_turn") -> dict[str, Any]:
+    text = value if isinstance(value, str) else json.dumps(value)
+    message = {"model": model, "stop_reason": stop, "content": [{"type": "text", "text": text}]}
+    return {"result": {"type": "succeeded", "message": message}}
+
+
+def written(*items: dict[str, Any]) -> plain.WriteResult:
+    return plain.check_written(
+        TRIAL, INCLUSION, reply({"lines": list(items)}, HAIKU.model), HAIKU.model
+    )
+
+
+def with_line(position: int, **changes: Any) -> plain.Written:
+    """The good reply with one line changed: that line's result, and the others still pass."""
+    items = [{**item, **changes} if item["position"] == position else item for item in GOOD]
+    found = written(*items)
+    assert all(not w.failures for p, w in found.lines.items() if p != position)
+    return found.lines[position]
+
+
+# --- what is sent -----------------------------------------------------------------------
+
+
+def test_a_call_a_list_shows_every_heading_and_asks_about_every_line_but_none() -> None:
+    assert (INCLUSION.request_id, INCLUSION.positions) == ("w-NCT90000001-inc-1", (4, 5, 6, 7))
+    assert (EXCLUSION.request_id, EXCLUSION.positions) == ("w-NCT90000001-exc-1", (10,))
+    user = INCLUSION.body["messages"][0]["content"]
+    # Both of two headings in a row, though the splitter names only the second (§13.5 fault 1).
+    assert "# For Groups 4 and 5:\n# Patients must meet all of these\n[4] Must have" in user
+    assert "\n  [5] At least fifteen days since the last dose\n" in user
+    assert "Do these positions, each once: 4, 5, 6, 7" in user
+    assert "made-up infection" not in user  # the other list's
+
+
+def test_a_slot_is_filled_once_and_a_brace_in_a_rule_stays_a_brace() -> None:
+    user = INCLUSION.body["messages"][0]["content"]
+    assert "A pretend study of {title}" in user and "recovered from {positions}" in user
+
+
+def test_the_bodies_are_what_these_two_models_take() -> None:
+    call = plain.read_call(TRIAL, written(*GOOD).lines, READER, SONNET)
+    assert call is not None
+    for body, setting in ((INCLUSION.body, HAIKU), (call.body, SONNET)):
+        assert set(body) == {"model", "max_tokens", "system", "messages", "output_config"}
+        assert body["model"] == setting.model and body["output_config"]["effort"] == setting.effort
+        assert body["output_config"]["format"]["type"] == "json_schema"
+    fields = plain.write_schema()["properties"]["lines"]["items"]
+    assert list(fields["properties"]) == ["position", "starts", "kind", "means", "ask"]
+    assert fields["additionalProperties"] is False
+
+
+@pytest.mark.parametrize(("effort", "tokens"), [("max", 10), ("low", 0), ("low", True)])
+def test_a_setting_that_is_not_one_is_refused(effort: str, tokens: int) -> None:
+    with pytest.raises(plain.PlainError):
+        Setting("m", effort, tokens)
+
+
+def test_the_reader_sees_the_words_that_passed_and_the_whole_trial_and_no_sign_of_a_writer() -> (
+    None
+):
+    items = [{**GOOD[0], "kind": "introduction"}, GOOD[1], {**GOOD[2], "ask": "No"}, GOOD[3]]
+    call = plain.read_call(TRIAL, written(*items).lines, READER, SONNET)
+    assert call is not None and call.positions == (5, 7)
+    user = call.body["messages"][0]["content"]
+    assert user.count("MEANS:") == user.count("ASK:") == 2
+    assert "    MEANS: The child must have this made-up thing.\n    ASK: Does your child" in user
+    assert "[6] 4. Platelets" in user and "[10] Has a made-up infection" in user
+    said = (call.body["system"] + user).casefold()
+    assert not re.search(r"haiku|sonnet|claude|anthropic|\bmodel\b|\bai\b", said)
+
+
+def test_a_trial_with_no_words_is_not_sent_to_the_reader() -> None:
+    failed = plain.check_written(TRIAL, INCLUSION, None, HAIKU.model).lines
+    assert plain.read_call(TRIAL, failed, READER, SONNET) is None
+
+
+# --- the writer's reply --------------------------------------------------------------------
+
+
+def test_a_good_reply_passes_and_its_reading_level_is_measured() -> None:
+    found = written(*GOOD)
+    assert found.failure is None and found.ignored == 0
+    assert all(w.shown_to_reader and w.grade is not None for w in found.lines.values())
+
+
+@pytest.mark.parametrize(
+    ("bad", "why"),
+    [
+        (None, "no reply"),
+        (reply({"lines": []}, "another-model"), "another model answered"),
+        (reply({"lines": []}, HAIKU.model, "max_tokens"), "stopped with 'max_tokens'"),
+        (reply("not json", HAIKU.model), "not JSON"),
+        (reply({"rows": []}, HAIKU.model), "not the JSON that was asked for"),
+        (reply({"lines": [{**GOOD[0], "position": True}]}, HAIKU.model), "not the JSON"),
+        (reply({"lines": [{**GOOD[0], "kind": "maybe"}]}, HAIKU.model), "not the JSON"),
+        (reply({"lines": [{**GOOD[0], "extra": 1}]}, HAIKU.model), "not the JSON"),
+    ],
+)
+def test_a_reply_that_is_not_whole_fails_every_line(bad: Any, why: str) -> None:
+    found = plain.check_written(TRIAL, INCLUSION, bad, HAIKU.model)
+    assert found.failure is not None and why in found.failure
+    assert set(found.lines) == {4, 5, 6, 7}
+    assert not any(w.shown_to_reader for w in found.lines.values())
+
+
+def test_a_line_left_out_or_given_twice_fails_and_one_never_asked_about_is_counted() -> None:
+    found = written(GOOD[1], GOOD[2], GOOD[2], GOOD[3], entry(10, "Has a made-up infection"))
+    assert found.lines[4].failures == ("left out of the reply",)
+    assert found.lines[6].failures == ("in the reply more than once",)
+    assert found.ignored == 1 and 10 not in found.lines
+    assert found.lines[5].shown_to_reader
+
+
+@pytest.mark.parametrize(
+    ("text", "starts", "same"),
+    [
+        ("4. Platelets ≥ 1,000 unless", "Platelets ≥ 1,000", True),
+        ("4. Platelets ≥ 1,000 unless", "4. Platelets ≥ 1,000", True),
+        ("Signed form", "signed  FORM", True),
+        ("Consent", "Consent", True),
+        ("Platelets above 5", "Platelets", False),  # too little to tell one line from another
+        ("Platelets above 5", "Neutrophils above 5", False),
+        ("Platelets above 5", "", False),
+        ("At least 14 days", "At least 21 days", False),
+    ],
+)
+def test_the_first_words_must_be_that_lines_own(text: str, starts: str, same: bool) -> None:
+    assert plain.starts_with(text, starts) is same
+
+
+def test_words_that_are_another_lines_fail() -> None:
+    assert with_line(7, starts="At least fifteen days since").failures == (
+        "starts: not this line's own words",
+    )
+
+
+@pytest.mark.parametrize(
+    ("changes", "why"),
+    [
+        ({"means": " "}, "means: blank"),
+        ({"ask": "Ask about this."}, "ask: not a question"),
+        ({"means": "A child who is eligible has this."}, 'never word "eligible"'),
+        ({"ask": "Which arm is this?"}, 'never word "arm"'),
+        (
+            {"means": "The child must wait 21 days."},
+            "a number that is not in the rule or above it: 21",
+        ),
+        ({"means": "A child must have this thing. " * 10}, "words, more than 60"),
+    ],
+)
+def test_each_check_keeps_its_line_out(changes: dict[str, str], why: str) -> None:
+    found = with_line(7, **changes)
+    assert not found.shown_to_reader and any(why in failure for failure in found.failures)
+
+
+@pytest.mark.parametrize(
+    "means",
+    [
+        "The last dose must be at least 15 days ago.",  # the rule says "fifteen"
+        "For groups 4 and 5, some time must pass.",  # a heading the splitter does not name
+    ],
+)
+def test_a_number_may_come_from_the_rule_in_words_or_from_a_heading_above(means: str) -> None:
+    assert with_line(5, means=means).shown_to_reader
+
+
+def test_a_thousands_comma_is_not_another_number_and_the_next_rules_number_is() -> None:
+    assert with_line(6, means="Platelets must be 1000 or more.").shown_to_reader
+    assert "1,000".replace(",", "") in with_line(5, means="More than 1,000.").failures[0]
+
+
+def test_a_line_that_is_not_a_rule_keeps_its_words_out() -> None:
+    found = with_line(4, kind="introduction")
+    assert not found.failures and not found.shown_to_reader and found.means == found.ask == ""
+    assert found.warnings == ("words for a line that is not a rule, left out",)
+    # Its words are not checked, because nobody sees them; whose line it is still is.
+    assert not with_line(4, kind="note", means="eligible 99", ask="").failures
+    assert with_line(4, kind="note", starts="Another line of it").failures
+
+
+def test_your_child_is_for_the_question_only() -> None:
+    assert with_line(7, means="Your child must sign.").warnings == ('means says "your"',)
+
+
+# --- the reader's reply ----------------------------------------------------------------------
+
+
+READ_CALL = plain.read_call(TRIAL, written(*GOOD).lines, READER, SONNET)
+
+
+def fault(position: int, name: str, serious: bool) -> dict[str, Any]:
+    return {
+        "position": position,
+        "why": "It says  another thing.",
+        "fault": name,
+        "serious": serious,
+    }
+
+
+def read(*faults: dict[str, Any]) -> plain.ReadResult:
+    assert READ_CALL is not None
+    return plain.check_read(
+        READ_CALL, reply({"faults": list(faults)}, SONNET.model), SONNET.model, "read-v1"
+    )
+
+
+def test_the_readers_serious_faults_are_the_ones_that_withhold() -> None:
+    found = read(fault(5, "wider", True), fault(6, "wider", False), fault(10, "added", True))
+    assert found.failure is None and found.ignored == 1  # nobody asked about 10
+    assert found.serious(5) and not found.serious(6) and not found.serious(7)
+    assert found.faults[0].why == "It says another thing."
+
+
+@pytest.mark.parametrize("name", sorted(plain.ALWAYS_SERIOUS))
+def test_a_rule_turned_round_is_serious_whatever_the_reader_calls_it(name: str) -> None:
+    assert read(fault(5, name, False)).serious(5)
+
+
+def test_a_clean_trial_was_read_and_a_reply_that_is_not_whole_was_not() -> None:
+    assert read().failure is None
+    assert READ_CALL is not None
+    # Sonnet 5.6 can end this way, billed, with nothing usable in it.
+    cut = reply({"faults": []}, SONNET.model, "schema_enforcement_failed")
+    assert plain.check_read(READ_CALL, cut, SONNET.model, "read-v1").failure is not None
+    assert plain.check_read(READ_CALL, None, SONNET.model, "read-v1").failure == "no reply"
+    odd = reply({"faults": [fault(5, "ugly", True)]}, SONNET.model)
+    assert plain.check_read(READ_CALL, odd, SONNET.model, "read-v1").failure is not None
+
+
+def test_from_read_v4_the_choices_come_first_and_must_be_there() -> None:
+    assert READ_CALL is not None
+    fields = list(plain.read_schema("read-v4")["properties"])
+    assert fields == ["choices", "faults"]
+
+    def check(value: Any) -> plain.ReadResult:
+        return plain.check_read(READ_CALL, reply(value, SONNET.model), SONNET.model, "read-v4")
+
+    found = check({"choices": [5, 6], "faults": [fault(5, "together", True)]})
+    assert found.choices == (5, 6) and found.serious(5)
+    missing: dict[str, Any] = {"faults": []}
+    for bad in (missing, {**missing, "choices": ["5"]}, {**missing, "choices": None}):
+        assert check(bad).failure is not None
+
+
+# --- the prompts ------------------------------------------------------------------------------
+
+
+VERSIONS = sorted(path.name for path in PROMPTS.iterdir() if path.is_dir())
+WRITERS = [plain.load_prompt(PROMPTS, WRITE, name) for name in VERSIONS if name.startswith("plain")]
+READERS = [plain.load_prompt(PROMPTS, READ, name) for name in VERSIONS if name.startswith("read")]
+
+
+def test_the_prompts_name_every_kind_and_fault_the_code_accepts_and_no_other() -> None:
+    for prompt in WRITERS:
+        kinds = re.findall(r'^- "([a-z_]+)": ', prompt.files["system.txt"], re.MULTILINE)
+        assert tuple(kinds) == plain.KINDS, prompt.version
+    for prompt in READERS:
+        named = re.findall(r'^- "([a-z_]+)": ', prompt.files["system.txt"], re.MULTILINE)
+        assert sorted(named) == sorted((*plain.FAULTS, "serious", "minor")), prompt.version
+
+
+def test_the_writer_is_told_every_never_word_the_check_would_throw_its_words_away_for() -> None:
+    # Nobody writes these about one trial's rule.
+    apart = {"AI doctor", "as accurate as a doctor", "finds trials for you"}
+    for prompt in WRITERS:
+        text = prompt.files["system.txt"]
+        warned = text[text.index("SOME WORDS ARE NEVER USED") :]
+        for term in wording.TERMS:
+            if term.name not in apart and not term.name.startswith("can "):
+                assert term.pattern.search(warned), (prompt.version, term.name)
+        assert "- join, " in warned
+
+
+def test_the_prompts_know_no_story() -> None:
+    for prompt in (*WRITERS, *READERS):
+        everything = " ".join(prompt.files.values())
+        assert not re.search(r"\b(?:Nora|Sam|Jess|Lily|Mia|story|stories)\b", everything)
+
+
+def test_every_version_of_a_prompt_has_its_line_of_history() -> None:
+    history = (PROMPTS / "CHANGES.md").read_text(encoding="utf-8")
+    assert all(f"| `{version}` |" in history for version in VERSIONS)
+
+
+@pytest.mark.parametrize("version", ["read-v1", "plain-v0", "plain", "../prompts/plain-v1"])
+def test_a_prompt_that_is_not_the_stages_is_refused(version: str) -> None:
+    with pytest.raises(plain.PlainError):
+        plain.load_prompt(PROMPTS, WRITE, version)
+
+
+# --- the real trials ----------------------------------------------------------------------------
+
+
+def test_every_line_of_every_trial_is_asked_about_exactly_once_in_calls_of_at_most_25() -> None:
+    found = snapshot.load(snapshot.latest())
+    lines = calls = 0
+    for path in sorted(trials.TRIALS.iterdir()):
+        file = json.loads(path.read_text(encoding="utf-8"))
+        if file["lines"] is None:
+            with pytest.raises(plain.PlainError, match="not in two lists"):
+                plain.load_trial(trials.TRIALS, found.studies[path.stem], path.stem)
+            continue
+        trial = plain.load_trial(trials.TRIALS, found.studies[path.stem], path.stem)
+        asked = [
+            p for section in plain.LISTS for chunk in plain.chunks(trial, section) for p in chunk
+        ]
+        wanted = [
+            row["position"]
+            for row in file["lines"]
+            if row["kind"] in ("rule", "lead_in") and not row.get("says_none")
+        ]
+        assert sorted(asked) == wanted, path.stem
+        built = plain.write_calls(trial, WRITER, HAIKU)
+        assert all(0 < len(call.positions) <= 25 for call in built), path.stem
+        for call in built:
+            user = call.body["messages"][0]["content"]
+            assert all(f"[{position}] " in user for position in call.positions), call.request_id
+        lines += len(asked)
+        calls += len(built)
+    assert (lines, calls) == (15316, 1304)

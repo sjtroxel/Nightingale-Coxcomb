@@ -1,0 +1,54 @@
+# What the runner prices a call at (Phase 1 IMPLEMENTATION doc §9, "Prices"). Read by run/prices.py.
+#
+# Every figure is USD per million tokens, written as a STRING so it is read as an exact decimal and never as a
+# float. Copied by hand from Anthropic's own pricing page, never from memory. The runner REFUSES this file if
+# `date_read` is more than 30 days before today: re-read the page, change the figures and the date, and say what
+# changed in the commit.
+#
+# All three Claude arms are priced here: Haiku 5.5 (read 2026-12-07, confirmed unchanged 2026-12-10), and Sonnet 5.5
+# and Opus 5.5 (added in Phase 2.5, read 2026-12-10 from the same page). The file has one `date_read` for all three.
+#
+# Haiku 5.5 is priced by prompt length: a request whose prompt is over 100,000 tokens pays higher prices (the
+# page, "Long context pricing"). The prices below are for prompts up to `max_prompt_tokens`; the runner refuses
+# any request that may pass it, rather than price it at the lower rate. (The largest TREC 2021 prompt is about
+# 5,800 tokens.)
+
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing"
+date_read = "2026-12-10"
+
+[models."claude-haiku-5-5"]
+max_prompt_tokens = 100000
+
+[models."claude-haiku-5-5".standard]
+input = "0.10"
+output = "0.50"
+
+[models."claude-haiku-5-5".batch]
+input = "0.05"
+output = "0.25"
+
+# Sonnet 5.5 and Opus 5.5 have no prompt-length tier: the page says "Claude 4.6 and later models (except Claude Haiku
+# 5.5) ... include the full 1M token context window at standard pricing", so `max_prompt_tokens` below is the context
+# window (1,000,000), not a price boundary. Read 2026-12-10.
+
+[models."claude-sonnet-5-5"]
+max_prompt_tokens = 1000000
+
+[models."claude-sonnet-5-5".standard]
+input = "2"
+output = "10"
+
+[models."claude-sonnet-5-5".batch]
+input = "1"
+output = "5"
+
+[models."claude-opus-5-5"]
+max_prompt_tokens = 1000000
+
+[models."claude-opus-5-5".standard]
+input = "4"
+output = "20"
+
+[models."claude-opus-5-5".batch]
+input = "2"
+output = "10"

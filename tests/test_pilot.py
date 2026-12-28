@@ -40,14 +40,14 @@ from nightingale_coxcomb.run.records import (
     load,
     load_settings,
 )
-from tests import caps, inputs
+from tests import caps, inputs, old_prices
 from tests.bakeoff_fixtures import full_reply, world
 from tests.fake_backends import succeeded
 from tests.runs import HEX, TREC_ID, a_call, anthropic_message, provenance
 from tests.test_cli import TODAY, Rig, make_rig, run_main, settings_without_the_pair
 
 ROOT = Path(__file__).resolve().parents[1]
-PRICES = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 10))
+PRICES = pricing.load_prices(old_prices.PATH, today=date(2026, 12, 10))
 GUARDED = ("benchmark/settings", "benchmark/runs", "docs/phases/evidence")
 
 # The five pilot calls of the fake world: four inclusion calls and the fixed call (29 criteria), last.

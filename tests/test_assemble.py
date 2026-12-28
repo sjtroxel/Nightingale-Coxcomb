@@ -33,7 +33,7 @@ from nightingale_coxcomb.instrument.labels import LABELS_ID, load_labels
 from nightingale_coxcomb.instrument.memorization import probe_patients, split_note
 from nightingale_coxcomb.instrument.predictions import Prediction
 from nightingale_coxcomb.run import prices as pricing
-from tests import inputs
+from tests import inputs, old_prices
 from tests.results_fixtures import ROOT
 
 REFERENCE = ROOT / "benchmark" / "results" / "reference-gpt4.json"
@@ -42,7 +42,7 @@ LOCAL = {"base_model": BASE, "base_digest": "d" * 64, "ollama_version": "0.40.22
 LOCK_BYTES = (json.dumps({"a stand-in lock": True, "local": LOCAL}) + "\n").encode()
 LOCK_SHA = hashlib.sha256(LOCK_BYTES).hexdigest()
 HAIKU, SONNET, OPUS = "claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"
-PRICE_FILE = pricing.load_prices(ROOT / pricing.PRICES, today=date(2026, 12, 15))
+PRICE_FILE = pricing.load_prices(old_prices.PATH, today=date(2026, 12, 15))
 
 
 def usage(index: int) -> dict[str, Any]:

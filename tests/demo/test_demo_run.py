@@ -371,8 +371,13 @@ def test_spend_lines_5_and_6_take_the_right_figure(tmp_path: Path) -> None:
         authorize("5", Decimal("1"))
     with pytest.raises(spend.SpendRefused, match="line 6's room"):
         authorize("6", Decimal("8.51"))
-    with pytest.raises(spend.SpendRefused, match="lines 5 and 6"):
+    with pytest.raises(spend.SpendRefused, match="lines 5, 6, 8 for the demo"):
         authorize("7")
+    # Line 8, the finder's, takes either check too, and its cap is its own.
+    assert authorize("8").projected is None
+    assert authorize("8", Decimal("6.00")).projected == Decimal("6.00")
+    with pytest.raises(spend.SpendRefused, match="line 8's room"):
+        authorize("8", Decimal("6.01"))
 
 
 # --- collect, the charge, and what is sent again -------------------------------------------

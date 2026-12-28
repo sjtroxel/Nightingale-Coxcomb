@@ -1,0 +1,25 @@
+# The finder's plain words, locked (Phase 6.5 IMPLEMENTATION doc §9.4). Read and checked by finder/lock.py.
+#
+# Written 2026-12-28, after three rounds on the eight development trials and before any model saw a trial beside a
+# story. The rehearsal and the build run exactly this. `checks_sha256` is finder/plain.py's: its checks decide what is
+# shown. `seed` orders the lines for the planted mistakes and for Opus's 200. A change to anything here is a new lock
+# and a new rehearsal.
+
+schema_version = 1
+date = "2026-12-28"
+seed = 20261228
+checks_sha256 = "eb9c3c7c6010bb29742f0bd42668d10a518282d2f90eab20c579734ab1309445"
+
+[write]
+model = "claude-haiku-5-5"
+effort = "medium"
+max_tokens = 32000
+prompt = "plain-v3"
+prompt_sha256 = "f35f3962e89bcf7f5043f33abc3b4a2b15612d97d5377c11f0bbc7551bbea5eb"
+
+[read]
+model = "claude-sonnet-5-6"
+effort = "low"
+max_tokens = 16000
+prompt = "read-v4"
+prompt_sha256 = "ba77b16533fd6026f1574cf150d8e6540860a82749a19bb9539ba1298eda7c6c"

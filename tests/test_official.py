@@ -29,9 +29,8 @@ from nightingale_coxcomb.run import (
     spend,
     store,
 )
-from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run.records import BatchRecord, git_state, load
-from tests import lock_tree
+from tests import lock_tree, old_prices
 from tests.fake_backends import (
     FakeAnthropic,
     FakeOllama,
@@ -127,7 +126,7 @@ def a_rig(root: Path, *, answer: str = "yes") -> Rig:
         environ={},
         today=lambda: TODAY,
         ledger_path=root / LEDGER,
-        prices_path=ROOT / pricing.PRICES,
+        prices_path=old_prices.PATH,
         pilot_summary_out=PILOT_SUMMARY,
         git=lambda: git_state(root),
         runs_base=root / "benchmark/runs/dev",
