@@ -13,6 +13,7 @@ are, and what kind of line each of theirs is, comes from ``demo/roles.json``, th
 from __future__ import annotations
 
 import json
+import tomllib
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -53,7 +54,8 @@ RUN_KEYS = (
     "date",
 )
 SETTING_KEYS = ("model", "effort", "max_tokens", "prompt")
-KINDS = "kinds-2.json"  # the second rehearsal's trials, and what kind each of their lines is
+# The later rehearsals' trials, and what kind each of their lines is. The last one's are still to be tried.
+KINDS = ("kinds-2.json", "kinds-3.json")
 WORDS_FROM = "words-from.json"  # the run whose written words this one reads again
 EXTRA_FILES = ("run.json", *PIN_FILES.values(), WORDS_FROM, lock.NAME, rehearsal.PLANTED)
 MAY_DIFFER = ("package_version", "git_commit", "git_clean", "date")
@@ -68,15 +70,18 @@ class Known:
 
     development: tuple[str, ...]
     listed: Mapping[str, Mapping[int, str]]  # only the lines that differ from the default
-    fresh: tuple[str, ...] = ()  # the second rehearsal's, drawn by seed (``KINDS``)
+    fresh: tuple[str, ...] = ()  # the newest rehearsal's, drawn by seed (``KINDS``)
+    spent: tuple[str, ...] = ()  # an earlier drawn rehearsal's
 
     @property
     def beside_stories(self) -> tuple[str, ...]:
-        return tuple(sorted(set(self.listed) - set(self.development) - set(self.fresh)))
+        return tuple(
+            sorted(set(self.listed) - set(self.development) - set(self.fresh) - set(self.spent))
+        )
 
     @property
     def to_rehearse(self) -> tuple[str, ...]:
-        """The trials no model has seen. The ones beside the stories were spent on the first rehearsal."""
+        """The trials set aside for the next one: the newest drawn, or at first those beside the stories."""
         return self.fresh or self.beside_stories
 
     def kind(self, nct_id: str, line: plain.Line) -> str:
@@ -86,24 +91,29 @@ class Known:
         return "introduction" if line.kind == splitter.LEAD_IN else plain.RULE
 
 
-def load_known(path: Path, kinds: Path | None = None) -> Known:
-    """``path`` is Phase 5's file; ``kinds`` the second rehearsal's, once there is one."""
+def load_known(path: Path, kinds: Sequence[Path] = ()) -> Known:
+    """``path`` is Phase 5's file; ``kinds`` the later rehearsals', oldest first. A missing one is
+    passed over."""
     try:
         trials = json.loads(path.read_bytes())["trials"]
         development = tuple(
             sorted(n for n, trial in trials.items() if trial["use"] == roles.DEVELOPMENT)
         )
-        fresh = {}
-        if kinds is not None and kinds.is_file():
-            path = kinds
-            fresh = json.loads(kinds.read_bytes())["trials"]
+        fresh: dict[str, Any] = {}
+        spent: list[str] = []
+        for path in kinds:
+            if not path.is_file():
+                continue
+            spent += fresh
+            fresh = json.loads(path.read_bytes())["trials"]
             if both := sorted(set(fresh) & set(trials)):
-                raise RunError(f"{kinds}: {both[0]} is one of Phase 5's trials")
+                raise RunError(f"{path}: {both[0]} was read before")
+            trials = trials | fresh
         listed = {
             n: {line["position"]: line["role"] for line in trial["lines"]}
-            for n, trial in (trials | fresh).items()
+            for n, trial in trials.items()
         }
-        return Known(development, listed, tuple(sorted(fresh)))
+        return Known(development, listed, tuple(sorted(fresh)), tuple(sorted(spent)))
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
         raise RunError(f"{path}: cannot be read ({type(error).__name__})") from error
 
@@ -124,7 +134,7 @@ def load_inputs(finder_dir: Path, nct_ids: Sequence[str], demo_dir: Path = DEMO_
     return Inputs(
         found.date,
         {n: plain.load_trial(finder_dir / "trials", found.studies[n], n) for n in nct_ids},
-        load_known(demo_dir / "roles.json", finder_dir / KINDS),
+        load_known(demo_dir / "roles.json", [finder_dir / name for name in KINDS]),
     )
 
 
@@ -263,6 +273,24 @@ def write_calls(inputs: Inputs, prompt: Prompt, setting: Setting) -> list[Call]:
     ]
 
 
+def same_words(finder_dir: Path, run_id: str) -> frozenset[str]:
+    """The trials whose words were written and read exactly as this rehearsal's were: its own, and those of
+    any other whose lock names the same prompts, models and settings. Only checks in code may differ, and
+    those are run again over the saved words."""
+
+    def stages(folder: Path) -> dict[str, Any]:
+        named = tomllib.loads((folder / lock.NAME).read_text(encoding="utf-8"))
+        return {stage: named.get(stage) for stage in plain.STAGES}
+
+    own = stages(finder_dir / "runs" / run_id)
+    return frozenset(
+        nct_id
+        for path in (finder_dir / "runs").glob(f"*/{lock.NAME}")
+        if stages(path.parent) == own
+        for nct_id in load_run(path.parent)["trials"]
+    )
+
+
 @dataclass
 class Evaluation:
     """A run's saved replies, checked. A trial is in ``written`` once all of its lists have an outcome."""
@@ -294,7 +322,7 @@ class Evaluation:
             and words.shown_to_reader
             and (nct_id, position) not in {plant.key for plant in self.plants}
             and not self.missing(nct_id, position)
-            and not self.against(nct_id, position)
+            and not self.kept_back(nct_id, position)
             and not self.gap_withholds(nct_id, position)
             and read is not None
             and read.failure is None
@@ -307,10 +335,11 @@ class Evaluation:
         line = next(x for x in self.inputs.trials[nct_id].lines if x.position == position)
         return plain.missing(line, sent[nct_id][position])
 
-    def against(self, nct_id: str, position: int) -> bool:
-        """Whether code finds that an exclusion line's words tell as a rule what its list turns round."""
+    def kept_back(self, nct_id: str, position: int) -> bool:
+        """Whether code finds that the line is one nobody can explain: its list turns it round, or it only
+        names a topic."""
         line = next(x for x in self.inputs.trials[nct_id].lines if x.position == position)
-        return plain.against(line, self.written[nct_id][position])
+        return plain.kept_back(line, self.written[nct_id][position])
 
     def gap_withholds(self, nct_id: str, position: int) -> bool:
         if self.gaps_reader is None:

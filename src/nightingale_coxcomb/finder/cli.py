@@ -199,8 +199,9 @@ def _rehearsal(asked: argparse.Namespace, runner: Runner) -> int:
         print(f"finder sheet: wrote {path}")
         return 0
     verdicts = rehearsal.load_verdicts(folder / rehearsal.VERDICTS, asked.run, drawn)
-    # If the bar is met these trials' words are used, so they are not paid for again.
-    done = frozenset(found.inputs.trials)
+    # If the bar is met these words are used, and so are any written and read the same way before: none of
+    # them is paid for again.
+    done = runs.same_words(runner.finder_dir, asked.run)
     lines = report.first_lines(snapshot.load(snapshot.latest()), trials.TRIALS, done)
     spent = ledger.read_rows(runner.ledger_path)
     rows = rehearsal.bar(report.measure(found, verdicts, lines, spent))

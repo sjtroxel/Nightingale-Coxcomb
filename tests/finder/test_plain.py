@@ -346,6 +346,13 @@ def test_more_to_read_never_excuses_a_group() -> None:
         (EXC, "Pretend surgery within 28 days. Wounds must be healed", False),
         (EXC, "Anticipated need to give pretend cells", False),
         (EXC, "A pretend infection", False),
+        (EXC, "3. People are eligible if they agree to pretend birth control", True),
+        (EXC, "Pretend creams are permitted", True),
+        (EXC, "1. No prior pretend treatment. Note: pills are allowed", True),
+        (EXC, "No suitable pretend donor", False),
+        (EXC, "A pretend infection (positive test). Past infections are allowed", False),
+        (EXC, "People with a pretend illness are not eligible", False),
+        (INC, "People with a pretend illness are eligible", False),
     ],
 )
 def test_an_exclusion_line_that_asks_for_something_is_kept_back(
@@ -355,6 +362,32 @@ def test_an_exclusion_line_that_asks_for_something_is_kept_back(
     assert plain.against(rule, words("The child has it.")) is kept
     note = dataclasses.replace(words(""), kind="against_list")
     assert not plain.against(rule, note)
+
+
+@pytest.mark.parametrize(
+    ("text", "kept"),
+    [
+        ("2. Karnofsky for people >16yo and Lansky <16yo.", True),
+        ("Performance Status:", True),
+        ("Lansky score of 50 or more", False),
+        ("ECOG 0 to 2 for people over 16 years", False),
+        ("Inadequate performance status", False),
+        ("People in a wheelchair count as walking for the performance score", False),
+        ("9. Organ Function", True),
+        ("2. Pretend testing/matching", True),
+        ("Diagnosis", True),
+        ("Adequate organ function", False),
+        ("People without a pretend diagnosis", False),
+        ("Pretend tumor", False),
+    ],
+)
+def test_a_line_that_names_only_a_topic_is_kept_back(text: str, kept: bool) -> None:
+    for section in plain.LISTS:
+        rule = line(1, "rule", section, text)
+        assert plain.unclear(rule, words("The child has it.")) is kept
+        assert plain.kept_back(rule, words("The child has it.")) is kept
+    opens = line(1, "lead_in", INC, text)
+    assert not plain.unclear(opens, words("The child has it."))
 
 
 def test_a_line_without_shown_words_misses_nothing() -> None:

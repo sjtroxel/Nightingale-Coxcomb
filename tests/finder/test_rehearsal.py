@@ -290,28 +290,33 @@ def test_nothing_is_read_before_the_mistakes_are_planted(locked: Rig) -> None:
         locked.read(prompt=None)
 
 
-def test_once_trials_are_set_aside_a_rehearsal_takes_those_and_no_others(tmp_path: Path) -> None:
-    kinds = tmp_path / runs.KINDS
+def test_once_trials_are_set_aside_a_rehearsal_takes_the_newest_and_no_others(
+    tmp_path: Path,
+) -> None:
+    second, third = (tmp_path / name for name in runs.KINDS)
     roles_file = ROOT / "demo" / "roles.json"
-    before = runs.load_known(roles_file, kinds)
+    before = runs.load_known(roles_file, [second, third])
     assert before.fresh == () and before.to_rehearse == before.beside_stories
     line = {"position": 4, "role": "against_list", "reason": "asks for a form"}
-    kinds.write_text(json.dumps({"trials": {"NCT90000009": {"lines": [line]}}}))
-    after = runs.load_known(roles_file, kinds)
-    assert after.to_rehearse == ("NCT90000009",)
+    second.write_text(json.dumps({"trials": {"NCT90000009": {"lines": [line]}}}))
+    after = runs.load_known(roles_file, [second, third])
+    assert after.to_rehearse == ("NCT90000009",) and after.spent == ()
+    third.write_text(json.dumps({"trials": {"NCT90000010": {"lines": []}}}))
+    after = runs.load_known(roles_file, [second, third])
+    assert after.to_rehearse == ("NCT90000010",) and after.spent == ("NCT90000009",)
     assert after.beside_stories == before.beside_stories and after.development == before.development
     asks = plain.Line(4, "rule", "exclusion", (), "Signed form", False)
     assert after.kind("NCT90000009", asks) == "against_list"
     with pytest.raises(RunError, match="set aside"):
         runs.check_trials("rehearsal", before.beside_stories, after)
-    kinds.write_text(json.dumps({"trials": {before.development[0]: {"lines": []}}}))
-    with pytest.raises(RunError, match="one of Phase 5's trials"):
-        runs.load_known(roles_file, kinds)
+    for seen in (before.development[0], "NCT90000009"):
+        third.write_text(json.dumps({"trials": {seen: {"lines": []}}}))
+        with pytest.raises(RunError, match="was read before"):
+            runs.load_known(roles_file, [second, third])
 
 
 def test_the_trials_set_aside_are_the_next_in_the_seeds_order() -> None:
-    draw = json.loads((REAL / runs.KINDS).read_bytes())["draw"]
-    known = runs.load_known(ROOT / "demo" / "roles.json", REAL / runs.KINDS)
+    known = runs.load_known(ROOT / "demo" / "roles.json", [REAL / name for name in runs.KINDS])
     studies = snapshot.load(snapshot.latest(REAL / "snapshot")).studies
     placed = [
         path.stem
@@ -321,9 +326,35 @@ def test_the_trials_set_aside_are_the_next_in_the_seeds_order() -> None:
     first, second, *_ = order.groups(studies, placed)
     phase_5 = set(known.development) | set(known.beside_stories)
     pool = [(n, 0) for n in (*first, *second) if n not in phase_5]
-    drawn = [n for n, _ in rehearsal.draw(pool, draw["seed"], draw["purpose"])]
-    assert sorted(drawn[:32]) == draw["passed_over"]["trials"]
-    assert tuple(sorted(drawn[32:64])) == known.fresh
+    draws = [json.loads((REAL / name).read_bytes())["draw"] for name in runs.KINDS]
+    ((seed, purpose),) = {(draw["seed"], draw["purpose"]) for draw in draws}
+    drawn = [n for n, _ in rehearsal.draw(pool, seed, purpose)]
+    assert sorted(drawn[:32]) == draws[0]["passed_over"]["trials"]
+    assert tuple(sorted(drawn[32:64])) == known.spent and tuple(sorted(drawn[64:96])) == known.fresh
+
+
+def test_words_count_as_paid_for_only_when_they_were_written_and_read_the_same_way(
+    tmp_path: Path,
+) -> None:
+    shutil.copytree(REAL / "runs" / "rehearsal-2", tmp_path / "runs" / "rehearsal-2")
+    shutil.copytree(REAL / "runs" / "rehearsal-2", tmp_path / "runs" / "later")
+    run_file = tmp_path / "runs" / "later" / "run.json"
+    record = {
+        **json.loads(run_file.read_bytes()),
+        "run_id": "later",
+        "trials": {"NCT90000010": "a"},
+    }
+    own_lock = tmp_path / "runs" / "later" / lock.NAME
+    for path in (run_file, own_lock):
+        path.chmod(0o644)  # a run's files are saved read-only
+    run_file.write_text(json.dumps(record))
+    both = runs.same_words(tmp_path, "later")
+    assert "NCT90000010" in both and len(both) == 33
+    text = own_lock.read_text()
+    own_lock.write_text(text.replace('checks_sha256 = "', 'checks_sha256 = "0'))
+    assert runs.same_words(tmp_path, "later") == both  # code's checks run again over saved words
+    own_lock.write_text(text.replace("max_tokens = 16000", "max_tokens = 16001"))
+    assert runs.same_words(tmp_path, "later") == {"NCT90000010"}
 
 
 def test_words_already_paid_for_are_not_counted_again() -> None:

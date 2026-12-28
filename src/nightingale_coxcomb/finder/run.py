@@ -40,7 +40,7 @@ from nightingale_coxcomb.run import prices as pricing
 MUST_BE_COMMITTED = (
     "src",
     "demo/roles.json",
-    *(f"{FINDER_DIR}/{name}" for name in ("prompts", "trials", "snapshot", lock.NAME, runs.KINDS)),
+    *(f"{FINDER_DIR}/{name}" for name in ("prompts", "trials", "snapshot", lock.NAME, *runs.KINDS)),
 )
 WAIT_SECONDS = 30.0
 MAX_WAITS = 240  # two hours; a Batch may take up to a day, and `collect` works at any time

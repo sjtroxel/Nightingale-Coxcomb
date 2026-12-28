@@ -116,7 +116,34 @@ _NAMES_A_PROBLEM = re.compile(
     r"|(?:must|should) be discussed)\b",
     re.IGNORECASE,
 )
-_IN_BRACKETS = re.compile(r"\([^()]*\)")
+# An exclusion line that says who may be in the trial, or that opens with "No earlier ...".
+_LETS_IN = re.compile(
+    r"\b(?:(?:is|are|remain|(?:will|can|may) be) (?:still |also )?(?:eligible|allowed|permitted|acceptable"
+    r"|enrolled|included)|may (?:participate|enroll))\b",
+    re.IGNORECASE,
+)
+_NONE_BEFORE = re.compile(
+    r"No (?:prior|previous|history|known|evidence|active|current|concurrent)\b", re.IGNORECASE
+)
+# A line nobody can explain: a scale of daily activity with no score, or a topic and nothing else.
+_SCALE = re.compile(
+    r"\b(?:Karnofsky|Lansky|ECOG|performance (?:status|score|level))\b", re.IGNORECASE
+)
+_AGE = re.compile(r"\d+(?:\.\d+)?\s*-?\s*(?:years?|yrs?|yo|y/o|months?)\b", re.IGNORECASE)
+_APPENDIX = re.compile(r"\b(?:appendix|section|table)\s+\w+", re.IGNORECASE)
+_WHEELCHAIR = re.compile(r"\bwheelchair\b", re.IGNORECASE)
+_JUDGED_POOR = re.compile(r"\b(?:inadequate|poor)\b", re.IGNORECASE)
+_TOPIC = re.compile(
+    r"(?:\b(?:testing|matching|function|status|evaluation|therapies|diagnostics|requirements|criteria"
+    r"|characteristics)|^(?:age|diagnosis))\s*[:.]?$",
+    re.IGNORECASE,
+)
+_SAYS_MORE = re.compile(
+    r"\d|\b(?:no|not|without|adequate|inadequate|normal|abnormal|poor|impaired|lack|patients?|participants?"
+    r"|subjects?|child(?:ren)?|current|recent|prior|active|measurable)\b",
+    re.IGNORECASE,
+)
+_IN_BRACKETS = re.compile(r"\s*\([^()]*\)")
 _FIRST_CLAUSE = re.compile(r"(?<=[a-z)])[.;]\s+(?=\S)")
 _THIS_GROUP = re.compile(r"\bthis (?:group|cohort|choice|part|stratum|phase)\b", re.IGNORECASE)
 _LISTS_MORE = re.compile(r"\bthe full rule\b", re.IGNORECASE)
@@ -516,13 +543,37 @@ def missing(line: Line, words: Written) -> tuple[str, ...]:
 def against(line: Line, words: Written) -> bool:
     """Whether an exclusion line told as a rule seems to ask for something, so that its list reverses it.
 
-    Nobody can say what such a line means for a child, so its words are kept back ("Heart side effects must be
-    mild", on the list of who can't be in the trial). A line that names a problem is an ordinary exclusion."""
+    Nobody can say what such a line means for a child, so its words are kept back: "Heart side effects must be
+    mild", "People who use birth control are eligible" or "No earlier treatment", each on the list of who
+    can't be in the trial. A line that names a problem is an ordinary exclusion."""
     if line.section != splitter.EXCLUSION or not words.shown_to_reader:
         return False
-    said = _IN_BRACKETS.sub(" ", evened(line.text))
-    first = _FIRST_CLAUSE.split(said, maxsplit=1)[0]
-    return bool(_ASKS.search(first)) and not _NAMES_A_PROBLEM.search(first)
+    said = _OWN_MARK.sub("", evened(line.text), count=1)
+    first = _FIRST_CLAUSE.split(_IN_BRACKETS.sub("", said), maxsplit=1)[0]
+    if _NONE_BEFORE.match(first):
+        return True
+    return bool(_ASKS.search(first) or _LETS_IN.search(first)) and not _NAMES_A_PROBLEM.search(
+        first
+    )
+
+
+def unclear(line: Line, words: Written) -> bool:
+    """Whether a line told as a rule names an activity scale and no score, or only a topic ("Organ function").
+
+    The record does not say what such a line asks, so plain words can only guess."""
+    if line.kind == splitter.LEAD_IN or not words.shown_to_reader:
+        return False
+    said = _OWN_MARK.sub("", evened(line.text), count=1)
+    if _SCALE.search(said) and not _WHEELCHAIR.search(said):
+        return not re.search(r"\d", _AGE.sub(" ", _APPENDIX.sub(" ", said))) and not (
+            _JUDGED_POOR.search(said)
+        )
+    return len(said.split()) <= 5 and bool(_TOPIC.search(said)) and not _SAYS_MORE.search(said)
+
+
+def kept_back(line: Line, words: Written) -> bool:
+    """Whether code keeps a line's words back for the kind of line it is, whatever the readers say."""
+    return against(line, words) or unclear(line, words)
 
 
 def _version(prompt_version: str) -> int:

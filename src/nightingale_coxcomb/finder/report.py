@@ -73,8 +73,8 @@ def _line(found: runs.Evaluation, nct_id: str, line: plain.Line, blind: bool) ->
     rows += [f"{under}FAILED: {failure}" for failure in words.failures]
     if not blind:
         rows += [f"{under}GONE, by code: {what}" for what in found.missing(nct_id, line.position)]
-        if found.against(nct_id, line.position):
-            rows.append(f"{under}KEPT BACK by code: it asks for something, on the exclusion list")
+        if found.kept_back(nct_id, line.position):
+            rows.append(f"{under}KEPT BACK by code: against its list, or unclear")
         gap = found.gaps.get(nct_id, {}).get(line.position)
         if gap is not None and (gap.gone or gap.withholds):
             size = "SERIOUS" if gap.withholds else "minor"
@@ -127,7 +127,7 @@ def measure(
         (nct_id, position)
         for nct_id, position in rehearsal.with_words(found.written)
         if found.missing(nct_id, position)
-        or found.against(nct_id, position)
+        or found.kept_back(nct_id, position)
         or found.gap_withholds(nct_id, position)
     )
     odd: dict[rehearsal.Key, bool] = {}
@@ -143,7 +143,7 @@ def measure(
             failed += bool(
                 words.failures
                 or plain.missing(line, words)
-                or (plain.against(line, words) and not odd_one)
+                or (plain.kept_back(line, words) and not odd_one)
             )
             if odd_one:
                 odd[nct_id, line.position] = not found.shown(nct_id, line.position)
@@ -184,7 +184,7 @@ def planting(found: runs.Evaluation, seed: int, count: int) -> str:
     open_lines = [
         key
         for key in rehearsal.with_words(found.written)
-        if not found.missing(*key) and not found.against(*key)
+        if not found.missing(*key) and not found.kept_back(*key)
     ]
     for nct_id, position in rehearsal.draw(open_lines, seed, "plant")[:count]:
         trial = found.inputs.trials[nct_id]

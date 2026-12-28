@@ -603,7 +603,7 @@ def test_a_real_run_opens_no_story_no_test_patient_and_nothing_of_scratch(tmp_pa
     assert done.returncode == 0, done.stderr
     assert "21 request(s) of 21, 275 lines" in done.stdout
     allowed = re.compile(
-        r"demo/finder/(?:snapshot|trials|prompts)/.*|demo/finder/kinds-2\.json|demo/roles\.json"
+        r"demo/finder/(?:snapshot|trials|prompts)/.*|demo/finder/kinds-[23]\.json|demo/roles\.json"
         r"|benchmark/prices\.toml|docs/spend-ledger\.csv|src/.*\.pyc?|\.venv/.*|\.git/.*"
     )
     opened = out.read_text().splitlines()

@@ -595,6 +595,16 @@ What is there and wrong stands out beside the rule; what is missing has to be lo
 - **Shown:** 749 of 1,002 lines. Every other line is shown in the trial's own words.
 - **Cost:** $0.65 for the three Batches, $0.000673 a line.
 
+**HIS DECISION (~5:30 PM): a third rehearsal, about $0.75.** The bar is the same. **Only the checks in code change; no prompt, model or setting does.**
+
+- `plain.against` now also keeps back an exclusion line that says who may be in the trial ("are eligible", "is permitted"), or that opens with "No prior ..." or "No history ...".
+- `plain.unclear` is new. It keeps back a line that names an activity scale and no score, or only a topic ("Organ function").
+- On the words of both rehearsals, all 26 lines of that row are now kept back before a reader sees them (15 and 11). *These checks were shaped on those lines, so that proves nothing yet.* In the second rehearsal they keep back 7 more lines of 1,002 that are not of that row.
+
+**Its trials are places 65 to 96 of the same draw** (`kinds-3.json`; 1,128 lines). The checks were final before Opus read them. 16 lines read against their list and 2 are unclear, so that row wants 17 of 18. Ten of the 18 are in one trial (NCT06624371), whose waits are on its exclusion list. Six of the 18 are lines that code can't see.
+
+**The money row counts the second rehearsal's words as paid for,** together with the third's own, if the bar is met. They were written and read under the same prompts, models and settings, and the checks in code are run again over the saved words (`runs.same_words`). *Written down before the third rehearsal. Without it the row would miss by a few cents, because each rehearsal spends some of the same line.*
+
 ## 14. Definition of done
 
 The scope doc's seven, made exact:
