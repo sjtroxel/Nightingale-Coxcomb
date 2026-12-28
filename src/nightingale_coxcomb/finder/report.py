@@ -143,7 +143,7 @@ def measure(
             failed += bool(
                 words.failures
                 or plain.missing(line, words)
-                or (plain.kept_back(line, words) and not odd_one)
+                or (plain.kept_back(trial, line, words) and not odd_one)
             )
             if odd_one:
                 odd[nct_id, line.position] = not found.shown(nct_id, line.position)

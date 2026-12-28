@@ -118,29 +118,65 @@ _NAMES_A_PROBLEM = re.compile(
 )
 # An exclusion line that says who may be in the trial, or that opens with "No earlier ...".
 _LETS_IN = re.compile(
-    r"\b(?:(?:is|are|remain|(?:will|can|may) be) (?:still |also )?(?:eligible|allowed|permitted|acceptable"
-    r"|enrolled|included)|may (?:participate|enroll))\b",
+    r"\b(?:(?:is|are|remain|(?:will|can|may) be) (?:still |also )?(?:eligible|allowed|permitted|acceptable)"
+    r"|(?:will|can|may) be (?:enrolled|included)|(?:may|can) (?:participate|enroll))\b",
     re.IGNORECASE,
 )
 _NONE_BEFORE = re.compile(
     r"No (?:prior|previous|history|known|evidence|active|current|concurrent)\b", re.IGNORECASE
 )
+# One that says a person has what the trial wants: "Able to swallow pills", "Signed consent", "Donor meets".
+_HAS_IT = re.compile(
+    r"(?:(?:(?:the |a |an )?(?:un)?(?:related |patients?|participants?|subjects?|donors?|adults?|parents?)+"
+    r"(?: or (?:legal )?guardians?)?\s+)(?:who )?(?:(?:is|are|be) )?|be )?"
+    r"(?:able to|ability to|willing(?:ness)?\b|agree(?:s|ment|d)?\b|(?:has|have) agreed|meets\b|adequate\b"
+    r"|normal\b|negative\b|signed\b|(?:written |voluntary |signed )*informed consent)",
+    re.IGNORECASE,
+)
+# One that says what must not happen once the trial has begun.
+_NOT_LATER = re.compile(
+    r"\b(?:must|should|may) not\b(?! have\b).*\b(?:during|while on|after enrol\w+|throughout|on days"
+    r"|for the duration|after the last)\b",
+    re.IGNORECASE,
+)
+# A wait of at least so long. An ordinary exclusion says "within" or "less than".
+_WAIT = re.compile(
+    r"(?:≥|>=|>|\bat least|\bminimum of)\s*\d+(?:\s*(?:-|to)\s*\d+)?\s*(?:hours?|days?|weeks?|months?|half)"
+    r"\b(?!\s+of\b)",
+    re.IGNORECASE,
+)
+# Under a line that asks, one that is an ordinary exclusion by itself: "Surgery within 14 days".
+_ORDINARY = re.compile(
+    r"\bwithin\b|\bless than\b|<"
+    r"|^(?:any|treatment with|(?:patients?|participants?|subjects?) (?:has|have|who|taking))\b",
+    re.IGNORECASE,
+)
+# "Do not meet these waits:" turns the lines under it round once more, and so back.
+_FAILS_TO = re.compile(r"\b(?:not|fails? to|failed to) (?:meet|met)\b", re.IGNORECASE)
 # A line nobody can explain: a scale of daily activity with no score, or a topic and nothing else.
 _SCALE = re.compile(
     r"\b(?:Karnofsky|Lansky|ECOG|performance (?:status|score|level))\b", re.IGNORECASE
 )
 _AGE = re.compile(r"\d+(?:\.\d+)?\s*-?\s*(?:years?|yrs?|yo|y/o|months?)\b", re.IGNORECASE)
 _APPENDIX = re.compile(r"\b(?:appendix|section|table)\s+\w+", re.IGNORECASE)
+# "Serum creatinine based on age/gender", where the record has lost the table.
+_BY_AGE = re.compile(r"\bbased (?:up)?on (?:age|gender|sex)\b", re.IGNORECASE)
+_TREATMENT = re.compile(
+    r"(?:prior |previous )?(?:(?:cortico)?steroids|(?:hematopoietic )?growth factors|radiotherapy|radiation"
+    r"(?: therapy)?|chemotherapy|immunotherapy|biologics|therapy|(?:stem cell |bone marrow )?transplant(?:ation)?)"
+    r"\s*[:.]?$",
+    re.IGNORECASE,
+)
 _WHEELCHAIR = re.compile(r"\bwheelchair\b", re.IGNORECASE)
-_JUDGED_POOR = re.compile(r"\b(?:inadequate|poor)\b", re.IGNORECASE)
+_JUDGED_POOR = re.compile(r"\b(?:adequate|inadequate|poor)\b", re.IGNORECASE)
 _TOPIC = re.compile(
-    r"(?:\b(?:testing|matching|function|status|evaluation|therapies|diagnostics|requirements|criteria"
-    r"|characteristics)|^(?:age|diagnosis))\s*[:.]?$",
+    r"(?:\b(?:testing|matching|function|status|evaluation|diagnostics|requirements|criteria|characteristics)"
+    r"|^(?:age|diagnosis|(?:prior|previous) therap(?:y|ies)))\s*[:.]?$",
     re.IGNORECASE,
 )
 _SAYS_MORE = re.compile(
     r"\d|\b(?:no|not|without|adequate|inadequate|normal|abnormal|poor|impaired|lack|patients?|participants?"
-    r"|subjects?|child(?:ren)?|current|recent|prior|active|measurable)\b",
+    r"|subjects?|child(?:ren)?|current|recent|active|measurable|agree|undergo|willing|able|unable)\b",
     re.IGNORECASE,
 )
 _IN_BRACKETS = re.compile(r"\s*\([^()]*\)")
@@ -540,40 +576,60 @@ def missing(line: Line, words: Written) -> tuple[str, ...]:
     return tuple(found)
 
 
-def against(line: Line, words: Written) -> bool:
+def _asks(text: str) -> bool:
+    """Whether an exclusion line asks for something, lets somebody in, or forbids something later."""
+    said = _OWN_MARK.sub("", evened(text), count=1)
+    first = _FIRST_CLAUSE.split(_IN_BRACKETS.sub("", said), maxsplit=1)[0]
+    if (
+        _NONE_BEFORE.match(first)
+        or _HAS_IT.match(_LABEL.sub("", first))
+        or _NOT_LATER.search(first)
+    ):
+        return True
+    if _NAMES_A_PROBLEM.search(first):
+        return False
+    return any(sign.search(first) for sign in (_ASKS, _LETS_IN, _WAIT))
+
+
+def against(trial: Trial, line: Line, words: Written) -> bool:
     """Whether an exclusion line told as a rule seems to ask for something, so that its list reverses it.
 
     Nobody can say what such a line means for a child, so its words are kept back: "Heart side effects must be
     mild", "People who use birth control are eligible" or "No earlier treatment", each on the list of who
-    can't be in the trial. A line that names a problem is an ordinary exclusion."""
+    can't be in the trial. So are the lines under one that asks: "Radiation at least 3 months before", under
+    "Patients must have recovered:". A line that names a problem is an ordinary exclusion."""
     if line.section != splitter.EXCLUSION or not words.shown_to_reader:
         return False
+    above = [one.text for one in trial.lines if one.position in line.lead_ins]
+    if any(_FAILS_TO.search(text) for text in above):
+        return False
     said = _OWN_MARK.sub("", evened(line.text), count=1)
-    first = _FIRST_CLAUSE.split(_IN_BRACKETS.sub("", said), maxsplit=1)[0]
-    if _NONE_BEFORE.match(first):
-        return True
-    return bool(_ASKS.search(first) or _LETS_IN.search(first)) and not _NAMES_A_PROBLEM.search(
-        first
-    )
+    return _asks(line.text) or (any(_asks(text) for text in above) and not _ORDINARY.search(said))
 
 
 def unclear(line: Line, words: Written) -> bool:
-    """Whether a line told as a rule names an activity scale and no score, or only a topic ("Organ function").
+    """Whether a line told as a rule does not say what it asks, so that plain words can only guess.
 
-    The record does not say what such a line asks, so plain words can only guess."""
+    It names an activity scale and no score, a limit "based on age" and no number, or only a topic ("Organ
+    function"; "Corticosteroids", on the list of what is asked for)."""
     if line.kind == splitter.LEAD_IN or not words.shown_to_reader:
         return False
     said = _OWN_MARK.sub("", evened(line.text), count=1)
+    numbered = re.search(r"\d", _AGE.sub(" ", _APPENDIX.sub(" ", said))) is not None
     if _SCALE.search(said) and not _WHEELCHAIR.search(said):
-        return not re.search(r"\d", _AGE.sub(" ", _APPENDIX.sub(" ", said))) and not (
-            _JUDGED_POOR.search(said)
-        )
-    return len(said.split()) <= 5 and bool(_TOPIC.search(said)) and not _SAYS_MORE.search(said)
+        return not numbered and not _JUDGED_POOR.search(said)
+    if _BY_AGE.search(said) and not said.endswith(":"):
+        return not numbered
+    if len(said.split()) > 5 or _SAYS_MORE.search(said):
+        return False
+    return bool(_TOPIC.search(said)) or (
+        line.section == splitter.INCLUSION and _TREATMENT.match(said) is not None
+    )
 
 
-def kept_back(line: Line, words: Written) -> bool:
+def kept_back(trial: Trial, line: Line, words: Written) -> bool:
     """Whether code keeps a line's words back for the kind of line it is, whatever the readers say."""
-    return against(line, words) or unclear(line, words)
+    return against(trial, line, words) or unclear(line, words)
 
 
 def _version(prompt_version: str) -> int:

@@ -353,15 +353,43 @@ def test_more_to_read_never_excuses_a_group() -> None:
         (EXC, "A pretend infection (positive test). Past infections are allowed", False),
         (EXC, "People with a pretend illness are not eligible", False),
         (INC, "People with a pretend illness are eligible", False),
+        (EXC, "4. Pretend scan at least 3 months before the trial", True),
+        (EXC, "Pretend scan >= 2 weeks", True),
+        (EXC, "People >= 547 days of age with a pretend illness", False),
+        (EXC, "Pretend scan within 3 months", False),
+        (EXC, "Able to give pretend consent", True),
+        (EXC, "Donor meets the pretend rules", True),
+        (EXC, "Negative pretend test", True),
+        (EXC, "Pretend pills should not be given on days when the drug is taken", True),
+        (EXC, "Pretend pills should not have been given", False),
+        (EXC, "People who are enrolled on another pretend study", False),
     ],
 )
 def test_an_exclusion_line_that_asks_for_something_is_kept_back(
     section: str, text: str, kept: bool
 ) -> None:
     rule = line(1, "rule", section, text)
-    assert plain.against(rule, words("The child has it.")) is kept
+    assert plain.against(TRIAL, rule, words("The child has it.")) is kept
     note = dataclasses.replace(words(""), kind="against_list")
-    assert not plain.against(rule, note)
+    assert not plain.against(TRIAL, rule, note)
+
+
+@pytest.mark.parametrize(
+    ("above", "text", "kept"),
+    [
+        ("Must have recovered as follows:", "Pretend radiation to the arm", True),
+        ("Must have recovered as follows:", "Pretend surgery within 14 days", False),
+        ("Must have recovered as follows:", "Patients who had pretend surgery", False),
+        ("Do not meet these waits:", "14 days or more after pretend surgery", False),
+        ("Do not meet these waits:", ">= 14 days after pretend surgery", False),
+        ("Any of these illnesses:", "Pretend flu", False),
+    ],
+)
+def test_a_line_is_read_under_the_line_above_it(above: str, text: str, kept: bool) -> None:
+    opens = line(1, "lead_in", EXC, above)
+    rule = line(2, "rule", EXC, text, 1)
+    trial = dataclasses.replace(TRIAL, lines=(opens, rule))
+    assert plain.against(trial, rule, words("The child has it.")) is kept
 
 
 @pytest.mark.parametrize(
@@ -378,6 +406,11 @@ def test_an_exclusion_line_that_asks_for_something_is_kept_back(
         ("Diagnosis", True),
         ("Adequate organ function", False),
         ("People without a pretend diagnosis", False),
+        ("Pretend creatinine based on age/gender", True),
+        ("Pretend creatinine based on age: 0.6 to 1.4", False),
+        ("Pretend creatinine based on age as follows:", False),
+        ("Prior therapies", True),
+        ("Agree to undergo pretend testing", False),
         ("Pretend tumor", False),
     ],
 )
@@ -385,9 +418,18 @@ def test_a_line_that_names_only_a_topic_is_kept_back(text: str, kept: bool) -> N
     for section in plain.LISTS:
         rule = line(1, "rule", section, text)
         assert plain.unclear(rule, words("The child has it.")) is kept
-        assert plain.kept_back(rule, words("The child has it.")) is kept
+        both = kept or plain.against(TRIAL, rule, words("The child has it."))
+        assert plain.kept_back(TRIAL, rule, words("The child has it.")) is both
     opens = line(1, "lead_in", INC, text)
     assert not plain.unclear(opens, words("The child has it."))
+
+
+def test_a_treatment_and_nothing_else_is_unclear_only_where_things_are_asked_for() -> None:
+    said = words("The child has it.")
+    for text in ("Corticosteroids", "3. Growth factors:", "Prior radiation therapy"):
+        assert plain.unclear(line(1, "rule", INC, text), said)
+        assert not plain.unclear(line(1, "rule", EXC, text), said)
+    assert not plain.unclear(line(1, "rule", INC, "Pretend focal radiation"), said)
 
 
 def test_a_line_without_shown_words_misses_nothing() -> None:

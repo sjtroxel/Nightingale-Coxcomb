@@ -1,15 +1,15 @@
 # The finder's plain words, locked (Phase 6.5 IMPLEMENTATION doc §9.4, §13.6). Read and checked by finder/lock.py.
 #
-# The third lock, written 2026-12-28 after the second rehearsal missed one row by one line, and before any model saw a
-# trial of the third (kinds-3.json). The first two are in runs/rehearsal-1/ and runs/rehearsal-2/. Only the checks in
-# code differ from the second: the prompts, the models and their settings are the same. The rehearsal and the build run
-# exactly this. `checks_sha256` is finder/plain.py's: its checks decide what is shown. `seed` orders the lines for the
-# planted mistakes and for Opus's 200. A change to anything here is a new lock and a new rehearsal.
+# The fourth lock, written 2026-12-28 after the third rehearsal was stopped, and before any model saw a trial of the
+# fourth (kinds-4.json). The earlier ones are in runs/rehearsal-1/ to runs/rehearsal-3/. Only the checks in code differ
+# from the second and the third: the prompts, the models and their settings are the same. The rehearsal and the build
+# run exactly this. `checks_sha256` is finder/plain.py's: its checks decide what is shown. `seed` orders the lines for
+# the planted mistakes and for Opus's 200. A change to anything here is a new lock and a new rehearsal.
 
 schema_version = 1
 date = "2026-12-28"
 seed = 20261230
-checks_sha256 = "a6818d64bc4a8ed0fecd0f76a196b6d741e0386c5f215aaeae7df44ce623e399"
+checks_sha256 = "107747d7bd824bba3872e36c1105bc67c93e28d7375dda429c8af887e90bd380"
 
 [write]
 model = "claude-haiku-5-5"

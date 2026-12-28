@@ -293,7 +293,7 @@ def test_nothing_is_read_before_the_mistakes_are_planted(locked: Rig) -> None:
 def test_once_trials_are_set_aside_a_rehearsal_takes_the_newest_and_no_others(
     tmp_path: Path,
 ) -> None:
-    second, third = (tmp_path / name for name in runs.KINDS)
+    second, third = (tmp_path / name for name in runs.KINDS[:2])
     roles_file = ROOT / "demo" / "roles.json"
     before = runs.load_known(roles_file, [second, third])
     assert before.fresh == () and before.to_rehearse == before.beside_stories
@@ -330,7 +330,12 @@ def test_the_trials_set_aside_are_the_next_in_the_seeds_order() -> None:
     ((seed, purpose),) = {(draw["seed"], draw["purpose"]) for draw in draws}
     drawn = [n for n, _ in rehearsal.draw(pool, seed, purpose)]
     assert sorted(drawn[:32]) == draws[0]["passed_over"]["trials"]
-    assert tuple(sorted(drawn[32:64])) == known.spent and tuple(sorted(drawn[64:96])) == known.fresh
+    later = len(runs.KINDS) * 32
+    assert [draw["places"] for draw in draws] == [
+        [n + 1, n + 32] for n in range(32, later + 32, 32)
+    ]
+    assert tuple(sorted(drawn[32:later])) == known.spent
+    assert tuple(sorted(drawn[later : later + 32])) == known.fresh
 
 
 def test_words_count_as_paid_for_only_when_they_were_written_and_read_the_same_way(
@@ -351,6 +356,10 @@ def test_words_count_as_paid_for_only_when_they_were_written_and_read_the_same_w
     both = runs.same_words(tmp_path, "later")
     assert "NCT90000010" in both and len(both) == 33
     text = own_lock.read_text()
+    pin = tmp_path / "runs" / "rehearsal-2" / "read.json"
+    pin.rename(tmp_path / "read.json")
+    assert runs.same_words(tmp_path, "later") == {"NCT90000010"}  # written, and never read
+    (tmp_path / "read.json").rename(pin)
     own_lock.write_text(text.replace('checks_sha256 = "', 'checks_sha256 = "0'))
     assert runs.same_words(tmp_path, "later") == both  # code's checks run again over saved words
     own_lock.write_text(text.replace("max_tokens = 16000", "max_tokens = 16001"))

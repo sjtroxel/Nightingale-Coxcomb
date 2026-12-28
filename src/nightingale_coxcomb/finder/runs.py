@@ -55,7 +55,7 @@ RUN_KEYS = (
 )
 SETTING_KEYS = ("model", "effort", "max_tokens", "prompt")
 # The later rehearsals' trials, and what kind each of their lines is. The last one's are still to be tried.
-KINDS = ("kinds-2.json", "kinds-3.json")
+KINDS = ("kinds-2.json", "kinds-3.json", "kinds-4.json")
 WORDS_FROM = "words-from.json"  # the run whose written words this one reads again
 EXTRA_FILES = ("run.json", *PIN_FILES.values(), WORDS_FROM, lock.NAME, rehearsal.PLANTED)
 MAY_DIFFER = ("package_version", "git_commit", "git_clean", "date")
@@ -276,7 +276,7 @@ def write_calls(inputs: Inputs, prompt: Prompt, setting: Setting) -> list[Call]:
 def same_words(finder_dir: Path, run_id: str) -> frozenset[str]:
     """The trials whose words were written and read exactly as this rehearsal's were: its own, and those of
     any other whose lock names the same prompts, models and settings. Only checks in code may differ, and
-    those are run again over the saved words."""
+    those are run again over the saved words. A run that was written and never read does not count."""
 
     def stages(folder: Path) -> dict[str, Any]:
         named = tomllib.loads((folder / lock.NAME).read_text(encoding="utf-8"))
@@ -287,6 +287,7 @@ def same_words(finder_dir: Path, run_id: str) -> frozenset[str]:
         nct_id
         for path in (finder_dir / "runs").glob(f"*/{lock.NAME}")
         if stages(path.parent) == own
+        and all((path.parent / name).is_file() for name in PIN_FILES.values())
         for nct_id in load_run(path.parent)["trials"]
     )
 
@@ -338,8 +339,9 @@ class Evaluation:
     def kept_back(self, nct_id: str, position: int) -> bool:
         """Whether code finds that the line is one nobody can explain: its list turns it round, or it only
         names a topic."""
-        line = next(x for x in self.inputs.trials[nct_id].lines if x.position == position)
-        return plain.kept_back(line, self.written[nct_id][position])
+        trial = self.inputs.trials[nct_id]
+        line = next(x for x in trial.lines if x.position == position)
+        return plain.kept_back(trial, line, self.written[nct_id][position])
 
     def gap_withholds(self, nct_id: str, position: int) -> bool:
         if self.gaps_reader is None:

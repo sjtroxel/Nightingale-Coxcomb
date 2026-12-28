@@ -605,6 +605,17 @@ What is there and wrong stands out beside the rule; what is missing has to be lo
 
 **The money row counts the second rehearsal's words as paid for,** together with the third's own, if the bar is met. They were written and read under the same prompts, models and settings, and the checks in code are run again over the saved words (`runs.same_words`). *Written down before the third rehearsal. Without it the row would miss by a few cents, because each rehearsal spends some of the same line.*
 
+**THE THIRD REHEARSAL WAS STOPPED AFTER THE WRITER AND COUNTS AS A MISS (2026-12-28, ~5:50 PM; `rehearsals/rehearsal-3/STOPPED.md`; $0.15).** 5 of the 18 lines were told as rules and code kept none of them back, so the readers would have had to find 4 of those 5. Opus said so before they were paid for, and he chose to stop. *The cause: the checks had been shaped on the few lines that got through, one rehearsal at a time.*
+
+**Then the checks were built on the trials no rehearsal can use** (§9.5's third and fourth groups; 2,969 exclusion lines, of which Opus read the 527 that hold a word of asking). `plain.against` now reads a line under the lines above it, and knows a wait of "at least" so long, "able to", "willing", "signed" or "negative" said of a person, and what must not happen during the trial. `plain.unclear` knows a limit "based on age" with no number, and a treatment's name alone.
+
+| | Found by code alone | True rules kept back |
+|---|---|---|
+| The 136 trials Opus had read by then (4,276 lines) | 47 of 49 | 9 |
+| The third rehearsal's own words | 18 of 18 | 0 |
+
+**HIS DECISION (~5:53 PM): a fourth rehearsal, about $0.60.** No prompt, model or setting changes. Its trials are places 97 to 128 of the same draw (`kinds-4.json`; 926 lines), read by Opus after the checks were final. 11 lines read against their list and none is unclear, so that row wants 10 of 11; code finds all 11. *That is a smaller and easier set than the third's 18, by the luck of the draw.* The bar is the same.
+
 ## 14. Definition of done
 
 The scope doc's seven, made exact:
