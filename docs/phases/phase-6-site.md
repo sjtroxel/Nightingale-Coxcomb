@@ -23,6 +23,7 @@
 > 4. **The home page leads with the search,** and the four stories follow as examples. Its previews are in 6.5. Decision 2 (no tally, no ranking) covers the finder too.
 > 5. **"Type your own story" leaves the not-in-this-phase list** for a phase of its own. The Spanish version and the trial watch stay after v1.0.
 > 6. **Part B's methods page** also covers how the finder filters and what 6.6 measured. Part C keeps both halves, and the launch moves to late January (`planning/05` §5.1).
+> 7. *Added 2026-12-28 (his, Phase 6.5's IMPLEMENTATION doc, D6 and its smaller choices):* **7 of the 32 story trials were replaced,** because the check on the cancer was faulty; the methods page says so. **The finder's trial pages share one preview image,** where Part A gave every page its own.
 >
 > **From Phase 5, 2026-12-23 (his):** the rules labeled "Doesn't seem to apply to this story" sit in a **closed section** on the trial page,
 > each still there in the trial's own words for a reader who opens it; and the page says that **no person and no doctor checked the

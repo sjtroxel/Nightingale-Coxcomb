@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check story-check known-answer-check web-check pages-check screens-check screens-all deploy-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check finder-live story-check known-answer-check web-check pages-check screens-check screens-all deploy-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -123,8 +123,13 @@ arm5-addendum: ## The stage-1 addendum as it would be written (writes nothing)
 	@$(PY).arm5 addendum --stage 1
 
 # Phase 5 (Part A IMPLEMENTATION doc §4.3). Sends nothing and calls no model: it reads committed files alone.
-demo-check: ## The demo's snapshot, selection and frozen stories agree (inside check; CI runs it)
+demo-check: ## The demo's snapshot, selection and frozen stories agree, and the finder's files (inside check; CI runs it)
 	@$(PY).demo check
+	@$(PY).finder check
+
+# Phase 6.5. Network, about a minute, writes nothing: for the phase's close and launch week, never in `check`.
+finder-live: ## Every search of the trial finder, run now and compared with its snapshot (network; not in check)
+	@$(PY).finder live
 
 # Not in `check`: CI has no Punkt.
 story-check: ## Punkt, run again, cuts each frozen story as its record has it (local only; not in check)

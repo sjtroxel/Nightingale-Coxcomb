@@ -2,7 +2,21 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-27, afternoon (PHASE 6 PART A BUILT, ALL SEVEN STEPS; PHASE 6.5'S IMPLEMENTATION DOC DRAFTED, WAITS ON HIM)
+## START HERE — where things stand, 2026-12-28, morning (PHASE 6.5: STEPS 0 TO 2 DONE)
+
+> **D1 to D5 are approved, all as recommended (his, ~7:37 AM),** and the dated patches are made. The plan is `docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md`; its §13 is the order of work.
+>
+> **Step 0 is done.** `demo/finder/cancers.json` holds 34 cancers: the names a parent picks from, the words searched for, the phrases that name each, and NCI's page. Checking it found four faults in the draft, all fixed (§13.2). About 625 trials will have a page.
+> He has read the 34 names (~7:50 AM; "im not a doctor", so no medical reader has). **One wrong line on Nora's page is put right** (his): 69 trials pass for her, not 68, and her eight are the same (§13.2, last paragraph).
+>
+> **Steps 1 and 2 are done** (§13.3, §13.4). **He picked home page C:** the search in three boxes, with "Or see an example first" beside it. **The results take the page over,** under a colored bar that names the search (his, ~8:51 AM). **Ages 18 to 21 (his):** trials only for adults are listed apart, with a line that this site covers trials that take people under 18 for now, and lead to ClinicalTrials.gov. The snapshot has 715 trials, 622 of them to have a page, and the rules in Python and
+> TypeScript agree on every study we hold.
+>
+> **All of steps 0 to 2 rides in the commit "phase 6.5: cancer list, snapshot, rules in two languages"** (*earlier than the doc planned, so that a day's work is not left loose*): read its CI first.
+>
+> **Next: step 3,** the pages of the 622 trials, without plain words yet; the check against the live record; the notes. Port them from `scratch/previews/finder-2026-12-28/`.
+
+### The evening before (PHASE 6 PART A BUILT, ALL SEVEN STEPS; PHASE 6.5'S IMPLEMENTATION DOC DRAFTED)
 
 > **Part A's seven steps are DONE (12/27, four days early; Part A doc §14.7 and §14.8).** Step 6: every trial page gathers its questions, a reader can choose some and print them with room to write, and every page has a picture for a shared link; all its wording is
 > approved (his). Step 7: every page type is clean in Chromium, Firefox and Safari's engine at 12 screen sizes, and he has used it on his phone. Step 7 rides in the commit "phase 6: every screen, three browsers, his phone": read its CI first, because **CI now also
@@ -12,9 +26,9 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >
 > **THE STORY TRIALS ARE PUT RIGHT (12/27, evening; his "asap").** Phase 5 had trusted ClinicalTrials.gov's own index to say what a trial is about, and the index is wrong too often, so 7 of the 32 trials were the wrong ones. The rule now reads each trial's own words, 25 trials stayed as they were, and 7 are new, built and read as in
 > Phase 5 for $1.23. The benchmark never used that index. All of it: `docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.1. It is in two commits pushed together, "phase 6.5: story draw corrected, 7 trials to build" and "phase 6.5: seven new story trials, built, read and shown": read the CI of the second.
-> **Waiting on him:** two new sentences on the story pages (`drawn-checks` and `aside-2` in `web/src/copy.json`, marked `draft`).
+> The two new sentences on the story pages are approved (his, 12/27 ~6:00 PM). That approval rides in the finder's first commit: four small changed files left in the tree on purpose. ~~Next, 12/28: his decisions D1 to D5, then the doc's §13, step 0.~~ *Both done.*
 >
-> **Phase 6.5's IMPLEMENTATION doc is drafted.** D6 is approved; **D1 to D5 (§16) wait on him,** and no code for the finder comes before them.
+> **Phase 6.5's IMPLEMENTATION doc is drafted.** D6 is approved; ~~D1 to D5 (§16) wait on him, and no code for the finder comes before them~~ *(approved 12/28)*.
 >
 > ~~**Next: Phase 6.5's IMPLEMENTATION doc**~~ (the trial finder), from its approved scope doc, for his approval before any code. `web/src/site/questions.ts` and `parts/Questions.tsx` take any trial, as it needs.
 >

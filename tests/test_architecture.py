@@ -150,6 +150,15 @@ STDLIB_ONLY = (
     "demo/explanations.py",
     "demo/reading.py",
     "demo/build.py",
+    # Added 2026-12-28 (Phase 6.5 step 2): the trial finder.
+    "finder/__init__.py",
+    "finder/__main__.py",
+    "finder/cancers.py",
+    "finder/cli.py",
+    "finder/expected.py",
+    "finder/live.py",
+    "finder/rules.py",
+    "finder/snapshot.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py", "testset/notes.py", "testset/criteria.py"}

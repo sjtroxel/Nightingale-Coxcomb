@@ -22,10 +22,11 @@ _ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 
 _TOP_KEYS = ("schema_version", "sample_seed", "splitter_seed", "age_reference_date", "story")
 _NAME = re.compile(r"[a-z0-9]+(?: [a-z0-9]+)*")  # as ``hard_rules.plain`` writes a text
+_EXACT = re.compile(r"\S(?:.*\S)?")
 _NCT_ID = re.compile(r"NCT[0-9]{8}")
 
 _STRING_KEYS = ("query_cond", "display_name", "region")
-_STORY_KEYS = ("id", *_STRING_KEYS, "names", "development", "age_years", "age_months")
+_STORY_KEYS = ("id", *_STRING_KEYS, "names", "exact", "development", "age_years", "age_months")
 
 
 class SettingsError(DemoError):
@@ -37,6 +38,7 @@ class Story:
     id: str
     query_cond: str
     names: tuple[str, ...]  # how a trial can name the cancer
+    exact: tuple[str, ...]  # names that count only as a whole condition or keyword, as written
     development: tuple[str, ...]  # trials the prompts were developed on: never drawn
     display_name: str
     region: str
@@ -85,11 +87,12 @@ def _string(table: dict[str, Any], key: str, where: str) -> str:
 
 
 def _strings(
-    table: dict[str, Any], key: str, shape: re.Pattern[str], where: str
+    table: dict[str, Any], key: str, shape: re.Pattern[str], where: str, *, empty: bool = False
 ) -> tuple[str, ...]:
     value = table[key]
-    if not isinstance(value, list) or not value:
-        raise SettingsError(f"{where}: `{key}` must be a list with something in it")
+    if not isinstance(value, list) or not (value or empty):
+        wanted = "a list" if empty else "a list with something in it"
+        raise SettingsError(f"{where}: `{key}` must be {wanted}")
     if not all(isinstance(item, str) and shape.fullmatch(item) for item in value):
         raise SettingsError(f"{where}: `{key}` holds something that is not of the form it needs")
     if len(set(value)) != len(value):
@@ -116,6 +119,7 @@ def _story(table: Any, number: int) -> Story:
     return Story(
         id=story_id,
         names=_strings(table, "names", _NAME, where),
+        exact=_strings(table, "exact", _EXACT, where, empty=True),
         development=_strings(table, "development", _NCT_ID, where),
         age_years=years,
         age_months=months,

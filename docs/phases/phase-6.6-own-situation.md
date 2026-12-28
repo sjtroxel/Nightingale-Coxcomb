@@ -119,7 +119,7 @@ the site never wrote one.
 
 ## Prerequisites
 
-- **Phase 6.5 built.**
+- **Phase 6.5 built.** *Patched 2026-12-28 (its IMPLEMENTATION doc, approved):* the function reads the trials in `demo/finder/trials/`. The box goes on every finder trial whose rules are in two lists, with plain words or without; the few whose rules can't be separated (55 of 618 when measured) show their text whole and have no box.
 - **A protected preview deployment** (free on Vercel's plan), because a function cannot be fully tried on a laptop. *Phase 6 decision 3 said nothing is deployed before the close; patched for previews that only he can open. The public address does not change.*
 - **His:** a second workspace and key with a monthly maximum; about $5 more on the Anthropic balance before going live; the new wording.
 

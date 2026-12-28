@@ -13,6 +13,7 @@
 
 > **2026-12-27 (his):** the home page will lead with a trial search, so its "how to use this site" draft is withdrawn and home is redone in Phase 6.5 (`phase-6.5-trial-finder.md`). Steps 6 and 7 here do not change, and
 > step 6's gathered questions, choosing and printing are built as shared parts, because Phases 6.5 and 6.6 use them for any trial.
+> **2026-12-28 (his, Phase 6.5's IMPLEMENTATION doc):** 7 of the 32 story trials were replaced (its §13.1), so counts here from before 12/27 evening are of the first draw. The rule that every page has a preview image of its own is loosened for the finder's trial pages only: they share one.
 
 **The point of this part, in one line:** 40 minimalist, elegant pages a frightened parent can read on a phone, where every rule
 of every trial is in the trial's own words and nothing can be mistaken for a verdict, and which look as cared-for as

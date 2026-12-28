@@ -49,7 +49,7 @@ def test_each_limit_at_its_boundary(unit: str, plural: str) -> None:
 
 
 def test_a_maximum_in_years_admits_the_whole_year() -> None:
-    teen = Story("x", "q", ("t",), ("NCT00000009",), "d", "r", 18, 11)
+    teen = Story("x", "q", ("t",), (), ("NCT00000009",), "d", "r", 18, 11)
     assert hard_rules.age_rule(study(maximum="18 Years"), teen, SETTINGS) is None
     assert hard_rules.age_rule(study(maximum="17 Years"), teen, SETTINGS) is not None
 
@@ -122,7 +122,11 @@ def test_a_trial_that_does_not_name_it_is_set_aside(conditions: list[str]) -> No
         ("Relapsed Pediatric ALL", True),
         ("Leukemia, Lymphocytic, Acute", True),
         ("Pediatric ALL", False),  # trials use it for "all children"
-        ("All", False),
+        ("ALL", True),  # the whole condition, in capitals
+        ("Acute Lymphatic Leukemia", True),
+        ("Acute Lymphoblastic Leukaemias (ALL)", True),
+        ("Non-B-ALL", False),
+        ("All", False),  # a registry open to everyone
         ("Acute Leukemia", False),
         ("Burkitt Lymphoma", False),
     ],
@@ -130,6 +134,22 @@ def test_a_trial_that_does_not_name_it_is_set_aside(conditions: list[str]) -> No
 def test_the_names_of_the_leukemia(condition: str, passes: bool) -> None:
     record = study(conditions=[condition])
     assert (hard_rules.condition_rule(record, SETTINGS.story("all"), SETTINGS) is None) == passes
+
+
+def test_a_name_right_after_non_does_not_count() -> None:
+    text = hard_rules.plain("Non-Hodgkin Lymphoma")
+    assert hard_rules.says(text, "non hodgkin lymphoma")
+    assert not hard_rules.says(text, "hodgkin lymphoma")
+    both = hard_rules.plain(
+        "Hodgkin and non-Hodgkin lymphoma; non-Hodgkin lymphoma or Hodgkin lymphoma"
+    )
+    assert hard_rules.says(both, "hodgkin lymphoma")
+    assert hard_rules.says(hard_rules.plain("Xenon Hodgkin lymphoma"), "hodgkin lymphoma")
+
+
+def test_an_exact_name_in_a_title_does_not_count() -> None:
+    record = study(title="ALL", conditions=["Acute Leukemia"])
+    assert hard_rules.condition_rule(record, SETTINGS.story("all"), SETTINGS) is not None
 
 
 def test_two_conditions_are_never_read_as_one_name() -> None:

@@ -292,8 +292,7 @@ describe("the site's words", () => {
   // added here until he approves it.
   it("that he has not approved are these, and no other", () => {
     const drafts = entriesOf(copy, "site").filter((e) => e.draft);
-    // The corrected draw's two (Phase 6.5 IMPLEMENTATION doc section 13.1).
-    expect(drafts.map((e) => e.key)).toEqual(["drawn-checks", "aside-2"]);
+    expect(drafts.map((e) => e.key)).toEqual([]);
   });
 
   it("marks a draft with true and nothing else", () => {

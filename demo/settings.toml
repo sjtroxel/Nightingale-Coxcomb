@@ -5,7 +5,8 @@
 # is what the condition rule reads (lower case, every run of other characters one space; whole words only).
 # *Changed 2026-12-27 (Phase 6.5 IMPLEMENTATION doc, D6):* until then the rule read NLM's index, by an `index_term`. The
 # index hid trials that name the cancer and passed trials that don't. "pediatric all" alone is not a name: trials use
-# it for "all children". `development` are the two trials a story's prompts were developed on (Phase 5 Part B doc
+# it for "all children". *Added 2026-12-28 (its §13.2):* a name right after "non" does not count, and an `exact` name
+# counts only as a whole condition or keyword, in those capitals. `development` are the two trials a story's prompts were developed on (Phase 5 Part B doc
 # §9): nobody is shown them, so the draw passes over them. `display_name` is what a set-aside reason calls the cancer. `age_reference_date` is the date on which each story's age is as stated:
 # a story's birth date is that date minus its years and months, by calendar, and is used only for limits given
 # in weeks, days, hours or minutes. Read and checked by `nightingale_coxcomb.demo.settings`.
@@ -20,9 +21,12 @@ id = "all"
 query_cond = "acute lymphoblastic leukemia"
 names = [
   "acute lymphoblastic leukemia",
+  "acute lymphoblastic leukemias",
   "acute lymphoblastic leukaemia",
+  "acute lymphoblastic leukaemias",
   "acute lymphocytic leukemia",
   "acute lymphoid leukemia",
+  "acute lymphatic leukemia",
   "lymphoblastic leukemia",
   "lymphoblastic leukaemia",
   "leukemia lymphocytic acute",
@@ -34,10 +38,12 @@ names = [
   "t all",
   "t cell all",
   "pre b all",
+  "b precursor all",
   "childhood all",
   "all childhood",
   "relapsed pediatric all",
 ]
+exact = ["ALL"]
 development = ["NCT04065399", "NCT04195633"]
 display_name = "acute lymphoblastic leukemia"
 age_years = 4
@@ -48,6 +54,7 @@ region = "the Midwest"
 id = "medullo"
 query_cond = "medulloblastoma"
 names = ["medulloblastoma", "medulloblastomas"]
+exact = []
 development = ["NCT07087002", "NCT07242963"]
 display_name = "medulloblastoma"
 age_years = 9
@@ -58,6 +65,7 @@ region = "the South"
 id = "nb"
 query_cond = "neuroblastoma"
 names = ["neuroblastoma", "neuroblastomas"]
+exact = []
 development = ["NCT01109394", "NCT02013336"]
 display_name = "neuroblastoma"
 age_years = 6
@@ -68,6 +76,7 @@ region = "the West"
 id = "osteo"
 query_cond = "osteosarcoma"
 names = ["osteosarcoma", "osteosarcomas", "osteogenic sarcoma"]
+exact = []
 development = ["NCT02508038", "NCT05400603"]
 display_name = "osteosarcoma"
 age_years = 15

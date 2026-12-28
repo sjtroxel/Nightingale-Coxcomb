@@ -9,6 +9,8 @@ one request a second, with two back-offs on HTTP 429 (``docs/DATA-LICENSES.md``)
 against ``SHA256SUMS`` and parses the very bytes it verified.
 
 The network, the sleep and the clocks are arguments, so no test uses any of them.
+
+The trial finder's snapshot (``finder/snapshot.py``, Phase 6.5) uses the client and the checks here.
 """
 
 from __future__ import annotations
@@ -99,7 +101,7 @@ VERSION_URL = f"{API}/version"
 # --- the checks the fetch and the reader share -------------------------------
 
 
-def _object(body: bytes, where: str) -> dict[str, Any]:
+def json_object(body: bytes, where: str) -> dict[str, Any]:
     try:
         value = json.loads(body.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as error:
@@ -135,7 +137,7 @@ class _Collected:
         """Take a page's body. Returns the next page's token, or None after the last page."""
         self.pages += 1
         where = f"{self.story_id} page {self.pages}"
-        page = _object(body, where)
+        page = json_object(body, where)
         if self.pages == 1:
             total = page.get("totalCount")
             if isinstance(total, bool) or not isinstance(total, int) or total < 0:
@@ -165,8 +167,8 @@ class _Collected:
             )
 
 
-def _version_fields(body: bytes) -> tuple[str, str]:
-    version = _object(body, VERSION)
+def version_fields(body: bytes) -> tuple[str, str]:
+    version = json_object(body, VERSION)
     values = []
     for key in ("apiVersion", "dataTimestamp"):
         value = version.get(key)
@@ -180,7 +182,7 @@ def _version_fields(body: bytes) -> tuple[str, str]:
 
 
 @dataclass
-class _Client:
+class Client:
     """One request at a time, at least ``MIN_GAP_SECONDS`` after the last one ended."""
 
     opener: Opener
@@ -233,7 +235,7 @@ def fetch_snapshot(
     folder = root / now().strftime("%Y-%m-%d")
     if folder.exists():
         raise FetchError(f"{folder} exists: a snapshot is never fetched again in place")
-    client = _Client(opener, sleep, clock)
+    client = Client(opener, sleep, clock)
     made = False
 
     def save(name: str, url: str, response: Response) -> None:
@@ -270,7 +272,7 @@ def fetch_snapshot(
 
     response = client.get(VERSION_URL)
     save(VERSION, VERSION_URL, response)
-    _, data_timestamp = _version_fields(response.body)
+    _, data_timestamp = version_fields(response.body)
 
     sums = "".join(
         f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n"
@@ -292,7 +294,7 @@ class Snapshot:
     first_urls: dict[str, str]  # the URL of each story's first page
 
 
-def _verified(folder: Path) -> dict[str, bytes]:
+def verified_bodies(folder: Path) -> dict[str, bytes]:
     """Every file of the folder, checked against ``SHA256SUMS``: none missing, extra or changed."""
     try:
         listed = (folder / SUMS).read_bytes().decode("ascii")
@@ -331,7 +333,7 @@ def _meta_url(bodies: dict[str, bytes], name: str) -> str:
     meta_name = name.replace(".json", ".meta.json")
     if meta_name not in bodies:
         raise SnapshotError(f"{name} has no {meta_name}")
-    meta = _object(bodies[meta_name], meta_name)
+    meta = json_object(bodies[meta_name], meta_name)
     url, utc_time, status = (meta.get(key) for key in ("url", "utc_time", "http_status"))
     if not isinstance(url, str) or not isinstance(utc_time, str) or status != 200:
         raise SnapshotError(
@@ -343,11 +345,11 @@ def _meta_url(bodies: dict[str, bytes], name: str) -> str:
 def load_snapshot(folder: Path) -> Snapshot:
     if not DATED.fullmatch(folder.name):
         raise SnapshotError(f"{folder}: a snapshot's folder is named for its date")
-    bodies = _verified(folder)
+    bodies = verified_bodies(folder)
     if VERSION not in bodies:
         raise SnapshotError(f"{folder} has no {VERSION}")
     _meta_url(bodies, VERSION)
-    api_version, data_timestamp = _version_fields(bodies[VERSION])
+    api_version, data_timestamp = version_fields(bodies[VERSION])
     pages: dict[str, dict[int, str]] = {}
     expected = {VERSION, VERSION_META}
     for name in bodies:

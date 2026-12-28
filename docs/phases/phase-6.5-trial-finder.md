@@ -7,6 +7,14 @@
 > **Its companion is `phase-6.6-own-situation.md`.** This phase needs no server and receives nothing a visitor types. That one needs both, so its risks are
 > kept in a phase of their own.
 > The IMPLEMENTATION doc is written and approved immediately before the build, as always.
+>
+> **Patched 2026-12-28 (his approval of the IMPLEMENTATION doc, D1 to D5). Where this doc differs, that one governs:**
+> 1. **A trial is about a cancer when its own title, conditions or keywords name it,** not when NLM's index files it there (findings 2, 3 and 9, Delivers 1 and 2). The index hid at least 25 recruiting leukemia trials and let in studies of asthma and of math skills.
+> 2. **A second list, closed until opened,** holds trials that name only a wider group, such as "solid tumors". This answers finding 9.
+> 3. **Every trial the finder can list has a page here,** about 625, with or without plain words (Delivers 4).
+> 4. **Studies that test a treatment come before other studies,** under two headings, inside each place group (Delivers 3).
+> 5. **Haiku 5.5 writes and Sonnet 5.6 reads every line,** in a published order until line 8 runs out, not a fixed 212 (Delivers 5).
+> 6. **When a trial's rules have changed, our cards, plain words and questions are all hidden,** and its current text is shown whole (finding 6, Definition of done 3).
 
 ## What this phase is for
 

@@ -1,0 +1,699 @@
+{
+  "schema_version": 1,
+  "source": "https://www.cancer.gov/publications/pdq/information-summaries/pediatric-treatment",
+  "source_read": "2026-12-28",
+  "groups": [
+    {
+      "id": "blood",
+      "name": "Leukemia and other blood cancers",
+      "wide_search": "leukemia OR hematologic malignancy OR blood cancer",
+      "wide": [
+        "leukemia",
+        "leukemias",
+        "leukaemia",
+        "hematologic malignancy",
+        "hematologic malignancies",
+        "hematological malignancy",
+        "hematological malignancies",
+        "haematological malignancies",
+        "hematologic cancer",
+        "hematologic cancers",
+        "hematologic neoplasm",
+        "hematologic neoplasms",
+        "blood cancer",
+        "blood cancers",
+        "hematopoietic and lymphoid system neoplasm",
+        "hematopoietic and lymphoid cell neoplasm"
+      ]
+    },
+    {
+      "id": "lymphoma",
+      "name": "Lymphoma",
+      "wide_search": "lymphoma OR hematologic malignancy OR blood cancer",
+      "wide": [
+        "lymphoma",
+        "lymphomas",
+        "hematologic malignancy",
+        "hematologic malignancies",
+        "hematological malignancy",
+        "hematological malignancies",
+        "haematological malignancies",
+        "hematologic cancer",
+        "hematologic cancers",
+        "hematologic neoplasm",
+        "hematologic neoplasms",
+        "blood cancer",
+        "blood cancers",
+        "hematopoietic and lymphoid system neoplasm",
+        "hematopoietic and lymphoid cell neoplasm"
+      ]
+    },
+    {
+      "id": "brain",
+      "name": "Brain and spinal cord tumors",
+      "wide_search": "brain tumor OR central nervous system tumor OR solid tumor",
+      "wide": [
+        "brain tumor",
+        "brain tumors",
+        "brain tumour",
+        "brain tumours",
+        "brain cancer",
+        "brain neoplasm",
+        "brain neoplasms",
+        "cns tumor",
+        "cns tumors",
+        "cns neoplasm",
+        "cns neoplasms",
+        "central nervous system tumor",
+        "central nervous system tumors",
+        "central nervous system neoplasm",
+        "central nervous system neoplasms",
+        "solid tumor",
+        "solid tumors",
+        "solid tumour",
+        "solid tumours",
+        "solid neoplasm",
+        "solid neoplasms",
+        "solid malignancy",
+        "solid malignancies",
+        "solid cancer",
+        "solid cancers",
+        "embryonal tumor",
+        "embryonal tumors"
+      ]
+    },
+    {
+      "id": "bone-soft",
+      "name": "Bone and soft tissue sarcomas",
+      "wide_search": "sarcoma OR solid tumor",
+      "wide": [
+        "sarcoma",
+        "sarcomas",
+        "solid tumor",
+        "solid tumors",
+        "solid tumour",
+        "solid tumours",
+        "solid neoplasm",
+        "solid neoplasms",
+        "solid malignancy",
+        "solid malignancies",
+        "solid cancer",
+        "solid cancers",
+        "embryonal tumor",
+        "embryonal tumors"
+      ]
+    },
+    {
+      "id": "solid",
+      "name": "Other solid tumors",
+      "wide_search": "solid tumor",
+      "wide": [
+        "solid tumor",
+        "solid tumors",
+        "solid tumour",
+        "solid tumours",
+        "solid neoplasm",
+        "solid neoplasms",
+        "solid malignancy",
+        "solid malignancies",
+        "solid cancer",
+        "solid cancers",
+        "embryonal tumor",
+        "embryonal tumors"
+      ]
+    }
+  ],
+  "cancers": [
+    {
+      "id": "all",
+      "group": "blood",
+      "name": "Acute lymphoblastic leukemia (ALL)",
+      "search": "acute lymphoblastic leukemia OR lymphoblastic leukemia OR B-ALL OR T-ALL",
+      "names": [
+        "acute lymphoblastic leukemia",
+        "acute lymphoblastic leukemias",
+        "acute lymphoblastic leukaemia",
+        "acute lymphoblastic leukaemias",
+        "acute lymphocytic leukemia",
+        "acute lymphoid leukemia",
+        "acute lymphatic leukemia",
+        "lymphoblastic leukemia",
+        "lymphoblastic leukaemia",
+        "leukemia lymphocytic acute",
+        "leukemia lymphoblastic acute",
+        "leukemia acute lymphoblastic",
+        "acute b lineage leukemia",
+        "b all",
+        "b cell all",
+        "t all",
+        "t cell all",
+        "pre b all",
+        "b precursor all",
+        "childhood all",
+        "all childhood",
+        "relapsed pediatric all"
+      ],
+      "exact": [
+        "ALL"
+      ],
+      "nci": "https://www.cancer.gov/types/leukemia/patient/child-all-treatment-pdq"
+    },
+    {
+      "id": "aml",
+      "group": "blood",
+      "name": "Acute myeloid leukemia (AML)",
+      "search": "acute myeloid leukemia OR AML",
+      "names": [
+        "acute myeloid leukemia",
+        "acute myeloid leukemias",
+        "acute myeloid leukaemia",
+        "acute myelogenous leukemia",
+        "acute myelocytic leukemia",
+        "acute myeloblastic leukemia",
+        "leukemia myeloid acute",
+        "leukemia acute myeloid",
+        "aml",
+        "acute promyelocytic leukemia"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/leukemia/patient/child-aml-treatment-pdq"
+    },
+    {
+      "id": "cml",
+      "group": "blood",
+      "name": "Chronic myeloid leukemia (CML)",
+      "search": "chronic myelogenous leukemia",
+      "names": [
+        "chronic myeloid leukemia",
+        "chronic myelogenous leukemia",
+        "chronic myeloid leukaemia",
+        "leukemia myelogenous chronic",
+        "leukemia myeloid chronic",
+        "cml"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/leukemia/patient/child-aml-treatment-pdq"
+    },
+    {
+      "id": "jmml",
+      "group": "blood",
+      "name": "Juvenile myelomonocytic leukemia (JMML)",
+      "search": "juvenile myelomonocytic leukemia",
+      "names": [
+        "juvenile myelomonocytic leukemia",
+        "leukemia myelomonocytic juvenile",
+        "jmml"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/leukemia/patient/child-aml-treatment-pdq"
+    },
+    {
+      "id": "mds",
+      "group": "blood",
+      "name": "Myelodysplastic syndrome (MDS)",
+      "search": "myelodysplastic syndrome OR MDS",
+      "names": [
+        "myelodysplastic syndrome",
+        "myelodysplastic syndromes",
+        "myelodysplastic neoplasm",
+        "myelodysplastic neoplasms",
+        "myelodysplasia",
+        "mds"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/leukemia/patient/child-aml-treatment-pdq"
+    },
+    {
+      "id": "lch",
+      "group": "blood",
+      "name": "Langerhans cell histiocytosis (LCH)",
+      "search": "Langerhans cell histiocytosis",
+      "names": [
+        "langerhans cell histiocytosis",
+        "langerhans cell histiocytoses",
+        "histiocytosis langerhans cell",
+        "lch"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/langerhans/patient/langerhans-treatment-pdq"
+    },
+    {
+      "id": "hodgkin",
+      "group": "lymphoma",
+      "name": "Hodgkin lymphoma",
+      "search": "Hodgkin lymphoma",
+      "names": [
+        "hodgkin",
+        "hodgkins",
+        "hodgkin s"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/lymphoma/patient/child-hodgkin-treatment-pdq"
+    },
+    {
+      "id": "nhl",
+      "group": "lymphoma",
+      "name": "Non-Hodgkin lymphoma",
+      "search": "non-Hodgkin lymphoma OR lymphoblastic lymphoma OR large cell lymphoma",
+      "names": [
+        "non hodgkin",
+        "non hodgkins",
+        "non hodgkin s",
+        "nonhodgkin",
+        "nhl",
+        "burkitt",
+        "burkitt s",
+        "b cell lymphoma",
+        "b cell lymphomas",
+        "t cell lymphoma",
+        "t cell lymphomas",
+        "lymphoma b cell",
+        "lymphoma t cell",
+        "large cell lymphoma",
+        "lymphoblastic lymphoma",
+        "mantle cell lymphoma",
+        "follicular lymphoma",
+        "marginal zone lymphoma",
+        "mature b cell",
+        "mycosis fungoides",
+        "post transplant lymphoproliferative disorder"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/lymphoma/patient/child-nhl-treatment-pdq"
+    },
+    {
+      "id": "medullo",
+      "group": "brain",
+      "name": "Medulloblastoma",
+      "search": "medulloblastoma",
+      "names": [
+        "medulloblastoma",
+        "medulloblastomas"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/brain/patient/child-cns-embryonal-treatment-pdq"
+    },
+    {
+      "id": "embryonal",
+      "group": "brain",
+      "name": "Pineoblastoma, ETMR and other embryonal brain tumors",
+      "search": "pineoblastoma OR embryonal tumor with multilayered rosettes OR CNS embryonal tumor",
+      "names": [
+        "pineoblastoma",
+        "pineoblastomas",
+        "etmr",
+        "embryonal tumor with multilayered rosettes",
+        "embryonal tumors with multilayered rosettes",
+        "embryonal tumor with abundant neuropil",
+        "cns embryonal tumor",
+        "cns embryonal tumors",
+        "central nervous system embryonal tumor",
+        "central nervous system embryonal tumors"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/brain/patient/child-cns-embryonal-treatment-pdq"
+    },
+    {
+      "id": "glioma",
+      "group": "brain",
+      "name": "Glioma, including astrocytoma",
+      "search": "glioma OR glioblastoma",
+      "names": [
+        "glioma",
+        "gliomas",
+        "astrocytoma",
+        "astrocytomas",
+        "xanthoastrocytoma",
+        "glioblastoma",
+        "glioblastomas",
+        "oligodendroglioma",
+        "ganglioglioma",
+        "glioneuronal tumor",
+        "glioneuronal tumors",
+        "lgg",
+        "hgg"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/brain/patient/childhood-glioma-astrocytoma"
+    },
+    {
+      "id": "dipg",
+      "group": "brain",
+      "name": "DIPG and other diffuse midline gliomas",
+      "search": "diffuse intrinsic pontine glioma OR diffuse midline glioma OR brain stem glioma",
+      "names": [
+        "diffuse intrinsic pontine glioma",
+        "diffuse intrinsic pontine gliomas",
+        "dipg",
+        "diffuse midline glioma",
+        "diffuse midline gliomas",
+        "dmg",
+        "pontine glioma",
+        "pontine gliomas",
+        "brainstem glioma",
+        "brainstem gliomas",
+        "brain stem glioma",
+        "brain stem gliomas"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/brain/patient/diffuse-intrinsic-pontine-glioma"
+    },
+    {
+      "id": "ependymoma",
+      "group": "brain",
+      "name": "Ependymoma",
+      "search": "ependymoma",
+      "names": [
+        "ependymoma",
+        "ependymomas"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/brain/patient/childhood-ependymoma"
+    },
+    {
+      "id": "atrt",
+      "group": "brain",
+      "name": "ATRT and other rhabdoid tumors",
+      "search": "rhabdoid tumor OR ATRT",
+      "names": [
+        "rhabdoid tumor",
+        "rhabdoid tumors",
+        "rhabdoid tumour",
+        "rhabdoid tumours",
+        "atrt",
+        "at rt",
+        "malignant rhabdoid"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/brain/patient/child-cns-atrt-treatment-pdq"
+    },
+    {
+      "id": "cranio",
+      "group": "brain",
+      "name": "Craniopharyngioma",
+      "search": "craniopharyngioma",
+      "names": [
+        "craniopharyngioma",
+        "craniopharyngiomas"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/brain/patient/child-cranio-treatment-pdq"
+    },
+    {
+      "id": "cns-gct",
+      "group": "brain",
+      "name": "Germ cell tumor in the brain",
+      "search": "germinoma OR central nervous system germ cell tumor",
+      "names": [
+        "germinoma",
+        "germinomas",
+        "germinomatous",
+        "non germinomatous",
+        "nongerminomatous",
+        "cns germ cell",
+        "intracranial germ cell",
+        "central nervous system germ cell"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/brain/patient/child-cns-germ-cell-treatment-pdq"
+    },
+    {
+      "id": "choroid",
+      "group": "brain",
+      "name": "Choroid plexus tumor",
+      "search": "choroid plexus tumor",
+      "names": [
+        "choroid plexus"
+      ],
+      "exact": [],
+      "nci": null
+    },
+    {
+      "id": "osteo",
+      "group": "bone-soft",
+      "name": "Osteosarcoma",
+      "search": "osteosarcoma",
+      "names": [
+        "osteosarcoma",
+        "osteosarcomas",
+        "osteogenic sarcoma"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/bone/patient/osteosarcoma-treatment-pdq"
+    },
+    {
+      "id": "ewing",
+      "group": "bone-soft",
+      "name": "Ewing sarcoma",
+      "search": "Ewing sarcoma",
+      "names": [
+        "ewing",
+        "ewings"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/bone/patient/ewing-treatment-pdq"
+    },
+    {
+      "id": "rms",
+      "group": "bone-soft",
+      "name": "Rhabdomyosarcoma",
+      "search": "rhabdomyosarcoma",
+      "names": [
+        "rhabdomyosarcoma",
+        "rhabdomyosarcomas"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/soft-tissue-sarcoma/patient/rhabdomyosarcoma-treatment-pdq"
+    },
+    {
+      "id": "sts",
+      "group": "bone-soft",
+      "name": "Other soft tissue sarcomas, including GIST",
+      "search": "soft tissue sarcoma OR nerve sheath tumor OR gastrointestinal stromal tumor",
+      "names": [
+        "soft tissue sarcoma",
+        "soft tissue sarcomas",
+        "sarcoma soft tissue",
+        "sarcoma of soft tissue",
+        "synovial sarcoma",
+        "nrsts",
+        "nonrhabdomyosarcoma",
+        "non rhabdomyosarcoma",
+        "desmoplastic small round cell",
+        "dsrct",
+        "malignant peripheral nerve sheath",
+        "mpnst",
+        "liposarcoma",
+        "leiomyosarcoma",
+        "fibrosarcoma",
+        "epithelioid sarcoma",
+        "alveolar soft part sarcoma",
+        "clear cell sarcoma",
+        "undifferentiated sarcoma",
+        "undifferentiated pleomorphic sarcoma",
+        "angiosarcoma",
+        "gastrointestinal stromal"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/soft-tissue-sarcoma/patient/child-soft-tissue-treatment-pdq"
+    },
+    {
+      "id": "desmoid",
+      "group": "bone-soft",
+      "name": "Desmoid tumor",
+      "search": "desmoid tumor",
+      "names": [
+        "desmoid",
+        "aggressive fibromatosis"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/soft-tissue-sarcoma/patient/child-soft-tissue-treatment-pdq"
+    },
+    {
+      "id": "chordoma",
+      "group": "bone-soft",
+      "name": "Chordoma",
+      "search": "chordoma",
+      "names": [
+        "chordoma",
+        "chordomas"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/bone/patient/child-chordoma-treatment-pdq"
+    },
+    {
+      "id": "nb",
+      "group": "solid",
+      "name": "Neuroblastoma",
+      "search": "neuroblastoma",
+      "names": [
+        "neuroblastoma",
+        "neuroblastomas"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/neuroblastoma/treatment"
+    },
+    {
+      "id": "rb",
+      "group": "solid",
+      "name": "Retinoblastoma",
+      "search": "retinoblastoma",
+      "names": [
+        "retinoblastoma",
+        "retinoblastomas"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/retinoblastoma/patient/retinoblastoma-treatment-pdq"
+    },
+    {
+      "id": "kidney",
+      "group": "solid",
+      "name": "Wilms tumor and other kidney tumors",
+      "search": "Wilms tumor OR kidney tumor",
+      "names": [
+        "wilms",
+        "nephroblastoma",
+        "kidney tumor",
+        "kidney tumors",
+        "kidney cancer",
+        "kidney neoplasm",
+        "kidney neoplasms",
+        "renal tumor",
+        "renal tumors",
+        "renal cancer",
+        "renal cell carcinoma",
+        "renal cell cancer",
+        "clear cell sarcoma of the kidney",
+        "clear cell sarcoma of kidney",
+        "kidney clear cell sarcoma",
+        "renal medullary carcinoma"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/kidney/patient/childhood-kidney-cancer"
+    },
+    {
+      "id": "liver",
+      "group": "solid",
+      "name": "Hepatoblastoma and other liver cancers",
+      "search": "hepatoblastoma OR liver cancer",
+      "names": [
+        "hepatoblastoma",
+        "hepatoblastomas",
+        "hepatocellular carcinoma",
+        "hepatocellular carcinomas",
+        "hepatocellular cancer",
+        "liver cancer",
+        "liver tumor",
+        "liver tumors",
+        "cancer of liver",
+        "cancer of the liver"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/liver/childhood-liver-cancer"
+    },
+    {
+      "id": "gct",
+      "group": "solid",
+      "name": "Germ cell tumor outside the brain",
+      "search": "germ cell tumor",
+      "names": [
+        "germ cell tumor",
+        "germ cell tumors",
+        "germ cell tumour",
+        "germ cell tumours",
+        "germ cell cancer",
+        "germ cell neoplasm",
+        "germ cell neoplasms",
+        "yolk sac tumor",
+        "teratoma",
+        "seminoma",
+        "non seminoma",
+        "nonseminoma",
+        "testicular cancer"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/extracranial-germ-cell/patient/germ-cell-treatment-pdq"
+    },
+    {
+      "id": "thyroid",
+      "group": "solid",
+      "name": "Thyroid cancer",
+      "search": "thyroid cancer",
+      "names": [
+        "thyroid cancer",
+        "thyroid cancers",
+        "thyroid carcinoma",
+        "thyroid carcinomas",
+        "thyroid neoplasm",
+        "thyroid neoplasms",
+        "thyroid gland carcinoma"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/thyroid/childhood"
+    },
+    {
+      "id": "melanoma",
+      "group": "solid",
+      "name": "Melanoma",
+      "search": "melanoma",
+      "names": [
+        "melanoma",
+        "melanomas"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/skin/patient/child-melanoma-treatment-pdq"
+    },
+    {
+      "id": "adreno",
+      "group": "solid",
+      "name": "Adrenocortical cancer",
+      "search": "adrenocortical carcinoma OR adrenocortical tumor",
+      "names": [
+        "adrenocortical carcinoma",
+        "adrenocortical tumor",
+        "adrenocortical tumors",
+        "adrenocortical cancer",
+        "adrenal cortical carcinoma"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/adrenocortical/childhood"
+    },
+    {
+      "id": "npc",
+      "group": "solid",
+      "name": "Nasopharyngeal cancer",
+      "search": "nasopharyngeal carcinoma",
+      "names": [
+        "nasopharyngeal carcinoma",
+        "nasopharyngeal cancer"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/head-and-neck/patient/child/nasopharyngeal-treatment-pdq"
+    },
+    {
+      "id": "pheo",
+      "group": "solid",
+      "name": "Pheochromocytoma or paraganglioma",
+      "search": "pheochromocytoma OR paraganglioma",
+      "names": [
+        "pheochromocytoma",
+        "pheochromocytomas",
+        "paraganglioma",
+        "paragangliomas"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/pheochromocytoma/patient/child-pheochromocytoma-treatment-pdq"
+    },
+    {
+      "id": "ppb",
+      "group": "solid",
+      "name": "Pleuropulmonary blastoma",
+      "search": "pleuropulmonary blastoma",
+      "names": [
+        "pleuropulmonary blastoma"
+      ],
+      "exact": [],
+      "nci": "https://www.cancer.gov/types/lung/patient/child-pleuropulmonary-blastoma-treatment-pdq"
+    }
+  ]
+}

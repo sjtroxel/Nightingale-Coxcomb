@@ -53,9 +53,10 @@ repos:
       # from the size limit. tests/test_precommit_config.py keeps this exclusion in place.
       # 2026-12-23 (Phase 5 Part B step 2): demo/runs/ too, for the same reason. Its request files hold every body
       # of a Batch, raw and write-once.
+      # 2026-12-28 (Phase 6.5 step 2): the trial finder's snapshot, about 5 MB in all, no file past 2 MB.
       - id: check-added-large-files
         args: [--maxkb=1024]
-        exclude: ^demo/(snapshot|runs)/
+        exclude: ^demo/(snapshot|runs|finder/snapshot)/
       - id: check-merge-conflict
       - id: check-toml
       - id: check-yaml

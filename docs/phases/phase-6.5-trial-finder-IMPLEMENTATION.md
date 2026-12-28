@@ -1,6 +1,6 @@
 # Phase 6.5 — The Trial Finder: IMPLEMENTATION
 
-> **DRAFTED 2026-12-27, evening (Opus). D6 WAS APPROVED (his, ~4:15 PM, "asap") AND IS DONE, the same evening (§13.1). D1 to D5 wait on him: no code for the finder itself before them.**
+> **APPROVED 2026-12-28 ~7:37 AM (his): D1 to D5, all as recommended.** Drafted 2026-12-27, evening (Opus); D6 was approved that afternoon (~4:15 PM, "asap") and done the same evening (§13.1). **Step 0 is done (§13.2); the list of cancers waits for his read.**
 > Written from the approved scope doc `phase-6.5-trial-finder.md`; its companion `phase-6.6-own-situation.md`; Phase 6 Part A's IMPLEMENTATION doc (§7, §8, §10, §14); Phase 5 Part B's (§8, §10, §11, §18);
 > `planning/03` §4, `planning/06`, `docs/DATA-LICENSES.md`; the code this builds on; and measurements made against ClinicalTrials.gov the same evening (§2).
 > Each step is marked `[done]` with its date when it lands. This doc may turn out wrong; it may not be silently wrong.
@@ -77,14 +77,14 @@ The splitter, the locks, the stories, their records and everything under `instru
 
 ### 5.1 The cancers (`demo/finder/cancers.json`)
 
-33 entries in five groups, named from NCI's list of childhood cancer treatment summaries (`cancer.gov/publications/pdq/information-summaries/pediatric-treatment`, read today). Each has the name shown, the words searched for, the phrases that name it, its group, and NCI's page.
+~~33~~ **34 entries** (*2026-12-28, §13.2*) in five groups, named from NCI's list of childhood cancer treatment summaries (`cancer.gov/publications/pdq/information-summaries/pediatric-treatment`, read today). Each has the name shown, the words searched for, the phrases that name it, its group, and NCI's page.
 
 | Group | Entries |
 |---|---|
 | Leukemia and other blood cancers | ALL; AML; chronic myeloid leukemia; juvenile myelomonocytic leukemia; myelodysplastic syndrome; Langerhans cell histiocytosis |
 | Lymphoma | Hodgkin; non-Hodgkin |
-| Brain and spinal cord tumors | medulloblastoma; glioma, including astrocytoma; DIPG and other diffuse midline gliomas; ependymoma; ATRT and other rhabdoid tumors; craniopharyngioma; germ cell tumors in the brain; choroid plexus tumors |
-| Bone and soft tissue | osteosarcoma; Ewing sarcoma; rhabdomyosarcoma; other soft tissue sarcomas; desmoid tumor; chordoma |
+| Brain and spinal cord tumors | medulloblastoma; *(added 2026-12-28)* pineoblastoma, ETMR and other embryonal brain tumors; glioma, including astrocytoma; DIPG and other diffuse midline gliomas; ependymoma; ATRT and other rhabdoid tumors; craniopharyngioma; germ cell tumors in the brain; choroid plexus tumors |
+| Bone and soft tissue | osteosarcoma; Ewing sarcoma; rhabdomyosarcoma; other soft tissue sarcomas, including GIST; desmoid tumor; chordoma |
 | Other solid tumors | neuroblastoma; retinoblastoma; Wilms and other kidney tumors; hepatoblastoma and other liver cancers; germ cell tumors outside the brain; thyroid; melanoma; adrenocortical; nasopharyngeal; pheochromocytoma and paraganglioma; pleuropulmonary blastoma |
 
 **"Something else, or not sure"** is always the last choice. It leads to the live search and NCI's phone line, and runs nothing. **Left out:** childhood forms of adult cancers NCI also lists (breast, colorectal, bladder and others). They go through that last choice.
@@ -92,6 +92,8 @@ The splitter, the locks, the stories, their records and everything under `instru
 ### 5.2 The rules, each the same for everyone
 
 1. **Named:** the title, official title, conditions or keywords hold one of the cancer's phrases. Both sides are lower-cased, and anything that isn't a letter or a digit becomes a space, so "B-ALL" and "B ALL" are the same. Whole words only. "Pediatric ALL" alone does not count as leukemia.
+   *Added 2026-12-28 (§13.2):* **a phrase with "non" just before it does not count,** so "non-Hodgkin lymphoma" does not name Hodgkin lymphoma. And a cancer may have **exact names,** which count only as a whole condition or keyword, in the trial's own capitals:
+   "ALL" does, "All" (the Amish registry's) and "Pediatric ALL" do not. Both hold in rule 2 as well, where they apply.
 2. **Wider group:** not named, and the same fields hold a wide phrase of the cancer's group ("solid tumor", "sarcoma", "brain tumor", "leukemia", "hematologic malignancy").
 3. **Age.** A parent gives whole years, so a child of 1 is anywhere from 1 to nearly 2. A trial is set aside only when **no** day of that year fits its limits. The trial's own ages are on every result.
 4. **A US site that is itself recruiting,** as in Phase 5. The state chooses only the grouping. Puerto Rico is on the list of places; today every trial with a site there also has one in a state.
@@ -239,7 +241,7 @@ likely to be misread go to him first: the count, the wider group, and "different
 5. **`pages.py`** runs over all of the pages. `axe-core` runs over all page forms and a seeded 40 of the trials, not 618, to keep CI near its 7 minutes; the whole set runs once at the close.
 6. **Weights:** a page 45 KB as now. **Scripts: 25 KB compressed in all, from 10**; Part A's doc allowed 40. **One preview image for all of the trial pages** (§2), so the rule that each page has its own is loosened for these and no others.
 7. `screens.mjs` gains the results and the three forms of a trial's page.
-8. **`make finder-live`** (network, not in CI): each of the 33 searches, live, with counts against the last run. For the close, and launch week.
+8. **`make finder-live`** (network, not in CI): each of the 34 searches, live, with counts against the last run. For the close, and launch week.
 
 **Left alone:** Phase 5's snapshot; its selection, sample and records too, but for D6.
 
@@ -250,9 +252,9 @@ He asked for Opus throughout while usage counts half, to 2027-01-03; after that,
 | Step | What | His part | About |
 |---|---|---|---|
 | **0a** `[done 12/27]` | **D6: the story trials put right** (§13.1), before anything else | typed yes a Batch; two commits | 12/27 |
-| 0 | On approval: the dated patches (§15); `cancers.json` | reads the list of cancers | 12/27-12/28 |
-| 1 | **The previews:** home, results, a trial's page, with the live search in them | picks; on his phone too | 12/28 |
-| 2 | The snapshot; the rules in Python and TypeScript, held equal; `make finder-live` | | 12/29 |
+| **0** `[done 12/28]` | On approval: the dated patches (§15); `cancers.json` (§13.2) | reads the list of cancers | 12/27-12/28 |
+| **1** `[done 12/28]` (§13.3) | **The previews:** home, results, a trial's page, with the live search in them | picks; on his phone too | 12/28 |
+| **2** `[done 12/28]` (§13.4) | The snapshot; the rules in Python and TypeScript, held equal; `make finder-live` | | 12/29 |
 | 3 | The pages of all 618, without plain words; the freshness check; notes | **commit, with 0 and 2** | 12/30 |
 | 4 | The runner and prompts; the first two requests; development; the lock; the rehearsal and its bar | typed yes a Batch; **commit, before the build** | 12/31-01/01 |
 | 5 | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
@@ -263,7 +265,7 @@ Steps 5 and 6 can run side by side. *The dates are a sketch.* Nothing is deploye
 
 ### 13.1 Step 0a: the corrected draw
 
-**As planned and built, 2026-12-27.** *Two new sentences wait for his approval; everything else is done.*
+**As planned and built, 2026-12-27.** *All of it is done; he approved the two new sentences at ~6:00 PM.*
 
 - **The rule `[done]`.** `hard_rules.condition_rule` reads the trial's title, conditions and keywords for the names in `demo/settings.toml`. Each field is read on its own, so two conditions never join into a name. Rules 1, 3 and 4, the seed and the snapshot are unchanged.
 - **The draw `[done]`.** *A small change from what he approved, and in its spirit:* **a trial of the first draw leaves only if it fails the corrected rule,** and the places left go to the next in the same draw order. A plain redraw would have cost Lily a good neuroblastoma trial for a study of a breathing disorder. The eight development trials are passed over, because the
@@ -283,17 +285,71 @@ Steps 5 and 6 can run side by side. *The dates are a sketch.* Nothing is deploye
 - **The reads `[done]`**, as in Phase 5 (Part B doc §11.1). Opus read all 191 and faulted 5. GPT-6.2 Sol read all 191, caught the 4 mistakes planted in what it was sent and 4 of Opus's 5, and showed that Opus had been too lenient on seven more: rules every child in a group must meet, told as "only one has to fit". Of the 43 cards still
   disputed, Gemini 4 Hydrogen upheld 8, and it was right on all 4 planted mistakes and both false objections mixed in. **20 of the 191 are withheld (5 labels, 15 explanations), 171 shown.** No person read them. $0.24 each; the files are in `evidence/phase-6.5/`.
 - **The commonest serious fault is the same as in Phase 5,** and it comes from the same place, the judgment's `option` flag. §9.2 already leaves that sentence out of the finder's prompt.
-- **What a family can now see:** 32 trials, 1,048 lines, 863 labels and 818 explanations (was 1,001, 836 and 804). Two sentences of the story pages are new and marked `draft`. `waiting.ts` lost two waits with their trials and gained one (NCT06892678, 14 days after chemo).
+- **What a family can now see:** 32 trials, 1,048 lines, 863 labels and 818 explanations (was 1,001, 836 and 804). Two sentences of the story pages are new, and approved. `waiting.ts` lost two waits with their trials and gained one (NCT06892678, 14 days after chemo).
 - **Line 6 closed again at $7.24:** $1.23 for all of this, of the $1.50. Project total $16.06.
 - **For the methods page:** that the first draw was wrong, how it was found, what left and what came in.
 
 **The fresh reader** (scope DoD 6) is a new Claude session with no history, given the built site and a made-up child, asked what the site is for and what it would do. Two of them, one as a parent on a phone. **A wrong answer is a fix, tested again by a new one.** His question of 12/27, *how would a parent know how to use this*, is the test.
 
+### 13.2 Step 0: the list of cancers
+
+**As built, 2026-12-28.** `demo/finder/cancers.json`, checked phrase by phrase against the 12/27 records, then each cancer's search run live once. $0. **The draft list had four faults, all fixed:**
+
+- **"Non-Hodgkin lymphoma" counted as naming Hodgkin lymphoma,** because the second name sits whole inside the first: 21 of the 53 trials the draft gave Hodgkin were not about it. The same with "non-rhabdomyosarcoma", once. Hence the "non" rule (§5.2).
+- **Four trials whose condition is the bare word "ALL" were missed.** Hence exact names. *Two of the four are still not returned by the search:* ClinicalTrials.gov reads "ALL" as an ordinary word.
+- **The words searched for were too narrow.** ClinicalTrials.gov's search for "non-Hodgkin lymphoma" left out 18 of the 82 trials that name one, most of them lymphoblastic lymphoma. Nine searches now ask for two to four names joined by OR. Across all 34, **five trials that name a cancer are still not returned
+  for it** (`finder-live` counts them, and the methods page says so).
+- **One cancer on NCI's list was missing:** pineoblastoma, ETMR and the other embryonal brain tumors. It is the 34th entry; 10 trials name one.
+
+**The counts now:** 492 trials name a cancer and 133 more name only a wider group, **625 in all** (§2 had 474, 144 and 618; §9.5's groups and the money are counted again at step 2). The largest search is 82 KB. These are replaced by the snapshot's own at step 2.
+All the NCI links were opened: each works, and each is a patient page. Choroid plexus tumors have none, so that entry has no link. CML, JMML and MDS share the AML page, which covers them.
+
+**Found on the way, and put right the same morning `[done]` (his, ~7:50 AM):** the story pages use the same matching, and have the "ALL" fault once. Nora's page says of NCT05476770 that it doesn't name her leukemia, and its conditions list "ALL". Two foreign trials there have the same wrong reason beside a right one ("Acute Lymphatic Leukemia", "Leukaemias").
+**Her eight trials did not change,** because that trial's place in the seeded draw is far down the order. 69 trials now pass for her (was 68) and 400 are set aside. The "non" fault touches none of the four stories, and the rule has it now all the same. `demo/settings.toml` has a new key, `exact`. $0.
+
+### 13.3 Step 1: the previews
+
+**Made 2026-12-28. HE PICKED C (~8:28 AM; seen on his phone ~8:35 AM, "looks okay").** Claude had recommended B; its menus were far too big on his computer. He likes the size of C's three, and "Or see an example first" for a reader who finds a search too much to start with. Three home pages and a trial's page in its three forms, in `scratch/previews/finder-2026-12-28/` (not in the repo), on a copy of the built site, with the real search and the real freshness check working in them. The wording is Claude's draft.
+
+| Version | What it is | Where the search is on a phone (390 x 844) | What it costs |
+|---|---|---|---|
+| A, the letterhead | The opening, the notice, then a search in three boxes. Every result is open on the page | starts at 926 px, a second screen | The most to read first |
+| B, the sentence | One line on what the site is, then "My child has ___ and is ___. We live in ___." The notice after it. Trials in other states are folded; after a search the four stories shrink to a row | starts at 474 px; the button is on the first screen | Speaks only to a parent; the choices look less like a form |
+| C, two ways in | The opening, then the search beside "Or see an example first" with Nora's horse. Trials in other states are folded | starts at 586 px; the button just past the first screen | The example falls below the search on a phone |
+
+**Seen in Chromium** at 360, 390, 820 and 1440 px, morning and night: no sideways scrolling, no small tap target, nothing from `axe-core`, no never word. A search sent the cancer's words and the filters and nothing else; no cookie, storage or address held a choice; the browser's Back brought the results back. A failed
+search, a search that returns nothing and the four freshness rows were each seen.
+
+**What making them found:**
+
+1. **Folding the other states matters.** ALL, age 4, Missouri, on a phone: 21,459 px of results with everything open, 4,338 px with the 68 trials in other states folded.
+2. **Ages 18 to 21 bring in the adult trials, which §2 did not count.** 1,893 trials name one of the 34 cancers and take someone of 18 to 21; **1,422 of them take no one under 18 and have no page in the 625.** D3 said every trial the finder lists has a page. **DECIDED (his, ~8:35 AM): they are listed, with a short explanation that this site only covers trials that take people under 18 for now, and each leads to ClinicalTrials.gov.** As built in the preview: a closed list of their own, "Trials only for people 18 and older", with the explanation at its head and each trial linked straight to its record; the count above the results says they are there. The wider list has the same.
+3. **The wider list is far longer at those ages:** 561 trials for ALL at 19, against 58 to 211 at the ages §16 tried (1 to 15).
+4. **A trial's page is still long on a phone,** as §7 said: 26,000 px for a trial of 35 lines, with every rule and question shown. **He looked at one on his phone (~8:35 AM): it looks long, and that can't or shouldn't be helped, because it is long.** Settled; the fresh readers are still asked.
+5. **Nothing said what a family outside the United States should do (his).** The search now says that this site covers trials with a place in the United States and links to ClinicalTrials.gov's search of every country; the last choice under State is "I live in another country", which puts that link, for the cancer chosen, above the list.
+6. **On a phone C's example fell below the search,** so a link to it now stands right under the opening.
+7. **The results looked too much like the page they appeared on (his, ~8:51 AM):** they slid in so smoothly that he "couldn't hardly realize the search was successful". **They now take the page over:** the search, the example and the stories are put away, the picture shrinks to a strip, and a colored bar names what was searched for, with "Change the search". The browser's Back goes
+   from a trial to the same place in the list, and from the list to the search, with the choices still made. The address never changes, so nothing chosen is in it. He had floated a page of their own, a modal or a change of color; a modal was not built, because a long list scrolls badly inside one on a phone. *This replaces §4's "the results appear there, under it".*
+8. The records can give an age in odd units ("365 days to 30"). The page writes a whole number of years when it is one.
+
+### 13.4 Step 2: the snapshot, and the rules in two languages
+
+**As built, 2026-12-28,** in `src/nightingale_coxcomb/finder/` (standard library only) and `web/src/site/finder/rules.ts`. $0. Nothing on the site uses it yet.
+
+- **The snapshot,** `demo/finder/snapshot/2026-12-28/`: 39 searches (34 cancers, 5 wider groups), 715 trials, 5.5 MB, on data processed that morning. *Differs from Phase 5's way:* the searches ask only for the trials' numbers, and each trial is then asked for once, because many come back in several searches. No contact detail is asked for. A search with no trials stops the fetch (§3 item 4),
+  and so does a refresh of the registry's data midway.
+- **622 trials will have a page:** 489 name a cancer, 133 only a wider group. The locked splitter can place 568 of them, 15,379 lines. **§9.5's order, counted again:** treatment trials up to 30, 170 trials and 6,299 lines; other studies up to 30, 52 and 596; treatment trials up to 40, 32 and 1,402. So the first 222 are 6,895 lines, about what the estimate in §9.4 was made on (6,924).
+- **`expected.json`** holds what every rule says of all the studies in both snapshots, 293 KB, one line a study. The TypeScript rules gave the same answer for every one. On the four stories' studies the finder's age, name and place rules say exactly what Phase 5's say.
+- **The tests were tried by breaking the rules on purpose,** seven ways, five of them in the browser's copy: each was caught.
+- **`make finder-live`** runs every search now and compares it with the snapshot, in under a minute. *Differs from §12 item 8 and §17:* it does not consult the index, but lists each trial that a search returned and that names nothing on our list. There were 52 on the first run; read by Claude, none is one of the 34 cancers under another name (neurofibromatosis, Niemann-Pick disease,
+  "Pediatric ALL" meaning all children, and the like).
+- **`finder check` runs inside `make demo-check`,** so CI rebuilds `expected.json` each time.
+
 ## 14. Definition of done
 
 The scope doc's seven, made exact:
 
-1. For all 33 cancers the live search returns trials, and the two languages agree on every study in both snapshots.
+1. For all 34 cancers the live search returns trials, and the two languages agree on every study in both snapshots.
 2. Every line of every trial page is there once; every line with plain words passed the code and the reader; counts of written, failed, withheld and shown are in `demo/finder/figures.json`, rebuilt by `demo-check`.
 3. The four freshness rows are tested, and each was seen once in a real browser.
 4. Every failure of §12 item 3 was seen, not only tested.
@@ -309,6 +365,8 @@ Dated patches: the scope doc (D1 to D5, the counts, §8's change); `planning/02`
 trials, not the 55); Phase 7's (launch week: `make finder-live`, the re-read, the refresh); `docs/DATA-LICENSES.md` (what the browser asks for, and that a site showing live data meets the "current" condition better than a copy); `KNOWN-GAPS` and `ROADMAP`.
 
 ## 16. Decisions for him
+
+**D1 to D5: DECIDED 2026-12-28 ~7:37 AM (his): (a) in all five, as recommended.** D6 was decided the day before.
 
 1. **D1. How a trial is found to be about a cancer.**
    (a) **My recommendation: by its own title, conditions and keywords** (§5.2). It finds the leukemia and glioma trials the index loses, and drops those that don't belong. *What it costs:* the finder's rule is no longer the one on the story pages, and the phrase lists are ours to keep right.

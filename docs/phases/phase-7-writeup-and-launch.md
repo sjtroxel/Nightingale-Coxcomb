@@ -161,7 +161,7 @@ In order (decision 2).
      notice present;
    - the outside review's findings all resolved;
    - *added 2026-12-27, for Phases 6.5 and 6.6:* Anthropic's Usage Policy and retention page read again that day; the live workspace's monthly maximum and every limit seen to hold; the off switch tried; the finder
-     tried for every cancer on its list.
+     tried for every cancer on its list. *Patched 2026-12-28:* that is `make finder-live`, its counts set against the last run. Every finder trial is also re-read that week, the ones whose rules changed are counted and published, and line 8's $0.50 held for it refreshes what it can.
 
    Then one deploy removes `noindex` by his command, and the live response is checked.
 10. **The v1.0 tag and a GitHub release,** created by him (Claude never runs `git tag`). If arm 5 was cut, the release

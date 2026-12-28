@@ -131,6 +131,10 @@ def age_rule(study: dict[str, Any], story: Story, settings: Settings) -> str | N
 # doc D2). Measured on the live data, it hid trials that name the cancer ("B-cell ALL" is filed under Burkitt
 # lymphoma) and passed trials that do not (Ewing sarcoma sits under osteosarcoma, and "Pediatric ALL", meaning
 # all children, is filed as leukemia). The old rule is in git at ``b5c71c8``.
+#
+# *Corrected 2026-12-28 (its §13.2):* a name right after "non" does not count ("non-Hodgkin lymphoma" does
+# not name Hodgkin lymphoma), and an exact name counts only as a whole condition or keyword, in the trial's
+# own capitals: "ALL" is the leukemia; "All" and "Pediatric ALL" are not.
 
 
 def plain(text: str) -> str:
@@ -138,8 +142,13 @@ def plain(text: str) -> str:
     return f" {re.sub(r'[^a-z0-9]+', ' ', text.lower()).strip()} "
 
 
-def own_words(study: dict[str, Any]) -> list[str]:
-    """What the trial calls itself and what it studies: its titles, conditions and keywords."""
+def says(text: str, name: str) -> bool:
+    """A text ``plain`` wrote holds the name as whole words, somewhere other than right after "non"."""
+    return re.search(rf"(?<! non) {re.escape(name)} ", text) is not None
+
+
+def own_titles(study: dict[str, Any]) -> list[str]:
+    """What the trial calls itself."""
     nct_id = nct_id_of(study, "own words")
     protocol = _protocol(study, nct_id)
     identification = _table(protocol, "identificationModule", nct_id, "identificationModule")
@@ -147,19 +156,29 @@ def own_words(study: dict[str, Any]) -> list[str]:
         _text(identification, key, nct_id, f"identificationModule.{key}")
         for key in ("briefTitle", "officialTitle")
     ]
-    module = _table(protocol, "conditionsModule", nct_id, "conditionsModule")
+    return [text for text in found if text is not None]
+
+
+def own_conditions(study: dict[str, Any]) -> list[str]:
+    """What the trial says it studies: its conditions and keywords."""
+    nct_id = nct_id_of(study, "own words")
+    module = _table(_protocol(study, nct_id), "conditionsModule", nct_id, "conditionsModule")
+    found: list[str] = []
     for key in ("conditions", "keywords"):
         value = module.get(key, [])
         if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
             raise _malformed(nct_id, f"conditionsModule.{key}", "a list of strings")
         found += value
-    return [text for text in found if text is not None]
+    return found
 
 
 def condition_rule(study: dict[str, Any], story: Story, settings: Settings) -> str | None:
     """The trial's own title, conditions or keywords name the story's cancer, as whole words."""
-    texts = [plain(text) for text in own_words(study)]
-    if any(f" {name} " in text for name in story.names for text in texts):
+    conditions = own_conditions(study)
+    texts = [plain(text) for text in (*own_titles(study), *conditions)]
+    if any(says(text, name) for name in story.names for text in texts):
+        return None
+    if any(text.strip() in story.exact for text in conditions):
         return None
     return f"it doesn't name {story.display_name} in its title, conditions or keywords"
 

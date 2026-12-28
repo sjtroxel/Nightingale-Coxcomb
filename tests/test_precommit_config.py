@@ -22,6 +22,7 @@ FIXERS = ("end-of-file-fixer", "trailing-whitespace")
 RECORDS = (
     "benchmark/runs/dev/skeleton/trec-20211__NCT01234567__inc.reply.json",
     "demo/snapshots/NCT01234567.json",
+    "demo/finder/snapshot/2026-12-28/studies-1.json",  # the trial finder's copy (Phase 6.5 step 2)
     "docs/planning/08b-REVIEW-RAW-gemini-4-carbon.md",
     "docs/phases/evidence/phase-1/models-check.json",  # written read-only by `models-check` (2026-12-07)
     "benchmark/testset/trials-from-trial-info-v1.json",  # write-once and hashed (Phase 2, 2026-12-09)
@@ -99,9 +100,9 @@ def test_both_fixers_exclude_every_write_once_record() -> None:
 
 
 def test_only_the_demos_snapshot_and_runs_are_exempt_from_the_size_limit() -> None:
-    """The snapshot (Part A step 4a) and the runs (Part B step 2) are committed raw; nothing else is."""
+    """The two snapshots (Phase 5, Phase 6.5) and the runs are committed raw; nothing else is."""
     pattern = hook_excludes(CONFIG.read_text(encoding="utf-8"))["check-added-large-files"]
-    assert pattern == "^demo/(snapshot|runs)/"
+    assert pattern == "^demo/(snapshot|runs|finder/snapshot)/"
     assert re.search(pattern, "demo/snapshot/2026-12-22/all-1.json")
     assert re.search(pattern, "demo/runs/build-1/judgment-1.requests.json")
     for path in ("demo/selection/all.json", "demo/split/NCT01234567.json", "benchmark/demo/x.json"):
