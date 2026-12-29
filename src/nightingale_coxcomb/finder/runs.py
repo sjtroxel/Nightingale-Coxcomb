@@ -5,9 +5,9 @@ writer was asked); ``read.json`` (how the reader was, pinned at its first send);
 ``demo/batchfiles.py`` reads. This module only reads. ``run.py`` writes and spends.
 
 **What a run may name.** A development run takes Phase 5's eight development trials and no others, and no flag
-changes that: the 32 trials beside the stories are kept unseen for the rehearsal (§9.4). Which trials those
-are, and what kind of line each of theirs is, comes from ``demo/roles.json``, the one file read outside
-``demo/finder/``.
+changes that: the 32 trials beside the stories are kept unseen for the rehearsal (§9.4). The build takes the
+trials that ``build.py`` names. Which trials are Phase 5's, and what kind of line each of theirs is, comes
+from ``demo/roles.json``, the one file read outside ``demo/finder/``.
 """
 
 from __future__ import annotations
@@ -25,15 +25,16 @@ from nightingale_coxcomb.demo.batchfiles import RunError, exactly, load
 from nightingale_coxcomb.demo.requests import Call, Prompt
 from nightingale_coxcomb.finder import lock, plain, rehearsal, snapshot
 from nightingale_coxcomb.finder.plain import GAPS, READ, WRITE, Setting, Trial
+from nightingale_coxcomb.instrument.request_body import body_sha256
 
 SCHEMA_VERSION = 1
 LEDGER_LINE = "8"  # planning/03 §4
 DEVELOPMENT = "development"
 REHEARSAL = "rehearsal"  # the 32 trials beside the stories, once, under the lock (§9.4)
-# The build is added once the rehearsal has met its bar.
+BUILD = "build"  # what the pages show: the trials of ``build.py``, under a lock whose rehearsal met the bar
 # A spent rehearsal's words, read again with other prompts. It is practice and can meet no bar.
 PRACTICE = "practice"
-RUN_KINDS = (DEVELOPMENT, REHEARSAL, PRACTICE)
+RUN_KINDS = (DEVELOPMENT, REHEARSAL, PRACTICE, BUILD)
 MODELS: Mapping[str, str] = {
     WRITE: "claude-haiku-5-5",
     GAPS: "claude-haiku-5-5",
@@ -57,7 +58,9 @@ SETTING_KEYS = ("model", "effort", "max_tokens", "prompt")
 # The later rehearsals' trials, and what kind each of their lines is. The last one's are still to be tried.
 KINDS = ("kinds-2.json", "kinds-3.json", "kinds-4.json", "kinds-5.json")
 WORDS_FROM = "words-from.json"  # the run whose written words this one reads again
-EXTRA_FILES = ("run.json", *PIN_FILES.values(), WORDS_FROM, lock.NAME, rehearsal.PLANTED)
+TAKEN = "taken.json"  # a build's: the rehearsal that passed, and the runs whose work is not paid for again
+TAKEN_KEYS = ("schema_version", "passed", "read_in", "written_in")
+EXTRA_FILES = ("run.json", *PIN_FILES.values(), WORDS_FROM, TAKEN, lock.NAME, rehearsal.PLANTED)
 MAY_DIFFER = ("package_version", "git_commit", "git_clean", "date")
 
 # Phase 5's roles, as the kinds of ``plain.py``.
@@ -238,6 +241,8 @@ def check_folder(folder: Path) -> None:
         load_reader(folder, stage)
     for stage in plain.STAGES:
         batchfiles.read_stage(folder, stage)
+    if (load_run(folder)["kind"] == BUILD) != (load_taken(folder) is not None):
+        raise RunError(f"{folder}: a build has a {TAKEN}, and no other run does")
     if (source := words_from(folder)) is not None:
         for name, body in written_files(folder.parent / source).items():
             if not (folder / name).is_file() or (folder / name).read_bytes() != body:
@@ -249,6 +254,47 @@ def words_from(folder: Path) -> str | None:
     if not path.exists():
         return None
     return str(exactly(load(path), ("schema_version", "run"), str(path))["run"])
+
+
+def load_taken(folder: Path) -> dict[str, Any] | None:
+    path = folder / TAKEN
+    return exactly(load(path), TAKEN_KEYS, str(path)) if path.exists() else None
+
+
+def taken_record(finder_dir: Path, passed: str, calls: Sequence[Call]) -> dict[str, Any]:
+    """What a build takes from earlier runs, pinned at its first send."""
+    holding = [
+        path.parent.name
+        for path in sorted((finder_dir / "runs").glob("*/run.json"))
+        if answers(finder_dir, [path.parent.name], calls)
+    ]
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "passed": passed,
+        "read_in": same_runs(finder_dir, passed),
+        "written_in": holding,
+    }
+
+
+def answers(
+    finder_dir: Path, names: Sequence[str], calls: Sequence[Call]
+) -> dict[str, Mapping[str, Any]]:
+    """The writer's saved replies in these runs to the very requests these calls are, byte for byte.
+
+    The first run named wins. What the reply says plays no part, so a poor one is not quietly asked again."""
+    wanted = {call.request_id: body_sha256(call.body) for call in calls}
+    found: dict[str, Mapping[str, Any]] = {}
+    for name in names:
+        state = stage_of(finder_dir / "runs" / name, WRITE)
+        for batch in state.batches:
+            for request_id, entry in batch.requests.items():
+                if wanted.get(request_id) == entry["sha256"] and request_id in state.replies:
+                    found.setdefault(request_id, state.replies[request_id])
+    return found
+
+
+def stage_of(folder: Path, stage: str) -> batchfiles.Stage:
+    return batchfiles.stage_state(folder, stage)
 
 
 def written_files(folder: Path) -> dict[str, bytes]:
@@ -281,22 +327,30 @@ def generation_of(folder: Path, writer: Prompt) -> int:
     return int(writer.version.rpartition("-v")[2]) if named is None else int(named)
 
 
-def same_words(finder_dir: Path, run_id: str) -> frozenset[str]:
-    """The trials whose words were written and read exactly as this rehearsal's were: its own, and those of
-    any other whose lock names the same prompts, models and settings. Only checks in code may differ, and
-    those are run again over the saved words. A run that was written and never read does not count."""
+def same_runs(finder_dir: Path, run_id: str) -> list[str]:
+    """This rehearsal, and any other whose lock names the same prompts, models and settings. Only checks in
+    code may differ, and those are run again over the saved words. One that was never read does not count."""
 
     def stages(folder: Path) -> dict[str, Any]:
         named = tomllib.loads((folder / lock.NAME).read_text(encoding="utf-8"))
         return {stage: named.get(stage) for stage in plain.STAGES}
 
     own = stages(finder_dir / "runs" / run_id)
+    return [
+        path.parent.name
+        for path in sorted((finder_dir / "runs").glob(f"*/{lock.NAME}"))
+        if load_run(path.parent)["kind"] == REHEARSAL
+        and stages(path.parent) == own
+        and all((path.parent / name).is_file() for name in PIN_FILES.values())
+    ]
+
+
+def same_words(finder_dir: Path, run_id: str) -> frozenset[str]:
+    """The trials whose words were written and read exactly as this rehearsal's were (``same_runs``)."""
     return frozenset(
         nct_id
-        for path in (finder_dir / "runs").glob(f"*/{lock.NAME}")
-        if stages(path.parent) == own
-        and all((path.parent / name).is_file() for name in PIN_FILES.values())
-        for nct_id in load_run(path.parent)["trials"]
+        for name in same_runs(finder_dir, run_id)
+        for nct_id in load_run(finder_dir / "runs" / name)["trials"]
     )
 
 
@@ -319,6 +373,9 @@ class Evaluation:
     read_stage: batchfiles.Stage = field(default_factory=lambda: batchfiles.Stage([]))
     read: dict[str, plain.ReadResult] = field(default_factory=dict)
     plants: list[rehearsal.Plant] = field(default_factory=list)
+
+    def stage(self, name: str) -> batchfiles.Stage:
+        return {WRITE: self.write_stage, GAPS: self.gaps_stage, READ: self.read_stage}[name]
 
     def shown(self, nct_id: str, position: int) -> bool:
         """Its words passed the code, the trial was read, and no reader found anything serious.
@@ -403,6 +460,12 @@ def evaluate(finder_dir: Path, folder: Path, inputs: Inputs) -> Evaluation:
     calls = write_calls(inputs, prompt, setting)
     state = batchfiles.stage_state(folder, WRITE)
     batchfiles.verify_sent(state, calls)
+    if run["kind"] == BUILD:
+        taken = load_taken(folder)
+        if taken is None:
+            raise RunError(f"{folder}: a build with no {TAKEN}")
+        for request_id, reply in answers(finder_dir, taken["written_in"], calls).items():
+            state.replies.setdefault(request_id, reply)
     found = Evaluation(run, inputs, calls, state)
     generation = generation_of(folder, prompt)
     for nct_id, trial in inputs.trials.items():

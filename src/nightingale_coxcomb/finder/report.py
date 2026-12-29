@@ -42,6 +42,8 @@ def _kinds(found: runs.Evaluation) -> list[str]:
     """Each line the writer and Phase 5 call by different names. Phase 5 kept exceptions as notes."""
     rows = []
     for nct_id, lines in found.written.items():
+        if nct_id not in found.inputs.known.listed:
+            continue  # nobody has read a trial of the build line by line
         trial = found.inputs.trials[nct_id]
         for line in trial.asked():
             said, known = lines[line.position].kind, found.inputs.known.kind(nct_id, line)

@@ -12,6 +12,7 @@
 | ``read`` | Send the trials that are written to the reader. **Paid, after his typed yes** |
 | ``round`` | ``write``, wait, ``read``, wait: one key, and a typed yes before each. **Paid** |
 | ``rehearse`` | A whole rehearsal: one key, a typed yes before each of three Batches. **Paid** |
+| ``build`` | Write and read the trials of ``build.py``: one key, a typed yes a stage. **Paid** |
 | ``readers`` | A rehearsal's ``gaps`` and then ``read``: one key, and a typed yes before each. **Paid** |
 | ``collect`` | Save an ended Batch's replies and charge them to the ledger |
 | ``report`` | What a run's replies came to: ``demo/finder/reports/<run>.md`` |
@@ -172,6 +173,9 @@ def _parser() -> argparse.ArgumentParser:
     both.add_argument("--effort", choices=plain.EFFORTS, help="the writer's")
     for name in ("rehearse", "readers", "collect"):
         commands.add_parser(name).add_argument("--run", required=True)
+    building = commands.add_parser("build")
+    building.add_argument("--run", required=True)
+    building.add_argument("--dry-run", action="store_true", help="what is next; no key, no send")
     planting = commands.add_parser("planting")
     planting.add_argument("--run", required=True)
     planting.add_argument("--first", type=int, default=60)
@@ -226,6 +230,8 @@ def _plain_words(asked: argparse.Namespace, runner: Runner) -> int:
         runner.collect(asked.run)
     elif asked.command == "rehearse":
         runner.rehearse(asked.run)
+    elif asked.command == "build":
+        runner.build(asked.run, asked.dry_run)
     elif asked.command == "readers":
         runner.readers(asked.run)
     elif asked.command == "report":

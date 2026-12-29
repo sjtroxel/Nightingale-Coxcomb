@@ -225,7 +225,9 @@ def test_a_trial_beside_a_story_is_refused_and_no_flag_lets_it_in(rig: Rig) -> N
     with pytest.raises(RunError, match=f"development trials only; {SHOWN}"):
         rig.write(trials=[ONE, SHOWN])
     with pytest.raises(RunError, match="needs --kind"):
-        rig.write(kind="build")
+        rig.write(kind="practice")
+    with pytest.raises(plain.PlainError, match=r"lock\.toml"):
+        rig.write(kind="build", prompt=None)
     with pytest.raises(plain.PlainError, match=r"lock\.toml"):
         rig.write(kind="rehearsal", prompt=None)  # nothing is locked here
     assert rig.keys == 0

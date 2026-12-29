@@ -1,6 +1,6 @@
 # Phase 6.5 — The Trial Finder: IMPLEMENTATION
 
-> **APPROVED 2026-12-28 ~7:37 AM (his): D1 to D5, all as recommended.** Drafted 2026-12-27, evening (Opus); D6 was approved that afternoon (~4:15 PM, "asap") and done the same evening (§13.1). **Step 0 is done (§13.2); the list of cancers waits for his read.**
+> **APPROVED 2026-12-28 ~7:37 AM (his): D1 to D5, all as recommended.** Drafted 2026-12-27, evening (Opus); D6 was approved that afternoon (~4:15 PM, "asap") and done the same evening (§13.1). **Steps 0 to 4 are done (§13.2 to §13.6); he read the list of cancers on 2026-12-28.** Step 5, the build, began 2026-12-29.
 > Written from the approved scope doc `phase-6.5-trial-finder.md`; its companion `phase-6.6-own-situation.md`; Phase 6 Part A's IMPLEMENTATION doc (§7, §8, §10, §14); Phase 5 Part B's (§8, §10, §11, §18);
 > `planning/03` §4, `planning/06`, `docs/DATA-LICENSES.md`; the code this builds on; and measurements made against ClinicalTrials.gov the same evening (§2).
 > Each step is marked `[done]` with its date when it lands. This doc may turn out wrong; it may not be silently wrong.
@@ -213,7 +213,7 @@ reader is cheap.* (*2026-12-28, after the rehearsals: 1 and 2 fit in line 8; 3 d
 
 ### 9.6 The runner and the money
 
-- **Its own small runner,** `finder/run.py`, on `run/backends.py` and `run/spend.py`: requests saved before they are sent, replies saved before they are read, write-once, provenance beside them, his typed yes for each Batch. The rehearsal is checked by its true worst case and the build by 1.5 times its measured cost, so it goes in several Batches.
+- **Its own small runner,** `finder/run.py`, on `run/backends.py` and `run/spend.py`: requests saved before they are sent, replies saved before they are read, write-once, provenance beside them, his typed yes for each Batch. The rehearsal is checked by its true worst case and the build by 1.5 times its measured cost, so it goes in several Batches. *Patched 2026-12-29 (his, ~8:17 AM), for the build only:* one typed yes covers a stage of it, not one Batch (§13.7).
 - **`spend.py` learns line 8.** `prices.toml` gains Sonnet 5.6, and the date of the reading becomes today's; many tests read that file at an older fixed date, so they get a copy of their own first (Phase 5 Part B §18a left this).
 - **It can open nothing outside `demo/finder/`,** the splitter and Phase 5's list of kinds. A test fails if it reaches a test patient, a story or `scratch/`.
 - **`make demo-check` rebuilds every trial's record** from the snapshot and the saved replies, and fails on any difference.
@@ -257,7 +257,7 @@ He asked for Opus throughout while usage counts half, to 2027-01-03; after that,
 | **2** `[done 12/28]` (§13.4) | The snapshot; the rules in Python and TypeScript, held equal; `make finder-live` | | 12/29 |
 | **3** `[done 12/28]` (§13.5) | The pages of all ~~618~~ 622, without plain words; the freshness check; notes | **commit** | 12/30 |
 | **4** `[done 12/28]` (§13.6; the bar met on the fifth try) | The runner and prompts; the first two requests; development; the lock; the rehearsal and its bar | typed yes a Batch; **commit, before the build** | 12/31-01/01 |
-| 5 | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
+| 5 (§13.7; its free part `[done 12/29]`) | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
 | 6 | The home page and results, for good; the words | approves the words; **commit, with 5** | 01/01-01/02 |
 | 7 | Every screen in three engines; the failure and privacy tests; a fresh reader told nothing; `docs/finder-explained.md`; the close | his phone; **commit** | 01/03 |
 
@@ -653,6 +653,22 @@ What is there and wrong stands out beside the rule; what is missing has to be lo
 The prompts, models and settings that passed here are those of the second try, which met eight of the nine rows on other trials.
 
 **The build (step 5) may start:** §9.5's order, under `lock.toml` as it stands. The words of `rehearsal-2` and `rehearsal-5` (64 trials, 1,767 lines) are used and not paid for again. *Measured the same evening:* 5,092 lines of the first two groups are left, about $3.52, against $4.28 on line 8 with $0.50 held back. The third group, 1,402 lines and about $0.97, does not fit.
+
+### 13.7 Step 5: the build
+
+**Its free part, as built 2026-12-29 (morning). $0; nothing was sent.** `finder/build.py` decides and measures, `finder build --run build-1` does all of it: every list written, then every trial sent to both readers. One key, and stopped anywhere it goes on where it was.
+
+- **It starts only from a lock whose rehearsal met the bar:** the very bytes of `lock.toml` in a rehearsal's folder, and `met` in its `result.json`. `finder/plain.py`, the prompts and `lock.toml` are untouched.
+- **Its trials** are the first two groups in the published order, less the 64 of `rehearsal-2` and `rehearsal-5`: 157 trials, 5,092 lines.
+- **Nothing is paid for twice.** A reply saved by any earlier run is used if its request is, byte for byte, the one the build would send; what the reply says plays no part. `rehearsal-3`, `rehearsal-4` and `dev-5` answered 169 of the build's 395 writing requests that way, 2,179 lines. Under the locked checks code loses 31 of those lines (1.4 in 100). They go to both readers like the rest.
+  *Those two rehearsals count as misses because of the checks in code, which the fifth lock put right; their writer is the one that passed.* `taken.json` in the build's folder names what was taken.
+- **How `rehearsal-2`'s words are taken in,** made under the fourth lock's checks: its folder stays as it is and rebuilds under its own. A line will be shown only if it passed then, was read, and passes today's checks too. The 40 lines that carried a planted mistake in the two rehearsals were never read in their own words, so they show none.
+- **It stops by itself** if code loses more than 3 lines in 100 of what was written, before a reader is paid (the saved rehearsals: 1.6 to 2.8), or if more than 25 in 100 of the lines read are held back (they had 14 and 16).
+- **The size of a Batch** (§9.6): 1.5 times its measured cost fits line 8, and the $0.50 stays. **What really limits it is the Anthropic balance, $4.55:** the worst case prices each of Sonnet's replies at its full length, about 9 cents where 1.5 is usual, and a Batch whose worst case passes half of the balance asks for a new reading of the Console.
+- **The whole build was played through with a made-up API** on a copy of the ledger and the real trials: $3.22 as measured, 17 Batches (1 to write, 2 for the second reader, 14 for Sonnet), about $1.07 left on line 8 with the $0.50 in it. At 1.4 times the cost it stops by itself with 105 of the 157 read, and keeps the $0.50.
+- **HIS DECISION (~8:17 AM): one typed yes a stage, so three, not 17** ("17 is too much.. brutal"). It holds for the build only. Every check of `spend.authorize` still runs before every Batch. The yes has a ceiling, 1.5 times the stage's measured cost and never the $0.50. He is asked again before a stage would pass it, for a send that failed partway,
+  for a reading of the Console, and when the command is started anew.
+- **Group 3** would then lack about $0.40, not the $0.75 written on 12/28.
 
 ## 14. Definition of done
 

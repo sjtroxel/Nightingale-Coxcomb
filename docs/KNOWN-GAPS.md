@@ -2,13 +2,26 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-28, ~6:50 PM (PHASE 6.5: STEP 4 DONE, THE PLAIN WORDS PASSED THEIR REHEARSAL; STEP 5, THE BUILD, IS NEXT)
+## START HERE — where things stand, 2026-12-29, morning (PHASE 6.5, STEP 5: THE BUILD'S FREE PART IS DONE; THE PAID PART WAITS FOR HIM)
+
+> **`finder build --run build-1` writes and reads the 157 trials that are left of the first two groups** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.7). Nothing has been sent. It runs `demo/finder/lock.toml` as it stands, and refuses to start from files that are not committed.
+> **About $3.22, not $3.52:** `rehearsal-3`, `rehearsal-4` and `dev-5` had already answered 169 of its 395 writing requests, byte for byte the same. Line 8 has $4.28 and should end near $1.07, with the $0.50 for changed trials in it.
+> **The balance, $4.55, sets the size of a Batch,** so there are about 17 of them, most of them small. **His yes covers a stage, so he types three** (his, 12/29, for this build only).
+> It rides in "phase 6.5: the build command, dry run and tests": read its CI first.
+>
+> **Next, his:** the commit; then the paid run. **Next, Claude's, free, while it runs or after:** the records the pages read (which lines show plain words, rebuilt by `demo-check`), `demo/finder/figures.json`, then Opus's sweep of each kind of fault over all trials.
+>
+> **DON'T FORGET, his words, before Phase 6.5 closes: the README's status paragraph.** It is dated 12/22 and says the pages "are not built yet". They are: four stories with 32 trials, and 622 trial pages for the finder. He asked on 12/29 to be reminded. *Best written once step 6 is done, so that he writes it once.*
+>
+> **Open, his:** whether group 3 (trials of a treatment that take people up to 40) gets plain words. After this build it would lack about $0.40 on line 8.
+
+### 2026-12-28, ~6:50 PM (STEP 4 DONE, THE PLAIN WORDS PASSED THEIR REHEARSAL)
 
 > **The fifth rehearsal met the bar, all nine rows** (`demo/finder/rehearsals/rehearsal-5/result.json`): 20 of 20 planted mistakes caught, 15 of 15 odd lines kept back, 1 serious fault past the readers (2 allowed). **Tries 1 to 4 are recorded as misses.** The bar's figures never moved. The whole account, and how to read a pass on the fifth try, is in `docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.6.
 > **What a family will see:** in that rehearsal 567 of 765 lines would show plain words. Of the lines that reached the readers, 14% were held back. Every other line is shown in the trial's own words only.
 > It rides in "phase 6.5: fifth rehearsal meets the bar, all nine rows": read its CI first.
 >
-> **Next: step 5, the build. Its first part is free and Claude's:** a run kind for the build in `finder/runs.py` and `finder/run.py`; the published order (`finder/order.py`, §9.5); the words of `rehearsal-2` and `rehearsal-5` taken in and not paid for again; the check of §9.6 (1.5 times the measured cost, so it goes in several Batches). Then stop for his yes.
+> *Done 12/29, above:* **step 5's first part, free and Claude's:** a run kind for the build in `finder/runs.py` and `finder/run.py`; the published order (`finder/order.py`, §9.5); the words of `rehearsal-2` and `rehearsal-5` taken in and not paid for again; the check of §9.6 (1.5 times the measured cost, so it goes in several Batches). Then stop for his yes.
 > **It must run exactly `demo/finder/lock.toml`.** Any change to a prompt, a setting or `finder/plain.py` is a new lock and a new rehearsal, and only 10 trials of the first two groups are left that no set has used.
 > **The money, measured at $0.000691 a line:** what is left of the first two groups is 5,092 lines, about $3.52. Line 8 has $4.28 (spent $2.87 of $7.15), and $0.50 of it is held back for trials that change. **Group 3 (about $0.97) does not fit.** The project is at $18.93 of $30; the caps total $29.65.
 > *Not used yet:* `rehearsal-3` and `rehearsal-4` hold words for 2,054 of those lines, written and paid for but never read, and written before the fifth lock's checks. Reading them without writing them again would save about $0.30.
