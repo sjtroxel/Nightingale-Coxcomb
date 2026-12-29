@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "nct_id": "NCT04195347",
+  "trial_sha256": "6ac4235f817125abb822407a90429444a57bc93fa8d63ea544e29fdc974d2c4b",
+  "run": "build-1",
+  "lines": [
+    {"position": 2, "kind": "rule", "means": "The child must have acute pancreatitis. Amylase or lipase must be at least 3 times the upper limit of normal. The child must also have belly pain or imaging findings typical of acute pancreatitis.", "ask": "What were your child's amylase and lipase results?", "not_shown_because": null},
+    {"position": 3, "kind": "rule", "means": "The child must have had any form of asparaginase within the 49 days before. The full rule lists more.", "ask": "On what date did your child last receive asparaginase?", "not_shown_because": null},
+    {"position": 4, "kind": "rule", "means": "The child must have acute lymphoblastic leukemia or lymphoma. The child must be under 22 years old. The child must be getting treatment meant to get rid of the cancer.", "ask": "On what day does the trial count your child's age?", "not_shown_because": null},
+    {"position": 6, "kind": "rule", "means": "The trial can't include children who have had pancreatitis before.", "ask": "Has your child ever had pancreatitis before?", "not_shown_because": null},
+    {"position": 7, "kind": "rule", "means": "The trial can't include children whose QTc (a heart rhythm measure on an ECG) at the start is more than 450 msec.", "ask": "What was your child's QTc on the heart tracing (ECG) before treatment?", "not_shown_because": null},
+    {"position": 8, "kind": "rule", "means": "Kidney test (creatinine) above 3 times the normal upper limit for age: the trial can't include the child. Liver test (total bilirubin) above 3 times that limit: also not, unless leukemic infiltrate or hemolysis (red cell breakdown) is the reason.", "ask": "What were your child's creatinine and bilirubin results?", "not_shown_because": null},
+    {"position": 9, "kind": "rule", "means": "The trial can't include children who got another investigational treatment (one still being tested) in the 7 days before.", "ask": "Did your child get any still-being-tested treatment in the 7 days before?", "not_shown_because": null},
+    {"position": 10, "kind": "rule", "means": "There are two ways to meet this rule. The trial can't include children with a history of egg allergy. The trial also can't include children known to react to any part of CM4620 (hypersensitivity).", "ask": "Has your child ever had an allergy to eggs or to CM4620?", "not_shown_because": null},
+    {"position": 11, "kind": "rule", "means": null, "ask": null, "not_shown_because": "a reader found something serious"},
+    {"position": 12, "kind": "rule", "means": "The trial can't include children when the child, or the legal guardian or representative, can't or won't give written consent.", "ask": "What does the written consent form for this trial cover?", "not_shown_because": null}
+  ]
+}

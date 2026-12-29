@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "nct_id": "NCT04775485",
+  "trial_sha256": "04213eb33e62ed079a87495fd5ed8b57692e9e2905728f12b604a11e9819d372",
+  "run": "build-1",
+  "lines": [
+    {"position": 2, "kind": "rule", "means": "This choice is for children with low-grade glioma that has come back or grown. The tumor must have a known BRAF change that switches on cell growth.", "ask": "What did the tumor test show for a BRAF change?", "not_shown_because": null},
+    {"position": 3, "kind": "rule", "means": null, "ask": null, "not_shown_because": "a reader found something serious"},
+    {"position": 4, "kind": "rule", "means": "A lab must check the tumor under a microscope and confirm it is cancer. This check can be from the first diagnosis or from a relapse.", "ask": "When was the tumor sample checked under a microscope, at diagnosis or at relapse?", "not_shown_because": null},
+    {"position": 5, "kind": "rule", "means": "Children must have had at least one earlier treatment that reaches the whole body, such as chemotherapy. Scans must also show that the cancer has grown.", "ask": "What did the scans show about the cancer growing since the last treatment?", "not_shown_because": null},
+    {"position": 6, "kind": "rule", "means": "Children must have at least one spot or area of cancer that can be measured on a scan. RANO is the measuring rule for one group, and RECIST v1.1 is the measuring rule for another group. The full rule lists more.", "ask": "Which measuring rule was used to check your child's tumor on scans?", "not_shown_because": null},
+    {"position": 8, "kind": "rule", "means": "The trial can't include children whose tumor has other known activating molecular changes. Activating means the change switches on cancer-driving growth signals.", "ask": "What molecular tests were done on your child's tumor, and what did they show?", "not_shown_because": null},
+    {"position": 9, "kind": "unclear", "means": null, "ask": null, "not_shown_because": "the writer called it something other than a rule"},
+    {"position": 10, "kind": "rule", "means": "The trial can't include children known or suspected to have neurofibromatosis type 1 (NF-1). This is found by genetic testing or current diagnostic criteria.", "ask": "Has your child had genetic testing or other checks for neurofibromatosis type 1?", "not_shown_because": null},
+    {"position": 11, "kind": "note", "means": null, "ask": null, "not_shown_because": "the writer called it something other than a rule"}
+  ]
+}

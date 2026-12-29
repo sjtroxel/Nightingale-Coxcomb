@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "nct_id": "NCT05642455",
+  "trial_sha256": "3ec0b5b157aa837543dbc58ac21ed7cea24bedeff7d2aabf74f4f98083e6ef2d",
+  "run": "build-1",
+  "lines": [
+    {"position": 2, "kind": "rule", "means": "The child must have a cancer confirmed by a tissue test under a microscope, of one of four types. Each type is a separate choice: synovial sarcoma, MPNST, neuroblastoma, or osteosarcoma.", "ask": "What type of cancer did the tissue test confirm for your child?", "not_shown_because": null},
+    {"position": 3, "kind": "introduction", "means": null, "ask": null, "not_shown_because": "the writer called it something other than a rule"},
+    {"position": 4, "kind": "rule", "means": "For synovial sarcoma, the child must be 2 to 17 years old. For MPNST, neuroblastoma or osteosarcoma, the child must be 2 to 21 years old.", "ask": "On what day does the trial count your child's age?", "not_shown_because": null},
+    {"position": 5, "kind": "rule", "means": "The child must weigh 10 kg or more.", "ask": "What does your child weigh now, in kilograms?", "not_shown_because": null},
+    {"position": 6, "kind": "rule", "means": "The child must have had chemotherapy given through the body (systemic) before.", "ask": "Which chemotherapy treatments has your child had so far?", "not_shown_because": null},
+    {"position": 7, "kind": "rule", "means": "The cancer must be measurable before lymphodepletion, a step the trial uses before treatment. Measurable means RECIST v1.1, a standard tumor-size rule. For neuroblastoma, INCR 2017 may be used instead.", "ask": "What did your child's latest scan show about the measurable tumor?", "not_shown_because": null},
+    {"position": 8, "kind": "rule", "means": "The child's tissue type must be HLA-A*02 positive. This is a blood test for a specific tissue marker.", "ask": "What was the result of the HLA-A*02 tissue type test?", "not_shown_because": null},
+    {"position": 9, "kind": "rule", "means": "The tumor must show MAGE-A4, a protein on cancer cells. A central laboratory must confirm it.", "ask": "What was the central laboratory's MAGE-A4 result for the tumor?", "not_shown_because": null},
+    {"position": 10, "kind": "introduction", "means": null, "ask": null, "not_shown_because": "the writer called it something other than a rule"},
+    {"position": 11, "kind": "rule", "means": "For children 16 and older, the ECOG score must be 0 or 1. ECOG rates daily activity. For children 2 to 16, the Lansky score must be 80 or more. Lansky rates play and activity.", "ask": "What is your child's most recent ECOG or Lansky score?", "not_shown_because": null},
+    {"position": 12, "kind": "rule", "means": "The child must be expected to live more than 3 months. The trial team decides this by their own judgment.", "ask": "How does the trial team decide on this rule?", "not_shown_because": null},
+    {"position": 14, "kind": "rule", "means": "The trial can't include children who test positive for HLA-A*02:05 in either copy of the gene. It also can't include children with any A*02 type that has the same protein sequence as HLA-A*02:05.", "ask": "What tissue type (HLA) test results does your child have?", "not_shown_because": null},
+    {"position": 15, "kind": "rule", "means": "The trial can't include children who have had allergic reactions to medicines similar to fludarabine or cyclophosphamide.", "ask": "Has your child ever had an allergic reaction to fludarabine or cyclophosphamide?", "not_shown_because": null},
+    {"position": 16, "kind": "rule", "means": "The trial can't include children who have had an autoimmune or immune-mediated disease.", "ask": "Has your child ever had an autoimmune or immune-mediated disease?", "not_shown_because": null},
+    {"position": 17, "kind": "rule", "means": null, "ask": null, "not_shown_because": "a reader found something serious"},
+    {"position": 18, "kind": "rule", "means": "The trial can't include children who had another cancer that the trial doctor does not consider in complete remission (no signs of cancer left).", "ask": "Has your child had any other cancer?", "not_shown_because": null},
+    {"position": 19, "kind": "rule", "means": "The trial can't include children with heart or blood vessel disease that is clinically significant. Clinically significant is a term the trial uses.", "ask": "What did your child's most recent heart tests show?", "not_shown_because": null},
+    {"position": 20, "kind": "rule", "means": "The trial can't include children with a current infection with HIV, hepatitis B, hepatitis C, or human T cell leukemia virus.", "ask": "What blood test results does your child have for HIV and hepatitis viruses?", "not_shown_because": null},
+    {"position": 21, "kind": "rule", "means": "The trial can't include children who are pregnant or breastfeeding.", "ask": "Does this trial ask for a pregnancy test?", "not_shown_because": null},
+    {"position": 22, "kind": "rule", "means": null, "ask": null, "not_shown_because": "a reader found something serious"}
+  ]
+}

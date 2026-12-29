@@ -2,18 +2,20 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-29, morning (PHASE 6.5, STEP 5: THE BUILD'S FREE PART IS DONE; THE PAID PART WAITS FOR HIM)
+## START HERE — where things stand, 2026-12-29, ~10 AM (PHASE 6.5, STEP 5: THE PLAIN WORDS ARE WRITTEN, READ AND RECORDED; NEXT, THE PAGES SHOW THEM)
 
-> **`finder build --run build-1` writes and reads the 157 trials that are left of the first two groups** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.7). Nothing has been sent. It runs `demo/finder/lock.toml` as it stands, and refuses to start from files that are not committed.
-> **About $3.22, not $3.52:** `rehearsal-3`, `rehearsal-4` and `dev-5` had already answered 169 of its 395 writing requests, byte for byte the same. Line 8 has $4.28 and should end near $1.07, with the $0.50 for changed trials in it.
-> **The balance, $4.55, sets the size of a Batch,** so there are about 17 of them, most of them small. **His yes covers a stage, so he types three** (his, 12/29, for this build only).
-> It rides in "phase 6.5: the build command, dry run and tests": read its CI first.
+> **5,258 of 6,859 lines (77%) have plain words to show, in 221 trials** (`demo/finder/words/`, `demo/finder/figures.json`; `docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.7). Every other line has its reason in the file. **No page shows any of them yet.**
+> **It cost $2.81.** Line 8 stands at $5.68 of $7.15; the project at $21.74 of $30.
+> **The last read found 31 lines to hold back** (`demo/finder/held-back.json`). Sixteen were exclusions told so that they could pass for good news, a pattern neither reader caught. Then 200 lines drawn by seed were read with no serious fault. *No person has read these words.*
+> It rides in "phase 6.5: plain words for 221 trials, read and recorded": read its CI first.
 >
-> **Next, his:** the commit; then the paid run. **Next, Claude's, free, while it runs or after:** the records the pages read (which lines show plain words, rebuilt by `demo-check`), `demo/finder/figures.json`, then Opus's sweep of each kind of fault over all trials.
+> **Next, Claude's, free: the pages.** The site reads `words/` and refuses a file whose hash is not its trial's; `FinderCard` gets the plain words and the question, `RulesToAsk` gives way to `Questions`, `Notice` gets a line about the AI's words. Two things to decide while building: a line the writer called a note must not lose its way to be asked about on the writer's word alone; and about 40 lines say "can be in the trial" (§13.7).
+> Then step 6: the home page, the results, the words, all for his approval.
 >
 > **DON'T FORGET, his words, before Phase 6.5 closes: the README's status paragraph.** It is dated 12/22 and says the pages "are not built yet". They are: four stories with 32 trials, and 622 trial pages for the finder. He asked on 12/29 to be reminded. *Best written once step 6 is done, so that he writes it once.*
 >
-> **Open, his:** whether group 3 (trials of a treatment that take people up to 40) gets plain words. After this build it would lack about $0.40 on line 8.
+> **Open, his:** whether group 3 (32 trials of a treatment that take people up to 40) gets plain words. **It fits now:** about $0.84, and line 8 has $0.97 beyond the $0.50 held for trials that change. The balance is $1.74, computed.
+> **His, 12/29, for the build only:** one typed yes covers a stage, not a Batch.
 
 ### 2026-12-28, ~6:50 PM (STEP 4 DONE, THE PLAIN WORDS PASSED THEIR REHEARSAL)
 

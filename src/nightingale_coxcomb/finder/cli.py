@@ -5,6 +5,7 @@
 | ``snapshot`` | Fetch every trial the finder can list into ``demo/finder/snapshot/<today>/`` (network) |
 | ``expected`` | Write what the rules say of every study we hold: ``demo/finder/expected.json`` |
 | ``trials`` | Cut every listed trial's rules into its page's lines: ``demo/finder/trials/`` |
+| ``words`` | What each explained trial's page shows, and the counts: ``words/`` and ``figures.json`` |
 | ``check`` | What can be recomputed from committed files (inside ``make demo-check``) |
 | ``live`` | Run every search now and compare (network; ``make finder-live``) |
 | ``write`` | Send a run's lists to the writer of plain words. **Paid, after his typed yes** |
@@ -43,6 +44,7 @@ from nightingale_coxcomb.finder import (
     runs,
     snapshot,
     trials,
+    words,
 )
 from nightingale_coxcomb.finder.cancers import load_cancers
 from nightingale_coxcomb.finder.run import Runner
@@ -73,6 +75,13 @@ def _trials() -> int:
     trials.write(built)
     size = sum(len(body) for body in built.values()) // 1024
     print(f"finder trials: wrote {len(built)} files to {trials.TRIALS} ({size} KB)")
+    return 0
+
+
+def _words() -> int:
+    built = words.everything(FINDER_DIR)
+    words.write(FINDER_DIR, built)
+    print(f"finder words: wrote {words.FIGURES} and {len(built) - 1} files to {words.FOLDER}/")
     return 0
 
 
@@ -111,6 +120,17 @@ def _check() -> int:
     print(
         f"finder-check: ok: runs/: {len(folders)} runs of plain words, every file as it was saved"
     )
+    shown = words.everything(FINDER_DIR)
+    if differ := words.differing(FINDER_DIR, shown):
+        print(
+            f"finder-check: FAILED: {len(differ)} files of the plain words are not what the runs give, "
+            f"{differ[0]} first",
+            file=sys.stderr,
+        )
+        return 1
+    print(
+        f"finder-check: ok: {words.FOLDER}/: {len(shown) - 1} explained trials; equal the rebuild"
+    )
     return 0
 
 
@@ -124,6 +144,7 @@ COMMANDS = {
     "snapshot": _snapshot,
     "expected": _expected,
     "trials": _trials,
+    "words": _words,
     "check": _check,
     "live": _live,
 }

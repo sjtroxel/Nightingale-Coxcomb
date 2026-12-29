@@ -257,7 +257,7 @@ He asked for Opus throughout while usage counts half, to 2027-01-03; after that,
 | **2** `[done 12/28]` (§13.4) | The snapshot; the rules in Python and TypeScript, held equal; `make finder-live` | | 12/29 |
 | **3** `[done 12/28]` (§13.5) | The pages of all ~~618~~ 622, without plain words; the freshness check; notes | **commit** | 12/30 |
 | **4** `[done 12/28]` (§13.6; the bar met on the fifth try) | The runner and prompts; the first two requests; development; the lock; the rehearsal and its bar | typed yes a Batch; **commit, before the build** | 12/31-01/01 |
-| 5 (§13.7; its free part `[done 12/29]`) | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
+| 5 (§13.7; written, read and recorded `[done 12/29]`; the pages show it next) | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
 | 6 | The home page and results, for good; the words | approves the words; **commit, with 5** | 01/01-01/02 |
 | 7 | Every screen in three engines; the failure and privacy tests; a fresh reader told nothing; `docs/finder-explained.md`; the close | his phone; **commit** | 01/03 |
 
@@ -668,7 +668,34 @@ The prompts, models and settings that passed here are those of the second try, w
 - **The whole build was played through with a made-up API** on a copy of the ledger and the real trials: $3.22 as measured, 17 Batches (1 to write, 2 for the second reader, 14 for Sonnet), about $1.07 left on line 8 with the $0.50 in it. At 1.4 times the cost it stops by itself with 105 of the 157 read, and keeps the $0.50.
 - **HIS DECISION (~8:17 AM): one typed yes a stage, so three, not 17** ("17 is too much.. brutal"). It holds for the build only. Every check of `spend.authorize` still runs before every Batch. The yes has a ceiling, 1.5 times the stage's measured cost and never the $0.50. He is asked again before a stage would pass it, for a send that failed partway,
   for a reading of the Console, and when the command is started anew.
-- **Group 3** would then lack about $0.40, not the $0.75 written on 12/28.
+- **Group 3** was expected to lack about $0.40 after it. *It does not: see below.*
+
+**THE BUILD (2026-12-29, ~8:35 to ~9:30 AM; `runs/build-1`). $2.81: $0.41 to write, $0.43 for the second reader, $1.97 for Sonnet.** 15 Batches, three typed yeses, every request answered the first time. Line 8 stands at $5.68 of $7.15, so $1.47 is left with the $0.50 in it; the project at $21.74 of $30.
+
+| | Lines |
+|---|---|
+| In the 221 trials (64 from the two rehearsals) | 6,859 |
+| **Shown** | **5,258 (77%)** |
+| Held back by a reader | 795: 525 by the one that looks for what is missing, 169 by Sonnet, 101 by both |
+| Not called a rule by the writer | 548 |
+| Held back by a check in code | 183 |
+| Changed by a planted mistake, so never read in their own words | 40 |
+| Held back by the last read, below | 31 |
+| Not read | 4 |
+
+Every one of the 221 shows at least one line. **Group 3 fits now:** its 32 trials, 1,402 lines, come to about $0.84 at what this build cost, and line 8 has $0.97 beyond the $0.50. *Whether to do it is his decision;* `build.GROUPS` would have to change.
+
+**The last read (Opus; free).** The 5,289 lines that the code and both readers had passed were sorted by the faults they could be hiding, across all trials at once, and each of the 427 with a sign of one was read against its rule, as were some smaller sets. So were the 694 definitions the writer added in brackets. **31 lines are held back** (`demo/finder/held-back.json`, each with its reason):
+
+- **16 exclusions that could pass for good news.** "This choice is for children whose tumor is an ependymoma", on the list of whom the trial can't include. The writer's prompt asks for "This choice is for ..." and does not say that it is for the inclusion list. *Neither reader caught the pattern: read trial by trial, each looks like the writer's usual words.*
+- **6 choices told as a demand.** Two of them, NCT07566377 [6] and NCT06173518 [4], are the faults that got past the readers in the second and the fifth rehearsal.
+- **4 that take any refractory leukemia,** told as only what did not respond from the start; and 5 others.
+
+**Then 200 lines of the build were drawn by seed from the 3,659 that no pattern had flagged, and read: no serious fault.** *What that is worth:* one reader, of the same company as the models. None in 200 still allows about 1 in 70.
+
+**Not a fault, but for step 6 to look at:** about 40 lines say that a child with one thing "can be in the trial", where the rule says "are eligible". Each is true of its rule, and the card's notice stands beside it.
+
+**The records (`finder/words.py`):** `demo/finder/words/`, one file for each explained trial, tied by a hash to the lines it explains, with a reason for every line that shows nothing; and `figures.json`. `make demo-check` rebuilds them all from the saved replies.
 
 ## 14. Definition of done
 

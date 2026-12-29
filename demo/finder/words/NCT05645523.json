@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "nct_id": "NCT05645523",
+  "trial_sha256": "608fbe86aa802a98b7b9a1999566f5b2be5060e8d2365a584a60adbd75bc8f61",
+  "run": "build-1",
+  "lines": [
+    {"position": 2, "kind": "rule", "means": "The trial is for children under 21 with a solid tumor in an internal organ, suspected to be Wilms tumor or para-testicular rhabdomyosarcoma. The child needs removal of lymph nodes at the back of the belly.", "ask": "Which tumor type has the team suspected for your child?", "not_shown_because": null},
+    {"position": 4, "kind": "rule", "means": "The trial can't include children who have had an allergy to iodide. Iodide is a form of iodine.", "ask": "Has your child ever had an allergic reaction to iodide?", "not_shown_because": null},
+    {"position": 5, "kind": "rule", "means": "The trial can't include a child if the child or the legal guardian cannot or will not give written consent. Written consent means a signed agreement after being told about the trial.", "ask": "Who would sign the consent form for your child?", "not_shown_because": null},
+    {"position": 6, "kind": "rule", "means": "The trial can't include a female who is pregnant.", "ask": "Does this trial ask for a pregnancy test?", "not_shown_because": null},
+    {"position": 7, "kind": "rule", "means": "The trial can't include children who had extensive surgery before at the main tumor site or nearby lymph nodes. The surgery must be expected to affect how lymph fluid drains.", "ask": "What surgery has your child had at the tumor site or nearby lymph nodes?", "not_shown_because": null}
+  ]
+}
