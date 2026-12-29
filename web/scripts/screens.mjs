@@ -56,7 +56,10 @@ const engines = named.length === 0 ? ["chromium"] : named;
 // Pages open at once in each engine; the engines run side by side.
 const AT_ONCE = engines.length === 1 ? 6 : 4;
 
-/** The trials the finder lists: the heaviest page, one shown whole, and a middling one after each other answer. */
+/**
+ * The trials the finder lists: the heaviest page with plain words and without, one shown whole, and a middling one with plain
+ * words after each other answer.
+ */
 function finderTypes() {
   const all = readdirSync(join(WEB, "dist/trials"))
     .map((nct) => ({
@@ -67,16 +70,22 @@ function finderTypes() {
     .sort((a, b) => a.html.length - b.html.length);
   const listed = all.filter(({ html }) => html.includes('class="on-page"'));
   const whole = all.filter(({ html }) => !html.includes('class="on-page"'));
-  const middling = listed[Math.floor(listed.length / 2)];
+  const plain = listed.filter(({ html }) => html.includes('class="means"'));
+  const bare = listed.filter(({ html }) => !html.includes('class="means"'));
+  const middling = plain[Math.floor(plain.length / 2)];
   const type = (name, { nct, path }, answer) => ({ name, path, nct, answer });
   return [
-    type("trial-rules", listed.at(-1), "same"),
+    type("trial-words", plain.at(-1), "same"),
+    type("trial-rules", bare.at(-1), "same"),
     type("whole", whole.at(-1), "same"),
     type("changed", middling, "changed"),
     type("closed", middling, "closed"),
     type("none", middling, "none"),
   ];
 }
+
+/** The page types where a rule that is chosen gets a space for a note. */
+const TAKES_NOTES = ["trial-words", "trial-rules"];
 
 const API = "https://clinicaltrials.gov/api/v2/studies/";
 const NEW_RULES =
@@ -315,7 +324,7 @@ async function keyboard(browser, engine, type, size, url) {
     await page.keyboard.press("Space");
     const said = await page.evaluate(() => document.querySelector(".q-print [role='status']").textContent);
     if (!said.startsWith("1 ")) faults.push(`the space bar did not choose a question: "${said}"`);
-    if (type.name === "trial-rules") {
+    if (TAKES_NOTES.includes(type.name)) {
       await page.keyboard.press("Tab");
       await page.keyboard.press("Tab");
       const note = await page.evaluate(() => document.activeElement.matches(".note textarea"));
@@ -369,8 +378,8 @@ async function paper(browser, engine, type, url) {
   const questions = "button[data-print='questions']";
   want("the questions", await look(questions), { cards: 0, questions: all });
   await page.evaluate(() => document.querySelector(".questions input").click());
-  const notes = type.name === "trial-rules" ? { paper: 1 } : {};
-  if (type.name === "trial-rules") {
+  const notes = TAKES_NOTES.includes(type.name) ? { paper: 1 } : {};
+  if (TAKES_NOTES.includes(type.name)) {
     // A note is printed whole, as words; the box it was typed in is not.
     await page.emulateMedia({ media: "screen" });
     await page.locator(".note textarea").fill("Ask on Tuesday.\n".repeat(12));

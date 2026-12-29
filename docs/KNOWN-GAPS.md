@@ -2,19 +2,24 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-29, ~10 AM (PHASE 6.5, STEP 5: THE PLAIN WORDS ARE WRITTEN, READ AND RECORDED; NEXT, THE PAGES SHOW THEM)
+## START HERE — where things stand, 2026-12-29, ~9:55 AM (PHASE 6.5, STEP 5 DONE: THE PAGES SHOW THE PLAIN WORDS; NEXT, STEP 6)
 
-> **5,258 of 6,859 lines (77%) have plain words to show, in 221 trials** (`demo/finder/words/`, `demo/finder/figures.json`; `docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.7). Every other line has its reason in the file. **No page shows any of them yet.**
-> **It cost $2.81.** Line 8 stands at $5.68 of $7.15; the project at $21.74 of $30.
-> **The last read found 31 lines to hold back** (`demo/finder/held-back.json`). Sixteen were exclusions told so that they could pass for good news, a pattern neither reader caught. Then 200 lines drawn by seed were read with no serious fault. *No person has read these words.*
-> It rides in "phase 6.5: plain words for 221 trials, read and recorded": read its CI first.
+> **221 trial pages now show plain words and a question beside each rule** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.7, last part). 5,258 of their 6,859 lines have them; the rest say that they have none, or that they introduce the rules under them, and can still be asked about. Every other page of the site is unchanged. $0; the project is at $21.74 of $30, line 8 at $5.68 of $7.15.
+> **No person has read these words,** and the pages say that no doctor has checked them. Nothing links to the finder's pages yet.
+> It rides in "phase 6.5: trial pages show the plain words": read its CI first.
+> *To see one:* `npm --prefix web run dev`, then `http://localhost:4173/trials/NCT04726241/`.
 >
-> **Next, Claude's, free: the pages.** The site reads `words/` and refuses a file whose hash is not its trial's; `FinderCard` gets the plain words and the question, `RulesToAsk` gives way to `Questions`, `Notice` gets a line about the AI's words. Two things to decide while building: a line the writer called a note must not lose its way to be asked about on the writer's word alone; and about 40 lines say "can be in the trial" (§13.7).
-> Then step 6: the home page, the results, the words, all for his approval.
+> **Next, step 6:** the home page (version C, three boxes), the results, and the words. **48 pieces of wording are Claude's drafts and wait for his yes,** the finder's 43 and five new ones. With them, for him to look at: the lines that say a child "can still be in the trial" (§13.7, "Decided while building", 2). The about page needs a sentence on who wrote and read the finder's words.
 >
 > **DON'T FORGET, his words, before Phase 6.5 closes: the README's status paragraph.** It is dated 12/22 and says the pages "are not built yet". They are: four stories with 32 trials, and 622 trial pages for the finder. He asked on 12/29 to be reminded. *Best written once step 6 is done, so that he writes it once.*
 >
 > **Open, his:** whether group 3 (32 trials of a treatment that take people up to 40) gets plain words. **It fits now:** about $0.84, and line 8 has $0.97 beyond the $0.50 held for trials that change. The balance is $1.74, computed.
+
+### Earlier the same morning (THE PLAIN WORDS WRITTEN, READ AND RECORDED)
+
+> **5,258 of 6,859 lines (77%) have plain words to show, in 221 trials** (`demo/finder/words/`, `demo/finder/figures.json`; §13.7). Every other line has its reason in the file.
+> **It cost $2.81.** **The last read found 31 lines to hold back** (`demo/finder/held-back.json`): sixteen were exclusions told so that they could pass for good news, a pattern neither reader caught. Then 200 lines drawn by seed were read with no serious fault.
+> It is `54a718f`, pushed, CI green.
 > **His, 12/29, for the build only:** one typed yes covers a stage, not a Batch.
 
 ### 2026-12-28, ~6:50 PM (STEP 4 DONE, THE PLAIN WORDS PASSED THEIR REHEARSAL)
@@ -72,7 +77,7 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 >
 > **Phase 6.5's IMPLEMENTATION doc is drafted.** D6 is approved; ~~D1 to D5 (§16) wait on him, and no code for the finder comes before them~~ *(approved 12/28)*.
 >
-> ~~**Next: Phase 6.5's IMPLEMENTATION doc**~~ (the trial finder), from its approved scope doc, for his approval before any code. `web/src/site/questions.ts` and `parts/Questions.tsx` take any trial, as it needs.
+> ~~**Next: Phase 6.5's IMPLEMENTATION doc**~~ (the trial finder), from its approved scope doc, for his approval before any code. `web/src/site/questions.ts` and `parts/Questions.tsx` take any trial, as it needs. *(2026-12-29: the finder uses `finder/asks.ts` and `parts/RulesToAsk.tsx` instead; why is in its doc, §13.7. Phase 6.6 should look at both.)*
 >
 > The block below is this morning's, and still governs everything it says about Phases 6.5 and 6.6, the money and the dates.
 

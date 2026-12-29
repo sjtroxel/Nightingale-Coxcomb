@@ -1,6 +1,6 @@
 # Phase 6.5 — The Trial Finder: IMPLEMENTATION
 
-> **APPROVED 2026-12-28 ~7:37 AM (his): D1 to D5, all as recommended.** Drafted 2026-12-27, evening (Opus); D6 was approved that afternoon (~4:15 PM, "asap") and done the same evening (§13.1). **Steps 0 to 4 are done (§13.2 to §13.6); he read the list of cancers on 2026-12-28.** Step 5, the build, began 2026-12-29.
+> **APPROVED 2026-12-28 ~7:37 AM (his): D1 to D5, all as recommended.** Drafted 2026-12-27, evening (Opus); D6 was approved that afternoon (~4:15 PM, "asap") and done the same evening (§13.1). **Steps 0 to 4 are done (§13.2 to §13.6); he read the list of cancers on 2026-12-28.** Step 5 was done 2026-12-29 (§13.7).
 > Written from the approved scope doc `phase-6.5-trial-finder.md`; its companion `phase-6.6-own-situation.md`; Phase 6 Part A's IMPLEMENTATION doc (§7, §8, §10, §14); Phase 5 Part B's (§8, §10, §11, §18);
 > `planning/03` §4, `planning/06`, `docs/DATA-LICENSES.md`; the code this builds on; and measurements made against ClinicalTrials.gov the same evening (§2).
 > Each step is marked `[done]` with its date when it lands. This doc may turn out wrong; it may not be silently wrong.
@@ -127,10 +127,10 @@ fails. On the four stories' exact ages, the age rule must also equal Phase 5's.
 The card he picked, with no story: the number, what it is listed under, the rule in the trial's words; beside it, "Written by an AI model. Not checked by a doctor.", the plain words, the question, NCI's definition of a word, the notice. **Every rule has a question here,** because no label says it isn't needed.
 Above the cards: title, number, what kind of study, ages, places by state, the date we copied it, the freshness line (§8), the notice.
 
-- **A line that is not a rule** (a note, an introduction, "None") keeps its place and its quiet form, as on the 32.
+- ~~**A line that is not a rule** (a note, an introduction, "None") keeps its place and its quiet form, as on the 32.~~ *Patched 2026-12-29 (§13.7): only "None" does. What the model called a line decides nothing; a note or an introduction can be asked about like any rule.*
 - **A line whose plain words were withheld** keeps the rule, "No explanation is available for this rule", and the standing question.
 - **The notice's wording changes** for these pages: it now speaks of a made-up child, and there is none here.
-- `trial.ts`, `Questions.tsx` and `print.css` are used as they are where they can be; `Card.tsx` splits into the shared half and the story's half, and **the 32 pages must come out of the build unchanged to the byte.**
+- `trial.ts`, ~~`Questions.tsx`~~ and `print.css` are used as they are where they can be (*2026-12-29, §13.7: `RulesToAsk.tsx`, not `Questions.tsx`*); `Card.tsx` splits into the shared half and the story's half, and **the 32 pages must come out of the build unchanged to the byte.**
 
 ## 7. Notes that stay on the device
 
@@ -257,7 +257,7 @@ He asked for Opus throughout while usage counts half, to 2027-01-03; after that,
 | **2** `[done 12/28]` (§13.4) | The snapshot; the rules in Python and TypeScript, held equal; `make finder-live` | | 12/29 |
 | **3** `[done 12/28]` (§13.5) | The pages of all ~~618~~ 622, without plain words; the freshness check; notes | **commit** | 12/30 |
 | **4** `[done 12/28]` (§13.6; the bar met on the fifth try) | The runner and prompts; the first two requests; development; the lock; the rehearsal and its bar | typed yes a Batch; **commit, before the build** | 12/31-01/01 |
-| 5 (§13.7; written, read and recorded `[done 12/29]`; the pages show it next) | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
+| **5** `[done 12/29]` (§13.7) | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
 | 6 | The home page and results, for good; the words | approves the words; **commit, with 5** | 01/01-01/02 |
 | 7 | Every screen in three engines; the failure and privacy tests; a fresh reader told nothing; `docs/finder-explained.md`; the close | his phone; **commit** | 01/03 |
 
@@ -696,6 +696,27 @@ Every one of the 221 shows at least one line. **Group 3 fits now:** its 32 trial
 **Not a fault, but for step 6 to look at:** about 40 lines say that a child with one thing "can be in the trial", where the rule says "are eligible". Each is true of its rule, and the card's notice stands beside it.
 
 **The records (`finder/words.py`):** `demo/finder/words/`, one file for each explained trial, tied by a hash to the lines it explains, with a reason for every line that shows nothing; and `figures.json`. `make demo-check` rebuilds them all from the saved replies.
+
+**THE PAGES SHOW THEM (2026-12-29, morning; $0).** The 221 pages have the plain words and a question beside each rule. The other 401 finder pages and the 40 of before come out of the build unchanged to the byte, but for asset names and the commit they name.
+
+- **A card** has "Written by an AI model. Not checked by a doctor.", the plain words, the question, the way to put it on the list, and the notice. A rule whose words were held back says "No explanation is available for this rule." and asks "What does this rule mean for us?"
+- **The site refuses** a words file whose hash is not its trial's, that misses a line or has one too many, or that has words and a reason not to show them (`web/src/site/read/finder.ts`).
+- **What is above the rules, new:** "Each card is about one rule only. The people who run the trial look at all of the rules together before they decide who can take part."
+
+**Decided while building:**
+
+1. **What the writer called a line decides nothing a family sees.** *Differs from §6,* which gave a note or an introduction the quiet form of the 32. The writer called "Patients must have a body surface area (BSA) ≥ 0.25 m^2" *none*. Of the 60 lines it said read against their list, at least two are ordinary reasons to be turned away
+   ("Patients who do not have an eligible allogeneic donor available"), so the sentence the 32 use there would be false. All 548 can be asked about like any rule. *One use is left:* where the trial's own structure agrees that a line opens others (294 lines), the card says "This line introduces the rules listed under it."
+2. **The lines that say "can be in the trial" stay.** A wider search than the last read's 40 found 161, most of them "can still be in the trial"; all were read, and each says what its rule says. The danger is one card read as the whole answer, which the new sentence above the rules is for. *He reads both at step 6.*
+3. **`RulesToAsk` was kept and `Questions` was not used,** against §6's plan. `Questions` puts all the rules with no explanation under one question, so marking one here would print thirty. Now every rule has its own entry, in the trial's order; only a question that repeats word for word in a list is shared (`web/src/site/finder/asks.ts`), and marking it says so on each of its cards.
+
+**How it was tried:** the page tests work out each card from the raw files, not through the site's reader. Eight breaks on purpose were each caught: a note that loses its question, the writer's kinds trusted, a held-back rule that says nothing, no credit to the AI, a shared question that leads nowhere, a rule missing from the printed sheet, the notice without its line, the hash not checked.
+
+The browser check has an explained page as a type of its own (13 types, Chromium, 0 of 186 looks found something), with a note typed and printed on it. *Firefox and Safari's engine wait for step 7.*
+
+**Five new pieces of wording are Claude's drafts** (48 in all wait for step 6): `finder-explained`, `introduces`, `notice-plain`, `choose-keep-questions`, `finder-description-plain`.
+
+**For step 6:** the about page still says that Claude wrote the plain words "beside a story", and names the readers of the 32 only.
 
 ## 14. Definition of done
 

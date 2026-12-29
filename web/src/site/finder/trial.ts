@@ -103,23 +103,24 @@ const SECONDS = 15;
     return note;
   }
 
-  /** The link on the rule's own card, which says whether the rule is on the reader's list. */
-  const links = new Map(
-    [...document.querySelectorAll<HTMLAnchorElement>("a.mark")].map((link) => [link.hash.slice(1), link]),
-  );
-  const first = new Map([...links].map(([id, link]) => [id, link.textContent]));
+  /** The link on each rule's own card, which says whether the rule is on the reader's list. Rules can share a question. */
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("a.mark")].map((link) => ({
+    link,
+    id: link.hash.slice(1),
+    first: link.textContent,
+  }));
 
   section.addEventListener("change", (event) => {
     const box = event.target as HTMLInputElement;
     const item = box.closest<HTMLElement>("li");
     if (box.type !== "checkbox" || !item) return;
     if (box.checked || item.querySelector(".note")) noteOf(item).hidden = !box.checked;
-    const link = links.get(item.id);
-    if (link) link.textContent = (box.checked ? link.dataset.on : first.get(item.id)) ?? "";
+    for (const { link, id, first } of links)
+      if (id === item.id) link.textContent = (box.checked ? link.dataset.on : first) ?? "";
   });
 
   // The first press marks the rule and leaves the reader where they are; the next one goes to it.
-  for (const [id, link] of links)
+  for (const { link, id } of links)
     link.addEventListener("click", (event) => {
       const box = document.getElementById(id)?.querySelector("input");
       if (!box || box.checked) return;

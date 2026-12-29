@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import type { Story } from "../read/stories";
 import type { List } from "../read/records";
 import { cardId, isNeverJudged } from "../trial";
@@ -7,6 +6,7 @@ import { isWaiting } from "../waiting";
 import { typeset } from "../words";
 import type { Say } from "../words";
 import type { Definition } from "../definitions";
+import { Ask } from "./Ask";
 import { Label } from "./Label";
 import { Said } from "./Said";
 
@@ -22,15 +22,6 @@ export interface CardProps {
   level: 3 | 4 | 5;
   /** The words used on this card first of all the page's cards, with NCI's definitions. */
   words: readonly Definition[];
-}
-
-function Ask({ say, children }: { say: Say; children: ReactNode }) {
-  return (
-    <div className="ask">
-      <p className="ask-lead">{say("ask-lead")}</p>
-      {children}
-    </div>
-  );
 }
 
 /** The whole story, with the sentences the label rests on lit, so a reader can check the model's work. */

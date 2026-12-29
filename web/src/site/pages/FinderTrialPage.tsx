@@ -1,11 +1,13 @@
 /**
  * The page of a trial the finder lists (Phase 6.5 IMPLEMENTATION doc section 6): the trial's rules with no story and no
- * label. It has two forms so far: rules on their two lists, not yet in plain words, and the whole text of a trial whose
- * rules this site couldn't separate.
+ * label. It has three forms: rules on their two lists with plain words beside them, the same without plain words, and the
+ * whole text of a trial whose rules this site couldn't separate.
  */
 import { CLINICAL_TRIAL, firstUses } from "../definitions";
 import type { Definition } from "../definitions";
 import { agesOf, kindOf } from "../finder/facts";
+import { asksOf } from "../finder/asks";
+import type { ListAsks } from "../finder/asks";
 import { linesOf } from "../finder/text";
 import { FinderCard } from "../parts/FinderCard";
 import { Fresh } from "../parts/Fresh";
@@ -57,9 +59,11 @@ interface RulesProps {
   nct: string;
   laid: TrialList;
   words: ReadonlyMap<number, readonly Definition[]>;
+  asks: ListAsks;
+  explained: boolean;
 }
 
-function Rules({ say, nct, laid: { list, items }, words }: RulesProps) {
+function Rules({ say, nct, laid: { list, items }, words, asks, explained }: RulesProps) {
   return (
     <section className="rules" aria-labelledby={list}>
       <h2 id={list}>{say(`list-people-${list}`)}</h2>
@@ -79,6 +83,8 @@ function Rules({ say, nct, laid: { list, items }, words }: RulesProps) {
             card={card}
             level={level}
             words={words.get(card.line.position) ?? []}
+            asked={asks.idOf.get(card.number)}
+            explained={explained}
           />
         );
       })}
@@ -86,17 +92,33 @@ function Rules({ say, nct, laid: { list, items }, words }: RulesProps) {
   );
 }
 
-function InLists({ say, nct, lists }: { say: Say; nct: string; lists: readonly TrialList[] }) {
+interface InListsProps {
+  say: Say;
+  nct: string;
+  lists: readonly TrialList[];
+  explained: boolean;
+}
+
+function InLists({ say, nct, lists, explained }: InListsProps) {
   const words = firstUses(lists);
+  const asks = lists.map(asksOf);
   return (
     <>
       <p className="soft" data-ours="">
-        {say("finder-unexplained")}
+        {say(explained ? "finder-explained" : "finder-unexplained")}
       </p>
-      {lists.map((laid) => (
-        <Rules key={laid.list} say={say} nct={nct} laid={laid} words={words} />
+      {lists.map((laid, index) => (
+        <Rules
+          key={laid.list}
+          say={say}
+          nct={nct}
+          laid={laid}
+          words={words}
+          asks={asks[index]!}
+          explained={explained}
+        />
       ))}
-      <RulesToAsk say={say} lists={lists} />
+      <RulesToAsk say={say} asks={asks} explained={explained} />
     </>
   );
 }
@@ -122,7 +144,7 @@ interface FinderTrialPageProps {
 }
 
 export function FinderTrialPage({ say, trial, snapshot }: FinderTrialPageProps) {
-  const { study, criteria, rules } = trial;
+  const { study, criteria, rules, explained } = trial;
   const { nct, title } = study;
   const lists = rules === null ? null : layOutTrial(rules);
   const copied = longDate(snapshot.date);
@@ -143,13 +165,13 @@ export function FinderTrialPage({ say, trial, snapshot }: FinderTrialPageProps) 
         <WordHelp say={say} words={[CLINICAL_TRIAL]} />
       </header>
       <Fresh say={say} nct={nct} criteria={criteria} copied={copied} />
-      <Notice say={say} aboutStories={false} />
+      <Notice say={say} holds={explained ? "plain-words" : "neither"} />
       {lists !== null && (
         <OnThisPage
           say={say}
           lists={lists}
           nameOf={(list) => say(`list-people-${list}`)}
-          questions={say("choose-heading")}
+          questions={say(explained ? "questions-heading" : "choose-heading")}
         />
       )}
       <section aria-labelledby={PLACES_ID}>
@@ -164,7 +186,7 @@ export function FinderTrialPage({ say, trial, snapshot }: FinderTrialPageProps) 
       {lists === null ? (
         <Whole say={say} nct={nct} criteria={criteria} />
       ) : (
-        <InLists say={say} nct={nct} lists={lists} />
+        <InLists say={say} nct={nct} lists={lists} explained={explained} />
       )}
       <Talk say={say} />
       <Source say={say}>

@@ -227,7 +227,7 @@ export function renderFinder(options: RenderOptions, finder = loadFinder(options
     const { nct } = trial.study;
     const found: PageParts = {
       title: `${say("title-finder", { nct })} | ${say("site-name")}`,
-      line: say("finder-description", { nct }),
+      line: say(trial.explained ? "finder-description-plain" : "finder-description", { nct }),
       picture: "trial",
       wide: true,
       follows: trial.rules !== null,

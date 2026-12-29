@@ -108,7 +108,9 @@ describe("is it still current?", () => {
     expect(said()).toEqual(["changed"]);
     expect(words("[data-fresh=changed]")).toContain(say("fresh-changed", COPIED));
     expect(document.querySelector(".fresh")!.classList.contains("warn")).toBe(true);
-    for (const old of [".card", ".questions", ".on-page", "[data-ours]"]) expect(shown(old), old).toBe(0);
+    for (const old of [".card", ".questions", ".on-page", "[data-ours]", ".means"])
+      expect(shown(old), old).toBe(0);
+    expect(document.querySelectorAll(".means").length).toBeGreaterThan(0);
     expect([...document.querySelectorAll(".now p")].map((p) => p.textContent)).toEqual([
       "Inclusion Criteria:",
       "* Age >= 2",
@@ -205,6 +207,25 @@ describe("choosing rules and writing notes", () => {
     expect(box(2).checked).toBe(true);
     box(2).click();
     expect(link(2).textContent).toBe(say("ask-rule", { number: "2" }));
+  });
+
+  it("two rules that ask the same question share it: marking one says so on both cards", async () => {
+    const trial = all.trials.find(({ study }) => study.nct === "NCT05304585")!;
+    const [page] = renderFinder(OPTIONS, { ...all, trials: [trial] });
+    document.body.innerHTML = new DOMParser().parseFromString(page!.html, "text/html").body.innerHTML;
+    vi.resetModules();
+    await import("./trial");
+    const cards = [...document.querySelectorAll<HTMLAnchorElement>("a.mark")];
+    const shared = cards.filter(({ hash }) => cards.filter((other) => other.hash === hash).length === 8);
+    expect(shared).toHaveLength(8);
+    shared[3]!.click();
+    for (const card of cards) {
+      const { on } = card.dataset;
+      expect(card.textContent === on, card.textContent!).toBe(shared.includes(card));
+    }
+    expect(document.querySelectorAll(".questions input:checked")).toHaveLength(1);
+    document.querySelector<HTMLInputElement>(".questions input:checked")!.click();
+    expect(cards.some((card) => card.textContent === card.dataset.on)).toBe(false);
   });
 
   it("a note opens under a checked rule, is not remembered or read by the browser, and says what it is", () => {

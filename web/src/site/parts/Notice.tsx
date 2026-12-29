@@ -1,17 +1,22 @@
 import { noticeParts } from "../words";
 import type { Say } from "../words";
 
-/**
- * The notice, on every page. Its last part speaks of the made-up children and of plain words, so a page that has neither
- * (a trial the finder lists, before its rules are explained) leaves that part out.
- */
-export function Notice({ say, aboutStories = true }: { say: Say; aboutStories?: boolean }) {
+export interface NoticeProps {
+  say: Say;
+  /** What the page holds that the notice must speak of: the made-up children, an AI model's plain words only, or neither. */
+  holds?: "stories" | "plain-words" | "neither";
+}
+
+/** The notice, on every page. */
+export function Notice({ say, holds = "stories" }: NoticeProps) {
   const notice = noticeParts(say);
   return (
     <div className="notice">
       <p>
         <strong>{notice.lead}</strong> {notice.advice}
-        {aboutStories && ` ${notice.more}`}
+        {holds === "stories" && ` ${notice.more}`}
+        {/* Put away with the plain words themselves, if the rules have changed. */}
+        {holds === "plain-words" && <span data-ours=""> {say("notice-plain")}</span>}
       </p>
     </div>
   );

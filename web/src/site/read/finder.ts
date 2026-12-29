@@ -2,6 +2,9 @@
  * The trials the finder has a page for (Phase 6.5 IMPLEMENTATION doc sections 4 and 6): each one's lines from
  * `demo/finder/trials/`, and everything else from the dated snapshot they were cut from. Held to each other here: one
  * snapshot, the very text each file was cut from, and a file for each trial the rules list and for no other.
+ *
+ * The plain words are in `demo/finder/words/`, for the trials that have any. Each file must name the hash of the very file
+ * in `trials/` it was written for, and speak of every line it should and no other.
  */
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -11,7 +14,7 @@ import type { Study } from "../finder/rules";
 import type { Loose } from "../trial";
 import { looseOf } from "./loose";
 import { LISTS } from "./records";
-import type { Above, Line } from "./records";
+import type { Above, Line, Role } from "./records";
 import type { Site } from "./selection";
 import { DataError, bool, field, int, isRecord, list, nullable, object, oneOf, readJson } from "./shape";
 import { schema, sha256, str } from "./shape";
@@ -27,6 +30,8 @@ export interface FinderTrial {
   criteria: string;
   /** Its rules on their two lists, or null when they cannot be told apart and the page shows them whole. */
   rules: { lines: Line[]; loose: Loose[] } | null;
+  /** Whether an AI model put its rules in plain words. Even then, a line whose words were held back has none. */
+  explained: boolean;
 }
 
 export interface Finder {
@@ -36,8 +41,20 @@ export interface Finder {
 }
 
 const TRIALS = "demo/finder/trials";
+const WORDS = "demo/finder/words";
 const SNAPSHOTS = "demo/finder/snapshot";
 const KINDS = ["section_heading", "heading", "lead_in", "rule"] as const;
+/** What the model that wrote the plain words called a line. */
+const CALLED = ["rule", "introduction", "note", "none", "against_list", "unclear"] as const;
+/** The reasons of `finder/words.py`. */
+const NOT_SHOWN = [
+  "the writer called it something other than a rule",
+  "a check in code",
+  "a mistake was planted in it, so its own words were never read",
+  "a reader found something serious",
+  "it was not read",
+  "the last read found something serious",
+] as const;
 
 function filesIn(root: string, folder: string, isOne: RegExp): string[] {
   try {
@@ -77,7 +94,70 @@ function readUnit(value: unknown, at: At): RawUnit {
   return unit;
 }
 
-function rulesOf(units: readonly RawUnit[], at: At): { lines: Line[]; loose: Loose[] } {
+interface Told {
+  called: (typeof CALLED)[number] | null;
+  words: { means: string; ask: string } | null;
+  notShownBecause: string | null;
+}
+interface TrialWords {
+  trialSha256: string;
+  byPosition: Map<number, Told>;
+}
+
+function readTold(value: unknown, at: At): [number, Told] {
+  const o = object(value, ["ask", "kind", "means", "not_shown_because", "position"], at);
+  const position = int(o.position, field(at, "position"));
+  const here: At = { ...at, position };
+  const means = nullable(o.means, str, field(here, "means"));
+  const ask = nullable(o.ask, str, field(here, "ask"));
+  const notShownBecause = nullable(
+    o.not_shown_because,
+    (v, a) => oneOf(v, NOT_SHOWN, a),
+    field(here, "not_shown_because"),
+  );
+  const told = {
+    called: nullable(o.kind, (v, a) => oneOf(v, CALLED, a), field(here, "kind")),
+    words: means && ask ? { means, ask } : null,
+    notShownBecause,
+  };
+  // Words and a reason not to show them, half of the words, or neither words nor a reason.
+  if (notShownBecause === null ? told.words === null : means !== null || ask !== null)
+    throw new DataError(here, "must have plain words and a question, or a reason that it has none");
+  return [position, told];
+}
+
+function readWords(root: string, file: string): [string, TrialWords] {
+  const at: At = { file };
+  const o = object(
+    readJson(root, file).value,
+    ["lines", "nct_id", "run", "schema_version", "trial_sha256"],
+    at,
+  );
+  schema(o.schema_version, 1, at);
+  const nct = str(o.nct_id, field(at, "nct_id"));
+  if (`${WORDS}/${nct}.json` !== file) throw new DataError(field(at, "nct_id"), "does not name its file");
+  str(o.run, field(at, "run"));
+  const lines = list(o.lines, readTold, { file, trial: nct, field: "lines" });
+  const byPosition = new Map(lines);
+  if (byPosition.size !== lines.length) throw new DataError({ file, trial: nct }, "has a line twice");
+  return [nct, { trialSha256: str(o.trial_sha256, field(at, "trial_sha256")), byPosition }];
+}
+
+/**
+ * How the page treats a line. What the writer called it decides nothing by itself: it called some real rules a note, and
+ * some real reasons to be turned away something the trial asks for (section 13.7). Only where the trial's own structure
+ * says the same, that a line opens the ones under it, is it an introduction; and every one but "None" can be asked about.
+ */
+function roleOf(unit: RawUnit, told: Told | undefined): Role {
+  if (unit.saysNone) return "none";
+  return unit.kind === "lead_in" && told?.called === "introduction" ? "introduction" : "rule";
+}
+
+function rulesOf(
+  units: readonly RawUnit[],
+  words: TrialWords | undefined,
+  at: At,
+): { lines: Line[]; loose: Loose[] } {
   const byPosition = new Map(units.map((unit) => [unit.position, unit]));
   const above = (position: number): Above => {
     const unit = byPosition.get(position);
@@ -89,22 +169,28 @@ function rulesOf(units: readonly RawUnit[], at: At): { lines: Line[]; loose: Loo
   for (const unit of units) {
     if (unit.kind === "section_heading") section = above(unit.position);
     if (unit.kind === "section_heading" || unit.kind === "heading") continue;
+    const told = words?.byPosition.get(unit.position);
+    if (words !== undefined && (told === undefined) !== unit.saysNone)
+      throw new DataError({ ...at, position: unit.position }, `is not as ${WORDS} has it`);
     lines.push({
       position: unit.position,
       list: unit.list!,
       kind: unit.kind,
-      // Nobody has read these lines yet, so one that opens a group is asked about like any other rule.
-      role: unit.saysNone ? "none" : "rule",
+      role: roleOf(unit, told),
       text: unit.text,
       headings: unit.headings.map(above),
       leadIns: unit.leadIns.map(above),
       section,
       label: null,
       sentences: [],
-      explanation: null,
-      notShownBecause: null,
+      // `story` is what an explanation says of a story, and there is none here.
+      explanation: told?.words ? { ...told.words, story: "" } : null,
+      notShownBecause: told?.notShownBecause ?? null,
     });
   }
+  const known = new Set(lines.map(({ position }) => position));
+  for (const position of words?.byPosition.keys() ?? [])
+    if (!known.has(position)) throw new DataError({ ...at, position }, `is in ${WORDS}, and is no rule here`);
 
   const loose = looseOf(
     units.map((unit) => ({ ...unit, depth: unit.headings.length })),
@@ -114,8 +200,8 @@ function rulesOf(units: readonly RawUnit[], at: At): { lines: Line[]; loose: Loo
   return { lines, loose };
 }
 
-function readTrial(root: string, file: string) {
-  const { value } = readJson(root, file);
+function readTrial(root: string, file: string, allWords: ReadonlyMap<string, TrialWords>) {
+  const { bytes, value } = readJson(root, file);
   const o = object(
     value,
     ["criteria_sha256", "lines", "nct_id", "schema_version", "snapshot_date", "splitter_version"],
@@ -126,12 +212,16 @@ function readTrial(root: string, file: string) {
   if (`${TRIALS}/${nct}.json` !== file)
     throw new DataError({ file, field: "nct_id" }, "does not name its file");
   str(o.splitter_version, field({ file }, "splitter_version"));
+  const words = allWords.get(nct);
+  if (words !== undefined && words.trialSha256 !== sha256(bytes))
+    throw new DataError({ file, trial: nct }, `is not the file its words in ${WORDS} were written for`);
   const units = nullable(o.lines, (v, a) => list(v, readUnit, a), { file, trial: nct, field: "lines" });
   return {
     nct,
     date: str(o.snapshot_date, field({ file }, "snapshot_date")),
     criteriaSha256: str(o.criteria_sha256, field({ file }, "criteria_sha256")),
-    rules: units === null ? null : rulesOf(units, { file, trial: nct }),
+    rules: units === null ? null : rulesOf(units, words, { file, trial: nct }),
+    explained: words !== undefined,
   };
 }
 
@@ -158,7 +248,12 @@ function sitesOf(record: Served, at: At): Site[] {
 /** `root` is the repository's root. */
 export function loadFinder(root: string): Finder {
   const files = filesIn(root, TRIALS, /\.json$/);
-  const cut = new Map(files.map((name) => readTrial(root, `${TRIALS}/${name}`)).map((t) => [t.nct, t]));
+  const words = new Map(filesIn(root, WORDS, /\.json$/).map((name) => readWords(root, `${WORDS}/${name}`)));
+  const cut = new Map(
+    files.map((name) => readTrial(root, `${TRIALS}/${name}`, words)).map((t) => [t.nct, t]),
+  );
+  for (const nct of words.keys())
+    if (!cut.get(nct)?.rules) throw new DataError({ file: WORDS, trial: nct }, "has no rules in two lists");
   const dates = new Set([...cut.values()].map(({ date }) => date));
   const [date] = dates;
   if (date === undefined || dates.size !== 1)
@@ -196,6 +291,7 @@ export function loadFinder(root: string): Finder {
         sites: sitesOf(served, at),
         criteria,
         rules: mine.rules,
+        explained: mine.explained,
       });
     }
   }

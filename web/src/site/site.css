@@ -657,6 +657,9 @@ h4.own-heading {
 .told > .by {
   margin-top: 4px;
 }
+.told > .by:first-child {
+  margin-top: 0;
+}
 .by,
 .credit,
 .ask-lead,
