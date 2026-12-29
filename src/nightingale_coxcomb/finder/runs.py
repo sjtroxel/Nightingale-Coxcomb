@@ -354,6 +354,16 @@ def same_words(finder_dir: Path, run_id: str) -> frozenset[str]:
     )
 
 
+def built(finder_dir: Path) -> frozenset[str]:
+    """The trials of every build so far. One that stopped partway is finished by its own name."""
+    return frozenset(
+        nct_id
+        for path in sorted((finder_dir / "runs").glob("*/run.json"))
+        if (run := load_run(path.parent))["kind"] == BUILD
+        for nct_id in run["trials"]
+    )
+
+
 @dataclass
 class Evaluation:
     """A run's saved replies, checked. A trial is in ``written`` once all of its lists have an outcome."""

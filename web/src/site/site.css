@@ -41,6 +41,8 @@
   --may: #7a4f2c;
   --say: #8f6410;
   --apply: #6b6f7e;
+  --band: #2b4a78;
+  --on-band: #fcfbfa;
   --table: url(../window/wide-table-100-1920.avif);
   --printed: url(../window/wide-page-100-1920.avif);
   color-scheme: light;
@@ -59,6 +61,8 @@
     --may: #c99f7a;
     --say: #e6bd62;
     --apply: #9da1b0;
+    --band: #3a4868;
+    --on-band: #ece6dc;
     --table: url(../window/wide-table-000-1920.avif);
     --printed: url(../window/wide-page-000-1920.avif);
     color-scheme: dark;
@@ -77,6 +81,8 @@
   --may: #c99f7a;
   --say: #e6bd62;
   --apply: #9da1b0;
+  --band: #3a4868;
+  --on-band: #ece6dc;
   --table: url(../window/wide-table-000-1920.avif);
   --printed: url(../window/wide-page-000-1920.avif);
   color-scheme: dark;
@@ -712,6 +718,280 @@ h4.own-heading {
 }
 .under-home > section {
   margin-top: 76px;
+}
+/* The search, with an example beside it (Phase 6.5 doc section 13.3): three boxes, one above the other. */
+.two {
+  display: grid;
+  gap: 52px;
+}
+.jump {
+  margin-top: 14px;
+}
+#finder {
+  display: grid;
+  gap: 18px;
+  margin-top: 16px;
+}
+/* The form waits for its script. Its place is kept, so that nothing moves when it comes. */
+@media (scripting: enabled) {
+  #finder[hidden] {
+    display: grid !important;
+    visibility: hidden;
+  }
+}
+#finder label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+#finder select {
+  width: 100%;
+  min-height: 54px;
+  padding: 10px 42px 10px 14px;
+  border: 1.5px solid var(--soft);
+  border-radius: 4px;
+  background:
+    linear-gradient(45deg, #0000 50%, var(--link) 50%) right 22px center / 8px 8px no-repeat,
+    linear-gradient(-45deg, #0000 50%, var(--link) 50%) right 14px center / 8px 8px no-repeat,
+    var(--paper);
+  color: var(--ink);
+  font: inherit;
+  text-overflow: ellipsis;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#finder option,
+#finder optgroup {
+  font:
+    400 17px/1.4 system-ui,
+    sans-serif;
+}
+.go {
+  justify-self: start;
+  min-height: 54px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--link);
+  color: var(--paper);
+  font: inherit;
+  font-size: 19px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.go:hover {
+  text-decoration: underline;
+}
+.find .soft {
+  max-width: 38rem;
+  font-size: 16px;
+}
+.find > .world {
+  margin-top: 0;
+}
+.find > * + *:not(.world),
+.example > * + * {
+  margin-top: 12px;
+}
+.example .drawn {
+  max-width: 230px;
+}
+.example h2 {
+  font-size: 26px;
+}
+@media (min-width: 860px) {
+  .jump {
+    display: none;
+  }
+  .two {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 64px;
+  }
+  .example {
+    padding-left: 40px;
+    border-left: 1px solid var(--line);
+  }
+}
+/* The results (doc section 5.5). They take the page over, like a page of their own (his, 2026-12-28): all else is put away,
+   the picture shrinks to a strip, and a colored bar says what was searched for. */
+.showing .sheet > :not(.band, #results) {
+  display: none;
+}
+.showing .picture {
+  height: clamp(120px, 11vw, 150px);
+}
+@media (max-width: 560px) {
+  .showing .picture {
+    height: 172px;
+  }
+}
+/* On the narrowest screens the header takes a line more. */
+@media (max-width: 350px) {
+  .showing .picture {
+    height: 244px;
+  }
+}
+.showing .sheet {
+  margin-top: 0;
+  padding-top: 0;
+}
+.sheet > .band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  margin: 0 calc(-1 * clamp(20px, 5.5vw, 80px));
+  padding: 20px clamp(20px, 5.5vw, 80px);
+  background: var(--band);
+  color: var(--on-band);
+  line-height: 1.45;
+}
+.band :is(span, strong) {
+  display: block;
+}
+.band strong {
+  font:
+    500 27px/1.2 Garamond,
+    Georgia,
+    serif;
+}
+.band button {
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.band button:hover {
+  text-decoration: underline;
+}
+.band button:focus-visible {
+  outline-color: currentColor;
+}
+.sheet > #results {
+  margin-top: 36px;
+}
+.sheet > #results > * + * {
+  margin-top: 14px;
+}
+.sheet > #results > .notice {
+  margin: 22px 0;
+}
+/* Focus goes to it so that it is read out; nothing can be done with it, so it has no ring. */
+#results-h:focus-visible {
+  outline: none;
+}
+.lead {
+  max-width: 38rem;
+}
+#results .place {
+  margin-top: 44px;
+  font:
+    500 28px/1.25 Garamond,
+    Georgia,
+    serif;
+}
+#results .in .place {
+  margin-top: 20px;
+}
+#results .kind {
+  margin-top: 26px;
+  font-size: 18px;
+  font-weight: 650;
+}
+.found,
+.reason {
+  padding: 0;
+  list-style: none;
+}
+.found > li {
+  padding: 16px 0 18px;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.found .title {
+  font:
+    500 23px/1.28 Garamond,
+    Georgia,
+    serif;
+  text-wrap: pretty;
+}
+.found .title a {
+  display: inline-block;
+  padding: 8px 0;
+  color: inherit;
+  text-decoration-color: var(--link);
+  text-decoration-thickness: 1px;
+}
+.found .title a:hover {
+  text-decoration-thickness: 2px;
+}
+.found .soft,
+.have {
+  font-size: 16px;
+}
+.have {
+  color: var(--stand);
+  font-weight: 600;
+}
+@media (min-width: 860px) {
+  .found > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    gap: 4px 40px;
+  }
+  .found .title {
+    grid-row: span 3;
+  }
+}
+#results > .closed {
+  margin-top: 40px;
+}
+#results > .closed + .closed {
+  margin-top: 0;
+  border-top: 0;
+}
+.in {
+  padding-bottom: 26px;
+}
+.in > * + *,
+.in > div > * + * {
+  margin-top: 12px;
+}
+.reason a {
+  display: inline-block;
+  min-height: 44px;
+  padding: 9px 0;
+  font-size: 16px;
+}
+.sheet > #results > .order {
+  max-width: 38rem;
+  margin-top: 28px;
+  font-size: 16px;
+}
+.sheet > #results > .missed {
+  max-width: 38rem;
+  margin-top: 36px;
+  padding: 2px 0 2px 20px;
+  border-left: 3px solid var(--line);
+}
+.trouble {
+  max-width: 40rem;
+  padding: 18px 22px;
+  border: 1.5px solid var(--wood);
+  border-radius: 4px;
+}
+.trouble p + p,
+.missed p + p {
+  margin-top: 10px;
 }
 .under-home > section > p {
   max-width: 38rem;

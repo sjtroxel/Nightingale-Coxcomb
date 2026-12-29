@@ -38,6 +38,7 @@ const pages = new Map(
       script: "/assets/m.js",
       pageScript: "/assets/p.js",
       finderScript: "/f.js",
+      searchScript: "/search.js",
       fonts: [],
     },
   }).map(({ path, html }) => [path, html]),

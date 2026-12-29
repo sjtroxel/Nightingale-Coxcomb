@@ -3,12 +3,17 @@
  * can't do. Who made it is the footer's, on every page (his, 2026-12-27).
  */
 import { Notice } from "../parts/Notice";
-import type { Summary } from "../read/summary";
 import { HELP } from "../routes";
 import { longDate } from "../words";
 import type { Say } from "../words";
 
-export function AboutPage({ say, snapshot }: { say: Say; snapshot: Summary["snapshot"] }) {
+interface AboutPageProps {
+  say: Say;
+  /** The days the trials were copied: the stories', then the search's. */
+  copied: readonly [stories: string, search: string];
+}
+
+export function AboutPage({ say, copied: [stories, search] }: AboutPageProps) {
   return (
     <>
       <h1>{say("heading-about")}</h1>
@@ -19,10 +24,15 @@ export function AboutPage({ say, snapshot }: { say: Say; snapshot: Summary["snap
         <p>{say("about-stories-words")}</p>
         <p>{say("about-names")}</p>
         <h3>{say("about-trials")}</h3>
-        <p>{say("about-trials-words", { copied: longDate(snapshot.date) })}</p>
+        <p>{say("about-trials-words", { stories: longDate(stories), search: longDate(search) })}</p>
+        <h3>{say("about-search")}</h3>
+        <p>{say("about-search-sent")}</p>
+        <p>{say("about-search-checks")}</p>
         <h3>{say("about-plain")}</h3>
         <p>{say("about-plain-words")}</p>
         <p>{say("about-plain-checks")}</p>
+        <p>{say("about-plain-search")}</p>
+        <p>{say("about-plain-nobody")}</p>
       </section>
       <section aria-labelledby="limits">
         <h2 id="limits">{say("about-limits")}</h2>

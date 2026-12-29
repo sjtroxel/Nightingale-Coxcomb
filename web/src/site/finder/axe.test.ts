@@ -16,6 +16,7 @@ const pages = renderFinder({
     script: "/m.js",
     pageScript: "/p.js",
     finderScript: "/f.js",
+    searchScript: "/search.js",
     fonts: [],
   },
 });

@@ -5,8 +5,9 @@ It decides and measures; ``run.py`` spends. Three rules:
 1. **Only a lock whose rehearsal met the bar is built.** ``passed`` looks for a rehearsal that ran the very
    bytes of ``lock.toml`` and whose ``result.json`` says ``met``.
 2. **Nothing is paid for twice.** Trials that a rehearsal wrote and read under the same prompts, models and
-   settings are left out of the build. A saved reply of any run to a request the build would send, the same
-   byte for byte, is used in its place (``runs.answers``). The checks in code are run over both again.
+   settings are left out of the build, and so are the trials of an earlier build. A saved reply of any
+   run to a request the build would send, the same byte for byte, is used in its place
+   (``runs.answers``). The checks in code are run over both again.
 3. **A Batch is as large as four limits let it be.** Its projection, 1.5 times the measured cost, fits line
    8's room; its measured cost leaves the ``RESERVE``; and its true worst case is at most half of the balance
    and of the organization's room, and within the workspace's. (Past half, ``spend.authorize`` asks for a
@@ -27,7 +28,9 @@ from nightingale_coxcomb.finder import lock, order, plain, rehearsal, report, ru
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run import spend
 
-GROUPS = 2  # of ``order.py``: the trials that take nobody over 30
+# Of ``order.py``: the trials that take nobody over 30, and since 2026-12-29 (his) the treatment
+# trials that take nobody over 40.
+GROUPS = 3
 LOST_IN_100 = 3  # the bar's own row, held to again before a reader is paid
 WITHHELD_IN_100 = 25  # of the lines read; the rehearsal that passed had 14
 ENOUGH_READ = 200  # lines, before that share says anything
@@ -48,7 +51,7 @@ def passed(finder_dir: Path, body: bytes) -> str:
 
 
 def published(finder_dir: Path) -> tuple[str, ...]:
-    """Every trial of the first two groups, in the order the methods page publishes."""
+    """Every trial of the first ``GROUPS`` groups, in the order the methods page publishes."""
     found = snapshot.load(snapshot.latest(finder_dir / "snapshot"))
     placed = [
         path.stem
@@ -64,12 +67,25 @@ def in_order(nct_ids: Collection[str], wanted: Sequence[str]) -> list[str]:
     return sorted(nct_ids, key=lambda n: (place.get(n, len(place)), n))
 
 
-def a_line(finder_dir: Path, passed_run: str, own: runs.Evaluation | None) -> dict[str, Decimal]:
-    """What a line costs at each stage: as the rehearsal measured it, or this build if that is higher."""
+def measured_in(finder_dir: Path, run_id: str, passed_run: str) -> str:
+    """The run that says what a line costs: the last build before this one that paid for every stage, which
+    is many times the size of a rehearsal; or, when there is none, the rehearsal."""
+    found = []
+    for path in sorted((finder_dir / "runs").glob("*/run.json")):
+        run = runs.load_run(path.parent)
+        if run["kind"] != runs.BUILD or run["run_id"] == run_id:
+            continue
+        if all(report.cost_of(runs.stage_of(path.parent, s), m)[3] for s, m in runs.MODELS.items()):
+            found.append((run["date"], run["run_id"]))
+    return str(max(found)[1]) if found else passed_run
+
+
+def a_line(finder_dir: Path, measured: str, own: runs.Evaluation | None) -> dict[str, Decimal]:
+    """What a line costs at each stage: as ``measured_in`` has it, or this build if that is higher."""
     found = {}
     for stage, model in runs.MODELS.items():
         costs = []
-        states = [runs.stage_of(finder_dir / "runs" / passed_run, stage)]
+        states = [runs.stage_of(finder_dir / "runs" / measured, stage)]
         if own is not None:
             states.append(own.stage(stage))
         for state in states:
@@ -77,7 +93,7 @@ def a_line(finder_dir: Path, passed_run: str, own: runs.Evaluation | None) -> di
             if lines:
                 costs.append(total / lines)
         if not costs:
-            raise RunError(f"{passed_run} has no measured cost for the {stage} stage")
+            raise RunError(f"{measured} has no measured cost for the {stage} stage")
         found[stage] = max(costs)
     return found
 

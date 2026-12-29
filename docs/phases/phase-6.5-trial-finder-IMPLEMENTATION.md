@@ -1,6 +1,6 @@
 # Phase 6.5 — The Trial Finder: IMPLEMENTATION
 
-> **APPROVED 2026-12-28 ~7:37 AM (his): D1 to D5, all as recommended.** Drafted 2026-12-27, evening (Opus); D6 was approved that afternoon (~4:15 PM, "asap") and done the same evening (§13.1). **Steps 0 to 4 are done (§13.2 to §13.6); he read the list of cancers on 2026-12-28.** Step 5 was done 2026-12-29 (§13.7).
+> **APPROVED 2026-12-28 ~7:37 AM (his): D1 to D5, all as recommended.** Drafted 2026-12-27, evening (Opus); D6 was approved that afternoon (~4:15 PM, "asap") and done the same evening (§13.1). **Steps 0 to 4 are done (§13.2 to §13.6); he read the list of cancers on 2026-12-28.** Step 5 was done 2026-12-29 (§13.7), and step 6 the same day (§13.8), its words approved.
 > Written from the approved scope doc `phase-6.5-trial-finder.md`; its companion `phase-6.6-own-situation.md`; Phase 6 Part A's IMPLEMENTATION doc (§7, §8, §10, §14); Phase 5 Part B's (§8, §10, §11, §18);
 > `planning/03` §4, `planning/06`, `docs/DATA-LICENSES.md`; the code this builds on; and measurements made against ClinicalTrials.gov the same evening (§2).
 > Each step is marked `[done]` with its date when it lands. This doc may turn out wrong; it may not be silently wrong.
@@ -107,6 +107,7 @@ fails. On the four stories' exact ages, the age rule must also equal Phase 5's.
 
 ### 5.4 Asking ClinicalTrials.gov
 
+- *Patched 2026-12-29 (§13.8): the filter for children says which side of 18 the age is on, and the page says so.*
 - **What is sent:** the cancer's search words, "recruiting", "United States", and "children" (left out for ages 18 to 21), and the list of fields wanted. **Never the age or the state.** The wider list is a second search, sent only when the reader opens it.
 - **How:** `fetch` without credentials, so the cookie its API sets is not kept; 15 seconds, then it gives up; every page of results followed; one small call for the date the data was processed, which its Terms ask to be shown.
 - **When it fails** (no network, an error, an answer that isn't what we expect, or zero trials): one plain sentence, the live search's link, NCI's phone line. Never an empty list.
@@ -258,7 +259,7 @@ He asked for Opus throughout while usage counts half, to 2027-01-03; after that,
 | **3** `[done 12/28]` (§13.5) | The pages of all ~~618~~ 622, without plain words; the freshness check; notes | **commit** | 12/30 |
 | **4** `[done 12/28]` (§13.6; the bar met on the fifth try) | The runner and prompts; the first two requests; development; the lock; the rehearsal and its bar | typed yes a Batch; **commit, before the build** | 12/31-01/01 |
 | **5** `[done 12/29]` (§13.7) | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
-| 6 | The home page and results, for good; the words | approves the words; **commit, with 5** | 01/01-01/02 |
+| **6** `[done 12/29]` (§13.8) | The home page and results, for good; the words | approves the words; **commit, with 5** | 01/01-01/02 |
 | 7 | Every screen in three engines; the failure and privacy tests; a fresh reader told nothing; `docs/finder-explained.md`; the close | his phone; **commit** | 01/03 |
 
 Steps 5 and 6 can run side by side. *The dates are a sketch.* Nothing is deployed (Phase 6 decision 3).
@@ -717,6 +718,39 @@ The browser check has an explained page as a type of its own (13 types, Chromium
 **Five new pieces of wording are Claude's drafts** (48 in all wait for step 6): `finder-explained`, `introduces`, `notice-plain`, `choose-keep-questions`, `finder-description-plain`.
 
 **For step 6:** the about page still says that Claude wrote the plain words "beside a story", and names the readers of the 32 only.
+
+### 13.8 Step 6: the home page, the search and the results
+
+**As built, 2026-12-29 (afternoon). $0.** The home page is version C (§13.3), and the search on it is real. All 622 trial pages can be reached now. Every page's header has a fourth link, "Find trials". **His part is open: the words, and a look on his phone.**
+
+- **The code:** `web/src/site/finder/`: `ask.ts` (what is sent, what counts as an answer), `sort.ts` (which list a trial goes on, by `rules.ts`), `found.ts` (the results as elements), `search.ts` (the page). 5.7 KB compressed; all scripts 8.5 of the 25 KB allowed. The boxes are `parts/Find.tsx`.
+- **The search asks ClinicalTrials.gov and nobody else.** *Differs from §5.4,* where our own list of trials with a page was a second file to fetch: that list, the cancers and the words are in the home page itself, so there is nothing of ours that can fail to load. The policy's `'self'` is left for Phase 6.6.
+- **Tried on the live registry:** ALL at 4 in Missouri gave 78 trials, 10 of them in Missouri. Opening a trial from the wider list and going back returned to the same place, with the same lists open and the focus on the same trial.
+
+**What making it found:**
+
+1. **The preview's sentence on what is sent was not quite true.** It said the age stays on the device. The filter for children is left out from 18 on, so ClinicalTrials.gov can tell which side of 18 it is. The page now says that the name of the cancer, and whether the child is under 18, are sent. A test holds that ages 0 to 17 send the same words, and 18 to 21 the same.
+2. **A short list would have looked like a whole one.** The answer has a count of its own, and an answer with fewer trials than its count is now a failure. One record that can't be read is named among those set aside, not dropped, and does not stop the others.
+3. **"Skip to content" would have thrown a reader out of the results.** It goes to them now. The header's links to parts of the home page leave the results for that part.
+4. **The preview said that no trial had a place in the state** when the only ones there were for adults. It says so now only when none has.
+5. **The focus stayed on the button just hidden** until the answer came. The browser check found it, not the unit tests.
+6. **The about page said this site asks for nothing about a child.** It says now what the search sends, what checks it uses, and that the search's plain words were read by Claude models only.
+
+**Decided while building:** the wider list is called "Trials that name a wider group of cancers", not "open to", since many of them won't take a child with this cancer. A sentence says "this cancer", and the bar above it has the name. The age and the state are never asked for or shown in the address.
+
+**How it was tried:** 39 tests on the real home page with the snapshot's own answers, each failure of §12 item 3 among them. Ten breaks on purpose: nine caught, and the tenth (a trial only for adults also in the main list) after the test was made stricter. The browser check has four new page types, a search each: 17 types, 242 looks in Chromium and 208 in Safari's engine with nothing found.
+Firefox found two, both the long title partly out of sight that §13.5 leaves to step 7.
+
+**Known, and left:** `pages.py` runs neighbouring links together ("Find trialsStories"), so it does not see that the header says "trials" before the page has said "clinical trials". Short labels in the header are kept.
+
+**THE WORDS ARE APPROVED (his, 2026-12-29, ~1:01 PM): all 142,** and "can still be in the trial" stays (161 lines): each is true of its rule, and the sentence above the rules says that one card is about one rule only. No entry of `copy.json` is a draft now. *Open: his phone.*
+
+**Group 3: YES (his, 2026-12-29, ~12:15 PM):** the treatment trials that take nobody over 40, 32 trials, 1,402 lines. `build-2` writes and reads them; `build.GROUPS` is 3. **Made ready, free:**
+
+- **A second build would have paid for the first one's trials again:** it left out only what the rehearsals had read. It leaves out every earlier build's trials now.
+- **What a line costs** comes from the last build, not from the rehearsal, which is a sixth of its size. The rehearsal's figure came to $0.970 where $0.970 was free, so it could have stopped one trial short; the build's comes to about $0.86.
+- **Played whole with a made-up API** on copies of the ledger and the real trials: 8 Batches, one key, three yeses, $0.53 left on line 8 with the $0.50 in it. At 1.2 times the cost it stops by itself with 24 of the 32 read, and keeps the $0.50.
+- *After it, as after `build-1`:* the last read by Opus, `held-back.json`, `words/` and `figures.json` built again, and the pages.
 
 ## 14. Definition of done
 

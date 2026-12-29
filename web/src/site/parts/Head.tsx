@@ -13,6 +13,8 @@ export interface Assets {
   pageScript: string;
   /** The script of a trial the finder lists (src/site/finder/trial.ts). */
   finderScript: string;
+  /** The home page's own, the search (src/site/finder/search.ts). */
+  searchScript: string;
   /** The fonts to fetch first: the two upright ones. */
   fonts: readonly string[];
 }
@@ -26,6 +28,8 @@ export interface PageHead {
   follows: boolean;
   /** Whether the page asks ClinicalTrials.gov if its rules have changed. */
   asks: boolean;
+  /** Whether the page has the search. */
+  searches: boolean;
 }
 
 /**
@@ -73,6 +77,7 @@ export function Head({ page, assets, build }: { page: PageHead; assets: Assets; 
       <script src={assets.script} />
       {page.follows && <script src={assets.pageScript} defer />}
       {page.asks && <script src={assets.finderScript} defer />}
+      {page.searches && <script src={assets.searchScript} defer />}
     </head>
   );
 }

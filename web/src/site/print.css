@@ -20,6 +20,8 @@
   --may: #7a4f2c;
   --say: #8f6410;
   --apply: #6b6f7e;
+  --band: #2b4a78;
+  --on-band: #fcfbfa;
   --crayon-paper: #fcfbfa;
   --crayon-ink: #22283a;
   --crayon-wood: #a5673c;
@@ -54,8 +56,20 @@ footer p {
 .q-print,
 .note label,
 .note textarea,
+.band button,
+.trouble button,
+#finder,
+.jump,
 .copyright {
   display: none !important;
+}
+
+/* A browser leaves the bar's ground off the paper, and its light words with it. */
+.sheet > .band {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--ink);
 }
 
 /* One plain sheet, with the site's name at its head. */

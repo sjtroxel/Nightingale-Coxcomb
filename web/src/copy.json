@@ -124,19 +124,24 @@
           "text": "The children in the stories are made up. The plain words were written by an AI model and have not been checked by a doctor. None of this has been tested on children's medical records."
         },
         {
-          "key": "lead-1",
+          "key": "lead",
           "voice": "own",
-          "text": "Every clinical trial has a long list of rules about who can take part. Here are four made-up children and real childhood cancer trials."
+          "text": "Every clinical trial has a long list of rules about who can take part. Here you can look up the childhood cancer trials that are recruiting now, and read those rules one at a time."
         },
         {
-          "key": "lead-2",
+          "key": "nav-find",
           "voice": "own",
-          "text": "Each rule is shown in the trial's own words, most with plain words beside them, and many with a question to bring to the care team."
+          "text": "Find trials"
         },
         {
           "key": "stories-heading",
           "voice": "own",
-          "text": "Four stories"
+          "text": "Four made-up examples"
+        },
+        {
+          "key": "stories-line",
+          "voice": "own",
+          "text": "Want to see what a trial's rules look like first? Each of these made-up children is read beside eight real trials."
         },
         {
           "key": "heading-help",
@@ -156,7 +161,7 @@
         {
           "key": "not-found",
           "voice": "own",
-          "text": "This page isn't here. The stories are on the home page."
+          "text": "This page isn't here. The search and the stories are on the home page."
         },
         {
           "key": "independence",
@@ -628,8 +633,23 @@
         {
           "key": "about-trials-words",
           "voice": "own",
-          "text": "The trials are real. Their rules were copied from ClinicalTrials.gov on {copied}, and they may have changed since then. Every trial's page links to its live record.",
-          "slots": ["copied"]
+          "text": "The trials are real. Their rules were copied from ClinicalTrials.gov on {stories} for the stories and on {search} for the search, and they may have changed since then. Every trial's page links to its live record.",
+          "slots": ["stories", "search"]
+        },
+        {
+          "key": "about-search",
+          "voice": "own",
+          "text": "The search"
+        },
+        {
+          "key": "about-search-sent",
+          "voice": "own",
+          "text": "When you search, your browser asks ClinicalTrials.gov for the recruiting trials of one kind of cancer. It sends the name of the cancer and whether your child is under 18. The exact age and the state stay on your device."
+        },
+        {
+          "key": "about-search-checks",
+          "voice": "own",
+          "text": "The same simple checks are used for everyone: the trial names the cancer in its title, conditions or keywords, it is open to the age you chose, and a place in the United States is recruiting. No AI model takes part in the search, and it doesn't say which trials are better."
         },
         {
           "key": "about-plain",
@@ -639,12 +659,22 @@
         {
           "key": "about-plain-words",
           "voice": "own",
-          "text": "Claude also read each trial's rules beside a story and wrote the plain words and the questions."
+          "text": "For the stories, Claude read each trial's rules beside a story and wrote the plain words and the questions."
         },
         {
           "key": "about-plain-checks",
           "voice": "own",
-          "text": "Another Claude model and one from a second company then checked that work, and a third company's model checked where those two didn't agree. What they found wrong was left out. No person has checked the plain words, and no doctor has."
+          "text": "Another Claude model and one from a second company then checked that work, and a third company's model checked where those two didn't agree. What they found wrong was left out."
+        },
+        {
+          "key": "about-plain-search",
+          "voice": "own",
+          "text": "For the trials in the search, Claude wrote the plain words and the questions from the rules alone. Two Claude models then checked every one, and a third read the ones most likely to be wrong. What they found wrong was left out. No other company's model checked these."
+        },
+        {
+          "key": "about-plain-nobody",
+          "voice": "own",
+          "text": "No person has checked any of the plain words, and no doctor has."
         },
         {
           "key": "about-limits",
@@ -659,7 +689,7 @@
         {
           "key": "about-private",
           "voice": "own",
-          "text": "This site doesn't ask for any information about you or your child, and it has no ads."
+          "text": "This site never receives what you choose in the search or write in a note. It has no accounts, no tracking and no ads."
         },
         {
           "key": "questions-heading",
@@ -754,303 +784,681 @@
           "key": "title-finder",
           "voice": "own",
           "text": "Clinical trial {nct}",
-          "slots": ["nct"],
-          "draft": true
+          "slots": ["nct"]
         },
         {
           "key": "finder-description",
           "voice": "own",
           "text": "The rules of clinical trial {nct}, in the trial's own words.",
-          "slots": ["nct"],
-          "draft": true
+          "slots": ["nct"]
         },
         {
           "key": "finder-description-plain",
           "voice": "own",
           "text": "The rules of clinical trial {nct}, in the trial's own words and in plain words.",
-          "slots": ["nct"],
-          "draft": true
+          "slots": ["nct"]
         },
         {
           "key": "finder-preview-title",
           "voice": "own",
-          "text": "A clinical trial's rules, one at a time",
-          "draft": true
+          "text": "A clinical trial's rules, one at a time"
         },
         {
           "key": "finder-preview-line",
           "voice": "own",
-          "text": "Copied from ClinicalTrials.gov, in the trial's own words.",
-          "draft": true
+          "text": "Copied from ClinicalTrials.gov, in the trial's own words."
         },
         {
           "key": "finder-kicker",
           "voice": "own",
-          "text": "A clinical trial",
-          "draft": true
+          "text": "A clinical trial"
         },
         {
           "key": "fact-studies",
           "voice": "own",
-          "text": "Studies",
-          "draft": true
+          "text": "Studies"
         },
         {
           "key": "fact-more",
           "voice": "own",
           "text": "and {count} more",
-          "slots": ["count"],
-          "draft": true
+          "slots": ["count"]
         },
         {
           "key": "fact-kind",
           "voice": "own",
-          "text": "Kind",
-          "draft": true
+          "text": "Kind"
         },
         {
           "key": "fact-ages",
           "voice": "own",
-          "text": "Ages",
-          "draft": true
+          "text": "Ages"
         },
         {
           "key": "kind-treats",
           "voice": "own",
-          "text": "Tests a treatment",
-          "draft": true
+          "text": "Tests a treatment"
         },
         {
           "key": "kind-watches",
           "voice": "own",
-          "text": "Observes people, and doesn't choose their treatment",
-          "draft": true
+          "text": "Observes people, and doesn't choose their treatment"
         },
         {
           "key": "kind-other",
           "voice": "own",
-          "text": "Another kind of study",
-          "draft": true
+          "text": "Another kind of study"
         },
         {
           "key": "ages-range",
           "voice": "own",
           "text": "{from} to {to}",
-          "slots": ["from", "to"],
-          "draft": true
+          "slots": ["from", "to"]
         },
         {
           "key": "ages-from",
           "voice": "own",
           "text": "{from} and older",
-          "slots": ["from"],
-          "draft": true
+          "slots": ["from"]
         },
         {
           "key": "ages-to",
           "voice": "own",
           "text": "Up to {to}",
-          "slots": ["to"],
-          "draft": true
+          "slots": ["to"]
         },
         {
           "key": "ages-any",
           "voice": "own",
-          "text": "Any age",
-          "draft": true
+          "text": "Any age"
         },
         {
           "key": "fresh-asking",
           "voice": "own",
-          "text": "Checking ClinicalTrials.gov for changes...",
-          "draft": true
+          "text": "Checking ClinicalTrials.gov for changes..."
         },
         {
           "key": "fresh-same",
           "voice": "own",
           "text": "Checked on {today}: these are still the trial's rules on ClinicalTrials.gov.",
-          "slots": ["today"],
-          "draft": true
+          "slots": ["today"]
         },
         {
           "key": "fresh-closed",
           "voice": "own",
-          "text": "ClinicalTrials.gov says this trial is not recruiting now. Its rules are still here to read.",
-          "draft": true
+          "text": "ClinicalTrials.gov says this trial is not recruiting now. Its rules are still here to read."
         },
         {
           "key": "fresh-changed",
           "voice": "own",
           "text": "This trial's rules have changed since this site copied them on {copied}. Here they are as they stand today.",
-          "slots": ["copied"],
-          "draft": true
+          "slots": ["copied"]
         },
         {
           "key": "fresh-none",
           "voice": "own",
           "text": "This site couldn't check for changes just now. These are the rules as they were on {copied}.",
-          "slots": ["copied"],
-          "draft": true
+          "slots": ["copied"]
         },
         {
           "key": "fresh-script",
           "voice": "own",
           "text": "This page needs JavaScript to check whether the rules have changed. These are the rules as they were on {copied}.",
-          "slots": ["copied"],
-          "draft": true
+          "slots": ["copied"]
         },
         {
           "key": "fresh-link",
           "voice": "own",
-          "text": "See the live record",
-          "draft": true
+          "text": "See the live record"
         },
         {
           "key": "now-heading",
           "voice": "own",
-          "text": "The trial's rules today",
-          "draft": true
+          "text": "The trial's rules today"
         },
         {
           "key": "finder-unexplained",
           "voice": "own",
-          "text": "This site hasn't put this trial's rules in plain words yet. Here they are as the trial wrote them, one at a time.",
-          "draft": true
+          "text": "This site hasn't put this trial's rules in plain words yet. Here they are as the trial wrote them, one at a time."
         },
         {
           "key": "finder-explained",
           "voice": "own",
-          "text": "Each card is about one rule only. The people who run the trial look at all of the rules together before they decide who can take part.",
-          "draft": true
+          "text": "Each card is about one rule only. The people who run the trial look at all of the rules together before they decide who can take part."
         },
         {
           "key": "notice-plain",
           "voice": "own",
-          "text": "The plain words were written by an AI model and have not been checked by a doctor.",
-          "draft": true
+          "text": "The plain words were written by an AI model and have not been checked by a doctor."
         },
         {
           "key": "introduces",
           "voice": "own",
-          "text": "This line introduces the rules listed under it.",
-          "draft": true
+          "text": "This line introduces the rules listed under it."
         },
         {
           "key": "whole-heading",
           "voice": "own",
-          "text": "The trial's rules",
-          "draft": true
+          "text": "The trial's rules"
         },
         {
           "key": "whole-lead",
           "voice": "own",
-          "text": "This site couldn't separate this trial's rules into two lists, so here they are whole, just as the trial wrote them.",
-          "draft": true
+          "text": "This site couldn't separate this trial's rules into two lists, so here they are whole, just as the trial wrote them."
         },
         {
           "key": "list-people-inclusion",
           "voice": "own",
-          "text": "The trial is looking for people who...",
-          "draft": true
+          "text": "The trial is looking for people who..."
         },
         {
           "key": "list-people-exclusion",
           "voice": "own",
-          "text": "The trial can't include people who...",
-          "draft": true
+          "text": "The trial can't include people who..."
         },
         {
           "key": "ask-rule",
           "voice": "own",
           "text": "Ask about rule {number}",
-          "slots": ["number"],
-          "draft": true
+          "slots": ["number"]
         },
         {
           "key": "ask-rule-on",
           "voice": "own",
           "text": "Rule {number} is on your list. Add a note",
-          "slots": ["number"],
-          "draft": true
+          "slots": ["number"]
         },
         {
           "key": "card-notice-own",
           "voice": "own",
-          "text": "Please talk this over with the care team. It is not a decision.",
-          "draft": true
+          "text": "Please talk this over with the care team. It is not a decision."
         },
         {
           "key": "choose-heading",
           "voice": "own",
-          "text": "Rules to ask about",
-          "draft": true
+          "text": "Rules to ask about"
         },
         {
           "key": "choose-lead",
           "voice": "own",
-          "text": "Check the rules you want to ask the care team about.",
-          "draft": true
+          "text": "Check the rules you want to ask the care team about."
         },
         {
           "key": "choose-ask",
           "voice": "own",
-          "text": "For each one, you could ask: What does this rule mean for us?",
-          "draft": true
+          "text": "For each one, you could ask: What does this rule mean for us?"
         },
         {
           "key": "choose-keep",
           "voice": "own",
-          "text": "A space for a note opens under each rule you check. Your choices and notes are not saved or sent anywhere. Print them before you leave this page, or they may be lost.",
-          "draft": true
+          "text": "A space for a note opens under each rule you check. Your choices and notes are not saved or sent anywhere. Print them before you leave this page, or they may be lost."
         },
         {
           "key": "choose-keep-questions",
           "voice": "own",
-          "text": "A space for a note opens under each question you check. Your choices and notes are not saved or sent anywhere. Print them before you leave this page, or they may be lost.",
-          "draft": true
+          "text": "A space for a note opens under each question you check. Your choices and notes are not saved or sent anywhere. Print them before you leave this page, or they may be lost."
         },
         {
           "key": "note-label",
           "voice": "own",
-          "text": "A note for yourself. It stays on this page and prints with the rule.",
-          "draft": true
+          "text": "A note for yourself. It stays on this page and prints with the rule."
         },
         {
           "key": "note-printed",
           "voice": "own",
-          "text": "Your note:",
-          "draft": true
+          "text": "Your note:"
         },
         {
           "key": "rules-chosen-one",
           "voice": "own",
-          "text": "1 rule chosen",
-          "draft": true
+          "text": "1 rule chosen"
         },
         {
           "key": "rules-chosen-many",
           "voice": "own",
           "text": "{count} rules chosen",
-          "slots": ["count"],
-          "draft": true
+          "slots": ["count"]
         },
         {
           "key": "print-rules",
           "voice": "own",
-          "text": "Print these rules",
-          "draft": true
+          "text": "Print these rules"
         },
         {
           "key": "print-rules-chosen",
           "voice": "own",
-          "text": "Print the rules you chose",
-          "draft": true
+          "text": "Print the rules you chose"
         },
         {
           "key": "source-words-whole",
           "voice": "own",
-          "text": "The rules are the trial's own words, from its record on ClinicalTrials.gov.",
-          "draft": true
+          "text": "The rules are the trial's own words, from its record on ClinicalTrials.gov."
+        },
+        {
+          "key": "find-heading",
+          "voice": "own",
+          "text": "Look up clinical trials"
+        },
+        {
+          "key": "find-cancer",
+          "voice": "own",
+          "text": "Kind of cancer"
+        },
+        {
+          "key": "find-choose-cancer",
+          "voice": "own",
+          "text": "Choose one"
+        },
+        {
+          "key": "find-other",
+          "voice": "own",
+          "text": "Something else, or not sure"
+        },
+        {
+          "key": "find-age",
+          "voice": "own",
+          "text": "Age"
+        },
+        {
+          "key": "find-choose-age",
+          "voice": "own",
+          "text": "Choose"
+        },
+        {
+          "key": "find-under-1",
+          "voice": "own",
+          "text": "Under 1"
+        },
+        {
+          "key": "find-state",
+          "voice": "own",
+          "text": "State (if you like)"
+        },
+        {
+          "key": "find-any-state",
+          "voice": "own",
+          "text": "Any state"
+        },
+        {
+          "key": "find-abroad",
+          "voice": "own",
+          "text": "I live in another country"
+        },
+        {
+          "key": "find-button",
+          "voice": "own",
+          "text": "Show the trials"
+        },
+        {
+          "key": "find-sent",
+          "voice": "own",
+          "text": "This sends the name of the cancer, and whether your child is under 18, to ClinicalTrials.gov, the U.S. government's list of clinical trials. The exact age and the state stay on this device."
+        },
+        {
+          "key": "find-no-script",
+          "voice": "own",
+          "text": "The search needs JavaScript, which is turned off here. You can still search the government's own list, or call the National Cancer Institute at the number below."
+        },
+        {
+          "key": "find-where",
+          "voice": "own",
+          "text": "This site covers trials with a place in the United States. ClinicalTrials.gov lists trials in other countries too."
+        },
+        {
+          "key": "find-world",
+          "voice": "own",
+          "text": "Search trials in every country"
+        },
+        {
+          "key": "example-heading",
+          "voice": "own",
+          "text": "Or see an example first"
+        },
+        {
+          "key": "example-line",
+          "voice": "own",
+          "text": "Nora is four, and she is made up. Her story is read beside eight real leukemia trials, so you can see what the rules look like."
+        },
+        {
+          "key": "found-search",
+          "voice": "own",
+          "text": "Your search"
+        },
+        {
+          "key": "found-age",
+          "voice": "own",
+          "text": "Age {age}",
+          "slots": ["age"]
+        },
+        {
+          "key": "found-change",
+          "voice": "own",
+          "text": "Change the search"
+        },
+        {
+          "key": "found-asking-heading",
+          "voice": "own",
+          "text": "Looking..."
+        },
+        {
+          "key": "found-asking",
+          "voice": "own",
+          "text": "Asking ClinicalTrials.gov."
+        },
+        {
+          "key": "found-heading-none",
+          "voice": "own",
+          "text": "No trials to list"
+        },
+        {
+          "key": "found-heading-one",
+          "voice": "own",
+          "text": "1 trial"
+        },
+        {
+          "key": "found-heading-many",
+          "voice": "own",
+          "text": "{count} trials",
+          "slots": ["count"]
+        },
+        {
+          "key": "found-none",
+          "voice": "own",
+          "text": "ClinicalTrials.gov lists no recruiting trials that name this cancer, are open to {ages}, and have a place in the United States.",
+          "slots": ["ages"]
+        },
+        {
+          "key": "found-one",
+          "voice": "own",
+          "text": "ClinicalTrials.gov lists 1 recruiting trial that names this cancer, is open to {ages}, and has a place in the United States.",
+          "slots": ["ages"]
+        },
+        {
+          "key": "found-many",
+          "voice": "own",
+          "text": "ClinicalTrials.gov lists {count} recruiting trials that name this cancer, are open to {ages}, and have a place in the United States.",
+          "slots": ["count", "ages"]
+        },
+        {
+          "key": "found-ages",
+          "voice": "own",
+          "text": "{age}-year-olds",
+          "slots": ["age"]
+        },
+        {
+          "key": "found-ages-babies",
+          "voice": "own",
+          "text": "babies under 1"
+        },
+        {
+          "key": "found-adults-one",
+          "voice": "own",
+          "text": "1 of them is only for people 18 and older, in a list of its own below."
+        },
+        {
+          "key": "found-adults-many",
+          "voice": "own",
+          "text": "{count} of them are only for people 18 and older, in a list of their own below.",
+          "slots": ["count"]
+        },
+        {
+          "key": "found-abroad",
+          "voice": "own",
+          "text": "This site only lists trials with a place in the United States."
+        },
+        {
+          "key": "found-abroad-link",
+          "voice": "own",
+          "text": "See trials for this cancer in every country on ClinicalTrials.gov"
+        },
+        {
+          "key": "found-not-advice",
+          "voice": "own",
+          "text": "Being on this list doesn't mean a trial is right for your child, or that it would take them. Each one has its own rules, and only its own team can say."
+        },
+        {
+          "key": "found-live",
+          "voice": "own",
+          "text": "See the live list on ClinicalTrials.gov"
+        },
+        {
+          "key": "found-order",
+          "voice": "own",
+          "text": "In each group, the trials are in order of their ID numbers, and the order doesn't mean anything. This is from data ClinicalTrials.gov processed on {day}.",
+          "slots": ["day"]
+        },
+        {
+          "key": "place-here",
+          "voice": "own",
+          "text": "With a place in {state} ({count})",
+          "slots": ["state", "count"]
+        },
+        {
+          "key": "place-none",
+          "voice": "own",
+          "text": "None of them has a place in {state} that is recruiting now.",
+          "slots": ["state"]
+        },
+        {
+          "key": "place-others",
+          "voice": "own",
+          "text": "In other states ({count})",
+          "slots": ["count"]
+        },
+        {
+          "key": "place-all",
+          "voice": "own",
+          "text": "Across the United States ({count})",
+          "slots": ["count"]
+        },
+        {
+          "key": "group-treats",
+          "voice": "own",
+          "text": "Studies that test a treatment ({count})",
+          "slots": ["count"]
+        },
+        {
+          "key": "group-others",
+          "voice": "own",
+          "text": "Other studies ({count})",
+          "slots": ["count"]
+        },
+        {
+          "key": "group-others-what",
+          "voice": "own",
+          "text": "These include registries, surveys, supportive care, and studies that only observe."
+        },
+        {
+          "key": "row-place",
+          "voice": "own",
+          "text": "1 place: {place}",
+          "slots": ["place"]
+        },
+        {
+          "key": "row-places-state",
+          "voice": "own",
+          "text": "{count} places in {state}",
+          "slots": ["count", "state"]
+        },
+        {
+          "key": "row-places-states",
+          "voice": "own",
+          "text": "{count} places in {states} states",
+          "slots": ["count", "states"]
+        },
+        {
+          "key": "row-more",
+          "voice": "own",
+          "text": "and {count} more in {state}",
+          "slots": ["count", "state"]
+        },
+        {
+          "key": "row-facts",
+          "voice": "own",
+          "text": "Ages: {ages}. {kind}.",
+          "slots": ["ages", "kind"]
+        },
+        {
+          "key": "have-words",
+          "voice": "own",
+          "text": "Rules here, with plain words"
+        },
+        {
+          "key": "have-rules",
+          "voice": "own",
+          "text": "Rules here, not in plain words yet"
+        },
+        {
+          "key": "have-whole",
+          "voice": "own",
+          "text": "Rules here, as one long text"
+        },
+        {
+          "key": "have-none",
+          "voice": "own",
+          "text": "This site has no copy of this one yet. It opens on ClinicalTrials.gov."
+        },
+        {
+          "key": "have-adults",
+          "voice": "own",
+          "text": "Opens on ClinicalTrials.gov"
+        },
+        {
+          "key": "adults-heading",
+          "voice": "own",
+          "text": "Trials only for people 18 and older ({count})",
+          "slots": ["count"]
+        },
+        {
+          "key": "adults-words",
+          "voice": "own",
+          "text": "For now, this site only copies the rules of trials that take people under 18. These trials don't, so each one opens on ClinicalTrials.gov, where you can read all about it."
+        },
+        {
+          "key": "wide-heading",
+          "voice": "own",
+          "text": "Trials that name a wider group of cancers"
+        },
+        {
+          "key": "wide-words",
+          "voice": "own",
+          "text": "These don't name this cancer. They name a wider group, such as {groups}. Many won't take a child with this cancer, and only their rules say which.",
+          "slots": ["groups"]
+        },
+        {
+          "key": "wide-blood",
+          "voice": "own",
+          "text": "\"leukemia\" or \"blood cancers\""
+        },
+        {
+          "key": "wide-lymphoma",
+          "voice": "own",
+          "text": "\"lymphoma\" or \"blood cancers\""
+        },
+        {
+          "key": "wide-brain",
+          "voice": "own",
+          "text": "\"brain tumors\" or \"solid tumors\""
+        },
+        {
+          "key": "wide-bone-soft",
+          "voice": "own",
+          "text": "\"sarcoma\" or \"solid tumors\""
+        },
+        {
+          "key": "wide-solid",
+          "voice": "own",
+          "text": "\"solid tumors\""
+        },
+        {
+          "key": "wide-none",
+          "voice": "own",
+          "text": "There are none to list for this age."
+        },
+        {
+          "key": "set-aside-heading",
+          "voice": "own",
+          "text": "Set aside ({count})",
+          "slots": ["count"]
+        },
+        {
+          "key": "set-aside-lead",
+          "voice": "own",
+          "text": "ClinicalTrials.gov returned these too. Each is here with the reason it isn't in the list above."
+        },
+        {
+          "key": "set-aside-ages",
+          "voice": "own",
+          "text": "Open to other ages ({count})",
+          "slots": ["count"]
+        },
+        {
+          "key": "set-aside-places",
+          "voice": "own",
+          "text": "No place in the United States is recruiting ({count})",
+          "slots": ["count"]
+        },
+        {
+          "key": "set-aside-names",
+          "voice": "own",
+          "text": "The title, conditions and keywords don't name this cancer ({count})",
+          "slots": ["count"]
+        },
+        {
+          "key": "set-aside-unread",
+          "voice": "own",
+          "text": "This site couldn't read the record ({count})",
+          "slots": ["count"]
+        },
+        {
+          "key": "miss-lead",
+          "voice": "own",
+          "text": "What this list can miss."
+        },
+        {
+          "key": "miss-words",
+          "voice": "own",
+          "text": "A trial that mentions this cancer only in its rules, or calls it by a name this site doesn't look for, isn't here."
+        },
+        {
+          "key": "nci-search",
+          "voice": "own",
+          "text": "The National Cancer Institute's specialists can search by hand, and it's free."
+        },
+        {
+          "key": "trouble-heading",
+          "voice": "own",
+          "text": "The list didn't load"
+        },
+        {
+          "key": "trouble-words",
+          "voice": "own",
+          "text": "ClinicalTrials.gov may be busy, or the connection may have dropped. This doesn't mean there are no trials."
+        },
+        {
+          "key": "trouble-again",
+          "voice": "own",
+          "text": "Try again"
+        },
+        {
+          "key": "trouble-live",
+          "voice": "own",
+          "text": "Search ClinicalTrials.gov yourself"
+        },
+        {
+          "key": "other-heading",
+          "voice": "own",
+          "text": "Something else, or not sure"
+        },
+        {
+          "key": "other-words",
+          "voice": "own",
+          "text": "This search only knows the cancers on its list, so it's better to search with someone."
+        },
+        {
+          "key": "other-live",
+          "voice": "own",
+          "text": "Search ClinicalTrials.gov for childhood cancer"
         }
       ]
     }

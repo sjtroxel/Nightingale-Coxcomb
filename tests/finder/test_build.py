@@ -106,6 +106,24 @@ def test_the_build_writes_and_reads_the_rest_in_the_published_order(ready: Rig) 
     assert len(sent(ready)) == 3 and ready.keys == 1 and len(ready.charges()) == before
 
 
+def test_a_second_build_takes_only_the_trials_the_first_did_not(ready: Rig) -> None:
+    ready.runner.published = lambda _folder: (TWO, SHOWN)
+    ready.runner.build(BUILD)
+    first = sent(ready)
+    ready.runner.published = lambda _folder: (TWO, SHOWN, ONE)
+    ready.runner.build("build-2")
+    assert sent(ready)[len(first) :] == [
+        [f"w-{ONE}-inc-1", f"w-{ONE}-exc-1"],
+        [f"g-{ONE}-inc-1", f"g-{ONE}-exc-1"],
+        [f"r-{ONE}"],
+    ]
+    # Another build that was paid for says what a line costs; without one, the rehearsal does.
+    assert build.measured_in(ready.finder_dir, BUILD, RUN) == "build-2"
+    assert build.measured_in(ready.finder_dir, "build-2", RUN) == BUILD
+    with pytest.raises(RunError, match="written and read already"):
+        ready.runner.build("build-3")
+
+
 def test_a_request_answered_before_is_not_paid_for_again(ready: Rig) -> None:
     ready.runner.submit(
         "dev-9", plain.WRITE, kind="development", trials=[TWO], prompt="plain-v3", max_tokens=16000
@@ -348,10 +366,10 @@ def test_the_most_at_once_is_half_the_balance_or_the_nearest_limit(tmp_path: Pat
 # --- the real files ---
 
 
-def test_the_real_build_is_the_first_two_groups_less_what_was_read() -> None:
+def test_the_real_builds_are_the_first_three_groups_less_what_was_read() -> None:
     wanted = build.published(REAL)
     studies = snapshot.load(snapshot.latest(REAL / "snapshot")).studies
-    first, second, *_ = order.groups(
+    first, second, third, _ = order.groups(
         studies,
         [
             p.stem
@@ -359,14 +377,18 @@ def test_the_real_build_is_the_first_two_groups_less_what_was_read() -> None:
             if b'"lines": null' not in p.read_bytes()
         ],
     )
-    assert list(wanted) == [*first, *second]
+    assert list(wanted) == [*first, *second, *third]
     passed = build.passed(REAL, (REAL / "runs" / "rehearsal-5" / lock.NAME).read_bytes())
     done = runs.same_words(REAL, passed)
     assert passed == "rehearsal-5" and runs.same_runs(REAL, passed) == [
         "rehearsal-2",
         "rehearsal-5",
     ]
-    assert len(done) == 64 and done < set(wanted) and len(wanted) - len(done) == 157
+    assert len(done) == 64 and done < set(wanted) and len(wanted) - len(done) == 189
+    # The first build had the first two groups; the third was his decision later the same day.
+    before = frozenset(runs.load_run(REAL / "runs" / "build-1")["trials"])
+    assert before == {*first, *second} - done and before <= runs.built(REAL)
+    assert len(third) == 32 and not set(third) & (before | done)
     assert build.in_order([wanted[3], "NCT99999999", wanted[0]], wanted) == [
         *(wanted[0], wanted[3]),
         "NCT99999999",

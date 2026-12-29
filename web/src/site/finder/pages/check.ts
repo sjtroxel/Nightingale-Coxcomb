@@ -22,6 +22,7 @@ const ASSETS = {
   script: "/assets/m.js",
   pageScript: "/assets/p.js",
   finderScript: "/assets/trial.js",
+  searchScript: "/search.js",
   fonts: [],
 };
 

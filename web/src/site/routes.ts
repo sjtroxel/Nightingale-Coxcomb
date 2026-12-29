@@ -30,9 +30,11 @@ export const ABOUT = "/about/";
 export const NOT_FOUND = "/404.html";
 
 /** The ids in the pages that links point to. */
+export const FIND_ID = "find";
 export const STORIES_ID = "stories";
 export const MAIN_ID = "main";
 
+export const FIND_LINK = `${HOME}#${FIND_ID}`;
 export const STORIES_LINK = `${HOME}#${STORIES_ID}`;
 
 export function storyPath(slug: string): string {

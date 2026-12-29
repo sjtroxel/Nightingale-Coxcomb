@@ -53,6 +53,11 @@ export function sayFrom(copy: Copy = fileCopy): Say {
   return (key, values = {}) => ownWords(fillSlots(entryOf(copy, "site", key), values));
 }
 
+/** An entry with its `{slots}` left in, for a script of the page to fill. */
+export function unfilledFrom(copy: Copy = fileCopy): Say {
+  return (key) => ownWords(entryOf(copy, "site", key).text);
+}
+
 /**
  * The notice, from one source in its two forms so they cannot drift: the short form is the start of the full one.
  * The full notice is on every page; the short one starts every page's description (planning/06 section 7).

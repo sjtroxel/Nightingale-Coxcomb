@@ -12,10 +12,11 @@
 //   - axe-core finds a fault, color contrast included, which the Vitest run cannot see (at two sizes, one in each mode);
 //   - a reader using only the keyboard reaches something they cannot see: no focus ring, or hidden under a bar;
 //   - the page as printed shows what it should not, or leaves out a rule or a chosen question;
-//   - a page asks another host for anything, but for the one question a trial of the finder asks ClinicalTrials.gov.
+//   - a page asks another host for anything, but for the one question a trial of the finder asks ClinicalTrials.gov, and the
+//     search's, which must not say the age or the state.
 //
-// ClinicalTrials.gov's answers are made up here, so that no run depends on it: the same rules, changed ones, a trial that has
-// closed, and no answer. The security policy is the real one, so a page that could not ask would be seen.
+// ClinicalTrials.gov's answers are made here, so that no run depends on it: the same rules, changed ones, a trial that has
+// closed, and no answer; and for the search, the snapshot's own trials, or a failure. The security policy is the real one, so a page that could not ask would be seen.
 //
 // `--shots` also saves one sheet of small pictures for each page type and browser, to look at.
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
@@ -91,15 +92,51 @@ const API = "https://clinicaltrials.gov/api/v2/studies/";
 const NEW_RULES =
   "Inclusion Criteria:\n\n* Age \\>= 2 years\n  * With a part\n\nExclusion Criteria:\n\n* None";
 const snapshots = join(WEB, "../demo/finder/snapshot");
-const criteria = new Map(
-  readdirSync(join(snapshots, readdirSync(snapshots).sort().at(-1)))
+const snapshot = join(snapshots, readdirSync(snapshots).sort().at(-1));
+const served = (name) => JSON.parse(readFileSync(join(snapshot, name), "utf8"));
+const numberOf = ({ protocolSection: s }) => s.identificationModule.nctId;
+const records = new Map(
+  readdirSync(snapshot)
     .filter((name) => /^studies-\d+\.json$/.test(name))
-    .flatMap(
-      (name) =>
-        JSON.parse(readFileSync(join(snapshots, readdirSync(snapshots).sort().at(-1), name), "utf8")).studies,
-    )
-    .map(({ protocolSection: s }) => [s.identificationModule.nctId, s.eligibilityModule.eligibilityCriteria]),
+    .flatMap((name) => served(name).studies)
+    .map((record) => [numberOf(record), record]),
 );
+
+/**
+ * The home page after a search. Each `search` is what is chosen, and how ClinicalTrials.gov answers: one cancer with a state
+ * and its wider group, the same at an age that brings in trials only for adults, a failure, and no cancer of the list.
+ */
+const SEARCHES = [
+  { name: "results", search: { cancer: "all", group: "blood", age: "4", state: "Missouri" } },
+  { name: "results-grown", search: { cancer: "ewing", group: "bone-soft", age: "19", state: "" } },
+  { name: "results-failed", search: { cancer: "nb", age: "6", state: "abroad", down: true } },
+  { name: "results-other", search: { cancer: "other", age: "12", state: "" } },
+];
+const cancerList = JSON.parse(readFileSync(join(WEB, "../demo/finder/cancers.json"), "utf8"));
+
+/** Answers a search as ClinicalTrials.gov did on the snapshot's day; null for a question it was not asked then. */
+function answerSearch(url, { cancer, group, age, state, down }) {
+  if (!url.href.startsWith("https://clinicaltrials.gov/api/v2/")) return null;
+  if (new RegExp(`${state || "Missouri"}|\\b${age}\\b`).test(decodeURIComponent(url.search))) return null;
+  if (down) return { status: 503, body: "" };
+  const headers = { "Access-Control-Allow-Origin": "*" };
+  if (url.pathname.endsWith("/version")) return { headers, json: served("version.json") };
+  const asked = url.searchParams.get("query.cond");
+  const wide = cancerList.groups.find(({ id }) => id === group).wide_search;
+  const one = cancerList.cancers.find(({ id }) => id === cancer).search;
+  if (asked !== wide && asked !== one) return null;
+  const studies = served(`${asked === wide ? `group-${group}` : `cancer-${cancer}`}-1.json`).studies.map(
+    (record) => records.get(numberOf(record)),
+  );
+  if (age >= 18) {
+    // The snapshot's searches were for children, so a trial only for adults is made from one of them.
+    const adult = structuredClone(studies[0]);
+    adult.protocolSection.identificationModule.nctId = "NCT99999999";
+    adult.protocolSection.eligibilityModule = { minimumAge: "18 Years" };
+    studies.push(adult);
+  }
+  return { headers, json: { totalCount: studies.length, studies } };
+}
 
 /** Answers for ClinicalTrials.gov, and refuses every other host. */
 async function answerFor(context, type, faults) {
@@ -107,6 +144,8 @@ async function answerFor(context, type, faults) {
     (url) => url.hostname !== "127.0.0.1",
     async (route) => {
       const url = route.request().url();
+      const found = type.search && answerSearch(new URL(url), type.search);
+      if (found) return route.fulfill(found);
       if (
         type.nct === undefined ||
         url !== `${API}${type.nct}?fields=NCTId,OverallStatus,EligibilityCriteria`
@@ -122,7 +161,10 @@ async function answerFor(context, type, faults) {
             identificationModule: { nctId: type.nct },
             statusModule: { overallStatus: type.answer === "closed" ? "COMPLETED" : "RECRUITING" },
             eligibilityModule: {
-              eligibilityCriteria: type.answer === "changed" ? NEW_RULES : criteria.get(type.nct),
+              eligibilityCriteria:
+                type.answer === "changed"
+                  ? NEW_RULES
+                  : records.get(type.nct).protocolSection.eligibilityModule.eligibilityCriteria,
             },
           },
         },
@@ -141,6 +183,7 @@ function pageTypes() {
     .sort((a, b) => a.bytes - b.bytes);
   return [
     { name: "home", path: "/" },
+    ...SEARCHES.map((type) => ({ ...type, path: "/" })),
     { name: "story", path: "/stories/nora/" },
     { name: "trial-long", path: trials.at(-1).path },
     { name: "trial-short", path: trials[0].path },
@@ -166,8 +209,10 @@ function layoutFaults() {
     const rest = (el.closest("p, li")?.textContent ?? "").replace(el.textContent, "").trim();
     return rest.length > 0;
   };
-  for (const el of document.querySelectorAll("a, button, summary, label")) {
-    if (!shown(el) || el.classList.contains("skip") || inSentence(el)) continue;
+  for (const el of document.querySelectorAll("a, button, summary, label, select")) {
+    // A label over its box is not what is tapped: the box is.
+    if (!shown(el) || el.classList.contains("skip") || inSentence(el) || el.matches("#finder label"))
+      continue;
     const { width, height } = el.getBoundingClientRect();
     if (height < 43.5 || width < 43.5)
       faults.push(`${Math.round(width)}x${Math.round(height)} to tap: ${label(el)}`);
@@ -219,7 +264,7 @@ function focusFault() {
   const style = getComputedStyle(el);
   const name = `${el.tagName.toLowerCase()}.${el.className || "-"} "${el.textContent.trim().slice(0, 28)}"`;
   const box = el.getClientRects()[0] ?? el.getBoundingClientRect();
-  const at = [...document.querySelectorAll("a, button, summary, input, textarea, main")].indexOf(el);
+  const at = [...document.querySelectorAll("a, button, summary, input, select, textarea, main")].indexOf(el);
   if (style.outlineStyle === "none" || Number.parseFloat(style.outlineWidth) < 1)
     return { at, fault: `no ring: ${name}` };
   const x = Math.min(Math.max(box.left + Math.min(box.width / 2, 20), 0), innerWidth - 1);
@@ -239,7 +284,7 @@ async function open(browser, size, night, type, url, faults) {
   await answerFor(context, type, faults);
   const page = await context.newPage();
   // The page that is not there is a 404, and a browser says so; so it does of the answer that is made to fail.
-  const expected = type.answer === "none" ? /500/ : /404/;
+  const expected = type.answer === "none" ? /500/ : type.search?.down ? /503/ : /404/;
   page.on("console", (message) => {
     if (message.type() === "error" && !expected.test(message.text()))
       faults.push(`console: ${message.text().slice(0, 160)}`);
@@ -258,7 +303,36 @@ async function open(browser, size, night, type, url, faults) {
     if (!cards) faults.push("shows no rules at all");
     if (now !== (type.answer === "changed")) faults.push("today's rules are shown, or not, by mistake");
   }
+  if (type.search !== undefined) await search(page, type.search, faults);
   return page;
+}
+
+/** Chooses, presses the button and waits for the list, or for what stands in its place; then opens the wider list. */
+async function search(page, { cancer, age, state, group }, faults) {
+  await page.selectOption("#cancer", cancer);
+  await page.selectOption("#age", age);
+  await page.selectOption("#state", state);
+  await page.click("#finder button");
+  const settle = () => page.waitForFunction(() => !document.querySelector("#results [role='status']"));
+  await settle();
+  const { focus, listed, y } = await page.evaluate(() => ({
+    focus: document.activeElement.id,
+    listed: document.querySelectorAll("#results .found > li").length,
+    y: scrollY,
+  }));
+  if (focus !== "results-h") faults.push(`after a search the focus is on "${focus}", not on the results`);
+  if (y !== 0) faults.push(`the results open ${y} px down`);
+  if (listed > 0 !== (group !== undefined)) faults.push(`lists ${listed} trials`);
+  if (new URL(page.url()).search + new URL(page.url()).hash !== "") faults.push("the address has changed");
+  if (group === undefined) return;
+  await page.click("[data-fold=wide] > summary");
+  const wider = page.locator("[data-fold=wide] .found > li").first();
+  await wider.waitFor({ state: "attached", timeout: 10_000 }).catch(() => faults.push("no wider list"));
+  await page.evaluate(() => {
+    document.querySelector("[data-fold=wide]").open = false;
+    document.querySelector("#results-h").focus();
+    scrollTo(0, 0);
+  });
 }
 
 const openAll = () => {
@@ -302,6 +376,8 @@ async function screen(browser, engine, type, size, index, url) {
 async function keyboard(browser, engine, type, size, url) {
   const faults = [];
   const page = await open(browser, size, false, type, url, faults);
+  // After a search the focus is on the results already, so this goes back to the top of the page first.
+  if (type.search !== undefined) await page.evaluate(() => document.querySelector(".skip").focus());
   let last = -1;
   let steps = 0;
   for (; steps < 150; steps += 1) {

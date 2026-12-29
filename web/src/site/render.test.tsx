@@ -19,6 +19,7 @@ const ASSETS = {
   script: "/assets/mode-abc.js",
   pageScript: "/assets/page-abc.js",
   finderScript: "/assets/trial-abc.js",
+  searchScript: "/search.js",
   fonts: ["/assets/a.woff2", "/assets/b.woff2"],
 };
 const build = (dirty: boolean) => ({ commit: COMMIT, dirty });
@@ -83,14 +84,18 @@ describe("the pages", () => {
     }
   });
 
-  it("hold the switch's script, a trial page its own after it, both files in the head, and nothing inline", () => {
+  it("hold the switch's script, a trial page and the home page their own after it, all files in the head, and nothing inline", () => {
     for (const { path, html } of pages) {
       const doc = byPath.get(path)!;
       const scripts = [...doc.querySelectorAll("script")];
       expect(
         scripts.map((script) => [script.getAttribute("src"), script.hasAttribute("defer")]),
         path,
-      ).toEqual([[ASSETS.script, false], ...(path.includes("/NCT") ? [[ASSETS.pageScript, true]] : [])]);
+      ).toEqual([
+        [ASSETS.script, false],
+        ...(path.includes("/NCT") ? [[ASSETS.pageScript, true]] : []),
+        ...(path === HOME ? [[ASSETS.searchScript, true]] : []),
+      ]);
       expect(scripts[0]!.parentElement!.tagName).toBe("HEAD");
       expect(scripts[0]!.getAttribute("src")).toBe(ASSETS.script);
       for (const name of ["type", "defer", "async"]) expect(scripts[0]!.hasAttribute(name)).toBe(false);
@@ -214,8 +219,8 @@ describe("the pages", () => {
   it("hide the switch until the script shows it, so a reader without JavaScript sees no dead button", () => {
     for (const [path, doc] of byPath) {
       const buttons = [...doc.querySelectorAll("button")];
-      // A trial's page also has the two that print, in a part that is hidden as a whole.
-      expect(buttons, path).toHaveLength(path.includes("/NCT") ? 3 : 1);
+      // A trial's page also has the two that print, and the home page the search's, in a part that is hidden as a whole.
+      expect(buttons, path).toHaveLength(path.includes("/NCT") ? 3 : path === HOME ? 2 : 1);
       for (const button of buttons) expect(button.closest("[hidden]"), path).not.toBeNull();
     }
   });
@@ -289,61 +294,12 @@ describe("the site's words", () => {
     expect(entriesOf(copy, "site").filter((e) => e.text.includes("[his:"))).toEqual([]);
   });
 
-  // He approved every sentence written so far, on 2026-12-26 and 2026-12-27 (Part A doc section 13). A new one of Claude's is a draft again, and is
+  // He approved every sentence written so far, on 2026-12-26 and 2026-12-27 (Part A doc section 13), and Phase 6.5's 142 on
+  // 2026-12-29 (its doc section 13.8). A new one of Claude's is a draft again, and is
   // added here until he approves it.
   it("that he has not approved are these, and no other", () => {
     const drafts = entriesOf(copy, "site").filter((e) => e.draft);
-    // Phase 6.5 step 3: the page of a trial the finder lists. He reads them all at step 6.
-    expect(drafts.map((e) => e.key)).toEqual([
-      "title-finder",
-      "finder-description",
-      "finder-description-plain",
-      "finder-preview-title",
-      "finder-preview-line",
-      "finder-kicker",
-      "fact-studies",
-      "fact-more",
-      "fact-kind",
-      "fact-ages",
-      "kind-treats",
-      "kind-watches",
-      "kind-other",
-      "ages-range",
-      "ages-from",
-      "ages-to",
-      "ages-any",
-      "fresh-asking",
-      "fresh-same",
-      "fresh-closed",
-      "fresh-changed",
-      "fresh-none",
-      "fresh-script",
-      "fresh-link",
-      "now-heading",
-      "finder-unexplained",
-      "finder-explained",
-      "notice-plain",
-      "introduces",
-      "whole-heading",
-      "whole-lead",
-      "list-people-inclusion",
-      "list-people-exclusion",
-      "ask-rule",
-      "ask-rule-on",
-      "card-notice-own",
-      "choose-heading",
-      "choose-lead",
-      "choose-ask",
-      "choose-keep",
-      "choose-keep-questions",
-      "note-label",
-      "note-printed",
-      "rules-chosen-one",
-      "rules-chosen-many",
-      "print-rules",
-      "print-rules-chosen",
-      "source-words-whole",
-    ]);
+    expect(drafts.map((e) => e.key)).toEqual([]);
   });
 
   it("marks a draft with true and nothing else", () => {

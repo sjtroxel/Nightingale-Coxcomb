@@ -18,6 +18,7 @@ const html = renderSite({
     printStylesheet: "/assets/print.css",
     pageScript: "/assets/page-abc.js",
     finderScript: "/f.js",
+    searchScript: "/search.js",
     script: "/assets/m.js",
     fonts: [],
   },

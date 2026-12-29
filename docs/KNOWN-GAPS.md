@@ -2,18 +2,24 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-29, ~9:55 AM (PHASE 6.5, STEP 5 DONE: THE PAGES SHOW THE PLAIN WORDS; NEXT, STEP 6)
+## START HERE — where things stand, 2026-12-29, ~1:15 PM (PHASE 6.5, STEP 6 DONE: THE HOME PAGE AND THE SEARCH; NEXT, GROUP 3'S PLAIN WORDS)
+
+> **The search is real and on the home page** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.8). A cancer, an age and a state give the trials recruiting now, from ClinicalTrials.gov, and all 622 trial pages can be reached from it. **He approved all 142 wordings on 12/29,** and "can still be in the trial" stays. $0; the project is at $21.74 of $30, line 8 at $5.68 of $7.15.
+> It rides in "phase 6.5: home page, search, group 3 ready": read its CI first.
+> *To see it:* `npm --prefix web run dev`, then `http://localhost:4173/`. His look on a phone is still open.
+>
+> **Next: group 3's plain words (YES, his, 12/29).** 32 trials of a treatment that take people up to 40, 1,402 lines, about $0.86. The code is in the same commit, and the runner sends nothing until that is committed. **His part is one command,** `bash scratch/next.sh` (`finder build --run build-2`): one key, three typed yeses. It stops by itself before it would touch the $0.50 held back for trials that change.
+> *Then, free and Claude's:* the last read of the new words, `demo/finder/words/`, `figures.json` and the pages, and a second commit.
+> **After that, step 7,** the close.
+>
+> **DON'T FORGET, his words, before Phase 6.5 closes: the README's status paragraph.** It is dated 12/22 and says the pages "are not built yet". He asked on 12/29 to be reminded. *The words are approved, so it can be written now.*
+
+### The same morning, ~9:55 AM (STEP 5 DONE: THE PAGES SHOW THE PLAIN WORDS)
 
 > **221 trial pages now show plain words and a question beside each rule** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.7, last part). 5,258 of their 6,859 lines have them; the rest say that they have none, or that they introduce the rules under them, and can still be asked about. Every other page of the site is unchanged. $0; the project is at $21.74 of $30, line 8 at $5.68 of $7.15.
 > **No person has read these words,** and the pages say that no doctor has checked them. Nothing links to the finder's pages yet.
 > It rides in "phase 6.5: trial pages show the plain words": read its CI first.
 > *To see one:* `npm --prefix web run dev`, then `http://localhost:4173/trials/NCT04726241/`.
->
-> **Next, step 6:** the home page (version C, three boxes), the results, and the words. **48 pieces of wording are Claude's drafts and wait for his yes,** the finder's 43 and five new ones. With them, for him to look at: the lines that say a child "can still be in the trial" (§13.7, "Decided while building", 2). The about page needs a sentence on who wrote and read the finder's words.
->
-> **DON'T FORGET, his words, before Phase 6.5 closes: the README's status paragraph.** It is dated 12/22 and says the pages "are not built yet". They are: four stories with 32 trials, and 622 trial pages for the finder. He asked on 12/29 to be reminded. *Best written once step 6 is done, so that he writes it once.*
->
-> **Open, his:** whether group 3 (32 trials of a treatment that take people up to 40) gets plain words. **It fits now:** about $0.84, and line 8 has $0.97 beyond the $0.50 held for trials that change. The balance is $1.74, computed.
 
 ### Earlier the same morning (THE PLAIN WORDS WRITTEN, READ AND RECORDED)
 

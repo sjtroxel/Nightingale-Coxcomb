@@ -10,7 +10,7 @@
 import type { Cancer, Group } from "./cancers";
 
 export const OLDEST = 21;
-const ADULT = 18;
+export const ADULT = 18;
 const YEAR = 525_960;
 const MINUTES: Readonly<Record<string, number>> = {
   Year: YEAR,
@@ -49,8 +49,14 @@ export interface Study {
   purpose: string | null;
 }
 
-/** A record that is not of the form it has always had. */
-export class StudyError extends Error {}
+/** A record that is not of the form it has always had, with its number if it has one. */
+export class StudyError extends Error {
+  readonly nct: string | null;
+  constructor(message: string) {
+    super(message);
+    this.nct = /^NCT[0-9]{8}/.exec(message)?.[0] ?? null;
+  }
+}
 
 type Json = Record<string, unknown>;
 

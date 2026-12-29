@@ -9,6 +9,7 @@
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 import type { Cancers } from "../finder/cancers";
+import type { Form } from "../finder/handover";
 import { adultsOnly, names, namesGroup, readStudy } from "../finder/rules";
 import type { Study } from "../finder/rules";
 import type { Loose } from "../trial";
@@ -34,7 +35,13 @@ export interface FinderTrial {
   explained: boolean;
 }
 
+/** How the trial's own page shows its rules. */
+export const formOf = ({ rules, explained }: FinderTrial): Form =>
+  rules === null ? "whole" : explained ? "words" : "rules";
+
 export interface Finder {
+  /** The cancers a reader can choose, and their wider groups. */
+  cancers: Cancers;
   snapshot: { date: string; dataTimestamp: string };
   /** In NCT order. */
   trials: FinderTrial[];
@@ -304,5 +311,5 @@ export function loadFinder(root: string): Finder {
   });
   const dataTimestamp = str(version.dataTimestamp, field({ file: versionFile }, "dataTimestamp"));
   trials.sort((a, b) => (a.study.nct < b.study.nct ? -1 : 1));
-  return { snapshot: { date, dataTimestamp }, trials };
+  return { cancers, snapshot: { date, dataTimestamp }, trials };
 }

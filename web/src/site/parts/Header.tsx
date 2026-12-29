@@ -1,10 +1,10 @@
-import { ABOUT, HELP, HOME, STORIES_LINK } from "../routes";
+import { ABOUT, FIND_LINK, HELP, HOME, STORIES_LINK } from "../routes";
 import type { Say } from "../words";
 import { Picture } from "./Picture";
 import type { PictureKind } from "./Picture";
 
 /**
- * The page's banner: the site's name, three links and the morning and night switch, laid over the lit window's picture
+ * The page's banner: the site's name, four links and the morning and night switch, laid over the lit window's picture
  * on home, story and trial pages, and on plain ground elsewhere. On the home page the name is the page's one main
  * heading (his decision, Part A doc section 14.1); elsewhere it is a link home and the page has its own.
  *
@@ -27,6 +27,7 @@ export function Header({ say, path, picture }: { say: Say; path: string; picture
         )}
         <div className="end">
           <nav>
+            <a href={FIND_LINK}>{say("nav-find")}</a>
             <a href={STORIES_LINK}>{say("nav-stories")}</a>
             <a href={HELP} aria-current={current(HELP)}>
               {say("nav-help")}

@@ -21,6 +21,7 @@ const pages = new Map(
       script: "/assets/m.js",
       pageScript: "/assets/p.js",
       finderScript: "/f.js",
+      searchScript: "/search.js",
       fonts: [],
     },
   }).map(({ path, html }) => [path, new DOMParser().parseFromString(html, "text/html")]),
@@ -39,13 +40,24 @@ describe("the home page", () => {
   const home = main(HOME);
   const rows = [...home.querySelectorAll(".rows > li")];
 
-  it("opens on its paragraph, then the notice, then the stories, then who to talk to", () => {
-    const [opening, notice, stories, talk, ...rest] = [...home.children];
-    expect(opening!.textContent).toBe(`${say("lead-1")} ${say("lead-2")}`);
+  it("opens on its paragraph, then the search beside an example, the notice, the stories, and who to talk to", () => {
+    const [opening, jump, two, notice, band, results, words, stories, talk, ...rest] = [...home.children];
+    expect(opening!.textContent).toBe(say("lead"));
+    expect(jump!.querySelector("a")!.getAttribute("href")).toBe("#example");
+    expect([...two!.children].map(({ id }) => id)).toEqual(["find", "example"]);
+    expect(two!.querySelector("#example a")!.getAttribute("href")).toBe(storyPath("nora"));
     expect(notice!.className).toBe("notice");
+    // What the search needs is there and not seen.
+    expect([band!.hasAttribute("hidden"), results!.hasAttribute("hidden")]).toEqual([true, true]);
+    expect(words!.tagName).toBe("TEMPLATE");
     expect(stories!.id).toBe("stories");
     expect(talk!.querySelector("h2")!.id).toBe("talk");
     expect(rest).toEqual([]);
+  });
+
+  it("has no id twice, with a drawing on it twice", () => {
+    const ids = [...pages.get(HOME)!.querySelectorAll("[id]")].map(({ id }) => id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it("has a row for each story, in the site's order, marked made up, with one link", () => {
@@ -120,11 +132,27 @@ describe("the about page", () => {
   const words = main(ABOUT).textContent!;
 
   it("says who checked what, and that the stories are made up", () => {
-    for (const key of ["about-stories-words", "about-names"]) expect(words).toContain(say(key));
-    expect(words).toContain(say("about-plain-checks"));
+    for (const key of [
+      ...["about-stories-words", "about-names", "about-plain-checks", "about-plain-search"],
+      ...["about-plain-nobody", "about-search-sent", "about-private"],
+    ])
+      expect(words).toContain(say(key));
   });
 
-  it("is true to the record of who read the plain words", () => {
+  it("is true to the record of who wrote and read the search's plain words", () => {
+    const lock = readFileSync(join(ROOT, "demo/finder/lock.toml"), "utf8");
+    const models = [...lock.matchAll(/^model = "(.*)"$/gm)].map((match) => match[1]!);
+    // One that writes and two that read. "No other company's model checked these."
+    expect(models).toHaveLength(3);
+    for (const model of models) expect(model).toMatch(/^claude-/);
+    const figures = JSON.parse(readFileSync(join(ROOT, "demo/finder/figures.json"), "utf8")) as {
+      read_by_a_person: number;
+    };
+    expect(figures.read_by_a_person).toBe(0);
+    expect(words).toContain("December 21, 2026 for the stories and on December 28, 2026 for the search");
+  });
+
+  it("is true to the record of who read the stories' plain words", () => {
     const { reads } = JSON.parse(readFileSync(join(ROOT, "demo/figures.json"), "utf8")) as {
       explanations: { reads?: unknown };
       reads: { explanations_shown_that_a_person_read: number; models: Record<string, number> };

@@ -6,7 +6,7 @@
 //   - nothing a page *requests* comes from another host or from a data: URI: a script, a stylesheet, a font, an image,
 //     a frame, a media file. (A link a reader clicks, an `a href`, is allowed to go anywhere.)
 //   - no inline script, no <style> element, no style attribute; one <script> per page, the morning and night switch, on a
-//     trial page a second, and on the page of a trial the finder lists its own, both deferred; all classic scripts whose
+//     trial page a second, on the page of a trial the finder lists its own, and on the home page the search, all deferred; all classic scripts whose
 //     built files hold no import or export;
 //   - weight, gzipped: a page's HTML with its stylesheet at most 45 KB, the fonts it can load at most 120 KB, all
 //     scripts at most 25 KB (the doc allows 90 and 40; Phase 6.5's doc section 12 set 25, for the finder);
@@ -29,10 +29,11 @@ const FONT_BUDGET = 120 * 1024; // gzipped: the fonts a page can load
 const IMAGE_BUDGET = 300 * 1024; // one preview image, which only a site that shows a link fetches
 const JS_BUDGET = 25 * 1024; // gzipped, all JavaScript together
 // The scripts a reader is sent: the switch (src/site/mode.ts), a trial page's own (src/site/page.ts), and the one that asks
-// whether a trial's rules have changed (src/site/finder/trial.ts).
+// whether a trial's rules have changed (src/site/finder/trial.ts), and the home page's, the search (src/site/finder/search.ts).
 const SWITCH_SRC = /^\/assets\/mode-[\w-]+\.js$/;
 const PAGE_SRC = /^\/assets\/page-[\w-]+\.js$/;
 const FINDER_SRC = /^\/assets\/trial-[\w-]+\.js$/;
+const SEARCH_SRC = /^\/assets\/search-[\w-]+\.js$/;
 const FINDER_PAGE = /^trials\/NCT\d{8}\/index\.html$/;
 const TRIAL_PAGE = /^stories\/[a-z]+\/NCT\d{8}\/index\.html$/;
 const TEXT_EXTENSIONS = new Set([
@@ -119,7 +120,12 @@ for (const file of htmlFiles) {
   const finds = FINDER_PAGE.test(name);
   // A trial shown whole has no list to follow and nothing to choose.
   const follows = TRIAL_PAGE.test(name) || (finds && html.includes('class="on-page"'));
-  const allowed = [SWITCH_SRC, ...(follows ? [PAGE_SRC] : []), ...(finds ? [FINDER_SRC] : [])];
+  const allowed = [
+    SWITCH_SRC,
+    ...(follows ? [PAGE_SRC] : []),
+    ...(finds ? [FINDER_SRC] : []),
+    ...(name === "index.html" ? [SEARCH_SRC] : []),
+  ];
   if (scriptTags.length !== allowed.length)
     fail(`${name} has ${scriptTags.length} <script> tags, not ${allowed.length}`);
   scriptTags.forEach((tag, index) => {

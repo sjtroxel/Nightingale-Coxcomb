@@ -139,6 +139,7 @@ export function configFor(git: Git, isSsrBuild = false): ViteUserConfig {
               mode: "src/site/mode.ts",
               page: "src/site/page.ts",
               trial: "src/site/finder/trial.ts",
+              search: "src/site/finder/search.ts",
             },
           },
         },

@@ -21,16 +21,17 @@ import { TrialPage } from "./pages/TrialPage";
 import type { Preview } from "./preview";
 import { loadDemo } from "./read/demo";
 import type { Demo } from "./read/demo";
-import { loadFinder } from "./read/finder";
+import { formOf, loadFinder } from "./read/finder";
+import type { Finder } from "./read/finder";
 import { STORIES, fileOf, finderPath, previewPath, routesFor } from "./routes";
 import type { Route } from "./routes";
 import { asShown } from "./story";
-import { noticeParts, sayFrom } from "./words";
+import { noticeParts, sayFrom, unfilledFrom } from "./words";
 import type { Say } from "./words";
 
 export { BUILD } from "../build";
 export { FACES, previewSvg } from "./preview";
-export { fileOf, previewPath };
+export { fileOf, loadFinder, previewPath };
 export type { Assets };
 
 export interface Rendered {
@@ -51,22 +52,32 @@ interface PageParts {
   preview: Pick<Preview, "name" | "kicker" | "title" | "line" | "drawings">;
   follows?: boolean;
   asks?: boolean;
+  searches?: boolean;
 }
 
 const ALL_FOUR = STORIES.map((story) => story.id);
 
-function parts(route: Route, say: Say, demo: Demo): PageParts {
+function parts(route: Route, say: Say, unfilled: Say, demo: Demo, finder: Finder): PageParts {
   const site = say("site-name");
   const titled = (title: string) => `${title} | ${site}`;
   switch (route.kind) {
     case "home":
       return {
         title: site,
-        line: say("lead-1"),
+        line: say("lead"),
         picture: "home",
         wide: true,
-        body: <HomePage say={say} stories={demo.stories} />,
-        preview: { name: "home", kicker: null, title: site, line: say("lead-1"), drawings: ALL_FOUR },
+        searches: true,
+        body: (
+          <HomePage
+            say={say}
+            stories={demo.stories}
+            unfilled={unfilled}
+            cancers={finder.cancers}
+            forms={new Map(finder.trials.map((trial) => [trial.study.nct, formOf(trial)]))}
+          />
+        ),
+        preview: { name: "home", kicker: null, title: site, line: say("lead"), drawings: ALL_FOUR },
       };
     case "story": {
       const { id, name, age } = route.story;
@@ -144,7 +155,7 @@ function parts(route: Route, say: Say, demo: Demo): PageParts {
         line: say("about-description"),
         picture: null,
         wide: false,
-        body: <AboutPage say={say} snapshot={demo.summary.snapshot} />,
+        body: <AboutPage say={say} copied={[demo.summary.snapshot.date, finder.snapshot.date]} />,
         preview: {
           name: "about",
           kicker: null,
@@ -181,7 +192,8 @@ export interface RenderOptions {
 
 /** One page: its parts in the site's frame, with its head and its link-preview image. */
 function pageOf(path: string, found: PageParts, say: Say, { build, assets }: RenderOptions): Rendered {
-  const { title, line, picture, wide, body, preview: shows, follows = false, asks = false } = found;
+  const { title, line, picture, wide, body, preview: shows } = found;
+  const { follows = false, asks = false, searches = false } = found;
   const { lead, advice, short } = noticeParts(say);
   const site = say("site-name");
   const preview: Preview = {
@@ -197,6 +209,7 @@ function pageOf(path: string, found: PageParts, say: Say, { build, assets }: Ren
     image: { path: previewPath(preview.name), alt },
     follows,
     asks,
+    searches,
   };
   const markup = renderToStaticMarkup(
     <Frame say={say} path={path} page={page} assets={assets} build={build} picture={picture} wide={wide}>
@@ -207,14 +220,18 @@ function pageOf(path: string, found: PageParts, say: Say, { build, assets }: Ren
   return { path, html, preview };
 }
 
-export function renderSite(options: RenderOptions): Rendered[] {
+/** The 40 pages that are not the finder's trials. The home page names those, and holds what the search needs of them. */
+export function renderSite(options: RenderOptions, finder = loadFinder(options.root)): Rendered[] {
   const demo = loadDemo(
     options.root,
     STORIES.map((story) => story.id),
   );
-  const say = sayFrom(options.copy ?? fileCopy);
+  const copy = options.copy ?? fileCopy;
+  const [say, unfilled] = [sayFrom(copy), unfilledFrom(copy)];
   const sampled = new Map([...demo.samples].map(([id, sample]) => [id, sample.sampled] as const));
-  return routesFor(sampled).map((route) => pageOf(route.path, parts(route, say, demo), say, options));
+  return routesFor(sampled).map((route) =>
+    pageOf(route.path, parts(route, say, unfilled, demo, finder), say, options),
+  );
 }
 
 /**

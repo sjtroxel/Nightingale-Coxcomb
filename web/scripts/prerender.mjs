@@ -11,9 +11,8 @@ const WEB = fileURLToPath(new URL("../", import.meta.url));
 const ROOT = join(WEB, "..");
 const DIST = join(WEB, "dist");
 
-const { BUILD, FACES, fileOf, filesNamed, previewPath, previewSvg, renderFinder, renderSite } = await import(
-  pathToFileURL(join(WEB, "node_modules/.site-build/render.js")).href
-);
+const { BUILD, FACES, fileOf, filesNamed, previewPath, previewSvg, renderFinder, renderSite, loadFinder } =
+  await import(pathToFileURL(join(WEB, "node_modules/.site-build/render.js")).href);
 
 const manifest = JSON.parse(readFileSync(join(DIST, ".vite/manifest.json"), "utf8"));
 rmSync(join(DIST, ".vite"), { recursive: true });
@@ -31,6 +30,7 @@ const assets = {
   script: address("src/site/mode.ts"),
   pageScript: address("src/site/page.ts"),
   finderScript: address("src/site/finder/trial.ts"),
+  searchScript: address("src/site/finder/search.ts"),
   // The two upright fonts are fetched first.
   fonts: [
     address("src/site/fonts/atkinson-hyperlegible-next.woff2"),
@@ -39,7 +39,8 @@ const assets = {
 };
 
 const options = { root: ROOT, build: BUILD, assets };
-const pages = [...renderSite(options), ...renderFinder(options)];
+const finder = loadFinder(ROOT);
+const pages = [...renderSite(options, finder), ...renderFinder(options, finder)];
 for (const page of pages) {
   const file = join(DIST, fileOf(page.path));
   mkdirSync(dirname(file), { recursive: true });

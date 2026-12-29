@@ -230,7 +230,7 @@ class Runner(BatchRunner):
                             "a build takes the published trials in their order: give none"
                         )
                     passed = build.passed(self.finder_dir, locked.body)
-                    done = runs.same_words(self.finder_dir, passed)
+                    done = runs.same_words(self.finder_dir, passed) | runs.built(self.finder_dir)
                     named = [n for n in self.published(self.finder_dir) if n not in done]
                     if not named:
                         raise RunError("every trial of the build has been written and read already")
@@ -316,7 +316,8 @@ class Runner(BatchRunner):
             for left in (batch.requests for batch in state.batches if batch.batch is None):
                 plan.calls = [call for call in pending if call.request_id in left]
             passed = json.loads(files[runs.TAKEN])["passed"] if found is None else _passed(folder)
-            plan.costs = build.a_line(self.finder_dir, passed, found)
+            measured = build.measured_in(self.finder_dir, run_id, passed)
+            plan.costs = build.a_line(self.finder_dir, measured, found)
             plan.to_come = build.still_to_come(
                 plan.costs,
                 stage,

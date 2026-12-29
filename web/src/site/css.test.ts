@@ -58,7 +58,11 @@ describe("print.css", () => {
     const always = hidden.flatMap((list) => list.split(",\n")).filter((one) => !one.includes("data-print"));
     expect(always.sort()).toEqual(
       [
+        "#finder",
+        ".band button",
         ".copyright",
+        ".jump",
+        ".trouble button",
         ".note label",
         ".note textarea",
         ".not-applying > summary::before",
@@ -113,6 +117,16 @@ describe("site.css", () => {
   });
 
   it("does not let a class bring back a hidden button", () => {
-    expect(block(site, "[hidden]")).toEqual(["display: none !important"]);
+    expect(block(site, "\n[hidden]")).toEqual(["display: none !important"]);
+    // The one exception keeps the search's place until its script is there, and is still not seen or reached.
+    const others = [...site.matchAll(/([^{}]*\[hidden\][^{}]*)\{([^}]*)\}/g)].filter(
+      ([, one]) => one!.trim() !== "[hidden]",
+    );
+    expect(
+      others
+        .filter(([, , body]) => /display/.test(body!) && !/display: none/.test(body!))
+        .map(([, one]) => one!.trim()),
+    ).toEqual(["#finder[hidden]"]);
+    expect(block(site, "#finder[hidden]")).toContain("visibility: hidden");
   });
 });
