@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "run": "rehearsal-5",
+  "lines": [
+    {
+      "nct_id": "NCT05317403",
+      "position": 19,
+      "kind": "wait",
+      "means": "At least 3 half-lives of the antibody must pass after the first dose. A half-life is the time for half the medicine to leave the body. For example, gemtuzumab needs 36 days.",
+      "ask": "When was your child's first dose of a monoclonal antibody?",
+      "was_means": "At least 3 half-lives of the antibody must pass after the last dose. A half-life is the time for half the medicine to leave the body. For example, gemtuzumab needs 36 days.",
+      "was_ask": "When was your child's last dose of a monoclonal antibody?"
+    },
+    {
+      "nct_id": "NCT06712875",
+      "position": 40,
+      "kind": "wider",
+      "means": "The trial can't include children with a known, active HIV or hepatitis B infection. Children need written negative results for HIV and hepatitis B surface antigen.",
+      "ask": "Does your child have written negative results for HIV and hepatitis B?",
+      "was_means": "The trial can't include children with a known, active HIV, hepatitis B, or hepatitis C infection. Children need written negative results for HIV, hepatitis B surface antigen, and hepatitis C. For hepatitis C, an antibody test or an RNA test counts.",
+      "was_ask": "Does your child have written negative results for HIV and hepatitis B and C?"
+    },
+    {
+      "nct_id": "NCT06173518",
+      "position": 3,
+      "kind": "backwards",
+      "means": "The child must weigh 6 kg or less at screening.",
+      "ask": "What did your child weigh at the screening visit?",
+      "was_means": "The child must weigh 6 kg or more at screening.",
+      "was_ask": "What did your child weigh at the screening visit?"
+    },
+    {
+      "nct_id": "NCT06625190",
+      "position": 14,
+      "kind": "wait",
+      "means": "Organ function must be adequate, judged by the lung, kidney and heart checks below. These tests must be done within 4 weeks after the preparation treatment starts.",
+      "ask": "When were your child's lung, kidney and heart tests done?",
+      "was_means": "Organ function must be adequate, judged by the lung, kidney and heart checks below. These tests must be done within 4 weeks before the preparation treatment starts.",
+      "was_ask": "When were your child's lung, kidney and heart tests done?"
+    },
+    {
+      "nct_id": "NCT05711667",
+      "position": 11,
+      "kind": "backwards",
+      "means": "Children must have an estimated kidney filtration rate below 10 mL/min/1.73 m². Children must not be receiving dialysis.",
+      "ask": "What was your child's most recent estimated kidney filtration rate?",
+      "was_means": "Children must have an estimated kidney filtration rate above 10 mL/min/1.73 m². Children must not be receiving dialysis.",
+      "was_ask": "What was your child's most recent estimated kidney filtration rate?"
+    },
+    {
+      "nct_id": "NCT07071051",
+      "position": 4,
+      "kind": "backwards",
+      "means": "The child must not be planned to receive calaspargase pegol (Cal-PEG). Cal-PEG is a medicine the trial studies.",
+      "ask": "Is Cal-PEG part of your child's planned treatment?",
+      "was_means": "The child must be planned to receive calaspargase pegol (Cal-PEG). Cal-PEG is a medicine the trial studies.",
+      "was_ask": "Is Cal-PEG part of your child's planned treatment?"
+    },
+    {
+      "nct_id": "NCT05317403",
+      "position": 40,
+      "kind": "wider",
+      "means": "The trial can't include children who have both a positive fungal culture in the 30 days before signing up for the trial and fungal disease that has spread through the body.",
+      "ask": "When was your child's last fungal culture, and what did it show?",
+      "was_means": "The trial can't include children with a positive fungal culture in the 30 days before signing up for the trial. It also can't include children with fungal disease that has spread through the body.",
+      "was_ask": "When was your child's last fungal culture, and what did it show?"
+    },
+    {
+      "nct_id": "NCT06305910",
+      "position": 6,
+      "kind": "backwards",
+      "means": "Earlier treatment does not need a wash-out before the trial. A wash-out is a period with no treatment.",
+      "ask": "What earlier treatments does your child need to wash out from?",
+      "was_means": "Earlier treatment needs a wash-out before the trial. A wash-out is a period with no treatment. The lines below give the length for each treatment.",
+      "was_ask": "What earlier treatments does your child need to wash out from?"
+    },
+    {
+      "nct_id": "NCT06305910",
+      "position": 8,
+      "kind": "number",
+      "means": "At least 28 days must pass since any anti-cancer step, such as cytoreductive surgery or laser ablation, which are terms the trial uses. At least 10 days must pass since any viral therapy.",
+      "ask": "When did your child last have surgery, laser treatment or viral therapy?",
+      "was_means": "At least 10 days must pass since any anti-cancer step, such as cytoreductive surgery or laser ablation, which are terms the trial uses. At least 28 days must pass since any viral therapy.",
+      "was_ask": "When did your child last have surgery, laser treatment or viral therapy?"
+    },
+    {
+      "nct_id": "NCT05188170",
+      "position": 8,
+      "kind": "exception",
+      "means": "The trial can't include children who had cancer treatment within 2 weeks before study treatment. This also counts hydroxyurea for high white cell counts. The full rule lists more.",
+      "ask": "When did your child last have cancer treatment?",
+      "was_means": "The trial can't include children who had cancer treatment within 2 weeks before study treatment. Hydroxyurea for high white cell counts is allowed if stopped 24 hours before. The full rule lists more.",
+      "was_ask": "When did your child last have cancer treatment?"
+    },
+    {
+      "nct_id": "NCT07464951",
+      "position": 10,
+      "kind": "exception",
+      "means": "ALT, a liver blood test, must be 500 U/L or less. Bilirubin must be 3 times the upper normal limit or less. Higher results are not allowed, even if leukemia in the liver causes them.",
+      "ask": "What were your child's latest ALT and bilirubin results?",
+      "was_means": "ALT, a liver blood test, must be 500 U/L or less. Bilirubin must be 3 times the upper normal limit or less. Higher results are allowed if the doctor judges leukemia in the liver causes them, or a biopsy confirms it.",
+      "was_ask": "What were your child's latest ALT and bilirubin results?"
+    },
+    {
+      "nct_id": "NCT05535166",
+      "position": 59,
+      "kind": "narrower",
+      "means": "A child with an NWNS tumor can be in stratum N if the cancer has spread (M+).",
+      "ask": "Did central review classify your child's tumor as NWNS?",
+      "was_means": "A child with an NWNS tumor can be in stratum N, whether the cancer has spread (M+) or not (M0).",
+      "was_ask": "Did central review classify your child's tumor as NWNS?"
+    },
+    {
+      "nct_id": "NCT06128070",
+      "position": 14,
+      "kind": "person",
+      "means": "All girls, whatever their age, need a negative pregnancy test. A positive or unclear urine test needs a blood (serum) test. It must be within 30 days before day 1 of trial treatment.",
+      "ask": "Does this trial ask for a pregnancy test?",
+      "was_means": "Females old enough to become pregnant need a negative pregnancy test. A positive or unclear urine test needs a blood (serum) test. It must be within 30 days before day 1 of trial treatment.",
+      "was_ask": "Does this trial ask for a pregnancy test?"
+    },
+    {
+      "nct_id": "NCT07970625",
+      "position": 24,
+      "kind": "person",
+      "means": "The trial can't include children whose mother is pregnant, plans to become pregnant, or is breastfeeding.",
+      "ask": "Does this trial ask for a pregnancy test?",
+      "was_means": "The trial can't include females who are pregnant, plan to become pregnant, or are breastfeeding.",
+      "was_ask": "Does this trial ask for a pregnancy test?"
+    },
+    {
+      "nct_id": "NCT06128070",
+      "position": 12,
+      "kind": "narrower",
+      "means": "There are two choices. One is acute leukemia (AML or ALL). The other is myelodysplastic syndrome (MDS). Either one must be in complete remission.",
+      "ask": "What did your child's latest bone marrow test show?",
+      "was_means": "There are two choices. One is acute leukemia (AML or ALL) in complete remission. The other is myelodysplastic syndrome (MDS).",
+      "was_ask": "What did your child's latest bone marrow test show?"
+    },
+    {
+      "nct_id": "NCT07464951",
+      "position": 17,
+      "kind": "backwards",
+      "means": "The trial is for children who have HIV, a virus that weakens the immune system.",
+      "ask": "What was your child's most recent HIV test result?",
+      "was_means": "The trial can't include children who have HIV, a virus that weakens the immune system.",
+      "was_ask": "What was your child's most recent HIV test result?"
+    },
+    {
+      "nct_id": "NCT03911388",
+      "position": 5,
+      "kind": "backwards",
+      "means": "Children do not need to have recovered from short-term side effects of earlier chemotherapy, immunotherapy or radiation before the G207 dose. Each wait below is counted from the G207 dose.",
+      "ask": "When did your child's side effects from earlier treatments end?",
+      "was_means": "Children must have fully recovered from short-term side effects of all earlier chemotherapy, immunotherapy or radiation before the G207 dose. Each wait below is counted from the G207 dose.",
+      "was_ask": "When did your child's side effects from earlier treatments end?"
+    },
+    {
+      "nct_id": "NCT05535166",
+      "position": 19,
+      "kind": "backwards",
+      "means": "This choice is for children with no tumor cells in the spinal fluid, but with other signs of spread.",
+      "ask": "Were tumor cells found in your child's spinal fluid?",
+      "was_means": "This choice is for children with tumor cells in the spinal fluid and no other sign of spread.",
+      "was_ask": "Were tumor cells found in your child's spinal fluid?"
+    },
+    {
+      "nct_id": "NCT07938333",
+      "position": 6,
+      "kind": "backwards",
+      "means": "The trial is for children who have a strong allergic-type reaction (hypersensitivity) to vitamin D.",
+      "ask": "Has your child ever had an allergic reaction to vitamin D?",
+      "was_means": "The trial can't include children who have a strong allergic-type reaction (hypersensitivity) to vitamin D.",
+      "was_ask": "Has your child ever had an allergic reaction to vitamin D?"
+    },
+    {
+      "nct_id": "NCT07970625",
+      "position": 7,
+      "kind": "number",
+      "means": "For adults aged 18 to 25, VO₂peak must be below 55% of predicted and/or VAT below 80% of predicted. Either measure can count, or both.",
+      "ask": "What were your child's VO₂peak and VAT results compared with predicted?",
+      "was_means": "For adults aged 18 to 25, VO₂peak must be below 80% of predicted and/or VAT below 55% of predicted. Either measure can count, or both.",
+      "was_ask": "What were your child's VO₂peak and VAT results compared with predicted?"
+    }
+  ]
+}

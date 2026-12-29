@@ -2,19 +2,21 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-28, ~6:45 PM (PHASE 6.5: THE FIFTH REHEARSAL IS LOCKED AND READY)
+## START HERE — where things stand, 2026-12-28, ~6:50 PM (PHASE 6.5: STEP 4 DONE, THE PLAIN WORDS PASSED THEIR REHEARSAL; STEP 5, THE BUILD, IS NEXT)
 
-> **The first rehearsal of the plain words missed its bar** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.6): the reader caught every rule turned round, but not what plain words leave out. **His decision: "it has to pass the bar".** The bar stays.
-> **Two checks for what is left out are built:** one in code, and a second reader (Haiku, `gaps-v2`). In practice on the spent trials, all the checks together caught 12 of 12 of the mistakes where Sonnet alone had caught 7, and 19 of 20 new omissions. They withhold about 10% of good lines. This block rides in "phase 6.5: two checks for what is left out": read its CI first, because the one before it was red for a slow test.
+> **The fifth rehearsal met the bar, all nine rows** (`demo/finder/rehearsals/rehearsal-5/result.json`): 20 of 20 planted mistakes caught, 15 of 15 odd lines kept back, 1 serious fault past the readers (2 allowed). **Tries 1 to 4 are recorded as misses.** The bar's figures never moved. The whole account, and how to read a pass on the fifth try, is in `docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.6.
+> **What a family will see:** in that rehearsal 567 of 765 lines would show plain words. Of the lines that reached the readers, 14% were held back. Every other line is shown in the trial's own words only.
+> It rides in "phase 6.5: fifth rehearsal meets the bar, all nine rows": read its CI first.
 >
-> **Decided (his, ~4:08 PM): $1.15 moved from line 10 to line 8,** now $7.15 and $3.85; the caps still total $29.65. He would spend $40 on the project if it needed it; the limit stays $30 until something is named that needs more. Line 8 is $2.37 spent; the project is at $18.43.
-> **Done since, free but for $0.05 (~5 PM):** holding the first rehearsal's words to the bar again showed three rows that would still have missed. Fixed: a check in code for exclusion lines that ask for something, two faults of the code's own, caching, and `plain-v4` (`dev-5`). **The second lock is written** (`plain-v4`, `gaps-v2`, `read-v4`), and 32 trials no model has seen are set aside, with their kinds (`demo/finder/kinds-2.json`).
-> **The second rehearsal is done, and the bar is missed on one row of nine, by one line** (§13.6): 9 of the 11 lines that read against their list or are unclear were kept back, and 10 were wanted. All 20 planted mistakes were caught. **The bar stays.**
-> **The third was stopped after the writer and counts as a miss** ($0.15; `rehearsals/rehearsal-3/STOPPED.md`): 5 of its 18 lines of that row had got past the code. The checks were then built on the trials no rehearsal can use, and find 47 of the 49 such lines Opus had read.
-> **The fourth was stopped after the writer too, and counts as a miss** ($0.15; `rehearsals/rehearsal-4/STOPPED.md`): 4.2% of its lines were lost to the code's own checks. Every check has now been tried on every word saved so far.
-> **Next: his commit and push, then `bash scratch/next.sh`,** which runs the whole fifth rehearsal: one key and three yeses. It stops by itself if a row is missed early, and waits while Claude plants the twenty and reads the 200. Then `finder bar --run rehearsal-5`.
-> **No build before the bar is met.** Steps 6 and 7 (home page, results) do not depend on it.
-> **The Anthropic balance:** the last reading is of 12/23, and the runner refuses to go on it after 12/30.
+> **Next: step 5, the build. Its first part is free and Claude's:** a run kind for the build in `finder/runs.py` and `finder/run.py`; the published order (`finder/order.py`, §9.5); the words of `rehearsal-2` and `rehearsal-5` taken in and not paid for again; the check of §9.6 (1.5 times the measured cost, so it goes in several Batches). Then stop for his yes.
+> **It must run exactly `demo/finder/lock.toml`.** Any change to a prompt, a setting or `finder/plain.py` is a new lock and a new rehearsal, and only 10 trials of the first two groups are left that no set has used.
+> **The money, measured at $0.000691 a line:** what is left of the first two groups is 5,092 lines, about $3.52. Line 8 has $4.28 (spent $2.87 of $7.15), and $0.50 of it is held back for trials that change. **Group 3 (about $0.97) does not fit.** The project is at $18.93 of $30; the caps total $29.65.
+> *Not used yet:* `rehearsal-3` and `rehearsal-4` hold words for 2,054 of those lines, written and paid for but never read, and written before the fifth lock's checks. Reading them without writing them again would save about $0.30.
+>
+> **Open, his:** whether group 3 (trials of a treatment that take people up to 40) gets plain words at all. It needs about $0.75 more on line 8, moved from another line or added to the limit; he has said he would go to $40 if something needs it. Nothing waits on this until groups 1 and 2 are done.
+> **His earlier decision today (~4:08 PM):** $1.15 moved from line 10 to line 8.
+> Steps 6 and 7 (home page, results, the close) do not depend on the build.
+> **The Anthropic balance** was read on 2026-12-28; the runner refuses a reading older than 7 days.
 
 ### The same afternoon (STEPS 0 TO 3 DONE)
 

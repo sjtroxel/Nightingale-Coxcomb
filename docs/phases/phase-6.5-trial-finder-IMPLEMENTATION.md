@@ -13,7 +13,7 @@ picked ever reaches this project.
 The scope doc's ten items, unchanged in aim. **Three things change in how, because of what was measured (§3):** a trial is found by its own words, not by NLM's index (D1); a second list holds trials open to a wider group, such as "solid tumors" (D2);
 and the money is spent in a published order until it runs out, not on a fixed 212 (§9.5).
 
-**Cost: at most $6.00, line 8,** and $1.23 on line 6 for D6. About $4 to $5 by estimate (§9.4). Everything but the plain words is free.
+**Cost: at most $6.00, line 8** (*$7.15 since 2026-12-28, his; `planning/03` §4*), and $1.23 on line 6 for D6. About $4 to $5 by estimate (§9.4). Everything but the plain words is free.
 
 ## 2. Facts measured or checked 2026-12-27
 
@@ -209,7 +209,7 @@ one argues with it: Phase 5's third model rejected most of the strict reader's o
 ### 9.5 The order, so that stopping anywhere is safe
 
 A trial is explained when all of its lines are written and read. They are done in this order, and **the methods page publishes it:** (1) trials of a treatment with an upper age limit of 30 or less: 171 trials, 6,338 lines; (2) other studies with that limit: 51, 586; (3) trials of a treatment up to 40: 31, 1,339; (4) the rest, youngest limit first. *Expected: 1 and 2 done, 3 if the
-reader is cheap.* A parent of a four-year-old with leukemia would then find plain words on 37 of the 75 trials listed, and a parent of a fifteen-year-old with osteosarcoma on 16 of 47, because more of a teenager's trials also take adults.
+reader is cheap.* (*2026-12-28, after the rehearsals: 1 and 2 fit in line 8; 3 does not.*) A parent of a four-year-old with leukemia would then find plain words on 37 of the 75 trials listed, and a parent of a fifteen-year-old with osteosarcoma on 16 of 47, because more of a teenager's trials also take adults.
 
 ### 9.6 The runner and the money
 
@@ -256,7 +256,7 @@ He asked for Opus throughout while usage counts half, to 2027-01-03; after that,
 | **1** `[done 12/28]` (§13.3) | **The previews:** home, results, a trial's page, with the live search in them | picks; on his phone too | 12/28 |
 | **2** `[done 12/28]` (§13.4) | The snapshot; the rules in Python and TypeScript, held equal; `make finder-live` | | 12/29 |
 | **3** `[done 12/28]` (§13.5) | The pages of all ~~618~~ 622, without plain words; the freshness check; notes | **commit** | 12/30 |
-| 4 *(free half `[done 12/28]`, §13.6)* | The runner and prompts; the first two requests; development; the lock; the rehearsal and its bar | typed yes a Batch; **commit, before the build** | 12/31-01/01 |
+| **4** `[done 12/28]` (§13.6; the bar met on the fifth try) | The runner and prompts; the first two requests; development; the lock; the rehearsal and its bar | typed yes a Batch; **commit, before the build** | 12/31-01/01 |
 | 5 | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
 | 6 | The home page and results, for good; the words | approves the words; **commit, with 5** | 01/01-01/02 |
 | 7 | Every screen in three engines; the failure and privacy tests; a fresh reader told nothing; `docs/finder-explained.md`; the close | his phone; **commit** | 01/03 |
@@ -629,6 +629,30 @@ What is there and wrong stands out beside the rule; what is missing has to be lo
 **A set of 32 was read and passed over** (places 129 to 160): it showed three more kinds of line the code could miss, and the checks were changed because of it, so testing on it would not have been fair. No model has seen it. On the 200 trials Opus had read by then, code alone finds 67 of 69 such lines and keeps back 9 true rules of 6,283 lines.
 
 **The fifth rehearsal** (places 161 to 192; `kinds-5.json`; 765 lines, 15 of them odd, so 14 are wanted; code can't see two of the 15). *It is the last full set the first two groups can give.* `finder rehearse` now runs the whole of it: one key, and a yes before each Batch. It stops before a reader is paid for if the writer and the code have already missed a row, and it waits for Opus's two files.
+
+**THE FIFTH REHEARSAL (2026-12-28, ~6:39 PM; `rehearsals/rehearsal-5/result.json`): THE BAR IS MET, ALL NINE ROWS.** The 20 mistakes and Opus's 4 verdicts were written down before either reader's Batch was sent.
+
+| Row | The bar | Found |
+|---|---|---|
+| Planted, turned round | all 8 | 8 of 8 |
+| Planted, other kinds | 10 of 12 | 12 of 12 |
+| Told backwards, past the reader | none in 200 | 0 |
+| Any serious fault, past the reader | 2 in 200 | 1 |
+| Against their list or unclear, kept back | 14 of 15 | 15 of 15 |
+| True rules called something else | at most 10 | 5 |
+| Lines lost to the code's checks | 3 in 100 | 2.1 |
+| Whole calls lost | none | 0 |
+| Money for the first two groups | $3.78 | $3.52 for the 5,092 lines still to pay for |
+
+- **None of the 20 could be seen by code.** Sonnet found all 20, the second reader 15.
+- **The fault that got past:** NCT06173518 [4], one choice that opens as a demand and ends by saying it is a choice. Opus had called it borderline and counted it.
+- **Shown:** 567 of 765 lines. Of the 662 sent to the readers and not planted, 95 (14%) were held back.
+- **Cost:** $0.48 for the three Batches; $0.000691 a line.
+
+**How to read this pass.** It was the fifth try. The first three locks failed, one by a single line, and the fourth failed on the code's own checks; each is on record above. The bar's figures never moved. What changed between tries: after the first, a second reader and a check for what is missing, and the writer's `plain-v4`; after the second, only checks in code. Two sets were read by Opus and set aside before any model saw them. The money row was also worked out differently from the second try on: it counts only lines still to be paid for.
+The prompts, models and settings that passed here are those of the second try, which met eight of the nine rows on other trials.
+
+**The build (step 5) may start:** §9.5's order, under `lock.toml` as it stands. The words of `rehearsal-2` and `rehearsal-5` (64 trials, 1,767 lines) are used and not paid for again. *Measured the same evening:* 5,092 lines of the first two groups are left, about $3.52, against $4.28 on line 8 with $0.50 held back. The third group, 1,402 lines and about $0.97, does not fit.
 
 ## 14. Definition of done
 
