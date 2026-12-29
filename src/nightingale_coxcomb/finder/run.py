@@ -27,7 +27,7 @@ from nightingale_coxcomb.demo.batchrun import (
     changed_among,
 )
 from nightingale_coxcomb.demo.requests import Call, Prompt
-from nightingale_coxcomb.finder import FINDER_DIR, lock, plain, rehearsal, runs
+from nightingale_coxcomb.finder import FINDER_DIR, lock, plain, rehearsal, report, runs
 from nightingale_coxcomb.finder.plain import GAPS, READ, WRITE, Setting
 from nightingale_coxcomb.instrument.request_body import canonical_bytes
 from nightingale_coxcomb.run import backends, spend, store
@@ -45,6 +45,7 @@ MUST_BE_COMMITTED = (
 WAIT_SECONDS = 30.0
 MAX_WAITS = 240  # two hours; a Batch may take up to a day, and `collect` works at any time
 MAX_UNREACHABLE = 5  # in a row
+MAX_READING_WAITS = 360  # three hours, for Opus's 200 lines
 COMMAND = "uv run --no-sync python -m nightingale_coxcomb.finder"
 DEFAULTS = {
     WRITE: Setting(runs.MODELS[WRITE], "medium", 32000, cache=True),
@@ -415,6 +416,45 @@ class Runner(BatchRunner):
         """Both readers of a run whose settings are locked: one key, and a typed yes before each Batch."""
         self.submit(run_id, GAPS, wait=True)
         self.submit(run_id, READ, wait=True)
+
+    def rehearse(self, run_id: str) -> None:
+        """The whole rehearsal: one key, and a typed yes before each of the three Batches.
+
+        It stops before a reader is paid for if the writer and the code have already missed a row. Then it
+        waits for Opus's two files, the planted mistakes and the verdicts, and checks them, before the readers
+        are asked. Stopped and run again, it goes on where it was."""
+        if not (self.folder(run_id) / "run.json").is_file():
+            self.submit(run_id, WRITE, kind=runs.REHEARSAL, wait=True)
+        elif batchfiles.stage_state(self.folder(run_id), WRITE).open:
+            self.wait(run_id)
+        found = self.evaluate(run_id)
+        if len(found.written) != len(found.inputs.trials):
+            raise RunError("some of the writer's calls have no reply yet: a person looks")
+        rows = report.writer_rows(found)
+        if missed := rows.missed():
+            raise RunError(
+                f"the bar is missed already, so nothing more is paid for: {'; '.join(missed)}"
+            )
+        self.say(
+            f"the writer's own rows are met: {rows.lost} of {rows.lines} lines lost, {rows.miscalled} miscalled, "
+            f"{rows.odd_kept} of {rows.odd} odd lines kept back"
+        )
+        folder = rehearsal.folder(self.finder_dir, run_id)
+        self.say(
+            "waiting for Claude to plant the mistakes and read its 200 lines. Leave this running"
+        )
+        for _ in range(MAX_READING_WAITS):
+            if (folder / rehearsal.VERDICTS).is_file():
+                break
+            self.sleep(WAIT_SECONDS)
+        else:
+            raise RunError("nobody wrote the verdicts in three hours. Run this again to go on")
+        plants = rehearsal.load_planted(folder / rehearsal.PLANTED, run_id)
+        rehearsal.plant(found.written, plants)
+        drawn = rehearsal.sample(found.written, plants, lock.load(self.finder_dir).seed)
+        rehearsal.load_verdicts(folder / rehearsal.VERDICTS, run_id, drawn)
+        self.say("both are written down. Now the two readers")
+        self.readers(run_id)
 
     def collect(self, run_id: str) -> None:
         spend.refuse_key_in_environment(self.environ)

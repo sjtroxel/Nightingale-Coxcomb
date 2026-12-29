@@ -20,12 +20,13 @@ from nightingale_coxcomb.finder import (
     plain,
     rehearsal,
     report,
+    run,
     runs,
     snapshot,
     trials,
 )
 from nightingale_coxcomb.finder.rehearsal import Key, Measured
-from tests.finder.test_finder_run import RUN, SHOWN, Rig, rig  # noqa: F401
+from tests.finder.test_finder_run import RUN, SHOWN, Rig, _ends_after, rig  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[2]
 REAL = ROOT / FINDER_DIR
@@ -71,7 +72,7 @@ def saved(tmp_path: Path, value: Any) -> Path:
 def a_lock(finder_dir: Path) -> None:
     """A lock on the newest prompts, for a test: the real one comes and goes with development."""
     newest = {"write": "plain-v3", "gaps": "gaps-v1", "read": "read-v4"}
-    text = f'schema_version = 1\ndate = "2026-12-28"\nseed = 7\nchecks_sha256 = "{CHECKS}"\n'
+    text = f'schema_version = 1\ndate = "2026-12-28"\nseed = 7\nchecks_generation = {plain.LATEST}\nchecks_sha256 = "{CHECKS}"\n'
     for stage, version in newest.items():
         sha = plain.load_prompt(finder_dir / "prompts", stage, version).sha256
         effort = "low" if stage == "read" else "medium"
@@ -329,13 +330,13 @@ def test_the_trials_set_aside_are_the_next_in_the_seeds_order() -> None:
     draws = [json.loads((REAL / name).read_bytes())["draw"] for name in runs.KINDS]
     ((seed, purpose),) = {(draw["seed"], draw["purpose"]) for draw in draws}
     drawn = [n for n, _ in rehearsal.draw(pool, seed, purpose)]
+    taken = [sorted(drawn[first - 1 : last]) for first, last in (draw["places"] for draw in draws)]
+    assert [draw["places"][0] for draw in draws] == [33, 65, 97, 161]
+    assert tuple(taken[-1]) == known.fresh
+    assert tuple(sorted(n for some in taken[:-1] for n in some)) == known.spent
+    # Twice Opus read a set and then changed the checks because of it. No model was sent either.
     assert sorted(drawn[:32]) == draws[0]["passed_over"]["trials"]
-    later = len(runs.KINDS) * 32
-    assert [draw["places"] for draw in draws] == [
-        [n + 1, n + 32] for n in range(32, later + 32, 32)
-    ]
-    assert tuple(sorted(drawn[32:later])) == known.spent
-    assert tuple(sorted(drawn[later : later + 32])) == known.fresh
+    assert sorted(drawn[128:160]) == draws[-1]["passed_over"]["trials"]
 
 
 def test_words_count_as_paid_for_only_when_they_were_written_and_read_the_same_way(
@@ -380,6 +381,68 @@ def test_words_already_paid_for_are_not_counted_again() -> None:
     own = plain.load_trial(REAL / "trials", found.studies[first], first)
     left = report.first_lines(found, REAL / "trials", frozenset({first}))
     assert every - left == len(own.asked()) > 0
+
+
+def test_a_rehearsal_that_has_missed_a_row_already_pays_for_no_reader(
+    locked: Rig, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    lost = rehearsal.Writer(100, 4, 0, 0, 0, 0)
+    monkeypatch.setattr(report, "writer_rows", lambda _found: lost)
+    _ends_after(locked, 1)
+    with pytest.raises(RunError, match=r"missed already.*4 of 100"):
+        locked.runner.rehearse(RUN)
+    assert len(locked.client.batches.created) == 1  # the writer's
+
+
+def test_one_command_waits_for_the_two_files_and_then_asks_both_readers(
+    locked: Rig, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(rehearsal, "TO_PLANT", {"backwards": 1})
+    monkeypatch.setattr(rehearsal, "SAMPLE", 1)
+    folder = rehearsal.folder(locked.finder_dir, RUN)
+    _ends_after(locked, 1)
+    ends = locked.runner.sleep
+
+    def sleep(seconds: float) -> None:
+        ends(seconds)
+        if (
+            seconds == run.WAIT_SECONDS
+            and not folder.exists()
+            and (locked.folder / "write-1.collected.json").exists()
+        ):
+            own = locked.runner.evaluate(RUN).written[SHOWN][3]
+            mistake = {
+                "nct_id": SHOWN,
+                "position": 3,
+                "kind": "backwards",
+                "means": "It can't be so.",
+            }
+            mistake |= {"ask": own.ask, "was_means": own.means, "was_ask": own.ask}
+            folder.mkdir(parents=True)
+            planted = {"schema_version": 1, "run": RUN, "lines": [mistake]}
+            (folder / rehearsal.PLANTED).write_text(json.dumps(planted))
+            verdicts = {"schema_version": 1, "run": RUN, "lines_read": 1, "serious": []}
+            (folder / rehearsal.VERDICTS).write_text(json.dumps(verdicts))
+
+    locked.runner.sleep = sleep
+    locked.answers[:] = ["yes", "yes", "yes"]
+    locked.runner.rehearse(RUN)
+    assert len(locked.client.batches.created) == 3 and locked.keys == 1
+    found = locked.runner.evaluate(RUN)
+    assert found.plants[0].key == (SHOWN, 3) and set(found.read) == {SHOWN}
+
+
+def test_the_rows_that_need_no_reader_are_held_to_the_same_bar() -> None:
+    edge = rehearsal.Writer(1000, 30, 10, 0, 18, 17)
+    assert edge.missed() == []
+    for changes, said in (
+        ({"lost": 31}, "31 of 1000"),
+        ({"miscalled": 11}, "something else: 11"),
+        ({"whole_failed": 1}, "whole calls lost: 1"),
+        ({"odd_kept": 16}, "16 of 18 are kept back, and 17 are wanted"),
+    ):
+        (only,) = dataclasses.replace(edge, **changes).missed()
+        assert said in only
 
 
 def test_a_spent_rehearsals_words_are_practice_and_need_no_lock(locked: Rig) -> None:

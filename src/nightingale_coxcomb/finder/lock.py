@@ -20,7 +20,7 @@ from nightingale_coxcomb.finder.plain import PlainError, Setting
 
 NAME = "lock.toml"
 CHECKS = Path(plain.__file__)
-_KEYS = {"schema_version", "date", "seed", "checks_sha256", *plain.STAGES}
+_KEYS = {"schema_version", "date", "seed", "checks_generation", "checks_sha256", *plain.STAGES}
 
 
 @dataclass(frozen=True)
@@ -38,6 +38,8 @@ def load(finder_dir: Path, checks: Path = CHECKS) -> Lock:
         found: dict[str, Any] = tomllib.loads(body.decode("utf-8"))
         if set(found) != _KEYS or found["schema_version"] != 1 or type(found["seed"]) is not int:
             raise PlainError(f"{path}: does not hold exactly {', '.join(sorted(_KEYS))}")
+        if found["checks_generation"] != plain.LATEST:
+            raise PlainError(f"{path}: does not name the newest checks, {plain.LATEST}")
         if hashlib.sha256(checks.read_bytes()).hexdigest() != found["checks_sha256"]:
             raise PlainError(f"{path}: {checks.name} has changed since it was locked")
         stages = {}

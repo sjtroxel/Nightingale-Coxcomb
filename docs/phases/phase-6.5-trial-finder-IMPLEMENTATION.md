@@ -616,6 +616,20 @@ What is there and wrong stands out beside the rule; what is missing has to be lo
 
 **HIS DECISION (~5:53 PM): a fourth rehearsal, about $0.60.** No prompt, model or setting changes. Its trials are places 97 to 128 of the same draw (`kinds-4.json`; 926 lines), read by Opus after the checks were final. 11 lines read against their list and none is unclear, so that row wants 10 of 11; code finds all 11. *That is a smaller and easier set than the third's 18, by the luck of the draw.* The bar is the same.
 
+**THE FOURTH REHEARSAL WAS STOPPED AFTER THE WRITER AND COUNTS AS A MISS (2026-12-28, ~6:10 PM; `rehearsals/rehearsal-4/STOPPED.md`; $0.15).** 39 of 926 lines were lost to the code's checks (4.2 in 100). The odd lines were all kept back, 11 of 11.
+
+**Then every check was tried on every word saved so far, not only the one that had failed.** What was wrong was the code's: a long label left out, the page's own line number copied, "COVID-19" taken for a number, "adults" not taken for 18, the year of a guideline. The word limit and the never words were not touched. The checks on the writer's words now have a number (`checks_generation`, 5), so a run keeps the ones it was made with and still rebuilds.
+
+| Held to the new checks | Lines lost (bar: 3 in 100) | True rules miscalled (10) | Odd lines kept back before any reader |
+|---|---|---|---|
+| `rehearsal-2`'s words | 2.4 | 5 | 11 of 11 |
+| `rehearsal-3`'s | 1.7 | 6 | 18 of 18 |
+| `rehearsal-4`'s | 1.9 | 5 | 11 of 11 |
+
+**A set of 32 was read and passed over** (places 129 to 160): it showed three more kinds of line the code could miss, and the checks were changed because of it, so testing on it would not have been fair. No model has seen it. On the 200 trials Opus had read by then, code alone finds 67 of 69 such lines and keeps back 9 true rules of 6,283 lines.
+
+**The fifth rehearsal** (places 161 to 192; `kinds-5.json`; 765 lines, 15 of them odd, so 14 are wanted; code can't see two of the 15). *It is the last full set the first two groups can give.* `finder rehearse` now runs the whole of it: one key, and a yes before each Batch. It stops before a reader is paid for if the writer and the code have already missed a row, and it waits for Opus's two files.
+
 ## 14. Definition of done
 
 The scope doc's seven, made exact:

@@ -186,6 +186,35 @@ class Row:
 
 
 @dataclass(frozen=True)
+class Writer:
+    """What the writer and the checks in code settle by themselves, before any reader is paid for."""
+
+    lines: int
+    lost: int  # to the code's checks
+    miscalled: int  # true rules called something else
+    whole_failed: int
+    odd: int  # lines against their list or unclear
+    odd_kept: int  # of those, kept back already
+
+    def missed(self) -> list[str]:
+        """The rows that are missed already, whatever the readers find. The last asks them to find a line."""
+        wanted = math.ceil(Decimal(self.odd) * 9 / 10)
+        found = []
+        if self.lost * 100 > 3 * self.lines:
+            found.append(f"lines lost to the code's checks: {self.lost} of {self.lines}")
+        if self.miscalled > 10:
+            found.append(f"true rules called something else: {self.miscalled}")
+        if self.whole_failed:
+            found.append(f"whole calls lost: {self.whole_failed}")
+        if self.odd_kept < wanted:
+            found.append(
+                f"against their list or unclear: {self.odd_kept} of {self.odd} are kept back, and {wanted} "
+                "are wanted, so the readers would have to find the rest"
+            )
+        return found
+
+
+@dataclass(frozen=True)
 class Measured:
     """What the bar is held to, counted elsewhere."""
 

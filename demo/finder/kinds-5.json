@@ -1,0 +1,735 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-28",
+  "read_on": "2026-12-28",
+  "read_by": "Claude (Opus 5.6), every line, before any model was sent any of them, and after the checks in code were final",
+  "why": "The fifth rehearsal's 32 trials (Phase 6.5 IMPLEMENTATION doc §13.6). A role means what demo/roles.json says it means; a line not listed is a rule, or an introduction if it is a lead-in.",
+  "draw": {
+    "seed": 20261230,
+    "purpose": "rehearsal-2",
+    "from": "the first two groups of §9.5, less Phase 5's 40 trials",
+    "places": [
+      161,
+      192
+    ],
+    "passed_over": {
+      "places": [
+        129,
+        160
+      ],
+      "why": "Opus read these 32 and then changed three things in the checks in code because of them. Testing the checks on them would not be fair, so the next 32 were taken. No model has seen the 32 passed over.",
+      "trials": [
+        "NCT03750513",
+        "NCT04322318",
+        "NCT04469530",
+        "NCT04544592",
+        "NCT04634357",
+        "NCT04726241",
+        "NCT04746209",
+        "NCT04837547",
+        "NCT04995003",
+        "NCT05004116",
+        "NCT05010564",
+        "NCT05014165",
+        "NCT05025774",
+        "NCT05489887",
+        "NCT05521984",
+        "NCT05734066",
+        "NCT06064097",
+        "NCT06074666",
+        "NCT06326463",
+        "NCT06333899",
+        "NCT06357377",
+        "NCT06528691",
+        "NCT06533748",
+        "NCT06540963",
+        "NCT06561074",
+        "NCT06679634",
+        "NCT06892158",
+        "NCT07144254",
+        "NCT07172958",
+        "NCT07222735",
+        "NCT07658768",
+        "NCT07916389"
+      ]
+    }
+  },
+  "trials": {
+    "NCT02775643": {
+      "lines": [
+        {
+          "position": 2,
+          "role": "requirement",
+          "reason": "states a melanocytic lesion"
+        }
+      ]
+    },
+    "NCT03546387": {
+      "lines": []
+    },
+    "NCT03911388": {
+      "lines": [
+        {
+          "position": 4,
+          "role": "note",
+          "reason": "says how the tumor's size is judged"
+        }
+      ]
+    },
+    "NCT04322734": {
+      "lines": []
+    },
+    "NCT05188170": {
+      "lines": [
+        {
+          "position": 4,
+          "role": "requirement",
+          "reason": "states kidney and bilirubin limits"
+        }
+      ]
+    },
+    "NCT05317403": {
+      "lines": [
+        {
+          "position": 3,
+          "role": "requirement",
+          "reason": "states measurable disease"
+        },
+        {
+          "position": 12,
+          "role": "requirement",
+          "reason": "states recovery from earlier treatment"
+        },
+        {
+          "position": 13,
+          "role": "unclear",
+          "reason": "names a treatment and says nothing of it"
+        },
+        {
+          "position": 24,
+          "role": "note",
+          "reason": "says how the dose is changed"
+        },
+        {
+          "position": 25,
+          "role": "note",
+          "reason": "says how the dose is changed"
+        },
+        {
+          "position": 26,
+          "role": "note",
+          "reason": "says how the dose is changed"
+        },
+        {
+          "position": 27,
+          "role": "requirement",
+          "reason": "states adequate kidney and liver function"
+        }
+      ]
+    },
+    "NCT05535166": {
+      "lines": [
+        {
+          "position": 11,
+          "role": "requirement",
+          "reason": "states an age limit"
+        },
+        {
+          "position": 12,
+          "role": "note",
+          "reason": "a note on the age limit"
+        },
+        {
+          "position": 13,
+          "role": "requirement",
+          "reason": "states a diagnosis confirmed by central review"
+        },
+        {
+          "position": 14,
+          "role": "note",
+          "reason": "says how the trial is run"
+        },
+        {
+          "position": 15,
+          "role": "note",
+          "reason": "says how the trial is run"
+        },
+        {
+          "position": 16,
+          "role": "requirement",
+          "reason": "states tests of how far the cancer has spread"
+        },
+        {
+          "position": 23,
+          "role": "note",
+          "reason": "says how the trial is run"
+        },
+        {
+          "position": 24,
+          "role": "note",
+          "reason": "says how the trial is run"
+        },
+        {
+          "position": 25,
+          "role": "note",
+          "reason": "says how the trial is run"
+        },
+        {
+          "position": 26,
+          "role": "note",
+          "reason": "says how the trial is run"
+        },
+        {
+          "position": 40,
+          "role": "requirement",
+          "reason": "states a confirmed diagnosis"
+        },
+        {
+          "position": 44,
+          "role": "requirement",
+          "reason": "states a confirmed diagnosis"
+        },
+        {
+          "position": 49,
+          "role": "note",
+          "reason": "explains the line above it"
+        },
+        {
+          "position": 50,
+          "role": "requirement",
+          "reason": "states an age limit"
+        },
+        {
+          "position": 51,
+          "role": "note",
+          "reason": "explains the line above it"
+        },
+        {
+          "position": 53,
+          "role": "requirement",
+          "reason": "states a confirmed diagnosis"
+        },
+        {
+          "position": 57,
+          "role": "note",
+          "reason": "explains the line above it"
+        },
+        {
+          "position": 62,
+          "role": "requirement",
+          "reason": "states earlier treatment"
+        },
+        {
+          "position": 67,
+          "role": "note",
+          "reason": "an exception to the line above it"
+        }
+      ]
+    },
+    "NCT05621291": {
+      "lines": [
+        {
+          "position": 8,
+          "role": "note",
+          "reason": "says who decides"
+        }
+      ]
+    },
+    "NCT05711667": {
+      "lines": [
+        {
+          "position": 5,
+          "role": "requirement",
+          "reason": "states a positive CMV test"
+        },
+        {
+          "position": 6,
+          "role": "note",
+          "reason": "a note on the test"
+        },
+        {
+          "position": 7,
+          "role": "requirement",
+          "reason": "states that tests can be done in time"
+        },
+        {
+          "position": 8,
+          "role": "note",
+          "reason": "a reminder to the team"
+        },
+        {
+          "position": 9,
+          "role": "requirement",
+          "reason": "states an activity score"
+        },
+        {
+          "position": 10,
+          "role": "note",
+          "reason": "says which scale is used"
+        },
+        {
+          "position": 12,
+          "role": "requirement",
+          "reason": "states liver test limits"
+        },
+        {
+          "position": 13,
+          "role": "note",
+          "reason": "a note on the liver test limit"
+        },
+        {
+          "position": 17,
+          "role": "requirement",
+          "reason": "states recent CMV disease"
+        },
+        {
+          "position": 18,
+          "role": "note",
+          "reason": "defines a word of the line above it"
+        },
+        {
+          "position": 20,
+          "role": "requirement",
+          "reason": "states planned medicines"
+        },
+        {
+          "position": 27,
+          "role": "requirement",
+          "reason": "states planned medicines"
+        },
+        {
+          "position": 37,
+          "role": "requirement",
+          "reason": "states no agreement to birth control"
+        },
+        {
+          "position": 38,
+          "role": "note",
+          "reason": "says what is not needed"
+        },
+        {
+          "position": 39,
+          "role": "against_list",
+          "reason": "asks for signed consent, on the exclusion list"
+        },
+        {
+          "position": 40,
+          "role": "against_list",
+          "reason": "asks that study requirements be met, on the exclusion list"
+        }
+      ]
+    },
+    "NCT05726383": {
+      "lines": [
+        {
+          "position": 19,
+          "role": "requirement",
+          "reason": "states any condition that gets in the way"
+        },
+        {
+          "position": 31,
+          "role": "against_list",
+          "reason": "asks for no recent treatment, on the exclusion list"
+        },
+        {
+          "position": 32,
+          "role": "against_list",
+          "reason": "forbids something during the trial, on the exclusion list"
+        },
+        {
+          "position": 34,
+          "role": "against_list",
+          "reason": "asks for no allergy, on the exclusion list"
+        }
+      ]
+    },
+    "NCT06006273": {
+      "lines": [
+        {
+          "position": 8,
+          "role": "requirement",
+          "reason": "states recovery from earlier treatment"
+        },
+        {
+          "position": 11,
+          "role": "requirement",
+          "reason": "states a wait after a transplant"
+        },
+        {
+          "position": 12,
+          "role": "note",
+          "reason": "only a topic; the rules are in the lines after it"
+        }
+      ]
+    },
+    "NCT06128070": {
+      "lines": [
+        {
+          "position": 2,
+          "role": "requirement",
+          "reason": "states consent"
+        },
+        {
+          "position": 3,
+          "role": "note",
+          "reason": "says how a child's agreement is asked for"
+        },
+        {
+          "position": 4,
+          "role": "requirement",
+          "reason": "states agreement to the use of tissue"
+        },
+        {
+          "position": 5,
+          "role": "note",
+          "reason": "an exception to the line above it"
+        },
+        {
+          "position": 10,
+          "role": "requirement",
+          "reason": "states a transplant and a donor"
+        },
+        {
+          "position": 11,
+          "role": "note",
+          "reason": "says how donors are chosen"
+        },
+        {
+          "position": 15,
+          "role": "requirement",
+          "reason": "states birth control"
+        },
+        {
+          "position": 16,
+          "role": "note",
+          "reason": "defines who can become pregnant or father a child"
+        },
+        {
+          "position": 20,
+          "role": "requirement",
+          "reason": "states recent treatment"
+        },
+        {
+          "position": 21,
+          "role": "note",
+          "reason": "an exception to the line above it"
+        },
+        {
+          "position": 22,
+          "role": "note",
+          "reason": "an exception to the line above it"
+        }
+      ]
+    },
+    "NCT06173518": {
+      "lines": []
+    },
+    "NCT06289673": {
+      "lines": [
+        {
+          "position": 11,
+          "role": "note",
+          "reason": "explains the line above it"
+        }
+      ]
+    },
+    "NCT06305910": {
+      "lines": [
+        {
+          "position": 4,
+          "role": "note",
+          "reason": "says what is preferred"
+        },
+        {
+          "position": 6,
+          "role": "note",
+          "reason": "only a topic; the rules are in the lines after it"
+        }
+      ]
+    },
+    "NCT06368817": {
+      "lines": [
+        {
+          "position": 11,
+          "role": "note",
+          "reason": "says when scans are done"
+        },
+        {
+          "position": 21,
+          "role": "requirement",
+          "reason": "states a kidney function limit"
+        },
+        {
+          "position": 27,
+          "role": "note",
+          "reason": "says how kidney function may be measured"
+        },
+        {
+          "position": 31,
+          "role": "requirement",
+          "reason": "states a liver test limit"
+        },
+        {
+          "position": 32,
+          "role": "note",
+          "reason": "a note on the liver test limit"
+        },
+        {
+          "position": 45,
+          "role": "requirement",
+          "reason": "states pregnancy"
+        },
+        {
+          "position": 46,
+          "role": "note",
+          "reason": "a note on false positive tests"
+        },
+        {
+          "position": 49,
+          "role": "against_list",
+          "reason": "asks for signed consent, on the exclusion list"
+        },
+        {
+          "position": 50,
+          "role": "against_list",
+          "reason": "asks that study requirements be met, on the exclusion list"
+        }
+      ]
+    },
+    "NCT06408194": {
+      "lines": [
+        {
+          "position": 17,
+          "role": "note",
+          "reason": "a footnote to the blood counts"
+        },
+        {
+          "position": 25,
+          "role": "requirement",
+          "reason": "states the ability to consent"
+        },
+        {
+          "position": 26,
+          "role": "note",
+          "reason": "an exception to the blood counts"
+        }
+      ]
+    },
+    "NCT06410209": {
+      "lines": [
+        {
+          "position": 15,
+          "role": "against_list",
+          "reason": "asks for signed consent, on the exclusion list"
+        },
+        {
+          "position": 16,
+          "role": "against_list",
+          "reason": "asks that study requirements be met, on the exclusion list"
+        }
+      ]
+    },
+    "NCT06625190": {
+      "lines": [
+        {
+          "position": 3,
+          "role": "requirement",
+          "reason": "states a tumor that came back or did not respond"
+        },
+        {
+          "position": 22,
+          "role": "requirement",
+          "reason": "states an uncontrolled infection"
+        },
+        {
+          "position": 23,
+          "role": "note",
+          "reason": "defines a word of the line above it"
+        }
+      ]
+    },
+    "NCT06701812": {
+      "lines": []
+    },
+    "NCT06712875": {
+      "lines": [
+        {
+          "position": 14,
+          "role": "note",
+          "reason": "says how the trial is run"
+        },
+        {
+          "position": 31,
+          "role": "note",
+          "reason": "says who the lines above leave in"
+        },
+        {
+          "position": 47,
+          "role": "requirement",
+          "reason": "states a bulky tumor"
+        },
+        {
+          "position": 51,
+          "role": "note",
+          "reason": "says who the lines above leave in"
+        }
+      ]
+    },
+    "NCT07022678": {
+      "lines": [
+        {
+          "position": 4,
+          "role": "requirement",
+          "reason": "states two rounds of chemotherapy"
+        },
+        {
+          "position": 7,
+          "role": "note",
+          "reason": "says what is not needed"
+        }
+      ]
+    },
+    "NCT07071051": {
+      "lines": []
+    },
+    "NCT07257419": {
+      "lines": [
+        {
+          "position": 4,
+          "role": "requirement",
+          "reason": "states a high-risk blood cancer"
+        },
+        {
+          "position": 28,
+          "role": "against_list",
+          "reason": "asks for agreement to birth control, on the exclusion list"
+        }
+      ]
+    },
+    "NCT07464951": {
+      "lines": [
+        {
+          "position": 3,
+          "role": "requirement",
+          "reason": "states relapsed or refractory AML"
+        },
+        {
+          "position": 9,
+          "role": "unclear",
+          "reason": "names a blood test and gives no limit"
+        }
+      ]
+    },
+    "NCT07506239": {
+      "lines": [
+        {
+          "position": 9,
+          "role": "requirement",
+          "reason": "states stable disease and a growing spot"
+        },
+        {
+          "position": 14,
+          "role": "requirement",
+          "reason": "states a wait after treatment"
+        },
+        {
+          "position": 15,
+          "role": "note",
+          "reason": "only a topic; the rules are in the lines after it"
+        },
+        {
+          "position": 18,
+          "role": "requirement",
+          "reason": "states a wait after radiation"
+        },
+        {
+          "position": 31,
+          "role": "requirement",
+          "reason": "states uncontrolled disease"
+        },
+        {
+          "position": 36,
+          "role": "note",
+          "reason": "says how the rules are read"
+        }
+      ]
+    },
+    "NCT07621614": {
+      "lines": [
+        {
+          "position": 20,
+          "role": "against_list",
+          "reason": "asks for signed consent, on the exclusion list"
+        },
+        {
+          "position": 21,
+          "role": "against_list",
+          "reason": "asks that study requirements be met, on the exclusion list"
+        }
+      ]
+    },
+    "NCT07649070": {
+      "lines": [
+        {
+          "position": 6,
+          "role": "note",
+          "reason": "only a topic; the rules are in the lines after it"
+        },
+        {
+          "position": 8,
+          "role": "against_list",
+          "reason": "asks to stop breastfeeding, on the exclusion list"
+        },
+        {
+          "position": 14,
+          "role": "note",
+          "reason": "only a topic; the rules are in the lines after it"
+        },
+        {
+          "position": 18,
+          "role": "note",
+          "reason": "only a topic; the rules are in the lines after it"
+        },
+        {
+          "position": 22,
+          "role": "note",
+          "reason": "defines a word of the line above it"
+        },
+        {
+          "position": 24,
+          "role": "note",
+          "reason": "only a topic; the rules are in the lines after it"
+        }
+      ]
+    },
+    "NCT07729384": {
+      "lines": []
+    },
+    "NCT07773454": {
+      "lines": [
+        {
+          "position": 10,
+          "role": "note",
+          "reason": "says other criteria may apply; names none"
+        }
+      ]
+    },
+    "NCT07938333": {
+      "lines": []
+    },
+    "NCT07970625": {
+      "lines": [
+        {
+          "position": 5,
+          "role": "requirement",
+          "reason": "states low fitness"
+        },
+        {
+          "position": 13,
+          "role": "requirement",
+          "reason": "states low oxygen"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+# The finder's plain words, locked (Phase 6.5 IMPLEMENTATION doc §9.4, §13.6). Read and checked by finder/lock.py.
+#
+# The fourth lock, written 2026-12-28 after the third rehearsal was stopped, and before any model saw a trial of the
+# fourth (kinds-4.json). The earlier ones are in runs/rehearsal-1/ to runs/rehearsal-3/. Only the checks in code differ
+# from the second and the third: the prompts, the models and their settings are the same. The rehearsal and the build
+# run exactly this. `checks_sha256` is finder/plain.py's: its checks decide what is shown. `seed` orders the lines for
+# the planted mistakes and for Opus's 200. A change to anything here is a new lock and a new rehearsal.
+
+schema_version = 1
+date = "2026-12-28"
+seed = 20261230
+checks_sha256 = "107747d7bd824bba3872e36c1105bc67c93e28d7375dda429c8af887e90bd380"
+
+[write]
+model = "claude-haiku-5-5"
+effort = "medium"
+max_tokens = 32000
+cache = true
+prompt = "plain-v4"
+prompt_sha256 = "abb6861538d894d733bb432525aa4a0037eded32ea7b003fdce724d866c6ac2b"
+
+[gaps]
+model = "claude-haiku-5-5"
+effort = "medium"
+max_tokens = 32000
+cache = true
+prompt = "gaps-v2"
+prompt_sha256 = "4b5f630683eae1e64a1437844a307de0b56bd9779cb61e61db7f63e0165b2d02"
+
+[read]
+model = "claude-sonnet-5-6"
+effort = "low"
+max_tokens = 16000
+cache = true
+prompt = "read-v4"
+prompt_sha256 = "ba77b16533fd6026f1574cf150d8e6540860a82749a19bb9539ba1298eda7c6c"

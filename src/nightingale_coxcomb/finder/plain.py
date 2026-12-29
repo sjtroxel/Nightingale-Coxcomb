@@ -94,6 +94,7 @@ _IN_PASSING = re.compile(
     rf"\b{_GROUP_NOUN}\s+{_GROUP_NAME}\b(?:(?:,|\s+and|\s+&|,\s+and)\s+{_GROUP_NAME}\b)*"
     r"|\b(?:step|day|dose level|version|section|appendix|protocol|criterion|table|v)\s*\.?\s*\d[\d.]*"
     r"|\d+(?:st|nd|rd|th)\s+edition"
+    r"|\b(?:19[89]\d|20[0-3][1-9]|20[123]0)\b(?!\s*(?:/|mm|mg|mL|cells|x\b))|\bat least (?:1|one) of\b"
     r"|(?:^|(?<=\s))\(?\d{1,2}[.)](?=\s+[A-Za-z])"
     r"|\[[^\]]*\].*$|\b(?:equation|formula) is:.*$",
     re.IGNORECASE,
@@ -101,6 +102,11 @@ _IN_PASSING = re.compile(
 # The same time twice, "4 weeks (28 days)": either one is enough.
 _TIME = r"(\d+(?:\.\d+)?)\s*(?:hours?|days?|weeks?|months?|years?)"
 _TWICE = re.compile(rf"{_TIME}\s*\(\s*[≥>=~]*\s*{_TIME}\s*\)", re.IGNORECASE)
+# The checks on the writer's words, by generation. What a run sent to its readers must rebuild, so a run keeps
+# the generation it was made with: its lock's, or else its writer's prompt's own number.
+LATEST = 5
+_PAGE_NUMBER = re.compile(r"^\s*\[\d{1,3}\]\s*")  # what the page puts before a line, not the trial
+_NOT_THE_RULES = re.compile(r"\bCOVID-19\b|\bTable \d+\b", re.IGNORECASE)  # numbers that are names
 # "STEP 1: Patients with ...": a label the writer may leave out when it copies a line's first words.
 _LABEL = re.compile(r"^[A-Z][^:.;,]{0,39}:\s+(?=\S)")
 # An exclusion line that asks for something, so that its list turns it round: "must sign", "is required".
@@ -111,7 +117,7 @@ _ASKS = re.compile(
 # What makes such a line an ordinary exclusion after all: it names a problem, or says who is left out.
 _NAMES_A_PROBLEM = re.compile(
     r"\b(?:not eligible|ineligible|exclu\w+|not be (?:entered|enrolled|eligible|included)|may not|cannot|can't"
-    r"|unless|unable|unwilling|inability|refus\w+|pregnant|(?:do|does|did|has|have) not"
+    r"|unless|unable|unwilling(?:ness)?|inability|refus\w+|pregnant|(?:do|does|did|has|have) not"
     r"|(?:must|should) not (?:have|be|currently|previously|require|receive|take)"
     r"|(?:must|should) be discussed)\b",
     re.IGNORECASE,
@@ -141,7 +147,7 @@ _NOT_LATER = re.compile(
 )
 # A wait of at least so long. An ordinary exclusion says "within" or "less than".
 _WAIT = re.compile(
-    r"(?:≥|>=|>|\bat least|\bminimum of)\s*\d+(?:\s*(?:-|to)\s*\d+)?\s*(?:hours?|days?|weeks?|months?|half)"
+    r"(?<!\bfor )(?<!\bfor a )(?<!\bage )(?:≥|>=|>|\bat least|\bminimum of)\s*\d+(?:\s*(?:-|to)\s*\d+)?\s*(?:hours?|days?|weeks?|months?|half)"
     r"\b(?!\s+of\b)",
     re.IGNORECASE,
 )
@@ -165,6 +171,14 @@ _TREATMENT = re.compile(
     r"(?:prior |previous )?(?:(?:cortico)?steroids|(?:hematopoietic )?growth factors|radiotherapy|radiation"
     r"(?: therapy)?|chemotherapy|immunotherapy|biologics|therapy|(?:stem cell |bone marrow )?transplant(?:ation)?)"
     r"\s*[:.]?$",
+    re.IGNORECASE,
+)
+# "Pregnancy and lactation. Females must have ...": a title of a few words before the line itself.
+_TITLE = re.compile(
+    r"^(?:Pregnancy|Contraception|Birth control|Informed consent)(?:\s+[A-Za-z/-]+){0,3}\.\s+(?=[A-Z])"
+)
+_NOT_LISTED = re.compile(
+    r"(?:additional|other|further) (?:\S+ ){0,3}(?:requirements?|criteria|restrictions?)\b",
     re.IGNORECASE,
 )
 _WHEELCHAIR = re.compile(r"\bwheelchair\b", re.IGNORECASE)
@@ -564,6 +578,7 @@ def missing(line: Line, words: Written) -> tuple[str, ...]:
         for first, again in _TWICE.findall(rule):
             said |= {first, again} if {first, again} & said else set()
         said |= {_plain_number(number) for number in said}
+        said |= {"18"} if re.search(r"\badults?\b", words.means, re.IGNORECASE) else set()
         asked = {
             _plain_number(number.replace(",", "").rstrip("."))
             for number in _FREE_NUMBER.findall(_IN_PASSING.sub(" ", rule))
@@ -578,7 +593,7 @@ def missing(line: Line, words: Written) -> tuple[str, ...]:
 
 def _asks(text: str) -> bool:
     """Whether an exclusion line asks for something, lets somebody in, or forbids something later."""
-    said = _OWN_MARK.sub("", evened(text), count=1)
+    said = _TITLE.sub("", _OWN_MARK.sub("", evened(text), count=1), count=1)
     first = _FIRST_CLAUSE.split(_IN_BRACKETS.sub("", said), maxsplit=1)[0]
     if (
         _NONE_BEFORE.match(first)
@@ -607,18 +622,41 @@ def against(trial: Trial, line: Line, words: Written) -> bool:
     return _asks(line.text) or (any(_asks(text) for text in above) and not _ORDINARY.search(said))
 
 
-def unclear(line: Line, words: Written) -> bool:
+def _cut_in_two(trial: Trial, line: Line) -> bool:
+    """Whether the record has broken a sentence and this line is its second half ("chemotherapy with ...")."""
+    if line.section != splitter.EXCLUSION:
+        return False
+    before = [one for one in trial.in_list(line.section) if one.position < line.position]
+    if not before or before[-1].heading or before[-1].kind == splitter.LEAD_IN:
+        return False
+    first, second = evened(before[-1].text), evened(line.text)
+    return (
+        before[-1].lead_ins == line.lead_ins
+        and _OWN_MARK.sub("", first, count=1)[:1].isupper()
+        and re.match(r"[a-z]{3,} [a-z]", second) is not None
+        and not re.search(r"[<>≤≥]", second)
+        and first[-1:].isalpha()
+        and not re.search(r"\b(?:and|or|AND|OR)$", first)
+    )
+
+
+def unclear(trial: Trial, line: Line, words: Written) -> bool:
     """Whether a line told as a rule does not say what it asks, so that plain words can only guess.
 
-    It names an activity scale and no score, a limit "based on age" and no number, or only a topic ("Organ
-    function"; "Corticosteroids", on the list of what is asked for)."""
+    It is the second half of a sentence, or it names an activity scale and no score, a limit "based on age"
+    and no number, requirements that are not listed, or only a topic ("Organ function"; "Corticosteroids", on
+    the list of what is asked for)."""
     if line.kind == splitter.LEAD_IN or not words.shown_to_reader:
         return False
+    if _cut_in_two(trial, line):
+        return True
     said = _OWN_MARK.sub("", evened(line.text), count=1)
+    if _NOT_LISTED.match(said) and len(said) < 120:
+        return True
     numbered = re.search(r"\d", _AGE.sub(" ", _APPENDIX.sub(" ", said))) is not None
     if _SCALE.search(said) and not _WHEELCHAIR.search(said):
         return not numbered and not _JUDGED_POOR.search(said)
-    if _BY_AGE.search(said) and not said.endswith(":"):
+    if _BY_AGE.search(said) and not re.search(r"\bas follows:?$|:$|\bconsent\b|\bassent\b", said):
         return not numbered
     if len(said.split()) > 5 or _SAYS_MORE.search(said):
         return False
@@ -629,11 +667,32 @@ def unclear(line: Line, words: Written) -> bool:
 
 def kept_back(trial: Trial, line: Line, words: Written) -> bool:
     """Whether code keeps a line's words back for the kind of line it is, whatever the readers say."""
-    return against(trial, line, words) or unclear(line, words)
+    return against(trial, line, words) or unclear(trial, line, words)
 
 
-def _version(prompt_version: str) -> int:
-    return int(prompt_version.rpartition("-v")[2])
+def _is_its_own(trial: Trial, line: Line, starts: str) -> bool:
+    """Whether ``starts`` can only be this line's: its words stand together in it, and open no other line.
+
+    The first words are asked for so that an explanation cannot land on another line. A writer may leave out
+    a long label ("FOR PATIENTS JOINING THE SECOND STUDY: Creatinine ...") or copy the page's own "[2]"."""
+    said = _tokens(_PAGE_NUMBER.sub("", starts, count=1))
+    if len(said) < 3 and said != _tokens(line.text):
+        return False
+    # A slip after the third word ("QTc above", for "QTc > 480") still leaves words that only this line has.
+    own = _tokens(evened(line.text))
+    alike = next((n for n, (a, b) in enumerate(zip(said, own, strict=False)) if a != b), len(said))
+    if alike >= 3:
+        said = said[:alike]
+
+    def holds(text: str) -> bool:
+        words = _tokens(evened(text))
+        return any(words[i : i + len(said)] == said for i in range(len(words) - len(said) + 1))
+
+    return holds(line.text) and not any(
+        starts_with(other.text, " ".join(said), label=True)
+        for other in trial.lines
+        if other.position != line.position and evened(other.text) != evened(line.text)
+    )
 
 
 def _plain_number(number: str) -> str:
@@ -641,11 +700,14 @@ def _plain_number(number: str) -> str:
     return number.rstrip("0").rstrip(".") if "." in number else number
 
 
-def _check_line(trial: Trial, line: Line, item: Mapping[str, Any], version: int) -> Written:
-    later = version >= 4  # what is let off since; an earlier run's outcome must stay what it was
+def _check_line(trial: Trial, line: Line, item: Mapping[str, Any], generation: int) -> Written:
+    later = generation >= 4  # what is let off since; an earlier run's outcome must stay what it was
     kind = item["kind"]
     means, ask = evened(item["means"]), evened(item["ask"])
-    if not starts_with(line.text, item["starts"], label=later):
+    latest = generation >= LATEST
+    if not starts_with(line.text, item["starts"], label=later) and not (
+        latest and _is_its_own(trial, line, item["starts"])
+    ):
         return Written(line.position, ("starts: not this line's own words",), kind)
     if kind != RULE:
         # Its words are kept out: a line that is not a rule is shown as the trial wrote it.
@@ -662,8 +724,10 @@ def _check_line(trial: Trial, line: Line, item: Mapping[str, Any], version: int)
         for term in never_words(together, f"{trial.nct_id} line {line.position}")
     ]
     known = set().union(*(_all_numbers(source) for source in sources_of(trial, line)))
-    said_numbers = numbers(together)
+    checked = _NOT_THE_RULES.sub(" ", together) if latest else together
+    said_numbers = numbers(checked)
     if later:
+        known |= _all_numbers(trial.title) if latest else set()  # a drug's name: "LAM561"
         known = {_plain_number(number) for number in known}
         said_numbers = {_plain_number(number) for number in said_numbers}
     if unknown := sorted(said_numbers - known):
@@ -706,7 +770,7 @@ def _items(value: Any, key: str, schema: Mapping[str, Any]) -> list[dict[str, An
 
 
 def check_written(
-    trial: Trial, call: Call, reply: Mapping[str, Any] | None, model: str, prompt_version: str
+    trial: Trial, call: Call, reply: Mapping[str, Any] | None, model: str, generation: int
 ) -> WriteResult:
     """``reply`` is one line of a ``replies.jsonl``, or None where there is no reply."""
     value, why = whole_reply(reply, model)
@@ -725,9 +789,7 @@ def check_written(
             said = "left out of the reply" if not given else "in the reply more than once"
             found[position] = Written(position, (said,))
         else:
-            found[position] = _check_line(
-                trial, lines[position], given[0], _version(prompt_version)
-            )
+            found[position] = _check_line(trial, lines[position], given[0], generation)
     return WriteResult(None, found, sum(len(rest) for rest in by_position.values()))
 
 

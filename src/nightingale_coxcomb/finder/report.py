@@ -177,6 +177,27 @@ def measure(
     )
 
 
+def writer_rows(found: runs.Evaluation) -> rehearsal.Writer:
+    """The rows of the bar that need no reader, counted as ``measure`` counts them."""
+    lines = lost = miscalled = odd = odd_kept = 0
+    for nct_id, trial in found.inputs.trials.items():
+        for line in trial.asked():
+            words = found.written[nct_id][line.position]
+            known = found.inputs.known.kind(nct_id, line)
+            gone = bool(words.failures or plain.missing(line, words))
+            kept = plain.kept_back(trial, line, words)
+            lines += 1
+            if known in ("against_list", "unclear"):
+                odd += 1
+                odd_kept += kept or gone or not words.shown_to_reader
+                lost += gone
+            else:
+                lost += gone or kept
+                miscalled += known == plain.RULE and words.kind not in (None, plain.RULE)
+    whole = sum(result.failure is not None for result in found.whole.values())
+    return rehearsal.Writer(lines, lost, miscalled, whole, odd, odd_kept)
+
+
 def planting(found: runs.Evaluation, seed: int, count: int) -> str:
     """The lines in the order the seed gives, for the planted mistakes: each with its rule and its words."""
     out = []

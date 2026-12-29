@@ -2,17 +2,17 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-28, ~6:15 PM (PHASE 6.5: THE FOURTH REHEARSAL IS LOCKED AND READY)
+## START HERE — where things stand, 2026-12-28, ~6:45 PM (PHASE 6.5: THE FIFTH REHEARSAL IS LOCKED AND READY)
 
 > **The first rehearsal of the plain words missed its bar** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.6): the reader caught every rule turned round, but not what plain words leave out. **His decision: "it has to pass the bar".** The bar stays.
 > **Two checks for what is left out are built:** one in code, and a second reader (Haiku, `gaps-v2`). In practice on the spent trials, all the checks together caught 12 of 12 of the mistakes where Sonnet alone had caught 7, and 19 of 20 new omissions. They withhold about 10% of good lines. This block rides in "phase 6.5: two checks for what is left out": read its CI first, because the one before it was red for a slow test.
 >
-> **Decided (his, ~4:08 PM): $1.15 moved from line 10 to line 8,** now $7.15 and $3.85; the caps still total $29.65. He would spend $40 on the project if it needed it; the limit stays $30 until something is named that needs more. Line 8 is $2.22 spent; the project is at $18.28.
+> **Decided (his, ~4:08 PM): $1.15 moved from line 10 to line 8,** now $7.15 and $3.85; the caps still total $29.65. He would spend $40 on the project if it needed it; the limit stays $30 until something is named that needs more. Line 8 is $2.37 spent; the project is at $18.43.
 > **Done since, free but for $0.05 (~5 PM):** holding the first rehearsal's words to the bar again showed three rows that would still have missed. Fixed: a check in code for exclusion lines that ask for something, two faults of the code's own, caching, and `plain-v4` (`dev-5`). **The second lock is written** (`plain-v4`, `gaps-v2`, `read-v4`), and 32 trials no model has seen are set aside, with their kinds (`demo/finder/kinds-2.json`).
 > **The second rehearsal is done, and the bar is missed on one row of nine, by one line** (§13.6): 9 of the 11 lines that read against their list or are unclear were kept back, and 10 were wanted. All 20 planted mistakes were caught. **The bar stays.**
 > **The third was stopped after the writer and counts as a miss** ($0.15; `rehearsals/rehearsal-3/STOPPED.md`): 5 of its 18 lines of that row had got past the code. The checks were then built on the trials no rehearsal can use, and find 47 of the 49 such lines Opus had read.
-> **Decided (his): a fourth rehearsal, about $0.60.** The fourth lock is written; its trials are in `demo/finder/kinds-4.json`.
-> **Next: his commit and push, then `bash scratch/next.sh`** (the writer). Then Claude, free: the twenty planted and the 200 read, both written down before a reader runs. Then `next.sh` again (the two readers). Then `finder bar --run rehearsal-4`.
+> **The fourth was stopped after the writer too, and counts as a miss** ($0.15; `rehearsals/rehearsal-4/STOPPED.md`): 4.2% of its lines were lost to the code's own checks. Every check has now been tried on every word saved so far.
+> **Next: his commit and push, then `bash scratch/next.sh`,** which runs the whole fifth rehearsal: one key and three yeses. It stops by itself if a row is missed early, and waits while Claude plants the twenty and reads the 200. Then `finder bar --run rehearsal-5`.
 > **No build before the bar is met.** Steps 6 and 7 (home page, results) do not depend on it.
 > **The Anthropic balance:** the last reading is of 12/23, and the runner refuses to go on it after 12/30.
 

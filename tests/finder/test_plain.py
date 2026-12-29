@@ -81,9 +81,9 @@ def words(means: str) -> plain.Written:
     return plain.Written(1, (), "rule", means, "Is that so?")
 
 
-def written(*items: dict[str, Any], version: str = "plain-v3") -> plain.WriteResult:
+def written(*items: dict[str, Any], generation: int = 3) -> plain.WriteResult:
     return plain.check_written(
-        TRIAL, INCLUSION, reply({"lines": list(items)}, HAIKU.model), HAIKU.model, version
+        TRIAL, INCLUSION, reply({"lines": list(items)}, HAIKU.model), HAIKU.model, generation
     )
 
 
@@ -155,7 +155,7 @@ def test_caching_marks_the_instructions_and_changes_no_word_of_them() -> None:
 
 
 def test_a_trial_with_no_words_is_not_sent_to_the_reader() -> None:
-    failed = plain.check_written(TRIAL, INCLUSION, None, HAIKU.model, "plain-v4").lines
+    failed = plain.check_written(TRIAL, INCLUSION, None, HAIKU.model, 4).lines
     assert plain.read_call(TRIAL, failed, READER, SONNET) is None
 
 
@@ -182,7 +182,7 @@ def test_a_good_reply_passes_and_its_reading_level_is_measured() -> None:
     ],
 )
 def test_a_reply_that_is_not_whole_fails_every_line(bad: Any, why: str) -> None:
-    found = plain.check_written(TRIAL, INCLUSION, bad, HAIKU.model, "plain-v4")
+    found = plain.check_written(TRIAL, INCLUSION, bad, HAIKU.model, 4)
     assert found.failure is not None and why in found.failure
     assert set(found.lines) == {4, 5, 6, 7}
     assert not any(w.shown_to_reader for w in found.lines.values())
@@ -228,9 +228,50 @@ def test_three_point_oh_is_three_from_plain_v4_on() -> None:
     item = entry(7, "ALT at most 3.0 times", means="ALT must be at most 3 times normal.")
     call = dataclasses.replace(INCLUSION, positions=(7,))
     sent = reply({"lines": [item]}, HAIKU.model)
-    for version, passes in (("plain-v3", False), ("plain-v4", True)):
-        found = plain.check_written(trial, call, sent, HAIKU.model, version)
+    for generation, passes in ((3, False), (4, True)):
+        found = plain.check_written(trial, call, sent, HAIKU.model, generation)
         assert found.lines[7].shown_to_reader is passes
+
+
+LABELED = (
+    "FOR PEOPLE WHO JOIN THE SECOND PRETEND STUDY (NCT90000002) FIRST: Pretend score of 5 or more"
+)
+
+
+@pytest.mark.parametrize(
+    ("text", "starts", "passes"),
+    [
+        (LABELED, "Pretend score of 5 or", True),
+        ("Pretend score of 5 or more", "[7] Pretend score of 5", True),
+        ("Patients with a pretend score > 480", "Patients with a pretend score above", True),
+        ("Has made-up pretend pills", "Has a made-up infection", False),  # line 10's words
+        ("Pretend score of 5 or more", "pretend", False),
+        ("Pretend score of 5 or more", "Something else said here", False),
+    ],
+)
+def test_from_generation_5_the_first_words_need_only_be_this_lines_alone(
+    text: str, starts: str, passes: bool
+) -> None:
+    lines = (*TRIAL.lines[:6], line(7, "rule", INC, text), *TRIAL.lines[7:])
+    trial = dataclasses.replace(TRIAL, lines=lines)
+    call = dataclasses.replace(INCLUSION, positions=(7,))
+    item = entry(7, starts, means="The child has it.")
+    sent = reply({"lines": [item]}, HAIKU.model)
+    early, late = (
+        plain.check_written(trial, call, sent, HAIKU.model, n).lines[7] for n in (4, plain.LATEST)
+    )
+    assert late.shown_to_reader is passes
+    assert not early.shown_to_reader
+
+
+def test_a_number_that_is_a_name_is_let_off_from_generation_5() -> None:
+    item = entry(7, "Signed form", means="Test for COVID-19, in Table 3.")
+    call = dataclasses.replace(INCLUSION, positions=(7,))
+    sent = reply({"lines": [item]}, HAIKU.model)
+    early, late = (
+        plain.check_written(TRIAL, call, sent, HAIKU.model, n).lines[7] for n in (4, plain.LATEST)
+    )
+    assert late.shown_to_reader and not early.shown_to_reader
 
 
 def test_words_that_are_another_lines_fail() -> None:
@@ -358,6 +399,10 @@ def test_more_to_read_never_excuses_a_group() -> None:
         (EXC, "People >= 547 days of age with a pretend illness", False),
         (EXC, "Pretend scan within 3 months", False),
         (EXC, "Able to give pretend consent", True),
+        (EXC, "Pregnancy and birth. People must have a clear pretend scan", True),
+        (EXC, "Pregnancy and birth. People with a bad pretend scan", False),
+        (EXC, "Pretend illness. People must have a clear pretend scan", False),
+        (EXC, "Age > 60 months", False),
         (EXC, "Donor meets the pretend rules", True),
         (EXC, "Negative pretend test", True),
         (EXC, "Pretend pills should not be given on days when the drug is taken", True),
@@ -411,25 +456,43 @@ def test_a_line_is_read_under_the_line_above_it(above: str, text: str, kept: boo
         ("Pretend creatinine based on age as follows:", False),
         ("Prior therapies", True),
         ("Agree to undergo pretend testing", False),
+        ("Additional requirements for pretend testing after the study", True),
+        ("Other pretend criteria may apply", True),
         ("Pretend tumor", False),
     ],
 )
 def test_a_line_that_names_only_a_topic_is_kept_back(text: str, kept: bool) -> None:
     for section in plain.LISTS:
         rule = line(1, "rule", section, text)
-        assert plain.unclear(rule, words("The child has it.")) is kept
+        assert plain.unclear(TRIAL, rule, words("The child has it.")) is kept
         both = kept or plain.against(TRIAL, rule, words("The child has it."))
         assert plain.kept_back(TRIAL, rule, words("The child has it.")) is both
     opens = line(1, "lead_in", INC, text)
-    assert not plain.unclear(opens, words("The child has it."))
+    assert not plain.unclear(TRIAL, opens, words("The child has it."))
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "kept"),
+    [
+        ("Known trouble with the pretend", "medicine used before the cells", True),
+        ("Known trouble with the pretend medicine.", "medicine used before the cells", False),
+        ("known trouble with the pretend medicine", "medicine used before the cells", False),
+        ("Known trouble with the pretend pill or", "medicine used before the cells", False),
+        ("Known trouble with the pretend medicine", "Medicine used before the cells", False),
+    ],
+)
+def test_the_second_half_of_a_sentence_is_unclear(first: str, second: str, kept: bool) -> None:
+    halves = (line(1, "rule", EXC, first), line(2, "rule", EXC, second))
+    trial = dataclasses.replace(TRIAL, lines=halves)
+    assert plain.unclear(trial, halves[1], words("The child has it.")) is kept
 
 
 def test_a_treatment_and_nothing_else_is_unclear_only_where_things_are_asked_for() -> None:
     said = words("The child has it.")
     for text in ("Corticosteroids", "3. Growth factors:", "Prior radiation therapy"):
-        assert plain.unclear(line(1, "rule", INC, text), said)
-        assert not plain.unclear(line(1, "rule", EXC, text), said)
-    assert not plain.unclear(line(1, "rule", INC, "Pretend focal radiation"), said)
+        assert plain.unclear(TRIAL, line(1, "rule", INC, text), said)
+        assert not plain.unclear(TRIAL, line(1, "rule", EXC, text), said)
+    assert not plain.unclear(TRIAL, line(1, "rule", INC, "Pretend focal radiation"), said)
 
 
 def test_a_line_without_shown_words_misses_nothing() -> None:

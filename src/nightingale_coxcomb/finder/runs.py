@@ -55,7 +55,7 @@ RUN_KEYS = (
 )
 SETTING_KEYS = ("model", "effort", "max_tokens", "prompt")
 # The later rehearsals' trials, and what kind each of their lines is. The last one's are still to be tried.
-KINDS = ("kinds-2.json", "kinds-3.json", "kinds-4.json")
+KINDS = ("kinds-2.json", "kinds-3.json", "kinds-4.json", "kinds-5.json")
 WORDS_FROM = "words-from.json"  # the run whose written words this one reads again
 EXTRA_FILES = ("run.json", *PIN_FILES.values(), WORDS_FROM, lock.NAME, rehearsal.PLANTED)
 MAY_DIFFER = ("package_version", "git_commit", "git_clean", "date")
@@ -273,6 +273,14 @@ def write_calls(inputs: Inputs, prompt: Prompt, setting: Setting) -> list[Call]:
     ]
 
 
+def generation_of(folder: Path, writer: Prompt) -> int:
+    """Which of ``plain.py``'s checks a run's words are held to."""
+    named = None
+    if (path := folder / lock.NAME).is_file():
+        named = tomllib.loads(path.read_text(encoding="utf-8")).get("checks_generation")
+    return int(writer.version.rpartition("-v")[2]) if named is None else int(named)
+
+
 def same_words(finder_dir: Path, run_id: str) -> frozenset[str]:
     """The trials whose words were written and read exactly as this rehearsal's were: its own, and those of
     any other whose lock names the same prompts, models and settings. Only checks in code may differ, and
@@ -396,13 +404,14 @@ def evaluate(finder_dir: Path, folder: Path, inputs: Inputs) -> Evaluation:
     state = batchfiles.stage_state(folder, WRITE)
     batchfiles.verify_sent(state, calls)
     found = Evaluation(run, inputs, calls, state)
+    generation = generation_of(folder, prompt)
     for nct_id, trial in inputs.trials.items():
         own = [call for call in calls if call.nct_id == nct_id]
         lines: dict[int, plain.Written] = {}
         for call in own:
             if state.final(call.request_id):
                 result = plain.check_written(
-                    trial, call, state.replies.get(call.request_id), setting.model, prompt.version
+                    trial, call, state.replies.get(call.request_id), setting.model, generation
                 )
                 found.whole[call.request_id] = result
                 lines |= result.lines

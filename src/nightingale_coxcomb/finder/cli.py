@@ -11,6 +11,7 @@
 | ``gaps`` | Send the lines that passed to the reader of what is missing. **Paid, after his typed yes** |
 | ``read`` | Send the trials that are written to the reader. **Paid, after his typed yes** |
 | ``round`` | ``write``, wait, ``read``, wait: one key, and a typed yes before each. **Paid** |
+| ``rehearse`` | A whole rehearsal: one key, a typed yes before each of three Batches. **Paid** |
 | ``readers`` | A rehearsal's ``gaps`` and then ``read``: one key, and a typed yes before each. **Paid** |
 | ``collect`` | Save an ended Batch's replies and charge them to the ledger |
 | ``report`` | What a run's replies came to: ``demo/finder/reports/<run>.md`` |
@@ -169,7 +170,7 @@ def _parser() -> argparse.ArgumentParser:
     both.add_argument("--writer", required=True, help="the writer's prompt, such as plain-v2")
     both.add_argument("--reader", required=True, help="the reader's prompt, such as read-v2")
     both.add_argument("--effort", choices=plain.EFFORTS, help="the writer's")
-    for name in ("readers", "collect"):
+    for name in ("rehearse", "readers", "collect"):
         commands.add_parser(name).add_argument("--run", required=True)
     planting = commands.add_parser("planting")
     planting.add_argument("--run", required=True)
@@ -223,6 +224,8 @@ def _rehearsal(asked: argparse.Namespace, runner: Runner) -> int:
 def _plain_words(asked: argparse.Namespace, runner: Runner) -> int:
     if asked.command == "collect":
         runner.collect(asked.run)
+    elif asked.command == "rehearse":
+        runner.rehearse(asked.run)
     elif asked.command == "readers":
         runner.readers(asked.run)
     elif asked.command == "report":
