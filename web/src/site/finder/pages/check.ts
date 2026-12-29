@@ -44,6 +44,7 @@ interface RawStudy {
   protocolSection: {
     identificationModule: { nctId: string; briefTitle: string };
     eligibilityModule: { eligibilityCriteria: string };
+    conditionsModule?: { conditions?: string[] };
     contactsLocationsModule: { locations: { country: string; status: string; facility: string }[] };
   };
 }
@@ -227,6 +228,10 @@ function pageFaults(trial: RawTrial, html: string): string[] {
     ["United States", "Puerto Rico"].includes(country),
   );
   const open = here.filter(({ status }) => status === "RECRUITING");
+  // Every condition the trial lists: a family looks for theirs.
+  const facts = doc.querySelector(".facts")!.textContent!;
+  for (const name of study.conditionsModule?.conditions ?? [])
+    check(facts.includes(name), `not said to study ${name}`);
   const places = doc.querySelector('section[aria-labelledby="places"]')!;
   check(places.querySelectorAll(".states ul li").length === (open.length === 1 ? 0 : open.length), "places");
   check(

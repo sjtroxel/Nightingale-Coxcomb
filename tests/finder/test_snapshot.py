@@ -163,3 +163,60 @@ def test_live_says_when_a_cancer_lists_nothing(tmp_path: Path) -> None:
     served.answers["retinoblastoma"] = [record(6, "Asthma")]
     lines = live.report(LISTED, before, opener=served, sleep=lambda _: None, clock=lambda: 0.0)
     assert lines[-1] == "NO TRIAL IS LISTED FOR: rb"
+
+
+def test_live_reads_every_trial_again_and_says_what_changed(tmp_path: Path) -> None:
+    before = snapshot.load(take(tmp_path, registry()).folder)
+
+    def again(served: Registry) -> list[str]:
+        return live.reread(
+            LISTED,
+            before,
+            ["NCT00000001", "NCT00000003", "NCT00000004"],
+            ["NCT00000001"],
+            opener=served,
+            sleep=lambda _: None,
+            clock=lambda: 0.0,
+        )
+
+    assert again(registry()) == [
+        "group-solid: returned 2, was 2; none new or gone",
+        "read again: 4 trials, 3 with a page here and 1 of those with plain words",
+        "no answer for: 0, 0 with a page",
+        "RULES CHANGED: 0, 0 with a page",
+        "no longer recruiting: 0, 0 with a page",
+        "another fact changed: 0, 0 with a page",
+    ]
+
+    served = registry()
+    first = served.answers["neuroblastoma"][0]["protocolSection"]
+    first["eligibilityModule"]["eligibilityCriteria"] += " "  # one space, as a trial's page has it
+    third = served.answers["retinoblastoma"][0]["protocolSection"]
+    third["statusModule"]["overallStatus"] = "COMPLETED"
+    fourth = served.answers["solid tumor"][1]["protocolSection"]
+    fourth["identificationModule"]["briefTitle"] = "Another title"
+    served.lose = "NCT00000002"
+    served.answers["solid tumor"].append(record(9, "Solid Tumor"))
+    assert again(served) == [
+        "group-solid: returned 3, was 2; +NCT00000009",
+        "read again: 4 trials, 3 with a page here and 1 of those with plain words",
+        "no answer for: 1, 0 with a page",
+        "  NCT00000002",
+        "RULES CHANGED: 1, 1 with a page",
+        "  NCT00000001 (plain words)",
+        "no longer recruiting: 1, 1 with a page",
+        "  NCT00000003 (page)",
+        "another fact changed: 1, 1 with a page",
+        "  NCT00000004 (page)",
+    ]
+
+
+def test_live_ignores_a_new_date_alone(tmp_path: Path) -> None:
+    before = snapshot.load(take(tmp_path, registry()).folder)
+    served = registry()
+    dated = served.answers["retinoblastoma"][0]["protocolSection"]["statusModule"]
+    dated["lastUpdatePostDateStruct"] = {"date": "2027-01-02"}
+    lines = live.reread(
+        LISTED, before, [], [], opener=served, sleep=lambda _: None, clock=lambda: 0.0
+    )
+    assert "another fact changed: 0, 0 with a page" in lines

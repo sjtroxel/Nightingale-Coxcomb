@@ -77,6 +77,47 @@ def test_a_list_of_held_back_lines_that_is_not_one_is_refused(
         words.everything(built.finder_dir)
 
 
+INSTEAD = "How does the trial team decide on this rule?"
+
+
+def replace(rig: Rig, *asks: tuple[str, int, str], why: str = "it takes it for granted") -> None:  # noqa: F811
+    rows = [{"nct_id": n, "position": p, "ask": ask, "why": why} for n, p, ask in asks]
+    record = {"schema_version": 1, "instead": INSTEAD, "lines": rows}
+    (rig.finder_dir / words.REPLACED).write_text(json.dumps(record))
+
+
+def test_a_replaced_question_keeps_its_plain_words_and_is_counted(built: Rig) -> None:
+    before = lines(words.everything(built.finder_dir), ONE)
+    replace(built, (ONE, 3, before[3]["ask"]))
+    files = words.everything(built.finder_dir)
+    assert lines(files, ONE)[3] == {**before[3], "ask": INSTEAD}
+    assert lines(files, ONE)[2] == before[2]
+    assert json.loads(files[words.FIGURES])["questions_replaced"] == 1
+
+
+def test_a_replaced_question_that_is_not_the_writers_or_not_shown_is_refused(built: Rig) -> None:
+    ask = lines(words.everything(built.finder_dir), ONE)[3]["ask"]
+    for asks in (
+        [(ONE, 3, "Another question?")],
+        [(ONE, 5, ask)],
+        [("NCT90000099", 3, ask)],
+        [(ONE, 3, ask), (ONE, 3, ask)],
+    ):
+        replace(built, *asks)
+        with pytest.raises(RunError):
+            words.everything(built.finder_dir)
+
+
+def test_the_question_asked_instead_is_the_one_the_writers_prompt_gives() -> None:
+    record = json.loads((REAL / words.REPLACED).read_bytes())
+    prompt = (REAL / "prompts" / "plain-v4" / "system.txt").read_text()
+    assert f'Ask "{record["instead"]}"' in prompt
+    for item in record["lines"]:
+        own = json.loads((REAL / words.FOLDER / f"{item['nct_id']}.json").read_bytes())
+        line = next(line for line in own["lines"] if line["position"] == item["position"])
+        assert line["ask"] == record["instead"] != item["ask"] and line["means"]
+
+
 def test_words_that_fail_todays_checks_are_not_shown_whatever_was_read(
     built: Rig, monkeypatch: pytest.MonkeyPatch
 ) -> None:

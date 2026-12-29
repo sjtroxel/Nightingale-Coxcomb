@@ -7,7 +7,7 @@
 | ``trials`` | Cut every listed trial's rules into its page's lines: ``demo/finder/trials/`` |
 | ``words`` | What each explained trial's page shows, and the counts: ``words/`` and ``figures.json`` |
 | ``check`` | What can be recomputed from committed files (inside ``make demo-check``) |
-| ``live`` | Run every search now and compare (network; ``make finder-live``) |
+| ``live`` | Run every search and read every trial now, and compare (network; ``make finder-live``) |
 | ``write`` | Send a run's lists to the writer of plain words. **Paid, after his typed yes** |
 | ``gaps`` | Send the lines that passed to the reader of what is missing. **Paid, after his typed yes** |
 | ``read`` | Send the trials that are written to the reader. **Paid, after his typed yes** |
@@ -135,7 +135,12 @@ def _check() -> int:
 
 
 def _live() -> int:
-    for line in live.report(load_cancers(), snapshot.load(snapshot.latest())):
+    listed, before = load_cancers(), snapshot.load(snapshot.latest())
+    pages = [path.stem for path in trials.TRIALS.glob("NCT*.json")]
+    explained = [path.stem for path in (FINDER_DIR / words.FOLDER).glob("NCT*.json")]
+    for line in live.report(listed, before):
+        print(line)
+    for line in live.reread(listed, before, pages, explained):
         print(line)
     return 0
 

@@ -95,6 +95,8 @@
 }
 html {
   -webkit-text-size-adjust: 100%;
+  /* Firefox leaves a link that is only partly in sight where it is. This much of one, reached with Tab, is not enough. */
+  scroll-padding-bottom: min(96px, 25vh);
 }
 /* A long word of a trial's breaks rather than push the page sideways. */
 blockquote,

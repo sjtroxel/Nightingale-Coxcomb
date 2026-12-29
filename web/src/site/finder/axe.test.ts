@@ -1,5 +1,6 @@
 // axe-core over the pages of the trials the finder lists: 40 of the 622, to keep CI short (Phase 6.5 IMPLEMENTATION doc section
-// 12 item 5). All of them are run once at the phase's close: AXE_ALL=1 npx vitest run src/site/finder/axe.test.ts
+// 12 item 5). All of them were run at the phase's close, in Chromium, which takes a minute and sees contrast too (section 13.9).
+// Here they take over nine: AXE_ALL=1 npx vitest run src/site/finder/axe.test.ts
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";

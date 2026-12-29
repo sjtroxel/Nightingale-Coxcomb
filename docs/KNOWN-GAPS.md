@@ -2,17 +2,28 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-29, ~1:15 PM (PHASE 6.5, STEP 6 DONE: THE HOME PAGE AND THE SEARCH; NEXT, GROUP 3'S PLAIN WORDS)
+## START HERE — where things stand, 2026-12-29, ~4:45 PM (PHASE 6.5 CLOSED, FIVE DAYS EARLY; NEXT, PHASE 6.6)
 
-> **The search is real and on the home page** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.8). A cancer, an age and a state give the trials recruiting now, from ClinicalTrials.gov, and all 622 trial pages can be reached from it. **He approved all 142 wordings on 12/29,** and "can still be in the trial" stays. $0; the project is at $21.74 of $30, line 8 at $5.68 of $7.15.
-> It rides in "phase 6.5: home page, search, group 3 ready": read its CI first.
-> *To see it:* `npm --prefix web run dev`, then `http://localhost:4173/`. His look on a phone is still open.
+> **The trial finder is done** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.9). A family can look up the recruiting trials for 34 childhood cancers and read any of 622 rule by rule, 253 of them with plain words. It is not online yet: nothing is deployed before Phase 6 closes (its decision 3).
+> **It rides in the commit "phase 6.5: closed, trial finder checked and read",** with group 3's words, `runs/build-2` and the README: read its CI first.
+> **The close, in short:** none of the 715 trials changed its rules since the copy of 12/28. Every page type is clean in Chromium, Firefox and Safari's engine, every failure was seen, nothing is stored and nobody but ClinicalTrials.gov is asked. Two fresh readers (AI models with no history, playing a parent) said rightly what the site is for, and that it told them no trial was right for their child.
+> **The readers led to two repairs:** 39 questions that took a grave illness for granted were replaced, and 174 pages no longer hide some of the cancers their trial studies.
+> **The money:** nothing was spent at the close. The project is at $22.59 of $30, line 8 at $6.53 of $7.15 with the launch's $0.50 in it. The Anthropic balance is about $10.96 (the Console read $11.81 just before `build-2`); the ledger still computes from the reading of 12/28, so the next paid run should be given a fresh one.
 >
-> **Next: group 3's plain words (YES, his, 12/29).** 32 trials of a treatment that take people up to 40, 1,402 lines, about $0.86. The code is in the same commit, and the runner sends nothing until that is committed. **His part is one command,** `bash scratch/next.sh` (`finder build --run build-2`): one key, three typed yeses. It stops by itself before it would touch the $0.50 held back for trials that change.
-> *Then, free and Claude's:* the last read of the new words, `demo/finder/words/`, `figures.json` and the pages, and a second commit.
-> **After that, step 7,** the close.
+> **His, and neither holds anything up** (the 6.5 doc's §16):
+> - **D7:** say on the list whether a trial is for a cancer just found or one that came back, in the trial's own words. Recommended, about a day, $0, before the launch.
+> - **D8:** the words over a note, which one reader took to mean that it is saved.
 >
-> **DON'T FORGET, his words, before Phase 6.5 closes: the README's status paragraph.** It is dated 12/22 and says the pages "are not built yet". He asked on 12/29 to be reminded. *The words are approved, so it can be written now.*
+> **Next, Phase 6.6** (`docs/phases/phase-6.6-own-situation.md`, scope approved 12/27): its IMPLEMENTATION doc, for his approval before any code. *His to know first:* it is the only part of the site with a server, and needs a key and a workspace of its own.
+> **No person has read the plain words,** and the pages say that no doctor has checked them. The README says the family side is "not online yet": change it at the launch.
+
+### The same day, ~3:50 PM (STEP 6 AND GROUP 3 DONE)
+
+> **253 trials have plain words now, 6,267 of their 8,261 lines** (§13.8, end). Group 3's 32 trials cost $0.85; two of its lines were held back in the last read. He looked at the search on his phone: it looks ok. The README's status paragraph was drafted by Claude at his request and approved by him as it stands.
+
+### The same day, ~1:15 PM (STEP 6 DONE: THE HOME PAGE AND THE SEARCH)
+
+> **The search is real and on the home page** (§13.8). A cancer, an age and a state give the trials recruiting now, from ClinicalTrials.gov, and all 622 trial pages can be reached from it. **He approved all 142 wordings,** and "can still be in the trial" stays. It is `eefc401`, pushed, CI green.
 
 ### The same morning, ~9:55 AM (STEP 5 DONE: THE PAGES SHOW THE PLAIN WORDS)
 

@@ -1,6 +1,6 @@
 # Phase 6.5 — The Trial Finder: IMPLEMENTATION
 
-> **APPROVED 2026-12-28 ~7:37 AM (his): D1 to D5, all as recommended.** Drafted 2026-12-27, evening (Opus); D6 was approved that afternoon (~4:15 PM, "asap") and done the same evening (§13.1). **Steps 0 to 4 are done (§13.2 to §13.6); he read the list of cancers on 2026-12-28.** Step 5 was done 2026-12-29 (§13.7), and step 6 the same day (§13.8), its words approved.
+> **APPROVED 2026-12-28 ~7:37 AM (his): D1 to D5, all as recommended.** Drafted 2026-12-27, evening (Opus); D6 was approved that afternoon (~4:15 PM, "asap") and done the same evening (§13.1). **Steps 0 to 4 are done (§13.2 to §13.6); he read the list of cancers on 2026-12-28.** Step 5 was done 2026-12-29 (§13.7), and step 6 the same day (§13.8), its words approved. **Step 7, the close, was done that afternoon (§13.9).**
 > Written from the approved scope doc `phase-6.5-trial-finder.md`; its companion `phase-6.6-own-situation.md`; Phase 6 Part A's IMPLEMENTATION doc (§7, §8, §10, §14); Phase 5 Part B's (§8, §10, §11, §18);
 > `planning/03` §4, `planning/06`, `docs/DATA-LICENSES.md`; the code this builds on; and measurements made against ClinicalTrials.gov the same evening (§2).
 > Each step is marked `[done]` with its date when it lands. This doc may turn out wrong; it may not be silently wrong.
@@ -242,7 +242,7 @@ likely to be misread go to him first: the count, the wider group, and "different
 5. **`pages.py`** runs over all of the pages. `axe-core` runs over all page forms and a seeded 40 of the trials, not 618, to keep CI near its 7 minutes; the whole set runs once at the close.
 6. **Weights:** a page 45 KB as now. **Scripts: 25 KB compressed in all, from 10**; Part A's doc allowed 40. **One preview image for all of the trial pages** (§2), so the rule that each page has its own is loosened for these and no others.
 7. `screens.mjs` gains the results and the three forms of a trial's page.
-8. **`make finder-live`** (network, not in CI): each of the 34 searches, live, with counts against the last run. For the close, and launch week.
+8. **`make finder-live`** (network, not in CI): each of the 34 searches, live, with counts against the last run. For the close, and launch week. *Patched 2026-12-29 (§13.9):* and the five wider searches, and every trial of the snapshot read again.
 
 **Left alone:** Phase 5's snapshot; its selection, sample and records too, but for D6.
 
@@ -260,7 +260,7 @@ He asked for Opus throughout while usage counts half, to 2027-01-03; after that,
 | **4** `[done 12/28]` (§13.6; the bar met on the fifth try) | The runner and prompts; the first two requests; development; the lock; the rehearsal and its bar | typed yes a Batch; **commit, before the build** | 12/31-01/01 |
 | **5** `[done 12/29]` (§13.7) | The build, in Batches; the reader; Opus's sweep of each kind of fault across all trials | typed yes a Batch | 01/01-01/02 |
 | **6** `[done 12/29]` (§13.8) | The home page and results, for good; the words | approves the words; **commit, with 5** | 01/01-01/02 |
-| 7 | Every screen in three engines; the failure and privacy tests; a fresh reader told nothing; `docs/finder-explained.md`; the close | his phone; **commit** | 01/03 |
+| **7** `[done 12/29]` (§13.9) | Every screen in three engines; the failure and privacy tests; a fresh reader told nothing; `docs/finder-explained.md`; the close | **commit** | 01/03 |
 
 Steps 5 and 6 can run side by side. *The dates are a sketch.* Nothing is deployed (Phase 6 decision 3).
 
@@ -743,18 +743,66 @@ Firefox found two, both the long title partly out of sight that §13.5 leaves to
 
 **Known, and left:** `pages.py` runs neighbouring links together ("Find trialsStories"), so it does not see that the header says "trials" before the page has said "clinical trials". Short labels in the header are kept.
 
-**THE WORDS ARE APPROVED (his, 2026-12-29, ~1:01 PM): all 142,** and "can still be in the trial" stays (161 lines): each is true of its rule, and the sentence above the rules says that one card is about one rule only. No entry of `copy.json` is a draft now. *Open: his phone.*
+**THE WORDS ARE APPROVED (his, 2026-12-29, ~1:01 PM): all 142,** and "can still be in the trial" stays (161 lines): each is true of its rule, and the sentence above the rules says that one card is about one rule only. No entry of `copy.json` is a draft now. He looked at it on his phone the same afternoon: it looks ok.
 
 **Group 3: YES (his, 2026-12-29, ~12:15 PM):** the treatment trials that take nobody over 40, 32 trials, 1,402 lines. `build-2` writes and reads them; `build.GROUPS` is 3. **Made ready, free:**
 
 - **A second build would have paid for the first one's trials again:** it left out only what the rehearsals had read. It leaves out every earlier build's trials now.
 - **What a line costs** comes from the last build, not from the rehearsal, which is a sixth of its size. The rehearsal's figure came to $0.970 where $0.970 was free, so it could have stopped one trial short; the build's comes to about $0.86.
 - **Played whole with a made-up API** on copies of the ledger and the real trials: 8 Batches, one key, three yeses, $0.53 left on line 8 with the $0.50 in it. At 1.2 times the cost it stops by itself with 24 of the 32 read, and keeps the $0.50.
-- *After it, as after `build-1`:* the last read by Opus, `held-back.json`, `words/` and `figures.json` built again, and the pages.
+
+**GROUP 3 BUILT (2026-12-29, afternoon; `runs/build-2`). $0.85:** $0.22 to write, $0.12 for the second reader, $0.51 for Sonnet; 8 Batches, one key, three yeses, every request answered the first time. Line 8 stands at $6.53 of $7.15, so $0.62 is left with the $0.50 in it; the project at $22.59 of $30.
+
+- **1,009 of 1,402 lines (72%) are shown;** `build-1` showed 78%. The readers held back 168, 17 in 100 of what they were sent (`build-1`: 14). In all three groups: **6,267 of 8,261 lines (76%), in 253 trials,** every one with at least one line shown.
+- **The last read (Opus; free),** the same way as in §13.7: the 103 lines with a sign of a fault were each read against their rule, and so were all that use the words of that morning's faults. **Two are held back:** NCT05442515 [56], which said that a positive hepatitis C antibody test means current hepatitis C, and NCT06863259 [44], which garbled a wait. No exclusion that could pass for good news was found.
+  Then 200 of the 908 lines with no sign, drawn by seed, were read: no serious fault. *One reader, of the same company as the models.*
+- **The pages:** the 32 have their words, and the home page's list of them says so. Every other page is unchanged, but for asset names and the commit it names.
+
+### 13.9 Step 7: the close
+
+**As built, 2026-12-29 (late afternoon). $0; no paid call was needed.** Line 8 stays at $6.53 of $7.15, with the launch's $0.50 in it.
+
+**Every trial read again.** ClinicalTrials.gov's data of 12/29 against the snapshot of 12/28: all 34 cancers list trials, each of the 39 searches returned the same trials as before, and **of the 715 trials, none changed its rules and none stopped recruiting.** One changed a place (NCT06064097). This is the first of the two counts §8 asks for, and one day says little about how fast trials change; Phase 7 takes the second in launch week.
+`make finder-live` does all of it now (`live.reread`), in about a minute. It compares the rules as a trial's page does, to the character.
+
+**Every screen, in three engines:** 17 page types at 12 sizes, 692 looks, nothing found (242 in Chromium, 242 in Firefox, 208 in Safari's engine). *The long title that Firefox left partly out of sight (§13.5) is fixed:* Firefox does not scroll to a link that is already partly on the screen, so the page now asks for room under one (`scroll-padding-bottom`). At 320 by 256, the smallest size, three lines of the longest titles show, not all.
+
+**Every failure of §12 item 3 seen, in the three engines** (23 cases each: 12 of the search, 10 of a trial's page, one on the real registry): each leaves the reader the way on it should. A slow answer ends at 15 seconds; a hostile title and hostile rules are shown as text. The four freshness rows were seen again.
+
+**Privacy (§12 item 2), on the real registry:** a search and a trial opened from it asked this site and ClinicalTrials.gov and nobody else, and the age and the state were in none of it. ClinicalTrials.gov does send a cookie, `ncbi_sid`; asked the way the pages ask, no engine kept it, and each kept one when the same address was opened as a page.
+*A false alarm on the way:* Playwright's made-up replies leave their cookie in Firefox and Safari's engine whatever the page asks, so cookies are tested on a real server and the real registry only.
+
+**`axe-core` over all 622 trial pages, and the other 40:** no fault. Run in Chromium with every section open, half of them on a phone at night and half on a wide screen in the morning, so color contrast is in it. *Differs from §12 item 5,* whose way (`AXE_ALL=1`, in jsdom) was stopped after nine minutes and cannot see contrast.
+
+**The fresh readers** (`evidence/phase-6.5/fresh-readers.md`: the briefs and every answer). They are Claude Opus with no history, playing a parent; no parent has seen the site. The first two could not set an age, a fault of the tool that drove their browser, so they saw no results and **do not count**; two new ones read after it was mended.
+
+- **Both that count say rightly what it is for and how they would use it,** and both answer "None" when asked which trials the site says are right for their child, quoting the page. *Definition of done 6 is met.*
+- **What they found, and what was done:**
+  1. **39 questions took a grave illness for granted.** "Which form of Charcot-Marie-Tooth disease has your child been diagnosed with?" made one reader wonder what they had missed. All 6,267 questions were gone through for the pattern: HIV, a stroke, an infection of the brain, another cancer, nerve damage and the like, on rules that are about a few children. Those 39 now ask "How does the trial team decide on this rule?", the question the writer's prompt already gives for a rule on how long a child may live.
+     Their plain words stay. `demo/finder/asks-replaced.json` has each question as the writer asked it, with the reason; `figures.json` counts them. *Left as they are:* questions on whether seizures or an infection are under control, which are common with these cancers, and those on what a test showed.
+  2. **174 pages hid some of the cancers a trial studies** behind "and 1 more", and for this reader the one hidden was the one they had searched for. Eight are shown now, and the count opens to the rest. A test holds that every condition is on the page.
+- **What they asked for that is not in this phase, for him (§16, D7):** whether a trial is for a cancer just found or one that came back, on the list or at the top of a trial's page. Both that count named it as the first thing to change, and one of the other two did. Also: what the trial does to a child, in a line; the distance to a place; a word before the rules on life expectancy.
+- **A trial's page is long:** all four say so (39 to about 60 screens on a phone, 14 to 18 on a laptop), and three that the notice under every rule stops being seen. He settled the length on 12/28 (§13.3).
+- **One wording to look at:** "It stays on this page and prints with the rule" was read as "it is saved" (§16, D8).
+
+**For the methods page (scope Delivers 9), what Part B is to say:**
+
+1. *The filters:* the four rules of §5.2, that the state only groups, and what is sent to ClinicalTrials.gov.
+2. *The list of cancers:* 34, from NCI's pages; names and phrases read against real records; why NLM's index is not used, with its counts (§3 item 1); that this fault was in the stories' first draw too, and what left and came in (§13.1).
+3. *What a search can miss:* 0 to 5 trials a cancer that only their rules name (§3 item 2), five that name a cancer and are not returned for it (§13.2), and any that writes its cancer a new way.
+4. *How the plain words were made:* the order (§9.5), the models, the checks in code, the two readers, the last read across all trials, and the 39 questions replaced.
+5. *The rehearsals:* the bar, four misses and a pass, and how to read a pass on the fifth try (§13.6).
+6. *The counts, from `figures.json`:* 253 of 622 trials; 6,267 of 8,261 lines shown, and why each of the others is not. No person has read them.
+7. *How fast it wears out:* 0 of 715 trials changed their rules in a day, and launch week's count beside it.
+8. *55 trials are shown whole,* because their rules could not be put on two lists.
+
+**The explanation** is `docs/finder-explained.md`.
 
 ## 14. Definition of done
 
 The scope doc's seven, made exact:
+
+**All nine are met, 2026-12-29 (§13.9);** item 5's CI run is the closing commit's own.
 
 1. For all 34 cancers the live search returns trials, and the two languages agree on every study in both snapshots.
 2. Every line of every trial page is there once; every line with plain words passed the code and the reader; counts of written, failed, withheld and shown are in `demo/finder/figures.json`, rebuilt by `demo-check`.
@@ -763,7 +811,7 @@ The scope doc's seven, made exact:
 5. Part A's checks, and §12's, pass in `make check` and CI. The story trial pages are unchanged but for the header, and for D6's 7.
 6. Two fresh readers, told nothing, say rightly what the site is for and how they would use it, and neither says it told them which trial suits a child.
 7. The rehearsal's bar was met before the build, and its results are published either way.
-8. Line 8 is at or under $6.00, with the launch's $0.50 still in it.
+8. Line 8 is at or under ~~$6.00~~ $7.15, with the launch's $0.50 still in it. *(Patched 2026-12-29: the cap has been $7.15 since 2026-12-28, his, §13.6; this line was missed then.)*
 9. The plain-English explanation is written, and the methods page's share (scope Delivers 9) is listed for Part B.
 
 ## 15. On approval
@@ -793,6 +841,14 @@ trials, not the 55); Phase 7's (launch week: `make finder-live`, the re-read, th
    was faulty, and that was measured, whatever it drew.
    (a) **Correct the rule and draw again, with the same seed and the same snapshot,** and publish what changed and why (§13.1). Line 6 reopened by $1.50.
    (b) Leave the trials, and add two plain sentences on the pages and the counts in the methods. (c) Rebuild Phase 5 from the start: it would remake the work of trials that have nothing wrong with them, for about $5 the $30 does not have.
+
+**Two more, from the close (2026-12-29, §13.9). Neither holds the phase open:**
+
+7. **D7. Say whether a trial is for a cancer just found or one that came back.** Today only the title and the rules tell, and both readers that count spent most of their time on trials that were not for their child.
+   (a) **My recommendation: yes, before the launch, as a small step of its own with a preview, and only in the trial's words:** where a title or a rule says "newly diagnosed", "relapsed" or "refractory", the list quotes it; where none does, it says that the rules must be read. Nothing is hidden or sorted by it. *What it costs:* about a day, no money; and code that looks for words will miss some and quote some out of place, so it has to be read across all 622 first.
+   (b) Leave it, and ask Phase 7's outside review whether it is missed. (c) A box in the search that filters by it: no, a wrong guess would hide a trial.
+8. **D8. The words over a note.** "A note for yourself. It stays on this page and prints with the rule." was read as "it is saved".
+   (a) **My recommendation:** "A note for yourself. It prints with the rule. It isn't saved." (b) Leave it: the paragraph above the list says so already.
 
 **Smaller choices, his to overrule:** ages 0 to 21 in whole years, no months; "different rules" hides our cards (§8); no "back to top of results" memory beyond the tab; the reader's serious findings are final; the finder's trials get one shared preview image; the 32 trials also shown beside stories get a separate finder page, not linked to the story's.
 

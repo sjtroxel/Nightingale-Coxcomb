@@ -128,7 +128,7 @@ demo-check: ## The demo's snapshot, selection and frozen stories agree, and the 
 	@$(PY).finder check
 
 # Phase 6.5. Network, about a minute, writes nothing: for the phase's close and launch week, never in `check`.
-finder-live: ## Every search of the trial finder, run now and compared with its snapshot (network; not in check)
+finder-live: ## Every search of the trial finder and every trial, read now and compared with its snapshot (network; not in check)
 	@$(PY).finder live
 
 # Not in `check`: CI has no Punkt.

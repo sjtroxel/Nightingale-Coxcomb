@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +27,7 @@ from nightingale_coxcomb.finder import plain, runs
 
 FOLDER = "words"
 HELD_BACK = "held-back.json"
+REPLACED = "asks-replaced.json"
 FIGURES = "figures.json"
 SCHEMA_VERSION = 1
 
@@ -94,8 +96,36 @@ def load_held_back(path: Path) -> dict[Key, str]:
     return held
 
 
+@dataclass(frozen=True)
+class Replaced:
+    """Questions that took for granted that the child has a grave illness besides the cancer (§13.9). Their
+    plain words stay. ``instead`` is what the writer had to ask of a rule on how long a child may live."""
+
+    instead: str
+    asks: Mapping[Key, str]  # what the writer asked, so that a change of its words is noticed
+
+
+def load_replaced(path: Path) -> Replaced:
+    """No file: nothing."""
+    if not path.exists():
+        return Replaced("", {})
+    record = exactly(load(path), ("schema_version", "instead", "lines"), str(path))
+    asks: dict[Key, str] = {}
+    for item in record["lines"]:
+        item = exactly(item, ("nct_id", "position", "ask", "why"), str(path))
+        key = (item["nct_id"], item["position"])
+        if key in asks or not item["why"].strip():
+            raise RunError(f"{path}: {key[0]} position {key[1]} is there twice, or says nothing")
+        asks[key] = item["ask"]
+    return Replaced(record["instead"], asks)
+
+
 def trial_words(
-    found: runs.Evaluation, nct_id: str, now: Mapping[Key, plain.Written], held: Iterable[Key]
+    found: runs.Evaluation,
+    nct_id: str,
+    now: Mapping[Key, plain.Written],
+    held: Iterable[Key],
+    replaced: Replaced,
 ) -> dict[str, Any]:
     trial = found.inputs.trials[nct_id]
     lines = []
@@ -103,12 +133,17 @@ def trial_words(
         key = (nct_id, line.position)
         words = now[key]
         why = why_not(found, key, words, held)
+        ask = words.ask
+        if key in replaced.asks:
+            if why is not None or ask != replaced.asks[key]:
+                raise RunError(f"{REPLACED}: {nct_id} position {line.position} does not ask that")
+            ask = replaced.instead
         lines.append(
             {
                 "position": line.position,
                 "kind": words.kind,
                 "means": words.means if why is None else None,
-                "ask": words.ask if why is None else None,
+                "ask": ask if why is None else None,
                 "not_shown_because": why,
             }
         )
@@ -129,7 +164,9 @@ def as_bytes(record: Mapping[str, Any]) -> bytes:
     return ("{\n" + ",\n".join(rows) + "\n}\n").encode("utf-8")
 
 
-def build(found: Sequence[runs.Evaluation], held: Mapping[Key, str]) -> dict[str, bytes]:
+def build(
+    found: Sequence[runs.Evaluation], held: Mapping[Key, str], replaced: Replaced
+) -> dict[str, bytes]:
     """Every file of ``words/``, by name. A trial whose reading is not finished has none."""
     built: dict[str, bytes] = {}
     for one in found:
@@ -138,9 +175,11 @@ def build(found: Sequence[runs.Evaluation], held: Mapping[Key, str]) -> dict[str
             name = f"{nct_id}.json"
             if name in built:
                 raise RunError(f"{nct_id} was explained by two runs")
-            built[name] = as_bytes(trial_words(one, nct_id, now, held))
-    if stray := sorted({nct_id for nct_id, _ in held} - {name[:-5] for name in built}):
-        raise RunError(f"{HELD_BACK}: {stray[0]} has no plain words")
+            built[name] = as_bytes(trial_words(one, nct_id, now, held, replaced))
+    explained = {name[:-5] for name in built}
+    for file, keys in ((HELD_BACK, held), (REPLACED, replaced.asks)):
+        if stray := sorted({nct_id for nct_id, _ in keys} - explained):
+            raise RunError(f"{file}: {stray[0]} has no plain words")
     return built
 
 
@@ -170,7 +209,9 @@ def _who(found: runs.Evaluation, key: Key) -> str:
     return "both" if gap and read else "the reader of what is missing" if gap else "the reader"
 
 
-def figures(found: Sequence[runs.Evaluation], built: Mapping[str, bytes]) -> dict[str, Any]:
+def figures(
+    found: Sequence[runs.Evaluation], built: Mapping[str, bytes], replaced: Replaced
+) -> dict[str, Any]:
     by_run: dict[str, Counter[str]] = {}
     readers: Counter[str] = Counter()
     shown_in: list[int] = []
@@ -191,6 +232,7 @@ def figures(found: Sequence[runs.Evaluation], built: Mapping[str, bytes]) -> dic
         "trials": {"explained": len(built), "with_no_line_shown": shown_in.count(0)},
         "lines": {"in_all": sum(total.values()), **{name: total[name] for name in names}},
         "held_back_by_a_reader": dict(sorted(readers.items())),
+        "questions_replaced": len(replaced.asks),
         "by_run": {
             run: {"in_all": sum(counts.values()), **{name: counts[name] for name in names}}
             for run, counts in sorted(by_run.items())
@@ -204,9 +246,10 @@ def everything(finder_dir: Path) -> dict[str, bytes]:
     found = evaluations(finder_dir)
     if not found:
         return {}
-    built = build(found, load_held_back(finder_dir / HELD_BACK))
+    replaced = load_replaced(finder_dir / REPLACED)
+    built = build(found, load_held_back(finder_dir / HELD_BACK), replaced)
     return {
-        FIGURES: to_json_bytes(figures(found, built)),
+        FIGURES: to_json_bytes(figures(found, built, replaced)),
         **{f"{FOLDER}/{name}": body for name, body in built.items()},
     }
 

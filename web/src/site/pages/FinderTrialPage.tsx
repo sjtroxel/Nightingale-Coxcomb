@@ -25,8 +25,8 @@ import type { TrialList } from "../trial";
 import { longDate } from "../words";
 import type { Say } from "../words";
 
-/** More of the trial's conditions than this are counted, not named: some records list thirty. */
-const CONDITIONS_SHOWN = 4;
+/** More of the trial's conditions than this wait behind a count that opens: some records list thirty. */
+const CONDITIONS_SHOWN = 8;
 
 function Facts({ say, trial }: { say: Say; trial: FinderTrial }) {
   const { study, conditions } = trial;
@@ -38,7 +38,12 @@ function Facts({ say, trial }: { say: Say; trial: FinderTrial }) {
           <dt>{say("fact-studies")}</dt>
           <dd>
             <span data-quoted="">{conditions.slice(0, CONDITIONS_SHOWN).join("; ")}</span>
-            {more > 0 && <>; {say("fact-more", { count: String(more) })}</>}
+            {more > 0 && (
+              <details>
+                <summary>{say("fact-more", { count: String(more) })}</summary>
+                <span data-quoted="">{conditions.slice(CONDITIONS_SHOWN).join("; ")}</span>
+              </details>
+            )}
           </dd>
         </div>
       )}
