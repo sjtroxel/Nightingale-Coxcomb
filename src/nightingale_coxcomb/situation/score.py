@@ -66,6 +66,8 @@ class Scored:
     extra: list[tuple[str, int, list[int]]] = field(default_factory=list)  # for a person to read
     shown: int = 0  # rules with a sentence beside them, of `rules`
     rules: int = 0
+    # Case ID -> what the page would have shown; an answer thrown away is not here.
+    beside: dict[str, Mapping[int, frozenset[int]]] = field(default_factory=dict)
     prices: list[Decimal] = field(default_factory=list)  # row 9: one at a time, as the site pays
     output_tokens: list[int] = field(default_factory=list)
 
@@ -139,6 +141,8 @@ def score(
         found.output_tokens.append(reply.output_tokens)
         if reply.beside is None:
             found.thrown.append(f"{case_id} ({reply.stop})")
+        else:
+            found.beside[case_id] = reply.beside
         shown[case_id] = reply.beside or {}
         found.shown += len(shown[case_id])
 

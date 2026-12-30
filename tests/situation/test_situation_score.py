@@ -46,6 +46,7 @@ def an_asking(sets: tuple[str, ...] = ("development",), copies: int = 1) -> runs
         model="claude-haiku-5-5",
         efforts=("low",),
         copies=copies,
+        form=runs.FORM,
         sha256="b" * 64,
         calls=tuple(calls),
         cases={call.request_id: call.request_id[:3] for call in calls},

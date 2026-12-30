@@ -20,11 +20,14 @@ from typing import Any
 from nightingale_coxcomb.demo import batchfiles
 from nightingale_coxcomb.demo.batchfiles import RunError
 from nightingale_coxcomb.demo.requests import Call
+from nightingale_coxcomb.run import prices as pricing
+from nightingale_coxcomb.run.records import BatchPrices
 
 SCHEMA_VERSION = 1
 STAGE = "beside"
 LEDGER_LINE = "9"
 MODELS = ("claude-haiku-5-5", "claude-sonnet-5-6")
+FORM = 2  # ``request.ts``'s; the first run was written in the form before it
 DEVELOPMENT_SETS = ("stories-development", "development")
 _FILE = (
     "schema_version", "run", "sets", "prompt", "prompt_sha256", "model", "efforts", "requests",
@@ -45,12 +48,18 @@ class Asked:
     model: str
     efforts: tuple[str, ...]
     copies: int  # how many times each was asked
+    form: int
     sha256: str
     calls: tuple[Call, ...]
     cases: Mapping[str, str]  # request ID -> the case's
     effort_of: Mapping[str, str]
     copy_of: Mapping[str, int]
     sentences: Mapping[str, Sequence[str]]  # case ID -> as it was cut
+
+    @property
+    def measures(self) -> bool:
+        """Whether it asks a set of the measurement, which is seen once and only under the lock."""
+        return not set(self.sets) <= set(DEVELOPMENT_SETS)
 
     def of(self, effort: str, copy: int = 1) -> dict[str, Call]:
         """Case ID -> its request at this effort, the first time it was asked or a later one."""
@@ -92,6 +101,7 @@ def load_asked(path: Path) -> Asked:
         model=raw["model"],
         efforts=tuple(raw["efforts"]),
         copies=copies,
+        form=raw.get("form", 1),
         sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
         calls=tuple(calls),
         cases={row["id"]: row["case"] for row in rows},
@@ -121,6 +131,15 @@ def check_pinned(folder: Path, asked: Asked) -> bool:
     if batchfiles.load(path).get("requests_sha256") != asked.sha256:
         raise RunError(f"{asked.run} was started with other requests: a change is a new run")
     return True
+
+
+def sent_rates(folder: Path, model: str) -> pricing.Rates:
+    """What a reading costs one at a time, at the prices saved with the run's first Batch, so that a price
+    file read again later never changes a result."""
+    batch = batchfiles.read_stage(folder, STAGE)[0].batch
+    if batch is None:
+        raise RunError(f"{folder}: its Batch was never sent")
+    return BatchPrices.model_validate(batch["prices"]).as_price_file().rates(model, "standard")
 
 
 @dataclass(frozen=True)

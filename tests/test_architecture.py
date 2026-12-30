@@ -169,6 +169,7 @@ STDLIB_ONLY = (
     "situation/__main__.py",
     "situation/cases.py",
     "situation/draw.py",
+    "situation/lock.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py", "testset/notes.py", "testset/criteria.py"}

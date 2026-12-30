@@ -6,9 +6,8 @@ import json
 
 import pytest
 
-from nightingale_coxcomb.demo.batchfiles import RunError
 from nightingale_coxcomb.run import backends, spend
-from nightingale_coxcomb.situation import timing
+from nightingale_coxcomb.situation import SituationError, timing
 from tests.demo.run_fixtures import message
 from tests.fake_backends import status_error, timeout_error
 from tests.situation.test_situation_run import MODEL, Rig, a_request, rig
@@ -73,7 +72,7 @@ def test_nothing_is_asked_without_his_yes_or_outside_development(rig: Rig) -> No
     with pytest.raises(spend.Declined):
         rig.runner.time("dev-1")
     rig.write([a_request("d01-low")], sets=["b"])
-    with pytest.raises(RunError, match="there is no lock yet"):
+    with pytest.raises(SituationError, match="there is no lock yet"):
         rig.runner.time("dev-1")
     assert rig.client.sent == [] and rig.files() == []
 

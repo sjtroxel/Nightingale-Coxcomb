@@ -2,15 +2,16 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-30, ~5:05 PM (PHASE 6.6 STEP 3: ALL THREE ROUNDS DONE; NEXT, THE TIMING RUN, THEN THE LOCK)
+## START HERE — where things stand, 2026-12-30, ~5:35 PM (PHASE 6.6 STEP 3 DONE; STEP 4: LOCKED; NEXT, THE MEASUREMENT)
 
-> **The third and last round is read** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.3, end). The planted facts are at 94 to 99 in 100 at both effort levels. The settled citations missed the rule written beforehand: low 84 in 100 both times, medium 92 and then 88, where both had to be 90.
-> **So it went to him, and he decided (~4:46 PM):** `pair-v3` at medium effort, timed first; if a parent would not wait too long, step 4's lock and the measurement. No fourth round. The measurement's bar does not move, and its citations row may well be missed: then one more try on Haiku with the reserve, and then Sonnet once.
-> **Next, once this commit is made ("phase 6.6: last round read, timing run, ci in four jobs"): `bash scratch/next.sh`,** which asks the 16 development cases one at a time and times each. About 3 cents, his key and his typed yes. It needs the commit, not CI.
-> **CI runs `make check` as four jobs at once since the same day** (`.github/workflows/ci.yml`): one after another it had come to nine minutes. A test holds the four to the whole.
+> **Development is over and the measurement is locked** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.3 and §12.4): `pair-v3` on Haiku 5.5 at medium effort, `demo/situation/lock.toml`. **Nothing that file names may change any more** (`cut.ts`, `check.ts`, `request.ts`, `rules.ts`, the prompt, the cases, the scoring): `make check` refuses it, and a change means a new lock and a new measurement.
+> **The wait is short enough:** 16 answers one at a time took 8.9 seconds in the middle and 14.3 at the longest.
+> **Next, once this commit is made ("phase 6.6: timing met, the measurement locked"): `bash scratch/next.sh`,** which sends `measure-1`: sets A and B, 48 cases asked twice, about 10 cents, his key and his typed yes. **These cases are seen once.** Claude then reads the 400 drawn lines (`demo/situation/reports/measure-1-read.md`) before the report, writes `demo/situation/verdicts/measure-1.json`, and holds it to the bar.
+> **If it misses:** the reserve in B's place, once, on Haiku; then Sonnet 5.6, once; then it is his to decide. The citations row is near a coin flip. The bar does not move, and every try is published.
+> **CI runs `make check` as four jobs at once since the same day** (`.github/workflows/ci.yml`): one after another it had come to nine minutes or more; the first run of the four took three. A test holds the four to the whole.
 > **Built and pushed before it** (`29f1c89`): the shared code, 40 made-up situations with their keys, and the runner on line 9. A second session marked the same rules without seeing the keys and agreed with all 341 pairs; it is the same model as the keys' writer, so that rules out slips and not a shared blind spot.
 > **The runner refuses the measurement's own sets (A, B and the reserve) until step 4's lock exists.** They are seen once, and nothing may be tuned on them.
-> **The money:** line 9 is at $0.12 of $2.00, the project at $22.71 of $30. The ledger still computes the Anthropic balance from the reading of 12/28, before his $10 top-up ($0.77, where the truth is about $10.84). That errs on the safe side and is enough for a round; the first run in January asks for a fresh reading by itself.
+> **The money:** line 9 is at $0.15 of $2.00, the project at $22.74 of $30. The ledger still computes the Anthropic balance from the reading of 12/28, before his $10 top-up ($0.74, where the truth is about $10.81). That errs on the safe side and is enough for a round; the first run in January asks for a fresh reading by itself.
 > **At the close of 6.6:** revoke the bypass secret that `vercel curl` made on the Vercel project (§12.2).
 > **D7 of Phase 6.5** (say whether a trial is for a cancer just found or one that came back) is built right after 6.6 closes, about a day.
 

@@ -215,7 +215,7 @@ The scope calendar gives this phase 01/04 to 01/08, and Phase 6.5 closed five da
 | **0** `[done 12/30]` | On approval: the dated patches (§16). **Vercel's training setting turned off** (*it already was: he looked, ~9:12 AM*) | the setting, with what to look for | 12/30 |
 | **1** `[done 12/30]` (§12.1) | **The previews:** the box, a result, the printed sheet, in two or three versions, with made-up answers | picks; on his phone too | 12/30-12/31 |
 | **2** `[done 12/30]` (§12.2) | **The skeleton, with no model:** the function on a protected preview answering made-up numbers. It settles what is unknown: the build, the packed rules, the slash, the logs, the cache, the address rule | one preview deploy; **commit** | 12/31 |
-| **3** *(its free half done 12/30, §12.3)* | The shared code; the runner and line 9; the made-up situations and their keys; development, at most three rounds | **commit before the first paid call;** typed yes a round | 01/01-01/02 |
+| **3** `[done 12/30]` (§12.3) | The shared code; the runner and line 9; the made-up situations and their keys; development, at most three rounds | **commit before the first paid call;** typed yes a round | 01/01-01/02 |
 | **4** | The lock; the measurement; the bar | **commit;** typed yes | 01/02-01/03 |
 | **5** | The page for good; the words; the privacy page | approves the words | 01/03-01/04 |
 | **6** | **A second workspace: $3 a month, 20 requests a minute, US only, with a key of its own.** Then the real function on a protected preview: the 20 timed calls, each limit reached on purpose, both ways of turning it off | makes the workspace and key, one step at a time; the key goes straight into Vercel as a Secret and never on the laptop; typed yes | 01/05 |
@@ -324,7 +324,20 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 
 **DECIDED 2026-12-30, ~4:46 PM (his, as recommended):** `pair-v3` at medium effort, timed first, and then the lock and the measurement if it is quick enough. No fourth round. **The rule for the timing, written before it runs:** the 16 development cases are asked once each, one at a time, at the full price (about 3 cents), and row 8's own bar is held to them: 19 in 20 within 20 seconds, which with 16 cases means every one, and none over 40. If it is missed, it comes back to him. Row 8 itself is still measured in step 6, on the real function.
 
+**The timing (`time-1`, ~5:10 PM, $0.03): the rule is met.** 16 answers, one at a time, from his laptop: 8.9 seconds in the middle, 14.3 the longest, about 267 tokens a second. The site's own wait adds the way through Vercel, and the longest trial with a box has 140 rules where these had 75 at most. Row 8 is still step 6's.
+
 - `dev-1`'s requests can no longer be rebuilt by today's code, on purpose; the test names it as the only such run, and its replies are still read the same way.
+
+### 12.4 Step 4: the lock and the measurement
+
+**The lock, written 2026-12-30 ~5:30 PM, before any model saw a case of sets A, B or the reserve** (`demo/situation/lock.toml`): `pair-v3`, Haiku 5.5, medium effort, the seed, and the hash of every file that decides what is asked, how an answer is read and how it is counted. `make check` holds the tree to it.
+
+- **What is sent:** `measure-1`, sets A and B, 48 cases, each asked twice, 96 requests, about 10 cents. **The first asking counts;** the second says how much an answer changes and is only reported.
+- **The runner sends each set once.** Only A and B may go first; A and the reserve only after a try with a result that missed; and then nothing more.
+- **The bar of §10.2 is code** (`situation/measure.py`), each row tested at its very edge and just past it. Row 1 is tests and row 8 is step 6's.
+- **Rows 5 and 6:** 200 sentences beside rules and 200 rules with nothing beside them, drawn by the seed. The sheet names neither the case nor its set, but a reader who wrote the keys will know many of them, so this is Opus reading its own side's work. Every verdict that is not "fair" or "right" has a reason, and all of them are saved.
+- **`result.json` is rebuilt by `make check`** from the saved replies and verdicts, at the prices saved with the Batch.
+- *Said before it is sent:* the planted facts will probably pass. The citations are near a coin flip: development had 90 in 100 of its 25 over the two askings of the last round.
 
 ## 13. Checks in code, added to Phase 6.5's
 

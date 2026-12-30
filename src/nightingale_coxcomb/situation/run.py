@@ -29,7 +29,7 @@ from nightingale_coxcomb.demo.batchrun import (
 from nightingale_coxcomb.demo.requests import Call
 from nightingale_coxcomb.run import backends, spend, store
 from nightingale_coxcomb.run import prices as pricing
-from nightingale_coxcomb.situation import SITUATION_DIR, runs, timing
+from nightingale_coxcomb.situation import SITUATION_DIR, lock, runs, timing
 
 COMMAND = "uv run --no-sync python -m nightingale_coxcomb.situation"
 MUST_BE_COMMITTED = (
@@ -97,11 +97,26 @@ class Runner(BatchRunner):
         spend.refuse_key_in_environment(self.environ)
         asked = self.asked(run_id)
         started = runs.check_pinned(self.folder(run_id), asked)
-        if later := sorted(set(asked.sets) - set(runs.DEVELOPMENT_SETS)):
-            raise RunError(
-                f"{', '.join(later)}: sent once, after the lock (the plan's step 4), and there is no lock yet"
+        if asked.measures:
+            if asked.form != runs.FORM:
+                raise RunError(f"{run_id}: was written in an older form of a request")
+            lock.refuse_unless_the_next(
+                run=run_id,
+                sets=asked.sets,
+                model=asked.model,
+                efforts=asked.efforts,
+                copies=asked.copies,
+                prompt=asked.prompt,
+                prompt_sha=asked.prompt_sha256,
+                started=self._other_tries(run_id),
+                root=self.root,
             )
         return asked, started
+
+    def _other_tries(self, run_id: str) -> list[str]:
+        """The runs of the measurement's sets that were sent already."""
+        started = [path.parent.name for path in (self.situation_dir / "runs").glob("*/run.json")]
+        return sorted(name for name in started if name != run_id and self.asked(name).measures)
 
     def send(self, run_id: str, *, dry_run: bool = False, wait: bool = False) -> None:
         asked, started = self._asked_to_send(run_id)
@@ -151,6 +166,9 @@ class Runner(BatchRunner):
         if not started:
             record = runs.run_record(asked, git_commit=git.commit, date=self.today().isoformat())
             store.write_once(folder / "run.json", to_json_bytes(record))
+            if asked.measures:
+                locked = (self.root / SITUATION_DIR / lock.NAME).read_bytes()
+                store.write_once(folder / lock.NAME, locked)
         self._send(
             client,
             folder,
@@ -191,6 +209,8 @@ class Runner(BatchRunner):
         """Ask one at a time, as the site will, and write down how long each answer took. Stopped and run
         again, it asks only what has no answer yet."""
         asked, started = self._asked_to_send(run_id)
+        if asked.measures:
+            raise RunError("the measurement is sent by Batch and never timed: only development is")
         folder = self.folder(run_id)
         done = timing.load(folder, asked)
         prices = us_prices(pricing.load_prices(self.prices_path, today=self.today()), asked.model)

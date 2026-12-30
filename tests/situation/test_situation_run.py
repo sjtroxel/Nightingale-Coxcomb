@@ -20,7 +20,7 @@ from nightingale_coxcomb.demo.batchfiles import RunError
 from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.run import spend
 from nightingale_coxcomb.run.records import GitState
-from nightingale_coxcomb.situation import run, runs
+from nightingale_coxcomb.situation import SituationError, run, runs
 from tests.demo.run_fixtures import HEADER, KEY, message
 from tests.fake_backends import FakeAnthropic, errored, expired, succeeded
 
@@ -72,6 +72,7 @@ class Rig:
     def write(self, requests: Sequence[dict[str, Any]] | None = None, **over: Any) -> None:
         raw = {
             "schema_version": 1,
+            "form": runs.FORM,
             "run": "dev-1",
             "sets": ["development"],
             "prompt": "pair-v1",
@@ -167,7 +168,7 @@ def test_a_run_reads_only_committed_files_but_its_own_replies(rig: Rig) -> None:
 def test_a_set_of_the_measurement_is_never_sent_without_a_lock(rig: Rig, name: str) -> None:
     rig.write(sets=["development", name])
     for dry_run in (True, False):
-        with pytest.raises(RunError, match="there is no lock yet"):
+        with pytest.raises(SituationError, match="there is no lock yet"):
             rig.runner.send("dev-1", dry_run=dry_run)
     assert rig.keys == 0
 
