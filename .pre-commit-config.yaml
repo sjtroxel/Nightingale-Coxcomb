@@ -55,9 +55,10 @@ repos:
       # of a Batch, raw and write-once.
       # 2026-12-28 (Phase 6.5 step 2): the trial finder's snapshot, about 5 MB in all, no file past 2 MB.
       # The same day (step 4): the finder's runs, as demo/runs/.
+      # 2026-12-30 (Phase 6.6 step 3): the same for the measurement of the situation box, demo/situation/.
       - id: check-added-large-files
         args: [--maxkb=1024]
-        exclude: ^demo/(snapshot|runs|finder/(snapshot|runs))/
+        exclude: ^demo/(snapshot|runs|finder/(snapshot|runs)|situation/(requests|runs))/
       - id: check-merge-conflict
       - id: check-toml
       - id: check-yaml

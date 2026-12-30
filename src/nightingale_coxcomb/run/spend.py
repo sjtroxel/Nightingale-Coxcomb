@@ -40,9 +40,10 @@ Batch.
 **The demo's lines** (Phase 5 Part B doc §10.1): **line 5** (development) is checked by the true worst case,
 as line 1 is. **Line 6** (the Sonnet rehearsal and build) is checked by the worst case for a rehearsal
 (``projected`` None) and by the caller's projection for a build. **Line 8** (the trial finder's plain words,
-Phase 6.5 IMPLEMENTATION doc §9.6) is checked as line 6 is. The three money checks are the worst case on every
-line. The demo's replies are not ``ReplyRecord``s, so ``charge_of`` and ``record_amount`` hold the
-charge's arithmetic and ledger rules for both.
+Phase 6.5 IMPLEMENTATION doc §9.6) is checked as line 6 is. **Line 9** (a family's own situation, Phase 6.6
+IMPLEMENTATION doc §10.3) is checked by the true worst case, as line 5 is. The three money checks are the
+worst case on every line. The demo's replies are not ``ReplyRecord``s, so ``charge_of`` and
+``record_amount`` hold the charge's arithmetic and ledger rules for both.
 """
 
 from __future__ import annotations
@@ -79,7 +80,8 @@ LINES = (LINE, OFFICIAL_LINE)  # the benchmark's lines
 DEMO_DEV_LINE = "5"  # demo prompt development (planning/03 §4)
 DEMO_BUILD_LINE = "6"  # the demo's Sonnet rehearsal and build (planning/03 §4)
 FINDER_LINE = "8"  # the trial finder's plain words, development to build (planning/03 §4)
-DEMO_LINES = (DEMO_DEV_LINE, DEMO_BUILD_LINE, FINDER_LINE)
+SITUATION_LINE = "9"  # a family's own situation, build and test (planning/03 §4)
+DEMO_LINES = (DEMO_DEV_LINE, DEMO_BUILD_LINE, FINDER_LINE, SITUATION_LINE)
 # These hold both kinds of run: tried first by the worst case, then built by what the trial run cost.
 EITHER_CHECK_LINES = (DEMO_BUILD_LINE, FINDER_LINE)
 CHECKED_LINES = (*LINES, *DEMO_LINES)  # every line this module checks and charges

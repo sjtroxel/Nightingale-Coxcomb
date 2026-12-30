@@ -10,6 +10,7 @@
     "dev": "npm run build && vite preview",
     "build": "vite build && vite build --ssr src/site/render.tsx && node scripts/prerender.mjs",
     "preview": "vite preview",
+    "situation": "vite build --ssr src/situation/bench.ts --outDir node_modules/.situation-build --logLevel warn && node scripts/situation.mjs",
     "test": "vitest run",
     "format": "prettier --write .",
     "check": "prettier --check . && tsc --noEmit && vitest run && npm run build && node scripts/check-dist.mjs"

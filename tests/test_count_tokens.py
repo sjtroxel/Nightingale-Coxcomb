@@ -52,6 +52,14 @@ def test_a_count_never_sends_a_paid_request() -> None:
     assert fake.sent == [] and fake.batches.created == []
 
 
+def test_where_a_request_is_read_is_left_out_of_the_count() -> None:
+    accepted = set(inspect.signature(Messages.count_tokens).parameters)
+    assert "inference_geo" not in accepted
+    fake = FakeAnthropic(input_tokens=7)
+    assert backends.count_input_tokens(as_client(fake), {**BODY, "inference_geo": "us"}) == 7
+    assert "inference_geo" not in fake.counted[0]
+
+
 def test_a_body_with_any_other_key_is_refused_rather_than_silently_narrowed() -> None:
     fake = FakeAnthropic()
     with pytest.raises(ValueError, match="thinking"):

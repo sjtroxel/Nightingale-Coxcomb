@@ -215,7 +215,7 @@ The scope calendar gives this phase 01/04 to 01/08, and Phase 6.5 closed five da
 | **0** `[done 12/30]` | On approval: the dated patches (§16). **Vercel's training setting turned off** (*it already was: he looked, ~9:12 AM*) | the setting, with what to look for | 12/30 |
 | **1** `[done 12/30]` (§12.1) | **The previews:** the box, a result, the printed sheet, in two or three versions, with made-up answers | picks; on his phone too | 12/30-12/31 |
 | **2** `[done 12/30]` (§12.2) | **The skeleton, with no model:** the function on a protected preview answering made-up numbers. It settles what is unknown: the build, the packed rules, the slash, the logs, the cache, the address rule | one preview deploy; **commit** | 12/31 |
-| **3** | The shared code; the runner and line 9; the made-up situations and their keys; development, at most three rounds | **commit before the first paid call;** typed yes a round | 01/01-01/02 |
+| **3** *(its free half done 12/30, §12.3)* | The shared code; the runner and line 9; the made-up situations and their keys; development, at most three rounds | **commit before the first paid call;** typed yes a round | 01/01-01/02 |
 | **4** | The lock; the measurement; the bar | **commit;** typed yes | 01/02-01/03 |
 | **5** | The page for good; the words; the privacy page | approves the words | 01/03-01/04 |
 | **6** | **A second workspace: $3 a month, 20 requests a minute, US only, with a key of its own.** Then the real function on a protected preview: the 20 timed calls, each limit reached on purpose, both ways of turning it off | makes the workspace and key, one step at a time; the key goes straight into Vercel as a Secret and never on the laptop; typed yes | 01/05 |
@@ -261,6 +261,20 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 | The rest | No consent and another site's page: refused (400). The day's limit: refused (503), and "is it open?" says so too. A trial's page opens; a wrong address gives 404. Answers with no model took 0.2 to 0.4 seconds |
 
 **One thing it left behind:** to get past the sign-in, `vercel curl` made a bypass secret on the Vercel project, and it stays until it is revoked. Whoever had it could open the private previews; it is not in the logs or in git. Step 6 needs it, so it is revoked at the close (step 7).
+
+### 12.3 Step 3: the shared code, the material and the runner
+
+**The free half, as built 2026-12-30.** $0, and no model has seen a case. In `web/src/situation/`: `cut.ts`, `private.ts`, `request.ts` and `bench.ts` (the measurement's own, which neither the function nor a page loads). In `src/nightingale_coxcomb/situation/`: the draw, the cases, the runner, the scoring and the report. The material is in `demo/situation/`.
+
+- **What is measured is what runs.** `npm --prefix web run situation -- requests <run> ...` writes the requests with the function's own code, the Python runner sends that file as it stands, and `... -- read <run>` reads the replies with the function's own check. A test in `make check` builds both files again and compares them to the byte.
+- **The trials were drawn by a seed before anybody read them** (`situation/draw.py`): 8, 16 and 16 of the 426 trials with a box and at least ten rules, less those a story or an earlier prompt used. With fewer rules there is no room for the facts.
+- **The keys.** 40 made-up situations: 61 planted facts in development, 102 in B (this doc said about 80) and 109 in the reserve. A fact names each rule it speaks to, and whether the rule *names the very thing* or only bears on it, which is row 3's second figure. **Row 3 counts pairs, one fact and one rule:** 72, 136 and 133.
+- **Two things a key holds that §10.1 did not name:** the sentences that are about nothing (row 7), and **traps**, a fact about somebody else, such as a brother's epilepsy beside a rule on the patient's seizures. Traps have no bar; the report shows each one that was fallen into.
+- **The second marking agreed with every pair, 341 of 341,** so none is dropped. A separate session marked 638 rules, the key's mixed with at least as many others, from three sheets and nothing else (what it opened was looked at afterwards). *Read that plainly:* the planted facts are plain ones, the marker was told that about half the rules would have no sentence and marked generously, and it is the same model as the key's writer. It says the keys hold no slip; it doesn't say that a nurse would agree.
+- **The three cases written without full stops come out in three pieces each,** some 200 characters long, so a hit there is easier. The report gives every case by itself.
+- **The runner** is the finder's, for one kind of request, on line 9, checked by the true worst case. It adds a tenth to the price for the United States. It sends only committed files, and **refuses sets A, B and the reserve until there is a lock.**
+- **The device check leaves toll-free numbers alone:** they are an office's. It finds dates with a day, a month and a year, and lets "January 19" and "March 2019" pass.
+- **28 breaks on purpose:** 25 caught at first, and all 28 after three tests were added.
 
 ## 13. Checks in code, added to Phase 6.5's
 

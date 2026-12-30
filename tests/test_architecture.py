@@ -163,6 +163,12 @@ STDLIB_ONLY = (
     "finder/rules.py",
     "finder/snapshot.py",
     "finder/trials.py",
+    # Added 2026-12-30 (Phase 6.6 step 3): the measurement's material. Not listed: the runner's modules,
+    # which load ``run/`` (``run.py``, ``runs.py``, ``score.py``, ``report.py``, ``cli.py``).
+    "situation/__init__.py",
+    "situation/__main__.py",
+    "situation/cases.py",
+    "situation/draw.py",
 )
 ANTHROPIC_ALLOWED = {"run/backends.py"}
 PYARROW_ALLOWED = {"instrument/labels.py", "testset/notes.py", "testset/criteria.py"}

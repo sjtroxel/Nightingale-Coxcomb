@@ -100,9 +100,9 @@ def test_both_fixers_exclude_every_write_once_record() -> None:
 
 
 def test_only_the_demos_snapshot_and_runs_are_exempt_from_the_size_limit() -> None:
-    """The snapshots and the runs of the demo and of the finder are committed raw; nothing else is."""
+    """The snapshots and the runs of the demo, the finder and the situation box are committed raw."""
     pattern = hook_excludes(CONFIG.read_text(encoding="utf-8"))["check-added-large-files"]
-    assert pattern == "^demo/(snapshot|runs|finder/(snapshot|runs))/"
+    assert pattern == "^demo/(snapshot|runs|finder/(snapshot|runs)|situation/(requests|runs))/"
     assert re.search(pattern, "demo/snapshot/2026-12-22/all-1.json")
     assert re.search(pattern, "demo/runs/build-1/judgment-1.requests.json")
     assert re.search(pattern, "demo/finder/runs/dev-1/write-1.requests.json")

@@ -366,18 +366,21 @@ def make_client(api_key: str) -> anthropic.Anthropic:
 # installed SDK 2.17.0, ``resources/messages/messages.py``): everything but ``max_tokens``, which that
 # endpoint does not accept.
 _COUNT_TOKENS_KEYS = ("model", "system", "messages", "output_config")
+# Left out of a count: how long the reply may be, and where it is read (Phase 6.6). Neither changes the input.
+_NOT_COUNTED = ("max_tokens", "inference_geo")
 
 
 def count_input_tokens(client: anthropic.Anthropic, body: Mapping[str, Any]) -> int:
     """The input tokens of one request body, by Anthropic's free ``count_tokens`` endpoint (it needs the key).
 
     Only the parameters that endpoint accepts are sent: ``model``, ``system``, ``messages`` and
-    ``output_config``. ``max_tokens`` is left out (the endpoint does not take it), and **a body with any other
-    key is a ``ValueError``**, so a parameter that could change the count is never silently dropped. The count
-    is an estimate (the docs say so); the worst case adds 5 % and 100 tokens. A failed call, or a count that
-    is not a whole number of tokens, is ``CountFailed``: the caller refuses, and nothing is spent.
+    ``output_config``. ``max_tokens`` and ``inference_geo`` are left out (the endpoint takes neither), and
+    **a body with any other key is a ``ValueError``**, so a parameter that could change the count is never
+    silently dropped. The count is an estimate (the docs say so); the worst case adds 5 % and 100 tokens. A
+    failed call, or a count that is not a whole number of tokens, is ``CountFailed``: the caller refuses,
+    and nothing is spent.
     """
-    unknown = sorted(set(body) - set(_COUNT_TOKENS_KEYS) - {"max_tokens"})
+    unknown = sorted(set(body) - set(_COUNT_TOKENS_KEYS) - set(_NOT_COUNTED))
     if unknown:
         raise ValueError(
             f"a request body carries {unknown}, which count_tokens may not have been told about"

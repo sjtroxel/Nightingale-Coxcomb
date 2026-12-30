@@ -123,9 +123,10 @@ arm5-addendum: ## The stage-1 addendum as it would be written (writes nothing)
 	@$(PY).arm5 addendum --stage 1
 
 # Phase 5 (Part A IMPLEMENTATION doc §4.3). Sends nothing and calls no model: it reads committed files alone.
-demo-check: ## The demo's snapshot, selection and frozen stories agree, and the finder's files (inside check; CI runs it)
+demo-check: ## The demo's snapshot, selection and frozen stories agree, the finder's files, and the made-up situations (inside check; CI runs it)
 	@$(PY).demo check
 	@$(PY).finder check
+	@$(PY).situation check
 
 # Phase 6.5. Network, about a minute, writes nothing: for the phase's close and launch week, never in `check`.
 finder-live: ## Every search of the trial finder and every trial, read now and compared with its snapshot (network; not in check)
