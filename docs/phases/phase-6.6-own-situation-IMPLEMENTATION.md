@@ -276,6 +276,22 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 - **The device check leaves toll-free numbers alone:** they are an office's. It finds dates with a day, a month and a year, and lets "January 19" and "March 2019" pass.
 - **28 breaks on purpose:** 25 caught at first, and all 28 after three tests were added.
 
+**The first round, `dev-1` (2026-12-30, ~3:40 PM, $0.03).** `pair-v1` at two effort levels over 16 cases. No answer was thrown away.
+
+| | low | medium |
+|---|---|---|
+| Planted facts beside their rules | 65 of 72 | 69 of 72 |
+| ... where the rule names the very thing | 60 of 63 | 61 of 63 |
+| Phase 5's settled citations (nobody checked these) | 21 of 25 | 21 of 25 |
+| Sentences about nothing, beside a rule | 1 | 0 |
+| A brother's illness beside a rule on the patient | 2 | 2 |
+| Tokens out, middle and most | 993, 3,902 | 2,931, 4,198 |
+| A reading's price, one at a time | 0.13 cents | 0.20 cents |
+
+- **The largest fault was a mix-up of numbers, and no row shows it.** 171 of the 567 trials count their own rules ("4. CNS reservoir catheter"), and that count is seldom ours. The model put a sentence about an Ommaya beside our rule 4, on apheresis, when the trial's "4." is our rule 5; and "Sam is nine" beside a rule on a kind of tumor. A parent would have seen their own words beside the rule next door. `request.ts` now leaves the trial's own number out of what the model reads (form 2); the page still shows it.
+- **It was found by reading, not by the score:** all 159 rules outside the keys that had a sentence were read, at both levels. At medium effort nearly all of the rest were fair, if generous.
+- `dev-1`'s requests can no longer be rebuilt by today's code, on purpose; the test names it as the only such run, and its replies are still read the same way.
+
 ## 13. Checks in code, added to Phase 6.5's
 
 1. **Only numbers.** The check is fed hundreds of made-up answers: words, HTML, a missing rule, a rule twice, a number that doesn't exist, a negative one, a fraction, half an answer, a refusal, another model's name. The page shows either valid pairs or the failure line.

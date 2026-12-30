@@ -2,13 +2,13 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-30, ~3:10 PM (PHASE 6.6, THE FREE HALF OF STEP 3 DONE; NEXT, THE FIRST PAID ROUND)
+## START HERE — where things stand, 2026-12-30, ~3:55 PM (PHASE 6.6 STEP 3: ONE ROUND OF THREE DONE; NEXT, `dev-2`)
 
-> **Everything that step 3 could do without paying is built** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.3): the code that cuts a parent's words into sentences, looks for a phone number or a birth date, asks the model and reads its answer; the first prompt, `pair-v1`; 40 made-up situations with their keys, written before any model saw one; and the runner on line 9. $0. It rides in the commit "phase 6.6: made-up situations, first prompt, runner": read its CI first.
-> **A second session marked the same rules without seeing the keys and agreed with every pair, 341 of 341.** It is the same model as the keys' writer, so this rules out slips and not a shared blind spot.
-> **Next, once that commit is pushed: the first round of development, `dev-1`.** 32 requests to Haiku, 16 cases at two effort levels, at most $0.09 at the very worst and about 3 cents by estimate. One command, `bash scratch/next.sh`, his key and his typed yes. Claude then reads every miss. At most three rounds; then step 4, the lock and the measurement.
-> **The runner refuses the measurement's own sets (A, B and the reserve) until step 4's lock exists.** They are seen once.
-> **The money:** the project is at $22.59 of $30, line 9 at $0 of $2.00. The ledger still computes the Anthropic balance from the reading of 12/28, before his $10 top-up ($0.89, where the truth is about $10.96). That errs on the safe side and is enough for `dev-1`; the first run in January asks for a fresh reading by itself.
+> **The first round of development came back clean and found a real fault** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.3, end). At medium effort 69 of 72 planted facts stood beside their rules. But 171 of the 567 trials number their own rules, and the model took a trial's "4." for our rule 4, so some sentences stood beside the rule next door. The model no longer sees those numbers; the page still does. The prompt is `pair-v2`.
+> **Next, once this commit is pushed ("phase 6.6: first round read, one count of rules, prompt v2"; read its CI first): `bash scratch/next.sh`,** which sends `dev-2`: the same 16 cases at both effort levels, about 3 cents, his key and his typed yes. Then Claude reads every miss again. One more round is allowed after it; then step 4, the lock and the measurement.
+> **Built and pushed before it** (`29f1c89`): the shared code, 40 made-up situations with their keys, and the runner on line 9. A second session marked the same rules without seeing the keys and agreed with all 341 pairs; it is the same model as the keys' writer, so that rules out slips and not a shared blind spot.
+> **The runner refuses the measurement's own sets (A, B and the reserve) until step 4's lock exists.** They are seen once, and nothing may be tuned on them.
+> **The money:** line 9 is at $0.03 of $2.00, the project at $22.62 of $30. The ledger still computes the Anthropic balance from the reading of 12/28, before his $10 top-up ($0.86, where the truth is about $10.93). That errs on the safe side and is enough for a round; the first run in January asks for a fresh reading by itself.
 > **At the close of 6.6:** revoke the bypass secret that `vercel curl` made on the Vercel project (§12.2).
 > **D7 of Phase 6.5** (say whether a trial is for a cancer just found or one that came back) is built right after 6.6 closes, about a day.
 

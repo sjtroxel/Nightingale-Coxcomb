@@ -19,6 +19,13 @@ export interface Setting {
   effort: "low" | "medium" | "high";
 }
 
+/**
+ * How this file writes a trial out. A change to it is a new number, so that a run made in an older form is known for one.
+ * 2: without the trial's own numbers. In `dev-1` a sentence about a catheter stood beside our rule 4, because the trial calls
+ * its rule on catheters "4." and we call it 5 (2026-12-30).
+ */
+export const FORM = 2;
+
 /** Thinking and answer together. The longest list of rules, 140, needs about 2,500 for its answer. */
 export const MAX_TOKENS = 8_000;
 /** The reading stays in the United States, for a tenth more. */
@@ -61,14 +68,19 @@ export interface Body {
 /** On one line, so that a line break in a sentence can't start what looks like another. */
 const evened = (text: string) => text.replace(/\s+/g, " ").trim();
 
+/** "4. " or "(4) " before a line's words, once or more: the trial's own count, which is seldom ours. */
+const OWN_NUMBER = /^(?:\(?\d{1,2}[.)]\s+)+(?=\S)/;
+
+const bare = (text: string) => evened(text).replace(OWN_NUMBER, "");
+
 function outline(lines: readonly PackedLine[], list: PackedLine["list"]): string {
   const rules = new Set(lines.filter(({ rule }) => rule).map(({ position }) => position));
   const rows = lines
     .filter((line) => line.list === list)
     .map(({ position, rule, text, under }) =>
       rule
-        ? `${"  ".repeat(under.filter((above) => rules.has(above)).length)}[${position}] ${evened(text)}`
-        : `# ${evened(text)}`,
+        ? `${"  ".repeat(under.filter((above) => rules.has(above)).length)}[${position}] ${bare(text)}`
+        : `# ${bare(text)}`,
     );
   return rows.length === 0 ? "(nothing)" : rows.join("\n");
 }

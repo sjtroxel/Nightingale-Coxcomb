@@ -24,6 +24,7 @@ import {
   written,
 } from "./bench";
 import type { Asking, Requests } from "./bench";
+import { FORM } from "./request";
 import type { Packed } from "./rules";
 
 const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "../../..");
@@ -47,11 +48,16 @@ describe("the measurement's files", () => {
 
   // What was sent and measured is what this code builds and reads today, or the measurement is of something else.
   it("still builds every request that a run sent, and reads every reply the same way", () => {
-    for (const { run, replied } of runsIn(ROOT)) {
+    const older: string[] = [];
+    for (const { run, form, replied } of runsIn(ROOT)) {
       const saved = readFileSync(requestsFile(ROOT, run), "utf8");
-      expect(written(requestsFor(ROOT, packed, JSON.parse(saved) as Requests)), run).toBe(saved);
+      if (form === FORM)
+        expect(written(requestsFor(ROOT, packed, JSON.parse(saved) as Requests)), run).toBe(saved);
+      else older.push(run);
       if (replied) expect(readFileSync(readFile(ROOT, run), "utf8")).toBe(written(readReplies(ROOT, run)));
     }
+    // Only this run was made in an older form. It was a round of development, and its replies are kept as they came.
+    expect(older).toEqual(["dev-1"]);
   });
 
   it("builds one request for each case at each effort, over the trial's rules and the cut text", () => {
@@ -120,7 +126,7 @@ describe("the replies of a run", () => {
     expect(replies["d02-low"]).toEqual({ beside: null, stop: "refusal" });
     expect(replies["d03-low"]).toBeUndefined();
     expect(replies["d04-low"]).toEqual({ beside: [[2, [1]]], stop: "end_turn" });
-    expect(runsIn(root)).toEqual([{ run: "made-up", replied: false }]);
+    expect(runsIn(root)).toEqual([{ run: "made-up", form: FORM, replied: false }]);
     expect(existsSync(readFile(root, "made-up"))).toBe(false);
   });
 });

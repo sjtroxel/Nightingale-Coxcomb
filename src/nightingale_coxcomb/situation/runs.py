@@ -56,10 +56,14 @@ class Asked:
 
 
 def load_asked(path: Path) -> Asked:
+    raw = batchfiles.load(path)
     raw = batchfiles.exactly(
-        batchfiles.load(path),
+        raw,
         (
             "schema_version",
+            *(
+                ["form"] if isinstance(raw, dict) and "form" in raw else []
+            ),  # the first run has none
             "run",
             "sets",
             "prompt",

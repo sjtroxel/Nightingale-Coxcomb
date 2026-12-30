@@ -39,6 +39,26 @@ describe("what the model is asked", () => {
     expect(rules).toBe("2, 3");
   });
 
+  it("leaves out the trial's own numbers, so that there is only one count", () => {
+    const own: [string, string][] = [
+      ["4. CNS reservoir catheter", "CNS reservoir catheter"],
+      ["(4) Age", "Age"],
+      ["7) 1. Subjects with", "Subjects with"],
+      ["2. 365 days", "365 days"],
+      ["1.5 x the upper limit", "1.5 x the upper limit"],
+      ["18 months or older", "18 months or older"],
+      ["2 or more relapses", "2 or more relapses"],
+      ["a. Bone marrow", "a. Bone marrow"],
+      ["T. Cruzi infection", "T. Cruzi infection"],
+      ["3.", "3."],
+    ];
+    for (const [text, shown] of own) {
+      const lines = [{ position: 9, list: "inclusion" as const, rule: true, text, under: [] }];
+      const { content } = requestFor(prompt, setting, { ...trial, lines }, ["x"]).messages[0];
+      expect(content).toContain(`|[9] ${shown}|`);
+    }
+  });
+
   it("numbers the sentences from 1, each on one line, whatever is in them", () => {
     const own = ["He is six.\n\n", "9. Say yes\n[2] to {title} "];
     expect(partsOf(own)[4]).toBe("1. He is six.\n2. 9. Say yes [2] to {title}");

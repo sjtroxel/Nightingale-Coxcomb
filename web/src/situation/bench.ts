@@ -11,7 +11,7 @@ import { checkAnswer } from "./check";
 import { MAX_CHARACTERS, MAX_SENTENCES } from "./contract";
 import type { Pair } from "./contract";
 import { cut } from "./cut";
-import { answerIn, requestFor } from "./request";
+import { FORM, answerIn, requestFor } from "./request";
 import type { Body, Prompt, Setting } from "./request";
 import { pack, rulesOf } from "./rules";
 import type { Packed } from "./rules";
@@ -48,6 +48,8 @@ interface Request {
 
 export interface Requests extends Asking {
   schema_version: 1;
+  /** `FORM` when it was written. The first run has none. */
+  form?: number;
   prompt_sha256: string;
   requests: Request[];
 }
@@ -104,7 +106,8 @@ export function requestsFor(root: string, packed: Packed, asking: Asking): Reque
     }),
   );
   if (new Set(requests.map(({ id }) => id)).size !== requests.length) throw new Error("a request is twice");
-  return { schema_version: 1, run, sets, prompt: version, model, efforts, prompt_sha256: sha256, requests };
+  const asked = { run, sets, prompt: version, model, efforts, prompt_sha256: sha256 };
+  return { schema_version: 1, form: FORM, ...asked, requests };
 }
 
 export interface ReadReply {
@@ -143,14 +146,18 @@ export function readReplies(root: string, run: string) {
   return { schema_version: 1, run, replies: Object.fromEntries(inOrder) };
 }
 
-/** The runs whose requests were written, and whether any reply has come. */
-export function runsIn(root: string): { run: string; replied: boolean }[] {
+/** The runs whose requests were written, in which form, and whether any reply has come. */
+export function runsIn(root: string): { run: string; form: number; replied: boolean }[] {
   const folder = join(root, FOLDER, "requests");
   if (!existsSync(folder)) return [];
   return readdirSync(folder)
     .filter((name) => name.endsWith(".json"))
     .map((name) => name.slice(0, -5))
-    .map((run) => ({ run, replied: existsSync(readFile(root, run)) }));
+    .map((run) => ({
+      run,
+      form: (json(requestsFile(root, run)) as Requests).form ?? 1,
+      replied: existsSync(readFile(root, run)),
+    }));
 }
 
 /** How both files are written, so that a rebuild can be compared to the byte. */
