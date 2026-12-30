@@ -160,7 +160,7 @@ In order (decision 2).
    - the search-result check: each page type's title and description as a search engine would show them, with the
      notice present;
    - the outside review's findings all resolved;
-   - *added 2026-12-27, for Phases 6.5 and 6.6:* Anthropic's Usage Policy and retention page read again that day; the live workspace's monthly maximum and every limit seen to hold; the off switch tried; the finder
+   - *added 2026-12-27, for Phases 6.5 and 6.6:* Anthropic's Usage Policy and retention page read again that day; the live workspace's monthly maximum and every limit seen to hold; the off switch tried; *2026-12-30:* Vercel's terms read again, and its setting for training AI on this account's data seen to be off; the finder
      tried for every cancer on its list. *Patched 2026-12-28:* that is `make finder-live`, its counts set against the last run. Every finder trial is also re-read that week (*2026-12-29:* the same command does it), the ones whose rules changed are counted and published, and line 8's $0.50 held for it refreshes what it can.
 
    Then one deploy removes `noindex` by his command, and the live response is checked.

@@ -36,6 +36,7 @@
 - **Patched 2026-12-23 (his, Phase 5 Part B step 5):** §4 line 6's cap $8.50 and line 2's $9.50, total unchanged; one
   Sonnet build, not two.
 - **Patched 2026-12-26 (Phase 6 Part A step 0):** §3.4, Vercel's free-plan terms checked.
+- **Patched 2026-12-30 (his, Phase 6.6 IMPLEMENTATION doc D5):** §4, the live workspace's maximum is $3; no cap moves.
 
 ---
 
@@ -252,6 +253,8 @@ reopened by $1.50**. **It cost $1.23** ($0.75 the build, $0.24 each outside read
 
 **What changed on 2026-12-28 (his, ~4:08 PM; Phase 6.5 IMPLEMENTATION doc §13.6):** **$1.15 moved from line 10 to line 8**, which are now $3.85 and $7.15. The first rehearsal of the plain words missed its bar, and the two checks added for what they leave out make a third call for every line. The total is unchanged, $29.65. He also said he would spend $40 on the project if it needed it.
 **The limit stays $30** until something is named that needs more, with its price; line 10 can be looked at again before the launch.
+
+**What changed on 2026-12-30 (his, ~9:12 AM; Phase 6.6 IMPLEMENTATION doc D5):** no cap moves. The live workspace's monthly maximum is **$3**, because line 10 holds $3.85 and the Console takes whole dollars. That is about 1,700 readings on Haiku 5.5 by estimate. The building is estimated at $0.30, and up to $1.20 if Sonnet 5.6 is needed, of line 9's $2.00. No top-up is needed.
 
 **What changed on 2026-12-23 (his choice of Sonnet for the demo's explanations; Phase 5 Part B doc §10.5):** one build
 measures at about $5.20, not the $2.55 this doc guessed, because every explanation call carries the same long

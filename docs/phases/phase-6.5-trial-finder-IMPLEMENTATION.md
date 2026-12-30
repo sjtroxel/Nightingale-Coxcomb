@@ -783,7 +783,7 @@ Firefox found two, both the long title partly out of sight that §13.5 leaves to
   2. **174 pages hid some of the cancers a trial studies** behind "and 1 more", and for this reader the one hidden was the one they had searched for. Eight are shown now, and the count opens to the rest. A test holds that every condition is on the page.
 - **What they asked for that is not in this phase, for him (§16, D7):** whether a trial is for a cancer just found or one that came back, on the list or at the top of a trial's page. Both that count named it as the first thing to change, and one of the other two did. Also: what the trial does to a child, in a line; the distance to a place; a word before the rules on life expectancy.
 - **A trial's page is long:** all four say so (39 to about 60 screens on a phone, 14 to 18 on a laptop), and three that the notice under every rule stops being seen. He settled the length on 12/28 (§13.3).
-- **One wording to look at:** "It stays on this page and prints with the rule" was read as "it is saved" (§16, D8).
+- **One wording to look at:** "It stays on this page and prints with the rule" was read as "it is saved" (§16, D8). *(Changed 2026-12-30.)*
 
 **For the methods page (scope Delivers 9), what Part B is to say:**
 
@@ -843,6 +843,8 @@ trials, not the 55); Phase 7's (launch week: `make finder-live`, the re-read, th
    (b) Leave the trials, and add two plain sentences on the pages and the counts in the methods. (c) Rebuild Phase 5 from the start: it would remake the work of trials that have nothing wrong with them, for about $5 the $30 does not have.
 
 **Two more, from the close (2026-12-29, §13.9). Neither holds the phase open:**
+
+> **DECIDED 2026-12-30, ~8:56 AM (his): (a) in both, as recommended.** D7 is built as a small step of its own after Phase 6.6 closes and before the launch. D8's words are in `copy.json` the same morning; he wants them small and quiet, there for a reader who wonders, never a banner.
 
 7. **D7. Say whether a trial is for a cancer just found or one that came back.** Today only the title and the rules tell, and both readers that count spent most of their time on trials that were not for their child.
    (a) **My recommendation: yes, before the launch, as a small step of its own with a preview, and only in the trial's words:** where a title or a rule says "newly diagnosed", "relapsed" or "refractory", the list quotes it; where none does, it says that the rules must be read. Nothing is hidden or sorted by it. *What it costs:* about a day, no money; and code that looks for words will miss some and quote some out of place, so it has to be read across all 622 first.

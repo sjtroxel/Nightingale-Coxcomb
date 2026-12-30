@@ -18,6 +18,7 @@
   records that still hold NIH's split text word for word, scored once on a held-out half.
 - **Patched 2026-12-26 (Phase 6 Part A step 0):** §4.4, Vercel's free-plan terms checked.
 - **Patched 2026-12-27 (his decision to add Phases 6.5 and 6.6):** new §3.10 to §3.13, a family's own child; §4.3, a second key; new §4.5, a live feature's bill. The full pass is in `docs/phases/phase-6.6-own-situation.md`.
+- **Patched 2026-12-30 (his, Phase 6.6 IMPLEMENTATION doc D1, D2, D4):** §3.11, Vercel's terms and the words kept in the tab; §4.5, the limits as they will be built.
 - **Read after:** `03-COST-MODEL`. **Read before:** `05-EVOLUTION-PLAN`.
 - `03` covered money. This covers everything else that can go wrong, mapped before any code. As with Horizon
   Compact, **the risks that matter most are about whether the measurement means anything.** This project adds a
@@ -377,6 +378,7 @@ only numbers, code shows the parent's own words beside the rule, and the questio
 
 **Mitigation:** consent on the page each time, saying who receives it and for how long; a list of what to leave out; a check on the device for phone numbers, emails, dates and long numbers; nothing stored or logged here; no model that
 requires 30-day retention; a privacy page. Built to the main asks of Washington's health-data law, whether or not it applies (*not established; not legal advice*). **What is left:** up to 30 days at Anthropic, longer if flagged.
+*Patched 2026-12-30:* **the words pass through Vercel too, whose free-plan terms allow it to train AI on what a site transmits unless that is turned off.** His setting is off, and Phase 7 looks again before the launch. The words are also kept in the reader's own tab until it is closed or they clear them (D4), which on a shared computer someone else could see; one quiet line says so.
 **Owner:** Phase 6.6.
 
 ### 3.12 MEDIUM — A list of trials reads as a list of matches (*added 2026-12-27*)
@@ -420,7 +422,7 @@ Read again in Phase 7.
 
 ### 4.5 MEDIUM — Strangers can spend the money (*added 2026-12-27*)
 
-Phase 6.6 is the first thing here that costs money when someone else clicks. **Mitigation, in layers:** a limit by address, a bot check, a daily count, and the workspace's monthly maximum, which holds even if the others fail. The finder's plain words
+Phase 6.6 is the first thing here that costs money when someone else clicks. **Mitigation, in layers:** a limit by address, ~~a bot check,~~ a daily count, and the workspace's monthly maximum, which holds even if the others fail. (*2026-12-30, his: no bot check, because Vercel's puts a script nobody here can vouch for on the page where a parent types. The daily count may run a little low, and the address rule has to be seen to work on the free plan.*) The finder's plain words
 are made in advance, so opening trials costs nothing. **What is left:** the feature can go dark for the rest of a month, and the page says so. **Owner:** Phase 6.6.
 
 ## 5. How it reads (narrative and reputation)

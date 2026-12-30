@@ -5,6 +5,8 @@
 > put in their own child's situation, before the launch. It was "type your own story", fourth on the after-v1.0 list (`planning/05` §6), which said it needed **its own risk pass**
 > first. This doc is that pass. From `planning/00` §4 and §6, `planning/02` §4, `planning/04` §3 and §4, `planning/06` §2 and §4, Phase 5 Part B's doc, Patchwork Assurance's live tool and its spending-safety
 > page, and the live checks at the end.
+> **Patched 2026-12-30 (his, the IMPLEMENTATION doc's D1, D2 and D5):** no bot check; the daily count is kept in Vercel's own cache; the monthly maximum is $3, since line 10 has held $3.85 since 12/28; no top-up is needed. And one thing this doc missed:
+> Vercel's free plan may use what a site transmits to train AI unless that is turned off. His setting is off (he looked that morning).
 > **Its companion is `phase-6.5-trial-finder.md`,** which must be built first: this phase adds one thing to the trial pages that one makes.
 
 ## What this phase is for
@@ -80,7 +82,7 @@ the site never wrote one.
 5. **The result on the page:** in every card, either "You wrote:" with the parent's own sentences, or a line saying they didn't mention it, **which is never shown as good news** (`planning/06` §4.2). In the trial's own order, no label,
    no count, no summary, and a sentence on why there is no verdict. The words stay in the open tab, so a second trial does not mean typing again.
 6. **The printed page:** the trial, the parent's words beside the rules they speak to, the questions, their notes, the date and the notice.
-7. **The limits:** a rate limit by address, a bot check, a daily count, and the workspace's monthly maximum. **When a limit is reached the site says so plainly, and everything else keeps working.** One setting turns the feature off.
+7. **The limits:** a rate limit by address, ~~a bot check,~~ (*2026-12-30, D1*) a daily count, and the workspace's monthly maximum. **When a limit is reached the site says so plainly, and everything else keeps working.** One setting turns the feature off.
 8. **The measurement, with its bar written before the first run** (finding 3's two mistakes):
    - on the four stories and their 32 trials, against the sentences already cited in the records;
    - on new made-up situations written to break it: very short, very long, an adult's cancer, two children, another language, no medical facts, instructions aimed at the model, someone in distress.
@@ -121,14 +123,14 @@ the site never wrote one.
 
 - **Phase 6.5 built.** *Patched 2026-12-28 (its IMPLEMENTATION doc, approved):* the function reads the trials in `demo/finder/trials/`. The box goes on every finder trial whose rules are in two lists, with plain words or without; the few whose rules can't be separated (55 of 618 when measured) show their text whole and have no box.
 - **A protected preview deployment** (free on Vercel's plan), because a function cannot be fully tried on a laptop. *Phase 6 decision 3 said nothing is deployed before the close; patched for previews that only he can open. The public address does not change.*
-- **His:** a second workspace and key with a monthly maximum; about $5 more on the Anthropic balance before going live; the new wording.
+- **His:** a second workspace and key with a monthly maximum; ~~about $5 more on the Anthropic balance before going live;~~ (*not needed since his top-up, 2026-12-30*) the new wording.
 
 ## Cost
 
 | Line | What | At most |
 |---|---|---|
 | **9, new** | Development and the measurement | $2.00 |
-| **10, new** | The first month live | $5.00 |
+| **10, new** | The first month live | ~~$5.00~~ $3.85 (*2026-12-28*); $3 is the maximum set in the Console |
 
 With Phase 6.5's line 8 ($6.00), **the project would end near $23 and could not pass $28.42**, inside the $30. The room comes from finished lines, closed at what they spent (decision 2).
 **After the first month it is his money every month the feature stays on,** never more than the maximum he sets.

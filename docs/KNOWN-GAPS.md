@@ -2,7 +2,15 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-29, ~4:45 PM (PHASE 6.5 CLOSED, FIVE DAYS EARLY; NEXT, PHASE 6.6)
+## START HERE — where things stand, 2026-12-30, morning (PHASE 6.6 APPROVED AND STARTED; NEXT, ITS PREVIEWS)
+
+> **`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` is approved (his, ~9:12 AM), all six decisions as recommended,** and its bar (§10.2) is fixed. Step 0 is done: the older docs carry their dated patches, and Vercel's setting for training AI on his data is off (he looked).
+> **Next, step 1: previews of the box, a result and the printed sheet,** for him to pick from. Then step 2, a function with no model on a protected preview.
+> **What changed from the scope doc:** no bot check (D1), a daily count in Vercel's own cache (D2), and a monthly maximum of $3, not $5 (D5), because line 10 has held $3.85 since 12/28. No top-up is needed: the Anthropic balance is about $10.96.
+> **D7 and D8 of Phase 6.5 are decided (his, ~8:56 AM), both as recommended.** D8 is done: the line over a note now ends "It isn't saved." D7 (say whether a trial is for a cancer just found or one that came back) is built right after 6.6 closes, about a day.
+> **It rides in the commit "phase 6.6: implementation doc approved, note label says it isn't saved":** read its CI first.
+
+### 2026-12-29, ~4:45 PM (PHASE 6.5 CLOSED, FIVE DAYS EARLY)
 
 > **The trial finder is done** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.9). A family can look up the recruiting trials for 34 childhood cancers and read any of 622 rule by rule, 253 of them with plain words. It is not online yet: nothing is deployed before Phase 6 closes (its decision 3).
 > **It rides in the commit "phase 6.5: closed, trial finder checked and read",** with group 3's words, `runs/build-2` and the README: read its CI first.
@@ -10,7 +18,7 @@ Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.m
 > **The readers led to two repairs:** 39 questions that took a grave illness for granted were replaced, and 174 pages no longer hide some of the cancers their trial studies.
 > **The money:** nothing was spent at the close. The project is at $22.59 of $30, line 8 at $6.53 of $7.15 with the launch's $0.50 in it. The Anthropic balance is about $10.96 (the Console read $11.81 just before `build-2`); the ledger still computes from the reading of 12/28, so the next paid run should be given a fresh one.
 >
-> **His, and neither holds anything up** (the 6.5 doc's §16):
+> ~~**His, and neither holds anything up**~~ *(both decided 2026-12-30)* (the 6.5 doc's §16):
 > - **D7:** say on the list whether a trial is for a cancer just found or one that came back, in the trial's own words. Recommended, about a day, $0, before the launch.
 > - **D8:** the words over a note, which one reader took to mean that it is saved.
 >

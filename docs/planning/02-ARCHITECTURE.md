@@ -13,7 +13,7 @@
 - **Patched 2026-12-23 (his, Phase 5 Part B IMPLEMENTATION doc D1-D5):** §2.6 step 5, which lines are judged, silence and
   alternatives; step 6, the evidence rule covers every label; step 7, one call per line; step 8, the reading-level code;
   the call count and cost of a build.
-- **Patched 2026-12-27 (his):** the shape in one line, new §2.8 (the finder) and §2.9 (a family's own situation), and §4's first item: v1.0 has one small function. *2026-12-28:* §2.8's last item, on Phase 6.5's approval.
+- **Patched 2026-12-27 (his):** the shape in one line, new §2.8 (the finder) and §2.9 (a family's own situation), and §4's first item: v1.0 has one small function. *2026-12-28:* §2.8's last item, on Phase 6.5's approval. *2026-12-30:* §2.9, on Phase 6.6's.
 - **Reads with:** `00` §4 (principles), §5 (the measurement), §6 (the demo); `01` (the sources).
 - **Shape in one line:** one Python pipeline with swappable model backends produces two sets of static JSON, the
   benchmark results and the demo, and a static site reads them. ~~**No server and no model call per visitor.**~~ *Patched 2026-12-27:* **no server and no model call, except one function,
@@ -191,6 +191,8 @@ away.
 
 One function on Vercel. In: a trial's number and the parent's numbered sentences, with their consent. Out: **which sentence goes beside which rule, as numbers, and nothing else.** Code checks the numbers; the page shows
 the parent's own words. Nothing is stored and no text is logged. Its key is its own, in a workspace with a monthly maximum.
+*Patched 2026-12-30 (Phase 6.6 IMPLEMENTATION doc §3, §8):* the model answers for every rule, or the whole answer is thrown away, so "nothing found" never means "not looked at". The code that cuts the text, builds the request and checks the answer is written once and is what the measurement runs.
+The function also keeps a daily count, a number and nothing else, in Vercel's own cache.
 
 ## 3. The repo
 
