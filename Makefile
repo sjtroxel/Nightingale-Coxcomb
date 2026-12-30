@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check finder-live story-check known-answer-check web-check pages-check screens-check screens-all deploy-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check finder-live story-check known-answer-check web-check pages-check screens-check screens-all deploy-check preview-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -160,6 +160,10 @@ screens-all: ## The same in Chromium, Firefox and Safari's engine, with sheets o
 # command he types (Phase 1.5 IMPLEMENTATION doc §12.7).
 deploy-check: ## Clean, pushed tree; the Vercel build; noindex, the policy and the commit in its output (never deploys)
 	@$(PY).deploy check
+
+# Phase 6.6: what only he can open, signed in to Vercel. It may show words still marked as drafts.
+preview-check: ## The same for a protected preview: a clean commit, pushed or not (never deploys)
+	@$(PY).deploy check --preview
 
 doctor: ## Check the hooks are installed; report Ollama's version (never a failure)
 	@$(PY).doctor

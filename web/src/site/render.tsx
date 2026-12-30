@@ -32,6 +32,7 @@ import type { Say } from "./words";
 export { BUILD } from "../build";
 export { FACES, previewSvg } from "./preview";
 export { fileOf, loadFinder, previewPath };
+export { pack } from "../situation/rules";
 export type { Assets };
 
 export interface Rendered {

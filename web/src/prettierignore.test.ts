@@ -22,6 +22,7 @@ describe(".prettierignore", () => {
   it("leaves npm's lock file, the build and the installed packages alone", async () => {
     expect(await ignored("package-lock.json")).toBe(true);
     expect(await ignored("dist/index.html")).toBe(true);
+    expect(await ignored("build/rules.json")).toBe(true);
     expect(await ignored("node_modules/react/index.js")).toBe(true);
   });
 

@@ -11,8 +11,18 @@ const WEB = fileURLToPath(new URL("../", import.meta.url));
 const ROOT = join(WEB, "..");
 const DIST = join(WEB, "dist");
 
-const { BUILD, FACES, fileOf, filesNamed, previewPath, previewSvg, renderFinder, renderSite, loadFinder } =
-  await import(pathToFileURL(join(WEB, "node_modules/.site-build/render.js")).href);
+const {
+  BUILD,
+  FACES,
+  fileOf,
+  filesNamed,
+  pack,
+  previewPath,
+  previewSvg,
+  renderFinder,
+  renderSite,
+  loadFinder,
+} = await import(pathToFileURL(join(WEB, "node_modules/.site-build/render.js")).href);
 
 const manifest = JSON.parse(readFileSync(join(DIST, ".vite/manifest.json"), "utf8"));
 rmSync(join(DIST, ".vite"), { recursive: true });
@@ -47,6 +57,12 @@ for (const page of pages) {
   writeFileSync(file, page.html);
 }
 
+// The rules the site's one function carries (api/beside.ts), from the trials the pages above were made from. Not in dist/, which
+// is what readers can fetch: vercel.json packs this file with the function.
+const packed = pack(finder.trials);
+mkdirSync(join(WEB, "build"), { recursive: true });
+writeFileSync(join(WEB, "build/rules.json"), JSON.stringify(packed));
+
 // The picture a shared link to each page shows. The finder's trials share one.
 assertFaces(Object.values(FACES));
 const measure = makeMeasure(FACES);
@@ -60,4 +76,6 @@ for (const file of new Set(texts.flatMap(filesNamed))) {
   if (!existsSync(join(DIST, file))) throw new Error(`prerender: a page names /${file}, which dist/ lacks`);
 }
 
-console.log(`prerender: ${pages.length} pages and ${previews.size} preview images written`);
+console.log(
+  `prerender: ${pages.length} pages and ${previews.size} preview images written; rules of ${Object.keys(packed).length} trials for the function`,
+);

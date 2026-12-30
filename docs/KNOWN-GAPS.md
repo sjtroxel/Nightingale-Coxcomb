@@ -2,13 +2,13 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-30, morning (PHASE 6.6 APPROVED AND STARTED; NEXT, ITS PREVIEWS)
+## START HERE — where things stand, 2026-12-30, morning (PHASE 6.6, STEP 2 BUILT; NEXT, ITS PREVIEW)
 
-> **`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` is approved (his, ~9:12 AM), all six decisions as recommended,** and its bar (§10.2) is fixed. Step 0 is done: the older docs carry their dated patches, and Vercel's setting for training AI on his data is off (he looked).
-> **Next, step 1: previews of the box, a result and the printed sheet,** for him to pick from. Then step 2, a function with no model on a protected preview.
-> **What changed from the scope doc:** no bot check (D1), a daily count in Vercel's own cache (D2), and a monthly maximum of $3, not $5 (D5), because line 10 has held $3.85 since 12/28. No top-up is needed: the Anthropic balance is about $10.96.
-> **D7 and D8 of Phase 6.5 are decided (his, ~8:56 AM), both as recommended.** D8 is done: the line over a note now ends "It isn't saved." D7 (say whether a trial is for a cancer just found or one that came back) is built right after 6.6 closes, about a day.
-> **It rides in the commit "phase 6.6: implementation doc approved, note label says it isn't saved":** read its CI first.
+> **`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` is approved (his, ~9:12 AM), all six decisions as recommended,** and its bar (§10.2) is fixed. Steps 0 and 1 are done (§12.1: he picked the look, a blue panel with the parent's sentences listed first).
+> **Step 2, the function with no AI in it, is built and tested (§12.2),** and not on any page yet. It rides in the commit "phase 6.6: the function, with no model in it": read its CI first.
+> **Next, his: `bash scratch/preview.sh`,** after that commit. It puts the site on a preview only he can open, tries the function there and saves what it finds in `scratch/preview-1.log`. $0. **Then step 3,** best in a fresh chat: the prompt, the made-up situations and their keys, the runner and line 9 (§10).
+> **What changed from the scope doc:** no bot check (D1), a daily count in Vercel's own cache (D2), and a monthly maximum of $3, not $5 (D5), because line 10 has held $3.85 since 12/28. No top-up is needed: the Anthropic balance is about $10.96. Vercel's setting for training AI on his data is off (he looked).
+> **D7 of Phase 6.5** (say whether a trial is for a cancer just found or one that came back) is built right after 6.6 closes, about a day. D8 is done.
 
 ### 2026-12-29, ~4:45 PM (PHASE 6.5 CLOSED, FIVE DAYS EARLY)
 

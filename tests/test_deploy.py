@@ -4,6 +4,7 @@ handed in, so no test needs git state, the Vercel CLI or a network."""
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 from collections.abc import Sequence
 from pathlib import Path
@@ -69,6 +70,24 @@ def write_output(web: Path, *, meta: bool = True, headers: dict[str, str] | None
         ],
     }
     (web / ".vercel" / "output" / "config.json").write_text(json.dumps(config), encoding="utf-8")
+    write_function(web)
+
+
+def write_function(web: Path, **changed: object) -> Path:
+    """The built function as `vercel build` writes it: its code, its settings, and where its rules lie."""
+    (web / "build").mkdir(exist_ok=True)
+    (web / "build" / "rules.json").write_text('{"NCT00000001": {}}', encoding="utf-8")
+    folder = web / ".vercel" / "output" / "functions" / "api" / "beside.func"
+    (folder / "api").mkdir(parents=True, exist_ok=True)
+    (folder / "api" / "beside.js").write_text("export default {};", encoding="utf-8")
+    config = {
+        "runtime": "nodejs22.x",
+        "environment": {},
+        "filePathMap": {"build/rules.json": "build/rules.json"},
+        **changed,
+    }
+    (folder / ".vc-config.json").write_text(json.dumps(config), encoding="utf-8")
+    return folder
 
 
 @pytest.fixture
@@ -286,3 +305,82 @@ def test_the_command_is_a_usage_error_without_check() -> None:
     with pytest.raises(SystemExit) as exit_info:
         deploy.main([])
     assert exit_info.value.code == 2
+
+
+# The function and the keys (Phase 6.6 IMPLEMENTATION doc §13 item 5).
+
+
+def test_the_function_passes_with_its_rules_beside_it(web: Path) -> None:
+    write_output(web)
+    assert deploy.check_function(Paths(web)) == []
+    folder = write_function(web, filePathMap={})
+    assert deploy.check_function(Paths(web)) == ["the function does not carry build/rules.json"]
+    (folder / "build").mkdir()
+    (folder / "build" / "rules.json").write_bytes((web / "build" / "rules.json").read_bytes())
+    assert deploy.check_function(Paths(web)) == []
+    (folder / "build" / "rules.json").write_text("{}", encoding="utf-8")
+    assert "is not the one this build wrote" in deploy.check_function(Paths(web))[0]
+
+
+def test_a_build_with_no_function_or_one_too_many_fails(web: Path) -> None:
+    write_output(web)
+    functions = web / ".vercel" / "output" / "functions"
+    (functions / "api" / "other.func").mkdir()
+    assert "and holds: api/beside.func, api/other.func" in deploy.check_function(Paths(web))[0]
+    shutil.rmtree(functions)
+    assert "and holds: none" in deploy.check_function(Paths(web))[0]
+
+
+def test_a_function_on_another_node_or_with_settings_built_in_fails(web: Path) -> None:
+    write_output(web)
+    write_function(web, runtime="nodejs26.x", environment={"SITUATION": "on"})
+    assert deploy.check_function(Paths(web)) == [
+        "the function runs on nodejs26.x, not nodejs22.x",
+        "the function has settings built into it; they belong in Vercel's own",
+    ]
+
+
+@pytest.mark.parametrize(
+    "where", ["static/assets/mode.js", "functions/api/beside.func/api/beside.js", "config.json"]
+)
+def test_a_key_in_anything_built_stops_the_deploy_and_is_not_printed(
+    web: Path, capsys: pytest.CaptureFixture[str], where: str
+) -> None:
+    key = "sk-ant-" + "api03-" + "a1" * 20
+    git, _ = fake_git()
+
+    def build(folder: Path) -> int:
+        write_output(folder)
+        file = folder / ".vercel" / "output" / where
+        text = file.read_text(encoding="utf-8")
+        added = f'{text[:-1]}, "x": "{key}"}}' if where == "config.json" else f'{text}"{key}"'
+        file.write_text(added, encoding="utf-8")
+        return 0
+
+    assert run_check(Paths(web), git, build) == 1
+    err = capsys.readouterr().err
+    assert f"KEY FOUND [anthropic] {where}:1" in err
+    assert key not in err
+
+
+def test_a_preview_may_have_drafts_and_an_unpushed_commit_and_prints_its_own_command(
+    web: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    write_copy(web, "unfinished")
+    git, calls = fake_git(remote=None)
+
+    def build(folder: Path) -> int:
+        write_output(folder)
+        return 0
+
+    assert run_check(Paths(web), git, build, preview=True) == 0
+    out = capsys.readouterr().out
+    assert "1 entries of copy.json are drafts" in out
+    assert out.rstrip().endswith("npx vercel@68.6.0 deploy --prebuilt")
+    assert ["rev-parse", "origin/main"] not in calls
+
+
+def test_a_preview_is_still_a_clean_commit(web: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    git, _ = fake_git(status=" M web/api/beside.ts\n")
+    assert run_check(Paths(web), git, lambda _f: pytest.fail("built"), preview=True) == 1
+    assert "not clean before the build" in capsys.readouterr().err

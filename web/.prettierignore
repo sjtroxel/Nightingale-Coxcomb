@@ -4,6 +4,8 @@ src/data/
 # npm writes the lock file; Prettier must not reformat it.
 package-lock.json
 dist/
+# The rules the build writes for the function (Phase 6.6); git ignores it too.
+build/
 node_modules/
 # Vercel's link, pull and build write here (Phase 1.5 step 7); git ignores it too.
 .vercel/

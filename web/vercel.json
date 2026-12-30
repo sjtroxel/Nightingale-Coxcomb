@@ -5,6 +5,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "functions": { "api/beside.ts": { "maxDuration": 60, "includeFiles": "build/rules.json" } },
   "headers": [
     {
       "source": "/(.*)",

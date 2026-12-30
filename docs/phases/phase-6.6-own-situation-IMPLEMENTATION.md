@@ -213,8 +213,8 @@ The scope calendar gives this phase 01/04 to 01/08, and Phase 6.5 closed five da
 | Step | What | His part | About |
 |---|---|---|---|
 | **0** `[done 12/30]` | On approval: the dated patches (§16). **Vercel's training setting turned off** (*it already was: he looked, ~9:12 AM*) | the setting, with what to look for | 12/30 |
-| **1** | **The previews:** the box, a result, the printed sheet, in two or three versions, with made-up answers | picks; on his phone too | 12/30-12/31 |
-| **2** | **The skeleton, with no model:** the function on a protected preview answering made-up numbers. It settles what is unknown: the build, the packed rules, the slash, the logs, the cache, the address rule | one preview deploy; **commit** | 12/31 |
+| **1** `[done 12/30]` (§12.1) | **The previews:** the box, a result, the printed sheet, in two or three versions, with made-up answers | picks; on his phone too | 12/30-12/31 |
+| **2** (built 12/30; its preview is next, §12.2) | **The skeleton, with no model:** the function on a protected preview answering made-up numbers. It settles what is unknown: the build, the packed rules, the slash, the logs, the cache, the address rule | one preview deploy; **commit** | 12/31 |
 | **3** | The shared code; the runner and line 9; the made-up situations and their keys; development, at most three rounds | **commit before the first paid call;** typed yes a round | 01/01-01/02 |
 | **4** | The lock; the measurement; the bar | **commit;** typed yes | 01/02-01/03 |
 | **5** | The page for good; the words; the privacy page | approves the words | 01/03-01/04 |
@@ -222,6 +222,31 @@ The scope calendar gives this phase 01/04 to 01/08, and Phase 6.5 closed five da
 | **7** | Fresh readers; every screen in three engines; `docs/own-situation-explained.md`; the close | **commit** | 01/06 |
 
 Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5** (whether a trial is for a cancer just found or one that came back) comes right after this phase, about a day.
+
+### 12.1 Step 1: the previews
+
+**Made 2026-12-30; HE PICKED (~9:33 to 9:42 AM): "i think it looks pretty good".** Four versions in `scratch/previews/situation-2026-12-30/` (not in the repo), on a copy of a real trial's page, with a made-up child and made-up answers. What is built is the fourth, his picks and Claude's recommendation together:
+
+- **The box is a light blue panel (his: "I really really like the blue panel"),** closed behind one button.
+- **After reading, the panel lists what the parent wrote, sentence by sentence,** each with links to its rules. In the example 11 of 35 rules had a sentence, on a page of about 35,000 px on a phone; the list takes a parent straight to them. A sentence that fits no rule stands in the same list with a kind line, so §5's items 5 and 6 are one list and D6 is met there.
+- **In each card "You wrote" stands under the trial's words,** on the side of the quoted words and not the AI's. Nothing found is one soft line in the same place.
+- **"More about privacy" has a small line of its own under the button** (his: at the end of the paragraph it was "an ugly fragment"). He liked the warning about a phone number as it is.
+
+**What making them found:** the first list named each rule by the side it is on, so "Can't include: rule 10" stood beside a parent's sentence and read as a verdict. The links are now the rule's number and its own first words. *He was asked whether a seizure under "can't include children with seizures" still feels like a verdict, and thinks it was done well;* the fresh readers are asked again.
+988 was read on its own site that morning (988lifeline.org: call or text, "24/7/365", "free and confidential").
+
+### 12.2 Step 2: the function, with no model
+
+**As built, 2026-12-30.** $0. `web/api/beside.ts` hands the host's parts to `web/src/situation/serve.ts`; the contract, the check on the answer, the limits, the pack of rules and the settings are beside it, with 105 tests. A made-up reader stands where the model will: it calls nobody, and the settings refuse it at the public address.
+
+- **The build packs the rules.** `prerender.mjs` writes `web/build/rules.json` (3.4 MB, 567 trials, not in git and not in `dist/`) from the very trials the pages are made from. Vercel's build was tried first on a stand-in and then on the site: it packs a file that our own build has just written, and runs the function on Node 22.
+- **Differs from §9: the function counts addresses itself, from the start,** in the host's cache, by a scrambled form that needs the secret and is dropped after 10 minutes. Vercel's own rule is made by hand in its dashboard, can't be tested here, and has the reports of §3 item 4. It can still be added in front.
+- **The day is New York's,** so that "tomorrow" is true for most readers. After the month's maximum is met, the box says so for an hour before it tries again.
+- **Vercel's cache package brings 23 others,** tools for a developer signing in, which nothing here calls. It was kept because it is the documented way to that cache; all are pinned by the lock file.
+- **`make preview-check`** is `make deploy-check` for a protected preview. Both now check that there is one function, with its rules, on Node 22, with no setting built in, and that **no key is in anything built.**
+- **How it was tried:** the function as Vercel built it, run on this laptop, gave every reply it should and printed nothing of what was sent. 23 breaks on purpose were each caught. *The first run of the breaks said 22 caught and was worthless: the test runner had not started, and a crash was taken for a catch. An unbroken copy must now pass first.*
+
+**Left for the preview (`scratch/preview.sh`):** the slash, the cache between calls, whether a visitor can pass for another address, the log, and that nobody else can open it.
 
 ## 13. Checks in code, added to Phase 6.5's
 
