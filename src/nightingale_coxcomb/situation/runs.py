@@ -26,6 +26,10 @@ STAGE = "beside"
 LEDGER_LINE = "9"
 MODELS = ("claude-haiku-5-5", "claude-sonnet-5-6")
 DEVELOPMENT_SETS = ("stories-development", "development")
+_FILE = (
+    "schema_version", "run", "sets", "prompt", "prompt_sha256", "model", "efforts", "requests",
+)  # fmt: skip
+_REQUEST = ("id", "case", "nct", "effort", "rules", "sentences", "body")
 _BODY = ("model", "max_tokens", "inference_geo", "system", "messages", "output_config")
 _ID = re.compile(r"[a-zA-Z0-9_-]{1,64}")
 
@@ -40,49 +44,37 @@ class Asked:
     prompt_sha256: str
     model: str
     efforts: tuple[str, ...]
+    copies: int  # how many times each was asked
     sha256: str
     calls: tuple[Call, ...]
     cases: Mapping[str, str]  # request ID -> the case's
     effort_of: Mapping[str, str]
+    copy_of: Mapping[str, int]
     sentences: Mapping[str, Sequence[str]]  # case ID -> as it was cut
 
-    def of(self, effort: str) -> dict[str, Call]:
-        """Case ID -> its request at this effort."""
+    def of(self, effort: str, copy: int = 1) -> dict[str, Call]:
+        """Case ID -> its request at this effort, the first time it was asked or a later one."""
         return {
             self.cases[call.request_id]: call
             for call in self.calls
-            if self.effort_of[call.request_id] == effort
+            if self.effort_of[call.request_id] == effort and self.copy_of[call.request_id] == copy
         }
 
 
 def load_asked(path: Path) -> Asked:
     raw = batchfiles.load(path)
-    raw = batchfiles.exactly(
-        raw,
-        (
-            "schema_version",
-            *(
-                ["form"] if isinstance(raw, dict) and "form" in raw else []
-            ),  # the first run has none
-            "run",
-            "sets",
-            "prompt",
-            "prompt_sha256",
-            "model",
-            "efforts",
-            "requests",
-        ),
-        str(path),
-    )
+    # The first run has no `form`, and only a run that asks more than once has `copies`.
+    maybe = [k for k in ("form", "copies") if isinstance(raw, dict) and k in raw]
+    batchfiles.exactly(raw, (*_FILE, *maybe), str(path))
+    copies = raw.get("copies", 1)
     if raw["schema_version"] != SCHEMA_VERSION or raw["run"] != path.stem:
         raise RunError(f"{path}: is not the requests of run {path.stem}")
     if raw["model"] not in MODELS:
         raise RunError(f"{path}: no plan names the model {raw['model']!r}")
     calls = []
     for one in raw["requests"]:
-        one = batchfiles.exactly(
-            one, ("id", "case", "nct", "effort", "rules", "sentences", "body"), str(path)
-        )
+        own = ("copy",) if copies > 1 else ()
+        batchfiles.exactly(one, (*_REQUEST, *own), str(path))
         body = one["body"]
         if tuple(body) != _BODY or body["model"] != raw["model"] or not _ID.fullmatch(one["id"]):
             raise RunError(f"{path}: {one['id']} is not a request this runner sends")
@@ -99,10 +91,12 @@ def load_asked(path: Path) -> Asked:
         prompt_sha256=raw["prompt_sha256"],
         model=raw["model"],
         efforts=tuple(raw["efforts"]),
+        copies=copies,
         sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
         calls=tuple(calls),
         cases={row["id"]: row["case"] for row in rows},
         effort_of={row["id"]: row["effort"] for row in rows},
+        copy_of={row["id"]: row.get("copy", 1) for row in rows},
         sentences={row["case"]: row["sentences"] for row in rows},
     )
 

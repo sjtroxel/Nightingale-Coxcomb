@@ -15,15 +15,29 @@ from nightingale_coxcomb.situation import SituationError, cases, report, runs, s
 
 ROOT = Path(__file__).resolve().parents[2]
 RATES = pricing.Rates.model_validate({"input": "0.11", "output": "0.55"})
+PRICES = pricing.PriceFile.model_validate(
+    {
+        "source_url": "https://example.com",
+        "date_read": "2026-12-30",
+        "models": {
+            "claude-haiku-5-5": {
+                "max_prompt_tokens": 100000,
+                "standard": {"input": "0.10", "output": "0.50"},
+                "batch": {"input": "0.05", "output": "0.25"},
+            }
+        },
+    }
+)
 SENTENCES = cases.cut(ROOT)
 CASES = {case.id: case for case in cases.load("development", ROOT)}
 
 
-def an_asking(sets: tuple[str, ...] = ("development",)) -> runs.Asked:
+def an_asking(sets: tuple[str, ...] = ("development",), copies: int = 1) -> runs.Asked:
     calls = []
     for case in CASES.values():
         rules = cases.rules_beside(case.nct_id, ROOT / cases.TRIALS)
-        calls.append(Call(f"{case.id}-low", "beside", case.nct_id, "", tuple(rules), {}))
+        for end in ("", "-2")[:copies]:
+            calls.append(Call(f"{case.id}-low{end}", "beside", case.nct_id, "", tuple(rules), {}))
     return runs.Asked(
         run="made-up",
         sets=sets,
@@ -31,10 +45,12 @@ def an_asking(sets: tuple[str, ...] = ("development",)) -> runs.Asked:
         prompt_sha256="a" * 64,
         model="claude-haiku-5-5",
         efforts=("low",),
+        copies=copies,
         sha256="b" * 64,
         calls=tuple(calls),
         cases={call.request_id: call.request_id[:3] for call in calls},
         effort_of={call.request_id: "low" for call in calls},
+        copy_of={call.request_id: 2 if call.request_id.endswith("-2") else 1 for call in calls},
         sentences=SENTENCES,
     )
 
@@ -81,6 +97,21 @@ def test_a_brothers_illness_and_an_order_beside_a_rule_are_found() -> None:
     assert found.extra == [("d04", 9, sorted(order))]
 
 
+def test_a_second_asking_is_scored_by_itself_and_held_to_the_first(tmp_path: Path) -> None:
+    asked = an_asking(copies=2)
+    again = {f"{name}-2": one for name, one in replies(d04=None).items()}
+    both = {**replies(), **again}
+    assert score.score(asked, both, "low", RATES, ROOT).planted.met == 72
+    assert score.score(asked, both, "low", RATES, ROOT, 2).thrown == ["d04 (end_turn)"]
+    key = {name: the_key(case) for name, case in CASES.items()}
+    pairs = {name: sum(len(own) for own in beside.values()) for name, beside in key.items()}
+    kept = score.changed(asked, both, "low")
+    assert (kept.met, kept.of) == (sum(pairs.values()) - pairs["d04"], sum(pairs.values()))
+    text = report.write(asked, both, PRICES, tmp_path, ROOT).read_text(encoding="utf-8")
+    assert "| 3. Planted | 72 of 72 (100.0 in 100) | 65 of 72 (90.3 in 100) |" in text
+    assert "Asked twice at low effort" in text and "## Effort low, time 2" in text
+
+
 def test_a_missing_reply_is_not_scored_as_a_miss() -> None:
     some = replies()
     del some["d01-low"]
@@ -101,20 +132,7 @@ def test_the_earlier_ais_settled_citations_are_the_ones_the_plan_counted() -> No
 
 
 def test_the_report_says_every_row_and_quotes_what_was_missed(tmp_path: Path) -> None:
-    prices = pricing.PriceFile.model_validate(
-        {
-            "source_url": "https://example.com",
-            "date_read": "2026-12-30",
-            "models": {
-                "claude-haiku-5-5": {
-                    "max_prompt_tokens": 100000,
-                    "standard": {"input": "0.10", "output": "0.50"},
-                    "batch": {"input": "0.05", "output": "0.25"},
-                }
-            },
-        }
-    )
-    path = report.write(an_asking(), replies(d04={}), prices, tmp_path, ROOT)
+    path = report.write(an_asking(), replies(d04={}), PRICES, tmp_path, ROOT)
     text = path.read_text(encoding="utf-8")
     assert "| 3. Planted facts beside their rules | 65 of 72 (90.3 in 100) |" in text
     assert '- d04 "I\'m breastfeeding my daughter" not beside [8]' in text

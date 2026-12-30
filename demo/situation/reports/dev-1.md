@@ -2,6 +2,19 @@
 
 Sets: stories-development, development. Written by `python -m nightingale_coxcomb.situation report`. It counts agreement with keys that AI models wrote, and not accuracy. Prices are what one reading costs when it is asked alone and kept in the United States (1.1 times the price).
 
+## Side by side
+
+|  | low | medium |
+|---|---|---|
+| 2. Thrown away | 0 | 0 |
+| 3. Planted | 65 of 72 (90.3 in 100) | 69 of 72 (95.8 in 100) |
+| 3. ... the very thing | 60 of 63 (95.2 in 100) | 61 of 63 (96.8 in 100) |
+| 4. Settled | 21 of 25 (84.0 in 100) | 21 of 25 (84.0 in 100) |
+| 7. About nothing | 1 | 0 |
+| Somebody else's | 2 | 2 |
+| Pairs outside the keys | 77 | 82 |
+| Tokens out, the most | 3902 | 4198 |
+
 ## Effort low
 
 | Row of the bar | Found |

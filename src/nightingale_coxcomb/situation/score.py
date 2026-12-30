@@ -123,11 +123,12 @@ def score(
     effort: str,
     prices: pricing.Rates,
     root: Path = Path(),
+    copy: int = 1,
 ) -> Scored:
     found = Scored(effort)
     marks = cases.load_marks(root)
     shown: dict[str, Mapping[int, frozenset[int]]] = {}
-    calls = asked.of(effort)
+    calls = asked.of(effort, copy)
     for case_id, call in calls.items():
         reply = replies.get(call.request_id)
         if reply is None:
@@ -158,6 +159,20 @@ def score(
         rest = sorted(set(beside) - known.get(case_id, set()))
         found.extra += [(case_id, rule, sorted(beside[rule])) for rule in rest]
     return found
+
+
+def changed(asked: Asked, replies: Mapping[str, Reply], effort: str) -> Tally:
+    """Of all the pairs shown the first or the second time, how many were shown both times."""
+    both = Tally()
+    first, second = asked.of(effort, 1), asked.of(effort, 2)
+    for case_id, call in first.items():
+        one, two = (
+            {(rule, n) for rule, own in (reply.beside or {}).items() for n in own}
+            for reply in (replies[call.request_id], replies[second[case_id].request_id])
+        )
+        both.met += len(one & two)
+        both.of += len(one | two)
+    return both
 
 
 def _score_case(

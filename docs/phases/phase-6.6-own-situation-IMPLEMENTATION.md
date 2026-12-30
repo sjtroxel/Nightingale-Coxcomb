@@ -290,6 +290,22 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 
 - **The largest fault was a mix-up of numbers, and no row shows it.** 171 of the 567 trials count their own rules ("4. CNS reservoir catheter"), and that count is seldom ours. The model put a sentence about an Ommaya beside our rule 4, on apheresis, when the trial's "4." is our rule 5; and "Sam is nine" beside a rule on a kind of tumor. A parent would have seen their own words beside the rule next door. `request.ts` now leaves the trial's own number out of what the model reads (form 2); the page still shows it.
 - **It was found by reading, not by the score:** all 159 rules outside the keys that had a sentence were read, at both levels. At medium effort nearly all of the rest were fair, if generous.
+**The second round, `dev-2` (~4:05 PM, $0.03).** `pair-v2`, and one count of rules. No answer was thrown away, no sentence about nothing stood beside a rule, and nobody else's illness did.
+
+| | low | medium |
+|---|---|---|
+| Planted facts beside their rules | 70 of 72 | 66 of 72 |
+| ... where the rule names the very thing | 63 of 63 | 61 of 63 |
+| Phase 5's settled citations | 21 of 25 | 23 of 25 |
+| Tokens out, middle and most | 1,585, 2,831 | 2,395, 4,626 |
+
+- **The mix-up of numbers is gone:** the case it had hurt most went from 5 of 8 to 8 of 8.
+- **One round can't tell the two levels apart.** Over both rounds each placed 135 of 144. They changed places between the rounds, mostly because of single cases.
+- **A whole case can fall away at once.** At medium effort, beside a trial for another cancer, the model gave nothing to eleven rules that had a sentence the round before, most of them on relapse, scans and treatment. 60 of set A's 122 citations are of the kind where the child does not fit what the rule asks, so this is what `pair-v3` is mostly about.
+- **So the third round asks everything twice** (64 requests, about 6 cents), which the measurement needs anyway.
+
+**How the effort level will be chosen, written before the third round was sent:** low, if both times it places at least 90 in 100 of the planted facts and of the settled citations, because it is quicker for the parent who waits. If not, medium, if both times it does. If neither does, what was found goes to him before anything is locked.
+
 - `dev-1`'s requests can no longer be rebuilt by today's code, on purpose; the test names it as the only such run, and its replies are still read the same way.
 
 ## 13. Checks in code, added to Phase 6.5's

@@ -12,7 +12,7 @@ from nightingale_coxcomb.run import prices as pricing
 from nightingale_coxcomb.situation import cases
 from nightingale_coxcomb.situation.run import US_ONLY, us_prices
 from nightingale_coxcomb.situation.runs import Asked, Reply
-from nightingale_coxcomb.situation.score import Scored, score
+from nightingale_coxcomb.situation.score import Scored, changed, score
 
 
 def _rule_texts(nct_id: str, root: Path) -> dict[int, str]:
@@ -29,7 +29,31 @@ def _middle(numbers: Sequence[int]) -> int:
     return sorted(numbers)[len(numbers) // 2]
 
 
-def _level(found: Scored, asked: Asked, root: Path) -> list[str]:
+def _summary(levels: Sequence[tuple[str, Scored]]) -> list[str]:
+    """Every level side by side, for a run of more than one."""
+
+    def row(name: str, values: Sequence[object]) -> str:
+        return f"| {name} | {' | '.join(str(value) for value in values)} |"
+
+    scored = [one for _, one in levels]
+    return [
+        "## Side by side",
+        "",
+        row("", [name for name, _ in levels]),
+        f"|{'---|' * (len(levels) + 1)}",
+        row("2. Thrown away", [len(s.thrown) for s in scored]),
+        row("3. Planted", [s.planted for s in scored]),
+        row("3. ... the very thing", [s.named for s in scored]),
+        row("4. Settled", [s.settled for s in scored]),
+        row("7. About nothing", [len(s.beside_nothing) for s in scored]),
+        row("Somebody else's", [len(s.trapped) for s in scored]),
+        row("Pairs outside the keys", [len(s.extra) for s in scored]),
+        row("Tokens out, the most", [max(s.output_tokens) for s in scored]),
+        "",
+    ]
+
+
+def _level(found: Scored, asked: Asked, root: Path, copy: int) -> list[str]:
     ncts = {asked.cases[call.request_id]: call.nct_id for call in asked.calls}
     texts = {case: _rule_texts(nct_id, root) for case, nct_id in ncts.items()}
 
@@ -42,7 +66,7 @@ def _level(found: Scored, asked: Asked, root: Path) -> list[str]:
 
     cents = [price * 100 for price in found.prices]
     rows = [
-        f"## Effort {found.effort}",
+        f"## Effort {found.effort}{'' if copy == 1 else f', time {copy}'}",
         "",
         "| Row of the bar | Found |",
         "|---|---|",
@@ -106,8 +130,21 @@ def write(
         f"it is asked alone and kept in the United States ({US_ONLY} times the price).",
         "",
     ]
-    for effort in asked.efforts:
-        rows += _level(score(asked, replies, effort, rates, root), asked, root)
+    levels = [
+        (effort, copy, score(asked, replies, effort, rates, root, copy))
+        for effort in asked.efforts
+        for copy in range(1, asked.copies + 1)
+    ]
+    if len(levels) > 1:
+        rows += _summary([(e if c == 1 else f"{e}, time {c}", found) for e, c, found in levels])
+    if asked.copies > 1:
+        rows += [
+            f"Asked twice at {effort} effort, {changed(asked, replies, effort)} of the pairs shown either "
+            "time were shown both times.\n"
+            for effort in asked.efforts
+        ]
+    for _, copy, found in levels:
+        rows += _level(found, asked, root, copy)
     path = folder / "reports" / f"{asked.run}.md"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(rows).rstrip() + "\n", encoding="utf-8")

@@ -72,6 +72,16 @@ describe("the measurement's files", () => {
     expect(one.body.messages[0].content).toContain("1. I'm 24 and I've had CML since I was 17.");
     for (const { id } of requests) expect(id).toMatch(/^[a-zA-Z0-9_-]{1,64}$/);
   });
+
+  it("asks the very same thing again when it asks twice", () => {
+    const { copies, requests } = requestsFor(ROOT, packed, { ...asking, copies: 2 });
+    expect(copies).toBe(2);
+    expect(requests).toHaveLength(64);
+    expect(new Set(requests.map(({ id }) => id)).size).toBe(64);
+    const [first, second] = ["d04-low", "d04-low-2"].map((id) => requests.find((one) => one.id === id)!);
+    expect([first!.copy, second!.copy]).toEqual([1, 2]);
+    expect(second!.body).toEqual(first!.body);
+  });
 });
 
 describe("the replies of a run", () => {

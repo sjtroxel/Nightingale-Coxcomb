@@ -33,6 +33,8 @@ export interface Asking {
   prompt: string;
   model: string;
   efforts: Setting["effort"][];
+  /** How many times each is asked, to see how much the answers change. Once when it is not said. */
+  copies?: number;
 }
 
 interface Request {
@@ -40,6 +42,8 @@ interface Request {
   case: string;
   nct: string;
   effort: Setting["effort"];
+  /** Which time it is asked, in a run that asks more than once. */
+  copy?: number;
   /** The rules' numbers, in the trial's order, and what was written, as it was cut. */
   rules: number[];
   sentences: string[];
@@ -85,7 +89,8 @@ export const cutFile = (root: string) => join(root, FOLDER, "cases", "cut.json")
 export const packedFrom = (root: string): Packed => pack(loadFinder(root).trials);
 
 export function requestsFor(root: string, packed: Packed, asking: Asking): Requests {
-  const { run, sets, prompt: version, model, efforts } = asking;
+  const { run, sets, prompt: version, model, efforts, copies = 1 } = asking;
+  const times = Array.from({ length: copies }, (_, index) => index + 1);
   const { sha256, ...prompt } = loadPrompt(root, version);
   const requests = sets.flatMap((set) =>
     casesOf(root, set).flatMap(({ id, nct, text }) => {
@@ -94,19 +99,23 @@ export function requestsFor(root: string, packed: Packed, asking: Asking): Reque
       const sentences = cut(text);
       if (sentences.length < 1 || sentences.length > MAX_SENTENCES || text.length > MAX_CHARACTERS)
         throw new Error(`${id}: the page would not send this text`);
-      return efforts.map((effort) => ({
-        id: `${id}-${effort}`,
-        case: id,
-        nct,
-        effort,
-        rules: rulesOf(trial),
-        sentences,
-        body: requestFor(prompt, { model, effort }, trial, sentences),
-      }));
+      return efforts.flatMap((effort) =>
+        times.map((copy) => ({
+          id: `${id}-${effort}${copy === 1 ? "" : `-${copy}`}`,
+          case: id,
+          nct,
+          effort,
+          ...(copies > 1 && { copy }),
+          rules: rulesOf(trial),
+          sentences,
+          body: requestFor(prompt, { model, effort }, trial, sentences),
+        })),
+      );
     }),
   );
   if (new Set(requests.map(({ id }) => id)).size !== requests.length) throw new Error("a request is twice");
-  const asked = { run, sets, prompt: version, model, efforts, prompt_sha256: sha256 };
+  const often = copies > 1 && { copies };
+  const asked = { run, sets, prompt: version, model, efforts, ...often, prompt_sha256: sha256 };
   return { schema_version: 1, form: FORM, ...asked, requests };
 }
 

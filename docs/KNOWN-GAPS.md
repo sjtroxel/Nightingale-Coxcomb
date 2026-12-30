@@ -2,13 +2,14 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-30, ~3:55 PM (PHASE 6.6 STEP 3: ONE ROUND OF THREE DONE; NEXT, `dev-2`)
+## START HERE — where things stand, 2026-12-30, ~4:25 PM (PHASE 6.6 STEP 3: TWO ROUNDS OF THREE DONE; NEXT, `dev-3`, THE LAST)
 
-> **The first round of development came back clean and found a real fault** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.3, end). At medium effort 69 of 72 planted facts stood beside their rules. But 171 of the 567 trials number their own rules, and the model took a trial's "4." for our rule 4, so some sentences stood beside the rule next door. The model no longer sees those numbers; the page still does. The prompt is `pair-v2`.
-> **Next, once this commit is pushed ("phase 6.6: first round read, one count of rules, prompt v2"; read its CI first): `bash scratch/next.sh`,** which sends `dev-2`: the same 16 cases at both effort levels, about 3 cents, his key and his typed yes. Then Claude reads every miss again. One more round is allowed after it; then step 4, the lock and the measurement.
+> **The second round fixed what it was for** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.3, end): sentences no longer land beside the rule next door, and a brother's illness no longer stands beside a rule on the patient. Low effort placed 70 of 72 planted facts, medium 66 of 72. Over both rounds the two are level, 135 of 144 each.
+> **What is left:** the settled citations are at 21 (low) and 23 (medium) of 25, where the measurement will ask for 90 in 100; and at medium effort one whole case fell away, beside a trial for another cancer. `pair-v3` tells the model to take every rule by itself.
+> **Next, once this commit is pushed ("phase 6.6: second round read, prompt v3, asks twice"; read its CI first): `bash scratch/next.sh`,** which sends `dev-3`: the same 16 cases, each asked twice at both effort levels, 64 requests, about 6 cents, his key and his typed yes. It is the last round. How the effort level is chosen from it was written down first (§12.3). Then step 4: the lock, his commit, and the measurement.
 > **Built and pushed before it** (`29f1c89`): the shared code, 40 made-up situations with their keys, and the runner on line 9. A second session marked the same rules without seeing the keys and agreed with all 341 pairs; it is the same model as the keys' writer, so that rules out slips and not a shared blind spot.
 > **The runner refuses the measurement's own sets (A, B and the reserve) until step 4's lock exists.** They are seen once, and nothing may be tuned on them.
-> **The money:** line 9 is at $0.03 of $2.00, the project at $22.62 of $30. The ledger still computes the Anthropic balance from the reading of 12/28, before his $10 top-up ($0.86, where the truth is about $10.93). That errs on the safe side and is enough for a round; the first run in January asks for a fresh reading by itself.
+> **The money:** line 9 is at $0.06 of $2.00, the project at $22.65 of $30. The ledger still computes the Anthropic balance from the reading of 12/28, before his $10 top-up ($0.83, where the truth is about $10.90). That errs on the safe side and is enough for a round; the first run in January asks for a fresh reading by itself.
 > **At the close of 6.6:** revoke the bypass secret that `vercel curl` made on the Vercel project (§12.2).
 > **D7 of Phase 6.5** (say whether a trial is for a cancer just found or one that came back) is built right after 6.6 closes, about a day.
 

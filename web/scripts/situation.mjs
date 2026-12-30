@@ -1,6 +1,6 @@
 // The measurement's two free steps (Phase 6.6 IMPLEMENTATION doc section 10), run by `npm run situation -- <command>`:
 //   cut                                                                                         writes demo/situation/cases/cut.json
-//   requests <run> --sets a,b --prompt pair-v1 --efforts low,medium [--model claude-haiku-5-5]   writes demo/situation/requests/<run>.json
+//   requests <run> --sets a,b --prompt pair-v1 --efforts low,medium [--copies 2]   writes demo/situation/requests/<run>.json
 //   read <run>                                                                                  writes demo/situation/runs/<run>/read.json
 // What they do is src/situation/bench.ts's. Nothing is sent. A request file is never written over once a run has sent it.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -19,6 +19,7 @@ const { values, positionals } = parseArgs({
     prompt: { type: "string" },
     efforts: { type: "string" },
     model: { type: "string", default: "claude-haiku-5-5" },
+    copies: { type: "string", default: "1" },
   },
 });
 const [command, run] = positionals;
@@ -36,9 +37,11 @@ const write = (file, value) => {
 
 if (command === "requests") {
   const { sets, prompt, efforts, model } = values;
+  const copies = Number(values.copies);
+  if (![1, 2, 3].includes(copies)) stop("--copies is 1, 2 or 3");
   if (!sets || !prompt || !efforts) stop("requests needs --sets, --prompt and --efforts");
   if (existsSync(join(ROOT, "demo/situation/runs", run))) stop(`${run} was sent: a change is a new run`);
-  const asking = { run, sets: sets.split(","), prompt, model, efforts: efforts.split(",") };
+  const asking = { run, sets: sets.split(","), prompt, model, efforts: efforts.split(","), copies };
   const bad = [
     ...asking.sets.filter((set) => !bench.SETS.includes(set)),
     ...asking.efforts.filter((effort) => !["low", "medium", "high"].includes(effort)),
