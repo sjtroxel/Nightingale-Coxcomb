@@ -136,7 +136,7 @@ One address, `/api/beside/`, with its last slash, because the site's rule sends 
 | **Anthropic, the month** | **$3, set in the Console, on a workspace of its own** | **Yes. This is the one that counts** |
 | Anthropic, the minute | 20 requests a minute, set there too | Yes |
 | Our count, the day | 250 readings: about $0.45 by estimate, $1.40 at the very worst (D2). Set again from the measured cost, so that a day can't take more than a quarter of the month | Soft: it may count a little low |
-| Vercel, one address | 10 readings in 10 minutes. A hospital's visitors share one address, so not fewer | To be seen (§3 item 4). If it does not hold, the function counts, by a scrambled form of the address that is forgotten after 10 minutes |
+| Vercel, one address | 10 readings in 10 minutes. A hospital's visitors share one address, so not fewer | Not used: the function counts from the start (§12.2, seen to work on the preview), by a scrambled form of the address that is forgotten after 10 minutes |
 | One reading | 3,000 characters in, 8,000 tokens out, 25 seconds a try | Yes |
 
 **When a limit is reached** the page says so in a sentence, says that the rest of the site works, and keeps what was written. For the day it says to come back tomorrow, for the month, next month. **Two ways to turn it off:** disabling the key in the Console, which works in seconds, and a switch in Vercel's settings, which needs a new deploy. Both are tried before the close.
@@ -214,12 +214,12 @@ The scope calendar gives this phase 01/04 to 01/08, and Phase 6.5 closed five da
 |---|---|---|---|
 | **0** `[done 12/30]` | On approval: the dated patches (§16). **Vercel's training setting turned off** (*it already was: he looked, ~9:12 AM*) | the setting, with what to look for | 12/30 |
 | **1** `[done 12/30]` (§12.1) | **The previews:** the box, a result, the printed sheet, in two or three versions, with made-up answers | picks; on his phone too | 12/30-12/31 |
-| **2** (built 12/30; its preview is next, §12.2) | **The skeleton, with no model:** the function on a protected preview answering made-up numbers. It settles what is unknown: the build, the packed rules, the slash, the logs, the cache, the address rule | one preview deploy; **commit** | 12/31 |
+| **2** `[done 12/30]` (§12.2) | **The skeleton, with no model:** the function on a protected preview answering made-up numbers. It settles what is unknown: the build, the packed rules, the slash, the logs, the cache, the address rule | one preview deploy; **commit** | 12/31 |
 | **3** | The shared code; the runner and line 9; the made-up situations and their keys; development, at most three rounds | **commit before the first paid call;** typed yes a round | 01/01-01/02 |
 | **4** | The lock; the measurement; the bar | **commit;** typed yes | 01/02-01/03 |
 | **5** | The page for good; the words; the privacy page | approves the words | 01/03-01/04 |
 | **6** | **A second workspace: $3 a month, 20 requests a minute, US only, with a key of its own.** Then the real function on a protected preview: the 20 timed calls, each limit reached on purpose, both ways of turning it off | makes the workspace and key, one step at a time; the key goes straight into Vercel as a Secret and never on the laptop; typed yes | 01/05 |
-| **7** | Fresh readers; every screen in three engines; `docs/own-situation-explained.md`; the close | **commit** | 01/06 |
+| **7** | Fresh readers; every screen in three engines; `docs/own-situation-explained.md`; **the bypass secret of §12.2 revoked;** the close | **commit** | 01/06 |
 
 Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5** (whether a trial is for a cancer just found or one that came back) comes right after this phase, about a day.
 
@@ -246,7 +246,21 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 - **`make preview-check`** is `make deploy-check` for a protected preview. Both now check that there is one function, with its rules, on Node 22, with no setting built in, and that **no key is in anything built.**
 - **How it was tried:** the function as Vercel built it, run on this laptop, gave every reply it should and printed nothing of what was sent. 23 breaks on purpose were each caught. *The first run of the breaks said 22 caught and was worthless: the test runner had not started, and a crash was taken for a catch. An unbroken copy must now pass first.*
 
-**Left for the preview (`scratch/preview.sh`):** the slash, the cache between calls, whether a visitor can pass for another address, the log, and that nobody else can open it.
+- **The first preview run stopped itself, and nothing went online** (12:12 PM). Vercel installs packages a second time for a function, by a plain `npm install`, and npm 11 on his laptop rewrote `web/package-lock.json`, dropping the two entries CI's npm 10 needs (Phase 1.5's fault again); the check for a clean tree caught it. `web/vercel.json` now gives the function an empty `installCommand`, Vercel's own way of skipping it, held by a test: `npm ci` has already put everything in place. The same build was run again and the lock file stayed as it was.
+- *Not a fault:* the build prints two TypeScript lines (`TS2688`, types not found). They come from Vercel's own look at the function; ours, in `make check`, covers the same file.
+
+**What the preview settled, 2026-12-30, 12:24 to 12:41 PM** ($0; `scratch/preview-1.log` and `preview-1b.log`):
+
+| Question | Found |
+|---|---|
+| Can anyone else open it? | No. Without his sign-in, the page and the function both send the visitor to Vercel's sign-in (302) |
+| The slash | `/api/beside` is sent on to `/api/beside/` (308). The page should call the second, and save a trip |
+| The cache between calls | **It lasts (D2 holds).** With 4 of the day's 6 used, and 16 minutes later, it gave two more answers and then closed for the day. The first calls were slow again, as from a fresh copy of the function, and the package never printed its warning that it had fallen back to memory |
+| One address | **Our own count works:** the fifth reading in ten minutes was refused (429), and so was one that claimed to come from another address |
+| The log | One line a call, with the outcome, the number of rules and the time. Nothing of what was sent, nor the address, is in it |
+| The rest | No consent and another site's page: refused (400). The day's limit: refused (503), and "is it open?" says so too. A trial's page opens; a wrong address gives 404. Answers with no model took 0.2 to 0.4 seconds |
+
+**One thing it left behind:** to get past the sign-in, `vercel curl` made a bypass secret on the Vercel project, and it stays until it is revoked. Whoever had it could open the private previews; it is not in the logs or in git. Step 6 needs it, so it is revoked at the close (step 7).
 
 ## 13. Checks in code, added to Phase 6.5's
 

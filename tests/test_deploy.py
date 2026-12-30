@@ -301,6 +301,12 @@ def test_the_real_vercel_json_installs_with_npm_ci_and_names_the_four_headers() 
     }
 
 
+def test_no_function_brings_an_install_of_its_own() -> None:
+    """Vercel runs a plain ``npm install`` for a function unless told not to; npm 11 rewrites the lock."""
+    config = json.loads((ROOT / "web" / "vercel.json").read_text(encoding="utf-8"))
+    assert [f["installCommand"] for f in config["functions"].values()] == [""]
+
+
 def test_the_command_is_a_usage_error_without_check() -> None:
     with pytest.raises(SystemExit) as exit_info:
         deploy.main([])
