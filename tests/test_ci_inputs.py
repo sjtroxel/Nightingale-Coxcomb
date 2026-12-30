@@ -54,7 +54,7 @@ def test_the_workflow_caches_exactly_the_files_it_fetches() -> None:
 
 def test_the_workflow_fetches_before_make_check() -> None:
     text = WORKFLOW.read_text(encoding="utf-8")
-    assert text.index("fetch --only") < text.index("run: make check")
+    assert text.index("fetch --only") < text.index("run: make ${{ matrix.target }}")
 
 
 def test_in_ci_a_test_needing_only_fetched_inputs_runs_and_fails_if_one_is_missing(

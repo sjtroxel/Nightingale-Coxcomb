@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check finder-live story-check known-answer-check web-check pages-check screens-check screens-all deploy-check preview-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check finder-live story-check known-answer-check web-check pages-check screens-check screens-all check-tests-1 check-tests-2 check-web check-rest deploy-check preview-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -36,6 +36,16 @@ typecheck: ## Run mypy (strict)
 
 test: ## Run the test suite
 	uv run --no-sync pytest
+
+# CI runs the suite in two jobs at once (see `check` below). The slowest files, about half of the time, are named here;
+# the other job runs every file but these, so a new file is in it without being named anywhere.
+SLOW_TESTS := $(addprefix tests/test_, $(addsuffix .py, assemble_part2 assemble pilot official part2_runs cli_bakeoff results cli))
+
+check-tests-1: ## The slowest test files (one of CI's four jobs)
+	uv run --no-sync pytest $(SLOW_TESTS)
+
+check-tests-2: ## Every other test file (one of CI's four jobs)
+	uv run --no-sync pytest $(addprefix --ignore=, $(SLOW_TESTS))
 
 score: ## Re-score NIH's saved GPT-4 answers and write the two committed result files (after any instrument/ edit)
 	@$(PY).score write
@@ -171,7 +181,19 @@ doctor: ## Check the hooks are installed; report Ollama's version (never a failu
 
 # CI never has the hooks, so `doctor` is skipped there BY NAME, and says so (scope doc, decision 2).
 # Everything else is identical, so a green local `make check` predicts a green check on GitHub.
-check: lint typecheck test score-check results-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check demo-check web-check pages-check screens-check ## Everything CI runs, plus doctor when not in CI
+#
+# Since 2026-12-30 CI runs it as four jobs at once, because one after another took it nine minutes: check-tests-1,
+# check-tests-2, check-web and check-rest. They and `check` are made of the same two lists, and
+# tests/test_ci_jobs.py fails if a check of `check` is in none of the four.
+CHECK_REST := score-check results-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check demo-check
+CHECK_WEB := web-check pages-check screens-check
+
+check-web: $(CHECK_WEB) ## The site's checks (one of CI's four jobs)
+
+check-rest: lint typecheck $(CHECK_REST) ## Everything but the tests and the site (one of CI's four jobs)
+	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
+
+check: lint typecheck test $(CHECK_REST) $(CHECK_WEB) ## Everything CI runs, plus doctor when not in CI
 ifdef CI
 	@echo "SKIPPED in CI: doctor (no hooks are installed on a CI runner, by design)"
 else

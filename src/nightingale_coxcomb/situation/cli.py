@@ -4,6 +4,7 @@
 |---|---|
 | ``check`` | The made-up situations, their keys and every run agree (inside ``make demo-check``) |
 | ``send`` | Send a run's requests to the model. **Paid, after his typed yes** |
+| ``time`` | Ask a run's requests one at a time and time each answer. **Paid, after his typed yes** |
 | ``collect`` | Save an ended Batch's replies and charge them to line 9 |
 | ``report`` | What a run's replies came to: ``demo/situation/reports/<run>.md`` |
 
@@ -21,7 +22,7 @@ from collections.abc import Sequence
 from nightingale_coxcomb import ledger
 from nightingale_coxcomb.demo import DemoError
 from nightingale_coxcomb.run import prices as pricing
-from nightingale_coxcomb.run.backends import CountFailed
+from nightingale_coxcomb.run.backends import CountFailed, RequestRejected
 from nightingale_coxcomb.run.spend import ChargeNotRecorded, SpendRefused, UnreadableUsage
 from nightingale_coxcomb.run.store import AlreadyWritten
 from nightingale_coxcomb.situation import cases, report, runs
@@ -35,6 +36,7 @@ REFUSALS = (
     ledger.LedgerError,
     pricing.PriceError,
     CountFailed,
+    RequestRejected,
     AlreadyWritten,
 )
 
@@ -46,11 +48,12 @@ def _parser() -> argparse.ArgumentParser:
     )
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check")
-    for name in ("send", "collect", "report"):
+    for name in ("send", "time", "collect", "report"):
         one = commands.add_parser(name)
         one.add_argument("--run", required=True, help="the run's name, such as dev-1")
-        if name == "send":
+        if name in ("send", "time"):
             one.add_argument("--dry-run", action="store_true", help="show it; no key, nothing sent")
+        if name == "send":
             one.add_argument(
                 "--wait", action="store_true", help="wait for the Batch, then collect it"
             )
@@ -80,6 +83,8 @@ def main(argv: Sequence[str] | None = None, runner: Runner | None = None) -> int
             _check(runner)
         elif asked.command == "send":
             runner.send(asked.run, dry_run=asked.dry_run, wait=asked.wait)
+        elif asked.command == "time":
+            runner.time(asked.run, dry_run=asked.dry_run)
         elif asked.command == "collect":
             runner.collect(asked.run)
         else:

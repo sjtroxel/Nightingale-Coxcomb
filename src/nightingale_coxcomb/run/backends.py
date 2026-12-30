@@ -400,6 +400,29 @@ def count_input_tokens(client: anthropic.Anthropic, body: Mapping[str, Any]) -> 
     return tokens
 
 
+class NoAnswer(Exception):
+    """One request, asked once, had no answer: too slow, not reached, or the API was busy."""
+
+
+def ask_once(
+    client: anthropic.Anthropic, body: Mapping[str, Any], *, timeout: float
+) -> dict[str, Any]:
+    """The reply to one request, asked once and as the site asks it (**paid**). For timing (Phase 6.6).
+
+    ``NoAnswer`` when the fault was not the request's, and ``RequestRejected`` when it was.
+    """
+    try:
+        raw = client.messages.with_raw_response.create(**body, timeout=timeout)
+        reply: dict[str, Any] = raw.parse().model_dump(mode="json")
+    except (anthropic.APIConnectionError, anthropic.APIStatusError) as error:
+        if is_transport_failure(error):
+            raise NoAnswer(type(error).__name__) from error
+        raise RequestRejected(
+            f"the API refused the request ({type(error).__name__}): {str(error)[:300]}"
+        ) from error
+    return reply
+
+
 def retrieve_models(client: anthropic.Anthropic, model_ids: Sequence[str]) -> list[dict[str, Any]]:
     """``models.retrieve`` for each ID (free; it needs the key): the fields the Models API check records.
 

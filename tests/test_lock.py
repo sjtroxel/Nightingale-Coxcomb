@@ -11,6 +11,7 @@ import pytest
 from nightingale_coxcomb.run import cli, lock, store
 from tests import lock_tree
 from tests.lock_tree import ONE_OF_EACH, PARSER, PROMPT_FILE, put
+from tests.make_targets import commands
 
 
 def runner(root: Path) -> tuple[cli.Runner, list[str]]:
@@ -272,8 +273,7 @@ def test_the_command_line_runs_lock_and_lock_check(tmp_path: Path) -> None:
 
 def test_make_check_runs_lock_check() -> None:
     makefile = (lock_tree.ROOT / "Makefile").read_text(encoding="utf-8")
-    (check,) = [line for line in makefile.splitlines() if line.startswith("check:")]
-    assert " lock-check " in check
+    assert any(line.endswith("nightingale_coxcomb.run lock-check") for line in commands("check"))
     assert "lock-check: ##" in makefile and "$(PY).run lock-check" in makefile
 
 

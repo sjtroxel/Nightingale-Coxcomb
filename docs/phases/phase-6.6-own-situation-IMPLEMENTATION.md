@@ -306,6 +306,24 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 
 **How the effort level will be chosen, written before the third round was sent:** low, if both times it places at least 90 in 100 of the planted facts and of the settled citations, because it is quicker for the parent who waits. If not, medium, if both times it does. If neither does, what was found goes to him before anything is locked.
 
+**The third round, `dev-3` (~4:35 PM, $0.06), the last.** `pair-v3`, everything asked twice. No answer was thrown away; no sentence about nothing and nobody else's illness stood beside a rule.
+
+| | low | low again | medium | medium again |
+|---|---|---|---|---|
+| Planted facts beside their rules | 69 of 72 | 68 of 72 | 69 of 72 | 71 of 72 |
+| ... where the rule names the very thing | 61 of 63 | 62 of 63 | 61 of 63 | 62 of 63 |
+| Phase 5's settled citations | 21 of 25 | 21 of 25 | 23 of 25 | 22 of 25 |
+| Tokens out, middle and most | 1,548, 3,701 | 1,780, 3,294 | 2,684, 4,345 | 2,380, 4,156 |
+
+- **By the rule written before it, neither level passes.** Low misses 90 in 100 on the citations both times; medium has it once (92) and misses it once (88). So it goes to him.
+- **What medium misses is nearly always the same two rules, both in one of Nora's trials:** a group for leukemia with a certain gene, and "isolated extramedullary relapse". The third miss comes and goes. Nobody ever checked these 25 citations; set A's 122 were read by other models.
+- **The prompt no longer moves the citations** (`pair-v2` and `pair-v3` score alike on them), though the case that had fallen away at medium effort is back whole.
+- **Asked the same thing twice, about three pairs in four stay the same** (72 in 100 at low, 76 at medium). The planted facts hardly change; it is the looser pairs that come and go.
+- **Two readings joined together were tried on the saved replies, for $0,** and gain next to nothing: at medium 71 of 72 and still 23 of 25, for twice the price.
+- *Not known yet:* how long a parent waits at medium effort. The longest replies had over 4,300 tokens, and Batch says nothing about speed.
+
+**DECIDED 2026-12-30, ~4:46 PM (his, as recommended):** `pair-v3` at medium effort, timed first, and then the lock and the measurement if it is quick enough. No fourth round. **The rule for the timing, written before it runs:** the 16 development cases are asked once each, one at a time, at the full price (about 3 cents), and row 8's own bar is held to them: 19 in 20 within 20 seconds, which with 16 cases means every one, and none over 40. If it is missed, it comes back to him. Row 8 itself is still measured in step 6, on the real function.
+
 - `dev-1`'s requests can no longer be rebuilt by today's code, on purpose; the test names it as the only such run, and its replies are still read the same way.
 
 ## 13. Checks in code, added to Phase 6.5's

@@ -35,6 +35,7 @@ from nightingale_coxcomb.testset.extract import Extract, write_extract
 from nightingale_coxcomb.testset.trial_info import index, read_trial
 from tests import inputs
 from tests.label_fixtures import parquet_bytes
+from tests.make_targets import commands
 from tests.test_architecture import imports
 from tests.testset_fixtures import (
     fixture_row,
@@ -1020,10 +1021,10 @@ def test_the_four_make_targets_exist_with_help_lines_and_only_align_check_is_in_
         assert target in phony.split()
         assert re.search(rf"^{target}: .*## .+", makefile, re.M)
         assert f"@$(PY).testset {target}" in makefile
-    check = next(line for line in makefile.split("\n") if line.startswith("check:"))
-    dependencies = check.split("##")[0].split()[1:]
-    assert "align-check" in dependencies
-    assert not {"align-sheet", "align-status", "align-map"} & set(dependencies)
+    # *Changed 2026-12-30:* asked of ``make``: ``check`` names its parts in lists that CI's jobs share.
+    run = [line.split()[-1] for line in commands("check") if ".testset " in line]
+    assert "align-check" in run
+    assert not {"align-sheet", "align-status", "align-map"} & set(run)
 
 
 # --- the real files: the counts Opus measured -----------------------------------------------------

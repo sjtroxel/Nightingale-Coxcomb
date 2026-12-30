@@ -2,14 +2,15 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-30, ~4:25 PM (PHASE 6.6 STEP 3: TWO ROUNDS OF THREE DONE; NEXT, `dev-3`, THE LAST)
+## START HERE — where things stand, 2026-12-30, ~5:05 PM (PHASE 6.6 STEP 3: ALL THREE ROUNDS DONE; NEXT, THE TIMING RUN, THEN THE LOCK)
 
-> **The second round fixed what it was for** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.3, end): sentences no longer land beside the rule next door, and a brother's illness no longer stands beside a rule on the patient. Low effort placed 70 of 72 planted facts, medium 66 of 72. Over both rounds the two are level, 135 of 144 each.
-> **What is left:** the settled citations are at 21 (low) and 23 (medium) of 25, where the measurement will ask for 90 in 100; and at medium effort one whole case fell away, beside a trial for another cancer. `pair-v3` tells the model to take every rule by itself.
-> **Next, once this commit is pushed ("phase 6.6: second round read, prompt v3, asks twice"; read its CI first): `bash scratch/next.sh`,** which sends `dev-3`: the same 16 cases, each asked twice at both effort levels, 64 requests, about 6 cents, his key and his typed yes. It is the last round. How the effort level is chosen from it was written down first (§12.3). Then step 4: the lock, his commit, and the measurement.
+> **The third and last round is read** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.3, end). The planted facts are at 94 to 99 in 100 at both effort levels. The settled citations missed the rule written beforehand: low 84 in 100 both times, medium 92 and then 88, where both had to be 90.
+> **So it went to him, and he decided (~4:46 PM):** `pair-v3` at medium effort, timed first; if a parent would not wait too long, step 4's lock and the measurement. No fourth round. The measurement's bar does not move, and its citations row may well be missed: then one more try on Haiku with the reserve, and then Sonnet once.
+> **Next, once this commit is made ("phase 6.6: last round read, timing run, ci in four jobs"): `bash scratch/next.sh`,** which asks the 16 development cases one at a time and times each. About 3 cents, his key and his typed yes. It needs the commit, not CI.
+> **CI runs `make check` as four jobs at once since the same day** (`.github/workflows/ci.yml`): one after another it had come to nine minutes. A test holds the four to the whole.
 > **Built and pushed before it** (`29f1c89`): the shared code, 40 made-up situations with their keys, and the runner on line 9. A second session marked the same rules without seeing the keys and agreed with all 341 pairs; it is the same model as the keys' writer, so that rules out slips and not a shared blind spot.
 > **The runner refuses the measurement's own sets (A, B and the reserve) until step 4's lock exists.** They are seen once, and nothing may be tuned on them.
-> **The money:** line 9 is at $0.06 of $2.00, the project at $22.65 of $30. The ledger still computes the Anthropic balance from the reading of 12/28, before his $10 top-up ($0.83, where the truth is about $10.90). That errs on the safe side and is enough for a round; the first run in January asks for a fresh reading by itself.
+> **The money:** line 9 is at $0.12 of $2.00, the project at $22.71 of $30. The ledger still computes the Anthropic balance from the reading of 12/28, before his $10 top-up ($0.77, where the truth is about $10.84). That errs on the safe side and is enough for a round; the first run in January asks for a fresh reading by itself.
 > **At the close of 6.6:** revoke the bypass secret that `vercel curl` made on the Vercel project (§12.2).
 > **D7 of Phase 6.5** (say whether a trial is for a cancer just found or one that came back) is built right after 6.6 closes, about a day.
 

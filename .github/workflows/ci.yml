@@ -16,9 +16,20 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # `make check` in four jobs at once (2026-12-30): one after another it took nine minutes. What is in each is the
+  # Makefile's, and tests/test_ci_jobs.py fails if a part of `make check` is in none of them.
   check:
-    name: make check
+    name: ${{ matrix.target }}
     runs-on: ubuntu-latest
+    strategy:
+      # Every job says what it finds, though another has failed.
+      fail-fast: false
+      matrix:
+        include:
+          - { target: check-tests-1, inputs: true, site: false }
+          - { target: check-tests-2, inputs: true, site: false }
+          - { target: check-rest, inputs: true, site: false }
+          - { target: check-web, inputs: false, site: true }
     steps:
       # The full history, every branch and tag: `make keys` scans every object in it, and a key committed and
       # then deleted is still there.
@@ -47,6 +58,7 @@ jobs:
       # since `fetch` checks its size and SHA-256 either way. tests/inputs.py's IN_CI lists the same IDs
       # (tests/test_ci_inputs.py keeps the two equal).
       - name: Cache the label file and the SIGIR trials file
+        if: matrix.inputs
         uses: actions/cache@v6
         with:
           path: |
@@ -55,11 +67,13 @@ jobs:
           key: ci-inputs-${{ hashFiles('benchmark/inputs/manifest.toml') }}
 
       - name: Fetch and verify the label file and the SIGIR trials file
+        if: matrix.inputs
         run: uv run --no-sync python -m nightingale_coxcomb.fetch fetch --only hf-criterion-labels --only sigir-retrieved-trials
 
       # Node for web/ (Phase 1.5 IMPLEMENTATION doc §12.6): the exact version his laptop runs, so a green local
       # `make check` predicts a green one here. npm's download cache is keyed on web/'s lock file.
       - name: Set up Node
+        if: matrix.site
         uses: actions/setup-node@v7
         with:
           node-version: "22.20.0"
@@ -69,15 +83,17 @@ jobs:
       # `ci`, never `install`: it installs exactly what the lock file names and fails if the lock and
       # package.json disagree, instead of resolving something different from what runs locally.
       - name: Install the page's dependencies
+        if: matrix.site
         run: npm --prefix web ci
 
       # The browser `make screens-check` opens every page type in (Phase 6 Part A doc section 11), at the version the lock
       # file's Playwright names, with the system libraries it needs.
       - name: Install the browser for the screen check
+        if: matrix.site
         working-directory: web
         run: npx playwright install --with-deps chromium-headless-shell
 
-      # The same target as local. GitHub sets CI=true, so `make check` skips `doctor` by name and says so.
+      # The same checks as a local `make check`, but for `doctor`, which looks at hooks that no runner has.
       # CI fetches the two inputs above and nothing else (the 46 MB TREC file stays local; tests/inputs.py).
-      - name: make check
-        run: make check
+      - name: make ${{ matrix.target }}
+        run: make ${{ matrix.target }}

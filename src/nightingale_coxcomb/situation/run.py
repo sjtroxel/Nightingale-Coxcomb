@@ -15,6 +15,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 from pathlib import Path
+from time import perf_counter
 
 from nightingale_coxcomb import ledger
 from nightingale_coxcomb.demo import batchfiles, to_json_bytes
@@ -28,7 +29,7 @@ from nightingale_coxcomb.demo.batchrun import (
 from nightingale_coxcomb.demo.requests import Call
 from nightingale_coxcomb.run import backends, spend, store
 from nightingale_coxcomb.run import prices as pricing
-from nightingale_coxcomb.situation import SITUATION_DIR, runs
+from nightingale_coxcomb.situation import SITUATION_DIR, runs, timing
 
 COMMAND = "uv run --no-sync python -m nightingale_coxcomb.situation"
 MUST_BE_COMMITTED = (
@@ -67,6 +68,7 @@ def us_prices(prices: pricing.PriceFile, model: str) -> pricing.PriceFile:
 class Runner(BatchRunner):
     situation_dir: Path = SITUATION_DIR
     changed: Callable[[Path, Sequence[str]], list[str]] = changed_among
+    clock: Callable[[], float] = perf_counter
     _typed: backends.Client | None = None  # so that one command asks for the key once
 
     def _client(self) -> backends.Client:
@@ -90,15 +92,20 @@ class Runner(BatchRunner):
                 f"{', '.join(changed[:5])}"
             )
 
-    def send(self, run_id: str, *, dry_run: bool = False, wait: bool = False) -> None:
+    def _asked_to_send(self, run_id: str) -> tuple[runs.Asked, bool]:
+        """The run's requests, and whether it was started. Refused if they may not be sent."""
         spend.refuse_key_in_environment(self.environ)
         asked = self.asked(run_id)
-        folder = self.folder(run_id)
-        started = runs.check_pinned(folder, asked)
+        started = runs.check_pinned(self.folder(run_id), asked)
         if later := sorted(set(asked.sets) - set(runs.DEVELOPMENT_SETS)):
             raise RunError(
                 f"{', '.join(later)}: sent once, after the lock (the plan's step 4), and there is no lock yet"
             )
+        return asked, started
+
+    def send(self, run_id: str, *, dry_run: bool = False, wait: bool = False) -> None:
+        asked, started = self._asked_to_send(run_id)
+        folder = self.folder(run_id)
         state = batchfiles.stage_state(folder, runs.STAGE)
         batchfiles.verify_sent(state, asked.calls)
         if state.open:
@@ -179,6 +186,89 @@ class Runner(BatchRunner):
             f"a token and every reply ran to its limit, ${most:.2f}; line {runs.LEDGER_LINE} has ${room:.2f}. "
             "Nothing was counted, asked or sent"
         )
+
+    def time(self, run_id: str, *, dry_run: bool = False) -> None:
+        """Ask one at a time, as the site will, and write down how long each answer took. Stopped and run
+        again, it asks only what has no answer yet."""
+        asked, started = self._asked_to_send(run_id)
+        folder = self.folder(run_id)
+        done = timing.load(folder, asked)
+        prices = us_prices(pricing.load_prices(self.prices_path, today=self.today()), asked.model)
+        spend.refuse_rows_after_today(ledger.read_rows(self.ledger_path), self.today())
+        calls = [call for call in asked.calls if call.request_id not in done]
+        if calls:
+            self.say(
+                f"situation run {run_id} (line {runs.LEDGER_LINE}): {len(calls)} request(s), one at a time, at "
+                f"the full price, prompt {asked.prompt}, to {asked.model}, effort "
+                f"{' and '.join(asked.efforts)}"
+            )
+            if dry_run:
+                self.say("dry run: nothing was counted, asked or sent")
+                return
+            self._refuse_unless_committed(run_id)
+            git = self.git()
+            client = self._client()
+            spend.authorize(
+                counted=self._count(client, calls),
+                model=asked.model,
+                mode="standard",
+                prices=prices,
+                ledger_path=self.ledger_path,
+                today=self.today(),
+                ask=self.ask,
+                say=self.say,
+                label=f"situation run {run_id}",
+                line=runs.LEDGER_LINE,
+            )
+            folder.mkdir(parents=True, exist_ok=True)
+            if not started:
+                record = runs.run_record(
+                    asked, git_commit=git.commit, date=self.today().isoformat()
+                )
+                store.write_once(folder / "run.json", to_json_bytes(record))
+            self._time_each(client, folder, run_id, calls, prices, asked.model)
+            done = timing.load(folder, asked)
+        for line in timing.summary(done, timing.failures(folder)):
+            self.say(line)
+
+    def _time_each(
+        self,
+        client: backends.Client,
+        folder: Path,
+        run_id: str,
+        calls: Sequence[Call],
+        prices: pricing.PriceFile,
+        model: str,
+    ) -> None:
+        """Each answer is saved as it comes. What came is charged even if something stops the rest."""
+        billed = []
+        try:
+            for call in calls:
+                began = self.clock()
+                try:
+                    message, error = (
+                        backends.ask_once(client, call.body, timeout=timing.TIMEOUT),
+                        None,
+                    )
+                except backends.NoAnswer as failed:
+                    message, error = None, str(failed)
+                seconds = round(self.clock() - began, 2)
+                timing.save(folder, call.request_id, seconds, message, error)
+                if message is not None:
+                    billed.append(
+                        spend.Billed(call.request_id, model, "standard", message.get("usage"))
+                    )
+                self.say(f"  {call.request_id}: {seconds} s{'' if error is None else f', {error}'}")
+        finally:
+            row = spend.record_amount(
+                ledger_path=self.ledger_path,
+                today=self.today(),
+                charge=spend.charge_of(billed, prices),
+                run_id=run_id,
+                line=runs.LEDGER_LINE,
+            )
+            if row is not None:
+                self.say(f"ledger: charged ${row.amount} to line {runs.LEDGER_LINE}")
 
     def wait(self, run_id: str) -> None:
         """Collect the open Batch once it ends. Stopping this loses nothing: ``collect`` does it later."""
