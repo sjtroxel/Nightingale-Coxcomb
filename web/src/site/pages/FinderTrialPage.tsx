@@ -18,6 +18,7 @@ import { Places } from "../parts/Places";
 import { RulesToAsk } from "../parts/RulesToAsk";
 import { Situation } from "../parts/Situation";
 import { Source } from "../parts/Source";
+import { Stage } from "../parts/Stage";
 import { Talk } from "../parts/Talk";
 import { WordHelp } from "../parts/WordHelp";
 import type { Finder, FinderTrial } from "../read/finder";
@@ -29,7 +30,13 @@ import type { Say } from "../words";
 /** More of the trial's conditions than this wait behind a count that opens: some records list thirty. */
 const CONDITIONS_SHOWN = 8;
 
-function Facts({ say, trial }: { say: Say; trial: FinderTrial }) {
+interface FactsProps {
+  say: Say;
+  trial: FinderTrial;
+  lists: readonly TrialList[] | null;
+}
+
+function Facts({ say, trial, lists }: FactsProps) {
   const { study, conditions } = trial;
   const more = conditions.length - CONDITIONS_SHOWN;
   return (
@@ -56,6 +63,7 @@ function Facts({ say, trial }: { say: Say; trial: FinderTrial }) {
         <dt>{say("fact-ages")}</dt>
         <dd>{say(...agesOf(study))}</dd>
       </div>
+      <Stage say={say} study={study} lists={lists} positions={trial.stage} />
     </dl>
   );
 }
@@ -166,7 +174,7 @@ export function FinderTrialPage({ say, trial, snapshot }: FinderTrialPageProps) 
             {say("trial-record", { nct })}
           </a>
         </p>
-        <Facts say={say} trial={trial} />
+        <Facts say={say} trial={trial} lists={lists} />
         <p className="soft">{say("trial-dates", { copied, processed: longDate(snapshot.dataTimestamp) })}</p>
         <WordHelp say={say} words={[CLINICAL_TRIAL]} />
       </header>

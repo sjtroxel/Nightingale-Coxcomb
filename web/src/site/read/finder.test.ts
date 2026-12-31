@@ -33,7 +33,7 @@ function load(change: (file: File) => void, name = NCT) {
   const root = mkdtempSync(join(tmpdir(), "finder-"));
   made.push(root);
   mkdirSync(join(root, "demo/finder/words"), { recursive: true });
-  for (const kept of ["trials", "snapshot", "cancers.json"])
+  for (const kept of ["trials", "snapshot", "cancers.json", "stage.json"])
     symlinkSync(join(ROOT, "demo/finder", kept), join(root, "demo/finder", kept));
   const file = JSON.parse(readFileSync(join(ROOT, `demo/finder/words/${NCT}.json`), "utf8")) as File;
   change(file);

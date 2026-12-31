@@ -2,7 +2,18 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-31, ~2:15 PM (PHASE 6.6 CLOSED, EIGHT DAYS EARLY; NEXT, D7 OF PHASE 6.5)
+## START HERE — where things stand, 2026-12-31, ~3:15 PM (D7 OF PHASE 6.5 DONE; NEXT, PHASE 6 PART B'S IMPLEMENTATION DOC)
+
+> **The finder now says what each trial says about new or returned cancer** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.10). The list quotes the title, or links to the rules that speak of it; a trial's page has the same in its facts. Nothing is sorted, hidden or named a kind by it. He saw the preview and approved all 17 wordings.
+> **An AI model read the 1,175 lines behind it, 858 kept and 317 dropped, and no person has.** The page says so. A new snapshot fails `make demo-check` until its new lines are read (`demo/finder/stage.json`).
+> **Checked:** every screen in three engines, 895 looks, nothing found; 1,256 site tests; the full Python suite.
+> **Next: Phase 6 Part B's IMPLEMENTATION doc, for his approval before any code:** the results page, the methods page, and a fresh session that rebuilds a sample of the requests. The results are computed already, and `make results-check` rebuilds them in CI. What the methods page must say is listed in Phase 6.5's doc (§13.9 and §13.10) and Phase 6.6's (§12.7). The calendar has Part B on 1/09-1/11.
+> **After it:** Part C, the showcase, of which only step 1 is done; then the close.
+> **Nothing that `demo/situation/lock.toml` names may change.** The preview's key ends by itself about 1/30.
+> **The money:** unchanged, $23.05 of $30, line 9 at $0.46 of $2.00.
+> It rides in the commit "phase 6.5: each trial's words on new or returned cancer": read its CI first.
+
+### The same day, ~2:15 PM (PHASE 6.6 CLOSED, EIGHT DAYS EARLY)
 
 > **A parent can write about their own child on 567 trial pages, and every step of Phase 6.6 is done** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.7). Nothing is at the public address: the box goes live with the launch, on a key of its own (Phase 7's launch checks).
 > **Five fresh readers used it, and none could quote a sentence that judges the child.** They are AI models; no parent, nurse or doctor has read it. What they found led to twelve changes, all approved: 911 and 988 at the top of every result, one count of rules on a trial's page, 22 more questions replaced, two lines held back that read as an order to stop a medicine, and a line on every trial's page that asks not to.

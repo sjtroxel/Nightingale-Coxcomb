@@ -857,6 +857,58 @@
           "text": "Ages"
         },
         {
+          "key": "stage-heading",
+          "voice": "own",
+          "text": "New or returned cancer"
+        },
+        {
+          "key": "stage-title",
+          "voice": "own",
+          "text": "Its title says {words}.",
+          "slots": ["words"]
+        },
+        {
+          "key": "stage-full",
+          "voice": "own",
+          "text": "Its full title says {words}.",
+          "slots": ["words"]
+        },
+        {
+          "key": "stage-both",
+          "voice": "own",
+          "text": "They may be about different cancers."
+        },
+        {
+          "key": "stage-silent",
+          "voice": "own",
+          "text": "Its title doesn't say, but some of its rules do."
+        },
+        {
+          "key": "stage-whole",
+          "voice": "own",
+          "text": "Its title doesn't say. Read its rules, or ask its team."
+        },
+        {
+          "key": "stage-none",
+          "voice": "own",
+          "text": "Its title doesn't say, and we didn't find it in its rules. Read them, or ask its team."
+        },
+        {
+          "key": "stage-rules-inclusion",
+          "voice": "own",
+          "text": "Rules on who it is looking for:"
+        },
+        {
+          "key": "stage-rules-exclusion",
+          "voice": "own",
+          "text": "Rules on who it can't include:"
+        },
+        {
+          "key": "stage-picked",
+          "voice": "own",
+          "text": "An AI model picked these rules. It may have missed some."
+        },
+        {
           "key": "kind-treats",
           "voice": "own",
           "text": "Tests a treatment"
@@ -1324,6 +1376,43 @@
           "voice": "own",
           "text": "Ages: {ages}. {kind}.",
           "slots": ["ages", "kind"]
+        },
+        {
+          "key": "stage-lead",
+          "voice": "own",
+          "text": "Under each trial is what it says about new or returned cancer. \"Relapsed\" and \"recurrent\" mean the cancer came back. \"Refractory\" means it didn't respond to treatment. \"Progressive\" means it is growing or getting worse. No trial is left out or moved because of these words."
+        },
+        {
+          "key": "row-stage-title",
+          "voice": "own",
+          "text": "New or returned cancer: its title says {words}.",
+          "slots": ["words"]
+        },
+        {
+          "key": "row-stage-full",
+          "voice": "own",
+          "text": "New or returned cancer: its full title says {words}.",
+          "slots": ["words"]
+        },
+        {
+          "key": "row-stage-silent",
+          "voice": "own",
+          "text": "New or returned cancer: its title doesn't say."
+        },
+        {
+          "key": "row-stage-rules",
+          "voice": "own",
+          "text": "See the rules that do"
+        },
+        {
+          "key": "row-stage-whole",
+          "voice": "own",
+          "text": "New or returned cancer: its title doesn't say. Read its rules, or ask its team."
+        },
+        {
+          "key": "row-stage-none",
+          "voice": "own",
+          "text": "New or returned cancer: its title doesn't say, and we didn't find it in its rules. Read them, or ask its team."
         },
         {
           "key": "have-words",

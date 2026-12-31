@@ -79,6 +79,20 @@ shown as if they were current would be worse than no explanation at all.
 At the close of the phase all 715 saved trials were read again, one day after the copy. No rule had changed. One day is
 not enough to say how fast they do, so they are counted again in the week of the launch.
 
+## New, or came back?
+
+*Added 2026-12-31.* Two of the first readers spent most of their time on trials that were not for their child: one child had
+just been diagnosed, the other's cancer had come back. The registry has no field for this. A trial says it in its title,
+or in its rules, or in no plain word at all.
+
+So the list quotes the title: *its title says "relapsed" and "refractory"*. That is done in the browser, from the record as it is
+that day. Where the title is silent, the list links to the rules that speak of it. Those were picked ahead of time: code found
+the 1,175 lines with one of 19 words, and an AI model read them and kept 858. The rest used the word for something else,
+such as an infection that is "progressing" or a child "at high risk for relapse".
+
+It does not sort or hide trials by this, and it does not name a kind. "Refractory" is neither new nor returned: treatment
+did not stop that cancer. And a rule like "no prior chemotherapy" says a trial is for a new cancer without any of the words.
+
 ## The plain words
 
 253 of the 622 trials with a page have plain words beside their rules: first the treatment trials that take nobody over 30,

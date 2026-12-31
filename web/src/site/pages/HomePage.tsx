@@ -63,7 +63,7 @@ interface HomePageProps extends ResultsProps {
   stories: ReadonlyMap<string, Story>;
 }
 
-export function HomePage({ say, stories, cancers, forms, unfilled }: HomePageProps) {
+export function HomePage({ say, stories, cancers, forms, speak, unfilled }: HomePageProps) {
   return (
     <>
       <p className="opening">{say("lead")}</p>
@@ -78,7 +78,7 @@ export function HomePage({ say, stories, cancers, forms, unfilled }: HomePagePro
         <Example say={say} />
       </div>
       <Notice say={say} />
-      <Results cancers={cancers} forms={forms} unfilled={unfilled} />
+      <Results cancers={cancers} forms={forms} speak={speak} unfilled={unfilled} />
       <section id={STORIES_ID} aria-labelledby="four">
         <h2 id="four">{say("stories-heading")}</h2>
         <p>{say("stories-line")}</p>

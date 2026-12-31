@@ -8,9 +8,11 @@ import { axeFaults } from "../axeFaults";
 import { NCI } from "../contacts";
 import { loadFinder } from "../read/finder";
 import { renderSite } from "../render";
+import { STAGE_ID, finderPath } from "../routes";
 import { sayFrom } from "../words";
 import { FOUND_WORDS } from "./handover";
 import { adultsOnly, names, namesGroup, readStudy, takesAge } from "./rules";
+import { titleSays } from "./stage";
 import { STATES } from "./states";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
@@ -97,7 +99,9 @@ async function search(cancer: string, age: string, state = ""): Promise<void> {
   await settled();
 }
 const linked = (within: string) =>
-  [...document.querySelectorAll(`${within} li a`)].map((a) => /NCT\d{8}/.exec(a.getAttribute("href")!)![0]);
+  [...document.querySelectorAll(`${within} li a`)]
+    .filter((a) => a.closest(".stage") === null)
+    .map((a) => /NCT\d{8}/.exec(a.getAttribute("href")!)![0]);
 async function unfold(id: string): Promise<void> {
   const box = $<HTMLDetailsElement>(`[data-fold="${id}"]`);
   box.open = true;
@@ -323,6 +327,51 @@ describe("a search", () => {
     expect(linked("[data-fold=wide]").sort()).toEqual(right.map((s) => s.nct).sort());
     await unfold("wide");
     expect(asked).toHaveBeenCalledTimes(3);
+  });
+
+  it("says of each trial what its title, or its rules, say of new or returned cancer, and moves none of them", async () => {
+    await open(usual("nb"));
+    await search("nb", "6", "Kansas");
+    expect($("#results").textContent).toContain(say("stage-lead"));
+    const rowOf = (nct: string) =>
+      [...document.querySelectorAll<HTMLElement>("#results .found > li")].find(
+        (row) => row.querySelector(".title a")!.getAttribute("href") === finderPath(nct),
+      )!;
+    const lineOf = (nct: string) => rowOf(nct).querySelector(".stage")?.textContent;
+    expect(lineOf("NCT06465199")).toBe(
+      say("row-stage-full", { words: "\u201crelapsed\u201d and \u201crefractory\u201d" }),
+    );
+    const byRules = finder.trials.filter(
+      ({ study, stage }) => stage.length > 0 && titleSays(study).words.length === 0 && rowOf(study.nct),
+    );
+    expect(byRules.length).toBeGreaterThan(3);
+    for (const { study } of byRules) {
+      const link = rowOf(study.nct).querySelector(".stage a")!;
+      expect(link.getAttribute("href")).toBe(`${finderPath(study.nct)}#${STAGE_ID}`);
+      expect(link.getAttribute("aria-label")).toBe(`${link.textContent}: ${study.title}`);
+    }
+    const [here] = [...document.querySelectorAll("#results .found")];
+    const order = [...here!.querySelectorAll(".title a")].map((a) => a.getAttribute("href")!);
+    expect(order).toEqual([...order].sort());
+  });
+
+  it("reads the titles of a trial it has no page for, and says nothing of its rules", async () => {
+    const made = (nct: string, briefTitle: string) => {
+      const record = structuredClone(returned("cancer-nb")[0]!);
+      record.protocolSection.identificationModule = { nctId: nct, briefTitle };
+      return record;
+    };
+    const studies = [
+      made("NCT99999991", "Drug A for Recurrent Neuroblastoma"),
+      made("NCT99999992", "Drug B for Neuroblastoma"),
+    ];
+    await open(({ pathname }) => reply(pathname.endsWith("/version") ? VERSION : list(studies)));
+    await search("nb", "6");
+    const rows = [...document.querySelectorAll("#results .found > li")];
+    expect(rows.map((row) => row.querySelector(".stage")?.textContent)).toEqual([
+      say("row-stage-title", { words: "\u201crecurrent\u201d" }),
+      undefined,
+    ]);
   });
 
   it("says when no trial has a place in the state, and when none passes at all", async () => {

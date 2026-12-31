@@ -46,6 +46,9 @@ export function trialPath(slug: string, nct: string): string {
   return `${storyPath(slug)}${nct}/`;
 }
 
+/** On that page, what the trial says of a cancer just found or one that came back. */
+export const STAGE_ID = "new-or-returned";
+
 /** The page of a trial the finder lists, read beside no story. The 32 of the stories have one of these too. */
 export function finderPath(nct: string): string {
   return `/trials/${nct}/`;

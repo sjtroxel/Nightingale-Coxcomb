@@ -81,6 +81,7 @@ function parts(route: Route, say: Say, unfilled: Say, demo: Demo, finder: Finder
             unfilled={unfilled}
             cancers={finder.cancers}
             forms={new Map(finder.trials.map((trial) => [trial.study.nct, formOf(trial)]))}
+            speak={finder.trials.flatMap(({ study, stage }) => (stage.length > 0 ? [study.nct] : []))}
           />
         ),
         preview: { name: "home", kicker: null, title: site, line: say("lead"), drawings: ALL_FOUR },

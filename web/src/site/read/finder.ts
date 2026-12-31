@@ -20,6 +20,7 @@ import type { Site } from "./selection";
 import { DataError, bool, field, int, isRecord, list, nullable, object, oneOf, readJson } from "./shape";
 import { schema, sha256, str } from "./shape";
 import type { At } from "./shape";
+import { STAGE, readStage } from "./stage";
 
 export interface FinderTrial {
   study: Study;
@@ -33,6 +34,8 @@ export interface FinderTrial {
   rules: { lines: Line[]; loose: Loose[] } | null;
   /** Whether an AI model put its rules in plain words. Even then, a line whose words were held back has none. */
   explained: boolean;
+  /** The positions of its rules that speak of a cancer just found or one that came back. */
+  stage: readonly number[];
 }
 
 /** How the trial's own page shows its rules. */
@@ -229,6 +232,7 @@ function readTrial(root: string, file: string, allWords: ReadonlyMap<string, Tri
     criteriaSha256: str(o.criteria_sha256, field({ file }, "criteria_sha256")),
     rules: units === null ? null : rulesOf(units, words, { file, trial: nct }),
     explained: words !== undefined,
+    known: new Set(units?.map(({ position }) => position)),
   };
 }
 
@@ -261,6 +265,12 @@ export function loadFinder(root: string): Finder {
   );
   for (const nct of words.keys())
     if (!cut.get(nct)?.rules) throw new DataError({ file: WORDS, trial: nct }, "has no rules in two lists");
+  const stage = readStage(root);
+  for (const [nct, positions] of stage) {
+    const known = cut.get(nct)?.known;
+    if (!positions.every((position) => known?.has(position)))
+      throw new DataError({ file: STAGE, trial: nct }, "names a line this trial does not have");
+  }
   const dates = new Set([...cut.values()].map(({ date }) => date));
   const [date] = dates;
   if (date === undefined || dates.size !== 1)
@@ -299,6 +309,7 @@ export function loadFinder(root: string): Finder {
         criteria,
         rules: mine.rules,
         explained: mine.explained,
+        stage: stage.get(study.nct) ?? [],
       });
     }
   }

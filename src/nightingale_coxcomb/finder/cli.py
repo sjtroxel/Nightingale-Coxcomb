@@ -46,6 +46,7 @@ from nightingale_coxcomb.finder import (
     trials,
     words,
 )
+from nightingale_coxcomb.finder import stage as new_or_returned
 from nightingale_coxcomb.finder.cancers import load_cancers
 from nightingale_coxcomb.finder.run import Runner
 from nightingale_coxcomb.run.backends import CountFailed
@@ -110,6 +111,12 @@ def _check() -> int:
     print(
         f"finder-check: ok: trials/: {len(built)} trials with a page, {whole} of them shown whole; "
         "equal the rebuild"
+    )
+    reading = new_or_returned.check(FINDER_DIR / new_or_returned.NAME, built)
+    print(
+        f"finder-check: ok: {new_or_returned.NAME}: "
+        f"{sum(map(len, reading.kept.values()))} lines kept and "
+        f"{sum(map(len, reading.dropped.values()))} dropped, every one that has a word"
     )
     if (FINDER_DIR / lock.NAME).exists():
         lock.load(FINDER_DIR)

@@ -33,6 +33,8 @@ export interface Place {
 export interface Study {
   nct: string;
   title: string;
+  /** Its longer, official title, if it has one. */
+  official: string | null;
   /** Its titles, conditions and keywords, as `plain` writes a text. */
   texts: readonly string[];
   /** Its conditions and keywords, as written. */
@@ -137,6 +139,7 @@ export function readStudy(record: unknown): Study {
   return {
     nct,
     title,
+    official,
     texts: [title, ...(official === null ? [] : [official]), ...conditions].map(plain),
     conditions,
     minimumAge,

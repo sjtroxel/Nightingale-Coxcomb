@@ -1,6 +1,6 @@
 # Phase 6.5 — The Trial Finder: IMPLEMENTATION
 
-> **APPROVED 2026-12-28 ~7:37 AM (his): D1 to D5, all as recommended.** Drafted 2026-12-27, evening (Opus); D6 was approved that afternoon (~4:15 PM, "asap") and done the same evening (§13.1). **Steps 0 to 4 are done (§13.2 to §13.6); he read the list of cancers on 2026-12-28.** Step 5 was done 2026-12-29 (§13.7), and step 6 the same day (§13.8), its words approved. **Step 7, the close, was done that afternoon (§13.9).**
+> **APPROVED 2026-12-28 ~7:37 AM (his): D1 to D5, all as recommended.** Drafted 2026-12-27, evening (Opus); D6 was approved that afternoon (~4:15 PM, "asap") and done the same evening (§13.1). **Steps 0 to 4 are done (§13.2 to §13.6); he read the list of cancers on 2026-12-28.** Step 5 was done 2026-12-29 (§13.7), and step 6 the same day (§13.8), its words approved. **Step 7, the close, was done that afternoon (§13.9).** D7 was added 2026-12-31 (§13.10).
 > Written from the approved scope doc `phase-6.5-trial-finder.md`; its companion `phase-6.6-own-situation.md`; Phase 6 Part A's IMPLEMENTATION doc (§7, §8, §10, §14); Phase 5 Part B's (§8, §10, §11, §18);
 > `planning/03` §4, `planning/06`, `docs/DATA-LICENSES.md`; the code this builds on; and measurements made against ClinicalTrials.gov the same evening (§2).
 > Each step is marked `[done]` with its date when it lands. This doc may turn out wrong; it may not be silently wrong.
@@ -797,6 +797,64 @@ Firefox found two, both the long title partly out of sight that §13.5 leaves to
 8. *55 trials are shown whole,* because their rules could not be put on two lists.
 
 **The explanation** is `docs/finder-explained.md`.
+
+### 13.10 D7: newly found, or came back `[done]`
+
+> **APPROVED 2026-12-31, ~2:42 PM (his): the plan, with D7a (a) and D7b (a), as recommended.** Drafted minutes before. D7 itself was decided 2026-12-30 (§16). $0, no model call through the project's key.
+
+**What the count found,** over the 622 trials with a page. The words looked for: newly diagnosed, previously untreated; relapsed, refractory, recurrent, progressive, and their other forms.
+
+| Where a trial says it | All 622 | Of the 395 that test a treatment |
+|---|---|---|
+| In the title the list already shows | 146 | 134 |
+| Only in its longer, official title, which the list doesn't show | 67 | 63 |
+| Not in a title, but in a "can join" rule | 159 | 120 |
+| Not in a title, and only in a "can't include" rule | 16 | 12 |
+| Shown whole, no word in a title: the word is in its text / is not | 18 / 20 | 15 / 6 |
+| Nowhere | 196 | 45 |
+
+For the search reader 3 made (neuroblastoma, 6), of 52 trials: 19 say it in the title shown, 11 more in the longer one, 6 only in a rule, 1 only in its whole text, 15 nowhere.
+
+**What reading them found:**
+
+1. **Titles can be quoted, with a few exceptions.** Ten say both, some for two different cancers ("Recurrent Neuroblastoma and Newly Diagnosed DIPG"). A few use a word for something else ("Steroid-Refractory Acute Graft Versus Host Disease", "at High Risk of Recurrence").
+2. **A rule can't be quoted out of its place.** In a sample of 40 "can join" lines, about 6 would mislead alone: "at high risk for relapse", or lymphoma that is refractory "will not be eligible". Of 22 "can't include" lines, most were about something else: a fever, another cancer, a transplant's side effect. Many trials have one group for each kind of child.
+3. **"Refractory" is neither new nor returned.** It is a cancer that treatment did not stop. So the site can't sort trials into two kinds, and shouldn't try.
+
+**What is built:**
+
+1. **On the list, one small line under a trial:**
+   - a title says it: `Its title says "relapsed" and "refractory".` (or "Its full title"). The words come from the title as ClinicalTrials.gov sends it that day, so it works for a trial with no page here too;
+   - a title says both kinds: the same, and that they may be for different cancers;
+   - only rules say it: `Its title doesn't say. Some of its rules do.`, with a link to them;
+   - nothing says it, and the trial tests a treatment: `Neither its title nor its rules use these words. Its rules must be read.`
+2. **Above the list, two sentences** saying what the trials' words mean, from NCI's definitions, and that nothing is sorted or left out by them.
+3. **On a trial's page, one row in the box of facts:** the title's words, and links to the rules that speak of it. If the rules have changed since our copy, those links are hidden with the rest.
+4. **The rules linked are chosen by reading.** Code finds every line with one of the words; each is then kept or dropped, with a reason for each one dropped, in `demo/finder/stage.json`. A test fails if a line with a word is in neither pile. The rules of the 175 trials whose titles are silent come first (479 lines); the others are needed for the trial pages.
+
+**Not built:** a filter, an order, a count of either kind, or any sentence that says whom a trial is for.
+
+**Order:** the reading; the code and its tests; a preview for him, phone and laptop, with every wording; his yes; every screen in three engines, one heavy job at a time; the record here and in START HERE.
+
+**Done when** every line is read, he has approved the words and the preview, `make check` passes, and the methods page's share is listed for Part B: the words looked for, the counts, what was dropped, and that an AI did the reading.
+
+**Decided (his, both (a)):**
+
+1. **D7a. Rules on the list: linked, or quoted?** D7 as he approved it has the list quote rules too. (a) **My recommendation: link to them,** because of finding 2. *What it costs:* one more tap for 175 trials. (b) Quote them, only where the reading finds the line safe alone.
+2. **D7b. The "neither" line: on every trial, or only those that test a treatment?** (a) **My recommendation: only those that test a treatment,** 51 trials. On a registry or a survey it is noise. (b) On all 216.
+
+**As built, 2026-12-31, afternoon `[done]`. $0. He looked at the preview and approved the 17 wordings as they stood, ~3:06 PM.**
+
+- **The reading `[done]`.** 1,175 lines of 359 trials have one of the words. Claude Opus 5.6 read each one, most of them as the words with about 150 characters either side: **858 kept, 317 dropped,** each with one of eleven reasons in `demo/finder/stage.json`. The dropped ones were then looked at again, and those of the 25 trials that lost every line at length. *No person has read them,* and the page says an AI model picked them.
+  `finder/stage.py`, inside `make demo-check`, fails if a line with a word is in neither pile, or if the text of any line that was read has changed.
+- **What a reader sees, of the 622:** the title shown says it in 142; only the full title in 66; only rules in 161; shown whole with a silent title, 40; nothing found, 213. The last two lines are said only of trials that test a treatment, 83 of them.
+  *This differs from the plan's table:* a title's "progression" and "recurrence" are no longer counted, because in a title they were mostly about what a treatment should prevent, and 21 trials whose title is silent lost their only lines to the reading.
+- **Titles are read in the browser, from the live record** (`web/src/site/finder/stage.ts`). "Steroid-refractory", and "relapse" in a title with "prophylactic", are passed over. The full title is quoted when the shown one is silent or says only half: the two RNA vaccine trials name a new cancer in one title and a returned one in the other. All 622 were tried; 10 name both kinds.
+- **On a trial's page,** six rules are linked and the rest wait behind a count. A heading has no number, so the first rule after it stands for it.
+- **Found by looking, not by a test:** an old style laid the new row out in columns, one word wide, on every trial's page. Every test had passed.
+- **Every screen in three engines, on the approved words:** nothing found in 313 looks in Chromium, 313 in Firefox and 269 in Safari's engine.
+
+**For the methods page, what Part B is to say:** the words looked for; the counts above; that a line was dropped for one of eleven reasons, with an example; that an AI model did the reading and no person has checked it; and what it can miss, above all a rule that says it in other words ("no prior chemotherapy").
 
 ## 14. Definition of done
 

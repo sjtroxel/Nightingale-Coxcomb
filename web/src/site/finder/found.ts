@@ -3,13 +3,14 @@
  * as text, never as HTML. Every word of the site's own comes from the page's template (handover.ts).
  */
 import { NCI } from "../contacts";
-import { finderPath } from "../routes";
+import { STAGE_ID, finderPath } from "../routes";
 import { agesOf, kindOf } from "./facts";
 import type { Form, FoundWord } from "./handover";
-import { adultsOnly, statesOf } from "./rules";
+import { adultsOnly, statesOf, treats } from "./rules";
 import type { Study } from "./rules";
 import { byKind } from "./sort";
 import type { ByPlace, Found, Sorted } from "./sort";
+import { quoted, titleSays } from "./stage";
 
 export type Tell = (key: FoundWord, values?: Readonly<Record<string, string>>) => string;
 
@@ -17,6 +18,8 @@ export interface Drawing {
   tell: Tell;
   /** The trials with a page here. */
   forms: ReadonlyMap<string, Form>;
+  /** Those with a rule that speaks of a cancer just found or one that came back. */
+  speak: ReadonlySet<string>;
   /** The state chosen, or null. */
   state: string | null;
   /** The sections the reader had open, by id, when they went to read a trial. */
@@ -93,6 +96,26 @@ function whereOf({ tell, state }: Drawing, study: Study): string {
     : tell("row-places-states", { count, states: String(states.length) });
 }
 
+/** Whether the trial is for a cancer just found or one that came back, in its title's words, or where its rules say. */
+function stageOf({ tell, forms, speak }: Drawing, study: Study): HTMLParagraphElement | null {
+  const line = (...parts: Part[]) => make("p", "stage", ...parts);
+  const { words, full, both } = titleSays(study);
+  if (words.length > 0)
+    return line(
+      tell(full ? "row-stage-full" : "row-stage-title", { words: quoted(words) }),
+      both && ` ${tell("stage-both")}`,
+    );
+  // Of a trial with no page here only the titles were read, so there is nothing to say of its rules.
+  const form = forms.get(study.nct);
+  if (form === undefined) return null;
+  if (speak.has(study.nct)) {
+    const rules = link("", `${finderPath(study.nct)}#${STAGE_ID}`, tell("row-stage-rules"));
+    rules.setAttribute("aria-label", `${tell("row-stage-rules")}: ${study.title}`);
+    return line(tell("row-stage-silent"), " ", rules);
+  }
+  return treats(study) ? line(tell(form === "whole" ? "row-stage-whole" : "row-stage-none")) : null;
+}
+
 function row(drawing: Drawing, study: Study): HTMLLIElement {
   const { tell, forms } = drawing;
   const form = forms.get(study.nct);
@@ -107,6 +130,7 @@ function row(drawing: Drawing, study: Study): HTMLLIElement {
       "title",
       link("", form === undefined ? recordOf(study.nct) : finderPath(study.nct), study.title),
     ),
+    stageOf(drawing, study),
     make("p", "", whereOf(drawing, study)),
     make(
       "p",

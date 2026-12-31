@@ -37,12 +37,13 @@ interface Kept {
   const [cancerBox, ageBox, stateBox] = ["cancer", "age", "state"].map((id) =>
     form.querySelector<HTMLSelectElement>(`#${id}`),
   ) as [HTMLSelectElement, HTMLSelectElement, HTMLSelectElement];
-  const { cancers, groups, pages } = JSON.parse(results.dataset.finder!) as Handover;
+  const { cancers, groups, pages, speak } = JSON.parse(results.dataset.finder!) as Handover;
   const forms = new Map(
     Object.entries(pages).flatMap(([its, digits]) =>
       digits === "" ? [] : digits.split(" ").map((one): [string, Form] => [`NCT${one}`, its as Form]),
     ),
   );
+  const speaking = new Set(speak.split(" ").map((one) => `NCT${one}`));
   const words = new Map(
     [...template.content.querySelectorAll<HTMLElement>("[data-key]")].map((line) => [
       line.dataset.key,
@@ -141,7 +142,7 @@ interface Kept {
     const age = Number(kept.age);
     const abroad = kept.state === ABROAD;
     const state = abroad || kept.state === "" ? null : kept.state;
-    const drawing: Drawing = { tell, forms, state, open: new Set(fresh ? [] : kept.open) };
+    const drawing: Drawing = { tell, forms, speak: speaking, state, open: new Set(fresh ? [] : kept.open) };
 
     document.body.classList.add("showing");
     results!.hidden = band!.hidden = false;
@@ -219,6 +220,7 @@ interface Kept {
       noticeAgain(),
       count > 0 ? make("p", "lead", tell("found-not-advice")) : null,
       make("p", "", link("big-link", liveList(cancer.search, age), tell("found-live"))),
+      count > 0 ? make("p", "lead", tell("stage-lead")) : null,
       nowhere,
       ...places(drawing, found.young, "others", 3),
       ...adults(drawing, found, "adults", 3),

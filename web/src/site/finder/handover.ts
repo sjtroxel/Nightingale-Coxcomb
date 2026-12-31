@@ -39,6 +39,14 @@ export const FOUND_WORDS = [
   "row-places-states",
   "row-more",
   "row-facts",
+  "stage-lead",
+  "row-stage-title",
+  "row-stage-full",
+  "stage-both",
+  "row-stage-silent",
+  "row-stage-rules",
+  "row-stage-whole",
+  "row-stage-none",
   "have-words",
   "have-rules",
   "have-whole",
@@ -89,14 +97,22 @@ export interface Handover {
   cancers: readonly Pick<Cancer, "id" | "group" | "search" | "names" | "exact">[];
   /** The digits of the trials' numbers, with a space between. */
   pages: Readonly<Record<Form, string>>;
+  /** The same digits, of the trials with a rule that speaks of a cancer just found or one that came back. */
+  speak: string;
 }
 
-export function handOver({ groups, cancers }: Cancers, forms: ReadonlyMap<string, Form>): Handover {
-  const digits = (form: Form) =>
-    [...forms].flatMap(([nct, its]) => (its === form ? [nct.slice("NCT".length)] : [])).join(" ");
+const digitsOf = (trials: readonly string[]) => trials.map((nct) => nct.slice("NCT".length)).join(" ");
+
+export function handOver(
+  { groups, cancers }: Cancers,
+  forms: ReadonlyMap<string, Form>,
+  speak: readonly string[],
+): Handover {
+  const digits = (form: Form) => digitsOf([...forms].flatMap(([nct, its]) => (its === form ? [nct] : [])));
   return {
     groups: groups.map(({ id, wide, wide_search }) => ({ id, wide, wide_search })),
     cancers: cancers.map(({ id, group, search, names, exact }) => ({ id, group, search, names, exact })),
     pages: { words: digits("words"), rules: digits("rules"), whole: digits("whole") },
+    speak: digitsOf(speak),
   };
 }

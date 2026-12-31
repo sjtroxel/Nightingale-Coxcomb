@@ -947,11 +947,11 @@ h4.own-heading {
   .found > li {
     display: grid;
     grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto auto auto 1fr;
     gap: 4px 40px;
   }
   .found .title {
-    grid-row: span 3;
+    grid-row: span 4;
   }
 }
 #results > .closed {
@@ -1437,7 +1437,7 @@ button.button {
   margin: 0;
   font-size: 17px;
 }
-.facts div {
+.facts > div {
   display: grid;
   grid-template-columns: 5rem minmax(0, 1fr);
   gap: 12px;
@@ -1448,6 +1448,21 @@ button.button {
 .facts dd {
   margin: 0;
   overflow-wrap: anywhere;
+}
+.facts dd > * + *,
+.stage-rules > * + * {
+  margin-top: 8px;
+}
+.numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+}
+.numbers a {
+  display: inline-block;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 9px 0;
 }
 /* What ClinicalTrials.gov says today. Its place is kept while it is asked, so that the page does not jump. */
 .fresh {
