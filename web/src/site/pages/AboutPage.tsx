@@ -3,7 +3,7 @@
  * can't do. Who made it is the footer's, on every page (his, 2026-12-27).
  */
 import { Notice } from "../parts/Notice";
-import { HELP } from "../routes";
+import { HELP, PRIVACY } from "../routes";
 import { longDate } from "../words";
 import type { Say } from "../words";
 
@@ -37,7 +37,9 @@ export function AboutPage({ say, copied: [stories, search] }: AboutPageProps) {
       <section aria-labelledby="limits">
         <h2 id="limits">{say("about-limits")}</h2>
         <p>{say("about-limits-words")}</p>
-        <p>{say("about-private")}</p>
+        <p>
+          {say("about-private")} {say("about-own")} <a href={PRIVACY}>{say("own-privacy")}</a>
+        </p>
         <p>
           <a className="big-link" href={HELP}>
             {say("heading-help")}

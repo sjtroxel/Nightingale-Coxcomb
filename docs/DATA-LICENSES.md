@@ -127,6 +127,32 @@ It asks that a digital copy link to the original by its title. "The NCI logo and
 unchanged NCI products", so the site uses neither. **Here:** each quoted definition names NCI and links to its page in the Dictionary of Cancer Terms. The definitions were copied on 2026-12-26 from the
 dictionary's own service (`webapis.cancer.gov/glossary/v1`), whole, into `web/src/site/definitions.json`; a page quotes the opening sentences.
 
+## The two companies a parent's words pass through, read 2026-12-31
+
+What the privacy page (`/privacy/`) says of them rests on these lines (Phase 6.6). Each was read on its owner's own page that day. *Read again in the week of the launch (Phase 7).*
+
+**Anthropic, how long it keeps what it is sent** (`privacy.claude.com`, article 7996866, dated July 1, 2026):
+
+> For Anthropic API users, we automatically delete inputs and outputs on our backend within 30 days of receipt or generation
+
+with exceptions, one of them for text "flagged by our automated trust and safety systems as violating our Usage Policy": "We retain inputs and outputs for up to 2 years", and "trust and safety classification scores for up to 7 years".
+
+**Anthropic, Commercial Terms** (effective June 17, 2025):
+
+> Anthropic may not train models on Customer Content from Services.
+
+**Anthropic, Usage Policy** (effective December 8, 2026). Its requirements for high-risk uses "apply to anyone who uses our products to make a High-risk AI Recommendation", and leave out "workflows that are related to" but "do not actually provide" one. **Here:** the box says which sentence stands beside which rule, and never what that means. It is not a chatbot, and the page says all the same that an AI model reads.
+
+**Vercel, Terms of Service** (last updated 2026-10-19):
+
+> if you are on a Hobby plan or trial Pro plan [...] you agree that we may use Your Content to train our artificial intelligence
+
+> You may opt-out of Model Training at any time by adjusting your Team account settings
+
+"Your Content" takes in what is "otherwise transmit[ted]" through its services, and may also be used "to provide and improve the Services". **Here:** the setting was seen to be off on 2026-12-30, before any text was sent.
+
+**The 988 Lifeline** (`988lifeline.org`): "The 988 Lifeline is available 24/7/365." "Your conversations are free and confidential."
+
 ## Citations
 
 **TrialGPT**, asked by both `LICENSE` files and by NCBI's README:

@@ -1,7 +1,7 @@
 import type { Cancers } from "../finder/cancers";
 import { OLDEST } from "../finder/rules";
 import { ABROAD, OTHER, STATES } from "../finder/states";
-import { FIND_ID } from "../routes";
+import { FIND_ID, PRIVACY } from "../routes";
 import type { Say } from "../words";
 
 /** ClinicalTrials.gov's own search for childhood cancer: in the United States, for a reader without JavaScript, and everywhere. */
@@ -62,7 +62,9 @@ export function Find({ say, cancers: { cancers, groups } }: { say: Say; cancers:
         <button type="submit" className="go">
           {say("find-button")}
         </button>
-        <p className="soft">{say("find-sent")}</p>
+        <p className="soft">
+          {say("find-sent")} <a href={PRIVACY}>{say("own-privacy")}</a>
+        </p>
       </form>
       <noscript>
         <p>{say("find-no-script")}</p>

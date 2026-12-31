@@ -13,6 +13,8 @@ export const ALLOWED = [
   "+18004226237",
   "1-800-422-6237",
   "NCIinfo@nih.gov",
+  // The 988 Lifeline, 988lifeline.org, 2026-12-31.
+  "tel:988",
   // Alex's Lemonade Stand Foundation, its Clinical Trials Navigation page, read in his browser, 2026-12-26.
   "ClinicalTrials@AlexsLemonade.org",
   "866-333-1213",

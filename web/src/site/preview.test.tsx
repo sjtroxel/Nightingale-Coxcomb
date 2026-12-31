@@ -20,6 +20,7 @@ const drawn = renderSite({
     script: "/m.js",
     pageScript: "/p.js",
     finderScript: "/f.js",
+    situationScript: "/situation.js",
     searchScript: "/search.js",
     fonts: [],
   },

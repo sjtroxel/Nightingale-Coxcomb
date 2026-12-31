@@ -1229,6 +1229,197 @@ button.button {
     background: var(--paper);
   }
 }
+/* The box where a reader writes what is going on (Phase 6.6 doc sections 5 and 12.1): a light panel of its own (his). */
+.sheet > .sit {
+  margin-right: calc(-1 * clamp(0px, 2.5vw, 36px));
+  margin-left: calc(-1 * clamp(0px, 2.5vw, 36px));
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mark) 55%, var(--paper));
+}
+#situation:focus-visible,
+.sit-form:focus-visible,
+.sit-found:focus-visible,
+.sit-state:focus-visible {
+  outline: none;
+}
+.sit-intro > * + *,
+.sit-fields > * + *,
+.sit-result > * + *,
+.sit-some > * + * {
+  margin-top: 14px;
+}
+.sit-result p {
+  max-width: 38rem;
+}
+.sit-form,
+.sit-found,
+.sit-state {
+  max-width: 44rem;
+}
+.sit-small {
+  color: color-mix(in srgb, var(--ink) 78%, var(--paper));
+  font-size: 16px;
+  line-height: 1.45;
+}
+.sit-small > .big-link {
+  min-height: 44px;
+}
+.sit-label {
+  display: block;
+  font-weight: 600;
+}
+#sit-text {
+  display: block;
+  width: 100%;
+  min-height: 230px;
+  margin-top: 6px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--soft);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 21px/1.5 Garamond,
+    Georgia,
+    serif;
+  resize: vertical;
+}
+.sit-fields > .sit-small {
+  margin-top: 6px;
+}
+.sit .button {
+  background: var(--paper);
+}
+.sit-send {
+  padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, var(--paper));
+}
+.sit-send h3 {
+  font-size: 18px;
+  font-weight: 650;
+}
+.sit-send p {
+  margin-top: 4px;
+  font-size: 17px;
+}
+.sit-yes {
+  display: flex;
+  gap: 14px;
+  margin-top: 12px;
+  padding: 9px 0;
+  font-weight: 500;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.sit-yes input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  accent-color: var(--link);
+}
+.sit-need {
+  color: var(--wood);
+  font-weight: 600;
+}
+.sit-found {
+  padding: 14px 18px;
+  border: 1.5px solid var(--wood);
+  border-radius: 4px;
+}
+.sit-found ul {
+  padding: 0;
+  list-style: none;
+}
+.sit-found > * + * {
+  margin-top: 8px;
+}
+.sit-wait {
+  font-size: 20px;
+}
+.sit-fields[inert] {
+  opacity: 0.55;
+}
+.sit-state:has(> :not([hidden])),
+.sit-stop {
+  margin-top: 18px;
+}
+.sit-people {
+  max-width: 38rem;
+}
+.sit-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+.sit-list {
+  padding: 0;
+  list-style: none;
+}
+.sit-list li {
+  padding: 12px 0;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, var(--paper));
+}
+.sit-to {
+  display: block;
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.sit-n {
+  margin-right: 4px;
+}
+.sit-first {
+  font:
+    400 18px/1.3 Garamond,
+    Georgia,
+    serif;
+}
+.sit-at .sit-small {
+  padding: 8px 0;
+}
+/* The parent's words have the pencil's color, the one the stories use for a marked sentence. In the panel, paper's. */
+.sit-said {
+  white-space: pre-line;
+}
+.sit-said q {
+  padding: 1px 3px;
+  background: var(--mark);
+  font-weight: 500;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.sit-list q {
+  background: var(--paper);
+}
+.sit-mine {
+  margin-top: 16px;
+}
+.sit-mine > * + * {
+  margin-top: 5px;
+}
+.sit-wrote,
+.sit-none {
+  color: var(--soft);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.sit-paper {
+  display: none;
+}
+@media (min-width: 960px) {
+  .sit-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: baseline;
+  }
+}
+.footer-privacy a {
+  min-width: 44px;
+}
 /* The page of a trial the finder lists (Phase 6.5 doc sections 6 to 8). */
 .facts {
   display: grid;

@@ -6,7 +6,7 @@
 //   - nothing a page *requests* comes from another host or from a data: URI: a script, a stylesheet, a font, an image,
 //     a frame, a media file. (A link a reader clicks, an `a href`, is allowed to go anywhere.)
 //   - no inline script, no <style> element, no style attribute; one <script> per page, the morning and night switch, on a
-//     trial page a second, on the page of a trial the finder lists its own, and on the home page the search, all deferred; all classic scripts whose
+//     trial page a second, on the page of a trial the finder lists its own and the one of the box to write in, and on the home page the search, all deferred; all classic scripts whose
 //     built files hold no import or export;
 //   - weight, gzipped: a page's HTML with its stylesheet at most 45 KB, the fonts it can load at most 120 KB, all
 //     scripts at most 25 KB (the doc allows 90 and 40; Phase 6.5's doc section 12 set 25, for the finder);
@@ -33,6 +33,8 @@ const JS_BUDGET = 25 * 1024; // gzipped, all JavaScript together
 const SWITCH_SRC = /^\/assets\/mode-[\w-]+\.js$/;
 const PAGE_SRC = /^\/assets\/page-[\w-]+\.js$/;
 const FINDER_SRC = /^\/assets\/trial-[\w-]+\.js$/;
+// The box where a reader writes about their own situation (src/site/finder/situation.ts).
+const SITUATION_SRC = /^\/assets\/situation-[\w-]+\.js$/;
 const SEARCH_SRC = /^\/assets\/search-[\w-]+\.js$/;
 const FINDER_PAGE = /^trials\/NCT\d{8}\/index\.html$/;
 const TRIAL_PAGE = /^stories\/[a-z]+\/NCT\d{8}\/index\.html$/;
@@ -124,6 +126,7 @@ for (const file of htmlFiles) {
     SWITCH_SRC,
     ...(follows ? [PAGE_SRC] : []),
     ...(finds ? [FINDER_SRC] : []),
+    ...(finds && follows ? [SITUATION_SRC] : []),
     ...(name === "index.html" ? [SEARCH_SRC] : []),
   ];
   if (scriptTags.length !== allowed.length)
@@ -205,8 +208,12 @@ const gzipped = scripts.map((f) => ({ name: rel(f), bytes: gzipSync(readFileSync
 const jsGzip = gzipped.reduce((sum, f) => sum + f.bytes, 0);
 if (scripts.length === 0) fail("dist/ holds no JavaScript");
 for (const file of scripts) {
-  if (/\b(?:import|export)\b/.test(readFileSync(file, "utf8")))
+  const code = readFileSync(file, "utf8");
+  if (/\b(?:import|export)\b/.test(code))
     fail(`${rel(file)} holds an import or an export, so it is not a classic script`);
+  // Two on one page would otherwise share their outermost names (vite.config.ts).
+  if (!code.startsWith("(()=>{") || !code.endsWith("\n})();\n"))
+    fail(`${rel(file)} is not in a function of its own`);
 }
 if (jsGzip > JS_BUDGET) fail(`JavaScript is ${jsGzip} bytes gzipped, over the ${JS_BUDGET} budget`);
 

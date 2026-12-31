@@ -21,7 +21,10 @@
   /** The section being read: the last one whose heading has passed the top part of the window. */
   function mark(): void {
     const line = window.innerHeight * 0.3;
-    const current = stops.filter(({ target }) => target.getBoundingClientRect().top <= line).at(-1);
+    // A section whose script has not come is `hidden`, and has no place on the page.
+    const current = stops
+      .filter(({ target }) => !target.closest("[hidden]") && target.getBoundingClientRect().top <= line)
+      .at(-1);
     for (const { link } of stops) {
       if (link === current?.link) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");

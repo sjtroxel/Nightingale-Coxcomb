@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
 import { ALLOWED, findPrivate } from "../../scripts/privacy.mjs";
-import { ALSF, NCI } from "./contacts";
+import { ALSF, NCI, CRISIS } from "./contacts";
 
 const kinds = (text: string) => findPrivate(text).map((hit) => hit.kind);
 
@@ -33,12 +33,13 @@ describe("the search for private details", () => {
   });
 
   // A number joins this list only after someone reads it on its owner's own site, that day.
-  it("allows the two services on the help page, and nothing else", () => {
+  it("allows the two services on the help page and the 988 Lifeline, and nothing else", () => {
     const { phone, digits, dial, email } = NCI;
     expect([...ALLOWED].sort()).toEqual(
       [
         ...[phone, digits, dial, dial.replace("tel:", ""), email],
         ...[ALSF.phone, ALSF.dial, ALSF.dial.replace("tel:", ""), ALSF.email],
+        CRISIS.dial,
       ].sort(),
     );
     expect(kinds(`<a href="${NCI.dial}">Call ${NCI.phone}</a>`)).toEqual([]);

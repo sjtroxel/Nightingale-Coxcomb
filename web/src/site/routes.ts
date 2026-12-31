@@ -26,6 +26,7 @@ export const ORIGIN = "https://nightingale-coxcomb.vercel.app";
 export const HOME = "/";
 export const HELP = "/help/";
 export const ABOUT = "/about/";
+export const PRIVACY = "/privacy/";
 /** Vercel serves this file itself for an address the site does not have. */
 export const NOT_FOUND = "/404.html";
 
@@ -51,11 +52,11 @@ export function finderPath(nct: string): string {
 }
 
 export type Route =
-  | { kind: "home" | "help" | "about" | "not-found"; path: string }
+  | { kind: "home" | "help" | "about" | "privacy" | "not-found"; path: string }
   | { kind: "story"; path: string; story: StoryPage }
   | { kind: "trial"; path: string; story: StoryPage; nct: string };
 
-/** The 40 pages: `sampled` holds each story's trials, by story id. */
+/** The 41 pages: `sampled` holds each story's trials, by story id. */
 export function routesFor(sampled: ReadonlyMap<string, readonly string[]>): Route[] {
   const stories = STORIES.flatMap((story): Route[] => {
     const trials = sampled.get(story.id) ?? [];
@@ -69,6 +70,7 @@ export function routesFor(sampled: ReadonlyMap<string, readonly string[]>): Rout
     ...stories,
     { kind: "help", path: HELP },
     { kind: "about", path: ABOUT },
+    { kind: "privacy", path: PRIVACY },
     { kind: "not-found", path: NOT_FOUND },
   ];
 }

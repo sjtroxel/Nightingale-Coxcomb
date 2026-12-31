@@ -16,13 +16,14 @@ const pages = renderSite({
     script: "/m.js",
     pageScript: "/p.js",
     finderScript: "/f.js",
+    situationScript: "/situation.js",
     searchScript: "/search.js",
     fonts: [],
   },
 });
 
 describe("accessibility, over every page", () => {
-  it("covers all 40", () => expect(pages).toHaveLength(40));
+  it("covers all 41", () => expect(pages).toHaveLength(41));
 
   it.each(pages)("has no axe violations: $path", async ({ html }) => {
     expect(await axeFaults(html)).toEqual([]);

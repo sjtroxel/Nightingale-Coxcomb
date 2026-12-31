@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 // @ts-expect-error: jsdom has no types here, and one call needs none
 import { JSDOM } from "jsdom";
 import { expect, it } from "vitest";
+import { pack, rulesOf } from "../../../situation/rules";
+import type { Packed } from "../../../situation/rules";
 import { findPrivate } from "../../../../scripts/privacy.mjs";
 import { sumOf } from "../text";
 import { LABELS } from "../../read/records";
@@ -22,6 +24,7 @@ const ASSETS = {
   script: "/assets/m.js",
   pageScript: "/assets/p.js",
   finderScript: "/assets/trial.js",
+  situationScript: "/situation.js",
   searchScript: "/search.js",
   fonts: [],
 };
@@ -181,7 +184,7 @@ function rulesFaults(units: RawUnit[], plain: ReturnType<typeof words.get>, doc:
   return faults;
 }
 
-function pageFaults(trial: RawTrial, html: string): string[] {
+function pageFaults(trial: RawTrial, html: string, packed: Packed): string[] {
   const study = studies.get(trial.nct_id)!;
   const { eligibilityCriteria: criteria } = study.eligibilityModule;
   // A window of its own, closed at the end: a page parsed by the test's own window is kept until the test is over, about
@@ -224,6 +227,34 @@ function pageFaults(trial: RawTrial, html: string): string[] {
   check(count(".label, .tells, .reminder, .where") === 0, "holds a story's part");
   check(plain !== undefined || count(".by, .means, .ask") === 0, "plain words on a trial that has none");
 
+  // The box where a reader writes: on every page with two lists and no other, put away until its script comes. The function
+  // answers for the rules by their places, so the page must name the very same ones.
+  check(count("section.sit") === (inLists ? 1 : 0), "a box to write in, or not");
+  check(count("section.sit:not([hidden])") === 0, "a box that nothing answers yet");
+  check(
+    count("section.sit[data-ours]") === count("section.sit"),
+    "a box that stays when the rules have changed",
+  );
+  check(count(".on-page [data-own][hidden]") === (inLists ? 1 : 0), "the box on the list of sections");
+  const named = [...doc.querySelectorAll(".card[data-line]")].map((card) =>
+    Number(card.getAttribute("data-line")),
+  );
+  const asked = (trial.lines ?? []).filter(
+    ({ kind, says_none }) => (kind === "rule" || kind === "lead_in") && !says_none,
+  );
+  // A trial can write its second list first, so the places are compared in the trial's order.
+  named.sort((a, b) => a - b);
+  check(
+    named.join() === asked.map(({ position }) => position).join(),
+    "the rules it names are not the trial's",
+  );
+  const carried = packed[trial.nct_id];
+  check((carried === undefined) === !inLists, "known to the function, or not");
+  if (carried) {
+    check(rulesOf(carried).join() === named.join(), "the function answers for other rules");
+    check(carried.sum === doc.querySelector(".fresh")!.getAttribute("data-sum"), "the function's sum");
+  }
+
   const here = study.contactsLocationsModule.locations.filter(({ country }) =>
     ["United States", "Puerto Rico"].includes(country),
   );
@@ -254,7 +285,9 @@ function pageFaults(trial: RawTrial, html: string): string[] {
     last = level;
   }
   const scripts = [...doc.querySelectorAll("script")].map((s) => s.getAttribute("src"));
-  const wanted = [ASSETS.script, ...(trial.lines === null ? [] : [ASSETS.pageScript]), ASSETS.finderScript];
+  const wanted = inLists
+    ? [ASSETS.script, ASSETS.pageScript, ASSETS.finderScript, ASSETS.situationScript]
+    : [ASSETS.script, ASSETS.finderScript];
   check(scripts.join() === wanted.join(), "scripts");
   for (const button of doc.querySelectorAll("button"))
     check(button.closest("[hidden]") !== null, "a button that does nothing without a script");
@@ -271,7 +304,9 @@ function writtenFaults(html: string, image: string): string[] {
     ...(madeUp.test(html) ? ["a story"] : []),
     ...findPrivate(html).map(({ kind }) => kind),
     ...(/<style\b|<[^>]*\s(?:style|on[a-z]+)\s*=/i.test(html) ? ["something inline"] : []),
-    ...(own.sort().join() === "about/index.html,help/index.html,index.html" ? [] : ["links to other pages"]),
+    ...(own.sort().join() === "about/index.html,help/index.html,index.html,privacy/index.html"
+      ? []
+      : ["links to other pages"]),
     ...(image === "trial" && html.includes(previewPath("trial")) ? [] : ["the preview image"]),
   ];
 }
@@ -279,6 +314,7 @@ function writtenFaults(html: string, image: string): string[] {
 export function checkQuarter(quarter: 0 | 1 | 2 | 3): void {
   const mine = files.filter((_, index) => index % 4 === quarter);
   const listed = loadFinder(ROOT);
+  const packed = pack(listed.trials);
   const names = new Set(mine.map(({ nct_id: nct }) => nct));
   const pages = new Map(
     renderFinder(
@@ -307,7 +343,7 @@ export function checkQuarter(quarter: 0 | 1 | 2 | 3): void {
       const faults: string[] = [];
       for (const trial of mine.filter((_, index) => index % 4 === part)) {
         const { html, preview } = pages.get(finderPath(trial.nct_id))!;
-        const found = [...pageFaults(trial, html), ...writtenFaults(html, preview.name)];
+        const found = [...pageFaults(trial, html, packed), ...writtenFaults(html, preview.name)];
         faults.push(...found.map((fault) => `${trial.nct_id}: ${fault}`));
         // A closed page can only be given back between two turns of the event loop.
         await new Promise((next) => setTimeout(next));

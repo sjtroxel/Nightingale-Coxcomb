@@ -2,6 +2,7 @@ import type { TrialList } from "../trial";
 import type { List } from "../read/records";
 import type { Say } from "../words";
 import { QUESTIONS_ID } from "./Questions";
+import { SITUATION_ID } from "./Situation";
 
 export const PLACES_ID = "places";
 
@@ -11,10 +12,12 @@ interface OnThisPageProps {
   /** What this kind of page calls each list, and its last section. */
   nameOf: (list: List) => string;
   questions: string;
+  /** The heading of the reader's own box, on the pages that have one. Its script shows both. */
+  own?: string;
 }
 
 /** The list of a trial page's sections. It never jumps to, sorts or counts rules by label. */
-export function OnThisPage({ say, lists, nameOf, questions }: OnThisPageProps) {
+export function OnThisPage({ say, lists, nameOf, questions, own }: OnThisPageProps) {
   return (
     <nav className="on-page" aria-label={say("on-this-page")}>
       <details className="closed">
@@ -27,6 +30,11 @@ export function OnThisPage({ say, lists, nameOf, questions }: OnThisPageProps) {
           <li>
             <a href={`#${PLACES_ID}`}>{say("places-heading")}</a>
           </li>
+          {own !== undefined && (
+            <li data-own="" hidden>
+              <a href={`#${SITUATION_ID}`}>{own}</a>
+            </li>
+          )}
           {lists.map(({ list, items }) => {
             const headings = items.flatMap((item) => (item.kind === "heading" ? [item] : []));
             return (

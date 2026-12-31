@@ -1,6 +1,6 @@
 // Every page type on every screen, in real browsers (Phase 6 Part A IMPLEMENTATION doc section 11). Run after `npm run build`:
 //
-//   node scripts/screens.mjs [chromium] [firefox] [webkit] [--shots=FOLDER]
+//   node scripts/screens.mjs [chromium] [firefox] [webkit] [--shots=FOLDER] [--only=NAME]
 //
 // With no browser named it runs Chromium, which is what `make check` and CI do. It serves dist/ itself, under the headers the
 // deploy serves, and exits 1 if on any page at any size:
@@ -15,9 +15,13 @@
 //   - a page asks another host for anything, but for the one question a trial of the finder asks ClinicalTrials.gov, and the
 //     search's, which must not say the age or the state.
 //
+// The box where a reader writes about their own situation is answered by the site's own function with its made-up reader, which
+// vite.config.ts serves, so what a browser sends and the function's own checks on it are the real ones.
+//
 // ClinicalTrials.gov's answers are made here, so that no run depends on it: the same rules, changed ones, a trial that has
 // closed, and no answer; and for the search, the snapshot's own trials, or a failure. The security policy is the real one, so a page that could not ask would be seen.
 //
+// `--only=own` looks at the page types whose names start so, while something is being built. `make check` never uses it.
 // `--shots` also saves one sheet of small pictures for each page type and browser, to look at.
 import { existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -48,6 +52,7 @@ const SIZES = [
 
 const args = process.argv.slice(2);
 const shots = args.find((arg) => arg.startsWith("--shots="))?.slice("--shots=".length);
+const only = args.find((arg) => arg.startsWith("--only="))?.slice("--only=".length) ?? "";
 const named = args.filter((arg) => !arg.startsWith("--"));
 if (named.some((name) => !ENGINES.includes(name))) {
   console.error(`screens: choose from ${ENGINES.join(", ")}`);
@@ -82,6 +87,11 @@ function finderTypes() {
     type("changed", middling, "changed"),
     type("closed", middling, "closed"),
     type("none", middling, "none"),
+    // The reader's own box: filled in, with a warning; read, on the page with the most to show; read, and nothing found; closed.
+    { ...type("own-form", middling, "same"), own: "form" },
+    { ...type("own-result", plain.at(-1), "same"), own: "result" },
+    { ...type("own-nothing", middling, "same"), own: "nothing" },
+    { ...type("own-closed", middling, "same"), own: "closed" },
   ];
 }
 
@@ -138,6 +148,59 @@ function answerSearch(url, { cancer, group, age, state, down }) {
   return { headers, json: { totalCount: studies.length, studies } };
 }
 
+/** What is written in the reader's own box. Nobody real: the words are made up, and the number is one kept for such uses. */
+const OWN = {
+  form: "She is six.\nHer nurse is at 573-555-0100, and her last scan was on March 14, 2026.",
+  result:
+    "He is seven. He has leukemia, and it came back in his bone marrow in October. He had chemotherapy and one other treatment before that. " +
+    "His heart and his kidneys were fine at the last tests. He gets tired fast, but some mornings he goes to school. We are so tired.",
+  nothing: "Oh no.",
+  closed: "",
+};
+
+/** Opens the reader's own box and does with it what a reader would, as far as this page type goes. */
+async function write(page, own, faults) {
+  if (own === "closed")
+    await page.route("**/api/beside/", (route) =>
+      route.fulfill({ status: 503, json: { version: 1, reason: "day" } }),
+    );
+  await page.click(".sit-open");
+  if (own === "closed") {
+    await page.locator('[data-why="day"]').waitFor({ timeout: 10_000 });
+    if (await page.locator("#sit-text").isVisible()) faults.push("asks for words when it is closed");
+    return;
+  }
+  await page.fill("#sit-text", OWN[own]);
+  await page.check("#sit-yes");
+  await page.click(".sit-go");
+  if (own === "form") {
+    const hits = await page.locator(".sit-found li").allTextContents();
+    if (hits.join() !== "573-555-0100,March 14, 2026") faults.push(`points at "${hits.join()}"`);
+    return;
+  }
+  await page
+    .locator(".sit-result")
+    .waitFor({ timeout: 10_000 })
+    .catch(() => faults.push("the box gave no result"));
+  const seen = await page.evaluate(() => ({
+    focus: document.activeElement.id,
+    beside: [...document.querySelectorAll(".card .sit-mine q")].map((q) => q.textContent),
+    none: document.querySelectorAll(".card .sit-none").length,
+    bare: [...document.querySelectorAll(".card[data-line]")].filter((c) => !c.querySelector(".sit-mine"))
+      .length,
+    listed: [...document.querySelectorAll(".sit-list q")].map((q) => q.textContent),
+  }));
+  if (seen.focus !== "situation") faults.push(`after a reading the focus is on "${seen.focus}"`);
+  if (own === "nothing") {
+    if (seen.beside.length + seen.none + seen.listed.length > 0)
+      faults.push("nothing was found, and cards say so");
+    return;
+  }
+  if (seen.listed.join(" ") !== OWN.result) faults.push("the list is not what was written");
+  if (seen.beside.length === 0 || seen.none === 0 || seen.bare > 0) faults.push("a rule says nothing");
+  if (seen.beside.some((words) => !OWN.result.includes(words))) faults.push("words the reader did not write");
+}
+
 /** Answers for ClinicalTrials.gov, and refuses every other host. */
 async function answerFor(context, type, faults) {
   await context.route(
@@ -189,6 +252,7 @@ function pageTypes() {
     { name: "trial-short", path: trials[0].path },
     { name: "help", path: "/help/" },
     { name: "about", path: "/about/" },
+    { name: "privacy", path: "/privacy/" },
     { name: "not-found", path: "/404.html" },
     ...finderTypes(),
   ];
@@ -211,7 +275,12 @@ function layoutFaults() {
   };
   for (const el of document.querySelectorAll("a, button, summary, label, select")) {
     // A label over its box is not what is tapped: the box is.
-    if (!shown(el) || el.classList.contains("skip") || inSentence(el) || el.matches("#finder label"))
+    if (
+      !shown(el) ||
+      el.classList.contains("skip") ||
+      inSentence(el) ||
+      el.matches("#finder label, .sit-label")
+    )
       continue;
     const { width, height } = el.getBoundingClientRect();
     if (height < 43.5 || width < 43.5)
@@ -284,7 +353,8 @@ async function open(browser, size, night, type, url, faults) {
   await answerFor(context, type, faults);
   const page = await context.newPage();
   // The page that is not there is a 404, and a browser says so; so it does of the answer that is made to fail.
-  const expected = type.answer === "none" ? /500/ : type.search?.down ? /503/ : /404/;
+  const expected =
+    type.answer === "none" ? /500/ : type.search?.down || type.own === "closed" ? /503/ : /404/;
   page.on("console", (message) => {
     if (message.type() === "error" && !expected.test(message.text()))
       faults.push(`console: ${message.text().slice(0, 160)}`);
@@ -304,6 +374,7 @@ async function open(browser, size, night, type, url, faults) {
     if (now !== (type.answer === "changed")) faults.push("today's rules are shown, or not, by mistake");
   }
   if (type.search !== undefined) await search(page, type.search, faults);
+  if (type.own !== undefined) await write(page, type.own, faults);
   return page;
 }
 
@@ -377,7 +448,8 @@ async function keyboard(browser, engine, type, size, url) {
   const faults = [];
   const page = await open(browser, size, false, type, url, faults);
   // After a search the focus is on the results already, so this goes back to the top of the page first.
-  if (type.search !== undefined) await page.evaluate(() => document.querySelector(".skip").focus());
+  if (type.search !== undefined || type.own !== undefined)
+    await page.evaluate(() => document.querySelector(".skip").focus());
   let last = -1;
   let steps = 0;
   for (; steps < 150; steps += 1) {
@@ -432,7 +504,12 @@ async function paper(browser, engine, type, url) {
         written: seen(".questions > .by"),
         paper: [...document.querySelectorAll(".note-paper")].filter((el) => el.checkVisibility()).length,
         boxes: seen("textarea"),
-        screenOnly: seen(".picture, .switch, .on-page, .q-print, .q-choose"),
+        screenOnly: seen(
+          ".picture, .switch, .on-page, .q-print, .q-choose, .sit-form, .sit-start, .sit-buttons",
+        ),
+        own: seen(".card .sit-mine:not(.sit-none)"),
+        ownList: seen(".sit-list li"),
+        ownAsked: seen(".questions .sit-paper"),
         colors: `${body.backgroundColor} ${body.color}`,
       };
     }, press);
@@ -447,11 +524,27 @@ async function paper(browser, engine, type, url) {
       boxes: 0,
       screenOnly: 0,
       colors: "rgb(255, 255, 255) rgb(34, 40, 58)",
+      own: 0,
+      ownList: 0,
+      ownAsked: 0,
       ...wanted,
     }))
       if (got[key] !== value) faults.push(`${name}: ${key} is ${got[key]}, not ${value}`);
   };
   const questions = "button[data-print='questions']";
+  if (type.own === "result") {
+    // With a reading: under each question that comes from a rule with a sentence, and in the cards of the whole page.
+    const [own, ownAsked, ownList] = await page.evaluate(() =>
+      [".card .sit-mine:not(.sit-none)", ".questions .sit-paper", ".sit-list li"].map(
+        (all) => document.querySelectorAll(all).length,
+      ),
+    );
+    if (ownAsked === 0) faults.push("no question has the reader's own words");
+    want("the questions", await look(questions), { cards: 0, questions: all, ownAsked });
+    want("the browser's own print", await look(null), { cards, questions: all, rules: 0, own, ownList });
+    await page.context().close();
+    return { where: `${engine} ${type.name} paper`, faults };
+  }
   want("the questions", await look(questions), { cards: 0, questions: all });
   await page.evaluate(() => document.querySelector(".questions input").click());
   const notes = TAKES_NOTES.includes(type.name) ? { paper: 1 } : {};
@@ -509,7 +602,7 @@ const server = await preview({
   preview: { port: 4198, host: "127.0.0.1" },
 });
 if (shots !== undefined) mkdirSync(shots, { recursive: true });
-const types = pageTypes();
+const types = pageTypes().filter(({ name }) => name.startsWith(only));
 let failed = 0;
 const slashless = await fetch(new URL("/help", server.resolvedUrls.local[0]));
 if (!slashless.ok || !slashless.url.endsWith("/help/")) {
@@ -524,7 +617,9 @@ try {
     const url = (type) => new URL(type.path, server.resolvedUrls.local[0]).href;
     const trials = types.filter(({ name }) => name.startsWith("trial"));
     const results = await pool([
-      ...trials.map((type) => () => paper(browser, engine, type, url(type))),
+      ...[...trials, ...types.filter(({ own }) => own === "result")].map(
+        (type) => () => paper(browser, engine, type, url(type)),
+      ),
       ...types.flatMap((type) =>
         // Safari leaves links out of the Tab order unless its owner asks for them, and so does its engine here.
         engine === "webkit"

@@ -16,6 +16,7 @@ import { OnThisPage, PLACES_ID } from "../parts/OnThisPage";
 import { OwnHeading } from "../parts/OwnHeading";
 import { Places } from "../parts/Places";
 import { RulesToAsk } from "../parts/RulesToAsk";
+import { Situation } from "../parts/Situation";
 import { Source } from "../parts/Source";
 import { Talk } from "../parts/Talk";
 import { WordHelp } from "../parts/WordHelp";
@@ -177,12 +178,14 @@ export function FinderTrialPage({ say, trial, snapshot }: FinderTrialPageProps) 
           lists={lists}
           nameOf={(list) => say(`list-people-${list}`)}
           questions={say(explained ? "questions-heading" : "choose-heading")}
+          own={say("own-heading")}
         />
       )}
       <section aria-labelledby={PLACES_ID}>
         <h2 id={PLACES_ID}>{say("places-heading")}</h2>
         <Places say={say} sites={trial.sites} copied={copied} />
       </section>
+      {lists !== null && <Situation say={say} />}
       {/* If the rules have changed, the page's script puts today's here and hides everything made from the old ones. */}
       <section className="now" aria-labelledby="now" hidden>
         <h2 id="now">{say("now-heading")}</h2>

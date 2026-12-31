@@ -2,10 +2,19 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-30, ~6:25 PM (PHASE 6.6 STEP 4 DONE: SEVEN ROWS OF EIGHT MET; WHETHER THE BOX SHIPS IS HIS)
+## START HERE — where things stand, 2026-12-31, ~9:05 AM (PHASE 6.6 STEP 5 DONE; NEXT, STEP 6: THE REAL FUNCTION ON A PREVIEW)
+
+> **The box ships (his, 2026-12-31, ~8:23 AM),** with one row of its bar missed and published as missed (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §14 item 1).
+> **Step 5 is done, $0 (§12.5):** the box is on all 567 trial pages with two lists, and `/privacy/` is written. It works with the made-up reader in three engines. He approved all 68 pieces of wording (~9:02 AM), and that questions about privacy go to GitHub's public issues.
+> **Next, step 6, about $0.10 of line 9:** a second workspace and key ($3 a month, 20 requests a minute), one step at a time with him; the real function on a private preview; 20 timed calls (row 8); every limit reached on purpose. The longest answers take about 26 seconds, past the 25 the plan gives a try: look at that limit first. The live function must be held to the lock by a test. §12.5 names two sentences of the privacy page to look at again there.
+> **Nothing that `demo/situation/lock.toml` names may change.** At the close: revoke the bypass secret (§12.2). D7 of Phase 6.5 comes right after 6.6.
+> **The money:** unchanged, $22.97 of $30, line 9 at $0.38 of $2.00.
+> It rides in the commit "phase 6.6: own-situation box on trial pages, privacy page": read its CI first.
+
+### 2026-12-30, ~6:25 PM (PHASE 6.6 STEP 4 DONE: SEVEN ROWS OF EIGHT MET)
 
 > **The last try met seven of the bar's eight rows and missed one** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.4, end; `demo/situation/result.json`). All 133 planted facts of the unseen reserve were put beside their rules, both times; the citations are at 95 in 100. **Missed: "nothing found, when something was plainly there", 10 of 200 where 6 were allowed.** By the rule, that is a miss. There is no third try: every set has been seen.
-> **First move tomorrow: his answer. Does the box ship?** Claude recommends yes. *What it costs:* the box launches with one row of its bar missed. **Decided with him already, ~6:20 PM: what a parent reads needs no word about a row or a bar,** only a plain caution that the AI can miss things and that every rule is worth reading; the full results, the miss with them, go on the methods page (Part B) and stay in the repo. The other way is to launch with the finder alone.
+> ~~**First move tomorrow: his answer. Does the box ship?**~~ *(yes, 2026-12-31)* Claude recommends yes. *What it costs:* the box launches with one row of its bar missed. **Decided with him already, ~6:20 PM: what a parent reads needs no word about a row or a bar,** only a plain caution that the AI can miss things and that every rule is worth reading; the full results, the miss with them, go on the methods page (Part B) and stay in the repo. The other way is to launch with the finder alone.
 > **If yes, step 5, in a fresh chat, $0:** the blue panel he picked built for good (`scratch/previews/situation-2026-12-30/` version d), about 45 pieces of wording for his approval, and the privacy page. Begin with a dated patch to that doc's §14 item 1, which says that the bar is met. Done when the page works with the made-up reader in three engines and he has approved every word.
 > **Nothing that `demo/situation/lock.toml` names may change** (the prompt `pair-v4`, `cut.ts`, `check.ts`, `request.ts`, `rules.ts`, the cases, the scoring): `make check` refuses it, and nothing clean is left to measure a change with.
 > **For step 6:** the longest answers take about 26 seconds, past the 25 the plan gives a try; look at that limit again. The live function must be held to the lock by a test.

@@ -8,7 +8,18 @@ import { REPOSITORY } from "../build";
 import { copy, entriesOf, readCopy } from "../copy";
 import { loadDemo } from "./read/demo";
 import { filesNamed, renderSite } from "./render";
-import { ABOUT, HELP, HOME, NOT_FOUND, ORIGIN, STORIES, previewPath, routesFor, trialPath } from "./routes";
+import {
+  ABOUT,
+  HELP,
+  HOME,
+  NOT_FOUND,
+  ORIGIN,
+  PRIVACY,
+  STORIES,
+  previewPath,
+  routesFor,
+  trialPath,
+} from "./routes";
 import { noticeParts, sayFrom } from "./words";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -19,6 +30,7 @@ const ASSETS = {
   script: "/assets/mode-abc.js",
   pageScript: "/assets/page-abc.js",
   finderScript: "/assets/trial-abc.js",
+  situationScript: "/situation.js",
   searchScript: "/search.js",
   fonts: ["/assets/a.woff2", "/assets/b.woff2"],
 };
@@ -45,10 +57,10 @@ const meta = (doc: Document, name: string) =>
 const NORA_TRIAL = trialPath("nora", demo.samples.get("all")!.sampled[0]!);
 
 describe("the pages", () => {
-  it("are 40, one for each address, and no two addresses equal", () => {
+  it("are 41, one for each address, and no two addresses equal", () => {
     const routes = routesFor(new Map([...demo.samples].map(([id, sample]) => [id, sample.sampled])));
-    expect(pages).toHaveLength(40);
-    expect(byPath.size).toBe(40);
+    expect(pages).toHaveLength(41);
+    expect(byPath.size).toBe(41);
     expect(pages.map((page) => page.path)).toEqual(routes.map((route) => route.path));
   });
 
@@ -126,7 +138,7 @@ describe("the pages", () => {
       expect(meta(doc, "twitter:card"), path).toBe("summary_large_image");
       images.add(meta(doc, "og:image")!);
     }
-    expect(images.size).toBe(40);
+    expect(images.size).toBe(41);
   });
 
   it("set the theme-color tags before the script", () => {
@@ -162,6 +174,7 @@ describe("the pages", () => {
     expect(title(NORA_TRIAL)).toBe(`${nct} beside Nora\u2019s made-up story | Nightingale Coxcomb`);
     expect(title(HELP)).toBe("Get help | Nightingale Coxcomb");
     expect(title(ABOUT)).toBe("About | Nightingale Coxcomb");
+    expect(title(PRIVACY)).toBe("Privacy | Nightingale Coxcomb");
     expect(title(NOT_FOUND)).toBe("Page not found | Nightingale Coxcomb");
     for (const [path, doc] of byPath) expect(meta(doc, "og:title"), path).toBe(doc.title);
   });
@@ -191,7 +204,7 @@ describe("the pages", () => {
   it("put the picture behind the header only where the doc says", () => {
     for (const [path, doc] of byPath) {
       const picture = doc.querySelector(".picture");
-      const plain = [HELP, ABOUT, NOT_FOUND].includes(path);
+      const plain = [HELP, ABOUT, PRIVACY, NOT_FOUND].includes(path);
       expect(picture === null, path).toBe(plain);
       expect(doc.querySelector("header.banner")!.classList.contains("over"), path).toBe(!plain);
       expect(doc.querySelector("main")!.classList.contains("sheet-wide"), path).toBe(
@@ -233,6 +246,7 @@ describe("the pages", () => {
       const footer = doc.querySelector("footer")!;
       expect(footer.textContent).toContain(say("independence"));
       expect(footer.querySelector("a")!.getAttribute("href")).toBe(HELP);
+      expect(footer.querySelectorAll("a")[1]!.getAttribute("href")).toBe(PRIVACY);
       const his = footer.querySelector(".copyright")!;
       expect(his.textContent, path).toBe("\u00a9 2026 sjtroxel. All rights reserved.");
       expect(his.querySelector("a")!.getAttribute("href")).toBe(REPOSITORY);
@@ -295,7 +309,7 @@ describe("the site's words", () => {
   });
 
   // He approved every sentence written so far, on 2026-12-26 and 2026-12-27 (Part A doc section 13), and Phase 6.5's 142 on
-  // 2026-12-29 (its doc section 13.8). A new one of Claude's is a draft again, and is
+  // 2026-12-29 (its doc section 13.8), and Phase 6.6's 68 on 2026-12-31 (its doc section 12.5). A new one of Claude's is a draft again, and is
   // added here until he approves it.
   it("that he has not approved are these, and no other", () => {
     const drafts = entriesOf(copy, "site").filter((e) => e.draft);

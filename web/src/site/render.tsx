@@ -16,6 +16,7 @@ import { FinderTrialPage } from "./pages/FinderTrialPage";
 import { HelpPage } from "./pages/HelpPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { PrivacyPage } from "./pages/PrivacyPage";
 import { StoryPage } from "./pages/StoryPage";
 import { TrialPage } from "./pages/TrialPage";
 import type { Preview } from "./preview";
@@ -33,6 +34,8 @@ export { BUILD } from "../build";
 export { FACES, previewSvg } from "./preview";
 export { fileOf, loadFinder, previewPath };
 export { pack } from "../situation/rules";
+export { madeUpReader } from "../situation/reader";
+export { serve } from "../situation/serve";
 export type { Assets };
 
 export interface Rendered {
@@ -53,6 +56,7 @@ interface PageParts {
   preview: Pick<Preview, "name" | "kicker" | "title" | "line" | "drawings">;
   follows?: boolean;
   asks?: boolean;
+  listens?: boolean;
   searches?: boolean;
 }
 
@@ -165,6 +169,21 @@ function parts(route: Route, say: Say, unfilled: Say, demo: Demo, finder: Finder
           drawings: ALL_FOUR,
         },
       };
+    case "privacy":
+      return {
+        title: titled(say("heading-privacy")),
+        line: say("privacy-description"),
+        picture: null,
+        wide: false,
+        body: <PrivacyPage say={say} />,
+        preview: {
+          name: "privacy",
+          kicker: null,
+          title: say("heading-privacy"),
+          line: say("privacy-description"),
+          drawings: ALL_FOUR,
+        },
+      };
     case "not-found":
       return {
         title: titled(say("heading-not-found")),
@@ -194,7 +213,7 @@ export interface RenderOptions {
 /** One page: its parts in the site's frame, with its head and its link-preview image. */
 function pageOf(path: string, found: PageParts, say: Say, { build, assets }: RenderOptions): Rendered {
   const { title, line, picture, wide, body, preview: shows } = found;
-  const { follows = false, asks = false, searches = false } = found;
+  const { follows = false, asks = false, listens = false, searches = false } = found;
   const { lead, advice, short } = noticeParts(say);
   const site = say("site-name");
   const preview: Preview = {
@@ -210,6 +229,7 @@ function pageOf(path: string, found: PageParts, say: Say, { build, assets }: Ren
     image: { path: previewPath(preview.name), alt },
     follows,
     asks,
+    listens,
     searches,
   };
   const markup = renderToStaticMarkup(
@@ -221,7 +241,7 @@ function pageOf(path: string, found: PageParts, say: Say, { build, assets }: Ren
   return { path, html, preview };
 }
 
-/** The 40 pages that are not the finder's trials. The home page names those, and holds what the search needs of them. */
+/** The 41 pages that are not the finder's trials. The home page names those, and holds what the search needs of them. */
 export function renderSite(options: RenderOptions, finder = loadFinder(options.root)): Rendered[] {
   const demo = loadDemo(
     options.root,
@@ -250,6 +270,7 @@ export function renderFinder(options: RenderOptions, finder = loadFinder(options
       wide: true,
       follows: trial.rules !== null,
       asks: true,
+      listens: trial.rules !== null,
       body: <FinderTrialPage say={say} trial={trial} snapshot={finder.snapshot} />,
       preview: {
         name: "trial",

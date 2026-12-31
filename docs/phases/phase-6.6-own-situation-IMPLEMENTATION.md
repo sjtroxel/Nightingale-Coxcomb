@@ -217,7 +217,7 @@ The scope calendar gives this phase 01/04 to 01/08, and Phase 6.5 closed five da
 | **2** `[done 12/30]` (§12.2) | **The skeleton, with no model:** the function on a protected preview answering made-up numbers. It settles what is unknown: the build, the packed rules, the slash, the logs, the cache, the address rule | one preview deploy; **commit** | 12/31 |
 | **3** `[done 12/30]` (§12.3) | The shared code; the runner and line 9; the made-up situations and their keys; development, at most three rounds | **commit before the first paid call;** typed yes a round | 01/01-01/02 |
 | **4** `[done 12/30]` (§12.4; the bar missed on one row of eight) | The lock; the measurement; the bar | **commit;** typed yes | 01/02-01/03 |
-| **5** | The page for good; the words; the privacy page | approves the words | 01/03-01/04 |
+| **5** `[done 12/31]` (§12.5) | The page for good; the words; the privacy page | approves the words | 01/03-01/04 |
 | **6** | **A second workspace: $3 a month, 20 requests a minute, US only, with a key of its own.** Then the real function on a protected preview: the 20 timed calls, each limit reached on purpose, both ways of turning it off | makes the workspace and key, one step at a time; the key goes straight into Vercel as a Secret and never on the laptop; typed yes | 01/05 |
 | **7** | Fresh readers; every screen in three engines; `docs/own-situation-explained.md`; **the bypass secret of §12.2 revoked;** the close | **commit** | 01/06 |
 
@@ -386,6 +386,25 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 - **For step 6:** the longest answer had 6,881 tokens, which at the speed measured is about 26 seconds, past the 25 that §7 gives a try. Only the trials with the most rules come near it. The time limit has to be looked at again before row 8 is timed.
 - **There is no third try. Whether the box ships is his to decide,** and both tries are published as they fell.
 
+### 12.5 Step 5: the page, the words and the privacy page
+
+**`[done 2026-12-31]`, $0. He approved the words at ~9:02 AM ("it all looks good to me so far tbh"), all 68 as drafted.** He decided at ~8:23 AM that the box ships (§14 item 1). On all 567 trials with two lists: `web/src/site/parts/Situation.tsx` holds every word the box can say, `web/src/site/finder/situation.ts` is its script, and `web/src/site/pages/PrivacyPage.tsx` is `/privacy/`, linked from the foot of every page, the search, the about page and the box. **It took 68 pieces of wording** (§11 said about 45; the privacy page took 25 of them).
+
+- **The local site runs the real function** with its made-up reader (`web/vite.config.ts`), so what a browser sends, and the function's own check that it comes from this site's pages, are the real ones in all three engines. It has no limits there; those are tried on the preview, in step 6.
+- **A rule is named by its place in the trial** (`data-line` on its card). For all 567 trials the page names the very rules the function answers for, with the same sum. 22 trials write their second list first, and it makes no difference.
+- **Four things differ from the preview he picked,** each small:
+  1. The form has a "Clear what I wrote" button of its own, for a shared computer; the preview had one only after a reading.
+  2. On a second trial's page the button says "Use what you wrote before".
+  3. Opening the box doesn't jump to the text box: on a phone the keyboard would have covered what to leave out.
+  4. A text over 3,000 characters is not cut short without a word. The page says to make it shorter.
+- **When the box is closed for the day it says so on opening, and asks for no words.** Whoever has begun to write by then keeps them in sight.
+- **"Change what I wrote" leaves the sentences on the cards** until the next text is sent. Sending, stopping and clearing take them off, so old words never stand beside a new reading.
+- **What the browsers found and no test had:** two scripts on one page share their outermost names, and shortened, both were called `e`. Every script now stands in a function of its own, and `check-dist` refuses one that doesn't.
+- **24 breaks on purpose:** 23 caught at first, and all 24 after one test was made stricter (the sentence printed under a question). An unbroken copy passed beside them.
+- **In real browsers:** four states of the box (a warning, a result, nothing placed, closed) and the printed sheet at 12 sizes in Chromium, Firefox and Safari's engine: nothing found. Scripts are 12.4 KB of 25, the heaviest page 38.8 KB of 45.
+- **To look at again in step 6:** "This site doesn't keep them" and what the privacy page says of Anthropic, once it is seen whether the Console shows him what was sent (§15); and that the privacy page names Haiku and the United States, which hold only when the live function is built so.
+- **Questions about privacy go to the project's GitHub issues** (his, 2026-12-31, as recommended). They are public, and the page says so. The other way was an address of his on the site.
+
 ## 13. Checks in code, added to Phase 6.5's
 
 1. **Only numbers.** The check is fed hundreds of made-up answers: words, HTML, a missing rule, a rule twice, a number that doesn't exist, a negative one, a fraction, half an answer, a refusal, another model's name. The page shows either valid pairs or the failure line.
@@ -403,7 +422,8 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 
 The scope doc's seven, made exact:
 
-1. The bar of §10.2 is met, and `demo/situation/result.json` holds every try, whichever way it fell. *(2026-12-30: it was missed on one row, so this item cannot be met as written. If he decides that the box ships, his decision goes here, dated.)* `make check` rebuilds it from the saved replies.
+1. The bar of §10.2 is met, and `demo/situation/result.json` holds every try, whichever way it fell. `make check` rebuilds it from the saved replies.
+   **Patched 2026-12-31, ~8:23 AM: THE BOX SHIPS (his, as recommended), with the bar missed on one row of eight:** "nothing found, when something was plainly there", 10 of 200 where 6 were allowed (§12.4). The bar did not move and there is no third try. So this item reads: seven of the eight rows are met, the eighth is published as missed on the methods page (Part B) and in the repo, and the page tells a parent in plain words that the AI can miss things and that every rule is worth reading.
 2. §13 item 1's tests pass, and a reading of the code finds no other way for the model's text to reach the page.
 3. §13 items 3, 4 and 5 pass.
 4. **Each limit of §9 was reached on purpose on the preview,** the page behaved, and both ways of turning it off were used. What could only be tested by a made-up error (the month's maximum) is named as such.

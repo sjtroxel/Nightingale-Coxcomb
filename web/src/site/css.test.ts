@@ -71,6 +71,8 @@ describe("print.css", () => {
         ".places > summary::before",
         ".q-choose",
         ".q-print",
+        ".sit-buttons",
+        ".sit:not(.sit-done)",
         ".site .end",
         ".skip",
         ".where:not([open])",

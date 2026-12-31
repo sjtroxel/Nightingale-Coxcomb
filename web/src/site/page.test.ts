@@ -62,6 +62,16 @@ describe("the list that follows the reader", () => {
     }
   });
 
+  it("passes over a section that is hidden, which has no place on the page", async () => {
+    document.getElementById("b")!.hidden = true;
+    Object.assign(PLACES, { a: 10, b: 0 });
+    await run();
+    expect(marked()).toEqual(["#a"]);
+    document.getElementById("b")!.hidden = false;
+    scroll();
+    await vi.waitFor(() => expect(marked()).toEqual(["#b"]));
+  });
+
   it("closes on Escape and gives the focus back", async () => {
     await run();
     list().open = true;

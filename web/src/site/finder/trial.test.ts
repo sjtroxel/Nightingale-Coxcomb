@@ -21,6 +21,7 @@ const OPTIONS = {
     script: "/m.js",
     pageScript: "/p.js",
     finderScript: "/f.js",
+    situationScript: "/situation.js",
     searchScript: "/search.js",
     fonts: [],
   },
@@ -230,14 +231,14 @@ describe("choosing rules and writing notes", () => {
   });
 
   it("a note opens under a checked rule, is not remembered or read by the browser, and says what it is", () => {
-    expect(document.querySelector("textarea")).toBeNull();
+    expect(document.querySelector(".questions textarea")).toBeNull();
     box(1).click();
     const area = item(1).querySelector("textarea")!;
     expect([area.getAttribute("autocomplete"), area.getAttribute("spellcheck")]).toEqual(["off", "false"]);
     expect(area.hasAttribute("name")).toBe(false);
     expect(item(1).querySelector<HTMLLabelElement>(".note label")!.htmlFor).toBe(area.id);
     expect(words(".note label")).toBe(say("note-label"));
-    expect(document.querySelectorAll("textarea")).toHaveLength(1);
+    expect(document.querySelectorAll(".questions textarea")).toHaveLength(1);
   });
 
   it("a note survives its rule being unchecked by mistake, and is hidden until it is checked again", () => {

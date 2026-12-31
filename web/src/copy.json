@@ -1459,6 +1459,349 @@
           "key": "other-live",
           "voice": "own",
           "text": "Search ClinicalTrials.gov for childhood cancer"
+        },
+        {
+          "key": "own-heading",
+          "voice": "own",
+          "text": "Read these rules beside your own situation"
+        },
+        {
+          "key": "own-intro",
+          "voice": "own",
+          "text": "Write what is going on, in your own words. This page will put your sentences beside the rules they seem to be about, so you can see what to ask."
+        },
+        {
+          "key": "own-who",
+          "voice": "own",
+          "text": "For a parent, a guardian or an adult patient, 18 or older."
+        },
+        {
+          "key": "own-open",
+          "voice": "own",
+          "text": "Write about your situation"
+        },
+        {
+          "key": "own-open-again",
+          "voice": "own",
+          "text": "Use what you wrote before"
+        },
+        {
+          "key": "own-helps",
+          "voice": "own",
+          "text": "It helps to say how old they are, the diagnosis in the words you were given, what treatment they have had and about when, how they are now, and any other illness."
+        },
+        {
+          "key": "own-leave",
+          "voice": "own",
+          "text": "Please leave out names, birth dates, hospitals and record numbers."
+        },
+        {
+          "key": "own-label",
+          "voice": "own",
+          "text": "What is going on"
+        },
+        {
+          "key": "own-count",
+          "voice": "own",
+          "text": "{count} of 3,000 characters",
+          "slots": ["count"]
+        },
+        {
+          "key": "own-kept",
+          "voice": "own",
+          "text": "Your words stay in this tab until you close it or clear them."
+        },
+        {
+          "key": "own-sent-lead",
+          "voice": "own",
+          "text": "What happens to your words"
+        },
+        {
+          "key": "own-sent",
+          "voice": "own",
+          "text": "They go, with this trial's number, to Vercel, the company that runs this site's pages. From there they go to Anthropic, the company whose AI reads them beside the trial's rules. Anthropic deletes them within 30 days, or keeps them for up to 2 years if its safety checks flag them. This site doesn't keep them."
+        },
+        {
+          "key": "own-consent",
+          "voice": "own",
+          "text": "I'm 18 or older, this is about me or a child in my care, and I agree to send what I wrote to be read by an AI."
+        },
+        {
+          "key": "own-button",
+          "voice": "own",
+          "text": "Put my words beside the rules"
+        },
+        {
+          "key": "own-need-words",
+          "voice": "own",
+          "text": "Please write something first."
+        },
+        {
+          "key": "own-need-shorter",
+          "voice": "own",
+          "text": "Please make it a little shorter. It can be up to 3,000 characters."
+        },
+        {
+          "key": "own-need-consent",
+          "voice": "own",
+          "text": "Please check the box above first."
+        },
+        {
+          "key": "own-found",
+          "voice": "own",
+          "text": "This looks like something that could identify someone:"
+        },
+        {
+          "key": "own-found-more",
+          "voice": "own",
+          "text": "You could take it out, or give a month and year instead of a date. Or you can send it as it is."
+        },
+        {
+          "key": "own-as-is",
+          "voice": "own",
+          "text": "Send it as it is"
+        },
+        {
+          "key": "own-wait",
+          "voice": "own",
+          "text": "Reading. This can take up to half a minute."
+        },
+        {
+          "key": "own-stop",
+          "voice": "own",
+          "text": "Stop"
+        },
+        {
+          "key": "own-privacy",
+          "voice": "own",
+          "text": "More about privacy"
+        },
+        {
+          "key": "own-people",
+          "voice": "own",
+          "text": "This can't answer questions or give advice. Your care team can, and so can the National Cancer Institute, free, at {phone}. If it all feels like too much, you can call or text {crisis} at any hour in the United States. It's free and confidential.",
+          "slots": ["phone", "crisis"]
+        },
+        {
+          "key": "own-done",
+          "voice": "own",
+          "text": "What you wrote, and the rules it seems to be about"
+        },
+        {
+          "key": "own-about",
+          "voice": "own",
+          "text": "An AI model chose where each sentence goes. It can miss things, or put one in the wrong place, so every rule is still worth reading."
+        },
+        {
+          "key": "own-verdict",
+          "voice": "own",
+          "text": "A sentence beside a rule only means that both seem to be about the same thing. It doesn't say what that means for you, because only the trial's own team can tell you that."
+        },
+        {
+          "key": "own-wrote",
+          "voice": "own",
+          "text": "You wrote"
+        },
+        {
+          "key": "own-none",
+          "voice": "own",
+          "text": "Nothing you wrote seemed to be about this rule. It may be one to ask about."
+        },
+        {
+          "key": "own-rest",
+          "voice": "own",
+          "text": "This didn't seem to be about one of this trial's rules. It can still matter, and you can tell your care team."
+        },
+        {
+          "key": "own-nothing",
+          "voice": "own",
+          "text": "Nothing you wrote seemed to be about this trial's rules. The AI may have missed something, or there may not have been much for it to go on. You can add more and try again. Every rule is still below to read, and you can ask your care team about any of them."
+        },
+        {
+          "key": "own-change",
+          "voice": "own",
+          "text": "Change what I wrote"
+        },
+        {
+          "key": "own-clear",
+          "voice": "own",
+          "text": "Clear what I wrote"
+        },
+        {
+          "key": "own-off",
+          "voice": "own",
+          "text": "This part of the page is turned off for now."
+        },
+        {
+          "key": "own-day",
+          "voice": "own",
+          "text": "This has been used as many times as it can be today. It opens again tomorrow."
+        },
+        {
+          "key": "own-month",
+          "voice": "own",
+          "text": "This has been used as many times as it can be this month. It opens again next month."
+        },
+        {
+          "key": "own-address",
+          "voice": "own",
+          "text": "This has been used many times from your internet connection in the last few minutes. Please try again in ten minutes."
+        },
+        {
+          "key": "own-old-page",
+          "voice": "own",
+          "text": "This site has a newer copy of this trial's rules than the page you have open. Please reload the page and try again."
+        },
+        {
+          "key": "own-unreadable",
+          "voice": "own",
+          "text": "The AI's answer had a mistake in it, so none of it is shown. You can try again."
+        },
+        {
+          "key": "own-failed",
+          "voice": "own",
+          "text": "That didn't work this time. Please try again in a few minutes."
+        },
+        {
+          "key": "own-still",
+          "voice": "own",
+          "text": "Your words are still in the box, and the rest of this page works as always."
+        },
+        {
+          "key": "own-rest-works",
+          "voice": "own",
+          "text": "The rest of this page works as always."
+        },
+        {
+          "key": "heading-privacy",
+          "voice": "own",
+          "text": "Privacy"
+        },
+        {
+          "key": "privacy-description",
+          "voice": "own",
+          "text": "What this site sends, where it goes, and what is kept."
+        },
+        {
+          "key": "privacy-short",
+          "voice": "own",
+          "text": "This site has no accounts, no ads and no tracking. The one part that sends anything you write is the box on a clinical trial's page where you can write about your own situation, and it sends only when you press its button."
+        },
+        {
+          "key": "privacy-look",
+          "voice": "own",
+          "text": "When you look up a trial"
+        },
+        {
+          "key": "privacy-look-page",
+          "voice": "own",
+          "text": "When you open a trial's page from the search, your browser asks ClinicalTrials.gov whether that trial's rules have changed. That names the trial, and nothing about you."
+        },
+        {
+          "key": "privacy-look-notes",
+          "voice": "own",
+          "text": "The questions you choose and the notes you write stay in the open page. They aren't saved or sent."
+        },
+        {
+          "key": "privacy-own",
+          "voice": "own",
+          "text": "When you write about your own situation"
+        },
+        {
+          "key": "privacy-own-before",
+          "voice": "own",
+          "text": "Nothing goes anywhere until you check the box and press the button. Then this page first looks, on your own device, for phone numbers, email addresses, full dates and long numbers, and asks you about any it finds. It can't spot a name, so please leave names out."
+        },
+        {
+          "key": "privacy-own-path",
+          "voice": "own",
+          "text": "Your words then go, with the trial's number, to Vercel, the company that hosts this site. A small program there adds the trial's rules and passes your words to Anthropic, where an AI model named Claude Haiku reads them in the United States. The answer is only a list of numbers that says which sentence goes beside which rule."
+        },
+        {
+          "key": "privacy-own-anthropic",
+          "voice": "own",
+          "text": "Anthropic says it deletes what it was sent within 30 days. If its safety checks flag something as against its rules, it can keep that for up to 2 years, and the scores from those checks for up to 7. Its terms say it may not train its models on what you wrote."
+        },
+        {
+          "key": "privacy-own-vercel",
+          "voice": "own",
+          "text": "This site's program doesn't write your words down. Its record of each reading says when it happened, how long it took and whether it worked, and not who asked or about which trial. Vercel can use what passes through some sites to train AI, and that setting is turned off for this one."
+        },
+        {
+          "key": "privacy-own-address",
+          "voice": "own",
+          "text": "Like any company that hosts a website, Vercel can see the internet address each visit comes from. So that a few visitors can't use up everyone's readings for the day, this site's program counts how many come from one address. It uses a scrambled form of the address and forgets it after about ten minutes."
+        },
+        {
+          "key": "privacy-device",
+          "voice": "own",
+          "text": "What stays on your device"
+        },
+        {
+          "key": "privacy-device-words",
+          "voice": "own",
+          "text": "What you write in that box stays in the tab, so you don't have to type it again for another trial. It is gone when you clear it or close the tab. Some browsers bring it back if you reopen a tab you closed, so on a shared computer, please clear it before you leave."
+        },
+        {
+          "key": "privacy-device-mode",
+          "voice": "own",
+          "text": "If you choose the morning or night colors, your browser remembers that. The site saves nothing else."
+        },
+        {
+          "key": "privacy-undo",
+          "voice": "own",
+          "text": "What can't be undone"
+        },
+        {
+          "key": "privacy-undo-words",
+          "voice": "own",
+          "text": "Once you press the button, this site has no way to call your words back or have them deleted sooner."
+        },
+        {
+          "key": "privacy-ask",
+          "voice": "own",
+          "text": "How to ask about this"
+        },
+        {
+          "key": "privacy-ask-words",
+          "voice": "own",
+          "text": "You can ask on this project's page on GitHub. Anyone can read what is written there, so please leave out anything about your child."
+        },
+        {
+          "key": "privacy-ask-link",
+          "voice": "own",
+          "text": "Ask a question on GitHub"
+        },
+        {
+          "key": "privacy-sources",
+          "voice": "own",
+          "text": "Where this comes from"
+        },
+        {
+          "key": "privacy-sources-words",
+          "voice": "own",
+          "text": "What is said here about Anthropic and Vercel was read on their own pages on {read}:",
+          "slots": ["read"]
+        },
+        {
+          "key": "privacy-source-kept",
+          "voice": "own",
+          "text": "How long Anthropic keeps what it is sent"
+        },
+        {
+          "key": "privacy-source-anthropic",
+          "voice": "own",
+          "text": "Anthropic's terms"
+        },
+        {
+          "key": "privacy-source-vercel",
+          "voice": "own",
+          "text": "Vercel's terms"
+        },
+        {
+          "key": "about-own",
+          "voice": "own",
+          "text": "On a trial's page you can also write about your own situation. That is sent, and only when you press the button there: it goes through this site's host to an AI, and this site doesn't keep it."
         }
       ]
     }

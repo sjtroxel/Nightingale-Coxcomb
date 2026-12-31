@@ -40,6 +40,7 @@ const assets = {
   script: address("src/site/mode.ts"),
   pageScript: address("src/site/page.ts"),
   finderScript: address("src/site/finder/trial.ts"),
+  situationScript: address("src/site/finder/situation.ts"),
   searchScript: address("src/site/finder/search.ts"),
   // The two upright fonts are fetched first.
   fonts: [

@@ -54,7 +54,13 @@ export function FinderCard({ say, nct, list, card, level, words, asked, explaine
   const id = cardId(list, number);
   const values = { number: String(number) };
   return (
-    <article className={asked ? "card" : "card quiet"} id={id} aria-labelledby={`${id}-n`}>
+    <article
+      className={asked ? "card" : "card quiet"}
+      id={id}
+      // The rule's place in the trial, which is how the site's function names it.
+      data-line={asked && card.line.position}
+      aria-labelledby={`${id}-n`}
+    >
       <Said
         say={say}
         nct={nct}

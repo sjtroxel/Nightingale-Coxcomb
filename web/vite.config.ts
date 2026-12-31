@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 import type { ViteUserConfig } from "vitest/config";
@@ -107,6 +107,72 @@ function notFoundPage(): Plugin {
 }
 
 /**
+ * Puts each of the reader's scripts in a function of its own. They are classic scripts, so their outermost names are the page's:
+ * two on one page, each shortened to `e`, broke each other (2026-12-31).
+ */
+function eachOnItsOwn(): Plugin {
+  return {
+    name: "each-on-its-own",
+    generateBundle(_, bundle) {
+      for (const file of Object.values(bundle))
+        if (file.type === "chunk") file.code = `(()=>{${file.code.trim()}\n})();\n`;
+    },
+  };
+}
+
+/** More than any browser check asks for: the limits are tried on a preview and in the tests, not here. */
+const NO_LIMIT = { day: Infinity, address: Infinity };
+
+/**
+ * `vite preview` answers `/api/beside/` with the site's own function (src/situation/serve.ts) and its made-up reader, as the build
+ * left them, so that the whole box can be used on a laptop and in CI. It asks no model and nobody else.
+ */
+function situationFunction(): Plugin {
+  return {
+    name: "situation-function",
+    configurePreviewServer(server) {
+      const { root: web } = server.config;
+      let run: Promise<(request: Request) => Promise<Response>> | null = null;
+      const load = async () => {
+        const site = await import(pathToFileURL(join(web, "node_modules/.site-build/render.js")).href);
+        const packed = JSON.parse(readFileSync(join(web, "build/rules.json"), "utf8"));
+        return site.serve({
+          reader: site.madeUpReader,
+          packed: () => packed,
+          counts: { get: async () => null, set: async () => {} },
+          limits: NO_LIMIT,
+          secret: "a laptop",
+          now: () => new Date(),
+          print: () => {},
+        });
+      };
+      server.middlewares.use((request, response, next) => {
+        if (request.url !== "/api/beside/") return next();
+        const answer = async () => {
+          const parts: Buffer[] = [];
+          for await (const part of request) parts.push(part as Buffer);
+          const { method = "GET" } = request;
+          const reply = await (
+            await (run ??= load())
+          )(
+            new Request(`http://${request.headers.host}/api/beside/`, {
+              method,
+              headers: Object.entries(request.headers).map(([name, value]) => [name, String(value)]),
+              ...(method === "POST" && { body: Buffer.concat(parts) }),
+            }),
+          );
+          response.statusCode = reply.status;
+          for (const [name, value] of [...Object.entries(SECURITY_HEADERS), ...reply.headers])
+            response.setHeader(name, value);
+          response.end(await reply.text());
+        };
+        answer().catch(next);
+      });
+    },
+  };
+}
+
+/**
  * The whole configuration, from the git state it is given (so a test can hand it a made-up one). `npm run build` runs it
  * twice: once for the stylesheet, its fonts and pictures and the reader's scripts, and once, as an SSR build, for the
  * code that writes the pages (src/site/render.tsx), which `scripts/prerender.mjs` then runs.
@@ -114,7 +180,7 @@ function notFoundPage(): Plugin {
 export function configFor(git: Git, isSsrBuild = false): ViteUserConfig {
   const state = readBuildState(git);
   return {
-    plugins: [react(), notFoundPage()],
+    plugins: [react(), ...(isSsrBuild ? [] : [eachOnItsOwn()]), situationFunction(), notFoundPage()],
     // Pages are files in folders, not one app: an unknown address is a 404, never the home page.
     appType: "mpa",
     // Two constants, replaced at build time (src/build.ts reads them). Tests never read the real git state through
@@ -139,6 +205,7 @@ export function configFor(git: Git, isSsrBuild = false): ViteUserConfig {
               mode: "src/site/mode.ts",
               page: "src/site/page.ts",
               trial: "src/site/finder/trial.ts",
+              situation: "src/site/finder/situation.ts",
               search: "src/site/finder/search.ts",
             },
           },
