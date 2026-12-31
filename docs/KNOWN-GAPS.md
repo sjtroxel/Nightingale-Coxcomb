@@ -2,16 +2,16 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-30, ~6:15 PM (PHASE 6.6 STEP 4: THE FIRST TRY MISSED ON TWO ROWS; ONE LAST TRY, WITH A PRACTICE ROUND FIRST)
+## START HERE — where things stand, 2026-12-30, ~6:25 PM (PHASE 6.6 STEP 4 DONE: SEVEN ROWS OF EIGHT MET; WHETHER THE BOX SHIPS IS HIS)
 
-> **`measure-1` missed** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.4; `demo/situation/result.json`). Six rows of eight were met, the planted facts at 97 in 100 among them. Missed: the settled citations, 84 in 100 where 90 was asked, and "nothing found, when something was plainly there", 20 of 200 where 6 were allowed. Both have one cause: a rule that asks for another cancer or a relapse was often left empty, though the parent had said what the child has.
-> **He decided (~5:51 PM): one last try on Haiku, and a fourth practice round before it.** `pair-v4` is written and locked.
-> **Next, once this commit is made ("phase 6.6: first measurement missed, prompt v4 locked"): `bash scratch/next.sh`,** which sends the practice round `dev-4` (32 requests, about 3 cents). Claude reads it against the rule in §12.4. If it holds, `next.sh` is changed to send `measure-2` (sets A and the reserve, about 10 cents) with no other commit. **There is no third try:** if it misses, whether the box ships is his to decide, and the miss is published either way.
-> **Sonnet is out:** about 3.5 cents a reading, where the bar allows 0.6.
-> **CI runs `make check` as four jobs at once since the same day** (`.github/workflows/ci.yml`): one after another it had come to nine minutes or more; the first run of the four took three. A test holds the four to the whole.
-> **Built and pushed before it** (`29f1c89`): the shared code, 40 made-up situations with their keys, and the runner on line 9. A second session marked the same rules without seeing the keys and agreed with all 341 pairs; it is the same model as the keys' writer, so that rules out slips and not a shared blind spot.
-> **The runner refuses the measurement's own sets (A, B and the reserve) until step 4's lock exists.** They are seen once, and nothing may be tuned on them.
-> **The money:** line 9 is at $0.24 of $2.00, the project at $22.83 of $30. The ledger still computes the Anthropic balance from the reading of 12/28, before his $10 top-up ($0.65, where the truth is about $10.72). That errs on the safe side and is enough for a round; the first run in January asks for a fresh reading by itself.
+> **The last try met seven of the bar's eight rows and missed one** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.4, end; `demo/situation/result.json`). All 133 planted facts of the unseen reserve were put beside their rules, both times; the citations are at 95 in 100. **Missed: "nothing found, when something was plainly there", 10 of 200 where 6 were allowed.** By the rule, that is a miss. There is no third try: every set has been seen.
+> **First move tomorrow: his answer. Does the box ship?** Claude recommends yes. *What it costs:* the box launches with one row of its bar missed. **Decided with him already, ~6:20 PM: what a parent reads needs no word about a row or a bar,** only a plain caution that the AI can miss things and that every rule is worth reading; the full results, the miss with them, go on the methods page (Part B) and stay in the repo. The other way is to launch with the finder alone.
+> **If yes, step 5, in a fresh chat, $0:** the blue panel he picked built for good (`scratch/previews/situation-2026-12-30/` version d), about 45 pieces of wording for his approval, and the privacy page. Begin with a dated patch to that doc's §14 item 1, which says that the bar is met. Done when the page works with the made-up reader in three engines and he has approved every word.
+> **Nothing that `demo/situation/lock.toml` names may change** (the prompt `pair-v4`, `cut.ts`, `check.ts`, `request.ts`, `rules.ts`, the cases, the scoring): `make check` refuses it, and nothing clean is left to measure a change with.
+> **For step 6:** the longest answers take about 26 seconds, past the 25 the plan gives a try; look at that limit again. The live function must be held to the lock by a test.
+> It rides in the commit "phase 6.6: last measurement, seven rows of eight": read its CI first.
+> **CI runs `make check` as four jobs at once** (`.github/workflows/ci.yml`): one after another it had come to nine minutes or more, and the first run of the four took three. A test holds the four to the whole. A paid run needs his commit, not a green CI.
+> **The money:** line 9 is at $0.38 of $2.00, the project at $22.97 of $30. The ledger still computes the Anthropic balance from the reading of 12/28, before his $10 top-up ($0.51, where the truth is about $10.58). The first run in January asks for a fresh reading by itself.
 > **At the close of 6.6:** revoke the bypass secret that `vercel curl` made on the Vercel project (§12.2).
 > **D7 of Phase 6.5** (say whether a trial is for a cancer just found or one that came back) is built right after 6.6 closes, about a day.
 

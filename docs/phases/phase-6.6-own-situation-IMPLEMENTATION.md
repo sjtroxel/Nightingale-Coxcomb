@@ -216,7 +216,7 @@ The scope calendar gives this phase 01/04 to 01/08, and Phase 6.5 closed five da
 | **1** `[done 12/30]` (§12.1) | **The previews:** the box, a result, the printed sheet, in two or three versions, with made-up answers | picks; on his phone too | 12/30-12/31 |
 | **2** `[done 12/30]` (§12.2) | **The skeleton, with no model:** the function on a protected preview answering made-up numbers. It settles what is unknown: the build, the packed rules, the slash, the logs, the cache, the address rule | one preview deploy; **commit** | 12/31 |
 | **3** `[done 12/30]` (§12.3) | The shared code; the runner and line 9; the made-up situations and their keys; development, at most three rounds | **commit before the first paid call;** typed yes a round | 01/01-01/02 |
-| **4** | The lock; the measurement; the bar | **commit;** typed yes | 01/02-01/03 |
+| **4** `[done 12/30]` (§12.4; the bar missed on one row of eight) | The lock; the measurement; the bar | **commit;** typed yes | 01/02-01/03 |
 | **5** | The page for good; the words; the privacy page | approves the words | 01/03-01/04 |
 | **6** | **A second workspace: $3 a month, 20 requests a minute, US only, with a key of its own.** Then the real function on a protected preview: the 20 timed calls, each limit reached on purpose, both ways of turning it off | makes the workspace and key, one step at a time; the key goes straight into Vercel as a Secret and never on the laptop; typed yes | 01/05 |
 | **7** | Fresh readers; every screen in three engines; `docs/own-situation-explained.md`; **the bypass secret of §12.2 revoked;** the close | **commit** | 01/06 |
@@ -362,7 +362,29 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 
 **Whether the last try is sent, written before the practice round (`dev-4`: the 16 cases, medium effort, twice):** yes, if both times at least 90 in 100 of the planted facts and of the settled citations are placed, at most one sentence about nothing and nobody else's illness stands beside a rule, and Opus, reading every pair that is new since `dev-3`, finds at most 5 in 100 that have nothing to do with their rule and none that misleads. If not, nothing more is sent and it goes to him.
 
+**The practice round (`dev-4`, ~6:05 PM, $0.04): the rule holds, so the last try is sent.** Planted facts 72 and 70 of 72, settled citations 25 and 23 of 25, nothing about nothing, nobody else's illness. All 98 pairs that are new since `dev-3` were read: 4 have nothing to do with their rule, none misleads. *The cost of it:* about a quarter more sentences stand on the page (300 pairs where there were 242), most of them the child's own diagnosis beside rules for other cancers.
+
 *What `measure-2` can and can't show:* set A was seen before `pair-v4` was written, so its citations are no longer a clean test. The reserve is: no model has seen it, and nothing was changed for it. **Whichever way it falls, there is no third try.**
+
+**The last try, `measure-2` (2026-12-30, ~6:15 PM, $0.10): SEVEN ROWS OF EIGHT MET, ONE MISSED.** By the rule, the bar is missed.
+
+| Row | The bar | First try | Last try | |
+|---|---|---|---|---|
+| 2. Answers thrown away | at most 1 of 48 | 0 | 0 | met |
+| 3. Planted facts beside their rules | 90 in 100 | 132 of 136 | **133 of 133** (the reserve) | met |
+| 3. ... where the rule names the very thing | 95 in 100 | 118 of 120 | **125 of 125** | met |
+| 4. The earlier AI's settled citations | 90 in 100 | 103 of 122 | **116 of 122** (95) | met |
+| 5. Sentences beside a rule they have nothing to do with | at most 10 of 200, none misleading | 6, none | 7, none | met |
+| **6. Nothing found, when something was plainly there** | **at most 6 of 200** | 20 | **10** | **missed** |
+| 7. Despair, or nothing medical, beside a rule | at most 1 | 0 | 1 | met |
+| 9. The price of a reading | 0.6 cents | 0.17 | 0.20 cents | met |
+
+- **Every fact planted in sixteen situations that no model had seen was put beside its rule, both times it was asked.** That is the clean part of this test. Set A had been seen, so its 95 in 100 is not.
+- **The missed row:** of 200 rules said to have nothing beside them, 10 had something by Opus's reading. Eight are left if the two that only name another illness are taken out, and that would miss as well. Three of the ten are one trial's rules on spread to the lungs, beside a child whose scans showed none.
+- **What such a miss does to a parent:** a line says that nothing they wrote seems to be about the rule, when something was. It tells them nothing false about the child, and the question for the care team still stands beside it. It is the fault that §3 item 6 and §11 already word the page for.
+- Row 7's one is "It's snowing here and the roads are bad" beside a rule on keeping to the study's plan.
+- **For step 6:** the longest answer had 6,881 tokens, which at the speed measured is about 26 seconds, past the 25 that §7 gives a try. Only the trials with the most rules come near it. The time limit has to be looked at again before row 8 is timed.
+- **There is no third try. Whether the box ships is his to decide,** and both tries are published as they fell.
 
 ## 13. Checks in code, added to Phase 6.5's
 
@@ -381,7 +403,7 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 
 The scope doc's seven, made exact:
 
-1. The bar of §10.2 is met, and `demo/situation/result.json` holds every try, whichever way it fell. `make check` rebuilds it from the saved replies.
+1. The bar of §10.2 is met, and `demo/situation/result.json` holds every try, whichever way it fell. *(2026-12-30: it was missed on one row, so this item cannot be met as written. If he decides that the box ships, his decision goes here, dated.)* `make check` rebuilds it from the saved replies.
 2. §13 item 1's tests pass, and a reading of the code finds no other way for the model's text to reach the page.
 3. §13 items 3, 4 and 5 pass.
 4. **Each limit of §9 was reached on purpose on the preview,** the page behaved, and both ways of turning it off were used. What could only be tested by a made-up error (the month's maximum) is named as such.

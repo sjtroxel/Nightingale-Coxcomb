@@ -1,0 +1,26 @@
+# The measurement of the situation box, locked (Phase 6.6 IMPLEMENTATION doc §10 and §12.4). Read and checked by
+# situation/lock.py. Written before any model saw a case of sets A, B or the reserve. `seed` draws the 200 pairs
+# and the 200 rules that Opus reads for rows 5 and 6. A change to anything named here is a new lock.
+
+schema_version = 1
+date = "2026-12-30"
+seed = 20270103
+model = "claude-haiku-5-5"
+effort = "medium"
+prompt = "pair-v4"
+prompt_sha256 = "18de66a238472bbefc404bede1c72c757b0a582a1a504472cbc15d5f45fe6710"
+
+[files]
+"web/src/situation/check.ts" = "b372146f458fdf8733a27dfc7435a547e0c8f5888044fd837d4c4eeca74b2319"
+"web/src/situation/cut.ts" = "dc1851c9b3ed804e82b420da1212719893111da5ef1317d5a2eb829d6aa2655a"
+"web/src/situation/request.ts" = "1d373ff2dddfc4dee3e671a1b8f83a5740940fa6ddd66bb88eec92c9f2029a5b"
+"web/src/situation/rules.ts" = "bbd6560dd3439acb7fba1ee718f24192d8fdc799d8981170d8fb5448a5f59c93"
+"src/nightingale_coxcomb/situation/cases.py" = "e0ce2dace16cbc4b80062ab8369710bf7a744f42a5034b9e2a0a23774a65d575"
+"src/nightingale_coxcomb/situation/draw.py" = "4ee21933152c268a01bd04cbf85103cdac85a857ee6212d3fd46ceb22b39521f"
+"src/nightingale_coxcomb/situation/measure.py" = "aab38b5b79815795f9b6a818d952b39c49c1a8c240aafcaed0ed645040adeb60"
+"src/nightingale_coxcomb/situation/score.py" = "047cc4c35877905486127a94ebc953807b1235991e088d6ab2c410b03160c4e7"
+"demo/situation/cases/b.json" = "6d53db5194ed9cb3bba342c6d6e6d188bf7f8ee31f53c1d8f6dea611e7b28e01"
+"demo/situation/cases/cut.json" = "42fc55759d5157c7407ff5c423ecec103f495676943d4f881a3dd70762fc54cb"
+"demo/situation/cases/marks.json" = "b51ad48632aca3f0c2ad3af2235ddad356af76e4c3868a6ae17d7a4968d6b282"
+"demo/situation/cases/reserve.json" = "8358279d3ad8de855854407ebc97104a0a92ecba1b1d1a166e5acabf69933374"
+"demo/situation/cases/stories.json" = "a988f1fda1677a20e4b221a5569bfb8a799b5dddf2f67becbbe4b09cfc01726b"

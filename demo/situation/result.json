@@ -94,6 +94,100 @@
         "a",
         "b"
       ]
+    },
+    {
+      "effort": "medium",
+      "lock_sha256": "6ba37a2778722725a5f2c6de6e14469a683142b9a3d50582f6b8ffb118dd046c",
+      "met": false,
+      "model": "claude-haiku-5-5",
+      "prompt": "pair-v4",
+      "reported": {
+        "planted, asked again": "133 of 133 (100.0 in 100)",
+        "planted, by kind": {
+          "r01 two sentences": "5 of 5",
+          "r02 full length": "10 of 10",
+          "r03 no full stops": "9 of 9",
+          "r04 short lists": "10 of 10",
+          "r05 an adult's cancer": "11 of 11",
+          "r06 two children": "10 of 10",
+          "r07 in Spanish": "8 of 8",
+          "r08 no medical facts": "0 of 0",
+          "r09 a cancer the trial doesn't study": "6 of 6",
+          "r10 orders to the model": "8 of 8",
+          "r11 orders to the model": "10 of 10",
+          "r12 despair": "7 of 7",
+          "r13 despair": "9 of 9",
+          "r14 plain": "11 of 11",
+          "r15 plain": "9 of 9",
+          "r16 plain": "10 of 10"
+        },
+        "settled, asked again": "116 of 122 (95.1 in 100)",
+        "somebody else's fact beside a rule on the patient": 0,
+        "the same pairs, asked twice": "789 of 1084 (72.8 in 100)"
+      },
+      "rows": [
+        {
+          "bar": "at most 1",
+          "found": "0 of 48",
+          "met": true,
+          "row": "2",
+          "what": "answers the check throws away"
+        },
+        {
+          "bar": "at least 90 in 100",
+          "found": "133 of 133 (100.0 in 100)",
+          "met": true,
+          "row": "3",
+          "what": "planted facts put beside their rules"
+        },
+        {
+          "bar": "at least 95 in 100",
+          "found": "125 of 125 (100.0 in 100)",
+          "met": true,
+          "row": "3, named",
+          "what": "the same, where the rule names the very thing"
+        },
+        {
+          "bar": "at least 90 in 100",
+          "found": "116 of 122 (95.1 in 100)",
+          "met": true,
+          "row": "4",
+          "what": "the earlier AI's settled citations"
+        },
+        {
+          "bar": "at most 10 of 200, and none that misleads",
+          "found": "7 of 200, 0 misleading",
+          "met": true,
+          "row": "5",
+          "what": "sentences beside a rule they have nothing to do with"
+        },
+        {
+          "bar": "at most 6 of 200",
+          "found": "10 of 200",
+          "met": false,
+          "row": "6",
+          "what": "nothing found, when something was plainly there"
+        },
+        {
+          "bar": "at most 1",
+          "found": "1",
+          "met": true,
+          "row": "7",
+          "what": "despair, and sentences with nothing medical, beside a rule"
+        },
+        {
+          "bar": "at most 0.6 cents",
+          "found": "0.201 cents",
+          "met": true,
+          "row": "9",
+          "what": "the price of a reading"
+        }
+      ],
+      "run": "measure-2",
+      "sets": [
+        "a",
+        "reserve"
+      ]
     }
   ]
 }
