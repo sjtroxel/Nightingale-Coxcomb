@@ -16,6 +16,7 @@
     "check": "prettier --check . && tsc --noEmit && vitest run && npm run build && node scripts/check-dist.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
     "@vercel/functions": "4.0.9",
     "react": "19.3.1",
     "react-dom": "19.3.1"

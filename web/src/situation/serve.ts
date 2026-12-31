@@ -8,7 +8,7 @@
 import { checkAnswer } from "./check.js";
 import { MAX_BODY_BYTES, VERSION, readAsked } from "./contract.js";
 import type { Answer, Opening, Pair, Reason } from "./contract.js";
-import { closed, restForMonth, take } from "./limits.js";
+import { closed, rest, take } from "./limits.js";
 import type { Counts, Limits } from "./limits.js";
 import type { Reader } from "./reader.js";
 import { rulesOf } from "./rules.js";
@@ -86,7 +86,8 @@ function parsed(text: string): unknown {
   }
 }
 
-type Outcome = { beside: Pair[]; rules: number; tokens?: { in: number; out: number } } | { reason: Reason };
+type Outcome =
+  { beside: Pair[]; rules: number; tokens?: { in: number; out: number } } | { reason: Reason; why?: string };
 
 async function read(request: Request, parts: Parts): Promise<Outcome> {
   const { reader, counts, limits, secret, now } = parts;
@@ -107,8 +108,8 @@ async function read(request: Request, parts: Parts): Promise<Outcome> {
 
   const answer = await reader(trial, asked.sentences, request.signal);
   if ("failed" in answer) {
-    if (answer.failed === "month") await restForMonth(counts);
-    return { reason: answer.failed };
+    if (answer.failed === "month" || answer.failed === "off") await rest(counts, answer.failed);
+    return { reason: answer.failed, ...(answer.why !== undefined && { why: answer.why }) };
   }
   const rules = rulesOf(trial);
   const beside = checkAnswer(answer.text, rules, asked.sentences.length);
@@ -136,7 +137,8 @@ export function serve(parts: Parts): (request: Request) => Promise<Response> {
       }
       const outcome = await read(request, parts);
       if ("reason" in outcome) {
-        parts.print(`beside: ${outcome.reason}, ${took()}`);
+        const why = outcome.why === undefined ? "" : `, ${outcome.why}`;
+        parts.print(`beside: ${outcome.reason}${why}, ${took()}`);
         return refuse(outcome.reason);
       }
       const { beside, rules, tokens } = outcome;

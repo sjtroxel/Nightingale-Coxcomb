@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { LIMITS, blockOf, closed, dayOf, restForMonth, take } from "./limits";
+import { LIMITS, blockOf, closed, dayOf, rest, take } from "./limits";
 import { madeUpCounts } from "./testing";
 
 const secret = "a secret";
@@ -36,11 +36,11 @@ describe("the counts", () => {
     expect(await closed(counts, limits, noon)).toBeNull();
   });
 
-  it("stay closed once the month's maximum is met", async () => {
+  it.each(["month", "off"] as const)("stay closed once Anthropic answers nobody: %s", async (why) => {
     const counts = madeUpCounts();
-    await restForMonth(counts);
-    expect(await closed(counts, LIMITS, noon)).toBe("month");
-    expect(await take(counts, LIMITS, { address: "203.0.113.7", now: noon, secret })).toBe("month");
+    await rest(counts, why);
+    expect(await closed(counts, LIMITS, noon)).toBe(why);
+    expect(await take(counts, LIMITS, { address: "203.0.113.7", now: noon, secret })).toBe(why);
   });
 
   it("hold no address, whole or in part, and nothing but numbers", async () => {

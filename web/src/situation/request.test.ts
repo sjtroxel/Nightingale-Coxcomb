@@ -2,7 +2,7 @@
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { loadPrompt } from "./bench";
+import { loadPrompt } from "./prompt";
 import { MAX_TOKENS, answerIn, filled, requestFor } from "./request";
 import type { Prompt } from "./request";
 import type { PackedTrial } from "./rules";

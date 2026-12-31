@@ -3,7 +3,6 @@
  * function uses, and it reads the replies with the very check the function uses. In between, the Python runner sends the
  * requests as they stand and saves the replies. Neither the function nor a page loads this file; `scripts/situation.mjs` does.
  */
-import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { loadFinder } from "../site/read/finder";
@@ -11,8 +10,9 @@ import { checkAnswer } from "./check";
 import { MAX_CHARACTERS, MAX_SENTENCES } from "./contract";
 import type { Pair } from "./contract";
 import { cut } from "./cut";
+import { loadPrompt } from "./prompt";
 import { FORM, answerIn, requestFor } from "./request";
-import type { Body, Prompt, Setting } from "./request";
+import type { Body, Setting } from "./request";
 import { pack, rulesOf } from "./rules";
 import type { Packed } from "./rules";
 
@@ -59,13 +59,6 @@ export interface Requests extends Asking {
 }
 
 const json = (file: string): unknown => JSON.parse(readFileSync(file, "utf8"));
-
-export function loadPrompt(root: string, version: string): Prompt & { sha256: string } {
-  const folder = join(root, FOLDER, "prompts", version);
-  const [system, user] = ["system.txt", "user.txt"].map((name) => readFileSync(join(folder, name), "utf8"));
-  const sha256 = createHash("sha256").update(`${system}\0${user}`).digest("hex");
-  return { version, system: system!, user: user!, sha256 };
-}
 
 function casesOf(root: string, set: SetName): Case[] {
   const file = (name: string) => json(join(root, FOLDER, "cases", `${name}.json`));

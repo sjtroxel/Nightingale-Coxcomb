@@ -137,6 +137,10 @@ What the privacy page (`/privacy/`) says of them rests on these lines (Phase 6.6
 
 with exceptions, one of them for text "flagged by our automated trust and safety systems as violating our Usage Policy": "We retain inputs and outputs for up to 2 years", and "trust and safety classification scores for up to 7 years".
 
+**Anthropic, a limit on a workspace** (`platform.claude.com`, "Rate limits", read 2026-12-31). The function knows the month's maximum by the start of this sentence (Phase 6.6 IMPLEMENTATION doc §12.6):
+
+> When usage reaches a spend limit you set, requests return HTTP 400 with error type `invalid_request_error`. The message starts with `You have reached your specified API usage limits`, or `You have reached your specified workspace API usage limits` for a workspace limit
+
 **Anthropic, Commercial Terms** (effective June 17, 2025):
 
 > Anthropic may not train models on Customer Content from Services.

@@ -123,7 +123,7 @@ One address, `/api/beside/`, with its last slash, because the site's rule sends 
 
 `GET` answers "open" or "closed, and why", from the switch and the count. It calls nobody. `POST` does these in order, and stops at the first that fails:
 
-1. the switch is on; 2. the request comes from this site's own pages, is JSON and is at most 16 KB; 3. its shape is exactly the contract's: a known trial, the rules' checksum, 1 to 60 sentences, 3,000 characters in all, consent given; 4. the day's count has room; 5. the model is asked, with 25 seconds and one more try if the first got no answer; 6. the check of §7. Then it returns the pairs of numbers, marked never to be stored.
+1. the switch is on; 2. the request comes from this site's own pages, is JSON and is at most 16 KB; 3. its shape is exactly the contract's: a known trial, the rules' checksum, 1 to 60 sentences, 3,000 characters in all, consent given; 4. the day's count has room; 5. the model is asked, with 25 seconds and one more try if the first got no answer *(patched 2026-12-31, his: 38 seconds for both tries together, §12.6)*; 6. the check of §7. Then it returns the pairs of numbers, marked never to be stored.
 
 **What it logs:** the outcome, the milliseconds, the number of rules, the tokens. **Never** a sentence, a trial's number, an address, or an error's own text, because an API's error can repeat what it was sent. The SDK's own logging is off. A test sends a marked sentence down every path, failures included, and looks for it in everything printed.
 
@@ -137,7 +137,7 @@ One address, `/api/beside/`, with its last slash, because the site's rule sends 
 | Anthropic, the minute | 20 requests a minute, set there too | Yes |
 | Our count, the day | 250 readings: about $0.45 by estimate, $1.40 at the very worst (D2). Set again from the measured cost, so that a day can't take more than a quarter of the month | Soft: it may count a little low |
 | Vercel, one address | 10 readings in 10 minutes. A hospital's visitors share one address, so not fewer | Not used: the function counts from the start (§12.2, seen to work on the preview), by a scrambled form of the address that is forgotten after 10 minutes |
-| One reading | 3,000 characters in, 8,000 tokens out, 25 seconds a try | Yes |
+| One reading | 3,000 characters in, 8,000 tokens out, 25 seconds a try *(patched 2026-12-31, his: 38 seconds in all, §12.6)* | Yes |
 
 **When a limit is reached** the page says so in a sentence, says that the rest of the site works, and keeps what was written. For the day it says to come back tomorrow, for the month, next month. **Two ways to turn it off:** disabling the key in the Console, which works in seconds, and a switch in Vercel's settings, which needs a new deploy. Both are tried before the close.
 
@@ -218,7 +218,7 @@ The scope calendar gives this phase 01/04 to 01/08, and Phase 6.5 closed five da
 | **3** `[done 12/30]` (§12.3) | The shared code; the runner and line 9; the made-up situations and their keys; development, at most three rounds | **commit before the first paid call;** typed yes a round | 01/01-01/02 |
 | **4** `[done 12/30]` (§12.4; the bar missed on one row of eight) | The lock; the measurement; the bar | **commit;** typed yes | 01/02-01/03 |
 | **5** `[done 12/31]` (§12.5) | The page for good; the words; the privacy page | approves the words | 01/03-01/04 |
-| **6** | **A second workspace: $3 a month, 20 requests a minute, US only, with a key of its own.** Then the real function on a protected preview: the 20 timed calls, each limit reached on purpose, both ways of turning it off | makes the workspace and key, one step at a time; the key goes straight into Vercel as a Secret and never on the laptop; typed yes | 01/05 |
+| **6** (code built 12/31, §12.6) | **A second workspace: $3 a month, 20 requests a minute, US only, with a key of its own.** Then the real function on a protected preview: the 20 timed calls, each limit reached on purpose, both ways of turning it off | makes the workspace and key, one step at a time; the key goes straight into Vercel as a Secret and never on the laptop; typed yes | 01/05 |
 | **7** | Fresh readers; every screen in three engines; `docs/own-situation-explained.md`; **the bypass secret of §12.2 revoked;** the close | **commit** | 01/06 |
 
 Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5** (whether a trial is for a cancer just found or one that came back) comes right after this phase, about a day.
@@ -404,6 +404,25 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 - **In real browsers:** four states of the box (a warning, a result, nothing placed, closed) and the printed sheet at 12 sizes in Chromium, Firefox and Safari's engine: nothing found. Scripts are 12.4 KB of 25, the heaviest page 38.8 KB of 45.
 - **To look at again in step 6:** "This site doesn't keep them" and what the privacy page says of Anthropic, once it is seen whether the Console shows him what was sent (§15); and that the privacy page names Haiku and the United States, which hold only when the live function is built so.
 - **Questions about privacy go to the project's GitHub issues** (his, 2026-12-31, as recommended). They are public, and the page says so. The other way was an address of his on the site.
+
+### 12.6 Step 6: the real function on a preview
+
+**The code is built, 2026-12-31, ~10:45 AM, $0; nothing is online and no model has been asked.** `web/src/situation/live.ts` is the real reader. `SITUATION=live` turns it on, and only with a key beside it.
+
+- **Held to the lock by tests (§13 item 6).** The prompt, the model and the effort must be those of `demo/situation/lock.toml`. All 96 requests of the last measurement, built today by the live reader and sent through Anthropic's own SDK (1.25.0) to a stand-in, are the ones that were sent then, and every saved reply is read the same. The build packs the prompt's files beside the rules, and stops if their sum is not the measured one.
+- **PATCH to §7, §8 and §9, APPROVED (his, 2026-12-31, ~10:52 AM, as recommended): one limit of 38 seconds for everything together, in place of 25 seconds a try and two tries.** The longest measured answer needs about 26 seconds, and the most the model may write (8,000 tokens) about 30, so 25 would have cut off a good answer and then asked for the same one again. Two tries of 30 don't fit into the 60 seconds that Vercel gives the function. The second try stays, and it gets only what is left of the 38.
+  *What it costs:* a parent whose try fails late has waited up to 38 seconds for nothing, where row 8 lets nobody wait over 40. *Not chosen:* two tries of 28, which could keep a parent waiting for 56.
+- **The month's maximum has no code of its own.** A limit set in the Console comes back as a plain error 400, and only its sentence says what it is ("You have reached your specified workspace API usage limits"; Anthropic's "Rate limits" page, read 2026-12-31). The SDK's class for a spend limit is for another one, Anthropic's own. So the function looks at how that sentence begins. If Anthropic rewords it, a parent reads "try again in a few minutes" for the rest of the month; the money is safe either way. **Phase 7's launch week reads that page again.**
+- **A key that was turned off now says so.** A disabled key, or an account with no money left, would have told each parent to try again in a few minutes. The page now says "This part of the page is turned off for now", which he has approved, and the function remembers it for an hour, as it does for the month, so that the next one is told before writing. *What it costs:* after a key is turned on again, the box can stay closed for up to an hour.
+- **The log says why, in one word or a status number:** `beside: no-answer, status 529, 1204 ms`. Never an error's own text.
+- **The function as Vercel builds it was run on this laptop with a made-up key.** It went to Anthropic, got a 401 and logged one line, with the SDK told by the host's settings to log everything.
+- **26 breaks on purpose, 25 caught.** The one missed was a line that did nothing, and it is gone.
+- **The day's count stays at 250** (§9 asks for it to be set again from the measured cost): 0.2 cents a reading makes $0.50 for a full day, under a quarter of the $3.
+
+**The 20 timed calls, fixed before any is made (row 8), APPROVED with the patch above.** 20 trials drawn from the 567 by the lock's seed (`random.Random(20270103).sample` over their sorted numbers; they have 2 to 114 rules), each with a text of the reserve, in its order, the first four twice. Text and trial don't belong together, which doesn't matter for the time. A call that brings no answer counts as a miss. One more, reported beside the bar and not in it: NCT04923126, the longest, with 140 rules.
+They go in two halves, ten minutes apart, because one address gets 10 readings in 10 minutes; the eleventh is that limit reached on purpose.
+
+**To look at on the preview:** what Vercel's own pages show of the call to Anthropic (its build leaves on a setting that notes a function's outgoing calls), and whether the Console shows him the text (§15).
 
 ## 13. Checks in code, added to Phase 6.5's
 

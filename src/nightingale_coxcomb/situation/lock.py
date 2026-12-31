@@ -55,7 +55,7 @@ def sha256(path: Path) -> str:
 
 
 def prompt_sha256(folder: Path) -> str:
-    """As ``bench.ts`` takes it: the two files' texts with a NUL between them."""
+    """As ``prompt.ts`` takes it: the two files' texts with a NUL between them."""
     both = [(folder / name).read_bytes() for name in ("system.txt", "user.txt")]
     return hashlib.sha256(b"\0".join(both)).hexdigest()
 

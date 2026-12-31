@@ -24,8 +24,8 @@ deploys: it builds, checks what it built, and prints the one command he types to
    ``[his:`` placeholder.
 
 8. **The site's one function** (Phase 6.6 IMPLEMENTATION doc §13 item 5): ``api/beside`` and no other, on Node
-   22, with the rules packed beside it and no setting built in. **No key in anything built,** page or
-   function: ``keycheck``'s rules over every file.
+   22, with the rules and the prompt packed beside it and no setting built in. **No key in anything built,**
+   page or function: ``keycheck``'s rules over every file.
 
 Then it prints the deploy command and stops. Every refusal names what failed and what to do.
 
@@ -67,7 +67,7 @@ PREVIEW_BUILD_COMMAND = BUILD_COMMAND[:-1]
 PREVIEW_COMMAND = f"npx {VERCEL} deploy --prebuilt"
 FUNCTION = "api/beside.func"
 RUNTIME = "nodejs22.x"
-RULES = "build/rules.json"
+CARRIED = ("build/rules.json", "build/prompt.json")  # what the function reads
 PLACEHOLDER_MARK = "[his:"  # web/src/copy.ts's PLACEHOLDER_MARK
 TEXT_SUFFIXES = {".html", ".js", ".css", ".json", ".txt", ".xml", ".svg", ".map"}
 
@@ -249,12 +249,13 @@ def check_function(paths: Paths) -> list[str]:
     if config.get("environment"):
         failures.append("the function has settings built into it; they belong in Vercel's own")
     # Large files are named here and uploaded from where they lie.
-    mapped = (config.get("filePathMap") or {}).get(RULES)
-    rules = paths.web / mapped if mapped else folder / RULES
-    if not rules.is_file():
-        failures.append(f"the function does not carry {RULES}")
-    elif rules.read_bytes() != (paths.web / RULES).read_bytes():
-        failures.append(f"the function's {RULES} is not the one this build wrote")
+    for name in CARRIED:
+        mapped = (config.get("filePathMap") or {}).get(name)
+        file = paths.web / mapped if mapped else folder / name
+        if not file.is_file():
+            failures.append(f"the function does not carry {name}")
+        elif file.read_bytes() != (paths.web / name).read_bytes():
+            failures.append(f"the function's {name} is not the one this build wrote")
     return failures
 
 

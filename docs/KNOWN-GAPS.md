@@ -2,7 +2,17 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-31, ~9:05 AM (PHASE 6.6 STEP 5 DONE; NEXT, STEP 6: THE REAL FUNCTION ON A PREVIEW)
+## START HERE — where things stand, 2026-12-31, ~10:50 AM (PHASE 6.6 STEP 6 BEGUN: THE REAL READER IS BUILT, NOT YET ONLINE)
+
+> **The function can now ask the real model, and nothing has asked it yet; $0** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.6). Tests hold it to `demo/situation/lock.toml`: all 96 requests of the last measurement come out the same, and all 96 replies are read the same.
+> **Decided (his, ~10:52 AM, both as recommended, §12.6):** one limit of 38 seconds for a reading in place of two tries of 25, and how the 20 timed calls are chosen, before any is made.
+> **Next, with him, one step at a time:** a second workspace ($3 a month, 20 requests a minute, US only) and its key, straight into Vercel and never on the laptop; the preview; the timed calls (row 8) in two halves, ten minutes apart; every limit reached on purpose; both ways of turning it off. About $0.10 of line 9.
+> **To look at there:** whether the Console shows him what was sent, and with it two sentences of the privacy page (§12.5, end).
+> **Nothing that `demo/situation/lock.toml` names may change.** At the close: revoke the bypass secret (§12.2). D7 of Phase 6.5 comes right after 6.6.
+> **The money:** unchanged, $22.97 of $30, line 9 at $0.38 of $2.00.
+> It rides in the commit "phase 6.6: the real reader, held to the lock": read its CI first.
+
+### The same day, ~9:05 AM (PHASE 6.6 STEP 5 DONE)
 
 > **The box ships (his, 2026-12-31, ~8:23 AM),** with one row of its bar missed and published as missed (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §14 item 1).
 > **Step 5 is done, $0 (§12.5):** the box is on all 567 trial pages with two lists, and `/privacy/` is written. It works with the made-up reader in three engines. He approved all 68 pieces of wording (~9:02 AM), and that questions about privacy go to GitHub's public issues.

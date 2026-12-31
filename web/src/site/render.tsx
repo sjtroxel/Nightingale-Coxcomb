@@ -33,6 +33,7 @@ import type { Say } from "./words";
 export { BUILD } from "../build";
 export { FACES, previewSvg } from "./preview";
 export { fileOf, loadFinder, previewPath };
+export { livePrompt } from "../situation/prompt";
 export { pack } from "../situation/rules";
 export { madeUpReader } from "../situation/reader";
 export { serve } from "../situation/serve";

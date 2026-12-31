@@ -16,6 +16,7 @@ const {
   FACES,
   fileOf,
   filesNamed,
+  livePrompt,
   pack,
   previewPath,
   previewSvg,
@@ -63,6 +64,8 @@ for (const page of pages) {
 const packed = pack(finder.trials);
 mkdirSync(join(WEB, "build"), { recursive: true });
 writeFileSync(join(WEB, "build/rules.json"), JSON.stringify(packed));
+// And the prompt it asks with. The build stops if it isn't the one that was measured.
+writeFileSync(join(WEB, "build/prompt.json"), JSON.stringify(livePrompt(ROOT)));
 
 // The picture a shared link to each page shows. The finder's trials share one.
 assertFaces(Object.values(FACES));

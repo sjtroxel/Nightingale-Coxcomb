@@ -21,15 +21,18 @@ export const LIMITS: Limits = { day: 250, address: 10 };
 
 const WINDOW_SECONDS = 600;
 const DAY_SECONDS = 86_400;
-/** After the month's maximum was met, the box stays closed this long before it tries again. */
-const MONTH_REST_SECONDS = 3_600;
+/** After Anthropic said that it will answer nobody for now, the box stays closed this long before it tries again. */
+const REST_SECONDS = 3_600;
 
 /** The day in New York, so that "tomorrow" on the page is the reader's own, or within a few hours of it. */
 export const dayOf = (now: Date): string =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", dateStyle: "short" }).format(now);
 
 const dayKey = (now: Date) => `situation-day-${dayOf(now)}`;
-const MONTH_KEY = "situation-month";
+const REST_KEY = "situation-rest";
+/** Why it rests: the month's maximum is met, or the key was turned off or has no money behind it. The cache holds numbers only. */
+const RESTS = { month: 1, off: 2 } as const;
+export type Rest = keyof typeof RESTS;
 
 /** An address as it is counted. Someone with one IPv6 address has a whole block of them, so the block counts as one. */
 export function blockOf(address: string): string {
@@ -56,9 +59,10 @@ const addressKey = (address: string, now: Date, secret: string) => {
 const countOf = (value: unknown): number => (typeof value === "number" && value > 0 ? value : 0);
 
 /** Why the box is closed for everyone now, or null when it is open. */
-export async function closed(counts: Counts, limits: Limits, now: Date): Promise<"day" | "month" | null> {
-  const [month, day] = await Promise.all([counts.get(MONTH_KEY), counts.get(dayKey(now))]);
-  if (countOf(month) > 0) return "month";
+export async function closed(counts: Counts, limits: Limits, now: Date): Promise<"day" | Rest | null> {
+  const [rest, day] = await Promise.all([counts.get(REST_KEY), counts.get(dayKey(now))]);
+  if (rest === RESTS.month) return "month";
+  if (rest === RESTS.off) return "off";
   return countOf(day) >= limits.day ? "day" : null;
 }
 
@@ -67,7 +71,7 @@ export async function take(
   counts: Counts,
   limits: Limits,
   { address, now, secret }: { address: string; now: Date; secret: string },
-): Promise<"day" | "month" | "address" | null> {
+): Promise<"day" | "address" | Rest | null> {
   const mine = addressKey(address, now, secret);
   const [shut, from, day] = await Promise.all([
     closed(counts, limits, now),
@@ -83,6 +87,6 @@ export async function take(
   return null;
 }
 
-/** Remembers for an hour that the month's maximum was met, so that the next reader is told before they write. */
-export const restForMonth = (counts: Counts): Promise<void> =>
-  counts.set(MONTH_KEY, 1, { ttl: MONTH_REST_SECONDS });
+/** Remembers for an hour why nobody gets an answer, so that the next reader is told before they write. */
+export const rest = (counts: Counts, why: Rest): Promise<void> =>
+  counts.set(REST_KEY, RESTS[why], { ttl: REST_SECONDS });

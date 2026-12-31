@@ -77,13 +77,14 @@ def write_function(web: Path, **changed: object) -> Path:
     """The built function as `vercel build` writes it: its code, its settings, and where its rules lie."""
     (web / "build").mkdir(exist_ok=True)
     (web / "build" / "rules.json").write_text('{"NCT00000001": {}}', encoding="utf-8")
+    (web / "build" / "prompt.json").write_text('{"version": "pair-v0"}', encoding="utf-8")
     folder = web / ".vercel" / "output" / "functions" / "api" / "beside.func"
     (folder / "api").mkdir(parents=True, exist_ok=True)
     (folder / "api" / "beside.js").write_text("export default {};", encoding="utf-8")
     config = {
         "runtime": "nodejs22.x",
         "environment": {},
-        "filePathMap": {"build/rules.json": "build/rules.json"},
+        "filePathMap": {name: name for name in deploy.CARRIED},
         **changed,
     }
     (folder / ".vc-config.json").write_text(json.dumps(config), encoding="utf-8")
@@ -316,16 +317,23 @@ def test_the_command_is_a_usage_error_without_check() -> None:
 # The function and the keys (Phase 6.6 IMPLEMENTATION doc §13 item 5).
 
 
-def test_the_function_passes_with_its_rules_beside_it(web: Path) -> None:
+def test_the_function_passes_with_its_rules_and_its_prompt_beside_it(web: Path) -> None:
     write_output(web)
     assert deploy.check_function(Paths(web)) == []
     folder = write_function(web, filePathMap={})
-    assert deploy.check_function(Paths(web)) == ["the function does not carry build/rules.json"]
+    assert deploy.check_function(Paths(web)) == [
+        "the function does not carry build/rules.json",
+        "the function does not carry build/prompt.json",
+    ]
     (folder / "build").mkdir()
-    (folder / "build" / "rules.json").write_bytes((web / "build" / "rules.json").read_bytes())
+    for name in deploy.CARRIED:
+        (folder / name).write_bytes((web / name).read_bytes())
     assert deploy.check_function(Paths(web)) == []
-    (folder / "build" / "rules.json").write_text("{}", encoding="utf-8")
-    assert "is not the one this build wrote" in deploy.check_function(Paths(web))[0]
+    for name in deploy.CARRIED:
+        (folder / name).write_text("{}", encoding="utf-8")
+    assert deploy.check_function(Paths(web)) == [
+        f"the function's {name} is not the one this build wrote" for name in deploy.CARRIED
+    ]
 
 
 def test_a_build_with_no_function_or_one_too_many_fails(web: Path) -> None:

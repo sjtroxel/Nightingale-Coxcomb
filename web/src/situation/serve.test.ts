@@ -172,11 +172,12 @@ describe("the limits", () => {
     expect(await opening.json()).toEqual({ version: 1, reason: "day" });
   });
 
-  it("close the box for an hour when the month's maximum is met", async () => {
-    const { run, asked } = made({}, async () => ({ failed: "month" }));
-    expect(await (await run(post(good()))).json()).toEqual({ version: 1, reason: "month" });
-    expect(await (await run(post(good()))).json()).toEqual({ version: 1, reason: "month" });
+  it.each(["month", "off"] as const)("close the box for an hour when Anthropic says: %s", async (reason) => {
+    const { run, asked, counts } = made({}, async () => ({ failed: reason }));
+    for (const request of [post(good()), post(good()), new Request(`https://${HOST}/api/beside/`)])
+      expect(await (await run(request)).json()).toEqual({ version: 1, reason });
     expect(asked).toHaveLength(1);
+    expect(counts.kept.get("situation-rest")!.ttl).toBe(3_600);
   });
 
   it("don't matter when it is switched off: it says so, and does nothing", async () => {
@@ -255,15 +256,19 @@ describe("what it prints", () => {
 });
 
 describe("the host's settings", () => {
-  it("leave it off unless they say otherwise, and off for the public until there is a real reader", () => {
-    expect(settingsFrom({}).reader).toBeNull();
-    expect(settingsFrom({ SITUATION: "yes" }).reader).toBeNull();
-    expect(settingsFrom({ SITUATION: "made-up", VERCEL_ENV: "production" }).reader).toBeNull();
-    expect(settingsFrom({ SITUATION: "made-up", VERCEL_ENV: "preview" }).reader).toBe(madeUpReader);
+  const noPrompt = () => {
+    throw new Error("the made-up reader needs no prompt");
+  };
+  const settings = (env: Record<string, string>) => settingsFrom(env, noPrompt);
+  it("leave it off unless they say otherwise, and never made up for the public", () => {
+    expect(settings({}).reader).toBeNull();
+    expect(settings({ SITUATION: "yes" }).reader).toBeNull();
+    expect(settings({ SITUATION: "made-up", VERCEL_ENV: "production" }).reader).toBeNull();
+    expect(settings({ SITUATION: "made-up", VERCEL_ENV: "preview" }).reader).toBe(madeUpReader);
   });
 
   it("may lower the limits on a preview, never raise them, and never for the public", () => {
-    const limits = (env: Record<string, string>) => settingsFrom(env).limits;
+    const limits = (env: Record<string, string>) => settings(env).limits;
     expect(limits({ VERCEL_ENV: "preview", SITUATION_LIMITS: "3,2" })).toEqual({ day: 3, address: 2 });
     expect(limits({ VERCEL_ENV: "preview", SITUATION_LIMITS: "999,999" })).toEqual(LIMITS);
     expect(limits({ VERCEL_ENV: "preview", SITUATION_LIMITS: "many" })).toEqual(LIMITS);

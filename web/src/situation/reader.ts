@@ -1,5 +1,5 @@
 /**
- * Who reads the parent's sentences beside the rules. The real one asks the model (Phase 6.6 step 3). This one is made up: it calls
+ * Who reads the parent's sentences beside the rules. The real one asks the model (live.ts). This one is made up: it calls
  * nobody, so the function can be tried whole on a preview and in tests before any model is asked.
  */
 import type { PackedTrial } from "./rules.js";
@@ -8,8 +8,11 @@ import { rulesOf } from "./rules.js";
 export type Read =
   /** What the model wrote, exactly. Only `checkAnswer` may look at it. */
   | { text: string; tokens?: { in: number; out: number } }
-  /** The month's maximum is met; or no answer came. */
-  | { failed: "month" | "no-answer" };
+  /**
+   * The month's maximum is met; the key is turned off or has no money behind it; no answer came; or one came that isn't whole. `why` goes into the log, so it is a word of ours
+   * or a status number, never an error's own text.
+   */
+  | { failed: "month" | "off" | "no-answer" | "unreadable"; why?: string };
 
 export type Reader = (trial: PackedTrial, sentences: readonly string[], signal: AbortSignal) => Promise<Read>;
 
