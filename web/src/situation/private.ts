@@ -29,11 +29,17 @@ const DATES = [
   // 14 March 2019. The 14th of March, 2019.
   new RegExp(`(?<!\\w)${DAY}(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTH}\\.?,?\\s+${YEAR}(?!\\w)`, "gi"),
 ];
+/** A phone number with no area code, as a neighbor would say it: 555-0142. */
+const PHONES = [/(?<![\w.-])\d{3}[-.]\d{4}(?![\w-]|\.\d)/g];
 const NUMBERS = [
   // Seven digits or more, as in a record number.
   /\d{7,}/g,
   // The way a Social Security number is written.
   /(?<![\w-])\d{3}-\d{2}-\d{4}(?![\w-])/g,
+  // Three groups or more with seven digits or more between them: 44-81-2093. Not an office's toll-free number.
+  /(?<![\w.-])(?!(?:1-)?8(?:00|33|44|55|66|77|88)-\d{3}-\d{4}(?!\d))(?=(?:\d-?){7})\d+(?:-\d+){2,}(?![\w-])/g,
+  // However short, if the writer says what it is: MRN 88213, chart number 4471.
+  /(?<!\w)(?:MRN|(?:record|chart|patient|member|policy) (?:number|no\.?|id|#))(?:\s+(?:is|MRN))?[\s:#]*[A-Z]{0,3}-?\d[\dA-Z-]*/gi,
 ];
 
 const every = (text: string, kind: Found["kind"], patterns: readonly RegExp[]): Found[] =>
@@ -61,7 +67,12 @@ function placed(text: string): Found[] {
 
 /** Everything found, in the order it stands in the text, and nothing twice. */
 export function lookFor(text: string): Found[] {
-  const found = [...placed(text), ...every(text, "date", DATES), ...every(text, "number", NUMBERS)];
+  const found = [
+    ...placed(text),
+    ...every(text, "phone", PHONES),
+    ...every(text, "date", DATES),
+    ...every(text, "number", NUMBERS),
+  ];
   const shown: Found[] = [];
   for (const one of found.sort((a, b) => a.at - b.at || b.words.length - a.words.length)) {
     const last = shown.at(-1);

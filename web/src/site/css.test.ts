@@ -72,6 +72,7 @@ describe("print.css", () => {
         ".q-choose",
         ".q-print",
         ".sit-buttons",
+        ".sit-danger",
         ".sit:not(.sit-done)",
         ".site .end",
         ".skip",

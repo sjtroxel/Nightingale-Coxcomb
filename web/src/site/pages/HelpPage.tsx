@@ -2,7 +2,7 @@
  * Where to get help (Phase 6 Part A IMPLEMENTATION doc section 6.4): the care team, then NCI's service, then Alex's
  * Lemonade Stand Foundation's. Each way to reach someone is its own line, large enough to tap.
  */
-import { ALSF, NCI } from "../contacts";
+import { ALSF, CRISIS, EMERGENCY, NCI } from "../contacts";
 import { Notice } from "../parts/Notice";
 import type { Say } from "../words";
 
@@ -28,6 +28,11 @@ export function HelpPage({ say }: { say: Say }) {
         <h2 id="team">{say("help-team")}</h2>
         <p>{say("talk-start")}</p>
         <p>{say("help-team-bring")}</p>
+      </section>
+      <section aria-labelledby="crisis">
+        <h2 id="crisis">{say("help-crisis")}</h2>
+        <p>{say("help-crisis-what", { emergency: EMERGENCY.phone, crisis: CRISIS.phone })}</p>
+        <Ways ways={[[CRISIS.dial, say("help-crisis-call", { crisis: CRISIS.phone })]]} />
       </section>
       <section aria-labelledby="nci">
         <h2 id="nci">{say("help-nci")}</h2>

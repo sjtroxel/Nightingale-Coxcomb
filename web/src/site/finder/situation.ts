@@ -3,7 +3,8 @@
  * It cuts the text into sentences here, on the reader's device, sends them when the reader says so, and gets back numbers: which
  * sentence goes beside which rule. The words it then shows are its own copy of what the reader wrote, put in as text.
  *
- * What is written stays in the open tab (`sessionStorage`), so that a second trial doesn't mean typing it again. Nothing else is kept.
+ * What is written stays in the open tab (`sessionStorage`), so that a second trial doesn't mean typing it again, and so do the pairs of
+ * numbers that came back, so that a look at another page doesn't lose them. Nothing else is kept.
  * Like page.ts, it is built as a classic script, deferred. It comes after trial.ts.
  */
 import { ADDRESS, MAX_CHARACTERS, VERSION, readAnswer } from "../../situation/contract";
@@ -12,6 +13,8 @@ import { cut } from "../../situation/cut";
 import { lookFor } from "../../situation/private";
 
 const KEY = "situation";
+/** And, for each trial it was read beside, which sentence went where. */
+const PLACED = `${KEY} `;
 /** A little longer than the function may take. */
 const SECONDS = 65;
 /** As many of a rule's own words as its link shows. */
@@ -73,6 +76,10 @@ const FIRST_WORDS = 9;
   }
   function keep(words: string): void {
     try {
+      // The numbers count the sentences of the text as it was sent.
+      if (words !== kept())
+        for (const key of Object.keys(window.sessionStorage))
+          if (key.startsWith(PLACED)) window.sessionStorage.removeItem(key);
       if (words === "") window.sessionStorage.removeItem(KEY);
       else window.sessionStorage.setItem(KEY, words);
     } catch {
@@ -120,7 +127,7 @@ const FIRST_WORDS = 9;
   /** Takes the reader's words off the cards and the questions. */
   function clean(): void {
     for (const old of document.querySelectorAll(".sit-mine")) old.remove();
-    one(".sit-list").replaceChildren();
+    for (const list of section!.querySelectorAll(".sit-list")) list.replaceChildren();
   }
 
   let asking: AbortController | null = null;
@@ -142,7 +149,7 @@ const FIRST_WORDS = 9;
 
   /** Beside each rule, the sentences that seem to be about it, or a line that nothing seemed to be. */
   function place(sentences: readonly string[], beside: readonly Pair[]): void {
-    const { wrote, none, rest, rule } = section!.dataset as Record<string, string>;
+    const { wrote, none, rule } = section!.dataset as Record<string, string>;
     const own = new Map(beside);
     const mine = (name: string, numbers: readonly number[]) => {
       const block = make("div", name);
@@ -166,37 +173,48 @@ const FIRST_WORDS = 9;
         [...item.querySelectorAll(".q-rule")].at(-1)!.after(mine("sit-mine sit-paper", numbers));
     }
 
-    one(".sit-list").append(
-      ...sentences.map((sentence, index) => {
-        const item = make("li", "");
-        const links = beside
-          .filter(([, numbers]) => numbers.includes(index + 1))
-          .map(([line]) => {
-            const card = cards.get(line)!;
-            const words = [...card.querySelectorAll(".trial p")]
-              .map((part) => part.textContent)
-              .join(" ")
-              .trim()
-              .split(/\s+/);
-            const link = make("a", "sit-to") as HTMLAnchorElement;
-            link.href = `#${card.id}`;
-            link.append(
-              make("span", "sit-n", rule!.replace("#", card.id.split("-")[1]!)),
-              " ",
-              make(
-                "span",
-                "sit-first",
-                words.slice(0, FIRST_WORDS).join(" ") + (words.length > FIRST_WORDS ? "\u2026" : ""),
-              ),
-            );
-            return link;
-          });
-        const at = make("div", "sit-at");
-        at.append(...(links.length > 0 ? links : [make("p", "sit-small", rest)]));
-        item.append(quote(sentence), at);
-        return item;
-      }),
-    );
+    // In the order they were written; the ones that went nowhere stand by themselves, so that no line seems to answer one.
+    const loose = one(".sit-loose");
+    sentences.forEach((sentence, index) => {
+      const item = make("li", "");
+      item.append(quote(sentence));
+      const links = beside
+        .filter(([, numbers]) => numbers.includes(index + 1))
+        .map(([line]) => {
+          const card = cards.get(line)!;
+          const words = [...card.querySelectorAll(".trial p")]
+            .map((part) => part.textContent)
+            .join(" ")
+            .trim()
+            .split(/\s+/);
+          const link = make("a", "sit-to") as HTMLAnchorElement;
+          link.href = `#${card.id}`;
+          link.append(
+            make("span", "sit-n", rule!.replace("#", card.id.split("-")[1]!)),
+            " ",
+            make(
+              "span",
+              "sit-first",
+              words.slice(0, FIRST_WORDS).join(" ") + (words.length > FIRST_WORDS ? "\u2026" : ""),
+            ),
+          );
+          return link;
+        });
+      if (links.length === 0) return loose.append(item);
+      const at = make("div", "sit-at");
+      at.append(...links);
+      item.append(at);
+      one(".sit-placed").append(item);
+    });
+    one(".sit-over").hidden = loose.childElementCount === 0;
+  }
+
+  function finish(sentences: readonly string[], beside: readonly Pair[]): void {
+    const some = beside.length > 0;
+    if (some) place(sentences, beside);
+    one(".sit-some").hidden = !some;
+    one(".sit-nothing").hidden = some;
+    turnTo("result");
   }
 
   async function ask(sentences: string[], signal: AbortSignal): Promise<ReturnType<typeof readAnswer>> {
@@ -235,11 +253,12 @@ const FIRST_WORDS = 9;
       state.focus();
       return;
     }
-    const some = answer.beside.length > 0;
-    if (some) place(sentences, answer.beside);
-    one(".sit-some").hidden = !some;
-    one(".sit-nothing").hidden = some;
-    turnTo("result");
+    try {
+      window.sessionStorage.setItem(PLACED + nct, JSON.stringify({ sum, beside: answer.beside }));
+    } catch {
+      // Then leaving the page loses the reading, and nothing else.
+    }
+    finish(sentences, answer.beside);
     heading.focus({ preventScroll: true });
     section!.scrollIntoView();
   }
@@ -335,6 +354,27 @@ const FIRST_WORDS = 9;
     if (event.persisted) fromTab();
   });
   fromTab();
+
+  /** A reading of this very text that was made here before the reader went to another page. It is held to the same check. */
+  function again(): void {
+    try {
+      const saved = JSON.parse(window.sessionStorage.getItem(PLACED + nct) ?? "null") as {
+        sum: string;
+        beside: unknown;
+      } | null;
+      if (saved === null || saved.sum !== sum || text.value === "") return;
+      const sentences = cut(text.value);
+      const answer = readAnswer(
+        { version: VERSION, beside: saved.beside },
+        new Set(cards.keys()),
+        sentences.length,
+      );
+      if ("beside" in answer) finish(sentences, answer.beside);
+    } catch {
+      // Nothing usable was kept.
+    }
+  }
+  again();
 
   section.hidden = false;
   for (const entry of document.querySelectorAll<HTMLElement>(".on-page [data-own]")) entry.hidden = false;

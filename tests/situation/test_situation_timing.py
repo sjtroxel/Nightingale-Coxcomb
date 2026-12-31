@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -82,3 +83,19 @@ def test_the_bar_for_the_wait() -> None:
     assert not timing.holds([5.0] * 15 + [21.0])  # one in sixteen is more than one in twenty
     assert not timing.holds([5.0] * 39 + [41.0])
     assert not timing.holds([])
+
+
+def test_row_8_as_it_was_measured_on_the_preview() -> None:
+    """Phase 6.6 IMPLEMENTATION doc §12.6: 14 readings, then the 6 that were never made."""
+    root = Path(__file__).resolve().parents[2]
+    record = json.loads((root / "demo/situation/preview-times.json").read_text(encoding="utf-8"))
+    first, second = record["first_run"], record["second_run"]
+    refused = [one["n"] for one in first if one["reply"] == {"version": 1, "reason": "address"}]
+    assert refused == [one["n"] for one in second] == [11, 12, 13, 14, 15, 16]
+    assert not timing.holds([one["seconds"] if one["status"] == 200 else 99.0 for one in first])
+    asked = {one["n"]: one for one in [*first, *second]}
+    assert sorted(asked) == list(range(1, 21))
+    assert {one["status"] for one in asked.values()} == {200}
+    seconds = [one["seconds"] for one in asked.values()]
+    assert timing.holds(seconds)
+    assert sum(one > timing.SLOW for one in seconds) == 1 and max(seconds) < 29

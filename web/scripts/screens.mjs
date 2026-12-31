@@ -189,6 +189,8 @@ async function write(page, own, faults) {
     bare: [...document.querySelectorAll(".card[data-line]")].filter((c) => !c.querySelector(".sit-mine"))
       .length,
     listed: [...document.querySelectorAll(".sit-list q")].map((q) => q.textContent),
+    placed: document.querySelectorAll(".sit-placed li").length,
+    loose: document.querySelectorAll(".sit-loose li").length,
   }));
   if (seen.focus !== "situation") faults.push(`after a reading the focus is on "${seen.focus}"`);
   if (own === "nothing") {
@@ -196,7 +198,10 @@ async function write(page, own, faults) {
       faults.push("nothing was found, and cards say so");
     return;
   }
-  if (seen.listed.join(" ") !== OWN.result) faults.push("the list is not what was written");
+  const sorted = (sentences) => [...sentences].sort().join(" ");
+  if (sorted(seen.listed) !== sorted(OWN.result.split(/(?<=\.) /)))
+    faults.push("the lists are not what was written");
+  if (seen.placed === 0 || seen.loose === 0) faults.push("one of the two lists is empty");
   if (seen.beside.length === 0 || seen.none === 0 || seen.bare > 0) faults.push("a rule says nothing");
   if (seen.beside.some((words) => !OWN.result.includes(words))) faults.push("words the reader did not write");
 }
@@ -505,7 +510,7 @@ async function paper(browser, engine, type, url) {
         paper: [...document.querySelectorAll(".note-paper")].filter((el) => el.checkVisibility()).length,
         boxes: seen("textarea"),
         screenOnly: seen(
-          ".picture, .switch, .on-page, .q-print, .q-choose, .sit-form, .sit-start, .sit-buttons",
+          ".picture, .switch, .on-page, .q-print, .q-choose, .sit-form, .sit-start, .sit-buttons, .sit-danger",
         ),
         own: seen(".card .sit-mine:not(.sit-none)"),
         ownList: seen(".sit-list li"),

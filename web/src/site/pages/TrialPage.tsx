@@ -99,7 +99,7 @@ export function TrialPage({ say, page, story, record, sites, snapshot }: TrialPa
         <p className="soft">{say("trial-dates", { copied, processed: longDate(snapshot.dataTimestamp) })}</p>
         <WordHelp say={say} words={[CLINICAL_TRIAL]} />
       </header>
-      <Notice say={say} />
+      <Notice say={say} trial />
       <div className="reminder">
         <p>
           <strong>{`${name}, ${age}.`}</strong> {say(`story-line-${slug}`)}

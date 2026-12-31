@@ -20,6 +20,12 @@ describe("what the page looks for before anything is sent", () => {
     ["phone", "call me at (555) 555-0100 please", "(555) 555-0100"],
     ["phone", "call 555-555-0100", "555-555-0100"],
     ["email", "write to someone@example.com.", "someone@example.com"],
+    ["phone", "Call me at 555-0142 or", "555-0142"],
+    ["number", "Her chart is 44-81-2093.", "44-81-2093"],
+    ["number", "Her record number is MRN 88213 at", "MRN 88213"],
+    ["number", "it says mrn: 4471", "mrn: 4471"],
+    ["number", "patient ID 30912", "patient ID 30912"],
+    ["number", "his record number is A4471-B", "record number is A4471-B"],
     ["number", "his record is 00482913", "00482913"],
     ["number", "his number is 123-45-6789", "123-45-6789"],
   ];
@@ -39,6 +45,9 @@ describe("what the page looks for before anything is sent", () => {
     "The study is NCT0564.",
     "We may 1 day go home. In May 20 of us went.",
     "NCI's line is 1-800-422-6237.",
+    "He was on ACNS0831 and AALL-1731, cycles 1-2-3.",
+    "Her record was good and the chart has 4 pages. The patient is 7.",
+    "Between 100-150 a day, from 2024-2025.",
     "They said to call 1-800-555-0100 and he is six.",
   ];
   it.each(fine)("finds nothing in %j", (text) => {

@@ -88,6 +88,8 @@ function rulesFaults(units: RawUnit[], plain: ReturnType<typeof words.get>, doc:
   const cards = new Map<number, string>();
   /** Each entry there should be among those to ask about, with the rules it leads back to. */
   const chosen = new Map<string, string[]>();
+  /** One count of rules for the whole page. */
+  let before = 0;
 
   for (const list of LISTS) {
     const section = doc.querySelector(`section.rules[aria-labelledby="${list}"]`)!;
@@ -97,7 +99,7 @@ function rulesFaults(units: RawUnit[], plain: ReturnType<typeof words.get>, doc:
     );
     const title = mine.find(({ kind }) => kind === "section_heading");
     const lines = mine.filter(({ kind }) => kind === "rule" || kind === "lead_in");
-    lines.forEach((line, index) => cards.set(line.position, `${list}-${index + 1}`));
+    lines.forEach((line) => cards.set(line.position, `${list}-${++before}`));
 
     // The page's list, read from top to bottom, is the trial's: every heading and every line, once, in order.
     const isJustTheTitle = (position: number) =>
@@ -127,6 +129,8 @@ function rulesFaults(units: RawUnit[], plain: ReturnType<typeof words.get>, doc:
       if (card === null) continue;
       const words = squashed([...card.querySelectorAll(".trial p")].map((p) => p.textContent).join(" "));
       check(words === squashed(line.text), `${id}: not the trial's words`);
+      const number = say("rule-number", { number: id.split("-")[1]! });
+      check(squashed(card.querySelector(".num > :first-child")!.textContent) === number, `${id}: its number`);
       check(card.querySelectorAll(".trial").length === 1, `${id}: words twice`);
       const under = [...card.querySelectorAll(".under q")].map((q) => squashed(q.textContent));
       const above = [...line.headings, ...line.lead_ins].map((position) => text.get(position));
@@ -152,6 +156,8 @@ function rulesFaults(units: RawUnit[], plain: ReturnType<typeof words.get>, doc:
       check(beside.includes(say("no-explanation")) === (none && !introduces), `${id}: says it has none`);
       const asks = told?.ask ? typeset(told.ask) : none && !introduces ? say("standing-question") : "";
       check(has(".ask > :last-child") === squashed(asks), `${id}: its question`);
+      const lead = asks === "" ? "" : say(told?.ask ? "ask-lead-any" : "ask-lead");
+      check(has(".ask-lead") === lead, `${id}: what stands over its question`);
 
       // The entry it leads to: its own, or that of the first rule on the list with the very same question.
       const first = lines.find((other) => told?.ask && plain!.get(other.position)?.ask === told.ask) ?? line;
@@ -213,8 +219,12 @@ function pageFaults(trial: RawTrial, html: string, packed: Packed): string[] {
     "title",
   );
   check(count("h1") === 1, "more than one main heading");
-  const shown = squashed(doc.querySelector("main .notice")?.textContent);
+  const shown = squashed(doc.querySelector("main .notice > p")?.textContent);
   check(shown === (plain ? `${notice.short} ${say("notice-plain")}` : notice.short), "the notice");
+  check(
+    squashed(doc.querySelector("main .notice > .medicine")?.textContent) === say("notice-medicine"),
+    "not to stop a medicine",
+  );
   const inLists = trial.lines !== null;
   check(
     [...doc.querySelectorAll("main > p.soft")].map((p) => p.textContent).join() ===
@@ -231,6 +241,11 @@ function pageFaults(trial: RawTrial, html: string, packed: Packed): string[] {
   // answers for the rules by their places, so the page must name the very same ones.
   check(count("section.sit") === (inLists ? 1 : 0), "a box to write in, or not");
   check(count("section.sit:not([hidden])") === 0, "a box that nothing answers yet");
+  check(
+    squashed(doc.querySelector(".sit")?.textContent).includes(say("own-asks")) ===
+      (inLists && plain !== undefined),
+    "what the box says of the questions, on a page that has them",
+  );
   check(
     count("section.sit[data-ours]") === count("section.sit"),
     "a box that stays when the rules have changed",

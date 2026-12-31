@@ -27,7 +27,8 @@ function Plain({ say, card: { line } }: { say: Say; card: CardData }) {
       <>
         <p className="by">{say("ai-line")}</p>
         <p className="means">{typeset(line.explanation.means)}</p>
-        <Ask say={say}>
+        {/* It was written for any child, so it can take a treatment for granted that this one never had. */}
+        <Ask say={say} lead="ask-lead-any">
           <p>{typeset(line.explanation.ask)}</p>
         </Ask>
       </>

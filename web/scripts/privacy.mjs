@@ -15,6 +15,8 @@ export const ALLOWED = [
   "NCIinfo@nih.gov",
   // The 988 Lifeline, 988lifeline.org, 2026-12-31.
   "tel:988",
+  // Emergency services in the United States, 911.gov, read in his browser, 2026-12-31.
+  "tel:911",
   // Alex's Lemonade Stand Foundation, its Clinical Trials Navigation page, read in his browser, 2026-12-26.
   "ClinicalTrials@AlexsLemonade.org",
   "866-333-1213",

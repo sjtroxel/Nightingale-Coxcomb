@@ -2,7 +2,7 @@
  * How a trial's lines are laid out on its page (Phase 6 Part A IMPLEMENTATION doc sections 6.3, 7 and 14.1). A pure
  * function of the record, so the tests can hold it to the record's own file:
  *
- * - each list keeps the trial's order, and a line's number is its place on its list;
+ * - each list keeps the trial's order, and a line's number is its place on its list, or on the page (`through`);
  * - a rule that doesn't seem to apply goes to the closed section at the end of its list, and a line marks the gap;
  * - a note or an introduction goes where the rule it belongs to went, and the gap counts it;
  * - every heading of the trial stands in its place, even when all the rules under it are in the closed section;
@@ -63,8 +63,10 @@ function layOut(
   lines: readonly Line[],
   byPosition: ReadonlyMap<number, Line>,
   loose: readonly Loose[],
+  /** The number of its first line. */
+  first: number,
 ): TrialList {
-  const numbers = new Map(lines.map((line, index) => [line.position, index + 1]));
+  const numbers = new Map(lines.map((line, index) => [line.position, index + first]));
   const items: Item[] = [];
   const closed: Card[] = [];
   let path: Above[] = [];
@@ -120,19 +122,26 @@ function layOut(
   return { list, items, closed };
 }
 
-export function layOutTrial(record: Pick<TrialRecord, "lines"> & { loose?: readonly Loose[] }): TrialList[] {
+/**
+ * `through`: the second list goes on counting where the first stops, so that no two rules on the page have one number. Beside a story
+ * each list counts for itself, as those pages always have.
+ */
+export function layOutTrial(
+  record: Pick<TrialRecord, "lines"> & { loose?: readonly Loose[] },
+  { through = false } = {},
+): TrialList[] {
   const lines = [...record.lines].sort((a, b) => a.position - b.position);
   const byPosition = new Map(lines.map((line) => [line.position, line]));
-  return LISTS.map((list) =>
-    layOut(
-      list,
-      lines.filter((line) => line.list === list),
-      byPosition,
-      (record.loose ?? []).filter((heading) => heading.list === list),
-    ),
-  );
+  let first = 1;
+  return LISTS.map((list) => {
+    const own = lines.filter((line) => line.list === list);
+    const loose = (record.loose ?? []).filter((heading) => heading.list === list);
+    const laid = layOut(list, own, byPosition, loose, first);
+    if (through) first += own.length;
+    return laid;
+  });
 }
 
-/** The id of a rule's card, by its number on its list, and of a heading. */
+/** The id of a rule's card, by its list and its number, and of a heading. */
 export const cardId = (list: List, number: number) => `${list}-${number}`;
 export const headingId = (position: number) => `heading-${position}`;

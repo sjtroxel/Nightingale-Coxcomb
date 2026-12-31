@@ -20,7 +20,7 @@ import {
   routesFor,
   trialPath,
 } from "./routes";
-import { noticeParts, sayFrom } from "./words";
+import { noticeParts, sayFrom, typeset } from "./words";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const COMMIT = "0123456789abcdef0123456789abcdef01234567";
@@ -67,7 +67,10 @@ describe("the pages", () => {
   it("each carry the full notice where a reader sees it, and start their description with the short one", () => {
     for (const [path, doc] of byPath) {
       const found = doc.querySelector("main .notice");
-      expect(squashed(found?.textContent ?? null), path).toBe(FULL_NOTICE);
+      const [first, ...others] = [...found!.children].map((p) => squashed(p.textContent));
+      expect(first, path).toBe(FULL_NOTICE);
+      // A trial's page says one thing more, for many rules name medicines that must be stopped.
+      expect(others, path).toEqual(path.includes("NCT") ? [typeset(say("notice-medicine"))] : []);
       expect(found!.closest("details, [hidden]"), path).toBeNull();
       expect(meta(doc, "description")!.startsWith(notice.short), path).toBe(true);
       expect(meta(doc, "og:description"), path).toBe(meta(doc, "description"));
@@ -309,7 +312,8 @@ describe("the site's words", () => {
   });
 
   // He approved every sentence written so far, on 2026-12-26 and 2026-12-27 (Part A doc section 13), and Phase 6.5's 142 on
-  // 2026-12-29 (its doc section 13.8), and Phase 6.6's 68 on 2026-12-31 (its doc section 12.5). A new one of Claude's is a draft again, and is
+  // 2026-12-29 (its doc section 13.8), and Phase 6.6's 68 on 2026-12-31 (its doc section 12.5),
+  // with those changed or added after its readers the same day (section 12.7). A new one of Claude's is a draft again, and is
   // added here until he approves it.
   it("that he has not approved are these, and no other", () => {
     const drafts = entriesOf(copy, "site").filter((e) => e.draft);

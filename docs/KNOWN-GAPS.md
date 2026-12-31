@@ -2,7 +2,30 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-31, ~10:50 AM (PHASE 6.6 STEP 6 BEGUN: THE REAL READER IS BUILT, NOT YET ONLINE)
+## START HERE — where things stand, 2026-12-31, ~2:15 PM (PHASE 6.6 CLOSED, EIGHT DAYS EARLY; NEXT, D7 OF PHASE 6.5)
+
+> **A parent can write about their own child on 567 trial pages, and every step of Phase 6.6 is done** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.7). Nothing is at the public address: the box goes live with the launch, on a key of its own (Phase 7's launch checks).
+> **Five fresh readers used it, and none could quote a sentence that judges the child.** They are AI models; no parent, nurse or doctor has read it. What they found led to twelve changes, all approved: 911 and 988 at the top of every result, one count of rules on a trial's page, 22 more questions replaced, two lines held back that read as an order to stop a medicine, and a line on every trial's page that asks not to.
+> **What wording did not cure:** a sentence under "can't include" still feels like a no to all five. The methods page says so (§12.7 lists Part B's share).
+> **Next: D7 of Phase 6.5, about a day** (its IMPLEMENTATION doc §16): whether a trial is for a cancer just found or one that came back. It changes the finder's lists and pages, so begin with a short plan for his yes. Then Phase 6 Part B, the results and methods pages, whose IMPLEMENTATION doc is not written.
+> **Nothing that `demo/situation/lock.toml` names may change.** The bypass secret is revoked, and `vercel curl` would make a new one. The preview's key ends by itself about 1/30.
+> **The money:** $23.05 of $30, line 9 at $0.46 of $2.00.
+> It rides in the commit "phase 6.6: closed, the real function tried and read": read its CI first.
+
+### The same day, ~12:00 PM (PHASE 6.6 STEP 6 DONE)
+
+> **The real function ran on a preview only he can open, and did all it should** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.6). **Row 8, the wait, is met, narrowly:** 19 of 20 within 20 seconds, about 8 in the middle, the longest 28.5. The first run read "missed" because its script woke ten seconds early; both runs are in `demo/situation/preview-times.json`.
+> **So eight of the bar's nine rows are met;** the one missed is still "nothing found, when something was plainly there".
+> **Seen for real:** too many from one address, the day's limit, the switch, a disabled key. The month's maximum only by a made-up error: the Console takes no limit under $1.
+> **The Console's Logs page shows him times and tokens, and no text of what was sent.** The privacy page stands as it is.
+> **Next, step 7, the close:** fresh readers (a parent, a nurse navigator, a hostile critic), every screen in three engines, `docs/own-situation-explained.md`, **the bypass secret of §12.2 revoked.** Then D7 of Phase 6.5, about a day.
+> **A small look first:** the preview's box rests for an hour after the key test of ~11:55 AM; see that it opened again by itself.
+> **A known limit:** on the few longest trials a very long text can need nearly all of the 8,000 tokens an answer may have. Past that, the reader is told to try again.
+> **Nothing that `demo/situation/lock.toml` names may change.**
+> **The money:** $23.01 of $30, line 9 at $0.42 of $2.00.
+> **Steps 6 and 7 go into one commit (his, ~12:02 PM), "phase 6.6: closed, the real function tried and read".** Until it is made, step 6's record is only on his laptop: never clean, stash or reset the tree.
+
+### The same day, ~10:50 AM (THE REAL READER BUILT)
 
 > **The function can now ask the real model, and nothing has asked it yet; $0** (`docs/phases/phase-6.6-own-situation-IMPLEMENTATION.md` §12.6). Tests hold it to `demo/situation/lock.toml`: all 96 requests of the last measurement come out the same, and all 96 replies are read the same.
 > **Decided (his, ~10:52 AM, both as recommended, §12.6):** one limit of 38 seconds for a reading in place of two tries of 25, and how the 20 timed calls are chosen, before any is made.

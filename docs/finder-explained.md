@@ -94,12 +94,12 @@ running out of money could not become a way of choosing.
 | | Lines |
 |---|---|
 | In the 253 trials | 8,261 |
-| Shown | 6,267 |
+| Shown | 6,265 |
 | Held back by a reader | 963 |
 | Not called a rule by the writer | 722 |
 | Held back by a check in code | 227 |
 | Changed by a planted mistake, below | 40 |
-| Held back by the last look | 33 |
+| Held back by the last look, two of them on 2026-12-31 | 35 |
 | Not read | 9 |
 
 Every line that shows no plain words still shows the trial's own, and can still be asked about.
@@ -110,8 +110,18 @@ putting things. The pattern showed only when all of them were side by side.
 
 The questions had a pattern of their own, and it took a reader playing a parent to notice it. A rule that turns away children
 who have had a stroke came with "When did your child last have a stroke?". For nearly every family the answer is "never", and
-the question is a cruel way to get there. All 6,267 questions were then gone through, and 39 that took a grave illness for
+the question is a cruel way to get there. All of the 6,267 questions of that day were then gone through, and 39 that took a grave illness for
 granted now ask instead, "How does the trial team decide on this rule?"
+
+*Added 2026-12-31:* two days later three more readers tried the page where a parent writes about their own child, and one wrote
+"She has never had naxitamab" just above "What reaction did your child have to naxitamab in earlier treatment?" The first look had been
+for grave illnesses, and this was a bad reaction. So the 758 questions on the "can't include" lists that can't be answered with yes or
+no were read again, and 22 more were replaced. Hundreds of milder ones, such as "When did your child last have radiation therapy?", stay
+as they are, and the words above every question now say "if it fits".
+
+The same day two lines were held back because they gave an order: "Avoid them from 14 days before the first tegavivint dose". The trial's
+rule is about who can join. Told that way, beside a parent's own sentence about a medicine, it could be read as "stop giving it". Every
+trial's page now says, near the top, not to stop or change a medicine because of something there.
 
 ## The rehearsal, and why it took five tries
 

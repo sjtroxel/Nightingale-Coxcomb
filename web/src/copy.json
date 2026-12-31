@@ -337,9 +337,14 @@
           "text": "A question for the care team"
         },
         {
+          "key": "ask-lead-any",
+          "voice": "own",
+          "text": "A question for the care team, if it fits"
+        },
+        {
           "key": "no-explanation",
           "voice": "own",
-          "text": "No explanation is available for this rule."
+          "text": "There is no explanation for this rule. It counts as much as the others."
         },
         {
           "key": "standing-question",
@@ -541,6 +546,23 @@
           "key": "help-team-bring",
           "voice": "own",
           "text": "You can bring them any page of this site, or just the questions on it."
+        },
+        {
+          "key": "help-crisis",
+          "voice": "own",
+          "text": "If you need help right now"
+        },
+        {
+          "key": "help-crisis-what",
+          "voice": "own",
+          "text": "If your child is in danger right now, call {emergency}. If it all feels like too much, you can call or text {crisis} at any hour in the United States. It's free and confidential.",
+          "slots": ["emergency", "crisis"]
+        },
+        {
+          "key": "help-crisis-call",
+          "voice": "own",
+          "text": "Call {crisis}",
+          "slots": ["crisis"]
         },
         {
           "key": "help-nci",
@@ -930,6 +952,11 @@
           "key": "notice-plain",
           "voice": "own",
           "text": "The plain words were written by an AI model and have not been checked by a doctor."
+        },
+        {
+          "key": "notice-medicine",
+          "voice": "own",
+          "text": "Please don't stop or change any medicine because of something on this page. Talk to the care team first."
         },
         {
           "key": "introduces",
@@ -1509,7 +1536,7 @@
         {
           "key": "own-kept",
           "voice": "own",
-          "text": "Your words stay in this tab until you close it or clear them."
+          "text": "This tab keeps a copy of your words until you close it or clear them."
         },
         {
           "key": "own-sent-lead",
@@ -1519,7 +1546,7 @@
         {
           "key": "own-sent",
           "voice": "own",
-          "text": "They go, with this trial's number, to Vercel, the company that runs this site's pages. From there they go to Anthropic, the company whose AI reads them beside the trial's rules. Anthropic deletes them within 30 days, or keeps them for up to 2 years if its safety checks flag them. This site doesn't keep them."
+          "text": "They go, with this trial's number, to Vercel, the company that runs this site's pages. From there they go to Anthropic, the company whose AI reads them beside the trial's rules. Anthropic says it deletes them within 30 days, or keeps them for up to 2 years if its safety checks flag them, and the scores from those checks for up to 7. This site doesn't keep them. Once sent, they can't be called back."
         },
         {
           "key": "own-consent",
@@ -1588,6 +1615,12 @@
           "text": "What you wrote, and the rules it seems to be about"
         },
         {
+          "key": "own-danger",
+          "voice": "own",
+          "text": "An AI sorted your words. No person who can help has seen them. If your child is in danger right now, call {emergency}. If it all feels like too much, call or text {crisis}, at any hour.",
+          "slots": ["emergency", "crisis"]
+        },
+        {
           "key": "own-about",
           "voice": "own",
           "text": "An AI model chose where each sentence goes. It can miss things, or put one in the wrong place, so every rule is still worth reading."
@@ -1598,9 +1631,14 @@
           "text": "A sentence beside a rule only means that both seem to be about the same thing. It doesn't say what that means for you, because only the trial's own team can tell you that."
         },
         {
+          "key": "own-asks",
+          "voice": "own",
+          "text": "The questions were written before you wrote anything, so some won't fit."
+        },
+        {
           "key": "own-wrote",
           "voice": "own",
-          "text": "You wrote"
+          "text": "You wrote, and it may be about this"
         },
         {
           "key": "own-none",
@@ -1610,7 +1648,7 @@
         {
           "key": "own-rest",
           "voice": "own",
-          "text": "This didn't seem to be about one of this trial's rules. It can still matter, and you can tell your care team."
+          "text": "These didn't go beside any rule. That isn't an answer to them, and they can still matter. Your care team is who to tell."
         },
         {
           "key": "own-nothing",
@@ -1695,7 +1733,7 @@
         {
           "key": "privacy-look-page",
           "voice": "own",
-          "text": "When you open a trial's page from the search, your browser asks ClinicalTrials.gov whether that trial's rules have changed. That names the trial, and nothing about you."
+          "text": "When you open a trial's page from the search, your browser asks ClinicalTrials.gov whether that trial's rules have changed. That names the trial, and nothing about you. Like any website, it can see the internet address the visit comes from."
         },
         {
           "key": "privacy-look-notes",
@@ -1740,7 +1778,7 @@
         {
           "key": "privacy-device-words",
           "voice": "own",
-          "text": "What you write in that box stays in the tab, so you don't have to type it again for another trial. It is gone when you clear it or close the tab. Some browsers bring it back if you reopen a tab you closed, so on a shared computer, please clear it before you leave."
+          "text": "What you write in that box stays in the tab, so you don't have to type it again for another trial, and so does which rules your sentences went beside. All of it is gone when you clear it or close the tab. Some browsers bring it back if you reopen a tab you closed, so on a shared computer, please clear it before you leave."
         },
         {
           "key": "privacy-device-mode",

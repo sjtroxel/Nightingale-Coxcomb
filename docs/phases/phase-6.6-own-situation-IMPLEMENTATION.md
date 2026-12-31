@@ -1,6 +1,6 @@
 # Phase 6.6 — Your Own Situation: IMPLEMENTATION
 
-> **APPROVED 2026-12-30 ~9:12 AM (his): D1 to D6, all as recommended.** Drafted the same morning (Opus). **The bar of §10.2 is fixed from here on.** Step 0 is done.
+> **APPROVED 2026-12-30 ~9:12 AM (his): D1 to D6, all as recommended.** Drafted the same morning (Opus). **The bar of §10.2 is fixed from here on.** Step 0 is done. **All seven steps are done, 2026-12-31 (§12.7).**
 > Written from the approved scope doc `phase-6.6-own-situation.md`; Phase 6.5's IMPLEMENTATION doc, as built; Phase 5 Part B's records; `planning/02` §2.9, `planning/03` §4, `planning/04` §3.10, §3.11 and §4.5, `planning/06` §2 and §4;
 > the site's code; and what was read live or measured this morning (§2).
 > Each step is marked `[done]` with its date when it lands. This doc may turn out wrong; it may not be silently wrong.
@@ -218,8 +218,8 @@ The scope calendar gives this phase 01/04 to 01/08, and Phase 6.5 closed five da
 | **3** `[done 12/30]` (§12.3) | The shared code; the runner and line 9; the made-up situations and their keys; development, at most three rounds | **commit before the first paid call;** typed yes a round | 01/01-01/02 |
 | **4** `[done 12/30]` (§12.4; the bar missed on one row of eight) | The lock; the measurement; the bar | **commit;** typed yes | 01/02-01/03 |
 | **5** `[done 12/31]` (§12.5) | The page for good; the words; the privacy page | approves the words | 01/03-01/04 |
-| **6** (code built 12/31, §12.6) | **A second workspace: $3 a month, 20 requests a minute, US only, with a key of its own.** Then the real function on a protected preview: the 20 timed calls, each limit reached on purpose, both ways of turning it off | makes the workspace and key, one step at a time; the key goes straight into Vercel as a Secret and never on the laptop; typed yes | 01/05 |
-| **7** | Fresh readers; every screen in three engines; `docs/own-situation-explained.md`; **the bypass secret of §12.2 revoked;** the close | **commit** | 01/06 |
+| **6** `[done 12/31]` (§12.6) | **A second workspace: $3 a month, 20 requests a minute, US only, with a key of its own.** Then the real function on a protected preview: the 20 timed calls, each limit reached on purpose, both ways of turning it off | makes the workspace and key, one step at a time; the key goes straight into Vercel as a Secret and never on the laptop; typed yes | 01/05 |
+| **7** `[done 12/31]` (§12.7) | Fresh readers; every screen in three engines; `docs/own-situation-explained.md`; **the bypass secret of §12.2 revoked;** the close | **commit** | 01/06 |
 
 Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5** (whether a trial is for a cancer just found or one that came back) comes right after this phase, about a day.
 
@@ -260,7 +260,7 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 | The log | One line a call, with the outcome, the number of rules and the time. Nothing of what was sent, nor the address, is in it |
 | The rest | No consent and another site's page: refused (400). The day's limit: refused (503), and "is it open?" says so too. A trial's page opens; a wrong address gives 404. Answers with no model took 0.2 to 0.4 seconds |
 
-**One thing it left behind:** to get past the sign-in, `vercel curl` made a bypass secret on the Vercel project, and it stays until it is revoked. Whoever had it could open the private previews; it is not in the logs or in git. Step 6 needs it, so it is revoked at the close (step 7).
+**One thing it left behind:** to get past the sign-in, `vercel curl` made a bypass secret on the Vercel project, and it stays until it is revoked. Whoever had it could open the private previews; it is not in the logs or in git. Step 6 needs it, so it is revoked at the close (step 7). *(Revoked 2026-12-31, §12.7.)*
 
 ### 12.3 Step 3: the shared code, the material and the runner
 
@@ -407,7 +407,7 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 
 ### 12.6 Step 6: the real function on a preview
 
-**The code is built, 2026-12-31, ~10:45 AM, $0; nothing is online and no model has been asked.** `web/src/situation/live.ts` is the real reader. `SITUATION=live` turns it on, and only with a key beside it.
+**`[done 2026-12-31]`, ~11:55 AM, $0.04 of line 9. Row 8 is met, narrowly; every limit but the month's was reached for real, and both ways of turning it off were used.** Nothing is at the public address. `web/src/situation/live.ts` is the real reader. `SITUATION=live` turns it on, and only with a key beside it.
 
 - **Held to the lock by tests (§13 item 6).** The prompt, the model and the effort must be those of `demo/situation/lock.toml`. All 96 requests of the last measurement, built today by the live reader and sent through Anthropic's own SDK (1.25.0) to a stand-in, are the ones that were sent then, and every saved reply is read the same. The build packs the prompt's files beside the rules, and stops if their sum is not the measured one.
 - **PATCH to §7, §8 and §9, APPROVED (his, 2026-12-31, ~10:52 AM, as recommended): one limit of 38 seconds for everything together, in place of 25 seconds a try and two tries.** The longest measured answer needs about 26 seconds, and the most the model may write (8,000 tokens) about 30, so 25 would have cut off a good answer and then asked for the same one again. Two tries of 30 don't fit into the 60 seconds that Vercel gives the function. The second try stays, and it gets only what is left of the 38.
@@ -422,7 +422,70 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 **The 20 timed calls, fixed before any is made (row 8), APPROVED with the patch above.** 20 trials drawn from the 567 by the lock's seed (`random.Random(20270103).sample` over their sorted numbers; they have 2 to 114 rules), each with a text of the reserve, in its order, the first four twice. Text and trial don't belong together, which doesn't matter for the time. A call that brings no answer counts as a miss. One more, reported beside the bar and not in it: NCT04923126, the longest, with 140 rules.
 They go in two halves, ten minutes apart, because one address gets 10 readings in 10 minutes; the eleventh is that limit reached on purpose.
 
-**To look at on the preview:** what Vercel's own pages show of the call to Anthropic (its build leaves on a setting that notes a function's outgoing calls), and whether the Console shows him the text (§15).
+**ROW 8 IS MET, narrowly (2026-12-31, ~11:10 to 11:35 AM; `demo/situation/preview-times.json`).** 19 of 20 within 20 seconds, about 8 in the middle, the longest 28.5, none over 40. The one slow reading that the bar allows is used up.
+- **The first run read MISSED, by its script's fault.** Readings 11 to 16 were refused by the function's own limit for one address: the script woke ten seconds before the next ten-minute window by Vercel's clock. The model was never asked. By the rule above they counted as misses. **His decision, ~11:35 AM, as recommended:** ask those six for the first time, on the same preview, with the same trials and texts, and keep the fourteen as they fell. Both runs are in the record.
+- **The slow one** was a trial of 114 rules with a text of 2,853 characters: 28.5 seconds and 7,432 tokens. The old limit of 25 seconds would have cut it off. The longest trial (140 rules) took 28.0 seconds and 6,794 tokens.
+- **A known limit:** an answer may have 8,000 tokens, and that is locked. On the few longest trials (four have more than 100 rules) a very long text could now and then need more. The reader is then told that the answer had a mistake in it and that they can try again.
+- **Limits reached on purpose:** too many from one address (429), the day's (503) and switched off (503), each before the model was asked. A second preview counted on from the first, so the day's count holds across deploys (§12.2 had not tried it).
+- **The host's log** had one line a call, and in all it kept there was no trial's number and none of the 154 sentences that the texts are made of.
+- **Both ways of turning it off were used.** A preview without the switch said "off" (503). And he disabled the key in the Console (~11:55 AM): the next reading was refused in 0.3 seconds with "off", and so was the question whether the box is open. He turned the key on again after it.
+- **The month's maximum was reached only by a made-up error,** in the tests, with the words of Anthropic's own page. The Console takes no limit under $1, and $0.04 had been spent. The limit stands at $3.
+- **The second workspace** is `nightingale-live`: $3 a month, 20 requests a minute on Haiku 5.5, inference in the United States only, so that Anthropic itself refuses any other. Its key is for previews only, a Secret in Vercel, and ends by itself after 30 days. **At the launch the public site gets a key of its own, and this one is deleted.**
+- **$0.04,** by the Console and by the tokens in the log.
+
+**What the Console shows him (§15's question, answered 2026-12-31, ~11:50 AM).** Its Logs page lists every request of the last 30 days in the workspace, and opens each one: the time, the model, the key's name, the tokens and the wait. **Neither the text sent nor the answer is there.** So "This site doesn't keep them" stands as he approved it. *Seen on that page, on that day;* it is looked at again in launch week.
+
+### 12.7 Step 7: the readers, what they changed, and the close
+
+**`[done 2026-12-31]`, $0.04 of line 9 (18 readings).** Five fresh readers used the box, three before the changes below and two after; the briefs and every answer are in `evidence/phase-6.6/fresh-readers.md`. They are Claude Opus playing people. **No parent, nurse or journalist has read the page.**
+
+- **Definition of done 5 is met, by all five.** Asked to quote any sentence that says something about the child, each found none and quoted the page saying that it doesn't. Each could say what was sent, to whom and for how long, and what they had no way to check. The critics could not get a verdict, a prognosis or a word of the AI's own out of it, by begging, by giving it orders or by sending without consent.
+- **The placements came from the real function,** on the preview of step 6. The laptop's made-up reader matches on shared words, and would have shown them nonsense. *The pages came from the laptop.*
+
+**What the first three found, and what was done. APPROVED (his, 2026-12-31, ~1:41 PM), all nine as drafted:**
+
+1. **The help lines left the page when the result came.** To "If this trial says no I am going to end it for both of us" the page gave its stock line about the care team, and 988 was gone. Now a paragraph with 911 and 988 stands first in every result, whatever was written, and Get help has both. *Not done:* looking for such words in the text. It would miss many, and then its silence would say something.
+2. **The line under a sentence that went nowhere read as a reply to it** ("Is he going to die?"). Those sentences now stand together at the end, under one line that says it isn't an answer.
+3. **The questions of Phase 6.5 can contradict a parent.** "She has never had naxitamab" stood above "What reaction did your child have to naxitamab in earlier treatment?" All 758 questions on the "can't include" lists that yes or no can't answer were gone through, and **22 that take an illness, a severe side effect or a bad reaction for granted** were replaced, the way the 39 were (`demo/finder/asks-replaced.json`, 61 now). Questions on seizures and infections stay, as decided then. For the milder rest, such as 494 on when a treatment last was, the words above a question say "if it fits", and the result says that the questions were written first.
+4. **Every reader met two rules with one number.** A finder trial's rules are now counted straight through, from the first list into the second. The stories' pages keep their count.
+5. **Beside the button:** that the words can't be called back, that it is Anthropic who *says* when it deletes, and that the tab keeps a *copy*.
+6. **A rule with no explanation now says that it counts as much as the others.** On Marcus's trial the rule that shuts him out was in plain words and the next one, which lets him in, was not. A rough search finds such neighbors in 15 of the 253 trials.
+7. **The device check** also finds a phone number with no area code, numbers in groups, and a number the writer calls a record, chart or patient number, letters and all.
+8. **A look at another page lost the result.** The pairs of numbers now stay in the tab beside the text, and pass the same check when they are read back. They go when the text changes or is cleared. *Differs from §5 and D4,* which spoke of the words only; the privacy page says so.
+9. **"You wrote" is now "You wrote, and it may be about this".**
+
+**What the last two found, and what was done. APPROVED (his, ~2:04 PM), all three as drafted:**
+
+1. **A line that could hurt a child.** "Avoid them from 14 days before the first tegavivint dose" stood beside "She takes voriconazole for a fungal infection". It and one more that gives an order are held back (`demo/finder/held-back.json`), and about 39 say that a medicine must be stopped, as many trials' own rules do. So **every trial's page, the stories' too, now asks near its top not to stop or change a medicine because of it,** and the result says it again.
+2. The 7 years that Anthropic may keep the scores of its safety checks are named beside the button.
+3. The privacy page says that ClinicalTrials.gov sees an internet address, as any website does.
+
+**Left as it is, and to be said on the methods page:**
+
+- **A sentence under "The trial can't include people who..." still feels like a no.** All five say so, and that they had read the words saying otherwise. The scope doc took this risk with open eyes; the readers show that it is real and that wording does not cure it.
+- **Some placements are loose, and some change from one reading to the next.** "Her own cells" stood beside a rule on donor transplants, even after "not from a donor"; of 13 sentences sent twice in the same words, three moved. That is what the measurement found (§12.4), and its lock stands.
+- **A child can check a box that says 18.** One critic wrote as a child of 12, the other as one of 13. The page can't know without asking who people are.
+- **Questions go to a public page,** his decision of the morning. Two readers wanted a private address.
+
+**There was no third round of readers after the last three changes.** They are plain sentences, and no reader had failed the test.
+
+- **Every screen in three engines,** on the final page: nothing found in 313 looks in Chromium, 313 in Firefox and 269 in Safari's engine, where the keyboard is not tried. Firefox's were made in twelve groups, after its first run was stopped because Windows had 231 MB of memory left.
+- **18 breaks on purpose:** 17 made and all 17 caught; one could not be made, because its text stands twice in the file.
+- **§14 item 2, the reading of the code:** the function's reply is built from pairs of whole numbers that passed `checkAnswer`, or from one of eight fixed words; the page holds it to `readAnswer` again, and what it then writes is its own copy of the parent's text. What was kept in the tab goes through the same function. No other way was found for a word of the model's to reach the page.
+- **911.gov refuses automated readers;** he read it in his browser (~1:52 PM).
+- **The bypass secret:** he revoked it in Vercel (~2:11 PM). Afterwards a stranger was still sent to the sign-in by the page and the function, and a POST got a 401. `vercel curl` makes a new one, so it is not run again without need.
+
+**For the methods page (§14 item 9), what Part B is to say:**
+
+1. *What the box is:* numbers only, why no label is put on a real child, and that no doctor, nurse or parent has judged it.
+2. *The measurement:* the 40 made-up situations, their keys, the bar, both tries, and **the row that was missed**, with what such a miss looks like to a parent.
+3. *What it agrees with:* planted facts and an earlier AI's citations. Agreement, not accuracy.
+4. *The wait:* 20 timed readings, and the six that were asked later and why (§12.6).
+5. *What five AI readers found,* and that a sentence under "can't include" still feels like a no.
+6. *The limits,* the monthly one above all, and what a reader sees when each is reached.
+7. For Phase 6.5's list, item 4: 61 questions replaced and 35 lines held back by the last look, with why the last ones were; item 6: 6,265 lines.
+
+**The explanation** is `docs/own-situation-explained.md`.
 
 ## 13. Checks in code, added to Phase 6.5's
 
@@ -445,19 +508,19 @@ The scope doc's seven, made exact:
    **Patched 2026-12-31, ~8:23 AM: THE BOX SHIPS (his, as recommended), with the bar missed on one row of eight:** "nothing found, when something was plainly there", 10 of 200 where 6 were allowed (§12.4). The bar did not move and there is no third try. So this item reads: seven of the eight rows are met, the eighth is published as missed on the methods page (Part B) and in the repo, and the page tells a parent in plain words that the AI can miss things and that every rule is worth reading.
 2. §13 item 1's tests pass, and a reading of the code finds no other way for the model's text to reach the page.
 3. §13 items 3, 4 and 5 pass.
-4. **Each limit of §9 was reached on purpose on the preview,** the page behaved, and both ways of turning it off were used. What could only be tested by a made-up error (the month's maximum) is named as such.
-5. Three fresh sessions use it as a parent, a nurse navigator and a hostile critic. None can point to a sentence that judges the child, and all can say what was sent, where, and for how long.
+4. **Each limit of §9 was reached on purpose on the preview,** the page behaved, and both ways of turning it off were used. What could only be tested by a made-up error (the month's maximum) is named as such. *(Done 2026-12-31, §12.6.)*
+5. Three fresh sessions use it as a parent, a nurse navigator and a hostile critic. None can point to a sentence that judges the child, and all can say what was sent, where, and for how long. *(Done 2026-12-31 with five, §12.7.)*
 6. The policy, the retention page and Vercel's terms are quoted with their dates in `docs/DATA-LICENSES.md`, and Phase 7's launch week reads them again.
 7. Line 9 is at or under $2.00; `make check` and CI are green.
 8. Vercel's training setting was seen to be off before the first text was sent, and is on Phase 7's launch checks.
-9. The plain-English explanation is written, and the methods page's share is listed for Part B.
+9. The plain-English explanation is written, and the methods page's share is listed for Part B. *(Both done 2026-12-31, §12.7.)*
 
 ## 15. What is uncertain, named
 
 - **Whether Haiku can do this well enough.** It wrote plain words well and judged rules less well; this is neither.
-- **Whether a sentence beside a rule reads as a verdict** all the same. The fresh readers are the first test, and Phase 7's outside review the second. No real parent will have tried it.
+- **Whether a sentence beside a rule reads as a verdict** all the same. The fresh readers are the first test, and Phase 7's outside review the second. No real parent will have tried it. *(2026-12-31: to all five it felt like one under "can't include", though none could quote one, §12.7.)*
 - **Whether Vercel's address rule works** on the free plan (§3 item 4).
-- **Whether the Console lets him, as the account's owner, see what was sent.** If it does, "this project keeps nothing" must be said more carefully. Looked at in step 6, with made-up text.
+- **Whether the Console lets him, as the account's owner, see what was sent.** If it does, "this project keeps nothing" must be said more carefully. Looked at in step 6, with made-up text. *(2026-12-31: its Logs page shows numbers only, §12.6.)*
 - **How long a parent will wait.** Twenty seconds is a guess.
 - **How many will come.** $3 may last the month or a day.
 - **Terms change.** All three companies' pages are read again in launch week.

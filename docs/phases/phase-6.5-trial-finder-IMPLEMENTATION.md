@@ -790,9 +790,9 @@ Firefox found two, both the long title partly out of sight that §13.5 leaves to
 1. *The filters:* the four rules of §5.2, that the state only groups, and what is sent to ClinicalTrials.gov.
 2. *The list of cancers:* 34, from NCI's pages; names and phrases read against real records; why NLM's index is not used, with its counts (§3 item 1); that this fault was in the stories' first draw too, and what left and came in (§13.1).
 3. *What a search can miss:* 0 to 5 trials a cancer that only their rules name (§3 item 2), five that name a cancer and are not returned for it (§13.2), and any that writes its cancer a new way.
-4. *How the plain words were made:* the order (§9.5), the models, the checks in code, the two readers, the last read across all trials, and the 39 questions replaced.
+4. *How the plain words were made:* the order (§9.5), the models, the checks in code, the two readers, the last read across all trials, and the 39 questions replaced (*2026-12-31:* 61, and two more lines held back; Phase 6.6 doc §12.7).
 5. *The rehearsals:* the bar, four misses and a pass, and how to read a pass on the fifth try (§13.6).
-6. *The counts, from `figures.json`:* 253 of 622 trials; 6,267 of 8,261 lines shown, and why each of the others is not. No person has read them.
+6. *The counts, from `figures.json`:* 253 of 622 trials; 6,267 of 8,261 lines shown (*2026-12-31:* 6,265), and why each of the others is not. No person has read them.
 7. *How fast it wears out:* 0 of 715 trials changed their rules in a day, and launch week's count beside it.
 8. *55 trials are shown whole,* because their rules could not be put on two lists.
 

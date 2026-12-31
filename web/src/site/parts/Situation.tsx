@@ -1,4 +1,4 @@
-import { CRISIS, NCI } from "../contacts";
+import { CRISIS, EMERGENCY, NCI } from "../contacts";
 import { PRIVACY } from "../routes";
 import type { Say } from "../words";
 
@@ -7,25 +7,18 @@ export const SITUATION_ID = "situation";
 /** Why there is no answer: the reasons of `situation/contract.ts` that have a sentence of their own, and one for the rest. */
 const REASONS = ["off", "day", "month", "address", "old-page", "unreadable", "failed"] as const;
 
-/** Who can help, with their numbers to press. The slots stand where the links go. */
-function People({ say }: { say: Say }) {
-  const words = say("own-people", { phone: "#nci#", crisis: "#crisis#" }).split("#");
-  return (
-    <p className="sit-small sit-people">
-      {words.map((part) =>
-        part === "nci" ? (
-          <a key={part} href={NCI.dial}>
-            {NCI.phone}
-          </a>
-        ) : part === "crisis" ? (
-          <a key={part} href={CRISIS.dial}>
-            {CRISIS.phone}
-          </a>
-        ) : (
-          part
-        ),
-      )}
-    </p>
+const LINES = { nci: NCI, crisis: CRISIS, emergency: EMERGENCY } as const;
+
+/** Words of ours with numbers to press in them. The slots stand where the links go. */
+function Lines({ words }: { words: string }) {
+  return words.split("#").map((part) =>
+    part in LINES ? (
+      <a key={part} href={LINES[part as keyof typeof LINES].dial}>
+        {LINES[part as keyof typeof LINES].phone}
+      </a>
+    ) : (
+      part
+    ),
   );
 }
 
@@ -109,7 +102,10 @@ function Form({ say }: { say: Say }) {
           {say("own-privacy")}
         </a>
       </p>
-      <People say={say} />
+      {/* Who can help. */}
+      <p className="sit-small sit-people">
+        <Lines words={say("own-people", { phone: "#nci#", crisis: "#crisis#" })} />
+      </p>
     </form>
   );
 }
@@ -121,7 +117,14 @@ function Form({ say }: { say: Say }) {
  *
  * `data-ours`: if the trial's rules have changed, it is put away with everything else made from the old ones.
  */
-export function Situation({ say }: { say: Say }) {
+export function Situation({
+  say,
+  explained,
+}: {
+  say: Say;
+  /** Whether the rules have questions of their own, which were written for any child. */
+  explained: boolean;
+}) {
   return (
     <section
       className="sit"
@@ -129,7 +132,6 @@ export function Situation({ say }: { say: Say }) {
       data-ours=""
       data-wrote={say("own-wrote")}
       data-none={say("own-none")}
-      data-rest={say("own-rest")}
       data-rule={say("rule-number", { number: "#" })}
       hidden
     >
@@ -147,10 +149,22 @@ export function Situation({ say }: { say: Say }) {
       </p>
       <Form say={say} />
       <div className="sit-result" hidden>
+        {/* Every time and for everyone: nobody reads what is written, and a guess at who needs this would miss some. */}
+        <p className="sit-danger">
+          <Lines words={say("own-danger", { emergency: "#emergency#", crisis: "#crisis#" })} />
+        </p>
         <div className="sit-some">
           <p>{say("own-about")}</p>
           <p>{say("own-verdict")}</p>
-          <ul className="sit-list" />
+          {explained && <p>{say("own-asks")}</p>}
+          <p>
+            <strong>{say("notice-medicine")}</strong>
+          </p>
+          <ul className="sit-list sit-placed" />
+          <div className="sit-over" hidden>
+            <p>{say("own-rest")}</p>
+            <ul className="sit-list sit-loose" />
+          </div>
         </div>
         <p className="sit-nothing" hidden>
           {say("own-nothing")}

@@ -16,6 +16,9 @@ export const NCI = {
 /** The 988 Suicide and Crisis Lifeline: 988lifeline.org, read 2026-12-31. Call or text, at any hour, free and confidential. */
 export const CRISIS = { phone: "988", dial: "tel:988" } as const;
 
+/** Emergency services, everywhere in the United States. 911.gov, read by him in a browser on 2026-12-31 (the site refuses automated readers). */
+export const EMERGENCY = { phone: "911", dial: "tel:911" } as const;
+
 /**
  * Alex's Lemonade Stand Foundation's Clinical Trials Navigation, read by him in a browser on 2026-12-26 (the site refuses
  * automated readers). The phone number is the foundation's main one, not a line for this service.

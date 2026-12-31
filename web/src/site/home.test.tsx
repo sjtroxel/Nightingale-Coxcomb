@@ -109,14 +109,16 @@ describe("the page that is not there", () => {
 describe("the help page", () => {
   const page = main(HELP);
 
-  it("names the care team first, then NCI, then the foundation, each way to reach them a link", () => {
+  it("names the care team first, then help right now, then NCI and the foundation, each way to reach them a link", () => {
     expect([...page.querySelectorAll("section")].map((s) => s.querySelector("h2")!.id)).toEqual([
       "team",
+      "crisis",
       "nci",
       "alsf",
     ]);
     const links = (id: string) =>
       [...page.querySelectorAll(`section[aria-labelledby="${id}"] a`)].map((a) => a.getAttribute("href"));
+    expect(links("crisis")).toEqual(["tel:988"]);
     expect(links("nci")).toEqual([NCI.dial, NCI.chat, `mailto:${NCI.email}`]);
     expect(links("alsf")).toEqual([ALSF.form, `mailto:${ALSF.email}`, ALSF.dial, ALSF.page]);
   });

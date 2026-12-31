@@ -240,7 +240,7 @@ describe("the result", () => {
     expect(document.querySelectorAll(".card:not([data-line]) .sit-mine")).toHaveLength(0);
   });
 
-  it("lists every sentence in the order it was written, with links to its rules or a line of its own", async () => {
+  it("lists every sentence in the order it was written, with links to its rules, and apart those that went beside none", async () => {
     await open(
       reading(() =>
         answers([
@@ -251,17 +251,61 @@ describe("the result", () => {
     );
     send();
     await settled();
-    const items = [...document.querySelectorAll(".sit-list li")];
-    expect(items.map((li) => li.querySelector("q")!.textContent)).toEqual(cut(WORDS).map((s) => s.trim()));
+    const items = [...document.querySelectorAll(".sit-placed li")];
+    const quotes = (list: string) => [...document.querySelectorAll(`${list} q`)].map((q) => q.textContent);
+    const [first, ...others] = cut(WORDS).map((s) => s.trim());
+    expect(quotes(".sit-placed")).toEqual([first]);
+    expect(quotes(".sit-loose")).toEqual(others);
     const links = [...items[0]!.querySelectorAll("a")];
     expect(links.map((a) => find(a.getAttribute("href")!).dataset.line)).toEqual(
       [RULES[0], RULES[2]].map(String),
     );
     expect(links[0]!.textContent).toMatch(/^Rule 1 \S+/);
-    expect(items[1]!.querySelector(".sit-at")!.textContent).toBe(say("own-rest"));
+    // One line for all of them, and nothing under any one that could pass for an answer to it.
+    expect(wordsOf(".sit-over > p")).toEqual([say("own-rest")]);
+    for (const li of document.querySelectorAll(".sit-loose li")) expect(li.children).toHaveLength(1);
     expect(document.activeElement).toBe(find("#situation"));
     expect(find("#situation").textContent).toBe(say("own-done"));
     expect(find(".sit").classList.contains("sit-done")).toBe(true);
+  });
+
+  it("has no list of the ones that went nowhere when there are none", async () => {
+    await open(reading(() => answers([[RULES[0], [1, 2, 3]]])));
+    send();
+    await settled();
+    expect(cut(WORDS)).toHaveLength(3);
+    expect(shown(".sit-over")).toHaveLength(0);
+  });
+
+  it("says who can help, whatever was written and whatever was found", async () => {
+    for (const beside of [three, []]) {
+      sessionStorage.clear();
+      await open(reading(() => answers(beside)));
+      expect(shown(".sit-danger")).toHaveLength(0);
+      send();
+      await settled();
+      expect(wordsOf(".sit-danger")).toEqual([say("own-danger", { emergency: "911", crisis: "988" })]);
+      const links = [...document.querySelectorAll<HTMLAnchorElement>(".sit-danger a")];
+      expect(links.map((a) => a.getAttribute("href"))).toEqual(["tel:911", "tel:988"]);
+      expect(find(".sit-result").firstElementChild).toBe(find(".sit-danger"));
+    }
+  });
+
+  it("asks nobody to stop a medicine for it, beside the sentences and at the top of the page", async () => {
+    await open(reading(() => answers(three)));
+    expect(wordsOf(".notice > .medicine")).toEqual([say("notice-medicine")]);
+    send();
+    await settled();
+    expect(wordsOf(".sit-some strong")).toEqual([say("notice-medicine")]);
+  });
+
+  it("names each rule by a number that no other rule on the page has", async () => {
+    await open(reading(() => answers(RULES.map((rule) => [rule, [1]]))));
+    send();
+    await settled();
+    const names = [...document.querySelectorAll(".sit-placed .sit-n")].map((n) => n.textContent);
+    expect(names).toHaveLength(RULES.length);
+    expect(new Set(names).size).toBe(RULES.length);
   });
 
   it("goes under each printed question that comes from a rule with a sentence, and no other", async () => {
@@ -339,6 +383,79 @@ describe("the result", () => {
     expect(document.body.textContent).not.toContain("seizure during treatment.");
     expect(document.activeElement).toBe(find(".sit-open"));
     expect(find("#situation").textContent).toBe(say("own-heading"));
+  });
+});
+
+describe("a reading, after a look at another page", () => {
+  const beside = [
+    [RULES[1], [2, 3]],
+    [RULES[4], [1]],
+  ];
+  const placed = () => [...document.querySelectorAll(".card .sit-mine q")].map((q) => q.textContent);
+  async function read(): Promise<(string | null)[]> {
+    await open(reading(() => answers(beside)));
+    send();
+    await settled();
+    return placed();
+  }
+
+  it("is there again, with nothing sent and the page left where it was", async () => {
+    const before = await read();
+    expect(before).toHaveLength(3);
+    vi.mocked(Element.prototype.scrollIntoView).mockClear();
+    await open();
+    expect(placed()).toEqual(before);
+    expect(shown(".sit-some")).toHaveLength(1);
+    expect(find(".sit").classList.contains("sit-done")).toBe(true);
+    expect(asked).not.toHaveBeenCalled();
+    expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+    expect(document.activeElement).toBe(document.body);
+  });
+
+  it("holds numbers beside the words, and no more of the words", async () => {
+    await read();
+    const { situation, ...others } = { ...sessionStorage } as Record<string, string>;
+    expect(situation).toBe(WORDS);
+    expect(Object.keys(others)).toEqual([`situation ${NCT}`]);
+    const { sum } = find(".fresh").dataset;
+    expect(JSON.parse(others[`situation ${NCT}`]!)).toEqual({ sum, beside });
+  });
+
+  it("is gone once the words are changed, here or on another trial's page, or cleared", async () => {
+    await read();
+    find(".sit-change").click();
+    write(`${WORDS} More.`);
+    expect({ ...sessionStorage }).toEqual({ situation: `${WORDS} More.` });
+    await read();
+    find(".sit-result .sit-clear").click();
+    expect(sessionStorage).toHaveLength(0);
+  });
+
+  it.each([
+    ["other rules", (saved: { sum: string }) => ({ ...saved, sum: "1-a" })],
+    ["a rule that isn't there", (saved: object) => ({ ...saved, beside: [[9999, [1]]] })],
+    ["a sentence that isn't there", (saved: object) => ({ ...saved, beside: [[RULES[0], [4]]] })],
+    [
+      "words where numbers belong",
+      (saved: object) => ({ ...saved, beside: [[RULES[0], ["He qualifies."]]] }),
+    ],
+    ["nothing", () => null],
+  ])("is not shown when what was kept has %s", async (_, change) => {
+    await read();
+    const key = `situation ${NCT}`;
+    sessionStorage.setItem(key, JSON.stringify(change(JSON.parse(sessionStorage.getItem(key)!))));
+    await open();
+    expect(placed()).toEqual([]);
+    expect(shown(".sit-start")).toHaveLength(1);
+    expect(text().value).toBe(WORDS);
+  });
+
+  it("is not shown when what was kept is no JSON at all", async () => {
+    await read();
+    sessionStorage.setItem(`situation ${NCT}`, "{");
+    await open();
+    expect(placed()).toEqual([]);
+    expect(shown(".sit-start")).toHaveLength(1);
   });
 });
 

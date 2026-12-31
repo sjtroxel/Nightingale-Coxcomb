@@ -152,7 +152,7 @@ interface FinderTrialPageProps {
 export function FinderTrialPage({ say, trial, snapshot }: FinderTrialPageProps) {
   const { study, criteria, rules, explained } = trial;
   const { nct, title } = study;
-  const lists = rules === null ? null : layOutTrial(rules);
+  const lists = rules === null ? null : layOutTrial(rules, { through: true });
   const copied = longDate(snapshot.date);
   return (
     <>
@@ -171,7 +171,7 @@ export function FinderTrialPage({ say, trial, snapshot }: FinderTrialPageProps) 
         <WordHelp say={say} words={[CLINICAL_TRIAL]} />
       </header>
       <Fresh say={say} nct={nct} criteria={criteria} copied={copied} />
-      <Notice say={say} holds={explained ? "plain-words" : "neither"} />
+      <Notice say={say} holds={explained ? "plain-words" : "neither"} trial />
       {lists !== null && (
         <OnThisPage
           say={say}
@@ -185,7 +185,7 @@ export function FinderTrialPage({ say, trial, snapshot }: FinderTrialPageProps) 
         <h2 id={PLACES_ID}>{say("places-heading")}</h2>
         <Places say={say} sites={trial.sites} copied={copied} />
       </section>
-      {lists !== null && <Situation say={say} />}
+      {lists !== null && <Situation say={say} explained={explained} />}
       {/* If the rules have changed, the page's script puts today's here and hides everything made from the old ones. */}
       <section className="now" aria-labelledby="now" hidden>
         <h2 id="now">{say("now-heading")}</h2>
