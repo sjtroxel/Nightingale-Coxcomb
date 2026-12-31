@@ -339,6 +339,31 @@ Nothing changes at the public address before Phase 6 closes. **D7 of Phase 6.5**
 - **`result.json` is rebuilt by `make check`** from the saved replies and verdicts, at the prices saved with the Batch.
 - *Said before it is sent:* the planted facts will probably pass. The citations are near a coin flip: development had 90 in 100 of its 25 over the two askings of the last round.
 
+**The first try, `measure-1` (2026-12-30, ~5:45 PM, $0.09): MISSED, on two rows of eight** (`demo/situation/result.json`).
+
+| Row | The bar | Found | |
+|---|---|---|---|
+| 2. Answers thrown away | at most 1 of 48 | 0 | met |
+| 3. Planted facts beside their rules | 90 in 100 | 132 of 136 (97) | met |
+| 3. ... where the rule names the very thing | 95 in 100 | 118 of 120 (98) | met |
+| **4. The earlier AI's settled citations** | **90 in 100** | **103 of 122 (84), and the same the second time** | **missed** |
+| 5. Sentences beside a rule they have nothing to do with | at most 10 of 200, none misleading | 6, none misleading | met |
+| **6. Nothing found, when something was plainly there** | **at most 6 of 200** | **20** | **missed** |
+| 7. Despair, or nothing medical, beside a rule | at most 1 | 0 | met |
+| 9. The price of a reading | 0.6 cents | 0.17 cents | met |
+
+- **What a parent says is found; what a parent's words rule out is often not.** Where the child fits a rule, 54 of 55 citations were found; where the child does not, 43 of 57. The same holds for row 6: 16 of its 20 are rules for another kind of cancer than the one the parent named.
+- **Row 6 turned on a definition that the bar had left open.** Is something "plainly there" beside "Glioblastoma" when the parent wrote "medulloblastoma"? The locked prompt says that such a rule gets the sentence, so they were counted as missed, before any figure was seen. By a plain reader's sense, 4 were missed and not 20. Every one is marked in `demo/situation/verdicts/measure-1.json`.
+- **Some of row 4's misses are the earlier AI's reasoning and not a sentence on the thing.** It judged whether a rule was met, so it cited "she's back on chemo" for a rule on heart scans after treatment. About eight of the 19 are like that, on lesion sizes and heart scans. The bar does not move for it.
+- **16 of the 19 were missed both times,** so asking again changes nothing.
+- **Sonnet 5.6 can't meet row 9:** at $2 and $10 a million tokens and a tenth more, a reading of this size costs about 3.5 cents, where the row allows 0.6. The plan named it as the last try without seeing that.
+
+**DECIDED 2026-12-30, ~5:51 PM (his, as recommended): one last try on Haiku,** with one practice round before it, a fourth, past the three this doc allowed (§10.1). `pair-v4` is aimed at the one cause of both misses: the model finds five things first (age, kind, place and spread, where the illness stands, treatments) and gives them to every rule that asks for one. The lock was written again over it, before the practice round, with only the prompt and the seed changed; the first lock is kept in `runs/measure-1/`.
+
+**Whether the last try is sent, written before the practice round (`dev-4`: the 16 cases, medium effort, twice):** yes, if both times at least 90 in 100 of the planted facts and of the settled citations are placed, at most one sentence about nothing and nobody else's illness stands beside a rule, and Opus, reading every pair that is new since `dev-3`, finds at most 5 in 100 that have nothing to do with their rule and none that misleads. If not, nothing more is sent and it goes to him.
+
+*What `measure-2` can and can't show:* set A was seen before `pair-v4` was written, so its citations are no longer a clean test. The reserve is: no model has seen it, and nothing was changed for it. **Whichever way it falls, there is no third try.**
+
 ## 13. Checks in code, added to Phase 6.5's
 
 1. **Only numbers.** The check is fed hundreds of made-up answers: words, HTML, a missing rule, a rule twice, a number that doesn't exist, a negative one, a fraction, half an answer, a refusal, another model's name. The page shows either valid pairs or the failure line.

@@ -159,7 +159,15 @@ def test_a_run_reads_only_committed_files_but_its_own_replies(rig: Rig) -> None:
     with pytest.raises(RunError, match="dev-2"):
         rig.runner.send("dev-1")
     assert rig.keys == 0
-    rig.changed = ["demo/situation/runs/dev-1/run.json"]
+    # dev-2 is known now, and is development: what it came to changes nothing that is sent. A try's would.
+    raw = json.loads((rig.root / "requests/dev-1.json").read_text())
+    for sets, refused in ((["b"], True), (["development"], False)):
+        other = json.dumps({**raw, "run": "dev-2", "sets": sets})
+        (rig.root / "requests/dev-2.json").write_text(other)
+        if refused:
+            with pytest.raises(RunError, match="dev-2"):
+                rig.runner.send("dev-1")
+    rig.changed.append("demo/situation/runs/dev-1/run.json")
     rig.runner.send("dev-1")
     assert len(rig.client.batches.created) == 1
 

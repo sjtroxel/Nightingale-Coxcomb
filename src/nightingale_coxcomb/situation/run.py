@@ -11,6 +11,7 @@ The reading stays in the United States, which costs 1.1 times the price (``us_pr
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from decimal import Decimal
@@ -84,8 +85,11 @@ class Runner(BatchRunner):
         return runs.load_asked(self.situation_dir / "requests" / f"{run_id}.json")
 
     def _refuse_unless_committed(self, run_id: str) -> None:
-        own = f"{SITUATION_DIR}/runs/{run_id}/"  # what this run has saved so far is allowed
-        changed = [p for p in self.changed(self.root, MUST_BE_COMMITTED) if not p.startswith(own)]
+        changed = [
+            path
+            for path in self.changed(self.root, MUST_BE_COMMITTED)
+            if not self._is_a_reply(path, run_id)
+        ]
         if changed:
             raise RunError(
                 "a paid run reads only committed files, and these differ from HEAD or are untracked: "
@@ -117,6 +121,16 @@ class Runner(BatchRunner):
         """The runs of the measurement's sets that were sent already."""
         started = [path.parent.name for path in (self.situation_dir / "runs").glob("*/run.json")]
         return sorted(name for name in started if name != run_id and self.asked(name).measures)
+
+    def _is_a_reply(self, path: str, run_id: str) -> bool:
+        """What this run has saved, or what a run of development came to. Neither changes what is sent."""
+        found = re.match(rf"{re.escape(str(SITUATION_DIR))}/runs/([^/]+)/", path)
+        if found is None:
+            return False
+        if found[1] == run_id:
+            return True
+        asked = self.situation_dir / "requests" / f"{found[1]}.json"
+        return asked.is_file() and not runs.load_asked(asked).measures
 
     def send(self, run_id: str, *, dry_run: bool = False, wait: bool = False) -> None:
         asked, started = self._asked_to_send(run_id)
