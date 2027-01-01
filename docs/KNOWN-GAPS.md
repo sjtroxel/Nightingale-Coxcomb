@@ -2,7 +2,17 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2026-12-31, ~3:15 PM (D7 OF PHASE 6.5 DONE; NEXT, PHASE 6 PART B'S IMPLEMENTATION DOC)
+## START HERE — where things stand, 2027-01-01, ~9:25 AM (PHASE 6 PART B UNDER WAY; HIS PICK OF THREE PREVIEWS)
+
+> **Part B's IMPLEMENTATION doc is approved, D1 to D6 as recommended** (`docs/phases/phase-6-site-part-b-IMPLEMENTATION.md`): a results page and two methods pages, one for the test and one for this site's own words. Eight days ahead of the calendar.
+> **Steps 1 and 2 are done, $0** (its §11.1). `make requests-check` holds all 2,100 official requests to the frozen test set and settings, in CI. The old one-page site's code is gone; `web/src/data/page.json` stays, because the locked `score.py` writes it.
+> **Next, his: pick one of three previews of the results page** (`bash scratch/previews/results-2027-01-01/serve.sh`). Then step 4 builds it, and he approves its words.
+> **The lines the two methods pages have to say are the doc's §10,** 60 of them, and a test will hold each to its place.
+> **Nothing that `demo/situation/lock.toml` names may change.** The preview's key ends by itself about 1/30.
+> **The money:** unchanged, $23.05 of $30.
+> It rides in the commit "phase 6: part b planned, every official request checked": read its CI first.
+
+### 2026-12-31, ~3:15 PM (D7 OF PHASE 6.5 DONE; NEXT, PHASE 6 PART B'S IMPLEMENTATION DOC)
 
 > **The finder now says what each trial says about new or returned cancer** (`docs/phases/phase-6.5-trial-finder-IMPLEMENTATION.md` §13.10). The list quotes the title, or links to the rules that speak of it; a trial's page has the same in its facts. Nothing is sorted, hidden or named a kind by it. He saw the preview and approved all 17 wordings.
 > **An AI model read the 1,175 lines behind it, 858 kept and 317 dropped, and no person has.** The page says so. A new snapshot fails `make demo-check` until its new lines are read (`demo/finder/stage.json`).

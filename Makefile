@@ -4,7 +4,7 @@
 # Phase 0's modules run as `python -m nightingale_coxcomb.<module>` (no console command yet; IMPLEMENTATION doc §3).
 
 .DEFAULT_GOAL := help
-.PHONY: help install setup fmt lint typecheck test score score-check results-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check finder-live story-check known-answer-check web-check pages-check screens-check screens-all check-tests-1 check-tests-2 check-web check-rest deploy-check preview-check doctor check fetch
+.PHONY: help install setup fmt lint typecheck test score score-check results-check requests-check testset testset-check align-sheet align-status align-map align-check count-local count-local-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check arm5-draws arm5-draws-check arm5-addendum demo-check finder-live story-check known-answer-check web-check pages-check screens-check screens-all check-tests-1 check-tests-2 check-web check-rest deploy-check preview-check doctor check fetch
 
 PY := uv run --no-sync python -m nightingale_coxcomb
 ROOT_CAP := 16
@@ -57,6 +57,10 @@ score-check: ## The committed result files equal what the scorer produces, byte 
 # both files must equal a fresh build from the committed replies, byte for byte (Phase 6 builds on this).
 results-check: ## The official results equal a fresh build from the committed replies (inside check; CI runs it)
 	@$(PY).assemble check
+
+# Phase 6 Part B (IMPLEMENTATION doc §8). Sends nothing. The link between testset-check and results-check.
+requests-check: ## Every official request equals the one the frozen test set and settings make (inside check; CI runs it)
+	@$(PY).requests_check
 
 # Write-once: refuses to overwrite either file (a change is testset-v2). Sends nothing to any model.
 testset: ## Build the test set once: benchmark/testset/testset-v1.jsonl and .toml (refuses to overwrite)
@@ -185,7 +189,7 @@ doctor: ## Check the hooks are installed; report Ollama's version (never a failu
 # Since 2026-12-30 CI runs it as four jobs at once, because one after another took it nine minutes: check-tests-1,
 # check-tests-2, check-web and check-rest. They and `check` are made of the same two lists, and
 # tests/test_ci_jobs.py fails if a check of `check` is in none of the four.
-CHECK_REST := score-check results-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check demo-check
+CHECK_REST := score-check results-check requests-check testset-check align-check wording-check keys root-check ledger-check runs-check manifest-check lock-check lock-arm5-check demo-check
 CHECK_WEB := web-check pages-check screens-check
 
 check-web: $(CHECK_WEB) ## The site's checks (one of CI's four jobs)

@@ -46,3 +46,28 @@ export function formatLevel(value: number): string {
 export function formatInterval(low: number, high: number): string {
   return `${formatPercent(low)} to ${formatPercent(high)}`;
 }
+
+/**
+ * A difference of two proportions in points to one decimal place, half away from zero: 0.119917 is "12.0" and -0.153285 is
+ * "-15.3", with a real minus sign, which a screen reader says.
+ */
+export function formatPoints(value: number): string {
+  const size = formatPercent(Math.abs(value)).slice(0, -1);
+  return value < 0 && size !== "0.0" ? `\u2212${size}` : size;
+}
+
+/** Dollars to the cent: 1.9810239833 is "$1.98". */
+export function formatDollars(value: number): string {
+  if (!Number.isFinite(value) || value < 0) throw new Error(`formatDollars: ${value} is not a sum of money`);
+  const cents = Math.round(Math.round(value * 1e6) / 1e4);
+  return `$${formatCount(Math.floor(cents / 100))}.${String(cents % 100).padStart(2, "0")}`;
+}
+
+/** Seconds to one decimal place, or to the whole second from ten up: 3.593654 is "3.6" and 170 is "170". */
+export function formatSeconds(value: number): string {
+  if (!Number.isFinite(value) || value < 0)
+    throw new Error(`formatSeconds: ${value} is not a length of time`);
+  if (value >= 10) return formatCount(Math.round(value));
+  const tenths = Math.round(value * 10);
+  return `${Math.floor(tenths / 10)}.${tenths % 10}`;
+}

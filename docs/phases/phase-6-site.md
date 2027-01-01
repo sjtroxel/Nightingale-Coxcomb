@@ -25,6 +25,9 @@
 > 6. **Part B's methods page** also covers how the finder filters and what 6.6 measured. Part C keeps both halves, and the launch moves to late January (`planning/05` §5.1).
 > 7. *Added 2026-12-28 (his, Phase 6.5's IMPLEMENTATION doc, D6 and its smaller choices):* **7 of the 32 story trials were replaced,** because the check on the cancer was faulty; the methods page says so. **The finder's trial pages share one preview image,** where Part A gave every page its own.
 >
+> **AMENDED 2027-01-01 (his, Part B's IMPLEMENTATION doc, D2 and D5):** Delivers 8 is **two pages,** `/methods/` for the test and `/methods/site/` for how this site's own words, search and box were made and checked, so that the test's scores never seem to vouch for a child's trial page.
+> In Delivers 9 and decision 4, **the fresh session gets the methods page, NIH's own files and the prompt files, and not the code, the test set or a saved request:** the public repo holds the finished requests, so "only the public repo" would let it copy the answer.
+>
 > **From Phase 5, 2026-12-23 (his):** the rules labeled "Doesn't seem to apply to this story" sit in a **closed section** on the trial page,
 > each still there in the trial's own words for a reader who opens it; and the page says that **no person and no doctor checked the
 > explanations**, three AI models did. The rest of a trial's cards stay in the trial's own order (decision 2).

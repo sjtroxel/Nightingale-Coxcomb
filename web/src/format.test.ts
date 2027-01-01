@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { formatCount, formatInterval, formatLevel, formatPercent, percentTenths } from "./format";
+import {
+  formatCount,
+  formatDollars,
+  formatInterval,
+  formatLevel,
+  formatPercent,
+  formatPoints,
+  formatSeconds,
+  percentTenths,
+} from "./format";
 
 describe("formatCount", () => {
   it.each([
@@ -69,5 +78,42 @@ describe("formatInterval", () => {
   it("writes the two ends, each to one decimal place", () => {
     expect(formatInterval(0.834101, 0.906578)).toBe("83.4% to 90.7%");
     expect(formatInterval(0, 1)).toBe("0.0% to 100.0%");
+  });
+});
+
+describe("formatPoints, formatDollars and formatSeconds", () => {
+  it.each([
+    [0.119917, "12.0"],
+    [-0.153285, "\u221215.3"],
+    [0.014189, "1.4"],
+    [-0.0004, "0.0"],
+    [0, "0.0"],
+  ])("writes a difference of %s as %s points", (value, expected) => {
+    expect(formatPoints(value)).toBe(expected);
+  });
+
+  it.each([
+    [1.9810239833, "$1.98"],
+    [0.0934505214, "$0.09"],
+    [0.1869010428, "$0.19"],
+    [3.56, "$3.56"],
+    [1234.5, "$1,234.50"],
+    [0.999, "$1.00"],
+  ])("writes %s as %s", (value, expected) => {
+    expect(formatDollars(value)).toBe(expected);
+  });
+
+  it.each([
+    [3.593654, "3.6"],
+    [9.96, "10.0"],
+    [16.411018, "16"],
+    [170, "170"],
+  ])("writes %s seconds as %s", (value, expected) => {
+    expect(formatSeconds(value)).toBe(expected);
+  });
+
+  it("refuse what is not a sum or a time", () => {
+    expect(() => formatDollars(-1)).toThrow();
+    expect(() => formatSeconds(Number.NaN)).toThrow();
   });
 });

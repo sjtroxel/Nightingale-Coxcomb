@@ -117,3 +117,42 @@ def test_the_command_prints_places_and_never_words(
 
 def test_an_empty_folder_fails_rather_than_passes(tmp_path: Path) -> None:
     assert pages.main(["check", str(tmp_path)]) == 1
+
+
+METHODS = (
+    "<title>How it was tested</title><body><p>An arm is one setup.</p><p>We excluded 56.</p>"
+    "<p>May stand in the way was right 27 times in 68.</p></body>"
+)
+MAY_SAY = {
+    "arm": "defined here",
+    "excluded": "the plain word",
+    pages.TALLY: "how often it was right",
+}
+
+
+def test_a_page_may_say_what_its_own_exceptions_name_and_no_other_page_may() -> None:
+    words = pages.read_page(METHODS)
+    assert pages.check_words(words, "methods/index.html", MAY_SAY) == []
+    refused = pages.check_words(words, "help/index.html")
+    assert len(refused) == 3
+    assert any('"arm"' in one for one in refused) and any(pages.TALLY in one for one in refused)
+
+
+def test_an_exception_covers_its_own_word_only_and_never_a_title() -> None:
+    only_arm = {"arm": "defined here"}
+    assert len(pages.check_words(pages.read_page(METHODS), "m", only_arm)) == 2
+    titled = pages.read_page("<title>Each arm</title><body><p>An arm.</p></body>")
+    assert pages.check_words(titled, "m", only_arm) == [
+        'm, title or description 1: never word "arm"'
+    ]
+
+
+def test_an_exception_nobody_needs_any_more_fails() -> None:
+    words = pages.read_page("<title>x</title><body><p>Nothing to allow.</p></body>")
+    assert len(pages.check_words(words, "m", MAY_SAY)) == 3
+
+
+def test_the_real_exceptions_are_for_the_methods_pages_alone_and_each_has_a_reason() -> None:
+    assert set(pages.EXCEPTIONS) <= {"methods/index.html", "methods/site/index.html"}
+    for allowed in pages.EXCEPTIONS.values():
+        assert allowed and all(reason.strip() for reason in allowed.values())

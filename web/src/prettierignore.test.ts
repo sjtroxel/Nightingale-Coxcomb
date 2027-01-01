@@ -34,7 +34,7 @@ describe(".prettierignore", () => {
   });
 
   it("does not ignore the page's own source", async () => {
-    expect(await ignored("src/App.tsx")).toBe(false);
+    expect(await ignored("src/copy.ts")).toBe(false);
     expect(await ignored("src/copy.json")).toBe(false);
     expect(await ignored("vercel.json")).toBe(false);
   });

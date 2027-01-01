@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CopyError, copy, entriesOf, entryOf, fillSlots, isPlaceholder, readCopy, slotsIn } from "./copy";
 
+/** A page of the made-up files below. */
 const PAGE = "skeleton";
 
 /** One valid entry, with anything in `over` changed. */
@@ -13,51 +14,22 @@ function file(...entries: Record<string, unknown>[]): unknown {
   return { pages: { [PAGE]: { entries } } };
 }
 
+const everyEntry = Object.entries(copy).flatMap(([page, entries]) =>
+  entries.map((one) => ({ page, ...one })),
+);
+
 describe("the copy file", () => {
-  // This test fails while any entry still holds a `[his: ...]` placeholder. It is the gate that keeps the page from
-  // landing without his words (Phase 1.5 IMPLEMENTATION doc section 12.3), and it fails by design until step 6.
+  // This test fails while any entry still holds a `[his: ...]` placeholder. It is the gate that keeps a page from
+  // landing without his words (Phase 1.5 IMPLEMENTATION doc section 12.3). Since 2027-01-01 it reads every page's.
   it("his words are written", () => {
-    const unwritten = entriesOf(copy, PAGE)
-      .filter((e) => isPlaceholder(e.text))
-      .map((e) => e.key);
+    const unwritten = everyEntry.filter((e) => isPlaceholder(e.text)).map((e) => `${e.page}/${e.key}`);
     expect(unwritten).toEqual([]);
   });
 
-  it("lists the page's entries in reading order", () => {
-    expect(entriesOf(copy, PAGE).map((e) => e.key)).toEqual([
-      "what-this-is",
-      "figure",
-      "caveat",
-      "notice",
-      "independence",
-      "citation-label",
-      "citation",
-      "source-code-label",
-      "built-from-label",
-      "built-from-dirty",
-    ]);
-  });
-
-  // {level} (the interval's confidence level) is the one optional slot, added 2026-12-08 at Opus's review.
-  it("gives the figure entry all four slots, in its text and in its list, and no slot but those and {level}", () => {
-    const figure = entryOf(copy, PAGE, "figure");
-    expect(figure.slots.filter((s) => s !== "level").sort()).toEqual(["correct", "interval", "n", "percent"]);
-    for (const slot of ["correct", "n", "percent", "interval"]) {
-      expect(figure.text, slot).toContain(`{${slot}}`);
-    }
-  });
-
-  it("quotes the citation, with its source", () => {
-    const citation = entryOf(copy, PAGE, "citation");
-    expect(citation.voice).toBe("quoted");
-    expect(citation.source).toBeTruthy();
-  });
-
-  it("speaks in its own voice everywhere else", () => {
-    const quoted = entriesOf(copy, PAGE)
-      .filter((e) => e.voice === "quoted")
-      .map((e) => e.key);
-    expect(quoted).toEqual(["citation"]);
+  it("quotes NIH's citation and ClinicalTrials.gov's disclaimer, each with its source, and nothing else", () => {
+    const quoted = everyEntry.filter((e) => e.voice === "quoted");
+    expect(quoted.map((e) => `${e.page}/${e.key}`)).toEqual(["site/source-disclaimer", "methods/citation"]);
+    for (const entry of quoted) expect(entry.source).toBeTruthy();
   });
 });
 
@@ -165,7 +137,7 @@ describe("slots", () => {
 
 describe("entryOf", () => {
   it("refuses a key the page does not have, naming it, and a page the file does not have", () => {
-    expect(() => entryOf(copy, PAGE, "no-such-entry")).toThrow('no entry "no-such-entry"');
+    expect(() => entryOf(copy, "site", "no-such-entry")).toThrow('no entry "no-such-entry"');
     expect(() => entryOf(copy, "elsewhere", "figure")).toThrow('no page "elsewhere"');
   });
 });

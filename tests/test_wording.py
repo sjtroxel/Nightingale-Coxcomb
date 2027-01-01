@@ -584,9 +584,9 @@ def test_the_real_copy_file_has_no_never_word_in_its_placeholders_or_labels() ->
 def test_two_entries_of_the_real_copy_file_are_quoted_and_every_other_one_is_checked() -> None:
     entries = real_entries()
     quoted = [e.where for e in entries if e.voice == "quoted"]
-    assert quoted == ["skeleton/citation", "site/source-disclaimer"]
+    assert quoted == ["site/source-disclaimer", "methods/citation"]
     # the citation holds "Matching patients to clinical trials", which the check would catch in the own voice
-    citation = next(e for e in entries if e.where == "skeleton/citation")
+    citation = next(e for e in entries if e.where == "methods/citation")
     assert terms_found(Entry(citation.text, "own", "x")) == ["match"]
 
 
@@ -599,7 +599,7 @@ def test_the_citation_is_the_one_in_data_licenses_word_for_word() -> None:
             break
         block.append(line[1:].strip())
     expected = " ".join(block).replace("*", "")  # the markdown italics are formatting, not text
-    citation = next(e for e in real_entries() if e.where == "skeleton/citation")
+    citation = next(e for e in real_entries() if e.where == "methods/citation")
     assert citation.text == expected
     assert expected.startswith("Qiao Jin, ")
     assert expected.endswith("Nature Communications 15, 9074 (2024).")

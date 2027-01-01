@@ -17,6 +17,12 @@ rules and a label's shorter name, and a number never stands alone right beside a
 the way" would rank a trial for a child, and the page must not (``planning/06`` §7). An explanation may say
 "the story doesn't say if that was 4 weeks ago", which counts nothing.
 
+**One page's exceptions** (*added 2027-01-01,* Phase 6 Part B IMPLEMENTATION doc §3 item 6). The two methods
+pages need three things that no family page may have: "arm", which the first defines; "excluded", the plain
+word for a judgment left out of the count; and, on the second, a label's name beside how often it was right.
+``EXCEPTIONS`` names each page, what it may say and why. Every other page is refused all three, and an
+exception that its page does not use fails too, so the list cannot outlive its reason.
+
 A message names the page, the term and which block it is in by count, never the words: a build log holds none.
 Standard library only, like ``wording.py``. Exit codes: 0 clean; 1 a fault, or nothing to
 read; 2 a usage error."""
@@ -26,10 +32,11 @@ from __future__ import annotations
 import argparse
 import re
 import sys
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
+from types import MappingProxyType
 
 from nightingale_coxcomb import wording
 
@@ -73,6 +80,11 @@ _COUNTED = re.compile(
     rf"(?:\s+\S+){{0,4}}?\s+{_NAMED}"
 )
 _LONE_NUMBER = re.compile(r"\W*\d+\W*(?:of\W*\d+\W*)?")
+
+
+TALLY = "a number beside a label's name"
+# A page of ``dist/``, by its file, and what it alone may say, each with the reason.
+EXCEPTIONS: dict[str, dict[str, str]] = {}
 
 
 @dataclass
@@ -178,18 +190,30 @@ def check_page(html: str, name: str) -> list[str]:
     return check_words(read_page(html), name)
 
 
-def check_words(words: Words, name: str) -> list[str]:
+def check_words(
+    words: Words, name: str, allowed: Mapping[str, str] = MappingProxyType({})
+) -> list[str]:
+    """``allowed`` is what this one page may say, with the reasons."""
+    allow = tuple(wording.Allow(term, reason) for term, reason in allowed.items() if term != TALLY)
     head = [
         wording.Entry(text, "own", f"{name}, title or description {i}")
         for i, text in enumerate(words.head, start=1)
     ]
     body = [
-        wording.Entry(text, "own" if mine else "quoted", f"{name}, block {i}")
+        wording.Entry(text, "own" if mine else "quoted", f"{name}, block {i}", allow)
         for i, (text, mine) in enumerate(words.body, start=1)
     ]
     reports = (wording.check(head), wording.check(body))
     faults = [violation.message() for report in reports for violation in report.violations]
-    faults += [f"{name}, block {i}: a number beside a label's name" for i in tallies(words.body)]
+    used = {one.term for report in reports for one in report.allowances if one.used}
+    counted = tallies(words.body)
+    if TALLY in allowed and counted:
+        used.add(TALLY)
+    else:
+        faults += [f"{name}, block {i}: {TALLY}" for i in counted]
+    faults += [
+        f'{name} no longer needs its exception for "{term}"' for term in allowed.keys() - used
+    ]
     return faults
 
 
@@ -202,7 +226,8 @@ def run_check(folder: Path) -> int:
     own = quoted = 0
     for page in pages:
         words = read_page(page.read_text(encoding="utf-8"))
-        faults += check_words(words, str(page.relative_to(folder)))
+        file = page.relative_to(folder).as_posix()
+        faults += check_words(words, file, EXCEPTIONS.get(file, {}))
         own += sum(mine for _, mine in words.body)
         quoted += sum(not mine for _, mine in words.body)
     print(f"pages-check: {len(pages)} pages, {own} blocks of the site's own words, {quoted} quoted")
