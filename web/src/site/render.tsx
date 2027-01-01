@@ -17,6 +17,7 @@ import { HelpPage } from "./pages/HelpPage";
 import { HomePage } from "./pages/HomePage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
+import { ResultsPage } from "./pages/ResultsPage";
 import { StoryPage } from "./pages/StoryPage";
 import { TrialPage } from "./pages/TrialPage";
 import type { Preview } from "./preview";
@@ -24,6 +25,8 @@ import { loadDemo } from "./read/demo";
 import type { Demo } from "./read/demo";
 import { formOf, loadFinder } from "./read/finder";
 import type { Finder } from "./read/finder";
+import { loadResults } from "./read/results";
+import type { Results } from "./read/results";
 import { STORIES, fileOf, finderPath, previewPath, routesFor } from "./routes";
 import type { Route } from "./routes";
 import { asShown } from "./story";
@@ -63,7 +66,17 @@ interface PageParts {
 
 const ALL_FOUR = STORIES.map((story) => story.id);
 
-function parts(route: Route, say: Say, unfilled: Say, demo: Demo, finder: Finder): PageParts {
+/** What the pages are made from, read once. */
+interface Made {
+  say: Say;
+  unfilled: Say;
+  copy: Copy;
+  demo: Demo;
+  finder: Finder;
+  results: Results;
+}
+
+function parts(route: Route, { say, unfilled, copy, demo, finder, results }: Made): PageParts {
   const site = say("site-name");
   const titled = (title: string) => `${title} | ${site}`;
   switch (route.kind) {
@@ -186,6 +199,23 @@ function parts(route: Route, say: Say, unfilled: Say, demo: Demo, finder: Finder
           drawings: ALL_FOUR,
         },
       };
+    case "results": {
+      const tell = sayFrom(copy, "results");
+      return {
+        title: titled(tell("title")),
+        line: tell("description"),
+        picture: null,
+        wide: true,
+        body: <ResultsPage say={say} tell={tell} results={results} />,
+        preview: {
+          name: "results",
+          kicker: null,
+          title: tell("title"),
+          line: tell("description"),
+          drawings: ALL_FOUR,
+        },
+      };
+    }
     case "not-found":
       return {
         title: titled(say("heading-not-found")),
@@ -243,7 +273,7 @@ function pageOf(path: string, found: PageParts, say: Say, { build, assets }: Ren
   return { path, html, preview };
 }
 
-/** The 41 pages that are not the finder's trials. The home page names those, and holds what the search needs of them. */
+/** The 42 pages that are not the finder's trials. The home page names those, and holds what the search needs of them. */
 export function renderSite(options: RenderOptions, finder = loadFinder(options.root)): Rendered[] {
   const demo = loadDemo(
     options.root,
@@ -252,9 +282,8 @@ export function renderSite(options: RenderOptions, finder = loadFinder(options.r
   const copy = options.copy ?? fileCopy;
   const [say, unfilled] = [sayFrom(copy), unfilledFrom(copy)];
   const sampled = new Map([...demo.samples].map(([id, sample]) => [id, sample.sampled] as const));
-  return routesFor(sampled).map((route) =>
-    pageOf(route.path, parts(route, say, unfilled, demo, finder), say, options),
-  );
+  const made: Made = { say, unfilled, copy, demo, finder, results: loadResults(options.root) };
+  return routesFor(sampled).map((route) => pageOf(route.path, parts(route, made), say, options));
 }
 
 /**

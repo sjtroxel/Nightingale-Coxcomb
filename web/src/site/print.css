@@ -344,3 +344,23 @@ footer {
 :root[data-print="questions"] .questions:has(input:checked) .q-list:not(:has(input:checked)) {
   display: none;
 }
+
+/* The results page: a table keeps together, and the closed one prints too. */
+.figures th,
+.figures td {
+  padding: 4px 10px 4px 0;
+}
+.figures tr,
+.question,
+.scores li {
+  break-inside: avoid;
+}
+.pairs::details-content {
+  overflow: visible;
+  height: auto;
+  content-visibility: visible;
+  transition: none;
+}
+.pairs > summary {
+  color: var(--soft);
+}

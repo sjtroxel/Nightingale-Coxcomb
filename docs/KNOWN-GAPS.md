@@ -2,15 +2,16 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2027-01-01, ~9:25 AM (PHASE 6 PART B UNDER WAY; HIS PICK OF THREE PREVIEWS)
+## START HERE — where things stand, 2027-01-01, ~10:10 AM (PHASE 6 PART B: THE RESULTS PAGE DONE; NEXT, `/methods/`)
 
 > **Part B's IMPLEMENTATION doc is approved, D1 to D6 as recommended** (`docs/phases/phase-6-site-part-b-IMPLEMENTATION.md`): a results page and two methods pages, one for the test and one for this site's own words. Eight days ahead of the calendar.
-> **Steps 1 and 2 are done, $0** (its §11.1). `make requests-check` holds all 2,100 official requests to the frozen test set and settings, in CI. The old one-page site's code is gone; `web/src/data/page.json` stays, because the locked `score.py` writes it.
-> **Next, his: pick one of three previews of the results page** (`bash scratch/previews/results-2027-01-01/serve.sh`). Then step 4 builds it, and he approves its words.
-> **The lines the two methods pages have to say are the doc's §10,** 60 of them, and a test will hold each to its place.
+> **Steps 1 and 2 are done, $0, and committed** (`phase 6: part b planned, every official request checked`, CI green) (its §11.1). `make requests-check` holds all 2,100 official requests to the frozen test set and settings, in CI. The old one-page site's code is gone; `web/src/data/page.json` stays, because the locked `score.py` writes it.
+> **Step 3: he picked A, the scores first. Step 4, the results page, is done** (§11.2), and he approved its words. To look at the built site: `bash scratch/serve-site.sh results/`. **Next: step 5,** `/methods/`, then `/methods/site/`. Each is done when its rows of §10 have a place by test and he has approved its words. Nothing waits on him before it starts.
+> **The lines the two methods pages have to say are the doc's §10,** 50 of its 60 rows (the results page has its ten), and a test will hold each to its place.
+> **His, open:** the README's status paragraph (12/29) still says that the own-situation box and the results are to come; both are built and neither is online. His words; before the deploy at the latest.
 > **Nothing that `demo/situation/lock.toml` names may change.** The preview's key ends by itself about 1/30.
 > **The money:** unchanged, $23.05 of $30.
-> It rides in the commit "phase 6: part b planned, every official request checked": read its CI first.
+> Step 4 rides in the commit "phase 6: results page": read its CI first.
 
 ### 2026-12-31, ~3:15 PM (D7 OF PHASE 6.5 DONE; NEXT, PHASE 6 PART B'S IMPLEMENTATION DOC)
 

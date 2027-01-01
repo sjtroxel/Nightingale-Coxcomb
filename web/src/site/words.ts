@@ -49,8 +49,9 @@ export function longDate(date: string): string {
 
 export type Say = (key: string, values?: Readonly<Record<string, string>>) => string;
 
-export function sayFrom(copy: Copy = fileCopy): Say {
-  return (key, values = {}) => ownWords(fillSlots(entryOf(copy, "site", key), values));
+/** The words of one page of copy.json; what every page shares is on the page `site`. */
+export function sayFrom(copy: Copy = fileCopy, page = "site"): Say {
+  return (key, values = {}) => ownWords(fillSlots(entryOf(copy, page, key), values));
 }
 
 /** An entry with its `{slots}` left in, for a script of the page to fill. */

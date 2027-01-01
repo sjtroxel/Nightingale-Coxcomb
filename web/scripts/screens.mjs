@@ -258,6 +258,7 @@ function pageTypes() {
     { name: "help", path: "/help/" },
     { name: "about", path: "/about/" },
     { name: "privacy", path: "/privacy/" },
+    { name: "results", path: "/results/" },
     { name: "not-found", path: "/404.html" },
     ...finderTypes(),
   ];
@@ -292,12 +293,16 @@ function layoutFaults() {
       faults.push(`${Math.round(width)}x${Math.round(height)} to tap: ${label(el)}`);
   }
 
-  // Text on text. Bars that stay in place are meant to lie over what scrolls beneath them, and the header over its picture.
+  // Text on text. Bars that stay in place are meant to lie over what scrolls beneath them, and the header over its picture. Of the drawings, only the charts have words (.strip).
   const pieces = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
     const parent = node.parentElement;
-    if (node.data.trim() === "" || !shown(parent) || parent.closest(".skip, .on-page, .q-print, svg"))
+    if (
+      node.data.trim() === "" ||
+      !shown(parent) ||
+      parent.closest(".skip, .on-page, .q-print, svg:not(.strip)")
+    )
       continue;
     let clip = null;
     for (let up = parent; up !== document.body; up = up.parentElement)

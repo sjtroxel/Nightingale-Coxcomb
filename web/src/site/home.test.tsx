@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { ALSF, NCI } from "./contacts";
 import { renderSite } from "./render";
-import { ABOUT, HELP, HOME, NOT_FOUND, STORIES, storyPath } from "./routes";
+import { ABOUT, HELP, HOME, NOT_FOUND, RESULTS, STORIES, storyPath } from "./routes";
 import { asShown, blurbOf } from "./story";
 import { sayFrom, typeset } from "./words";
 
@@ -42,7 +42,9 @@ describe("the home page", () => {
   const rows = [...home.querySelectorAll(".rows > li")];
 
   it("opens on its paragraph, then the search beside an example, the notice, the stories, and who to talk to", () => {
-    const [opening, jump, two, notice, band, results, words, stories, talk, ...rest] = [...home.children];
+    const [opening, jump, two, notice, band, results, words, stories, talk, test, ...rest] = [
+      ...home.children,
+    ];
     expect(opening!.textContent).toBe(say("lead"));
     expect(jump!.querySelector("a")!.getAttribute("href")).toBe("#example");
     expect([...two!.children].map(({ id }) => id)).toEqual(["find", "example"]);
@@ -53,6 +55,8 @@ describe("the home page", () => {
     expect(words!.tagName).toBe("TEMPLATE");
     expect(stories!.id).toBe("stories");
     expect(talk!.querySelector("h2")!.id).toBe("talk");
+    expect(test!.querySelector("a")!.getAttribute("href")).toBe(RESULTS);
+    expect(test!.textContent).not.toMatch(/\d/);
     expect(rest).toEqual([]);
   });
 

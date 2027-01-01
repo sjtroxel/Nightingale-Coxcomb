@@ -1,5 +1,5 @@
 import { REPOSITORY } from "../../build";
-import { HELP, PRIVACY } from "../routes";
+import { HELP, PRIVACY, RESULTS } from "../routes";
 import type { Say } from "../words";
 
 const GITHUB_MARK =
@@ -15,6 +15,9 @@ export function Footer({ say }: { say: Say }) {
       </p>
       <p className="footer-privacy">
         <a href={PRIVACY}>{say("heading-privacy")}</a>
+      </p>
+      <p className="footer-privacy">
+        <a href={RESULTS}>{say("test-link")}</a>
       </p>
       <p className="copyright">
         {say("footer-copyright")}

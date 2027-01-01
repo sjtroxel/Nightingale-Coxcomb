@@ -27,6 +27,8 @@ export const HOME = "/";
 export const HELP = "/help/";
 export const ABOUT = "/about/";
 export const PRIVACY = "/privacy/";
+/** What the test of five AI setups found: for a reader who came for that, one link from home (Phase 6 Part B). */
+export const RESULTS = "/results/";
 /** Vercel serves this file itself for an address the site does not have. */
 export const NOT_FOUND = "/404.html";
 
@@ -55,11 +57,11 @@ export function finderPath(nct: string): string {
 }
 
 export type Route =
-  | { kind: "home" | "help" | "about" | "privacy" | "not-found"; path: string }
+  | { kind: "home" | "help" | "about" | "privacy" | "results" | "not-found"; path: string }
   | { kind: "story"; path: string; story: StoryPage }
   | { kind: "trial"; path: string; story: StoryPage; nct: string };
 
-/** The 41 pages: `sampled` holds each story's trials, by story id. */
+/** The 42 pages: `sampled` holds each story's trials, by story id. */
 export function routesFor(sampled: ReadonlyMap<string, readonly string[]>): Route[] {
   const stories = STORIES.flatMap((story): Route[] => {
     const trials = sampled.get(story.id) ?? [];
@@ -74,6 +76,7 @@ export function routesFor(sampled: ReadonlyMap<string, readonly string[]>): Rout
     { kind: "help", path: HELP },
     { kind: "about", path: ABOUT },
     { kind: "privacy", path: PRIVACY },
+    { kind: "results", path: RESULTS },
     { kind: "not-found", path: NOT_FOUND },
   ];
 }

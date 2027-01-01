@@ -12,7 +12,7 @@ import { Results } from "../parts/Results";
 import type { ResultsProps } from "../parts/Results";
 import { Talk } from "../parts/Talk";
 import type { Story } from "../read/stories";
-import { STORIES, STORIES_ID, storyPath } from "../routes";
+import { RESULTS, STORIES, STORIES_ID, storyPath } from "../routes";
 import type { StoryPage } from "../routes";
 import { asShown, blurbOf } from "../story";
 import { typeset } from "../words";
@@ -90,6 +90,10 @@ export function HomePage({ say, stories, cancers, forms, speak, unfilled }: Home
         </ul>
       </section>
       <Talk say={say} />
+      {/* For a reader who came for the measurement: no number here (planning/06 section 7), and last. */}
+      <p className="soft home-test">
+        {say("home-test")} <a href={RESULTS}>{say("test-link")}</a>
+      </p>
     </>
   );
 }

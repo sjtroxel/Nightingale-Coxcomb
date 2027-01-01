@@ -56,6 +56,8 @@ export interface Cost {
   batchPer1000: number;
   standardPer1000: number;
   batchTotal: number;
+  /** The requests the setup was sent. */
+  calls: number;
 }
 
 export type Time =
@@ -70,6 +72,8 @@ export interface Scored {
   parsedOnly: Share;
   /** Of the judgments the physicians called "not enough information", those the setup called the same. */
   notEnough: Share;
+  /** How often the setup said "not enough information" at all, right or wrong: two columns of the file's own tables, added up. */
+  notEnoughSaid: number;
   /** Of the judgments where the physicians said a rule keeps the patient out, those the setup caught. */
   keptOutFound: Share;
   /** Of the rules the setup said keep the patient out, those the physicians said the same of. */
@@ -126,6 +130,8 @@ export interface Results {
   haikuRuns: readonly Share[];
   haikuRange: number;
   haikuAllAgree: { count: number; of: number; value: number };
+  /** The days the Claude models and the free model ran, and the fine-tuned one. */
+  days: { first: string; fine: string };
   /** The day the prices were read. */
   pricesRead: string;
   /** Tokens a call: what a Claude model thought and wrote, and what a local one wrote with thinking off. */
@@ -180,10 +186,16 @@ function cost(value: unknown, n: number, at: At): Cost | null {
     return {
       per1000: Number(dollars(one.per_1000, field(where, "per_1000"))),
       total: Number(dollars(one.total, field(where, "total"))),
+      calls: int(one.calls, field(where, "calls")),
     };
   };
   const [batch, standard] = [read("batch"), read("standard")];
-  return { batchPer1000: batch.per1000, standardPer1000: standard.per1000, batchTotal: batch.total };
+  return {
+    batchPer1000: batch.per1000,
+    standardPer1000: standard.per1000,
+    batchTotal: batch.total,
+    calls: batch.calls,
+  };
 }
 
 function time(value: unknown, at: At): Time | null {
@@ -213,6 +225,21 @@ function time(value: unknown, at: At): Time | null {
     perJudgment: num(o.per_judgment_seconds, field(at, "per_judgment_seconds")),
     perCall: num(o.per_call_seconds, field(at, "per_call_seconds")),
   };
+}
+
+const NOT_ENOUGH = "not enough information";
+
+/** The setup's answers of one kind, over every answer the physicians gave. */
+function said(value: unknown, answer: string, at: At): number {
+  const tables = object(value, ["exclusion", "inclusion"], at);
+  return Object.entries(tables).reduce((sum, [name, table]) => {
+    const where = field(at, name);
+    const { cells, columns } = object(table, ["cells", "columns", "rows"], where);
+    const index = list(columns, str, field(where, "columns")).indexOf(answer);
+    if (index < 0) throw new DataError(where, "has no column for an answer the page counts");
+    const rows = list(cells, (row, place) => list(row, int, place), field(where, "cells"));
+    return sum + rows.reduce((total, row) => total + row[index]!, 0);
+  }, 0);
 }
 
 function scored(value: unknown, id: ScoredId, n: number, at: At): Scored {
@@ -253,6 +280,7 @@ function scored(value: unknown, id: ScoredId, n: number, at: At): Scored {
     exclusion: read("exclusion"),
     parsedOnly: read("parsed_only"),
     notEnough: read("nei_recall"),
+    notEnoughSaid: said(f.confusion, NOT_ENOUGH, field(within, "confusion")),
     keptOutFound: read("ruling_out_recall"),
     keptOutRight: read("ruling_out_precision"),
     wrongLabel,
@@ -429,6 +457,14 @@ export function loadResults(root: string): Results {
     }),
   ) as Results["tokens"];
 
+  const dayOf = (run: string): string => {
+    const file = `benchmark/runs/official/${run}/run.json`;
+    const made = (readJson(root, file).value as { created_utc?: unknown }).created_utc;
+    return str(made, { file, field: "created_utc" }).slice(0, 10);
+  };
+  const first = new Set(["haiku", "sonnet", "opus", "base"].map((run) => dayOf(`eval-v1-${run}`)));
+  if (first.size !== 1) throw new DataError(at, "has first runs of more than one day");
+
   const redraws = object(top.redraws, ["count", "patients", "seed"], field(at, "redraws"));
   const probe = object(
     top.memorization,
@@ -459,6 +495,7 @@ export function loadResults(root: string): Results {
       of: int(agree.of, haikuAt),
       value: num(agree.value, haikuAt),
     },
+    days: { first: [...first][0]!, fine: dayOf("eval-v1-fine") },
     pricesRead: str([...days][0], field(extrasAt, "runs")),
     tokens: written,
     probe: { probed: int(probe.probed, at), matched: int(probe.matched, at) },

@@ -120,7 +120,7 @@
         {
           "key": "footer-copyright",
           "voice": "own",
-          "text": "© 2026 sjtroxel"
+          "text": "© 2027 sjtroxel"
         },
         {
           "key": "footer-github",
@@ -1873,6 +1873,529 @@
           "key": "about-own",
           "voice": "own",
           "text": "On a trial's page you can also write about your own situation. That is sent, and only when you press the button there: it goes through this site's host to an AI, and this site doesn't keep it."
+        },
+        {
+          "key": "home-test",
+          "voice": "own",
+          "text": "This project also tested how well AI models read the rules of clinical trials."
+        },
+        {
+          "key": "test-link",
+          "voice": "own",
+          "text": "The AI test and its results"
+        }
+      ]
+    },
+    "results": {
+      "entries": [
+        {
+          "key": "title",
+          "voice": "own",
+          "text": "What the test found"
+        },
+        {
+          "key": "description",
+          "voice": "own",
+          "text": "How five AI setups did on a test about adults' case descriptions."
+        },
+        {
+          "key": "opening",
+          "voice": "own",
+          "text": "Five AI setups took the same test: {n} judgments, each asking whether one written description of an adult patient fits one rule of a clinical trial. Three physicians had already settled the answer to each. This page shows how often each setup gave the same answer, what that cost, and where it went wrong.",
+          "slots": ["n"]
+        },
+        {
+          "key": "back",
+          "voice": "own",
+          "text": "It was a test on adults' case descriptions, never on a child's records, and it says nothing about how good the plain words on this site are."
+        },
+        {
+          "key": "back-made",
+          "voice": "own",
+          "text": "How those were made"
+        },
+        {
+          "key": "back-child",
+          "voice": "own",
+          "text": "If you came here about a child, start with the search."
+        },
+        {
+          "key": "name-claude-opus-5-5",
+          "voice": "own",
+          "text": "Claude Opus 5.5"
+        },
+        {
+          "key": "name-claude-sonnet-5-5",
+          "voice": "own",
+          "text": "Claude Sonnet 5.5"
+        },
+        {
+          "key": "name-claude-haiku-5-5",
+          "voice": "own",
+          "text": "Claude Haiku 5.5"
+        },
+        {
+          "key": "name-open-fine-tuned",
+          "voice": "own",
+          "text": "Free model, fine-tuned"
+        },
+        {
+          "key": "name-open-base",
+          "voice": "own",
+          "text": "Free model, as published"
+        },
+        {
+          "key": "name-teacher",
+          "voice": "own",
+          "text": "The teacher model"
+        },
+        {
+          "key": "name-gpt-4",
+          "voice": "own",
+          "text": "GPT-4"
+        },
+        {
+          "key": "about-claude-opus-5-5",
+          "voice": "own",
+          "text": "the largest Claude model"
+        },
+        {
+          "key": "about-claude-sonnet-5-5",
+          "voice": "own",
+          "text": "the middle one"
+        },
+        {
+          "key": "about-claude-haiku-5-5",
+          "voice": "own",
+          "text": "the smallest and cheapest"
+        },
+        {
+          "key": "about-open-fine-tuned",
+          "voice": "own",
+          "text": "Qwen3.5-4B, trained further for this task"
+        },
+        {
+          "key": "about-open-base",
+          "voice": "own",
+          "text": "Qwen3.5-4B, on a laptop"
+        },
+        {
+          "key": "scores",
+          "voice": "own",
+          "text": "How often each setup gave the physicians' answer"
+        },
+        {
+          "key": "share",
+          "voice": "own",
+          "text": "{share}",
+          "slots": ["share"]
+        },
+        {
+          "key": "share-detail",
+          "voice": "own",
+          "text": "{count} of {of}; {level} interval {low} to {high}",
+          "slots": ["count", "of", "level", "low", "high"]
+        },
+        {
+          "key": "floor-head-1",
+          "voice": "own",
+          "text": "Always the same"
+        },
+        {
+          "key": "floor-head-2",
+          "voice": "own",
+          "text": "answer: {share}",
+          "slots": ["share"]
+        },
+        {
+          "key": "band-head-1",
+          "voice": "own",
+          "text": "Each physician:"
+        },
+        {
+          "key": "band-head-2",
+          "voice": "own",
+          "text": "{low} to {high}",
+          "slots": ["low", "high"]
+        },
+        {
+          "key": "key-dot",
+          "voice": "own",
+          "text": "The dot is the share of the {n} judgments on which a setup gave the physicians' answer. The line through it is its interval, the range the true share probably sits in, which is wide because {n} judgments from {patients} patients are not many.",
+          "slots": ["n", "patients"]
+        },
+        {
+          "key": "key-floor",
+          "voice": "own",
+          "text": "The thin upright line is what you would get by always giving the most common answer for each kind of rule: {count} of {of}, or {share} ({level} interval {low} to {high}). The free model, as published, did no better than that.",
+          "slots": ["count", "of", "share", "level", "low", "high"]
+        },
+        {
+          "key": "key-band",
+          "voice": "own",
+          "text": "The shaded band is how each of the three physicians' own answers compared with the answer they settled on together, as the study's paper reports it. The scale runs from {from} to {to}. The setups are in order of model and not of score.",
+          "slots": ["from", "to"]
+        },
+        {
+          "key": "questions",
+          "voice": "own",
+          "text": "Three questions, fixed before any result"
+        },
+        {
+          "key": "questions-line",
+          "voice": "own",
+          "text": "These were written down before any setup took the test, and so was the rule for reading the answer."
+        },
+        {
+          "key": "P1-q",
+          "voice": "own",
+          "text": "How close does a free model on a laptop get to the cheapest Claude model?"
+        },
+        {
+          "key": "P1-a",
+          "voice": "own",
+          "text": "The free model, as published, gave the physicians' answer {points} points less often than Claude Haiku 5.5 ({countA} against {countB} of {of}; {level} interval {low} to {high} points less). The two are {wording}.",
+          "slots": ["points", "countA", "countB", "of", "level", "low", "high", "wording"]
+        },
+        {
+          "key": "P1-beside",
+          "voice": "own",
+          "text": "Answers that were cut off don't explain it: {cutA} of the free model's and {cutB} of Haiku's. On the {both} judgments where both gave an answer that could be used, the free model was right on {bothA} and Haiku on {bothB}.",
+          "slots": ["cutA", "cutB", "both", "bothA", "bothB"]
+        },
+        {
+          "key": "P2-q",
+          "voice": "own",
+          "text": "Does training the free model further help?"
+        },
+        {
+          "key": "P2-a",
+          "voice": "own",
+          "text": "The fine-tuned model gave the physicians' answer {points} points more often than the same model as published ({countA} against {countB} of {of}; {level} interval {low} to {high} points more). The two are {wording}.",
+          "slots": ["points", "countA", "countB", "of", "level", "low", "high", "wording"]
+        },
+        {
+          "key": "P2-beside",
+          "voice": "own",
+          "text": "The gain may be small, because its interval starts close to zero. Of the {gain} more it got right, {wrong} come from fewer wrong answers and {unusable} from fewer answers that could not be used at all. Answers cut off were {cutB} before the training and {cutA} after it.",
+          "slots": ["gain", "wrong", "unusable", "cutB", "cutA"]
+        },
+        {
+          "key": "P2-teacher",
+          "voice": "own",
+          "text": "It was trained on the answers of a larger free model, its teacher, which took the test too and was right on {count} of {of}: {share} ({level} interval {low} to {high}). The two counts happen to be the same here. The difference between the two models could be anything from {less} points less to {more} points more ({level} interval).",
+          "slots": ["count", "of", "share", "level", "low", "high", "less", "more"]
+        },
+        {
+          "key": "P3-q",
+          "voice": "own",
+          "text": "Does the most expensive Claude model agree with the physicians more often than the cheapest?"
+        },
+        {
+          "key": "P3-a",
+          "voice": "own",
+          "text": "Claude Opus 5.5 gave the physicians' answer {points} points more often than Claude Haiku 5.5 ({countA} against {countB} of {of}; {level} interval {low} to {high} points more). The two are {wording}.",
+          "slots": ["points", "countA", "countB", "of", "level", "low", "high", "wording"]
+        },
+        {
+          "key": "P3-beside",
+          "voice": "own",
+          "text": "Haiku took the test {runs} times, and its count moved between {least} and {most} of {of}, a spread of {range} points. That is nearly as wide as the difference, and the interval does not include it. The comparison uses Haiku's first run, as decided beforehand.",
+          "slots": ["runs", "least", "most", "of", "range"]
+        },
+        {
+          "key": "less",
+          "voice": "own",
+          "text": "{end} points less",
+          "slots": ["end"]
+        },
+        {
+          "key": "same",
+          "voice": "own",
+          "text": "the same"
+        },
+        {
+          "key": "more",
+          "voice": "own",
+          "text": "{end} points more",
+          "slots": ["end"]
+        },
+        {
+          "key": "wrong",
+          "voice": "own",
+          "text": "Where they go wrong"
+        },
+        {
+          "key": "nei",
+          "voice": "own",
+          "text": "Saying there isn't enough to go on"
+        },
+        {
+          "key": "nei-line",
+          "voice": "own",
+          "text": "On {of} of the {n} judgments, the physicians' answer was that the description doesn't give enough information. All five setups missed many of these, and most often answered as if it did.",
+          "slots": ["of", "n"]
+        },
+        {
+          "key": "nei-after",
+          "voice": "own",
+          "text": "The free model found the most, but it also gave this answer most often when it was wrong. After its training it found the fewest. So the training that raised its score also made it less likely to say when it couldn't tell."
+        },
+        {
+          "key": "out",
+          "voice": "own",
+          "text": "Rules that keep the patient out"
+        },
+        {
+          "key": "out-line",
+          "voice": "own",
+          "text": "On {of} judgments, the physicians' answer was that the rule keeps the patient out of the trial. Missing one of these could matter most to a patient. But {of} is a small number to go by, so the ranges are wide.",
+          "slots": ["of"]
+        },
+        {
+          "key": "out-after",
+          "voice": "own",
+          "text": "Four of the five said this more than twice as often as the physicians did, so most of the times they said it, the physicians didn't agree. The free model, as published, missed more than half of the {of}.",
+          "slots": ["of"]
+        },
+        {
+          "key": "unusable",
+          "voice": "own",
+          "text": "Answers that could not be used"
+        },
+        {
+          "key": "unusable-line",
+          "voice": "own",
+          "text": "A setup had to answer in a fixed form. An answer that couldn't be read, or that skipped the rule, counts as wrong in every figure on this page. No setup refused to answer, and no request went without a reply."
+        },
+        {
+          "key": "unusable-after",
+          "voice": "own",
+          "text": "Nobody has checked whether the reasons the setups gave for their answers were right. Only the answers were scored."
+        },
+        {
+          "key": "col-setup",
+          "voice": "own",
+          "text": "Setup"
+        },
+        {
+          "key": "col-found",
+          "voice": "own",
+          "text": "Found, of {of}",
+          "slots": ["of"]
+        },
+        {
+          "key": "col-interval",
+          "voice": "own",
+          "text": "{level} interval",
+          "slots": ["level"]
+        },
+        {
+          "key": "col-said",
+          "voice": "own",
+          "text": "Said it in all"
+        },
+        {
+          "key": "col-right",
+          "voice": "own",
+          "text": "The physicians agreed"
+        },
+        {
+          "key": "col-wrong",
+          "voice": "own",
+          "text": "Wrong answer"
+        },
+        {
+          "key": "col-unparseable",
+          "voice": "own",
+          "text": "Unreadable"
+        },
+        {
+          "key": "col-missing",
+          "voice": "own",
+          "text": "Rule skipped"
+        },
+        {
+          "key": "col-invalid-label",
+          "voice": "own",
+          "text": "Not one of the allowed answers"
+        },
+        {
+          "key": "col-cut-off",
+          "voice": "own",
+          "text": "Cut off"
+        },
+        {
+          "key": "cell-range",
+          "voice": "own",
+          "text": "{low} to {high}",
+          "slots": ["low", "high"]
+        },
+        {
+          "key": "cell-right",
+          "voice": "own",
+          "text": "{count} ({share}; {low} to {high})",
+          "slots": ["count", "share", "low", "high"]
+        },
+        {
+          "key": "cost",
+          "voice": "own",
+          "text": "What it cost, and how long it took"
+        },
+        {
+          "key": "cost-line",
+          "voice": "own",
+          "text": "Prices are for {per} judgments, at Anthropic's prices on {read}. Sent as a batch, a request costs half and is answered when there is room. A service that answers people at once would pay the full price.",
+          "slots": ["per", "read"]
+        },
+        {
+          "key": "col-batch",
+          "voice": "own",
+          "text": "As a batch"
+        },
+        {
+          "key": "col-full",
+          "voice": "own",
+          "text": "Full price"
+        },
+        {
+          "key": "col-thought",
+          "voice": "own",
+          "text": "Thinking, tokens a call"
+        },
+        {
+          "key": "col-wrote",
+          "voice": "own",
+          "text": "Answer, tokens a call"
+        },
+        {
+          "key": "col-time",
+          "voice": "own",
+          "text": "Time"
+        },
+        {
+          "key": "free",
+          "voice": "own",
+          "text": "no charge"
+        },
+        {
+          "key": "no-thinking",
+          "voice": "own",
+          "text": "off"
+        },
+        {
+          "key": "time-batch",
+          "voice": "own",
+          "text": "{calls} calls in {seconds} seconds",
+          "slots": ["calls", "seconds"]
+        },
+        {
+          "key": "time-batches",
+          "voice": "own",
+          "text": "{calls} calls in two batches, {first} and {second} seconds",
+          "slots": ["calls", "first", "second"]
+        },
+        {
+          "key": "time-laptop",
+          "voice": "own",
+          "text": "{seconds} seconds a judgment",
+          "slots": ["seconds"]
+        },
+        {
+          "key": "cost-laptop",
+          "voice": "own",
+          "text": "The free model ran on one laptop, with an {device} graphics card, and the electricity isn't counted. Training it cost {usd} once, for rented graphics cards. A batch's time is for all its calls together, so it can't be compared with the laptop's.",
+          "slots": ["device", "usd"]
+        },
+        {
+          "key": "cost-thinking",
+          "voice": "own",
+          "text": "A token is a piece of a word. The three Claude models were set to the same effort, and still thought very different amounts before answering: Sonnet hardly at all. The free model ran with its thinking turned off, as its teacher did."
+        },
+        {
+          "key": "cost-when",
+          "voice": "own",
+          "text": "The Claude models and the free model took the test on {first}, and the fine-tuned model on {fine}. Newer models have come out since.",
+          "slots": ["first", "fine"]
+        },
+        {
+          "key": "gpt4",
+          "voice": "own",
+          "text": "GPT-4's saved answers"
+        },
+        {
+          "key": "gpt4-words",
+          "voice": "own",
+          "text": "The study this test comes from was about GPT-4, an older model from OpenAI, and it saved GPT-4's answers. On the same judgments they agree with the physicians' on {count} of {of}: {share} ({level} interval {low} to {high}), more often than any of the five. But the physicians gave their answers with GPT-4's in front of them, and may sometimes have gone along with it. Nobody can tell from the data how much that helped it, so GPT-4 is not on the chart.",
+          "slots": ["count", "of", "share", "level", "low", "high"]
+        },
+        {
+          "key": "pairs",
+          "voice": "own",
+          "text": "Every other pair"
+        },
+        {
+          "key": "pairs-line",
+          "voice": "own",
+          "text": "These {count} differences are here to be complete. They were not among the three questions, so none of them is a finding: with this many pairs, one can stand out by chance. A plus means that the first of the two gave the physicians' answer more often. Where GPT-4 is one of them, what is said above about its answers applies.",
+          "slots": ["count"]
+        },
+        {
+          "key": "pairs-open",
+          "voice": "own",
+          "text": "Show all of them"
+        },
+        {
+          "key": "pair",
+          "voice": "own",
+          "text": "{a} and {b}",
+          "slots": ["a", "b"]
+        },
+        {
+          "key": "col-pair",
+          "voice": "own",
+          "text": "Pair"
+        },
+        {
+          "key": "col-difference",
+          "voice": "own",
+          "text": "Difference in points"
+        },
+        {
+          "key": "pair-gap",
+          "voice": "own",
+          "text": "{low} to {high}",
+          "slots": ["low", "high"]
+        },
+        {
+          "key": "sources",
+          "voice": "own",
+          "text": "Check it yourself"
+        },
+        {
+          "key": "sources-line",
+          "voice": "own",
+          "text": "Every reply the setups gave is public, and so is the code that scores them. A check scores them again each time the project changes, and must get exactly these figures."
+        },
+        {
+          "key": "source-results",
+          "voice": "own",
+          "text": "The figures, as data"
+        },
+        {
+          "key": "source-replies",
+          "voice": "own",
+          "text": "Every request and reply"
+        },
+        {
+          "key": "source-code",
+          "voice": "own",
+          "text": "The code that scores them"
+        },
+        {
+          "key": "source-spec",
+          "voice": "own",
+          "text": "What was fixed beforehand"
         }
       ]
     },

@@ -319,7 +319,8 @@ function writtenFaults(html: string, image: string): string[] {
     ...(madeUp.test(html) ? ["a story"] : []),
     ...findPrivate(html).map(({ kind }) => kind),
     ...(/<style\b|<[^>]*\s(?:style|on[a-z]+)\s*=/i.test(html) ? ["something inline"] : []),
-    ...(own.sort().join() === "about/index.html,help/index.html,index.html,privacy/index.html"
+    ...(own.sort().join() ===
+    "about/index.html,help/index.html,index.html,privacy/index.html,results/index.html"
       ? []
       : ["links to other pages"]),
     ...(image === "trial" && html.includes(previewPath("trial")) ? [] : ["the preview image"]),

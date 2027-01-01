@@ -24,7 +24,7 @@ describe("the addresses", () => {
 
   it("put each sampled trial under its story", () => {
     const paths = routesFor(sampled).map((route) => route.path);
-    expect(paths).toHaveLength(4 + 4 * 2 + 5);
+    expect(paths).toHaveLength(4 + 4 * 2 + 6);
     expect(paths).toContain(trialPath("nora", "NCT1"));
     expect(trialPath("nora", "NCT1")).toBe(`${storyPath("nora")}NCT1/`);
     expect(new Set(paths).size).toBe(paths.length);

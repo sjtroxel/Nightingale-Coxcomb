@@ -1675,3 +1675,151 @@ button.button {
 .source > * {
   max-width: 44rem;
 }
+
+/* The results page (Phase 6 Part B IMPLEMENTATION doc section 5): one quiet color for every setup, and every value in words beside it. */
+.measure,
+.question p {
+  max-width: 42rem;
+}
+.sheet > section > section {
+  margin-top: 40px;
+}
+.sheet > section > section > * + *,
+.question p + p {
+  margin-top: 16px;
+}
+.strip {
+  display: block;
+  overflow: visible;
+}
+.strip text {
+  fill: var(--soft);
+  font-size: 16px;
+}
+.strip .band-mark {
+  fill: var(--mark);
+}
+.strip .floor {
+  stroke: var(--soft);
+  stroke-width: 1;
+}
+.strip .tick {
+  stroke: var(--line);
+}
+.strip .range {
+  stroke: var(--stand);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.strip .dot {
+  fill: var(--stand);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+.scores ul {
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+}
+.scores li {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.scores strong {
+  font-size: 20px;
+}
+.scores .strip {
+  margin: 4px 0;
+}
+.scores-name {
+  font-weight: 600;
+}
+.scores-name .soft {
+  font-weight: 400;
+}
+.question {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.question .strip {
+  margin-top: 20px;
+}
+.figures {
+  width: 100%;
+  border-collapse: collapse;
+}
+.figures th,
+.figures td {
+  padding: 12px 18px 12px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.figures thead th {
+  color: var(--soft);
+}
+.figures tbody th {
+  font-weight: 600;
+}
+.home-test {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+/* On a narrow screen, not on paper, which has room for a table. */
+@media screen and (max-width: 859px) {
+  .figures,
+  .figures tbody,
+  .figures tr,
+  .figures th,
+  .figures td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  /* Out of sight and still read: a cell has its column's name written before it. */
+  .figures thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .figures tr {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .figures td::before {
+    content: attr(data-column) ": ";
+    color: var(--soft);
+  }
+}
+@media (min-width: 860px) {
+  .scores li {
+    display: grid;
+    grid-template-columns: 15rem 1fr 13.5rem;
+    gap: 0 24px;
+    align-items: center;
+  }
+  .scores li .soft {
+    display: block;
+  }
+  .scores-scale {
+    margin: 0 calc(13.5rem + 24px) 0 calc(15rem + 24px);
+  }
+  .question {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 48px;
+  }
+  .question h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 14px;
+  }
+  .question > * {
+    margin-top: 0;
+  }
+  .question .strip {
+    margin-top: 8px;
+  }
+}

@@ -15,6 +15,7 @@ import {
   NOT_FOUND,
   ORIGIN,
   PRIVACY,
+  RESULTS,
   STORIES,
   previewPath,
   routesFor,
@@ -57,10 +58,10 @@ const meta = (doc: Document, name: string) =>
 const NORA_TRIAL = trialPath("nora", demo.samples.get("all")!.sampled[0]!);
 
 describe("the pages", () => {
-  it("are 41, one for each address, and no two addresses equal", () => {
+  it("are 42, one for each address, and no two addresses equal", () => {
     const routes = routesFor(new Map([...demo.samples].map(([id, sample]) => [id, sample.sampled])));
-    expect(pages).toHaveLength(41);
-    expect(byPath.size).toBe(41);
+    expect(pages).toHaveLength(42);
+    expect(byPath.size).toBe(42);
     expect(pages.map((page) => page.path)).toEqual(routes.map((route) => route.path));
   });
 
@@ -141,7 +142,7 @@ describe("the pages", () => {
       expect(meta(doc, "twitter:card"), path).toBe("summary_large_image");
       images.add(meta(doc, "og:image")!);
     }
-    expect(images.size).toBe(41);
+    expect(images.size).toBe(42);
   });
 
   it("set the theme-color tags before the script", () => {
@@ -207,11 +208,11 @@ describe("the pages", () => {
   it("put the picture behind the header only where the doc says", () => {
     for (const [path, doc] of byPath) {
       const picture = doc.querySelector(".picture");
-      const plain = [HELP, ABOUT, PRIVACY, NOT_FOUND].includes(path);
+      const plain = [HELP, ABOUT, PRIVACY, RESULTS, NOT_FOUND].includes(path);
       expect(picture === null, path).toBe(plain);
       expect(doc.querySelector("header.banner")!.classList.contains("over"), path).toBe(!plain);
       expect(doc.querySelector("main")!.classList.contains("sheet-wide"), path).toBe(
-        path === HOME || path.includes("/NCT"),
+        [HOME, RESULTS].includes(path) || path.includes("/NCT"),
       );
       if (picture !== null) {
         expect(picture.closest("header.banner"), path).not.toBeNull();
@@ -251,7 +252,7 @@ describe("the pages", () => {
       expect(footer.querySelector("a")!.getAttribute("href")).toBe(HELP);
       expect(footer.querySelectorAll("a")[1]!.getAttribute("href")).toBe(PRIVACY);
       const his = footer.querySelector(".copyright")!;
-      expect(his.textContent, path).toBe("\u00a9 2026 sjtroxel. All rights reserved.");
+      expect(his.textContent, path).toBe("\u00a9 2027 sjtroxel. All rights reserved.");
       expect(his.querySelector("a")!.getAttribute("href")).toBe(REPOSITORY);
       expect(his.querySelector("a svg path")).not.toBeNull();
     }

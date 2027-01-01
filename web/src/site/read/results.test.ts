@@ -10,7 +10,14 @@ import { SETUPS, loadResults } from "./results";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../../..");
 const MAIN = "benchmark/results/eval-v1-arm5.json";
 const EXTRAS = "benchmark/results/eval-v1-extras.json";
-const FILES = [MAIN, EXTRAS, "benchmark/results/eval-v1-arm5-extras.json"];
+const FILES = [
+  MAIN,
+  EXTRAS,
+  "benchmark/results/eval-v1-arm5-extras.json",
+  ...["haiku", "sonnet", "opus", "base", "fine"].map(
+    (run) => `benchmark/runs/official/eval-v1-${run}/run.json`,
+  ),
+];
 const made: string[] = [];
 afterAll(() => made.forEach((folder) => rmSync(folder, { recursive: true })));
 
@@ -55,6 +62,8 @@ describe("the results as committed", () => {
 
   it("hold what the page sets beside a score", () => {
     expect(SETUPS.map((id) => results.scored[id].notEnough.count)).toEqual([141, 120, 102, 72, 171]);
+    expect(SETUPS.map((id) => results.scored[id].notEnoughSaid)).toEqual([163, 143, 125, 86, 363]);
+    expect(results.days).toEqual({ first: "2026-12-16", fine: "2026-12-20" });
     expect(SETUPS.map((id) => results.scored[id].keptOutFound.count)).toEqual([25, 27, 28, 24, 15]);
     expect(SETUPS.map((id) => results.scored[id].unusableCount)).toEqual([0, 2, 13, 32, 83]);
     expect(results.haikuRuns.map((run) => run.count)).toEqual([710, 733, 706, 693, 717]);

@@ -247,8 +247,8 @@ Opus for the words, the previews and the reviews; Sonnet for building the pages.
 | 0 `[done 2027-01-01]` | On approval: the dated patches (§14) | |
 | 1 `[done 2027-01-01]` (§11.1) | `make requests-check`; the script that follows only M5's sentences, so that the draft of M5 starts right | |
 | 2 `[done 2027-01-01, but for what comes with the pages]` (§11.1) | The readers, `facts.json`, the three addresses, the page's exceptions in the word checks, the old page out. ~~The three pages exist, marked unfinished~~ | |
-| 3 | Three previews of the results page | **He picks** |
-| 4 | The results page, whole | **He approves its words** |
+| 3 `[done 2027-01-01]` | Three previews of the results page | **He picked A,** the scores first (~9:39 AM, as recommended) |
+| 4 `[done 2027-01-01]` (§11.2) | The results page, whole | **He approved its words** (~9:58 AM) |
 | 5 | `/methods/`, then `/methods/site/` | **He approves each, on its own day if he likes** |
 | 6 | The fresh session; fixes | **He starts it** (one command) |
 | 7 | Every screen in three engines, the breaks on purpose, Opus's review of the whole part, the explanation, the record here and in START HERE | **A look on his phone** |
@@ -269,6 +269,18 @@ Opus for the words, the previews and the reviews; Sonnet for building the pages.
 - *Differs from the plan:* the three addresses, `facts.json` and the readers of the records come with the pages that use them (steps 4 and 5). A test of Part A's refuses any page that says it is not finished, and it is right to.
 - **Three previews of the results page** (`scratch/previews/results-2027-01-01/`), with every number read from the files: A, the scores first; B, the three questions first; C, the scores with notes beside them. No fault from `axe-core` and no sideways scrolling at 360, 390, 820 and 1280 px. *Found by looking, not by a check:* B's table fell apart on a laptop over a class name the site already uses, and a label stood beside its line and not under it. Both are fixed.
 - *The `dataviz` skill's palette check is for several colors told apart.* This chart has one, and what applies to one, its contrast with the paper, passes by day and by night.
+
+### 11.2 As built: step 4, the results page
+
+**2027-01-01, morning (Opus). $0. APPROVED (his, ~9:58 AM): its 95 pieces of words and the two for the links, as drafted. They are Claude's words that he approved (D4).**
+
+- **The page** is `/results/`, in version A's look, with every part of §5. The footer of every page and one line at the end of home link to it (D3). Until the methods pages exist, its link on how the plain words were made goes to the about page.
+- **The words can't drift from the data.** A test refuses a typed digit; every share has its count and interval in its own block; GPT-4's figure is never without its caveat; and each sentence that compares ("found the fewest", "nearly as wide as the difference") is held to the files by a test of its own.
+- *Two things added to §5's plan.* Each "not enough information" count has beside it **how often the setup said that at all,** because the free model found the most partly by saying it so often (363 times, 171 of them right). It is two columns of the file's own tables added up, so §16's two sums are three. And what the setups gave as reasons is said to be unchecked (M2b), here as well.
+- *Counts in place of shares* where the plan had a share with no interval: answers cut off, the judgments both could be read on, and Haiku's five runs.
+- **Found by looking:** on a phone two labels under a chart ran into each other, and on paper the tables came out as lists and the last one was cut short. The screen check had passed over the words in every drawing. It reads the charts' words now, and with the old fault put back it fails.
+- **The finder trials' pages** may link to exactly five pages now, not four: the footer's new link is the fifth.
+- **Checked:** every screen in Chromium, 327 looks, nothing found; `axe-core` on the page; the heaviest page of the site is 40.0 KB of 45. Firefox and Safari's engine wait for step 7.
 
 ## 12. Definition of done (this part's share)
 
