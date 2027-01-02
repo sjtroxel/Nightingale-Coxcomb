@@ -2,14 +2,26 @@
 
 Newest first. **This file governs** when it and an older doc disagree (`CLAUDE.md`).
 
-## START HERE — where things stand, 2027-01-02, ~2:35 AM (PHASE 6 PART B: `/methods/` DONE; NEXT, `/methods/site/`)
+## START HERE — where things stand, 2027-01-02, ~12:55 PM (PHASE 6 PART B: BOTH METHODS PAGES DONE; NEXT, A FREE OUTSIDE READ OF THE FAMILY PAGES)
+
+> **`/methods/site/` is done, and he approved its words (~12:47 PM)** (`docs/phases/phase-6-site-part-b-IMPLEMENTATION.md` §11.4), $0. To look: `bash scratch/serve-site.sh methods/site/`. No entry of `copy.json` is a draft.
+> **It was written twice:** he found the first version stiff, two free outside models agreed, and their replies and what was done are in `docs/phases/evidence/phase-6/outside-read-site/`.
+> **Next, step 5b (new, his):** the same free read for the family pages, before the showcase (§11.5). First move: Claude builds the pastes, and he puts them into the two apps. **Then step 6,** the fresh session that rebuilds 12 requests from `/methods/` alone (§9); he starts it. Then step 7, the close of Part B.
+> **His, open:** the README's status paragraph (12/29) still says that the own-situation box and the results are to come; both are built and neither is online. Before the deploy at the latest, and an AI sent to the repo reads it first.
+> **His, open, for Phase 7's paid review (proposed, not decided):** a hiring manager's question, and weighting its sample to the 253 trials explained by Claude alone.
+> **For Phase 7:** launch week's count of changed trials goes into this page's "How quickly it goes out of date"; the public workspace has to keep the $3 a month that the page names.
+> **Nothing that `demo/situation/lock.toml` names may change.** The preview's key ends by itself about 1/30.
+> **The money:** unchanged, $23.05 of $30.
+> It rides in the commit "phase 6: methods page for the site": read its CI first.
+
+### The same day, ~2:35 AM (PHASE 6 PART B: `/methods/` DONE; NEXT, `/methods/site/`)
 
 > **`/methods/` is done, and he approved its words and the results page's ten changed ones (~2:34 AM)** (`docs/phases/phase-6-site-part-b-IMPLEMENTATION.md` §11.3), $0. To look: `bash scratch/serve-site.sh methods/`, or `results/`.
 > **Two things the pages had wrong or had not said, both found tonight:** the test's patients are not all adults (nine of the 53 are children, none with cancer mentioned), and four of the test's 103 trials, though no patient, are also in the fifth setup's training data. Both are on the pages now. No score changes.
 > **His question, why a site about childhood cancer rests on this test,** is answered near the top of both pages.
 > **Gemini's and ChatGPT's free apps read both pages** as someone who might interview him would. 17 points held up and are fixed; each has its answer in `docs/phases/evidence/phase-6/outside-read/resolutions.md`.
 > **The page's own steps make all 2,100 requests,** each with its saved checksum (`docs/phases/evidence/phase-6/requests-rebuilt/`).
-> **Next:** `/methods/site/` (§7, §10's S rows; S1a's reason must say "mostly adult patients"), and step 6, the fresh session.
+> **Next:** `/methods/site/` (§7, §10's S rows; S1a's reason must say "mostly adult patients"), and step 6, the fresh session. *(The first is done, ~12:47 PM.)*
 > **For Phase 7's paid review (proposed, not decided):** add a hiring manager's question, and weight its sample of trial pages to the 253 explained by Claude alone, which no other company's model has read.
 > **His, open, and more urgent than it was:** the README's status paragraph (12/29) is out of date, and it is what an AI sent to the repo reads first.
 > **Nothing that `demo/situation/lock.toml` names may change.** The preview's key ends by itself about 1/30.

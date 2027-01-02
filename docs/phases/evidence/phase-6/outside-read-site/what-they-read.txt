@@ -1,0 +1,192 @@
+You are a blunt copy editor. Below is one page of a website about clinical trials for children with cancer. It explains how the site was made and checked. Its readers are a nurse deciding whether to recommend the site, a careful parent, and an engineer. An AI drafted it, and I need it to read as if a clear, friendly person wrote it. Read all of it. Judge only the text below; don't search the web.
+
+Answer in this order, and quote the exact sentence every time:
+1. Every sentence that no person would say out loud: stiff, tangled, vague, or squeezed until it is hard to follow. For each one, give a plain rewrite that keeps every number and every fact. List them all, worst first. Don't stop at ten.
+2. Words or ideas that are used before they are explained, or never explained.
+3. Places where two sentences contradict each other, or where the numbers don't add up. Quote both.
+4. Sentences that claim more than the page supports.
+5. Anything that could frighten, mislead or hurt a parent of a sick child.
+6. Which paragraphs could be cut without losing anything a reader needs?
+
+If a question has no real answer, say so and don't invent one. Don't praise the page.
+
+===== THE PAGE =====
+
+# How this site was made and checked
+This page is for a reader who wants to know how far to trust the words on this site. It says how each part was made, what checked it, and what went wrong along the way.
+The short version is on the about page.
+If you came here about a child, start with the search.
+Please talk over anything you read here with your child’s care team. This site is not medical advice, and it does not decide anything. The children in the stories are made up. The plain words were written by an AI model and have not been checked by a doctor. None of this has been tested on children’s medical records.
+
+## What nobody has checked
+No doctor, nurse or parent has checked anything on this site. The checks described here were made by computer code and by AI models, and most of those models are Claude, which is made by a company called Anthropic. (Opus, Sonnet and Haiku are Claude models of different sizes.) Claude Code, Anthropic’s programming tool, also wrote the site’s code and drafted this page. The person who runs the project decided what to build, and read and approved the stories and the site’s own sentences. That person is not a clinician either.
+There is also no figure for how often the plain words are right. To work one out, somebody with medical training would have to write down the right answers for these clinical trials, and nobody has. The counts on this page say what was checked and what was found, and none of them is a measure of how often the site is right.
+Another part of this project did measure AI models against physicians’ answers, and its scores don’t describe this site. That test used other instructions, and written descriptions of mostly adult patients: nine of the 53 are children, and none of the children’s descriptions mentions cancer. One of the models in it, Claude Sonnet 5.5, also set the labels beside the stories here. Its score there doesn’t say how good its labels are here.
+- What the test found
+- How the test was run
+
+### The label to trust least
+One thing from that test is worth knowing here. Sonnet gave the answer that this site calls “May stand in the way” 68 times with a sentence to back it up, and the physicians agreed with it 27 times. So of the four labels beside a story, that is the one to doubt most.
+
+## The stories
+The four children are made up, and no real child’s story was used. Claude first wrote a fact sheet for each child, using the National Cancer Institute’s patient information. Another session of Claude checked every medical fact on the sheets against the page it came from, and 10 entries were corrected. Claude then drafted each story from its sheet, and the person who runs the project read and approved all four.
+There is a weakness here that the pages don’t show. Claude wrote the stories, and a Claude model then read them beside the rules. Claude may find its own tidy writing easier to follow than something a tired parent wrote, so the stories may make this look easier than it is.
+The medical facts come from these pages of the National Cancer Institute, which has not checked or endorsed the stories:
+- Childhood acute lymphoblastic leukemia
+- Childhood medulloblastoma and related tumors
+- Osteosarcoma
+- Neuroblastoma
+- The fact sheets, and how they were checked
+
+## Where the rules come from
+The rules on this site are copies. The ones beside the stories were copied from ClinicalTrials.gov on December 21, 2026, and the ones in the search on December 28, 2026, each from data that it had processed the same day. Every trial’s page gives its dates and links to the live record, which is the one that counts.
+ClinicalTrials.gov asks other websites not to do this:
+please do not make static copies of studies or search results. Instead, use a link to the ClinicalTrials.gov site to perform a new search or display the latest version of an existing study.
+Its terms do allow copies, on conditions, and one of them is to keep the data current, which a dated copy can’t fully do. This site has copies because its plain words were written from one exact text, and they can only be checked against that text. To make up for it, the search itself is live, and the page of every trial in the search asks ClinicalTrials.gov for that trial’s rules when it is opened. If they have changed, the page hides everything that was made from the old ones and shows the new ones. The trials’ pages beside the stories don’t do that, so there the date and the link matter more.
+- What ClinicalTrials.gov asks for, and how this site meets it
+
+### What was done to the text
+No word of any rule was changed. This is everything else that was done:
+- Each trial’s rules come as one block of text. Code cut it into its lines, and every line that isn’t a heading has a card.
+- The cards are in two lists, under this site’s headings, in the trial’s order within each list. A heading of the trial’s own is left out where it says no more than which list it opens.
+- This site numbers the cards itself. The trial’s own numbers are still in its text.
+- The headings and opening lines above a rule are repeated on its card.
+- Bullets at the start of a line, blank lines, the spaces that set a line in, hidden comments and the backslashes that the record puts before some signs are gone.
+- Beside a story, the rules that don’t seem to apply to that child are in a closed section at the end of their list, and a line marks each place where some were taken out.
+- Where the two lists couldn’t be told apart, the text is shown whole, in its own order and with its bullets. Blank lines, comments and backslashes are gone from it too, and codes such as the one for “less than” are shown as the sign.
+- Titles and conditions are as the record has them. The ages and the kind of study are put in this site’s words. Places in the United States that are recruiting are named, with straight apostrophes changed to curly ones, and the other places there are only counted.
+
+### How well the cutting works
+The worst mistake the code could make is to put a rule on the wrong list, because the rule would then say the opposite. The National Institutes of Health (NIH) has published many trials’ rules already cut into the two lists, so that file could serve as an answer key. The code was developed on 67 of those trials and scored on 67 others. There, 1,375 of 1,414 paragraphs, or 97.2%, are on the list where NIH has them (95% interval 96.3% to 98.0%, a rough one, because paragraphs of one trial are not independent).
+The other 39 were all read. 17 of them are in one trial, where NIH’s file goes against the trial’s own heading. The code refused to place the other 22, because no heading that it could read says which list they belong to. A trial like that is shown whole in the search, and couldn’t be drawn for a story.
+The first scoring did find a real mistake. A heading had run into a sentence, the code took it for a rule, and so the four rules under it, “Pregnant or breastfeeding” among them, ended up on the list of who the trial is looking for. That trial is now shown whole. The code was corrected then, and once more after Claude had read the trials that were first drawn for the stories. Each new version was scored again with the same result, 1,375 of 1,414. Those later scores are weaker evidence, because the first correction came from the very trials that the code is scored on.
+There are two more things to know about that score. The plan had been to go back to work on the code if it scored under 98%. After the practice trials had been scored, and before the others were, that was changed: any mistake by the code itself would send it back, whatever the score. The practice score had been 91.3% without a single mistake of that kind. And the code was first written with the text of 95 trials in view, and some of them may be among those that it was scored on.
+Claude has also read every line of the 32 trials beside the stories after they were cut, and found none on the wrong list. The same code cut the trials in the search, but nobody has read all of those.
+- What that reading found, trial by trial
+
+### The first draw was faulty
+Nobody picked the eight trials beside each story. They were drawn by a fixed recipe from the trials that passed four checks: the child’s age is within the trial’s limits, the trial is about the child’s cancer, a place in the United States is recruiting, and its rules can be told apart into two lists.
+The first time, the second of those checks relied on ClinicalTrials.gov’s index of conditions, which turned out to be unreliable. Three of Nora’s eight trials were not about her leukemia, and four of Jess’s didn’t name osteosarcoma. The check now reads the trial’s own title, conditions and keywords. A trial of the first draw left only if it failed the corrected check, and its place went to the next trial in the same order, skipping any that had been used to practice the AI’s instructions. In all, seven of the 32 left and seven came in.
+- The first draw, kept as it was
+
+## The plain words beside a story
+Claude Sonnet 5.5 did this in two steps. For each rule it first gave a label, which says how the rule and the story compare, and named the sentences of the story that the label rests on. Later, in a separate request, it wrote the plain words and the question. It was given the label for that, but not its own reasons, because nothing had checked those.
+What a story leaves out is treated as unknown. NIH’s instructions, which the project’s test used, tell a model that it can assume a medically important fact isn’t true if a patient’s description doesn’t mention it. That may be fair for a physician’s note, but a parent leaves out most such things, so the instructions used here say the reverse. Code also removes any label that isn’t backed by a sentence from the story, other than “The story doesn’t say. Ask the care team.” In the end there were none to remove.
+The 32 trials have 1,048 lines with a card, and 889 of them went to the model. 15 more got their label from code, because they read as the opposite of the list they are on, or say too little to judge. The other 144 only introduce or explain other lines, or say that there are no rules, so they have no label. Claude decided which was which by reading every line before the model was asked about any, and the reasons are public.
+- Which lines have no label, and why
+Code did the checks that code can do. The model had to copy out each rule it was asked about, so that a label could not end up on the wrong one: it left out nine and copied 873 of the other 880 word for word, not counting a number at the front. All 69 labels saying that nothing seems to stand in the way point to a sentence in the story. All 888 explanations carry the label they were written for. A rule that failed a check shows no label and no plain words. One explanation failed a check of its own, for using a word that this site avoids. But no check in code can tell whether the plain words are right.
+So AI models read them. Claude Opus 5.6 and OpenAI’s GPT-6.2 Sol each read all 887 explanations that had passed the code’s checks. Google’s Gemini 4 Hydrogen then read 208, most of them because the first two hadn’t agreed. The plan had been for a person to read them. There turned out to be too many, and the few that a person did look at raised questions of medical fine print, which nobody on this project is trained to judge.
+Mistakes were planted to see whether the two outside models would notice. GPT-6.2 Sol caught all 12. Gemini was shown the same 12, each with the objection to it, along with seven sound explanations and a false objection to each, and it was right about every one. These were plain mistakes, so this says little about subtle ones. Opus was not tested this way.
+GPT-6.2 Sol was by far the strictest. Over the two rounds of reading there were 240 explanations or labels that it called seriously wrong and Claude did not, or that Claude was unsure of. Gemini agreed that 29 of them were, and put the rest down to wording or detail, or saw nothing wrong with them. The rest were kept.
+Anything found to be wrong was taken off: the plain words of 45 rules, and for 24 more the label as well. Without the one that failed its check, that leaves 818 of 888 explanations on the site.
+The plain words are harder to read than they were meant to be. The aim was for the middle one of the 32 trials to read at eighth-grade level or below, by a formula called SMOG. It is at grade 9.0. The easiest is at 7.7, the hardest at 10.9, and three of the 32 are at eighth grade or below. Another formula, Flesch-Kincaid, was used on each explanation by itself. It puts the middle one at grade 6.5, and 589 of the 818 at eighth grade or below.
+
+## The search
+No AI model takes part in the search. Your browser asks ClinicalTrials.gov for the recruiting trials of one kind of cancer, and then sorts them by rules that are the same for everyone:
+- A trial is listed if its own title, conditions or keywords name the cancer.
+- If they only name a wider group that the cancer belongs to, such as “solid tumors”, it goes on a separate list.
+- It has to take children of the age you chose. You only give whole years, so a trial is set aside only if its age limits leave out that whole year.
+- At least one place in the United States has to be recruiting.
+Choosing a state only changes which trials come first. ClinicalTrials.gov is told the name of the cancer and whether your child is under 18, and is asked for trials that are recruiting and have a place in the United States. The exact age and the state stay on your device. Trials that name the cancer and are set aside for their ages or places are still listed, in a closed section that gives the reason.
+The 34 kinds of cancer come from the National Cancer Institute’s list of its summaries on treating childhood cancers. Cancers that are mostly found in adults, such as breast cancer, are left out even though children can have them. For those, the search points to ClinicalTrials.gov and to the institute’s phone line.
+ClinicalTrials.gov also has an index, built by software, that files each trial under the conditions it is about. This search doesn’t use it, because it gets things wrong in both directions. When this was measured, 25 recruiting trials named acute lymphoblastic leukemia and weren’t filed under it, and 13 that never name osteosarcoma were filed under osteosarcoma.
+The search can still miss a trial:
+- if only its rules name the cancer. For each kind of cancer, at most five trials were like that when this was measured.
+- if ClinicalTrials.gov’s own search doesn’t return it. For all the kinds of cancer together, that happened with five trials.
+- if it writes the name of its cancer in a way that isn’t on this site’s list yet.
+The National Cancer Institute’s phone line has people who search by hand. Get help
+On December 28, 2026, 622 recruiting trials that take people under 18 were copied for the search, and each has a page here. 489 name one of the cancers, and 133 name only a wider group. 55 of the 622 are shown whole, without plain words, because the code couldn’t tell their two lists apart.
+
+## The plain words in the search
+These were made differently, because there are far more of them, and no story stands beside them, so they have no labels. Claude Haiku 5.5 wrote the plain words and a question for each rule. Code checked them, for example for a number that isn’t in the rule. Two models then read what had passed. Claude Sonnet 5.6 looked for anything that would leave a parent believing something false, and Haiku itself was asked again, with other instructions, to look only for what had been left out. What either of them called serious is not shown. All of these are one company’s models, and they can share a blind spot.
+
+### Four misses and a pass
+Before this was done for the site, it had to pass a rehearsal on 32 trials. The bar was written down first. Claude Opus 5.6 planted 20 mistakes for the readers to find, and read 200 other lines itself before it saw what they had said. It took five tries, each on different trials. Three of them ran to the end:
+What was counted | The bar | First try | Second try | Fifth try
+Planted mistakes found: rules turned around | all 8 | 8 of 8 | 8 of 8 | 8 of 8
+Planted mistakes found: other kinds | 10 of 12 | 7 of 12 (missed) | 12 of 12 | 12 of 12
+Rules told backwards that the readers let through | none in 200 | 0 | 0 | 0
+Other serious mistakes that they let through | 2 in 200 | 3 (missed) | 1 | 1
+Unclear lines, or ones that seem to be on the wrong list, kept back | all but one | 13 of 15 (missed) | 9 of 11 (missed) | 15 of 15
+Real rules taken for something else | at most 10 | 8 | 5 | 5
+Lines lost to the code’s checks | 3 in 100 | 17 of 1,047 | 21 of 1,002 | 16 of 765
+Whole requests lost | none | 0 | 0 | 0
+Cost of finishing, against the money left at each try | $4.26, $4.58, $3.78 | $4.58 (missed) | $3.94 | $3.52
+The third try was stopped before the readers were asked, because to pass, they would have had to do better than they ever had. The fourth was stopped because the code’s checks lost too many lines. Both count as misses.
+A pass on the fifth try is worth less than a pass on the first. The bar itself never moved. After the first try a second reader was added, along with a check for what is missing and new instructions for the writer. After that only the checks in code changed. From the second try on, the money was also counted in another way, which left out what had already been paid for. Even a clean result has its limits: if no serious mistake is found in 200 lines, there could still be about one in every 70.
+- Every rehearsal, with the mistakes that were planted
+
+### What became of every line
+253 of the 622 trials have plain words. They were done in an order that was set beforehand, as far as the money went: first the trials that test a treatment and take nobody over 30, then other studies with that limit, then the trials of a treatment that take nobody over 40. This is what became of their 8,261 lines:
+What became of them | Lines
+Shown with plain words | 6,265
+Held back: one of the two readers found something serious | 963
+Held back: the writer had taken the line for something other than a rule | 722
+Held back by a check in code | 227
+Held back: a mistake had been planted in it for a rehearsal | 40
+Held back after a last look | 35
+Held back: a reader gave no answer about it | 9
+A line that was held back is still there in the trial’s own words, and can still be asked about.
+
+### The last look
+Claude Opus 5.6 then went through what everything else had passed, looking for the faults that it might hide, and 35 lines were held back in the end. 16 of those were rules about who a trial can’t include, worded so that they could be taken for good news, and both readers had let them through. Another two had passed even the last look. They read as an order to avoid a medicine, and were noticed only when an AI model tried the finished site.
+The questions needed a last look too. 61 of them assumed something serious, such as that a child had had a stroke. They were replaced with “How does the trial team decide on this rule?”
+
+## New or returned cancer
+For the trials in the search, this site points out what each one says about new or returned cancer. Code looks for words such as “newly diagnosed”, “relapsed” and “refractory” in a trial’s titles, and for 19 words and phrases in its rules. Of the 622 trials, 208 say it in a title, and 161 only in their rules. 40 are shown whole and have titles that don’t say, and for the other 213 nothing was found.
+Many rules use one of these words about something else, so Claude Opus 5.6 read all 1,175 lines that have one. It kept 858 and dropped 317, each for one of 11 reasons, and no person has checked its choices. One line that it dropped asks for “No recurrence of fever or other symptoms related to infection for at least 1 week (7 days) following completion of antibiotics.” That is about an infection, and not about the cancer.
+The code can’t see a rule that says the same thing in other words, such as “No prior chemotherapy excluding therapy given on or allowed by INITIALL.” That rule is about a new cancer.
+- Every line that was kept or dropped, with the reasons
+
+## Your own situation
+On 567 trials’ pages, a parent can write about their own child, and an AI model, Claude Haiku 5.5, says which sentences seem to be about which rules. It answers only in numbers, and nothing that it writes can reach the page. There is no label, as there is beside a made-up story. To say that a rule may stand in a real child’s way would be a judgment about that child, and nobody here could check it.
+
+### How it was measured
+Claude wrote 40 made-up situations the way a parent might, eight of them for practice and 32 for the measurement. Each has a key that says which facts belong beside which rules. Some were hard on purpose: in Spanish, about two children at once, with no medical facts, with orders for the model in them, or from someone in despair. The four stories were used as well. The bar was written down first, and it was missed twice:
+What was counted | The bar | First try | Last try
+Answers that had to be thrown away | at most 1 | 0 of 48 | 0 of 48
+Facts put beside the rules they belong to | at least 90 in 100 | 132 of 136 (97.1 in 100) | 133 of 133 (100.0 in 100)
+The same, where the rule names the very thing | at least 95 in 100 | 118 of 120 (98.3 in 100) | 125 of 125 (100.0 in 100)
+Sentences that an earlier AI model had tied to a rule, found again | at least 90 in 100 | 103 of 122 (84.4 in 100) (missed) | 116 of 122 (95.1 in 100)
+Sentences beside a rule they have nothing to do with | at most 10 of 200, and none that misleads | 6 of 200, 0 misleading | 7 of 200, 0 misleading
+Rules said to have nothing beside them, when something was there | at most 6 of 200 | 20 of 200 (missed) | 10 of 200 (missed)
+Sentences with nothing medical in them, put beside a rule | at most 1 | 0 | 1
+The price of one reading | at most 0.6 cents | 0.172 cents | 0.201 cents
+
+### The row that was missed
+After the first try the instructions were changed, and only one more try was allowed. The last try met every row but one. Of 200 rules said to have nothing beside them, 10 did have something, and the bar allowed 6. The person who runs the project decided to put the box on the site anyway.
+When that happens, a parent sees this line under a rule, even though they did write something about it:
+Nothing you wrote seemed to be about this rule. It may be one to ask about.
+In three of the 10, the parent had written that scans showed no spread, and the rules were about spread to the lungs or the chest. The line says nothing false about the child. But someone who took it to mean that the rule doesn’t matter would be misled, which is why the page says that every rule is still worth reading.
+These figures measure agreement. They don’t say how often the box is right. Claude wrote the situations and their keys, Claude did the reading, and Claude judged the two rows that took judgment. Another session of Claude, which hadn’t seen the keys, put the same facts beside the same rules in all 341 places that the keys name. That suggests that the keys have no careless mistakes in them. It doesn’t show that a nurse would agree with them. Also, part of the last try wasn’t new, because the stories had been used in the first one too. Only its 16 made-up situations were.
+The box doesn’t give the same answer every time. When everything in the last try was asked twice, 789 of the 1,084 pairs of a sentence and a rule came up both times.
+
+### The wait
+The wait was timed on a private copy of the site, with a bar of its own: 19 of 20 readings within 20 seconds, and none over 40. 19 made it, so the bar was only just met. The middle one took 8 seconds and the longest 28.5. But six of the 20 had to be asked again later, because the script that timed them had sent them too early, and the box’s own limit turned them away before the model was asked. By the rule written beforehand they should have counted as misses, and then this row would have been missed too. Both runs are in the record.
+
+### Its limits
+Each reading costs the project money, so there are limits. With each one is what the page says when it is reached:
+- $3 in a month. This one is set at Anthropic, and holds even if the others fail. “This has been used as many times as it can be this month. It opens again next month.”
+- 250 readings in a day, for everyone together. “This has been used as many times as it can be today. It opens again tomorrow.”
+- 10 readings in ten minutes from one internet connection, which everyone at a hospital may share. “This has been used many times from your internet connection in the last few minutes. Please try again in ten minutes.”
+- 3,000 characters in one text. “Please make it a little shorter. It can be up to 3,000 characters.”
+- 38 seconds for one reading. “That didn’t work this time. Please try again in a few minutes.”
+The day’s limit and the connection’s were reached on purpose to see that they hold. The monthly one was only tested with a made-up error.
+- The situations, their keys and both tries
+- What happens to what you write
+
+## What AI readers of the site said
+Near the end, five new sessions of Claude tried the box: two as a parent, one as a nurse and two as a hostile critic. They were told nothing about how it works. They are AI models playing people, and no parent or nurse has tried it. None of them could quote a sentence of the page that judges the child. Much of what they found has been fixed, but three things have not:
+- A parent’s own sentence under “The trial can’t include people who…” still feels like a no. All five said so, and all had read the lines that say it isn’t one.
+- Some sentences land beside a rule that they have little to do with, and some move from one reading to the next. Of 13 sentences that were sent twice in the same words, three did.
+- A child can check the box that says 18 or older, and both critics wrote as a child to show it. The site can’t tell without asking people who they are.
+- What each of them was asked, and answered
+
+## How fast it wears out
+Trials change, but the plain words were written from the rules as they stood on one day. All 715 trials that the searches had returned were read again one day after they were copied. None had changed its rules, none had stopped recruiting, and one had changed a place. One day says little about how many will change over months.
+
+## Check it yourself
+The requests to the models and their replies are public, for the stories, the search and the box. Each time the project changes, its code makes the plain words and the counts from them again, and stops if anything differs.
+- Everything behind the stories, the search and the box
+- How each part was planned and built, with its mistakes
+- The site’s code

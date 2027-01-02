@@ -141,6 +141,7 @@ In order (decision 2).
    - what claim is larger than its evidence;
    - *patched 2026-12-27 (his idea):* **what sounds stiff, machine-written, confusing or cold to a parent or a nurse.** The model points at lines and says why; it does not rewrite them. The stories are frozen, so
      a finding there can change only how a page shows a sentence, never a fact. It does not make the site "checked by a doctor". All in one sitting, for his sake.
+     *2027-01-02:* stiff sentences get a free read first, in Phase 6 (Part B IMPLEMENTATION doc §11.5), so that this one can spend itself on what goes deeper.
 
    *For the choice of model at the phase's start (2026-12-27, Claude's recommendation, not decided):* two models from two companies, GPT-6.2 Sol ($2/$10 a million) and Gemini 4 Neon ($3/$15), about $0.50 together and $0.75
    at worst for about 35,000 tokens in. Line 7 has $0.59 left, so two need a small raise, his; OpenRouter had about $0.25 on 2026-12-23. Prices are read live again then.
@@ -161,7 +162,7 @@ In order (decision 2).
      notice present;
    - the outside review's findings all resolved;
    - *added 2026-12-27, for Phases 6.5 and 6.6:* Anthropic's Usage Policy and retention page read again that day (*2026-12-31:* and its "Rate limits" page, for how it words a workspace's maximum, which the function knows by its first words); the live workspace's monthly maximum and every limit seen to hold; *2026-12-31:* the public site's own key made in the workspace `nightingale-live`, for Production only, and the preview's key deleted; the Console's Logs page looked at again, to see that it still shows no text; 988's page and 911.gov read again (911.gov by him, it refuses automated readers); the off switch tried; *2026-12-30:* Vercel's terms read again, and its setting for training AI on this account's data seen to be off; the finder
-     tried for every cancer on its list. *Patched 2026-12-28:* that is `make finder-live`, its counts set against the last run. Every finder trial is also re-read that week (*2026-12-29:* the same command does it), the ones whose rules changed are counted and published, and line 8's $0.50 held for it refreshes what it can.
+     tried for every cancer on its list. *Patched 2026-12-28:* that is `make finder-live`, its counts set against the last run. Every finder trial is also re-read that week (*2026-12-29:* the same command does it), the ones whose rules changed are counted and published (*2027-01-02:* on `/methods/site/`, "How fast it wears out"; the same page names the box's $3 a month, so the public workspace must have it), and line 8's $0.50 held for it refreshes what it can.
 
    Then one deploy removes `noindex` by his command, and the live response is checked.
 10. **The v1.0 tag and a GitHub release,** created by him (Claude never runs `git tag`). If arm 5 was cut, the release

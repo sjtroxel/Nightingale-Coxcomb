@@ -7,7 +7,7 @@ import { copy, entriesOf } from "../copy";
 import { formatCount, formatPercent } from "../format";
 import { SETUPS, UNUSABLE, loadResults } from "./read/results";
 import { renderSite } from "./render";
-import { ABOUT, FIND_LINK, HELP, HOME, RESULTS, STORIES, storyPath } from "./routes";
+import { ABOUT, FIND_LINK, HELP, HOME, RESULTS, SITE_METHODS, STORIES, storyPath } from "./routes";
 import { sayFrom } from "./words";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -244,7 +244,7 @@ describe("what the page must say", () => {
     expect(text(childhood)).toContain("This site is about childhood cancer, and this test is not.");
     expect(text(childhood)).toContain(`Nine of its ${results.patients} patients are children`);
     expect(text(back)).toContain("None of the descriptions is anyone\u2019s medical record");
-    expect(back!.querySelector("a")!.getAttribute("href")).toBe(ABOUT);
+    expect(back!.querySelector("a")!.getAttribute("href")).toBe(SITE_METHODS);
     expect(child!.querySelector("a")!.getAttribute("href")).toBe(FIND_LINK);
     expect(notice!.className).toBe("notice");
   });

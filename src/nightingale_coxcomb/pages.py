@@ -89,6 +89,9 @@ EXCEPTIONS: dict[str, dict[str, str]] = {
         "arm": "the page says what the project's files mean by it, and uses it nowhere else",
         "excluded": "the name of two of NIH's answers, where the script of the commonest ones is given",
     },
+    "methods/site/index.html": {
+        TALLY: "how often the physicians agreed with one of the four labels, in the test and not beside a trial",
+    },
 }
 
 

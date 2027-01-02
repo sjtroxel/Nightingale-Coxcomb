@@ -581,7 +581,7 @@ def test_the_real_copy_file_has_no_never_word_in_its_placeholders_or_labels() ->
     assert [v.message() for v in report.violations] == []
 
 
-def test_six_entries_of_the_real_copy_file_are_quoted_and_every_other_one_is_checked() -> None:
+def test_seven_entries_of_the_real_copy_file_are_quoted_and_every_other_one_is_checked() -> None:
     entries = real_entries()
     quoted = [e.where for e in entries if e.voice == "quoted"]
     assert quoted == [
@@ -591,6 +591,7 @@ def test_six_entries_of_the_real_copy_file_are_quoted_and_every_other_one_is_che
         "methods/cited-sigir-2",
         "methods/cited-sigir-3",
         "methods/cited-trec",
+        "site-methods/asked-linking",
     ]
     # the citation holds "Matching patients to clinical trials", which the check would catch in the own voice
     citation = next(e for e in entries if e.where == "methods/citation")
@@ -622,6 +623,16 @@ def test_the_patients_papers_are_the_ones_in_data_licenses_word_for_word() -> No
     assert len(cited) == 4
     for text in cited:
         assert text in joined
+
+
+def test_the_request_not_to_copy_is_the_one_in_data_licenses_word_for_word() -> None:
+    joined = " ".join(
+        line[1:].strip()
+        for line in LICENSES.read_text(encoding="utf-8").splitlines()
+        if line.startswith(">")
+    )
+    asked = next(e.text for e in real_entries() if e.where == "site-methods/asked-linking")
+    assert asked.startswith("please do not make static copies") and asked in joined
 
 
 def test_the_disclaimer_is_the_one_in_data_licenses_word_for_word() -> None:

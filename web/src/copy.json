@@ -1883,6 +1883,11 @@
           "key": "test-link",
           "voice": "own",
           "text": "The AI test and its results"
+        },
+        {
+          "key": "about-full",
+          "voice": "own",
+          "text": "How each part was made and checked, in full"
         }
       ]
     },
@@ -3358,6 +3363,909 @@
           "voice": "quoted",
           "source": "docs/DATA-LICENSES.md, copied from NCBI's TrialGPT README at 1b3242c",
           "text": "Kirk Roberts, Dina Demner-Fushman, Ellen M. Voorhees, Steven Bedrick, William R. Hersh. Overview of the TREC 2021 Clinical Trials Track. Proceedings of the Thirtieth Text REtrieval Conference (TREC 2021) (2021)."
+        }
+      ]
+    },
+    "site-methods": {
+      "entries": [
+        {
+          "key": "title",
+          "voice": "own",
+          "text": "How this site was made and checked"
+        },
+        {
+          "key": "description",
+          "voice": "own",
+          "text": "Where the words on this site come from, what checked them, and what nobody has checked."
+        },
+        {
+          "key": "opening",
+          "voice": "own",
+          "text": "This page explains how this site was made, what was checked, what went wrong, and what to be careful about."
+        },
+        {
+          "key": "short-link",
+          "voice": "own",
+          "text": "The about page is shorter."
+        },
+        {
+          "key": "back",
+          "voice": "own",
+          "text": "If you came here about a child, start with the search."
+        },
+        {
+          "key": "short",
+          "voice": "own",
+          "text": "If you only read one part"
+        },
+        {
+          "key": "short-who",
+          "voice": "own",
+          "text": "No doctor, nurse or parent has checked this site. AI models wrote the plain words beside the rules, and nobody knows how often they're right."
+        },
+        {
+          "key": "short-use",
+          "voice": "own",
+          "text": "This site can't tell you whether a clinical trial would take a child. Use it to find questions for the care team. Please don't give up on a trial, or stop a medicine, because of something you read here."
+        },
+        {
+          "key": "short-search",
+          "voice": "own",
+          "text": "The search can miss trials, so a short list doesn't mean there is nothing else."
+        },
+        {
+          "key": "short-box",
+          "voice": "own",
+          "text": "If you write about your own child, the AI can miss what you said or put it beside the wrong rule, and the same words can get a different answer the next time. It missed one of the targets we set for it, and it is on the site anyway."
+        },
+        {
+          "key": "short-copies",
+          "voice": "own",
+          "text": "The trials' rules here are copies, and they can go out of date. The live record on ClinicalTrials.gov is the one that counts."
+        },
+        {
+          "key": "nobody",
+          "voice": "own",
+          "text": "What nobody has checked"
+        },
+        {
+          "key": "nobody-who",
+          "voice": "own",
+          "text": "No doctor, nurse or parent has checked anything on this site. Everything below was checked by computer code or by AI models. Most of those are Claude models, made by a company called Anthropic. (Opus, Sonnet and Haiku are the names of different Claude models.) Claude Code, Anthropic's programming tool, also wrote the site's code and drafted this page. The person who runs the project decided what to build, and approved the stories and the site's own sentences, but isn't a clinician either."
+        },
+        {
+          "key": "nobody-key",
+          "voice": "own",
+          "text": "We also don't know how often the plain words are right. (The plain words are the explanation beside each rule.) To find out, someone with medical training would have to write down the correct answers for these trials, and nobody has. The numbers on this page show what was checked and what turned up. They don't show how often the site is right."
+        },
+        {
+          "key": "nobody-test",
+          "voice": "own",
+          "text": "In another part of this project, we tested AI models against physicians' answers. Those scores aren't about this site. That test used different instructions and descriptions of mostly adult patients: {children} of the {patients} were children, and none of the children's descriptions mentioned cancer.",
+          "slots": ["children", "patients"]
+        },
+        {
+          "key": "nobody-results",
+          "voice": "own",
+          "text": "What the test found"
+        },
+        {
+          "key": "nobody-methods",
+          "voice": "own",
+          "text": "How the test was run"
+        },
+        {
+          "key": "stories",
+          "voice": "own",
+          "text": "The stories"
+        },
+        {
+          "key": "stories-made",
+          "voice": "own",
+          "text": "Nora, Sam, Jess and Lily are made up, and no real child's story was used. Claude first wrote a fact sheet for each of them, using the National Cancer Institute's patient information. A second Claude session checked every medical fact against the page it came from, and {corrected} entries were corrected. Claude then drafted the stories, and the person who runs the project read and approved all four.",
+          "slots": ["corrected"]
+        },
+        {
+          "key": "stories-limit",
+          "voice": "own",
+          "text": "There's a catch you can't see on the story pages. Claude wrote the stories, and a Claude model then read them beside the rules. Claude may find its own tidy writing easier to follow than what a tired parent would write, so the stories may make this look easier than it is."
+        },
+        {
+          "key": "stories-credit",
+          "voice": "own",
+          "text": "The medical facts come from these pages of the National Cancer Institute, which has not checked or endorsed the stories:"
+        },
+        {
+          "key": "nci-all",
+          "voice": "own",
+          "text": "Childhood acute lymphoblastic leukemia"
+        },
+        {
+          "key": "nci-medullo",
+          "voice": "own",
+          "text": "Childhood medulloblastoma and related tumors"
+        },
+        {
+          "key": "nci-osteo",
+          "voice": "own",
+          "text": "Osteosarcoma"
+        },
+        {
+          "key": "nci-nb",
+          "voice": "own",
+          "text": "Neuroblastoma"
+        },
+        {
+          "key": "stories-sheets",
+          "voice": "own",
+          "text": "The fact sheets, and how they were checked"
+        },
+        {
+          "key": "trials",
+          "voice": "own",
+          "text": "Where the rules come from"
+        },
+        {
+          "key": "trials-copies",
+          "voice": "own",
+          "text": "The rules on this site are copied from ClinicalTrials.gov, the U.S. government's list of clinical trials. The ones beside the stories were copied on {stories}, and the ones in the search on {search}. Both times, ClinicalTrials.gov had processed its data that same day. Every trial's page shows its dates and links to the live record, which is the one that counts.",
+          "slots": ["stories", "search"]
+        },
+        {
+          "key": "trials-asked",
+          "voice": "own",
+          "text": "ClinicalTrials.gov asks other websites not to make copies like these:"
+        },
+        {
+          "key": "trials-why",
+          "voice": "own",
+          "text": "Its terms do allow copies, but they ask that the data be kept current, and a dated copy can't fully do that. We keep copies because the plain words were written from one exact version of the rules, and you can only check them against that version. To make up for it, the search is live. And when you open a trial from the search, its page asks ClinicalTrials.gov for that trial's current rules. If they have changed, the page hides everything we made from the old ones and shows you the new ones. The trial pages beside the stories don't do this, so check the date there, and follow the link."
+        },
+        {
+          "key": "trials-terms",
+          "voice": "own",
+          "text": "What ClinicalTrials.gov asks for, and how this site meets it"
+        },
+        {
+          "key": "changed",
+          "voice": "own",
+          "text": "What we changed in the text"
+        },
+        {
+          "key": "changed-line",
+          "voice": "own",
+          "text": "We didn't change a word of any rule. Here is everything we did change:"
+        },
+        {
+          "key": "changed-cut",
+          "voice": "own",
+          "text": "Each trial's rules arrive as one long block of text. Our code split it into lines and gave each one its own card, except the headings."
+        },
+        {
+          "key": "changed-lists",
+          "voice": "own",
+          "text": "The cards are sorted into two lists, who the trial is looking for and who it can't include. Each list keeps the trial's own order. If a heading in the trial said nothing more than which list was starting, we left it out."
+        },
+        {
+          "key": "changed-number",
+          "voice": "own",
+          "text": "We numbered the cards ourselves. The trial's own numbers are still in its text."
+        },
+        {
+          "key": "changed-above",
+          "voice": "own",
+          "text": "If a rule sits under a heading or an opening line, we repeat that line on the rule's card."
+        },
+        {
+          "key": "changed-marks",
+          "voice": "own",
+          "text": "We took out bullets at the start of lines, blank lines, indents, hidden comments, and the backslashes that the record puts in front of some symbols."
+        },
+        {
+          "key": "changed-closed",
+          "voice": "own",
+          "text": "Beside a story, the rules that the AI thought don't apply to that child are in a closed section at the end of the list. A line shows where they were taken from."
+        },
+        {
+          "key": "changed-whole",
+          "voice": "own",
+          "text": "When our code couldn't tell the two lists apart, we show the trial's whole text in its own order, bullets included. We only took out blank lines, hidden comments and backslashes, and turned codes into the symbols they stand for, such as the less-than sign."
+        },
+        {
+          "key": "changed-rest",
+          "voice": "own",
+          "text": "Titles and conditions are exactly as the record has them. We put the age limits and the kind of study in our own words. We name the places in the United States that are recruiting, with straight apostrophes changed to curly ones. Places in the United States that aren't recruiting are only counted, and places in other countries aren't shown."
+        },
+        {
+          "key": "cutting",
+          "voice": "own",
+          "text": "How well our code splits the rules"
+        },
+        {
+          "key": "cutting-key",
+          "voice": "own",
+          "text": "The worst mistake our code could make is to put a rule on the wrong list, because that turns its meaning around. To check for that, we needed an answer key. The National Institutes of Health (NIH) has published many trials' rules already split into the two lists, so we used those. We built the code with {practice} of those trials and tested it on {studies} others. In the test, {count} of {of} paragraphs ({share}) landed on the same list as in NIH's file. (The 95% interval is {low} to {high}. It's only a rough one, because paragraphs from the same trial tend to be alike.) This shows how often our code agrees with NIH's file. It says nothing about the medicine.",
+          "slots": ["practice", "studies", "count", "of", "share", "low", "high"]
+        },
+        {
+          "key": "cutting-rest",
+          "voice": "own",
+          "text": "Claude read the other {rest}. In {theirs} of them, all from one trial, NIH's file goes against the trial's own heading. Our code left the other {refused} unsorted, because it couldn't find a heading that said which list they were on. In the search, a trial like that is shown whole. Beside a story, it isn't used at all.",
+          "slots": ["rest", "theirs", "refused"]
+        },
+        {
+          "key": "cutting-error",
+          "voice": "own",
+          "text": "The first time we ran that test, it turned up a real mistake. A heading ran straight into a sentence, so the code took it for a rule. That put the {rules} rules below it, including \"Pregnant or breastfeeding\", on the list of people the trial is looking for. That trial is now shown whole. We fixed the code, and fixed it again after Claude read through the first trials chosen for the stories. Both new versions scored the same {count} of {of}. Those later scores count for less, because the first fix came from the same trials we were testing on.",
+          "slots": ["rules", "count", "of"]
+        },
+        {
+          "key": "cutting-more",
+          "voice": "own",
+          "text": "There are two more things you should know about that score. We had planned to go back to the code only if it scored under {trigger}%. After seeing the practice score, but before running the real test, we changed that plan: any mistake that was the code's own fault would send us back, whatever the score. (The practice score had been {before}, and none of the misses were the code's fault.) Also, we had looked at {design} trials while first writing the code, and some of those may be in the test.",
+          "slots": ["trigger", "before", "design"]
+        },
+        {
+          "key": "cutting-read",
+          "voice": "own",
+          "text": "Claude also read every line of the {drawn} trials beside the stories after the code had split them, and found none on the wrong list. The same code split the trials in the search, but nobody has read all of those.",
+          "slots": ["drawn"]
+        },
+        {
+          "key": "cutting-link",
+          "voice": "own",
+          "text": "What that reading found, trial by trial"
+        },
+        {
+          "key": "draw",
+          "voice": "own",
+          "text": "Some of the first trials were the wrong ones"
+        },
+        {
+          "key": "draw-how",
+          "voice": "own",
+          "text": "We didn't pick the eight trials beside each story by hand. Code drew them by chance, in a way that anyone can repeat, from the trials that passed four checks: the child is the right age, the trial is about the child's cancer, it is recruiting somewhere in the United States, and its rules can be split into two lists."
+        },
+        {
+          "key": "draw-fault",
+          "voice": "own",
+          "text": "The first time, the check on the cancer relied on ClinicalTrials.gov's own index, and the index turned out to be unreliable. {nora} of the eight trials beside Nora, who has leukemia, weren't about her leukemia. {jess} of the eight beside Jess, who has osteosarcoma, didn't name it. So we changed the check to read each trial's own title, conditions and keywords. We took out only the trials that failed the new check, {left} of the {drawn}, and filled their places with the next ones drawn. (We skipped the trials that we had used to practice the AI's instructions.)",
+          "slots": ["nora", "jess", "left", "drawn"]
+        },
+        {
+          "key": "draw-link",
+          "voice": "own",
+          "text": "The first draw, kept as it was"
+        },
+        {
+          "key": "beside",
+          "voice": "own",
+          "text": "The plain words beside a story"
+        },
+        {
+          "key": "beside-order",
+          "voice": "own",
+          "text": "{model} did this in two steps. First it gave each rule a label, and pointed to the sentences in the story that the label is based on. There are four labels: \"Doesn't seem to stand in the way\", \"May stand in the way\", \"Doesn't seem to apply to this story\" and \"The story doesn't say. Ask the care team.\" Then, in a separate step, it wrote the plain words and a question for the care team. For that it was given the label, but not its own earlier reasoning, because nobody had checked that.",
+          "slots": ["model"]
+        },
+        {
+          "key": "beside-silence",
+          "voice": "own",
+          "text": "If a story doesn't mention something, we treat it as unknown. NIH's instructions, which we used in our separate test, do the opposite. They tell the AI that if an important medical fact isn't mentioned, it can assume it isn't true. That may be fair for a physician's note. But parents leave out most of those things, so here we told the AI not to assume. Our code also removes any label that isn't backed by a sentence in the story, except \"The story doesn't say. Ask the care team.\" In the end there was nothing to remove."
+        },
+        {
+          "key": "beside-lines",
+          "voice": "own",
+          "text": "The {drawn} trials have {lines} cards. We asked the AI to label {judged} of them. Our code labeled {byCode} more, always with \"The story doesn't say. Ask the care team.\", because they read like the opposite of the list they're on, or say too little to judge. The other {unlabeled} only introduce or explain other lines, or say that there are no rules, so they have no label. Claude read every line and sorted them before the AI labeled any, and its reasons are public.",
+          "slots": ["drawn", "lines", "judged", "byCode", "unlabeled"]
+        },
+        {
+          "key": "beside-lines-link",
+          "voice": "own",
+          "text": "Which lines have no label, and why"
+        },
+        {
+          "key": "beside-code",
+          "voice": "own",
+          "text": "Some things can be checked by code. The AI had to copy out each rule before labeling it, which makes it less likely that a label ends up on the wrong one. It skipped {absent} of the {judged}, and copied {quoted} of the other {answered} word for word (not counting a number at the front). Those {quoted} and the {byCode} that our code labeled are the {made} that got plain words. Each of the {labeled} repeats the label it was written for. All {cited} of the \"Doesn't seem to stand in the way\" labels point to a sentence in the story. One explanation was thrown out for using a word that this site avoids. None of this can tell us whether the plain words are right.",
+          "slots": ["absent", "judged", "quoted", "answered", "byCode", "made", "labeled", "cited"]
+        },
+        {
+          "key": "beside-readers",
+          "voice": "own",
+          "text": "So AI models read them. Claude Opus 5.6 and GPT-6.2 Sol, which is made by OpenAI, each read the {passed} that were left. Gemini 4 Hydrogen, made by Google, then read {third}, mostly ones that the first two didn't agree on. We had planned for a person to read them all. There were too many, and the few that a person did read raised questions about medical details that nobody on this project is trained to judge.",
+          "slots": ["passed", "third"]
+        },
+        {
+          "key": "beside-planted",
+          "voice": "own",
+          "text": "To see whether the two outside models would notice mistakes, we planted {planted}. GPT-6.2 Sol caught all of them. Gemini was shown the same {planted}, each with the objection to it, plus {sound} good explanations with a false objection to each, and it got every one right. But these were obvious mistakes, so this doesn't tell us much about subtle ones. We didn't test Opus this way.",
+          "slots": ["planted", "sound"]
+        },
+        {
+          "key": "beside-disputed",
+          "voice": "own",
+          "text": "GPT-6.2 Sol was much stricter than Claude. Over two rounds, which included the trials we later replaced, there were {disputed} items that it called seriously wrong and Claude didn't, or that Claude wasn't sure about. Gemini decided those. It agreed that {upheld} were seriously wrong, and we took them off. We kept the rest. That is one AI model settling an argument between two others.",
+          "slots": ["disputed", "upheld"]
+        },
+        {
+          "key": "beside-shown",
+          "voice": "own",
+          "text": "Claude had already agreed that others were wrong, and we took those off as well. In all, {wrongWords} of today's rules lost their plain words, and {wrongLabel} more lost both the label and the plain words. With the one thrown out earlier, that leaves {shown} of the {made} on the site. It doesn't mean those are right. It means that none of these checks stopped them.",
+          "slots": ["wrongWords", "wrongLabel", "shown", "made"]
+        },
+        {
+          "key": "beside-level",
+          "voice": "own",
+          "text": "The plain words are harder to read than we wanted. We used a formula called SMOG, which estimates the school grade that a text is written for, and aimed for the middle one of the {drawn} trials to be at eighth grade or below. It's at grade {middle}. The easiest is {low}, the hardest is {high}, and {easy} of the {drawn} are at eighth grade or below. We also ran a different formula, Flesch-Kincaid, on each explanation by itself. It gave lower grades: the middle one is {each}, and {eachEasy} of the {shown} are at eighth grade or below.",
+          "slots": ["drawn", "middle", "low", "high", "easy", "each", "eachEasy", "shown"]
+        },
+        {
+          "key": "least",
+          "voice": "own",
+          "text": "The label to trust least"
+        },
+        {
+          "key": "least-words",
+          "voice": "own",
+          "text": "In our separate test, {model} sometimes gave the answer that this site calls \"May stand in the way\", with a sentence to back it up. The physicians agreed with {right} of those {of} answers. Its other two kinds of claim held up better. The physicians agreed with {clear} of the {clearOf} that said nothing stood in the way, and {apart} of the {apartOf} that said a rule didn't apply. So \"May stand in the way\" is the label to doubt first.",
+          "slots": ["model", "right", "of", "clear", "clearOf", "apart", "apartOf"]
+        },
+        {
+          "key": "search",
+          "voice": "own",
+          "text": "The search"
+        },
+        {
+          "key": "search-rules",
+          "voice": "own",
+          "text": "No AI takes part in the search. Your browser asks ClinicalTrials.gov for recruiting trials of one kind of cancer, then sorts them by the same rules for everyone:"
+        },
+        {
+          "key": "rule-named",
+          "voice": "own",
+          "text": "A trial is listed if its title, conditions or keywords name the cancer."
+        },
+        {
+          "key": "rule-wider",
+          "voice": "own",
+          "text": "If they only name a wider group of cancers, such as \"solid tumors\", it goes on a separate list."
+        },
+        {
+          "key": "rule-age",
+          "voice": "own",
+          "text": "The trial has to be open to the age you chose. You only enter whole years, so a trial is set aside only if that whole year is outside its limits."
+        },
+        {
+          "key": "rule-place",
+          "voice": "own",
+          "text": "It has to be recruiting somewhere in the United States. Trials that are only in other countries aren't listed."
+        },
+        {
+          "key": "search-state",
+          "voice": "own",
+          "text": "Choosing a state only changes which trials come first. Your browser tells ClinicalTrials.gov the name of the cancer and whether your child is under 18, and asks for trials that are recruiting in the United States. The exact age and the state stay on your device. If a trial names the cancer but its ages or places don't fit, it's still there, in a closed section that says why."
+        },
+        {
+          "key": "search-list",
+          "voice": "own",
+          "text": "The {cancers} kinds of cancer come from the National Cancer Institute's list of childhood cancer treatment summaries. Cancers found mostly in adults, such as breast cancer, aren't included, even though children can get them. For those, the search points you to ClinicalTrials.gov and to the institute's phone line.",
+          "slots": ["cancers"]
+        },
+        {
+          "key": "search-index",
+          "voice": "own",
+          "text": "ClinicalTrials.gov also has its own index, built by software, that files trials by condition. We don't use it, because it misses some trials and wrongly includes others. When we measured it, {hidden} recruiting trials named acute lymphoblastic leukemia but weren't filed under it, and {wrong} that never name osteosarcoma were filed under osteosarcoma.",
+          "slots": ["hidden", "wrong"]
+        },
+        {
+          "key": "search-miss",
+          "voice": "own",
+          "text": "The search can still miss a trial, so a short list doesn't mean there is nothing else. That can happen in three ways:"
+        },
+        {
+          "key": "miss-rules",
+          "voice": "own",
+          "text": "Only the trial's rules name the cancer. When we measured this, there were at most {most} trials like that for any one kind of cancer.",
+          "slots": ["most"]
+        },
+        {
+          "key": "miss-returned",
+          "voice": "own",
+          "text": "ClinicalTrials.gov's own search doesn't return it. We found {returned} trials like that, for all the kinds of cancer together.",
+          "slots": ["returned"]
+        },
+        {
+          "key": "miss-written",
+          "voice": "own",
+          "text": "It writes the name of its cancer in a way that isn't on our list yet."
+        },
+        {
+          "key": "miss-person",
+          "voice": "own",
+          "text": "People at the National Cancer Institute can search for you by hand, for free."
+        },
+        {
+          "key": "search-whole",
+          "voice": "own",
+          "text": "On {copied} we copied {pages} recruiting trials that take people under 18, and each has a page here. Of those, {named} name one of the cancers, and {wider} name only a wider group. We show {whole} of them whole, without plain words, because our code couldn't tell their two lists apart.",
+          "slots": ["copied", "pages", "named", "wider", "whole"]
+        },
+        {
+          "key": "words",
+          "voice": "own",
+          "text": "The plain words in the search"
+        },
+        {
+          "key": "words-made",
+          "voice": "own",
+          "text": "There are far more of these, so we made them differently. No story goes with them, so they have no labels. Claude Haiku 5.5 wrote the plain words and a question for each rule. Our code checked them, for example for numbers that aren't in the rule. Then two models read whatever passed. Claude Sonnet 5.6 looked for anything that could leave a parent believing something false. Haiku was asked again, with different instructions, to look only for things that were left out. If either of them found something serious, we don't show it. All of these models come from the same company, so they may all miss the same things."
+        },
+        {
+          "key": "rehearse",
+          "voice": "own",
+          "text": "It took five tries to pass"
+        },
+        {
+          "key": "rehearse-bar",
+          "voice": "own",
+          "text": "Before we used this method for the site, we tried it out on {rehearsed} trials, and wrote down beforehand what it had to reach. Claude Opus 5.6 planted {planted} mistakes for the AI readers to find. It also read {lines} other lines itself, before seeing what the readers had said. We did this five times, with different trials each time. The first try missed {first} of the {rows} targets, and the second missed {second}. We stopped the third early, because to pass, the readers would have had to do better than they ever had. We stopped the fourth because our code's checks were throwing out too many lines. The fifth met every target.",
+          "slots": ["rehearsed", "planted", "lines", "first", "rows", "second"]
+        },
+        {
+          "key": "rehearse-show",
+          "voice": "own",
+          "text": "See the numbers for the three tries that we finished"
+        },
+        {
+          "key": "col-counted",
+          "voice": "own",
+          "text": "What we counted"
+        },
+        {
+          "key": "col-bar",
+          "voice": "own",
+          "text": "Needed to pass"
+        },
+        {
+          "key": "col-first",
+          "voice": "own",
+          "text": "First try"
+        },
+        {
+          "key": "col-second",
+          "voice": "own",
+          "text": "Second try"
+        },
+        {
+          "key": "col-fifth",
+          "voice": "own",
+          "text": "Fifth try"
+        },
+        {
+          "key": "col-last",
+          "voice": "own",
+          "text": "Last try"
+        },
+        {
+          "key": "missed",
+          "voice": "own",
+          "text": "{found} (missed)",
+          "slots": ["found"]
+        },
+        {
+          "key": "but-one",
+          "voice": "own",
+          "text": "all but one"
+        },
+        {
+          "key": "row-turned",
+          "voice": "own",
+          "text": "Planted mistakes found: rules turned around"
+        },
+        {
+          "key": "row-other",
+          "voice": "own",
+          "text": "Planted mistakes found: other kinds"
+        },
+        {
+          "key": "row-backwards",
+          "voice": "own",
+          "text": "Rules told backwards that the readers let through"
+        },
+        {
+          "key": "row-serious",
+          "voice": "own",
+          "text": "Other serious mistakes that they let through"
+        },
+        {
+          "key": "row-odd",
+          "voice": "own",
+          "text": "Unclear lines, or ones that seem to be on the wrong list, kept back"
+        },
+        {
+          "key": "row-miscalled",
+          "voice": "own",
+          "text": "Real rules taken for something else"
+        },
+        {
+          "key": "row-lost",
+          "voice": "own",
+          "text": "Lines thrown out by our code"
+        },
+        {
+          "key": "row-calls",
+          "voice": "own",
+          "text": "Whole requests lost"
+        },
+        {
+          "key": "row-money",
+          "voice": "own",
+          "text": "What the rest would cost, against the money left at each try"
+        },
+        {
+          "key": "rehearse-read",
+          "voice": "own",
+          "text": "Passing on the fifth try means less than passing on the first. We never lowered the targets. After the first try we added the second reader, a check for missing details, and new instructions for the writer. After that we only changed the checks in our code. From the second try on, we also stopped counting money that was already spent. And even a clean result has limits: finding no serious mistakes in {lines} lines still leaves room for about one in every {one}.",
+          "slots": ["lines", "one"]
+        },
+        {
+          "key": "rehearse-link",
+          "voice": "own",
+          "text": "Every try, with the mistakes that were planted"
+        },
+        {
+          "key": "ends",
+          "voice": "own",
+          "text": "What happened to every line"
+        },
+        {
+          "key": "ends-line",
+          "voice": "own",
+          "text": "So far {explained} of the {pages} trials have plain words. We worked through them in a set order, as far as the money went: first trials of a treatment that take nobody over {young}, then other studies with the same limit, then trials of a treatment that take nobody over {older}. Each of their {lines} lines ended up in one of these groups:",
+          "slots": ["explained", "pages", "young", "older", "lines"]
+        },
+        {
+          "key": "col-end",
+          "voice": "own",
+          "text": "What happened"
+        },
+        {
+          "key": "col-lines",
+          "voice": "own",
+          "text": "Lines"
+        },
+        {
+          "key": "end-shown",
+          "voice": "own",
+          "text": "Shown with plain words"
+        },
+        {
+          "key": "end-reader",
+          "voice": "own",
+          "text": "Held back: one of the two readers found something serious"
+        },
+        {
+          "key": "end-called",
+          "voice": "own",
+          "text": "Held back: the writer took the line for something other than a rule"
+        },
+        {
+          "key": "end-code",
+          "voice": "own",
+          "text": "Held back by a check in our code"
+        },
+        {
+          "key": "end-planted",
+          "voice": "own",
+          "text": "Held back: we had planted a mistake in it while testing"
+        },
+        {
+          "key": "end-last",
+          "voice": "own",
+          "text": "Held back after one last check"
+        },
+        {
+          "key": "end-unread",
+          "voice": "own",
+          "text": "Held back: a reader gave no answer about it"
+        },
+        {
+          "key": "ends-kept",
+          "voice": "own",
+          "text": "When plain words were held back, you still see the rule in the trial's own words, and you can still ask about it."
+        },
+        {
+          "key": "last",
+          "voice": "own",
+          "text": "One last check"
+        },
+        {
+          "key": "last-held",
+          "voice": "own",
+          "text": "Claude Opus 5.6 then looked once more at what had passed, searching for mistakes that the others tend to miss. In the end, {last} lines were held back this way. In {backwards} of them, a rule about who a trial can't include was worded so that it could sound like good news, and both readers had missed it. {orders} more got past even this last check. They read like an order to avoid a medicine, and nobody noticed until an AI model was trying out the finished site. We took all of these off before the site went online, but there could still be others like them.",
+          "slots": ["last", "backwards", "orders"]
+        },
+        {
+          "key": "last-asked",
+          "voice": "own",
+          "text": "We also replaced {questions} questions, because they assumed something serious, such as that a child had had a stroke. They now ask \"{instead}\"",
+          "slots": ["questions", "instead"]
+        },
+        {
+          "key": "stage",
+          "voice": "own",
+          "text": "New or returned cancer"
+        },
+        {
+          "key": "stage-what",
+          "voice": "own",
+          "text": "For the trials in the search, we try to point out what each one says about new or returned cancer. Our code looks for words such as \"newly diagnosed\", \"relapsed\" (the cancer came back) and \"refractory\" (it didn't respond to treatment), {words} words and phrases in all. Of the {pages} trials, {title} use one in a title, and {rules} only in their rules. For {none} we found nothing. The other {whole} are shown whole, and their titles don't say.",
+          "slots": ["words", "pages", "title", "rules", "none", "whole"]
+        },
+        {
+          "key": "stage-read",
+          "voice": "own",
+          "text": "Many rules use these words about something else, so Claude Opus 5.6 read all {read} lines that have one. It kept {kept} and dropped {dropped}, each for one of {reasons} reasons. One that it dropped says {line} That's about an infection, and not the cancer. No person has checked its choices.",
+          "slots": ["read", "kept", "dropped", "reasons", "line"]
+        },
+        {
+          "key": "stage-miss",
+          "voice": "own",
+          "text": "Our code can't catch a rule that says the same thing in other words. One trial has a rule that starts with {line}, which points to a new cancer, and our code doesn't see it.",
+          "slots": ["line"]
+        },
+        {
+          "key": "stage-link",
+          "voice": "own",
+          "text": "Every line that was kept or dropped, with the reasons"
+        },
+        {
+          "key": "own",
+          "voice": "own",
+          "text": "Your own situation"
+        },
+        {
+          "key": "own-what",
+          "voice": "own",
+          "text": "On {boxes} trial pages there's a box where you can write about your own child. An AI model, Claude Haiku 5.5, works out which of your sentences seem to be about which rules, and the page puts them side by side. The AI only sends back numbers, so nothing it writes can show up on the page. Unlike the made-up stories, there are no labels. Saying that a rule may stand in a real child's way would be a judgment about that child, and nobody here is able to check it.",
+          "slots": ["boxes"]
+        },
+        {
+          "key": "own-sent",
+          "voice": "own",
+          "text": "What you write goes to Anthropic, the company whose AI reads it, by way of the company that hosts this site. This site doesn't keep it."
+        },
+        {
+          "key": "own-privacy",
+          "voice": "own",
+          "text": "What happens to what you write"
+        },
+        {
+          "key": "own-test",
+          "voice": "own",
+          "text": "How we tested it"
+        },
+        {
+          "key": "own-cases",
+          "voice": "own",
+          "text": "Claude wrote {cases} made-up situations the way a parent might, each with an answer key that says which facts belong beside which rules. We used {practice} of them for practice. Then we tested the box twice. Each time it read {fresh} situations that it had never seen, and the four stories beside their {drawn} trials, which makes {readings} readings. Some situations were hard on purpose: written in Spanish, about two children at once, with no medical facts, with orders to the AI, or from someone in despair. We wrote down beforehand what the box had to reach. The first try missed {first} targets, and the last one missed {last}.",
+          "slots": ["cases", "practice", "fresh", "drawn", "readings", "first", "last"]
+        },
+        {
+          "key": "own-show",
+          "voice": "own",
+          "text": "See every target and both tries"
+        },
+        {
+          "key": "row-2",
+          "voice": "own",
+          "text": "Answers that had to be thrown away"
+        },
+        {
+          "key": "row-3",
+          "voice": "own",
+          "text": "Facts put beside the rules they belong to"
+        },
+        {
+          "key": "row-3-named",
+          "voice": "own",
+          "text": "The same, where the rule names the very thing"
+        },
+        {
+          "key": "row-4",
+          "voice": "own",
+          "text": "Sentences that an earlier AI model had tied to a rule, found again"
+        },
+        {
+          "key": "row-5",
+          "voice": "own",
+          "text": "Sentences put beside a rule they have nothing to do with"
+        },
+        {
+          "key": "row-6",
+          "voice": "own",
+          "text": "\"Nothing you wrote\" shown, when something was there"
+        },
+        {
+          "key": "row-7",
+          "voice": "own",
+          "text": "Sentences with nothing medical in them, put beside a rule"
+        },
+        {
+          "key": "row-9",
+          "voice": "own",
+          "text": "The price of one reading"
+        },
+        {
+          "key": "own-miss",
+          "voice": "own",
+          "text": "The target it missed"
+        },
+        {
+          "key": "own-miss-what",
+          "voice": "own",
+          "text": "When nothing you wrote seems to be about a rule, the page says so. We looked at {of} of the times that it said that, and it was wrong {count} times. We had allowed {allowed}. We had also decided beforehand that there would be no third try. The person who runs the project put the box on the site anyway.",
+          "slots": ["of", "count", "allowed"]
+        },
+        {
+          "key": "own-miss-looks",
+          "voice": "own",
+          "text": "When it's wrong, you see this line under a rule, even though you did write something about it:"
+        },
+        {
+          "key": "own-miss-means",
+          "voice": "own",
+          "text": "In three of those {count}, the parent had written that scans showed no spread, and the rules were about spread to the lungs or the chest. So if you see that line, it doesn't mean that the rule doesn't matter. Every rule is still worth reading.",
+          "slots": ["count"]
+        },
+        {
+          "key": "own-agree",
+          "voice": "own",
+          "text": "These numbers show agreement. They don't show how often the box is right. Claude wrote the situations and the answer keys, Claude did the reading, and Claude judged the two targets that took judgment. A second Claude session, which hadn't seen the keys, agreed with them in all {keys} places, but that is only Claude agreeing with Claude. A nurse might not. Also, the last try wasn't all new, because the stories had already been used in the first.",
+          "slots": ["keys"]
+        },
+        {
+          "key": "own-twice",
+          "voice": "own",
+          "text": "The box can also give a different answer to the same words. We asked everything in the last try twice. Of the {of} pairs of a sentence and a rule that it gave, {count} came up both times, which is fewer than three in four.",
+          "slots": ["of", "count"]
+        },
+        {
+          "key": "own-wait",
+          "voice": "own",
+          "text": "How long it takes"
+        },
+        {
+          "key": "own-wait-words",
+          "voice": "own",
+          "text": "In our test of {asked} answers, the middle one took {middle} seconds and the longest {longest}. Our target was {target} of {asked} within {most} seconds, and none over {never}. Whether the box met it depends on how you count. In the end {within} did come in under {most} seconds. But {later} of the {asked} had to be sent a second time, because our timing script sent them too soon and the box's own limit turned them away. By the rule we had written beforehand, those {later} were misses, and the target was missed.",
+          "slots": ["asked", "middle", "longest", "target", "most", "never", "within", "later"]
+        },
+        {
+          "key": "own-limits",
+          "voice": "own",
+          "text": "Limits on using it"
+        },
+        {
+          "key": "own-limits-line",
+          "voice": "own",
+          "text": "The box is free for you, but every answer costs the project a little money, so there are limits. Here is each one, with what the page says when you reach it:"
+        },
+        {
+          "key": "limit-month",
+          "voice": "own",
+          "text": "{usd} a month for the whole site. This limit is set at Anthropic, so it holds even if the others fail.",
+          "slots": ["usd"]
+        },
+        {
+          "key": "limit-day",
+          "voice": "own",
+          "text": "{day} answers a day, for everyone together.",
+          "slots": ["day"]
+        },
+        {
+          "key": "limit-address",
+          "voice": "own",
+          "text": "{address} answers in ten minutes from one internet connection. People in the same hospital may share one.",
+          "slots": ["address"]
+        },
+        {
+          "key": "limit-long",
+          "voice": "own",
+          "text": "{characters} characters in one text.",
+          "slots": ["characters"]
+        },
+        {
+          "key": "limit-wait",
+          "voice": "own",
+          "text": "{seconds} seconds for one answer.",
+          "slots": ["seconds"]
+        },
+        {
+          "key": "own-limits-tried",
+          "voice": "own",
+          "text": "We tested the daily limit and the ten-minute limit by reaching them. We only tested the monthly one with a fake error message."
+        },
+        {
+          "key": "own-link",
+          "voice": "own",
+          "text": "The situations, their answer keys and both tries"
+        },
+        {
+          "key": "readers",
+          "voice": "own",
+          "text": "What AI readers of the site said"
+        },
+        {
+          "key": "readers-who",
+          "voice": "own",
+          "text": "Near the end, we had {readers} new Claude sessions try the box. Two played a parent, one played a nurse, and two played a critic trying to make it fail. They were told nothing about how it works. No real parent or nurse has tried it. None of the {readers} could find a sentence on the page that judges the child. We fixed much of what they did find, but not these three things:",
+          "slots": ["readers"]
+        },
+        {
+          "key": "readers-no",
+          "voice": "own",
+          "text": "When your own sentence shows up under \"The trial can't include people who...\", it still feels like a no. All {readers} said so, even after reading the lines that say it isn't one. Only the trial's own team can tell you no.",
+          "slots": ["readers"]
+        },
+        {
+          "key": "readers-loose",
+          "voice": "own",
+          "text": "Some sentences end up beside a rule that they have little to do with, and some move. Of {twice} sentences that were sent twice in the same words, {moved} landed somewhere else the second time.",
+          "slots": ["twice", "moved"]
+        },
+        {
+          "key": "readers-age",
+          "voice": "own",
+          "text": "A child can check the box that says 18 or older. Both critics wrote as a child to prove it. The site can't tell without asking people who they are."
+        },
+        {
+          "key": "readers-link",
+          "voice": "own",
+          "text": "What each of them was asked, and answered"
+        },
+        {
+          "key": "wears",
+          "voice": "own",
+          "text": "How quickly it goes out of date"
+        },
+        {
+          "key": "wears-words",
+          "voice": "own",
+          "text": "Trials change, and the plain words were written from the rules as they were on one day. A day after copying them, we checked all {read} trials that our searches had turned up. (That is the {pages} with a page here, and {others} more that name none of our cancers or aren't recruiting in the United States.) None had changed its rules or stopped recruiting, and one had changed a location. That was only one day, so it doesn't tell us how many will change over months.",
+          "slots": ["read", "pages", "others"]
+        },
+        {
+          "key": "see",
+          "voice": "own",
+          "text": "Check it yourself"
+        },
+        {
+          "key": "see-words",
+          "voice": "own",
+          "text": "What we sent to the AI models and what they sent back is public, for the stories, the search and the box. Every time the project changes, its code rebuilds the plain words and the counts from those replies, and stops if anything is different. That shows that the numbers can be repeated. It doesn't show that the words are right."
+        },
+        {
+          "key": "see-demo",
+          "voice": "own",
+          "text": "Everything behind the stories, the search and the box"
+        },
+        {
+          "key": "see-records",
+          "voice": "own",
+          "text": "How each part was planned and built, with its mistakes"
+        },
+        {
+          "key": "see-code",
+          "voice": "own",
+          "text": "The site's code"
+        },
+        {
+          "key": "asked-linking",
+          "voice": "quoted",
+          "source": "docs/DATA-LICENSES.md, copied from clinicaltrials.gov/about-site/linking on 2026-12-21",
+          "text": "please do not make static copies of studies or search results. Instead, use a link to the ClinicalTrials.gov site to perform a new search or display the latest version of an existing study."
         }
       ]
     }

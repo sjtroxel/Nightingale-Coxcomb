@@ -124,7 +124,7 @@ In this order. **The sentences are drafted from `planning/06` §5's templates an
 
 | § | Section (working names) | What it holds |
 |---|---|---|
-| S1 | What was never measured | The test's scores don't describe this site: other prompts, adults' notes. There is no answer key here, so no accuracy, only what was checked and by whom. **No doctor, nurse or parent has checked any of it** |
+| S1 | What was never measured | The test's scores don't describe this site: other prompts, written descriptions of *mostly* adult patients (*corrected 2027-01-02; this row said "adults' notes"*). There is no answer key here, so no accuracy, only what was checked and by whom. **No doctor, nurse or parent has checked any of it** |
 | S2 | The stories | Made up; drafted by Claude from NCI's pages, read and approved by him; Claude's prose read by Claude's models, a limit |
 | S3 | The trials' own words | The two copies and their dates; ClinicalTrials.gov's request not to copy, quoted, and why there is a copy; every change made to the text; the splitter's score, and the error its first scoring found |
 | S4 | The plain words beside a story | The order of work; silence never shown as good news; the code's checks; three AI readers and what each caught; the counts; the label to trust least; the reading level, which missed its target (a middle of 8.98 where 8 was the aim) |
@@ -251,7 +251,8 @@ Opus for the words, the previews and the reviews; Sonnet for building the pages.
 | 2 `[done 2027-01-01, but for what comes with the pages]` (§11.1) | The readers, `facts.json`, the three addresses, the page's exceptions in the word checks, the old page out. ~~The three pages exist, marked unfinished~~ | |
 | 3 `[done 2027-01-01]` | Three previews of the results page | **He picked A,** the scores first (~9:39 AM, as recommended) |
 | 4 `[done 2027-01-01]` (§11.2) | The results page, whole | **He approved its words** (~9:58 AM) |
-| 5 (`/methods/` `[done 2027-01-02]`, §11.3) | `/methods/`, then `/methods/site/` | **He approves each, on its own day if he likes** |
+| 5 (`/methods/` `[done 2027-01-02]`, §11.3; `/methods/site/` `[done 2027-01-02]`, §11.4) | `/methods/`, then `/methods/site/` | **He approved both** (~2:34 AM and ~12:47 PM) |
+| **5b** (*added 2027-01-02, his*; §11.5) | The free outside read of the family pages, and what it changes | **Two or three pastes into each app; his yes to what changes** |
 | 6 | The fresh session; fixes | **He starts it** (one command) |
 | 7 | Every screen in three engines, the breaks on purpose, Opus's review of the whole part, the explanation, the record here and in START HERE | **A look on his phone** |
 
@@ -300,6 +301,45 @@ Opus for the words, the previews and the reviews; Sonnet for building the pages.
 - **A free outside read, the same night** (`evidence/phase-6/outside-read/`, with a resolution for each point): he put both pages to Gemini's and ChatGPT's free apps, as someone who might interview him would. 17 points held up and are fixed. **One was a gap nobody here had named: 4 of the test's 103 trials, though no patient, are also in the fifth setup's training data.** More of the results page's words changed for it.
 - **Left for step 6:** M10 gives the script's result, and the fresh session's when there is one.
 - **Found by looking, not by a check:** "None of those Nine descriptions"; a line saying that the results page opens with the comparisons, which it doesn't; a number beside the wrong line of a phone's contents list.
+
+### 11.4 As built: step 5, `/methods/site/` (the second page)
+
+**2027-01-02, midday (Opus). $0. Built and checked; its 170 pieces of words (about 5,000 words) and the about page's one new link are Claude's words, and he approved them at ~12:47 PM (D4).**
+
+- **The page** has §7's ten sections and one more, "Check it yourself". All 24 of §10's S rows have a place, held by test. What nobody has checked comes first.
+- **The numbers** come through a new reader, `read/making.ts`, from the records that `make demo-check` already rebuilds; from the constants the function itself runs on (the limits); and and from 37 more facts in `facts.json`. The facts' test now also reads a number that a record writes as a word. The page's tests count from the raw files again, and not through the reader.
+- **Counted again by hand, because a document said so and no test did:** "May stand in the way", with a sentence cited, was right 27 times in 68. Through the frozen scorer on Sonnet's saved replies: 27 and 41, and 0 in 14 without a sentence.
+- **Said on the page though §7 didn't ask for it:**
+  - Six of the 20 timed readings would have counted as misses by the rule written beforehand, and the wait's row with them.
+  - Of 240 cards in dispute between two AI readers, the third upheld 29. The others were kept.
+  - Sixteen "can't include" rules worded like good news got past both readers of the search's plain words.
+  - The plan had been for a person to read the explanations.
+- **The complete description of the changes to a trial's text (S3b)** was written from the code, not from the plans. It names three things no plan had: a heading that only says which list it opens is left out, the codes for signs are turned into signs in a whole text, and the apostrophes in hospitals' names are curled.
+- **Links:** the results page's "How those were made" and the same words on `/methods/` lead here, and the about page has "How each part was made and checked, in full".
+- **The word check's second exception** (a number beside a label's name) is this page's, as finding 6 foresaw.
+- **Found by looking, not by a check:** paragraphs that touched the tables and the quotation, in five places.
+- **The words were written twice.** He stopped at the third line ("definitely not how a human would say it"), had no time to go through the rest, and asked for another company's
+  model. Gemini's and ChatGPT's free apps read the page as blunt copy editors (`evidence/phase-6/outside-read-site/`, with a resolution for each point). Nearly every sentence is new, as "we" and in plain
+  speech. New too: a first section for a reader who reads only one part, the four labels listed before one is doubted, and the two big tables behind a line that opens.
+  - **Real gaps they found:** where 888 explanations come from, why 715 trials and not 622, why 48 readings, and that "the label to doubt most" was said without the other labels beside it.
+  - **Their rewrites were not pasted in.** At least four of them would have made the page false.
+  - **Found while answering them:** the 93 trials without a page are not "only for adults", as was nearly written: 87 name none of our cancers and six have no place in the United States. A test counts them.
+- **18 breaks on purpose, all caught** (`scratch/tools/breaks_6b_site.py`).
+- **Owed by Phase 7:** S10a's second half, launch week's count, goes into "How fast it wears out". And S8e is true at the launch only if the public site's workspace keeps the $3 a month.
+
+### 11.5 Step 5b: the free outside read of the family pages (added 2027-01-02, ~12:47 PM, his)
+
+**Why.** Two free reads in one day found what every check had passed over: 17 points on the results page and `/methods/`, and nearly every sentence of `/methods/site/`. He asked why the earlier pages
+never had one. Phase 7's paid review covers them, but late, and it has one shot. Fresh Claude sessions have read them; no other company's model has. **Before Part C,** because the showcase builds on the home page's words.
+
+- **What is read:** the home page with a search's results, one story, about, help, privacy, one of the search's trial pages with the box used on a made-up child, and one trial page beside a story.
+  *If it fits:* the plain words of two or three of the 253 trials, which only Claude models have read. That is a spot check, and doesn't close that gap.
+- **What is asked:** first, before the app is told what the site is for, what it is for and what the reader would do first. Then what no person would say; what would confuse, frighten or mislead a parent; and what the page never tells them.
+- **How:** Gemini's and ChatGPT's free apps, as on 2027-01-02; `scratch/outside-read/make_site.py` is the pattern. $0. Replies saved as they come, with a resolution for each point.
+- **The rules:** no rewrite is pasted in unchecked (at least four of the last ones would have made the page false). The words he approved change only with his yes. The stories are frozen, and so is everything `demo/situation/lock.toml` names.
+- **What it can't do:** neither app says which model answered, and neither is a parent, a nurse or a doctor. Phase 7's paid review stands.
+- **The README gets the same read** once he has updated its status paragraph.
+- **Done when** every point has a written answer, he has approved the changed words, and the site's checks pass.
 
 ## 12. Definition of done (this part's share)
 

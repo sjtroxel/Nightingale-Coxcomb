@@ -31,6 +31,8 @@ export const PRIVACY = "/privacy/";
 export const RESULTS = "/results/";
 /** How that test was run, in enough detail to run it again, with every limit. */
 export const METHODS = "/methods/";
+/** How this site's own words were made and checked, which the test says nothing about. */
+export const SITE_METHODS = "/methods/site/";
 /** Vercel serves this file itself for an address the site does not have. */
 export const NOT_FOUND = "/404.html";
 
@@ -59,11 +61,14 @@ export function finderPath(nct: string): string {
 }
 
 export type Route =
-  | { kind: "home" | "help" | "about" | "privacy" | "results" | "methods" | "not-found"; path: string }
+  | {
+      kind: "home" | "help" | "about" | "privacy" | "results" | "methods" | "site-methods" | "not-found";
+      path: string;
+    }
   | { kind: "story"; path: string; story: StoryPage }
   | { kind: "trial"; path: string; story: StoryPage; nct: string };
 
-/** The 43 pages: `sampled` holds each story's trials, by story id. */
+/** The 44 pages: `sampled` holds each story's trials, by story id. */
 export function routesFor(sampled: ReadonlyMap<string, readonly string[]>): Route[] {
   const stories = STORIES.flatMap((story): Route[] => {
     const trials = sampled.get(story.id) ?? [];
@@ -80,6 +85,7 @@ export function routesFor(sampled: ReadonlyMap<string, readonly string[]>): Rout
     { kind: "privacy", path: PRIVACY },
     { kind: "results", path: RESULTS },
     { kind: "methods", path: METHODS },
+    { kind: "site-methods", path: SITE_METHODS },
     { kind: "not-found", path: NOT_FOUND },
   ];
 }

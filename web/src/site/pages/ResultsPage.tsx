@@ -21,7 +21,7 @@ import { Notice } from "../parts/Notice";
 import { SETUPS } from "../read/results";
 import type { Interval, Primary, Results, Scored, ScoredId, SetupId, Share, Time } from "../read/results";
 import type { TestRecord } from "../read/record";
-import { ABOUT, FIND_LINK, METHODS } from "../routes";
+import { FIND_LINK, METHODS, SITE_METHODS } from "../routes";
 import { inWords, longDate } from "../words";
 import type { Say } from "../words";
 
@@ -140,7 +140,7 @@ export function ResultsPage({ say, tell, results, young }: ResultsPageProps) {
         })}
       </p>
       <p className="measure">
-        {tell("back")} <a href={ABOUT}>{tell("back-made")}</a>
+        {tell("back")} <a href={SITE_METHODS}>{tell("back-made")}</a>
       </p>
       <p className="measure">
         <a className="big-link" href={FIND_LINK}>

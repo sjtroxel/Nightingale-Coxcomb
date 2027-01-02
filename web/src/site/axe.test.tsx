@@ -23,7 +23,7 @@ const pages = renderSite({
 });
 
 describe("accessibility, over every page", () => {
-  it("covers all 43", () => expect(pages).toHaveLength(43));
+  it("covers all 44", () => expect(pages).toHaveLength(44));
 
   it.each(pages)("has no axe violations: $path", async ({ html }) => {
     expect(await axeFaults(html)).toEqual([]);

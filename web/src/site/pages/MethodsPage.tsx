@@ -18,7 +18,7 @@ import { LEFT_OUT } from "../read/record";
 import type { TestRecord } from "../read/record";
 import { SETUPS } from "../read/results";
 import type { Primary, Results, Share } from "../read/results";
-import { RESULTS } from "../routes";
+import { RESULTS, SITE_METHODS } from "../routes";
 import { inWords, longDate } from "../words";
 import type { Say } from "../words";
 
@@ -121,7 +121,7 @@ interface MethodsPageProps {
   tell: Say;
   /** The same, with their slots left in, where a slot holds more than text. */
   unfilled: Say;
-  /** The results page's words, for the setups' names. */
+  /** The results page's words, for the setups' names and the link that both pages have. */
   named: Say;
   results: Results;
   record: TestRecord;
@@ -185,7 +185,9 @@ export function MethodsPage({ say, tell, unfilled, named, results, record }: Met
         says="M2d"
         slots={{ children: inWords(children.patients, true), patients: formatCount(patients) }}
       />
-      <Words name="back" />
+      <p className="measure">
+        {tell("back")} <a href={SITE_METHODS}>{named("back-made")}</a>
+      </p>
       <p className="measure">
         <a className="big-link" href={RESULTS}>
           {tell("back-results")}
